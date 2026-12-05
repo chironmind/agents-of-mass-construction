@@ -58,6 +58,7 @@ In priority order. Each item is one deliverable.
    - An approved document at its cap (B43)
    - Known-issue lines the `issues` check accepts (B44)
    - Merge stage: check results, CI and the PR body (B45)
+   - The leak check before every push (B118)
 9. Intake and the feedback loop
    - An intake folder, emptied after intake (B81)
    - AMC problems seen in a run: a GitHub issue from other projects, the backlog here (B80)

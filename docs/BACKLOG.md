@@ -2304,3 +2304,30 @@ Entries keep their number and never move. Now means needed for the next release.
 - How the Claude edition's package is built, and where its regular files are committed so the directory can read them from the repo.
 - Codex's own marketplace or directory, and what it requires.
 - Whether an icon is needed; the directory's checklist names none.
+
+## B118 · The leak check before every push
+
+- Priority: Next
+- Status: open
+- Date: 2026-12-05
+- Source: docs/supporting/project-decisions/20261205T162525Z-leak-check-before-push.md (the user's question and the answer)
+- Area: repo
+- Plan: none
+
+### Your words
+- 2026-12-05 · docs/supporting/project-decisions/20261205T162525Z-leak-check-before-push.md · the user's question
+  > shouldn't it just be a local gitignore script that run before every push into the repo?
+- 2026-12-05 · docs/supporting/project-decisions/20261205T162525Z-leak-check-before-push.md · the answer
+  > add the "before any push" point to the known issues markdown and find somewhere for it in the roadmap
+
+### What is known
+- The leak check (`tools/leak-check.sh`) runs in two places: in the spec's checks, at AMC's gates on this machine (release 4's spec, `checks`), and in CI (`.github/workflows/ci.yml`, the "Leak check" step).
+- CI runs on a push to `main` and on a PR, after the push; a push to `release` starts no run (`ci.yml`, `on:`). The public repo has had no CI run since its first push (`gh run list`, 2026-12-05).
+- Without the private list the script skips the run-time names ("skipped, no private list"), so in CI it checks only home paths, transcript-folder names and emails. The private list, the folder names in `~/Projects` and the login name are checked only on this machine.
+- The ruleset "main and release: PRs need CI and the code owner" lets the owner bypass it, mode `always` (`gh api .../rulesets`, 2026-12-05), so the owner's pushes go straight to `main` and `release`.
+- This clone has no git hooks: `.git/hooks` holds only git's samples (2026-12-05). Git does not track that folder, so each clone sets up its own.
+- The owner decided the leak check stays tracked (the decision record above). Known issues line of 2026-12-05.
+
+### What is still missing
+- How the check runs before every push in each clone (this one and `~/Projects/amc-release`): a hook set up by hand per clone, or a tracked hook and a setup step.
+- Whether it also runs before each commit, since a leak found at push time is already in a commit.
