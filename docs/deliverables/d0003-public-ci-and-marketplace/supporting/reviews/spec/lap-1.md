@@ -54,3 +54,12 @@ Verdict: "ready", "ready with edits" or "not ready".
 
 1. **L1-1** **BLOCKING** — `docs/deliverables/d0003-public-ci-and-marketplace/spec.md:211` — The new B16/B85 rules can forbid required workflow inputs: this line prohibits reads from other repositories, while docs/GLOSSARY.md:49 says a run may touch nothing outside its project. Yet the glossary places AMC in a separate release checkout (line 45) and requires hand-ins of its external charter and glossaries (line 24); spec lines 212–214 also permit user instructions and an intake-named repository. An agent enforcing the absolute prohibitions would be unable to read required or expressly authorized inputs. This is BLOCKING because normal runs could not proceed under that interpretation; it is a wording contradiction, not a demonstrated runtime regression. **Fix:** Define the filesystem boundary as a write restriction and scope the read prohibition to unrelated project sources, explicitly allowing installed AMC resources, user instructions, and the intake-named reference repository in both the spec and glossary.
 2. **L1-2** **MINOR** — `docs/deliverables/d0003-public-ci-and-marketplace/risks.md:41` — The new planning mitigation says to split agent-rules into briefs by area while forbidding any shared file between briefs, although spec lines 163–165 and intake Q2 explicitly group those areas because they edit the same agent and procedure files. Applying both directions can force an oversized combined brief or repeated repartitioning during planning. This is MINOR because implementation remains possible, but the conflicting guidance invites avoidable planning loops; no runtime regression is established. **Fix:** Allow successive briefs to edit shared files and restrict the no-overlap requirement to briefs executed concurrently.
+
+## Outcome
+
+2026-12-05
+- L1-1 (blocking): fixed in 2824cac (spec and docs/GLOSSARY.md), gate round 3 on spec, recheck, resolved.
+- L1-2 (minor): fixed in 8bbeb3a (risk report), gate round 2 on spec/risks, recheck, resolved; that round left G2-1 (minor) open on the risk report.
+- Laps used: 1 of 5; left: 4.
+- Reviewed commit: 48d422b. Fixed commits: 8bbeb3a, 2824cac.
+- follow-up review: due (lap 2)
