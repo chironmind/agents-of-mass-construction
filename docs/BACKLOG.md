@@ -2358,3 +2358,31 @@ Entries keep their number and never move. Now means needed for the next release.
 - Where AMC struggled in project-v, from its records: only the two lines above were read.
 - How each edition's reviewer is given images: the tool-free Claude review, and the Codex review route with its image feature off.
 - What a spec states so that an image can be compared with it, and what a reviewer's finding on an image cites.
+
+## B122 · Pushes to the public repo start no CI run
+
+- Priority: Now
+- Status: open
+- Date: 2026-12-05
+- Source: docs/supporting/project-decisions/20261205T170531Z-push-starts-no-ci-run.md (the question, the answer and the placement question)
+- Area: repo
+- Plan: none
+
+### Your words
+- 2026-12-05 · docs/supporting/project-decisions/20261205T170531Z-push-starts-no-ci-run.md · the answer
+  > yes, please add it to the backlog
+- 2026-12-05 · docs/supporting/project-decisions/20261205T170531Z-push-starts-no-ci-run.md · option you chose
+  > Now, in Public CI passes (Recommended)
+
+### What is known
+- The public repo's three pushes to `main` on 2026-12-05 (the first public commit at 14:39 UTC, then 16:52 and 17:00) started no CI run: `gh api .../actions/runs` gave 0, and the pushed commits have no check suite at all.
+- `.github/workflows/ci.yml` runs on a push to `main` and on a PR. Its workflow is registered and `active`; Actions is enabled with all actions allowed; workflow permissions are read-only (`gh api .../actions/permissions`, `.../actions/permissions/workflow`). githubstatus.com showed Actions operational, and the repo is visible logged out.
+- The private archive, the renamed old repo, ran CI on its pushes the same afternoon (14:28 and 14:33 UTC). The public repo was made at 14:33 under the archive's old name, `chironmind/agents-of-mass-construction`.
+- A run started by hand works: `workflow_dispatch` was added (`b1c8641`), and `gh workflow run CI --ref main` started run 47545420768, which failed only on B119's test.
+- The events API is no evidence: the account's events stop at 2026-12-03 and miss the archive's pushes that did run CI.
+- The ruleset "main and release: PRs need CI and the code owner" requires the `checks` status on a PR. Whether a PR starts a run is not known; if not, an outside PR cannot merge. Until then, `gh workflow run CI --ref main` starts a run.
+- The known issues line for B118 says CI runs the leak check after a push to `main`; while this lasts, it runs only when started by hand.
+
+### What is still missing
+- The cause: the repo's Settings → Actions → General page in the browser (not read: no browser in the session that found it), and GitHub Support if that shows nothing.
+- Whether a PR starts a run.

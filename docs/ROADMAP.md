@@ -9,6 +9,7 @@ In priority order. Each item is one deliverable.
 
 1. Public CI passes
    - A Codex test fails on GitHub's newer git (B119)
+   - Pushes to the public repo start no CI run (B122)
 2. Both plugins ready for the marketplace
    - Each edition's plugin folder self-contained, passing its directory's validation (B116)
 3. Both editions in one plan
