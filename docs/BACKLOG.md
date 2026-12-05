@@ -2331,3 +2331,29 @@ Entries keep their number and never move. Now means needed for the next release.
 ### What is still missing
 - How the check runs before every push in each clone (this one and `~/Projects/amc-release`): a hook set up by hand per clone, or a tracked hook and a setup step.
 - Whether it also runs before each commit, since a leak found at push time is already in a commit.
+
+## B119 · A Codex test fails on GitHub's newer git
+
+- Priority: Now
+- Status: open
+- Date: 2026-12-05
+- Source: docs/supporting/project-decisions/20261205T163039Z-codex-auto-gc-test-priority.md (the question and the option chosen); docs/supporting/release-4-github-steps.md (step 6, the CI run that must pass)
+- Area: codex
+- Plan: none
+
+### Your words
+- 2026-12-05 · docs/supporting/project-decisions/20261205T163039Z-codex-auto-gc-test-priority.md · the user's answer
+  > yes enter it in the backlog
+- 2026-12-05 · docs/supporting/project-decisions/20261205T163039Z-codex-auto-gc-test-priority.md · option you chose
+  > Now, first (Recommended)
+
+### What is known
+- The test is `test_auto_gc_is_synchronous_and_releases_inherited_lock` in `codex/tests/test_iteration.py`, class `Archive`. It sets `gc.auto` to 1 with `gc.autoDetach` and `maintenance.auto` on, adds a `pre-auto-gc` hook that writes `.git/auto-gc-observed`, writes three loose objects under `17/`, commits, and asserts the marker exists (line 148).
+- On GitHub's runner (`ubuntu-24.04`, git 2.56.1) that assertion fails, `AssertionError: False is not true`: the hook did not run during the commit. It is the Codex suite's only failure (315 tests, failures=1) in the archive repo's last CI run on `main`, 2026-12-05. The run before it, the same day, also failed; its log was not read.
+- On this machine (git 2.43.0) the test passes, run alone on 2026-12-05.
+- The public repo has the same tree and CI and has had no run yet. Its first run, from the next push to `main`, is expected to fail on this test, and every PR's required `checks` with it; only the owner can bypass.
+- The fix is in `codex/`, Codex's area: Claude does not edit it.
+
+### What is still missing
+- Why git 2.56.1 does not run the `pre-auto-gc` hook in this set-up; not investigated.
+- Whether the code the test guards still behaves right on git 2.56.1, or only the test's set-up is out of date.
