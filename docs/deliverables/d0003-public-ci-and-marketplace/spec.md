@@ -23,6 +23,8 @@ priority Now, in `docs/BACKLOG.md`:
 
 Owner's decision to do them as one deliverable:
 `docs/supporting/project-decisions/20261205T172054Z-public-ci-and-marketplace-deliverable.md`.
+Risk report: `docs/deliverables/d0003-public-ci-and-marketplace/risks.md` (cited below as "risk report").
+CI steps are cited by their `name:` in `.github/workflows/ci.yml` ("CI step").
 
 ## Goals
 
@@ -59,16 +61,23 @@ Owner's decision to do them as one deliverable:
     git 2.43.0 (B119 → "What is known").
   - B122: the owner reads the public snapshot's Settings → Actions → General page for the
     cause; GitHub Support if it shows nothing (B122 → "What is still missing"). Until fixed,
-    `gh workflow run CI --ref main` starts a run (`.github/workflows/ci.yml:3-7`).
+    `gh workflow run CI --ref main` starts a run (the workflow's `on:` block, `workflow_dispatch`).
 - No Claude agent edits Codex's area; Codex's half of a phase is a Codex brief (intake Q3, Q4).
 - A Codex brief sits beside its phase's briefs, outside the phase's briefs table: today the
   build stage builds every brief in the table with a Claude builder (intake Q4).
-- Editions differ on main by at most one phase: Codex picks up a phase's Codex brief once that
-  phase merges (intake Q4).
+- Editions differ on main by at most one phase in new features: Codex picks up a phase's Codex
+  brief once that phase merges (intake Q4). Breakage is not deferred: a phase's `common/` change
+  lands only when every edition's tests pass, so a failing Codex suite blocks that phase's merge
+  until Codex adapts in step on the phase branch from a Codex handoff (charter RULE-26; intake
+  Q3's question text). The Codex brief covers only the new feature.
 - The run boundary: nothing written outside the project, setup included; nothing under `/tmp`,
   Claude Code's scratchpad included (intake Q8, Q9).
 - Every test run in a run, at the gate and the merge included, sets `TMPDIR` to the project's
-  ignored temp folder (intake Q8). CI keeps its own `TMPDIR` (`.github/workflows/ci.yml:23-24`).
+  ignored temp folder (intake Q8). CI keeps its own `TMPDIR` (CI step "Set TMPDIR").
+- Here that temp folder is git-ignored by its own `.gitignore` (`*`), not the root one
+  (`git check-ignore -v`, 2026-12-05). Phase agent-rules proves with a test that the folder a
+  run sets `TMPDIR` to is git-ignored, adding the ignore rule where it is not (risk report →
+  `## 2. Live content and sandbox limits`).
 - Until phase agent-rules fixes it, one common-suite test, the one that needs a folder
   outside any repository, fails with `TMPDIR` inside a repo and passes outside (B16 → "What is
   known", 2026-11-29). The fix must pass both ways: in a run and in CI.
@@ -81,12 +90,31 @@ Owner's decision to do them as one deliverable:
 - The package meets the plugin directory's checklist (B116 → "What is known"): a README of 40
   words or more, a licence file or `license` in its plugin manifest, no symbolic links, no
   submodules, no path that climbs out of the folder; `description`, `author` and `version`
-  set. Today `claude plugin validate claude --profile directory` exits 1 for the missing README
-  and licence (B116 → "What is known").
-- The Claude reviewer is a fresh subagent, never the agent that wrote or built the work
-  (intake Q5).
-- Only the Claude edition's addendum changes for the reviewer: the shared charter already says
-  "prefer the other provider" (intake Q5).
+  set.
+- The directory profile today, on Claude Code 2.1.337 (2026-12-05):
+  `claude plugin validate claude --profile directory` exits 0 with two warnings, no `author`
+  and no icon (`ICON_MISSING`). It took README.md and LICENSE from the repository root because
+  the plugin folder has none; for a submission from a git repository that root holds only what
+  is committed there. B116 → "What is known" (exits 1, missing README and licence) is stale
+  (risk report → `## 4. Missing tools`).
+- Tool versions: this machine has git 2.43.0 and Claude Code 2.1.337; CI's runner has git
+  2.56.1 and installs Claude Code 2.1.333 (CI step "Install the CLIs"). So
+  `claude plugin validate claude` can differ between them, and git behaviour too (B119)
+  (risk report → `## 4. Missing tools`).
+- The Claude reviewer is a fresh subagent, never the orchestrator or an agent that wrote,
+  built or checked the work (charter RULE-3; intake Q5).
+- The shared charter's RULE-3 already says "prefer the other provider" (intake Q5). These plugin
+  texts contradict the spec's decisions and change with the phase named:
+  - same-vendor-reviewer: the Claude addendum's RULE-3, RULE-12 ("It is Codex", "no fallback
+    reviewer"); the Claude glossary's "Codex" ("no fallback reviewer").
+  - agent-rules (setup's `statusLine` write dropped): the Claude addendum's RULE-30 ("read from
+    the status line") and RULE-28 (the three windows' meters); the Claude glossary's "status
+    line"; the common glossary's "usage gate" ("both providers' usage windows"); the charter's
+    RULE-30 ("checks the usage windows of both providers").
+  - Only the maintainer changes the charter and the addenda (charter preamble): the phase's plan
+    gives each new wording and the maintainer makes those edits; the phase changes the
+    glossary entries. Whether charter RULE-30's wording stays or changes is the maintainer's,
+    left to phase agent-rules' plan.
 - Merge: local `git merge` into main per phase; nothing pushed, no PR (intake Q18).
 
 ## Phases
@@ -103,23 +131,23 @@ Owner's decision to do them as one deliverable:
 
 ## Checks
 
-- `python3 -m unittest discover -s common/tests`: the shared suite passes
-  (`.github/workflows/ci.yml:27-29`).
-- `python3 -m unittest discover -s claude/tests`: the Claude edition's suite passes
-  (`.github/workflows/ci.yml:30-32`).
-- `python3 -m unittest discover -s tools`: the tools suite passes (`.github/workflows/ci.yml:36-38`).
-- `python3 tools/backlog.py check`: `docs/BACKLOG.md` is valid (`.github/workflows/ci.yml:39-41`).
+- `python3 -m unittest discover -s common/tests`: the shared suite passes (CI step "Common tests").
+- `python3 -m unittest discover -s claude/tests`: the Claude edition's suite passes (CI step
+  "Claude tests").
+- `python3 -m unittest discover -s tools`: the tools suite passes (CI step "Tools tests").
+- `python3 tools/backlog.py check`: `docs/BACKLOG.md` is valid (CI step "Backlog check").
 - `claude plugin validate claude`: Claude Code accepts the Claude plugin folder as loaded in
-  place (`.github/workflows/ci.yml:42-44`).
-- `bash tools/leak-check.sh`: no personal data in tracked files (`.github/workflows/ci.yml:45-47`).
+  place (CI step "Plugin validation").
+- `bash tools/leak-check.sh`: no personal data in tracked files (CI step "Leak check").
 - `doc_checks`: none (intake Q17).
 - These six run on every brief's code and at each merge (intake Q17).
 - The Codex suite also runs on the phase branch before each merge question, and its result goes
-  in that question (intake Q15, Q16). CI runs it too (`.github/workflows/ci.yml:33-35`); it is not
-  in `checks`.
+  in that question (`docs/GLOSSARY.md` → "Codex suite"; read from Q15's and Q16's question
+  text, not from an answer). CI runs it too (CI step "Codex tests"); it is not in `checks`.
 - The package is built only at release, so its build and its directory-profile validation are
-  proved by phase marketplace's own tests, not by `checks` (intake Q15, Q16; Q17 chose the same
-  option).
+  proved by phase marketplace's own tests, not by `checks` (intake Q17). This wording is read
+  from option 1's text in Q15 and Q16, which were answered with questions; Q17's chosen option
+  does not state it.
 
 ## Decisions
 
@@ -161,6 +189,8 @@ Owner's decision to do them as one deliverable:
   becomes a GitHub issue on the public snapshot; on AMC's own repo, a backlog entry instead.
   Each issue is drafted without the project's names or paths and shown to the user before it is
   filed. No new stop; a note is at most one phase old (intake Q7).
+- How AMC knows it runs on its own repo is not settled (B80 → "What is still missing"; intake
+  Q7 does not settle it): left to phase agent-rules' plan.
 
 ### Run boundaries
 
@@ -189,6 +219,23 @@ Owner's decision to do them as one deliverable:
   files in one folder and commits it to the package branch, which the marketplace file points
   at. A subagent at phase marketplace's plan confirms a marketplace can point at a branch; if
   not, it comes back to the user (intake Q12).
+- Pointing at a branch, looked up offline 2026-12-05: Claude Code 2.1.337's marketplace schema
+  takes a plugin source `{"source": "github", "repo": "<owner>/<repo>", "ref": "<branch>"}`,
+  `ref` being "Git branch or tag to use", and `claude plugin validate <path>` validates a
+  marketplace manifest. The plan's confirmation needs no network; phase marketplace's tests
+  validate the marketplace file (risk report → `## 2. Live content and sandbox limits`).
+- Phase marketplace builds and tests the release script on a local bare repo, offline, so the
+  package branch is proved and nothing is pushed; its tests avoid git behaviour that differs
+  between 2.43.0 and 2.56.1 (risk report → `## 2. Live content and sandbox limits`,
+  `## 4. Missing tools`).
+- Phase marketplace's plan re-runs the directory profile and writes the failures and warnings
+  it then shows into the phase's tests, run on the package as built for the package branch; the
+  phase adds `author` to the plugin manifest (risk report → `## 4. Missing tools`).
+- Whether to add an icon is left to phase marketplace's plan: the intake does not settle it
+  (B116 → "What is still missing"). Per the validator, `ICON_MISSING` is a warning, and an icon
+  becomes the listing icon only at the plugin's first save or submission in the developer portal.
+- The release re-check bumps CI's Claude Code pin (CI step "Install the CLIs", 2.1.333) to the
+  version it checks with (risk report → `## 4. Missing tools`).
 - Both routes: the repo gets the marketplace file pointing at the package branch, so AMC
   installs from it from the day it is released; the package passes the plugin directory's
   checks, and the owner submits it by hand at claude.ai/directory/manage after the release

@@ -17,3 +17,34 @@ G1-3 [minor] docs/deliverables/d0003-public-ci-and-marketplace/spec.md:88 — Th
 G1-4 [minor] docs/deliverables/d0003-public-ci-and-marketplace/spec.md:66 — "Editions differ on main by at most one phase" does not say what happens when a phase's `common/` change breaks the Codex suite. Charter RULE-26 says a `common/` change lands only when every edition's tests pass, with the other vendor adapting on the same branch from a handoff note. Intake Q3 and Q4 settle only the new-feature half. The plan writer cannot tell whether a failing Codex suite blocks the merge or waits for the Codex brief. Origin: new in this work. Evidence: code path (RULE-26, spec Constraints and Checks). — State that RULE-26 still holds for breakage: Codex adapts on the phase branch in step, and the Codex brief covers only the new feature. If the owner meant otherwise, ask.
 G1-5 [minor] docs/deliverables/d0003-public-ci-and-marketplace/spec.md:159 — The issue route says "on AMC's own repo, a backlog entry instead" but not how AMC knows it runs on its own repo. B80's "What is still missing" lists this and intake Q7 does not settle it. The spec leaves it silent, not named as open for the plan. Origin: new in this work. Evidence: code path (B80, intake Q7, spec Decisions → Issue route). — Name it as left to the plan, or settle it (ask the owner).
 G1-6 [minor] docs/deliverables/d0003-public-ci-and-marketplace/spec.md:120 — "The package's build and its directory-profile validation are proved by phase marketplace's own tests" and "the Codex suite ... result in that question" cite Q15 and Q16. Those two were answered with questions, not choices. Q17's chosen option text does not state the package-tests claim. The cited basis is the question and option text only. Origin: new in this work. Evidence: code path (intake Q15-Q17). — Cite Q17 only, and flag the package-tests wording as read from Q15/Q16's option 1 text. Or have the owner confirm it.
+
+## Round 2 (recheck)
+
+- Checked: this commit
+- Send-backs: 0 of 2, revision: risk mitigations
+
+All six open notes are resolved, and I found no new notes.
+
+G1-1 [minor] resolved. The line-number citations are gone. The spec now cites the `on:` block and CI steps by `name:`. I checked each step name against ci.yml: Set TMPDIR, Install the CLIs, Common tests, Claude tests, Codex tests, Tools tests, Backlog check, Plugin validation, Leak check.
+G1-2 [minor] resolved. The spec constraint and the "Claude reviewer" glossary entry now read "never the orchestrator or an agent that wrote, built or checked the work". That matches charter RULE-3.
+G1-3 [minor] resolved. A new constraint lists the texts that change, each tied to a phase. They are the addendum's RULE-3, RULE-12, RULE-28 and RULE-30. The Claude glossary's "Codex" and "status line" terms, the common glossary's "usage gate" and charter RULE-30 are also listed. It says the maintainer edits the charter and addenda, which matches the charter's own statement that the maintainer changes it. Charter RULE-30's wording is left to phase agent-rules' plan.
+G1-4 [minor] resolved. The spec now says a failing Codex suite blocks a phase's merge until Codex adapts on the phase branch from a handoff (charter RULE-26). It also says the Codex brief covers only the new feature. It cites Q3's question text, not an answer, and says so.
+G1-5 [minor] resolved. The spec now names "how AMC knows it runs on its own repo" as unsettled and left to phase agent-rules' plan.
+G1-6 [minor] resolved. The package-tests claim now cites Q17 only. The spec flags that the wording is read from option 1's text in Q15 and Q16, and that Q17's chosen option does not state it. I read Q17 and confirmed that.
+
+Risk report mitigations:
+- Q2 (medium): applied.
+  - Phase agent-rules proves the temp folder is git-ignored with a test.
+  - The release script is built and tested on a local bare repo, offline.
+  - The branch-pointing check is changed from the report's by-hand step to an offline schema lookup, plus tests that validate the marketplace file. This keeps the report's goal, a check that needs no network. It does not stretch the report, and no owner decision is claimed for it. I did not re-run the Claude Code schema lookup.
+- Q4 (medium): applied.
+  - Phase marketplace's plan re-runs the directory profile and writes its failures into tests.
+  - The phase adds `author` to the plugin manifest.
+  - The release script's tests avoid git behaviour that differs between 2.43.0 and 2.56.1.
+  - The release re-check bumps CI's Claude Code pin.
+
+No new statement claims an owner decision the intake does not hold. Where the spec adds something the intake does not settle (the icon, "how AMC knows it runs on its own repo"), it says so and leaves it to a phase plan.
+
+read: git diff be54817 -- docs/deliverables/d0003-public-ci-and-marketplace/spec.md docs/GLOSSARY.md, docs/deliverables/d0003-public-ci-and-marketplace/risks.md, docs/deliverables/d0003-public-ci-and-marketplace/supporting/intake.md, .github/workflows/ci.yml, ~/Projects/amc-release/common/CHARTER.md, ~/Projects/amc-release/claude/CHARTER.md, ~/Projects/amc-release/common/GLOSSARY.md, ~/Projects/amc-release/claude/GLOSSARY.md, docs/GLOSSARY.md, docs/deliverables/d0003-public-ci-and-marketplace/spec.md
+
+pass
