@@ -36,6 +36,7 @@ In priority order. Each item is one deliverable.
    - Codex: a Claude review its host refuses, handed to the owner (B71)
    - What a change's full round reads (B39)
    - Lap rules: repeated findings, the lap count on additions, the pre-review checker (B14)
+   - Reviewers look at images and compare them with the spec (B121)
 6. Context and tokens
    - Compaction-proofing: a findings ledger, re-injection after compaction, an archive (B114)
    - Hand-ins: each subagent gets its slice, with the context curator (B12)
@@ -59,6 +60,7 @@ In priority order. Each item is one deliverable.
    - Known-issue lines the `issues` check accepts (B44)
    - Merge stage: check results, CI and the PR body (B45)
    - The leak check before every push (B118)
+   - The leak check reads binary files as text (B120)
 9. Intake and the feedback loop
    - An intake folder, emptied after intake (B81)
    - AMC problems seen in a run: a GitHub issue from other projects, the backlog here (B80)

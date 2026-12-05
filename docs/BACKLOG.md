@@ -2306,3 +2306,55 @@ Entries keep their number and never move. Now means needed for the next release.
 ### What is still missing
 - Why git 2.56.1 does not run the `pre-auto-gc` hook in this set-up; not investigated.
 - Whether the code the test guards still behaves right on git 2.56.1, or only the test's set-up is out of date.
+
+## B120 · The leak check reads binary files as text
+
+- Priority: Next
+- Status: open
+- Date: 2026-12-05
+- Source: docs/supporting/project-decisions/20261205T164406Z-leak-binaries-and-image-review.md (the third question, its answer and the placement question)
+- Area: repo
+- Plan: none
+
+### Your words
+- 2026-12-05 · docs/supporting/project-decisions/20261205T164406Z-leak-binaries-and-image-review.md · the answer
+  > 3. yes please
+- 2026-12-05 · docs/supporting/project-decisions/20261205T164406Z-leak-binaries-and-image-review.md · option you chose
+  > Next, by the push entry (Recommended)
+
+### What is known
+- `tools/leak-check.sh` searches every tracked file with `git grep -P --text`, so binary files are read as text, and run-time names match ignoring case wherever a non-letter or non-digit sits on each side.
+- 2026-12-05, a README banner (a 2.4 MB PNG made with ChatGPT): 3 hits, all from one three-letter name on the private list. Two were in its C2PA content-credentials chunk, where the name appears as an ordinary word; one was in the compressed pixel data, by chance. With only the committed patterns (no private list) the file gave 0 hits.
+- Dropping the C2PA chunk and recompressing the pixel data (pixels unchanged) cleared them, at zlib level 7; levels 9 and 8 still gave 1 and 2 chance hits. The banner was committed that way on local `main`, then dropped before any push; no image is committed.
+- The same day's social-preview image (also ChatGPT) holds a certificate authority's email address in its C2PA chunk: 5 lines match the committed email pattern. It was not committed.
+- Image metadata (C2PA, EXIF and text chunks) can hold real personal data, so skipping binary files would also skip those.
+
+### What is still missing
+- How binary files are checked: their metadata and text chunks only, the whole file against longer names only, or another way; and what a chance hit in compressed data then costs.
+- Whether a committed image's metadata is stripped as a rule, and by what.
+
+## B121 · Reviewers look at images and compare them with the spec
+
+- Priority: Next
+- Status: open
+- Date: 2026-12-05
+- Source: docs/supporting/project-decisions/20261205T164406Z-leak-binaries-and-image-review.md (the answer and the placement question)
+- Area: shared
+- Plan: none
+
+### Your words
+- 2026-12-05 · docs/supporting/project-decisions/20261205T164406Z-leak-binaries-and-image-review.md · the answer
+  > we also need to add to the backlog that reviewer agents need to be able to look at images and compare it to text spec, see ../project-v for example where AMC struggled because it only accepts text
+- 2026-12-05 · docs/supporting/project-decisions/20261205T164406Z-leak-binaries-and-image-review.md · option you chose
+  > Next, under Review (Recommended)
+
+### What is known
+- The Codex edition's Claude review is text-only by design: "a text-only Claude review cannot inspect binary assets" and "Binary images are linked evidence, never claimed seen" (`codex/reference/host-codex.md` → "Design"). Its Codex review route disables image and browser features (`codex/reference/host-review.md`, the Codex route).
+- The Claude edition's texts say nothing about images in a review: `common/reference`, `common/templates`, `claude/agents`, `claude/reference` and `claude/skills` have no match for image, screenshot or png (git grep, 2026-12-05).
+- `~/Projects/project-v`, a Codex-edition run: its visual tests build a robot in Blender from reference images (a character sheet, a banner and a social preview) and compare renders with them (its `docs/visual-tests/README.md`). Its Claude review packet for spec revision 2 says "Text only; no images, blend files, raw CLI transcripts, secrets or product implementation files" (its `docs/supporting/decisions/spec-revision-2-claude-packet.md`).
+- Claude Code's Read tool shows PNG and JPEG files to the model: this session viewed three on 2026-12-05.
+
+### What is still missing
+- Where AMC struggled in project-v, from its records: only the two lines above were read.
+- How each edition's reviewer is given images: the tool-free Claude review, and the Codex review route with its image feature off.
+- What a spec states so that an image can be compared with it, and what a reviewer's finding on an image cites.
