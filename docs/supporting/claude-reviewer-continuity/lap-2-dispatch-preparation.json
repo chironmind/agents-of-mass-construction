@@ -1,0 +1,15 @@
+{
+  "subject": "RC2-plan",
+  "lap": 2,
+  "state": "admitted",
+  "author_attempt": 2,
+  "author_plan_sha256": "48dc47dcdef28fe5b7f80f6ac79dcdb29535f7da47bddd22ace022bad76388d6",
+  "entry_projection": 586268,
+  "exact_logical_packet_plus_reserve": 592284,
+  "ceiling": 600000,
+  "reserve": 12000,
+  "over_entry_forecast": 6016,
+  "encoding": "Complete correction diff with unchanged JSON values in compact formatting; no evidence omitted",
+  "dispatch_guard": "Actual cumulative serialized native requests must remain <=588000 before every turn;12000 work reserve preserved. Context and usage independently checked before every native request.",
+  "limits": "Independent review of the unapproved Claude-authored plan only; no product implementation"
+}

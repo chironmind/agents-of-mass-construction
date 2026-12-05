@@ -1,0 +1,210 @@
+{
+  "state": "PASS",
+  "source": "common/scripts/amc_check.py",
+  "revision": "247ce1db3220ac6eee28be35c328319e8653e6e8",
+  "source_sha256": "f291cbfff2e6d0f164abb9d611b5a08f04f6430c6e0002a5f802f2f520d69ace",
+  "excerpt_sha256": "1b6a5754af550e214da2c3e709f73c8a17563bf35a7940985453f5c5345b6c51",
+  "roots": [
+    "_Core",
+    "cmd_review",
+    "immutable_review_text",
+    "open_after_lap",
+    "read_open_findings",
+    "render_lap",
+    "set_host",
+    "validate_meta",
+    "validate_reply"
+  ],
+  "closure": [
+    "CheckError",
+    "HOST_MODULE",
+    "HOST_ROOT",
+    "OPEN_LINE",
+    "Path",
+    "REVIEWERS",
+    "Source",
+    "VERDICTS",
+    "_Core",
+    "_git",
+    "_git_ok",
+    "_git_run",
+    "_hook",
+    "_immutable_review_data",
+    "_open_findings_text",
+    "_parse_list",
+    "cmd_review",
+    "hashlib",
+    "immutable_review_text",
+    "importlib",
+    "json",
+    "open_after_lap",
+    "parse_frontmatter",
+    "parse_frontmatter_text",
+    "re",
+    "read_open_findings",
+    "render_lap",
+    "review_policy",
+    "set_host",
+    "subprocess",
+    "validate_meta",
+    "validate_reply"
+  ],
+  "ranges": [
+    [
+      51,
+      53
+    ],
+    [
+      55,
+      56
+    ],
+    [
+      59,
+      59
+    ],
+    [
+      63,
+      65
+    ],
+    [
+      88,
+      88
+    ],
+    [
+      91,
+      92
+    ],
+    [
+      95,
+      102
+    ],
+    [
+      105,
+      122
+    ],
+    [
+      125,
+      126
+    ],
+    [
+      129,
+      134
+    ],
+    [
+      237,
+      254
+    ],
+    [
+      257,
+      259
+    ],
+    [
+      262,
+      283
+    ],
+    [
+      341,
+      345
+    ],
+    [
+      521,
+      543
+    ],
+    [
+      546,
+      546
+    ],
+    [
+      549,
+      555
+    ],
+    [
+      558,
+      571
+    ],
+    [
+      647,
+      649
+    ],
+    [
+      652,
+      667
+    ],
+    [
+      670,
+      685
+    ],
+    [
+      688,
+      688
+    ],
+    [
+      736,
+      765
+    ],
+    [
+      768,
+      806
+    ],
+    [
+      809,
+      884
+    ],
+    [
+      887,
+      916
+    ],
+    [
+      919,
+      920
+    ]
+  ],
+  "conditional_boundaries": {
+    "_split_declarations": {
+      "ranges": [
+        [
+          1029,
+          1104
+        ]
+      ],
+      "sha256": "aff97f0de5d8b1048ab9d694fe579e9654e0fecb037dd2310476fad39cf4b21c"
+    },
+    "_split_source_revision": {
+      "ranges": [
+        [
+          1194,
+          1202
+        ]
+      ],
+      "sha256": "5d88e7ead7aaf55bd69983ddb3d1cf25aa389b4bd9eae9018ef9d53340518b4c"
+    },
+    "review_admission": {
+      "ranges": [
+        [
+          1324,
+          1343
+        ]
+      ],
+      "sha256": "73fa6b29fac004b825a5ce713a53aa9d3fe4aaac945c678c8f3607ce2c759a35"
+    },
+    "validate_review_scope": {
+      "ranges": [
+        [
+          606,
+          644
+        ]
+      ],
+      "sha256": "d55431d0847ebf9dae411dfa44e99b46c55518897282c7c72edff156e45f90ed"
+    },
+    "validate_review_session": {
+      "ranges": [
+        [
+          691,
+          733
+        ]
+      ],
+      "sha256": "45c1925808646cc97588767c962c03eb4cbbd5e10851c0891473279f6c8593d0"
+    }
+  },
+  "scope": "Complete work-ledger recording/metadata/rendering/findings definitions and transitive same-module dependencies. Canonical project admission/split scope and continued-session helpers are omitted only behind the complete visible cmd_review predicates: this work records outside /docs/supporting/reviews/, with work_review_scope rather than review_scope, and a fresh native session without review_session. Those paths were settled in L1-1. Inspect the supplied current work controller against those predicates; no code inside a quoted definition is cut."
+}

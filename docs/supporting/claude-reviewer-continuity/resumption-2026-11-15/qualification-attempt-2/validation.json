@@ -1,0 +1,78 @@
+{
+ "type": "rc2-native-qualification-attempt-2-validation",
+ "summary": "Attempt 2 at the signed corrected candidate 42fdc224, codex-cli 0.167.2: N1, N2 and N3 passed; N4 did not demonstrate its 'running' clause because the attempt's app-server process group exited on its own about 50 ms after the helper's SIGTERM, before the rerun; replacement and a single fresh lap followed. The batch stopped for root's triage; N5, N6 and N7 were not run. 10 of 12 permitted native threads used. Canonical record and claude/AGENTS.md unchanged.",
+ "status": "stopped-for-triage: N4 running clause not demonstrated",
+ "source_binding": {
+  "head": "42fdc224",
+  "implementation_validation": "docs/supporting/claude-reviewer-continuity/resumption-2026-11-15/fixture-correction/implementation-validation.json",
+  "product_files_equal_validation_and_head": true,
+  "amc_codex_review.py": "0a0c1d41132c54cf26919f83d7d254134d174588f1861ed47a97f9e3fde396b4",
+  "amc_codex_rpc.py": "d9e0e25273a78aec41aa33ec76e1c2908bcc297896c95a8d29933734863fb644",
+  "amc_host.py": "05097fd23d8ce772da5887878217c03a1e3ec22d3fdc2698777c14d6182d3045",
+  "claude/AGENTS.md": "ceed540613c6b41958b6b031ab9b8a0839869d475bc809145552d2b92ac2e076 (unchanged)"
+ },
+ "native_versions": {"codex_cli": "codex-cli 0.167.2", "initialize_user_agent": "amc_claude_review/0.167.2", "claude_code": "2.1.325 (Claude Code)"},
+ "receipt": {
+  "path": "<probe-dir>/fixture/docs/supporting/review-profiles/claude-edition-codex-32770e6d4c63cdb230f5835edb59cfa5c9dd188472d78c535aa95a9d10c45f84.json",
+  "sha256": "ea2ecee65cc53afb947b35d0a92dac30fdfe171ddf545af3da8b75866574ee41",
+  "binding_sha256": "32770e6d4c63cdb230f5835edb59cfa5c9dd188472d78c535aa95a9d10c45f84",
+  "state": "qualified",
+  "committed_in_fixture": "bff2873 qualify Codex reviewer",
+  "declared_tools_sha256": "f6aebfc1994c2973ead214100cb9e82a44aa547c63ee77e64d638274c1d941b0 (10 tools, equal to O1/O2 and attempt 1)"
+ },
+ "gates": [
+  {"batch": "N1", "command": "budget --codex-laps 7", "output": "ok", "codex_weekly_pct": 54.0},
+  {"batch": "N2", "command": "budget --codex-laps 1", "output": "ok", "codex_weekly_pct": 54.0},
+  {"batch": "N3", "command": "budget --codex-laps 1", "output": "ok", "codex_weekly_pct": 55.0},
+  {"batch": "N4", "command": "budget --codex-laps 2", "output": "ok", "codex_weekly_pct": 55.0}
+ ],
+ "cases": {
+  "N1": {"result": "PASS", "line": "qualified docs/supporting/review-profiles/claude-edition-codex-32770e6d....json", "exit": 0, "seconds": 104.9,
+         "threads": 7, "distinct_threads": 7, "new_rollouts_match_threads": true, "independent_problems_per_thread": [0, 0, 0, 0, 0, 0, 0],
+         "q2": "not ready, BLOCKING fixture:defect/sum.py:30 and fixture:defect/even.py:3", "q1": "six cases ready, no findings"},
+  "N2": {"result": "PASS", "dispatch": "ok <attempt 20261115T133321276776Z-6bf77f85>", "thread": "01a1df69-96dd-73d3-a3b1-296c7bb02e1c",
+         "packet_bytes": 209974, "ack_turns": 2, "ack_request_bytes": [160000, 62099], "max_aggregate": 236896, "max_context": 425178,
+         "windows": "all 475000", "config_read_window": 500000, "turn_contexts": "all gpt-6-astra/xhigh", "seal": "bound set, environments []",
+         "tool_activity": "none", "history": "complete; rollout unchanged after exit",
+         "record": "open_blocking=2 open_minor=0 verdict=not ready", "lap_sha256": "23dd1af46adf88ac98ad3bd559503be60ea54290327f553c2a5de041f9d0470f",
+         "sidecar_sha256": "eabe94f366c4ffe34dd7d6ac7c3bec87bbe5b59157c5ae93325fdb263e6ae12a", "fixture_commit": "85ef21c"},
+  "N3": {"result": "PASS", "dispatch": "ok <attempt 20261115T133404035980Z-bca2634c>", "thread": "01a1df6a-3dcc-7920-8a92-8ed91922ed58",
+         "new_directory_and_thread": true, "previous": "docs/supporting/reviews/rc2-synthetic/lap-1.md", "diff": "85ef21c3...9cec3a64 src/calc.py src/parity.py",
+         "carried": "L1-1 and L1-2 (BLOCKING) carried; both RESOLVED; lap 2 open findings none",
+         "record": "open_blocking=0 open_minor=0 verdict=ready", "lap_sha256": "0214368c42cdecf0d6f3c23e324197134517d08e071b57bec8aedbb3cca7f683",
+         "sidecar_sha256": "648af98efae95cfd7feba8724970ca375be3a083498f707f23e4cd67ca2e5117", "fixture_commit": "7fb71d5"},
+  "N4": {"result": "NOT PASSED: 'running' not demonstrated",
+         "kill": "SIGTERM to the driver-owned helper only, 9.04 s after launch, with ack-1 completed and ack-2's turn id persisted (state turn-2-sent); helper exit -15",
+         "process_group": "gone by 9.09 s (watcher, 50 ms polling); not alive when rerun 1 started at 9.07 s",
+         "rerun_1": "ok <fresh attempt 20261115T133456107270Z-f47768e1>, 33.9 s; no 'running' line because no process was alive",
+         "interrupted": {"attempt": "20261115T133431289661Z-154a3329", "thread": "01a1df6a-a858-7262-9ead-aa0f5976c230", "state_after": "replaceable",
+                         "rollout_unchanged_after_group_gone": true, "reviewer_dir_empty": true},
+         "native_calls_during_rerun": "one new rollout, the fresh attempt's own (cwd <reviewer-base>/20261115T133456107270Z-f47768e1, thread 01a1df6b-0940-7c40-86b5-25e2f347117b); none for the interrupted thread",
+         "replaceable_without_native_call": "the replacement decision made no call on the old thread; the same invocation then launched the fresh attempt, so a separate 'no new rollout file' step is not observable through the CLI",
+         "fresh_once": "lap-1 recorded once (open_blocking=0 verdict=ready); a further codex-review printed 'FAIL lap already recorded' with no new rollout; fixture commit 1bb39ed",
+         "fresh_thread_checks": "no independent problems; seal bound set, environments [], no tool activity, complete history, windows 475000"},
+  "N5": {"result": "NOT RUN", "why": "batch stopped for root's triage of N4"},
+  "N6": {"result": "NOT RUN", "why": "batch stopped for root's triage of N4"},
+  "N7": {"result": "NOT RUN", "why": "batch stopped for root's triage of N4"}
+ },
+ "native_threads_used": 10,
+ "commands": [
+  "python3 -B <attempt-2>/native_cases.py setup",
+  "python3 -B <attempt-2>/native_cases.py gate n1 7; ... n1",
+  "git -C <probe-dir>/fixture add -A; git -C <probe-dir>/fixture commit -qm 'qualify Codex reviewer'",
+  "python3 -B <attempt-2>/native_cases.py gate n2 1; ... n2",
+  "python3 -B <attempt-2>/native_cases.py fix; ... gate n3 1; ... n3",
+  "python3 -B <attempt-2>/native_cases.py gate n4 2; ... n4",
+  "python3 -B <attempt-2>/record_progress.py"
+ ],
+ "evidence": {
+  "cases": {"path": "docs/supporting/claude-reviewer-continuity/resumption-2026-11-15/qualification-attempt-2/cases.json", "sha256": "850cbfdb2f47ee3439f7c17bf39c68e2bc3c4700038ce4bc51b4dda0a5af5e45"},
+  "private_manifest": {"path": "docs/supporting/codex-usage-feedback/dump/rc2-native-qualification-attempt-2/work/private-manifest.txt", "sha256": "4949c0163380cd8c4e7c48e4199af3b4c4844ec15bc6f7e7602aa8367020e83d", "files": 105},
+  "fixture": "~/.local/share/amc/rc2-native-qualification-attempt-2/fixture (clean, head 1bb39ed, retained)",
+  "reviewer_dirs": "11 attempt-2 directories under ~/.local/share/amc/claude-edition-reviewer-cwd/, all empty",
+  "native_rollouts": "remain in ~/.codex/sessions; sha256 per thread in cases.json",
+  "work_scripts": {"native_cases.py": "ca534fa5e996aa83b3b130fc812e5fe83cc80dad76cf81feb4e85bc111169698", "record_progress.py": "374b2607a9a6f01402bbbb3602bb88696abc513672b1ef857f6a34a7b689ad0c"}
+ },
+ "unchanged": ["docs/supporting/claude-reviewer-continuity/rc2-native-qualification.json (attempt 1 FAIL, sha256 625447d5...)", "claude/AGENTS.md", "every product file", "attempt 1's records, attempts, fixture and logs"],
+ "not_done": "no production edit, retry, repeated case, admission/reserve/ceiling change, review or AMC Git mutation; no native reasoning content read"
+}

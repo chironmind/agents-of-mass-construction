@@ -1,0 +1,273 @@
+{
+ "excerpt_of": "docs/supporting/codex-usage-feedback/reviewer-continuity/rc1-native-validation.json",
+ "revision": "ef7094d7e19096a617dedae0861316272d0d2713",
+ "sha256": "b4537c4f6c418ff3ec5a7d9853e26a93230f1186e1a422afcb5415eaf17bf07c",
+ "blocks_complete": [
+  "continuity",
+  "codex_continuity"
+ ],
+ "continuity": {
+  "state": "qualified",
+  "protocol": 1,
+  "binding": {
+   "provider": "claude",
+   "binding": {
+    "model": "claude-opus-5-5",
+    "effort": "xhigh"
+   },
+   "profile": {
+    "version": 1,
+    "model": "claude-opus-5-5",
+    "context_window": 1000000,
+    "visible_input_budget": 672000,
+    "output_reserve": 128000,
+    "host_reserve": 100000,
+    "safety_margin": 100000,
+    "count_mode": "utf8-bytes-v1"
+   },
+   "cli_version": "2.1.325 (Claude Code)",
+   "package_hash": "4dbbee7b84c95699b3394a58aed6e0c0a9c78de495d6366fd9359def3b5fc70d",
+   "counter_method_version": 2,
+   "schema_sha256": "8d9c7263285738d8adc54716ee408d0ad892132116f22b7482afe0b61f5a8d9f"
+  },
+  "checks": [
+   "production-baseline",
+   "process-restart",
+   "complete-fix-delta",
+   "history-chain",
+   "effective-controls",
+   "cached-context-upper-bound",
+   "multiple-request-accounting",
+   "duplicate-result",
+   "canonical-record"
+  ],
+  "turns": [
+   {
+    "session_id": "15ef0508-76b3-412b-b10c-189ee6e989af",
+    "native_result_id": "a980ea43-a27a-4a57-aef3-5488ac9a234c",
+    "attempt": "review-review-20261114T134431-4445729de42d",
+    "upper_bound": 4189,
+    "request_count": 2,
+    "visible_bytes": 1068,
+    "history_sha256": "6dda5d6c3d0128252029ea86af3dafaddff69fc5f56a5f73cd00839969aa4235",
+    "invocation_usage": {
+     "input_tokens": 6,
+     "cache_read_input_tokens": 6158,
+     "cache_creation_input_tokens": 1229,
+     "output_tokens": 364,
+     "iterations": [
+      {
+       "input_tokens": 4,
+       "output_tokens": 149,
+       "cache_read_input_tokens": 3566,
+       "cache_creation_input_tokens": 255,
+       "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 255
+       },
+       "type": "message"
+      }
+     ]
+    }
+   },
+   {
+    "session_id": "15ef0508-76b3-412b-b10c-189ee6e989af",
+    "native_result_id": "605f81bd-7ef1-4f9f-944f-6657d0a5207d",
+    "attempt": "review-review-20261114T134438-888295cd2615",
+    "upper_bound": 5262,
+    "request_count": 1,
+    "visible_bytes": 2533,
+    "history_sha256": "fa8b6e2d8580c58fd74822b95c9c8a19446e371b20823cfb724761c7c8d98db7",
+    "invocation_usage": {
+     "input_tokens": 4,
+     "cache_read_input_tokens": 3821,
+     "cache_creation_input_tokens": 1305,
+     "output_tokens": 132,
+     "iterations": [
+      {
+       "input_tokens": 4,
+       "output_tokens": 132,
+       "cache_read_input_tokens": 3821,
+       "cache_creation_input_tokens": 1305,
+       "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 1305
+       },
+       "type": "message"
+      }
+     ]
+    }
+   }
+  ],
+  "receipt": "docs/supporting/codex-usage-feedback/dump/reviewer-fallback/native-product-fixture-1/docs/supporting/review-profiles/continuity-a9bc37bc022f9ee735ea2761df757dddbd34b94bbf36ef9ba3f666f624ec418d.json",
+  "receipt_sha256": "74b6f82d7995c665f8fc3e2396a4ee79a98bb018816a11ee9a8c5093313e7b13",
+  "verified_evidence_files": 8,
+  "evidence_manifest_sha256": "f0eaedecf7dc655d0533f1e6a9c1f5f99fb9381df7f776af21a65376efcd7e03"
+ },
+ "codex_continuity": {
+  "state": "unavailable",
+  "native_cli": "codex-cli 0.167.2",
+  "method": "Native experimental JSON schemas from codex app-server generate-json-schema --experimental. Start accepts the three controls; resume cannot set them and read/resume has no typed fields proving their retained values. No continuation qualification is claimed.",
+  "required_unproved_controls": [
+   "dynamicTools",
+   "selectedCapabilityRoots",
+   "allowProviderModelFallback"
+  ],
+  "native_schema_facts": {
+   "ThreadStartParams": {
+    "schema_sha256": "80a40a7fac15b4bf70efb7f893fb353acc0a0d30c68f54aee4f01923deca85de",
+    "properties": [
+     "allowProviderModelFallback",
+     "approvalPolicy",
+     "approvalsReviewer",
+     "baseInstructions",
+     "config",
+     "cwd",
+     "daybreakEnabled",
+     "developerInstructions",
+     "dynamicTools",
+     "environments",
+     "ephemeral",
+     "experimentalRawEvents",
+     "historyMode",
+     "mockExperimentalField",
+     "model",
+     "modelProvider",
+     "multiAgentMode",
+     "permissions",
+     "personality",
+     "projectId",
+     "runtimeWorkspaceRoots",
+     "sandbox",
+     "selectedCapabilityRoots",
+     "serviceName",
+     "serviceTier",
+     "sessionStartSource",
+     "threadSource"
+    ]
+   },
+   "ThreadResumeParams": {
+    "schema_sha256": "9642460eb42e9a6e8fa8e12b4381e8ed939d10b1ad8690e694d84467ea76d41a",
+    "properties": [
+     "approvalPolicy",
+     "approvalsReviewer",
+     "baseInstructions",
+     "config",
+     "cwd",
+     "developerInstructions",
+     "excludeTurns",
+     "history",
+     "initialTurnsPage",
+     "model",
+     "modelProvider",
+     "path",
+     "permissions",
+     "personality",
+     "runtimeWorkspaceRoots",
+     "sandbox",
+     "serviceTier",
+     "threadId"
+    ]
+   },
+   "ThreadReadResponse": {
+    "schema_sha256": "4ee5071cf8c7245189e5bd0819e459b9d974d5949708372fee68b6fc5329f90d",
+    "properties": [
+     "readState",
+     "thread"
+    ],
+    "thread_properties": [
+     "agentNickname",
+     "agentRole",
+     "canAcceptDirectInput",
+     "cliVersion",
+     "createdAt",
+     "cwd",
+     "daybreakEnabled",
+     "environments",
+     "ephemeral",
+     "extra",
+     "forkedFromId",
+     "gitInfo",
+     "historyMode",
+     "id",
+     "model",
+     "modelProvider",
+     "name",
+     "originator",
+     "parentThreadId",
+     "path",
+     "preview",
+     "projectId",
+     "reasoningEffort",
+     "recencyAt",
+     "section",
+     "sectionEnteredAt",
+     "sessionId",
+     "source",
+     "status",
+     "threadSource",
+     "turns",
+     "updatedAt"
+    ]
+   },
+   "ThreadResumeResponse": {
+    "schema_sha256": "9ab25f81ec27b83042c469fd031127c8eaf1a3ac8e2cdc53e76cb24f8e03ce28",
+    "properties": [
+     "activePermissionProfile",
+     "approvalPolicy",
+     "approvalsReviewer",
+     "collaborationMode",
+     "cwd",
+     "disabledPluginIds",
+     "initialTurnsPage",
+     "instructionSources",
+     "itemsBackwardsCursor",
+     "model",
+     "modelProvider",
+     "multiAgentMode",
+     "reasoningEffort",
+     "runtimeWorkspaceRoots",
+     "sandbox",
+     "serviceTier",
+     "thread",
+     "turnsBackwardsCursor"
+    ],
+    "thread_properties": [
+     "agentNickname",
+     "agentRole",
+     "canAcceptDirectInput",
+     "cliVersion",
+     "createdAt",
+     "cwd",
+     "daybreakEnabled",
+     "environments",
+     "ephemeral",
+     "extra",
+     "forkedFromId",
+     "gitInfo",
+     "historyMode",
+     "id",
+     "model",
+     "modelProvider",
+     "name",
+     "originator",
+     "parentThreadId",
+     "path",
+     "preview",
+     "projectId",
+     "reasoningEffort",
+     "recencyAt",
+     "section",
+     "sectionEnteredAt",
+     "sessionId",
+     "source",
+     "status",
+     "threadSource",
+     "turns",
+     "updatedAt"
+    ]
+   }
+  },
+  "fresh_route": "qualified separately above"
+ }
+}

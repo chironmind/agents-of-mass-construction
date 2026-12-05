@@ -1,0 +1,452 @@
+{
+ "type": "FORECAST ONLY: bounded pre-repair full-cycle sizing, not actual future evidence or review admission",
+ "fits": true,
+ "revision": "ed7f37ce1cb18eee8bfab33b8a0461fa259a7db9",
+ "candidate_trees": {
+  "claude": "e2e404e4d394ddfc0074d75ace79448895873785",
+  "common": "97dcadb6be736916a12dc248611f4272b3b5ccb4",
+  "codex": "0da4ea15652c9e6c50c1fe1fd82bc1aab886d26b"
+ },
+ "limits": {
+  "request": 588000,
+  "reserve": 12000,
+  "complete": 600000,
+  "HIGH_headroom_below": 20000
+ },
+ "route": {
+  "provider": "codex",
+  "fixture": "docs/supporting/codex-usage-feedback/dump/reviewer-fallback/native-product-fixture-1",
+  "binding": {
+   "model": "gpt-6.1-sol",
+   "effort": "xhigh"
+  },
+  "guard_limit": 588000,
+  "reserve": 12000,
+  "ceiling": 600000
+ },
+ "allocations": {
+  "total": 5,
+  "completed_transport": 1,
+  "remaining_transport": 1,
+  "remaining_host": 2,
+  "remaining_docs": 1
+ },
+ "selected_corrections": [
+  "L1-1",
+  "L1-2",
+  "L1-4"
+ ],
+ "policy_deferred_not_selected": [
+  "L1-3"
+ ],
+ "real_evidence": {
+  "qualification": {
+   "receipt": {
+    "path": "docs/supporting/claude-reviewer-continuity/rc2-native-qualification.json",
+    "sha256": "16d67f8d36cd4c4d9b06860c88165ff07a21f66596a0c579609f90a009bc73c5",
+    "bytes": 24973
+   },
+   "verification": {
+    "path": "docs/supporting/claude-reviewer-continuity/resumption-2026-11-15/review-preparation/native-qualification-verification.json",
+    "sha256": "c52bb92fee0977304fb598942de5c1d3a2c41b0af3dfe05a5c113c17b17ff949",
+    "bytes": 1238
+   }
+  },
+  "checks": {
+   "path": "docs/supporting/claude-reviewer-continuity/resumption-2026-11-15/review-preparation/final-candidate-checks.json",
+   "sha256": "a3558f922e0b289f7f83486fa586e80d735e37388212427ea9648d5b2ba4df3e",
+   "bytes": 5043
+  },
+  "ledger": {
+   "path": "docs/supporting/claude-reviewer-continuity/reviews/rc2-code-transport-ledger.json",
+   "sha256": "30fa9fa36c2f86634a6c8287011b03ae5675a6476605014bf4ba4cd1b3fdefab",
+   "bytes": 980
+  },
+  "triage": {
+   "path": "docs/supporting/claude-reviewer-continuity/reviews/rc2-code-transport-lap-1/triage.md",
+   "sha256": "cf8b2bdb7d4f5bbe72ca2432954377d360961b4cf01388356cabf49b85fa77c9",
+   "bytes": 7578
+  },
+  "findings_extract": {
+   "bytes": 5803,
+   "sha256": "0f298ad0acc17a05e3d92e20ee46632fdc6cb262bf7808e54ea6f6677f4a31ce",
+   "all_four_raw_findings_retained": true
+  }
+ },
+ "calibration": {
+  "transport_L1_actual_request": 478219,
+  "transport_L1_projection_request": 478918,
+  "transport_L1_projection_complete": 490918,
+  "reviewed_candidate": "dc205dbbf6955dad36cdb9cb3105196bc6e25cdb"
+ },
+ "results": {
+  "transport-L2-after-selected-repair": {
+   "lap": "transport-L2-after-selected-repair",
+   "S_plus_reserve": 545776,
+   "total": 549379,
+   "headroom": 50621,
+   "risk": "MEDIUM",
+   "above_HIGH": 30621,
+   "maximal_chunks": 4,
+   "context": [
+    {
+     "bytes_per_token": 3.699,
+     "result": "fits",
+     "context_limited_chunks": 5,
+     "final_demand": 412052,
+     "window": 475000
+    },
+    {
+     "bytes_per_token": 3.0,
+     "result": "fits",
+     "context_limited_chunks": 5,
+     "final_demand": 445705,
+     "window": 475000
+    }
+   ],
+   "context_limited": {
+    "extra_chunks": 1,
+    "total": 549787,
+    "headroom": 50213,
+    "above_HIGH": 30213,
+    "risk": "MEDIUM"
+   },
+   "request_projection": 537787,
+   "complete_projection": 549787,
+   "fits_ceiling": true,
+   "fits": true,
+   "assumptions": [
+    {
+     "path": "claude/tests/test_codex_review.py",
+     "forecast_growth_bytes": 30000,
+     "purpose": "original repair allowance; full current body retained"
+    },
+    {
+     "path": "docs/supporting/claude-reviewer-continuity/reviews/rc2-code-transport-lap-2/inputs/check-results.txt",
+     "forecast_growth_bytes": 10000,
+     "purpose": "original refreshed-check allowance"
+    },
+    {
+     "paths": [
+      "docs/supporting/claude-reviewer-continuity/reviews/rc2-code-transport-lap-2/inputs/findings-lap-1.json",
+      "docs/supporting/claude-reviewer-continuity/reviews/rc2-code-transport-lap-2/inputs/responses.md"
+     ],
+     "combined_bytes": 15000,
+     "real_findings_bytes": 5803,
+     "purpose": "original combined cap; hypothetical responses/future host findings are forecast only"
+    }
+   ],
+   "qualification_evidence": {
+    "entry_gate_validated_at_source": true,
+    "source_revision": "ed7f37ce1cb18eee8bfab33b8a0461fa259a7db9",
+    "receipt": {
+     "path": "docs/supporting/claude-reviewer-continuity/rc2-native-qualification.json",
+     "sha256": "16d67f8d36cd4c4d9b06860c88165ff07a21f66596a0c579609f90a009bc73c5",
+     "bytes": 24973
+    },
+    "included_in_this_child_packet": false,
+    "ownership": "Complete receipt is in host/docs fixed inventories. Transport intentionally has no current qualification receipt input under unchanged selection.json; its mandatory source qualification gate was still validated.",
+    "included_bytes_verified_complete": null
+   },
+   "packet_sha256": "6d0187ec51ea0cce8e54befe4139d9fce872b68f04a7d5ebb84382233a23a5fd"
+  },
+  "host-L1-after-selected-repair": {
+   "lap": "host-L1-after-selected-repair",
+   "S_plus_reserve": 411143,
+   "total": 414457,
+   "headroom": 185543,
+   "risk": "LOW",
+   "above_HIGH": 165543,
+   "maximal_chunks": 3,
+   "context": [
+    {
+     "bytes_per_token": 3.699,
+     "result": "fits",
+     "context_limited_chunks": 3,
+     "final_demand": 375277,
+     "window": 475000
+    },
+    {
+     "bytes_per_token": 3.0,
+     "result": "fits",
+     "context_limited_chunks": 3,
+     "final_demand": 400431,
+     "window": 475000
+    }
+   ],
+   "context_limited": {
+    "extra_chunks": 0,
+    "total": 414457,
+    "headroom": 185543,
+    "above_HIGH": 165543,
+    "risk": "LOW"
+   },
+   "request_projection": 402457,
+   "complete_projection": 414457,
+   "fits_ceiling": true,
+   "fits": true,
+   "assumptions": [
+    {
+     "path": "docs/supporting/claude-reviewer-continuity/reviews/rc2-code-host-lap-1/inputs/check-results.txt",
+     "forecast_growth_bytes": 10000,
+     "purpose": "original refreshed-check allowance"
+    },
+    {
+     "path": "docs/supporting/claude-reviewer-continuity/reviews/rc2-code-host-lap-1/inputs/transport-surface.txt",
+     "forecast_growth_bytes": 4640,
+     "forecast_surface_bytes": 20000,
+     "purpose": "unchanged 20000 selection gate; actual post-repair selector must still fit"
+    },
+    {
+     "path": "docs/supporting/claude-reviewer-continuity/reviews/rc2-code-host-lap-1/inputs/docs-surface.txt",
+     "forecast_growth_bytes": 14000,
+     "purpose": "original cross-part docs growth allowance"
+    }
+   ],
+   "qualification_evidence": {
+    "entry_gate_validated_at_source": true,
+    "source_revision": "ed7f37ce1cb18eee8bfab33b8a0461fa259a7db9",
+    "receipt": {
+     "path": "docs/supporting/claude-reviewer-continuity/rc2-native-qualification.json",
+     "sha256": "16d67f8d36cd4c4d9b06860c88165ff07a21f66596a0c579609f90a009bc73c5",
+     "bytes": 24973
+    },
+    "included_in_this_child_packet": true,
+    "ownership": "Complete receipt is in host/docs fixed inventories. Transport intentionally has no current qualification receipt input under unchanged selection.json; its mandatory source qualification gate was still validated.",
+    "included_bytes_verified_complete": true
+   },
+   "packet_sha256": "15817e5f0c880b2ade1a013e4e1af8fe036ccd9249753f26030c5d09fde9d100"
+  },
+  "docs-L1-final-after-selected-repair": {
+   "lap": "docs-L1-final-after-selected-repair",
+   "S_plus_reserve": 374799,
+   "total": 378159,
+   "headroom": 221841,
+   "risk": "LOW",
+   "above_HIGH": 201841,
+   "maximal_chunks": 3,
+   "context": [
+    {
+     "bytes_per_token": 3.699,
+     "result": "fits",
+     "context_limited_chunks": 3,
+     "final_demand": 365464,
+     "window": 475000
+    },
+    {
+     "bytes_per_token": 3.0,
+     "result": "fits",
+     "context_limited_chunks": 3,
+     "final_demand": 388332,
+     "window": 475000
+    }
+   ],
+   "context_limited": {
+    "extra_chunks": 0,
+    "total": 378159,
+    "headroom": 221841,
+    "above_HIGH": 201841,
+    "risk": "LOW"
+   },
+   "request_projection": 366159,
+   "complete_projection": 378159,
+   "fits_ceiling": true,
+   "fits": true,
+   "assumptions": [
+    {
+     "path": "claude/reference/host-claude.md",
+     "forecast_growth_bytes": 30000,
+     "purpose": "original repair allowance; full current body retained"
+    },
+    {
+     "path": "docs/supporting/claude-reviewer-continuity/reviews/rc2-code-docs-lap-1/inputs/check-results.txt",
+     "forecast_growth_bytes": 10000,
+     "purpose": "original refreshed-check allowance"
+    },
+    {
+     "path": "docs/supporting/claude-reviewer-continuity/reviews/rc2-code-docs-lap-1/inputs/change-map.diff",
+     "forecast_growth_bytes": 30000,
+     "purpose": "original conservative change-map allowance"
+    }
+   ],
+   "qualification_evidence": {
+    "entry_gate_validated_at_source": true,
+    "source_revision": "ed7f37ce1cb18eee8bfab33b8a0461fa259a7db9",
+    "receipt": {
+     "path": "docs/supporting/claude-reviewer-continuity/rc2-native-qualification.json",
+     "sha256": "16d67f8d36cd4c4d9b06860c88165ff07a21f66596a0c579609f90a009bc73c5",
+     "bytes": 24973
+    },
+    "included_in_this_child_packet": true,
+    "ownership": "Complete receipt is in host/docs fixed inventories. Transport intentionally has no current qualification receipt input under unchanged selection.json; its mandatory source qualification gate was still validated.",
+    "included_bytes_verified_complete": true
+   },
+   "packet_sha256": "ef7f43e697e4966ea7696f3c105f0c82a02382104b74eaf9d6e1f66d44c4e3bd"
+  },
+  "host-L2-original-conservative-envelope": {
+   "lap": "host-L2-original-conservative-envelope",
+   "S_plus_reserve": 491552,
+   "total": 494888,
+   "headroom": 105112,
+   "risk": "LOW",
+   "above_HIGH": 85112,
+   "maximal_chunks": 3,
+   "context": [
+    {
+     "bytes_per_token": 3.699,
+     "result": "fits",
+     "context_limited_chunks": 4,
+     "final_demand": 397171,
+     "window": 475000
+    },
+    {
+     "bytes_per_token": 3.0,
+     "result": "fits",
+     "context_limited_chunks": 4,
+     "final_demand": 427391,
+     "window": 475000
+    }
+   ],
+   "context_limited": {
+    "extra_chunks": 1,
+    "total": 495296,
+    "headroom": 104704,
+    "above_HIGH": 84704,
+    "risk": "LOW"
+   },
+   "request_projection": 483296,
+   "complete_projection": 495296,
+   "fits_ceiling": true,
+   "fits": true,
+   "assumptions": [
+    {
+     "path": "claude/scripts/amc_host.py",
+     "forecast_growth_bytes": 30000,
+     "purpose": "original repair allowance; full current body retained"
+    },
+    {
+     "path": "docs/supporting/claude-reviewer-continuity/reviews/rc2-code-host-lap-2/inputs/check-results.txt",
+     "forecast_growth_bytes": 10000,
+     "purpose": "original refreshed-check allowance"
+    },
+    {
+     "path": "docs/supporting/claude-reviewer-continuity/reviews/rc2-code-host-lap-2/inputs/change-map.diff",
+     "forecast_growth_bytes": 30000,
+     "purpose": "original conservative change-map allowance"
+    },
+    {
+     "path": "docs/supporting/claude-reviewer-continuity/reviews/rc2-code-host-lap-2/inputs/transport-surface.txt",
+     "forecast_growth_bytes": 4640,
+     "forecast_surface_bytes": 20000,
+     "purpose": "unchanged 20000 selection gate; actual post-repair selector must still fit"
+    },
+    {
+     "path": "docs/supporting/claude-reviewer-continuity/reviews/rc2-code-host-lap-2/inputs/docs-surface.txt",
+     "forecast_growth_bytes": 14000,
+     "purpose": "original cross-part docs growth allowance"
+    },
+    {
+     "paths": [
+      "docs/supporting/claude-reviewer-continuity/reviews/rc2-code-host-lap-2/inputs/findings-lap-1.json",
+      "docs/supporting/claude-reviewer-continuity/reviews/rc2-code-host-lap-2/inputs/responses.md"
+     ],
+     "combined_bytes": 15000,
+     "real_findings_bytes": 0,
+     "purpose": "original combined cap; hypothetical responses/future host findings are forecast only"
+    }
+   ],
+   "qualification_evidence": {
+    "entry_gate_validated_at_source": true,
+    "source_revision": "ed7f37ce1cb18eee8bfab33b8a0461fa259a7db9",
+    "receipt": {
+     "path": "docs/supporting/claude-reviewer-continuity/rc2-native-qualification.json",
+     "sha256": "16d67f8d36cd4c4d9b06860c88165ff07a21f66596a0c579609f90a009bc73c5",
+     "bytes": 24973
+    },
+    "included_in_this_child_packet": true,
+    "ownership": "Complete receipt is in host/docs fixed inventories. Transport intentionally has no current qualification receipt input under unchanged selection.json; its mandatory source qualification gate was still validated.",
+    "included_bytes_verified_complete": true
+   },
+   "packet_sha256": "c695c79fc1b0f77554e032f69235e6995634414b1b87140a39bdb9d0ce85f25f"
+  },
+  "docs-L1-original-two-repair-envelope": {
+   "lap": "docs-L1-original-two-repair-envelope",
+   "S_plus_reserve": 405770,
+   "total": 409250,
+   "headroom": 190750,
+   "risk": "LOW",
+   "above_HIGH": 170750,
+   "maximal_chunks": 3,
+   "context": [
+    {
+     "bytes_per_token": 3.699,
+     "result": "fits",
+     "context_limited_chunks": 3,
+     "final_demand": 373869,
+     "window": 475000
+    },
+    {
+     "bytes_per_token": 3.0,
+     "result": "fits",
+     "context_limited_chunks": 3,
+     "final_demand": 398695,
+     "window": 475000
+    }
+   ],
+   "context_limited": {
+    "extra_chunks": 0,
+    "total": 409250,
+    "headroom": 190750,
+    "above_HIGH": 170750,
+    "risk": "LOW"
+   },
+   "request_projection": 397250,
+   "complete_projection": 409250,
+   "fits_ceiling": true,
+   "fits": true,
+   "assumptions": [
+    {
+     "path": "claude/reference/host-claude.md",
+     "forecast_growth_bytes": 60000,
+     "purpose": "original repair allowance; full current body retained"
+    },
+    {
+     "path": "docs/supporting/claude-reviewer-continuity/reviews/rc2-code-docs-lap-1/inputs/check-results.txt",
+     "forecast_growth_bytes": 10000,
+     "purpose": "original refreshed-check allowance"
+    },
+    {
+     "path": "docs/supporting/claude-reviewer-continuity/reviews/rc2-code-docs-lap-1/inputs/change-map.diff",
+     "forecast_growth_bytes": 30000,
+     "purpose": "original conservative change-map allowance"
+    }
+   ],
+   "qualification_evidence": {
+    "entry_gate_validated_at_source": true,
+    "source_revision": "ed7f37ce1cb18eee8bfab33b8a0461fa259a7db9",
+    "receipt": {
+     "path": "docs/supporting/claude-reviewer-continuity/rc2-native-qualification.json",
+     "sha256": "16d67f8d36cd4c4d9b06860c88165ff07a21f66596a0c579609f90a009bc73c5",
+     "bytes": 24973
+    },
+    "included_in_this_child_packet": true,
+    "ownership": "Complete receipt is in host/docs fixed inventories. Transport intentionally has no current qualification receipt input under unchanged selection.json; its mandatory source qualification gate was still validated.",
+    "included_bytes_verified_complete": true
+   },
+   "packet_sha256": "36c715b79f7d88b6b23e10665325afd90cb449f4c0589d6edf7b81b07a97539d"
+  }
+ },
+ "conditions": [
+  "All full current source/evidence bodies are retained. Forecast padding only, never a future dispatched packet.",
+  "Qualification was validated at the source revision for every forecast. The unchanged approved selection assigns the complete current receipt to host/docs; transport does not include it in its packet. No receipt input was dropped, replaced by an excerpt or added to the transport inventory.",
+  "Transport L2 carries the real 5803-byte findings extract and the full original combined 15000-byte history cap. The full-triage copy is only a conservative sizing illustration; actual responses may describe all IDs and cite the committed deferral hash without copying the triage.",
+  "Host transport selection uses its complete current selection plus the remaining room up to the unchanged 20000-byte gate. Actual repaired selection must resolve all roots and still satisfy that gate; no evidence may be cut.",
+  "Host L1 retains original 14000 docs-surface growth and 10000 refreshed checks. Docs final after this selected transport repair conservatively retains 30000 docs-body and 30000 change-map growth even though these fixes own only transport paths.",
+  "The original host L2 and docs two-repair envelopes are retained as sizing sensitivity, not new repair authority. After T2 is spent, a product change cannot stale it and silently use only H2; the original schedule stop/owner-decision boundary remains.",
+  "The current native receipt proves only the current source binding. Repair requires actual checks and N1-N7 requalification; the resulting complete actual packet must be regenerated, signed and measured before dispatch.",
+  "Existing byte/token ratios and context-chunk overhead remain estimates. No cap, reserve, allocation, admission, control or source binding is changed by this forecast."
+ ],
+ "scratch": "docs/supporting/codex-usage-feedback/dump/rc2-resumption-2026-11-15/review-preparation/repair-forecast",
+ "helper_sha256": "9d5f779091b311a6fac06acbb0cac6a111a8cadd08c7d54db02f2a87e46d4a6e",
+ "reproduce": "python3 -I -B docs/supporting/claude-reviewer-continuity/resumption-2026-11-15/review-preparation/forecast_repair.py --revision ed7f37ce1cb18eee8bfab33b8a0461fa259a7db9"
+}

@@ -1,0 +1,75 @@
+{
+  "verdict": "ready with edits",
+  "resolved": [
+    {
+      "finding": 1,
+      "status": "RESOLVED",
+      "evidence": "plan.md lines 23-25 withdraw review of unrelated edits, lines 41-42 keep approval-stage edits and RULE-16 changes on their gate-only paths, and line 84 leaves RULE-16 unchanged."
+    },
+    {
+      "finding": 2,
+      "status": "RESOLVED",
+      "evidence": "plan.md lines 39-40 and 46-49 keep the existing post-cap policy (blockers under existing choices, final minor fixes gated with no lap, unfixed minors need the recorded decision) and add no new stop."
+    },
+    {
+      "finding": 3,
+      "status": "RESOLVED",
+      "evidence": "plan.md lines 49-52 add no early-acceptance pathway, leave existing acceptances out of fix tasks and lap triggers while carrying their decisions forward, and line 94-95 adds the extra-lap-with-accepted-finding case."
+    },
+    {
+      "finding": 4,
+      "status": "RESOLVED",
+      "evidence": "plan.md lines 60-66 have a usage-gated, fresh, read-only writer with stray checks write the brief from the exact revision with line references, the orchestrator sees only that bounded report, the brief is recorded verbatim, and lines 73-74 apply the same to the walkthrough."
+    },
+    {
+      "finding": 5,
+      "status": "RESOLVED",
+      "evidence": "plan.md lines 74-76 show the walkthrough in chat before asking again and put it in the relayed question text in controller mode."
+    },
+    {
+      "finding": 6,
+      "status": "RESOLVED",
+      "evidence": "plan.md lines 77-80 stage the walkthrough decision record for the approval commit, the edit's gate commit, or the stopping checkpoint, consistent with stage-common.md lines 337-340."
+    },
+    {
+      "finding": 7,
+      "status": "RESOLVED",
+      "evidence": "plan.md lines 68-72 keep Approve first, keep Request changes and stage-specific choices within four options, and fall back to a free-text request instead of dropping a choice."
+    },
+    {
+      "finding": 8,
+      "status": "RESOLVED",
+      "evidence": "plan.md lines 45-46 send minor checker notes on their own through the final-fix path followed by review while budget remains, lines 46-49 cover the cap, and line 93 adds the validation case."
+    }
+  ],
+  "findings": [
+    {
+      "severity": "MINOR",
+      "file": "docs/supporting/codex-plugin/review-followup/plan.md",
+      "line": 41,
+      "problem": "\"Approval-stage user edits and RULE-16 changes keep their existing gate-only paths unless the owner requests another lap\" applies the owner-requested lap exception to RULE-16 changes as well. CHARTER lines 104-105 and stage-common.md line 355 say RULE-16 corrections and changes never start a Claude lap, so putting this text into RULE-12 would contradict RULE-16, which line 84 leaves unchanged.",
+      "fix": "Attach \"unless the owner requests another lap\" only to approval-stage user edits (stage-common.md lines 291-294), and state that RULE-16 corrections and changes never start a lap."
+    },
+    {
+      "severity": "MINOR",
+      "file": "docs/supporting/codex-plugin/review-followup/plan.md",
+      "line": 60,
+      "problem": "Step 4 has the brief written \"before document approval\" but does not limit this to approvals that ask the user. No-stop approvals (stage-common.md lines 288-290, which includes every plan and brief-set approval under a one-shot grant) ask no question, so a usage-gated writer would run, and could hit a usage stop, for a brief nobody sees.",
+      "fix": "Write the brief only when an approval question is about to be asked (the spec, a configured stop, or the spec-change RULE-16 question at stage-common.md lines 371-373), and state that no brief is written for an `approved after review` approval."
+    },
+    {
+      "severity": "MINOR",
+      "file": "docs/supporting/codex-plugin/review-followup/plan.md",
+      "line": 62,
+      "problem": "The brief must cover lap count, review coverage, accepted limitations, and current readiness kept separate from Claude's historical verdict. Those facts are in lap files and gate records under docs/supporting/, which writers do not read by default (stage-common.md lines 72-73, RULE-23), and the plan does not say how the writer gets them. A writer that infers coverage could tell the user that a checker-only final fix was reviewed by Claude.",
+      "fix": "State that the orchestrator hands the brief writer the review facts it already collects for Approval (stage-common.md lines 279-285: last verdict, laps used and remaining, the outcome section, open notes, mitigations) by path and line range, or that it puts those facts in the question itself next to the document-derived brief."
+    },
+    {
+      "severity": "MINOR",
+      "file": "docs/supporting/codex-plugin/review-followup/plan.md",
+      "line": 53,
+      "problem": "Step 3 adds a new section, listing finding IDs, to lap files while line 83 freezes the runtime scripts, and it does not say whether the section is appended after each fix or only after the final lap. If it is appended after each fix, lap k+1 runs `<check> review --previous` (stage-common.md lines 225-226) on a file with extra finding-ID lines after `## Open findings`; nothing in the validation confirms that the frozen parser ignores them.",
+      "fix": "State when the outcome section is appended, and add a validation run of `<check> review --previous` on a lap file that carries both the outcome section and a `## User decision` section."
+    }
+  ]
+}

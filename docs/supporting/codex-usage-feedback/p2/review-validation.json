@@ -1,0 +1,50 @@
+{
+  "status": "ready",
+  "reviewed_source": "c40935f58a3d054edbff2157d96e9671a77f11be",
+  "subject": "R0",
+  "completed_laps": 9,
+  "authorized_limit": 11,
+  "added_laps_used": 1,
+  "added_laps_remaining": 2,
+  "followup_due": false,
+  "open_findings": [],
+  "reviewer": {
+    "provider": "codex",
+    "model": "gpt-6.1-sol",
+    "effort": "xhigh",
+    "session_id": "01a1d363-3e1e-7533-a424-5d5917718ba4"
+  },
+  "native": {
+    "provider": "codex",
+    "model": "gpt-6.1-sol",
+    "effort": "xhigh",
+    "session_id": "01a1d363-3e1e-7533-a424-5d5917718ba4",
+    "native_cli": "amc/0.167.2",
+    "fresh_thread": true,
+    "sandbox": {
+      "type": "readOnly",
+      "networkAccess": false
+    },
+    "effective_controls_verified": true,
+    "mcp_tools_empty": true,
+    "context_window": 475000,
+    "final_native_context_tokens": 71913,
+    "aggregate_visible_bytes": 228298,
+    "observed_tool_items": []
+  },
+  "proposal_sha256": "648bbf0a20968eecf33f539dbd42842998bf6fda3c9971f3adb71c01e0bd177b",
+  "contract_before_sha256": "9acaf2a3cbf57c5507374f5aca01012c87588c8ac9c91522f29869ba87573d9a",
+  "contract_after_sha256": "b3e0527c839577f443b11c7ee2e122e23e1811b683476a7a839f458b4f74ec77",
+  "proposed_patch_sha256": "eed9ff47bf704c3e300df6eb1bdcac6c022ef35c28cdd7325af35d6540814d93",
+  "evidence": {
+    "p2/review-allowance-question.json": "2b0dcfdf7e5328f7c5a5265052217e92e62b9b5c5ba0381542bc5098c6bf8ddd",
+    "p2/dispatch-validation.json": "81f301a042a242add99438c7ff841efbb4b9e0510e408055b80f66872b8846c7",
+    "reviews/r0-lap-9/reply.json": "e16cf6f9f4ce25071df87d47c3d4ad1d995df253bf2fd44454a462d75822b0b1",
+    "reviews/r0-lap-9/metadata.json": "bd839ed4dd1671440011c5fba8e3c49659758c89b0b332be4720044ef861bbab",
+    "reviews/r0-lap-9/review.md": "2e33b1384b061ecccd57ba706f953e41cf8da4019e119269caaefb1a282e6742",
+    "reviews/r0-ledger.json": "48b3db95c66237ab186dcccf7c0b7b15f20b66652114e489e14f65be7b8bf1cf"
+  },
+  "product_changes": false,
+  "contract_applied": false,
+  "owner_approved_amendment": false
+}

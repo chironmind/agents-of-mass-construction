@@ -1,0 +1,149 @@
+{
+  "meaning": "Exact ledger hashes/counts; raw histories unchanged. Effective readiness is in supplied closeouts/triages; no unused allowance transfers.",
+  "ledgers": [
+    {
+      "path": "docs/supporting/codex-usage-feedback/reviews/r0-ledger.json",
+      "bytes": 9872,
+      "sha256": "4515b52c9183322e00532b94344d8d9ae74b92b50f3535353320804e38e078aa",
+      "subject": "r0",
+      "limit": 11,
+      "completed": 11,
+      "latest_verdict": "ready"
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/reviews/r1-ledger.json",
+      "bytes": 3421,
+      "sha256": "407b81f99f4a1db61c144f01e70a82d87ea91276ade16bda8a5497ed3c864f2e",
+      "subject": "r1",
+      "limit": 5,
+      "completed": 4,
+      "latest_verdict": "ready"
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/reviews/r2-a-ledger.json",
+      "bytes": 2608,
+      "sha256": "e7826ce99c8dfb7f32b7bf280d6192b6afdd0c12f098f633d79c3ac1264fbc25",
+      "subject": "r2-a",
+      "limit": 3,
+      "completed": 3,
+      "latest_verdict": "ready"
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/reviews/r2-b-ledger.json",
+      "bytes": 2622,
+      "sha256": "c01e07b50473995b3c6bf9c93f8b53d9674626b8b4d4788c030ba11c2b6a6328",
+      "subject": "r2-b",
+      "limit": 3,
+      "completed": 3,
+      "latest_verdict": "ready with edits"
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/reviews/r2-i-ledger.json",
+      "bytes": 2625,
+      "sha256": "93a4544f7910b52411f9f4b2799a032c860354542fe45763bbd2e976406305ba",
+      "subject": "r2-i",
+      "limit": 3,
+      "completed": 3,
+      "latest_verdict": "ready"
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/reviews/r3-ledger.json",
+      "bytes": 1741,
+      "sha256": "7451e4bc37a19d21bcf6e1128e62c6e01a383ee2856e7b811777430604453c17",
+      "subject": "r3",
+      "limit": 5,
+      "completed": 2,
+      "latest_verdict": "ready"
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/reviews/r4-ledger.json",
+      "bytes": 1741,
+      "sha256": "0c7ea348abf59018a26e1e06993817db706d56b9b6cd8e1a3a2d29712acb85cb",
+      "subject": "r4",
+      "limit": 5,
+      "completed": 2,
+      "latest_verdict": "ready"
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/reviews/r6-ledger.json",
+      "bytes": 1741,
+      "sha256": "699459845460afb9ad4388cbb0d42ec82f3faddc963ffd5cb3b1cdf3d5604432",
+      "subject": "r6",
+      "limit": 5,
+      "completed": 2,
+      "latest_verdict": "ready"
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/reviews/rc-code-ledger.json",
+      "bytes": 2650,
+      "sha256": "41651098247ebfba9aa8143d0d15f1b2207ed6ffaa73ec7e8bb0c8d7c10c88ff",
+      "subject": "rc-code",
+      "limit": 5,
+      "completed": 3,
+      "latest_verdict": "ready"
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/reviews/rc-plan-ledger.json",
+      "bytes": 3521,
+      "sha256": "0ea800eabaf65cc6f3396f4cb00b147381b00eb97b6e4b8d8d6123884ee0529c",
+      "subject": "rc-plan",
+      "limit": 5,
+      "completed": 4,
+      "latest_verdict": "ready"
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/reviews/rf-code-ledger.json",
+      "bytes": 2647,
+      "sha256": "0a1de198bba2260c1af57826a61ff0820cca7b9f7c140b391ffa54c878348133",
+      "subject": "rf-code",
+      "limit": 5,
+      "completed": 3,
+      "latest_verdict": "ready"
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/reviews/rf-plan-ledger.json",
+      "bytes": 1784,
+      "sha256": "23777d85dd59404b0a661fff6b182016497782488df8cb4233eab029196a5eb5",
+      "subject": "rf-plan",
+      "limit": 5,
+      "completed": 2,
+      "latest_verdict": "ready"
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/reviews/ri/claude-ledger.json",
+      "bytes": 932,
+      "sha256": "83bdf636f66c63dd0998d88d715a66098d3a5710fc9c1576e48b126336008694",
+      "subject": "ri/claude",
+      "limit": 5,
+      "completed": 1,
+      "latest_verdict": "ready"
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/reviews/ri/codex-ledger.json",
+      "bytes": 930,
+      "sha256": "2c74a301cd2144f6ae48f76d770589895d1da4b796e5606c97aaab6d5bba4324",
+      "subject": "ri/codex",
+      "limit": 5,
+      "completed": 1,
+      "latest_verdict": "not ready"
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/reviews/rc-integration/claude-ledger.json",
+      "bytes": 995,
+      "sha256": "46dd56dbd9808d373faa300a6d7798cd128072458e3e154b760db93e8798b044",
+      "subject": "rc-integration/claude",
+      "limit": 5,
+      "completed": 1,
+      "latest_verdict": "not ready"
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/reviews/rc-integration/codex-ledger.json",
+      "bytes": 1903,
+      "sha256": "7a128381475f4f7280fead1aed905c5682b54fb2aadfd718aca7bec464ae5139",
+      "subject": "rc-integration/codex",
+      "limit": 5,
+      "completed": 2,
+      "latest_verdict": "ready"
+    }
+  ]
+}

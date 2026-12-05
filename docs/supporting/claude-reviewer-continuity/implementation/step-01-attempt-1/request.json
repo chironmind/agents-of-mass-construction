@@ -1,0 +1,21 @@
+{
+  "state": "prepared",
+  "role": "Claude implementer",
+  "stage": "RC2 steps0-1",
+  "session_id": "d0561473-2485-4bfb-95ff-0dcfec93a8fa",
+  "source_revision": "a7ad2ceaca402233c8169dac0ff4a463eaf4d87a",
+  "plan_sha256": "cb678794ccc8cefe92b6cb60c42cf19f66e3f4af62426330f476fc440d97f758",
+  "approval_sha256": "45bae0559c30fb9820e7734e9f79fae3dd1e1c13f9e4d8d11561f698cbbe68f0",
+  "prompt_sha256": "ec5ba5cdd64855ec4d45e7ff031d20f2accc5da026d2f6a1b74766e4ff090e0e",
+  "allowed_new_outputs": [
+    "docs/supporting/claude-reviewer-continuity/rc2-entry-validation.json",
+    "docs/supporting/claude-reviewer-continuity/rc2-protocol-observation.json",
+    "docs/supporting/claude-reviewer-continuity/probes/"
+  ],
+  "foreign_notes": {
+    "docs/supporting/claude-usage-feedback/changes.md": "9131f2b004accd90de3e9e893d28be02bdafe23d3e6c5f9785761dcc2d0c83d7",
+    "docs/supporting/claude-usage-feedback/interview.md": "ddcbb66ba40be33e867c46f4ab25f2ddd30de2cfa5d79005ec47c288518aca34"
+  },
+  "private_evidence": "docs/supporting/codex-usage-feedback/dump/rc2-implementation/step-01-attempt-1",
+  "limits": "No product edits; stop after protocol observation for signed checkpoint and sizing forecast."
+}

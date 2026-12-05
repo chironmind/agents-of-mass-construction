@@ -1,0 +1,32 @@
+{
+  "provider": "codex",
+  "model": "gpt-6.1-sol",
+  "effort": "xhigh",
+  "session_id": "01a1d2b3-4850-7e80-b42a-54801b80762e",
+  "native_cli": "amc/0.167.2",
+  "prompt_sha256": "ff0f5d6fca81f0b5714fdf10c01e4210f8ddf9cd8031748d5aee73f1293b413a",
+  "complete_packet_sha256": "210ea23412bb59148823502063c316441af7a3cc6ab39a070e6d058b4b87a512",
+  "visible_bytes": 1986,
+  "context_window": 475000,
+  "native_tokens": {
+    "totalTokens": 9679,
+    "inputTokens": 9575,
+    "cachedInputTokens": 0,
+    "cacheWriteInputTokens": 0,
+    "outputTokens": 104,
+    "reasoningOutputTokens": 36
+  },
+  "inputs": [],
+  "revisions": {
+    "head": "be77638fcd58e895a206cf6ec41b71026d594314"
+  },
+  "review_relationship": "same-vendor independent fresh session",
+  "authority": {
+    "path": "docs/supporting/codex-usage-feedback/reviewer-fallback/bridge-question.md",
+    "sha256": "9b9b32014b1be1e87a4ff1efec2640c997a14b1a127998823707b465e26ce6dc"
+  },
+  "usage_admission": "ok",
+  "source_edits": false,
+  "observed_tool_items": [],
+  "admission_method": "conservative UTF-8 bytes plus explicit reserves; not exact tokenization"
+}

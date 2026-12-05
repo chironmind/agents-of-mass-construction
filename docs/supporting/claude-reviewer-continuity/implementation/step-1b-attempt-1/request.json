@@ -1,0 +1,29 @@
+{
+  "state": "prepared-no-native-call",
+  "stage": "RC2 step1b O2 only",
+  "session_id": "b108ee5e-63b0-4500-b4d4-f394eb19eb39",
+  "model": "claude-opus-5-5",
+  "effort": "xhigh",
+  "prompt_sha256": "74560c59a6b746496e1fc2b36471195fa97f1ca5c0c86d250fcc7b6dc3f6ea2d",
+  "plan_path": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/lap-7/candidate.md",
+  "plan_sha256": "b6ee785a30eded42e19deea71cc4096d6a8a89ddc37e005c05e70a71cebb737d",
+  "adoption_sha256": "80f9032d0dbd5e16ff0a781ea8c7235b5fc1a2a7b363c80609283681b22d8a0a",
+  "review_gate_sha256": "1b1554d06e6df8438ea343a70ff22571b416cd80f92302ec78a6d51b4bc5e55e",
+  "observer_before_sha256": "b504d8598dfe491d56ff320fb0d50ac8ad2d219d758681c5b3d243beaf1250b4",
+  "private_evidence": "docs/supporting/codex-usage-feedback/dump/rc2-implementation/step-1b-attempt-1",
+  "foreign_notes": {
+    "docs/supporting/claude-usage-feedback/changes.md": "9131f2b004accd90de3e9e893d28be02bdafe23d3e6c5f9785761dcc2d0c83d7",
+    "docs/supporting/claude-usage-feedback/interview.md": "ddcbb66ba40be33e867c46f4ab25f2ddd30de2cfa5d79005ec47c288518aca34"
+  },
+  "one_native_codex_thread": true,
+  "product_edits_allowed": false,
+  "context_estimate": {
+    "fresh_session": true,
+    "prompt_bytes": 5349,
+    "full_named_source_bytes": 388401,
+    "additional_read_allowance": 60000,
+    "output_and_safety_reserve": 192000,
+    "total_conservative": 645750,
+    "limit": 1000000
+  }
+}

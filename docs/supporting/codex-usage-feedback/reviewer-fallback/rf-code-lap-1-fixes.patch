@@ -1,0 +1,509 @@
+diff --git a/codex/reference/host-codex.md b/codex/reference/host-codex.md
+index 2467a2d8..a8de7385 100644
+--- a/codex/reference/host-codex.md
++++ b/codex/reference/host-codex.md
+@@ -165,7 +165,9 @@ as base for the fix diff, plus the carried findings. Supply needed full files ex
+ Both reviewers receive explicit evidence without tools to discover omitted context.
+ Oversized/missing inputs stop, never truncate. Use the same canonical subject from the common
+ procedure across providers. Its lap/metadata pairs form one ledger; the next lap must follow
+-them in order and fit `review_laps`. A completed result awaiting recording blocks redispatch.
++them in order and fit `review_laps` plus subject-specific owner-authorized extra laps.
++A completed result awaiting recording blocks redispatch. Qualification attempts link to
++their parent and pending subject before starting; inspect their processes on retry too.
+ 
+ The helper launches `claude -p` in an empty persistent directory outside every Git repository
+ under `~/.local/share/amc/reviewer-cwd/`, with `--safe-mode`
+@@ -179,8 +181,21 @@ reviewer/model/effort/session, base/head and bundle hash into the lap automatica
+ also writes the committed metadata sibling with labelled relative inputs and content hashes.
+ New routed laps also retain the policy/configuration hashes, actual selection reason, usage
+ snapshot, native binding, subject/lap and known author/orchestrator session exclusions.
+-Historical Claude metadata remains readable. The immutable review record is hash-bound;
+-normal appended Outcome or User decision sections remain permitted.
++Historical Claude metadata remains readable. New records bind instructions, the complete
++submitted packet and structured reply to their saved native attempt before rendering.
++The immutable review record is hash-bound and tied to its canonical subject/lap path;
++normal appended Outcome or User decision sections remain permitted. Appendices cannot
++redefine review sections, and carried findings come from the immutable review bytes.
++
++When the owner explicitly grants one more lap under RULE-12, append the question and
++answer verbatim under `## User decision` on the preceding lap, then save
++`extra-lap-N.json` beside it. Its exact fields are `subject`, integer `lap` N,
++`approved: true`, verbatim `question` and `answer`, and `decision_bytes` plus
++`decision_sha256` binding that preceding lap's complete bytes at the time of consent.
++This receipt records an actual decision; never generate consent from elapsed time or
++the default option. Admission validates the receipt and its matching decision text;
++metadata carries its hash. Each sequential receipt extends only that subject by one
++lap, preserving all completed laps across vendors. Commit it with the decision record.
+ 
+ The Codex route starts an unforked read-only native session in the same empty external
+ directory layout. It disables shell, apps/plugins, memories, hooks, web, image/browser,
+diff --git a/codex/scripts/amc_review.py b/codex/scripts/amc_review.py
+index 4b28049d..8f7946ce 100644
+--- a/codex/scripts/amc_review.py
++++ b/codex/scripts/amc_review.py
+@@ -131,6 +131,50 @@ def validate_bundle_meta(meta, core):
+             raise core.CheckError('Claude lap input needs labelled relative path and content hash')
+ 
+ 
++def bind_submission(execution, reply, full):
++    """Bind the adapter's exact instructions, full packet and validated structured reply."""
++    binding = {'attempt_id': execution.id,
++               'instructions_sha256': hashlib.sha256((execution.path/'instructions.md').read_bytes()).hexdigest(),
++               'packet_sha256': hashlib.sha256(full.encode()).hexdigest(),
++               'reply_sha256': review_policy.policy_hash(reply)}
++    execution.update(execution.data['state'], submission=binding)
++    return binding
++
++
++def verify_submission(args, meta, core):
++    directory = Path(meta.get('attempt_dir', ''))
++    ancestor = Path(args.out).resolve().parent
++    while not ancestor.exists(): ancestor = ancestor.parent
++    home = owner(ancestor)
++    if not directory.is_absolute() or not directory.is_relative_to(home/'docs/supporting/temp/amc'):
++        raise core.CheckError('Review submission lacks its project-native attempt')
++    inside(home, directory.relative_to(home))
++    manifest = json.loads((directory/'manifest.json').read_text())
++    binding = meta.get('submission')
++    saved = json.loads((directory/'reply.meta.json').read_text())
++    reply = json.loads(Path(args.reply).read_text())
++    if (meta != saved or manifest.get('state') != 'validated' or binding != manifest.get('submission')
++            or not isinstance(binding, dict) or binding.get('attempt_id') != manifest['id']
++            or any(manifest.get(k) != meta[k] for k in ('session_id','model'))
++            or binding.get('packet_sha256') != hashlib.sha256(Path(args.prompt).read_bytes()).hexdigest()
++            or binding['packet_sha256'] != hashlib.sha256((directory/'prompt.txt').read_bytes()).hexdigest()
++            or binding.get('instructions_sha256') != hashlib.sha256((directory/'instructions.md').read_bytes()).hexdigest()
++            or binding.get('reply_sha256') != review_policy.policy_hash(reply)
++            or reply != json.loads((directory/'reply.json').read_text())):
++        raise core.CheckError('Submitted prompt/reply differs from its validated native attempt')
++    if meta['provider'] == 'claude':
++        native_reply, native_meta = extract((directory/'review.stdout.jsonl').read_text(), meta['model'])
++        if native_meta['session_id'] != meta['session_id']:
++            raise core.CheckError('Native reply session differs from recorded session')
++    else:
++        turns = manifest.get('native_turns') or []
++        if not turns or turns[-1].get('label') != 'final-review' or manifest.get('native') != meta['native']:
++            raise core.CheckError('Native final review evidence is missing')
++        native_reply = json.loads(turns[-1]['reply'])
++    if reply != native_reply:
++        raise core.CheckError('Submitted verdict differs from native reply')
++
++
+ def record_lap(args, core):
+     """The common CLI override: refuse bypass and retain a complete lap/metadata pair."""
+     out = Path(args.out)
+@@ -140,6 +184,10 @@ def record_lap(args, core):
+     try:
+         meta = json.loads(Path(args.meta).read_text())
+         validate_bundle_meta(meta, core)
++        if meta.get('selection'):
++            verify_submission(args, meta, core)
++        if args.previous:
++            verify_lap(args.previous, core)
+         if args.reviewed and args.reviewed != (meta.get('revisions') or {}).get('head'):
+             raise core.CheckError('--reviewed differs from actual reviewed head')
+         # Execution locations are private; the committed lap names stable relative inputs.
+@@ -179,12 +227,14 @@ def verify_lap(path, core):
+         expected.update({'reviewed_' + k:v for k,v in (meta.get('revisions') or {}).items()})
+         if any(fields.get(k) != v for k, v in expected.items()):
+             raise core.CheckError('Lap and metadata do not match')
++        if path.name != f"lap-{fields.get('lap')}.md" or not str(fields.get('lap','')).isdigit():
++            raise core.CheckError('Lap filename and frontmatter do not match')
++        if 'review_scope' in meta:
++            core.validate_review_scope(meta, path, int(fields['lap']))
++            if fields.get('review_subject') != meta['review_scope']['subject']:
++                raise core.CheckError('Review subject differs from its canonical ledger')
+         if meta.get('selection'):
+-            data=path.read_bytes(); length=meta.get('record_bytes')
+-            if (type(length) is not int or length<1 or length>len(data)
+-                    or meta.get('record_sha256') != hashlib.sha256(data[:length]).hexdigest()
+-                    or (data[length:] and not data[length:].startswith((b'\n## Outcome\n',b'\n## User decision\n')))):
+-                raise core.CheckError('Completed review record changed after validation')
++            core.immutable_review_text(path)
+     except (OSError, ValueError) as error:
+         raise core.CheckError('Incomplete lap metadata pair: ' + str(error)) from error
+ 
+@@ -374,6 +424,7 @@ def review(root, prompt, paths, model, effort, base=None, head='HEAD', timeout=9
+             if review_scope: metadata['review_scope'] = review_scope
+             from amc_core import validate_meta
+             validate_meta(metadata)
++            metadata['submission'] = bind_submission(execution, reply, full)
+         atomic_json(execution.path / 'reply.json', reply)
+         atomic_json(execution.path / 'reply.meta.json', metadata)
+         execution.update('validated', session_id=metadata['session_id'], model=metadata['model'], verdict=reply['verdict'])
+@@ -410,14 +461,21 @@ def subject_scope(root, subject, lap=None):
+     for n,path in enumerate(ordered,1):
+         if path.name != f'lap-{n}.md': raise ValueError('Shared review ledger has a missing or malformed lap')
+         verify_lap(path,check)
+-    expected = len(ordered)+1; limit = load_settings(root)['review_laps']
++    expected = len(ordered)+1
++    limit, authorizations = check.review_limit(folder, load_settings(root)['review_laps'])
+     if (lap is not None and lap != expected) or expected>limit:
+         raise ValueError('Requested lap does not follow the shared vendor ledger within its limit')
+     # Do not issue another model call while a validated result awaits canonical recording.
+-    for path in (home/'docs/supporting/temp/amc').glob('review-*/manifest.json'):
+-        data=json.loads(path.read_text()); scope=data.get('review_scope') or {}
++    manifests = {p.parent.name: (p, json.loads(p.read_text()))
++                 for p in (home/'docs/supporting/temp/amc').glob('review-*/manifest.json')}
++    for path, data in manifests.values():
++        scope=data.get('review_scope') or {}
+         if scope.get('subject')!=subject or scope.get('lap')!=expected: continue
+-        if data['state']=='validated' or (path.parent/'reply.json').exists():
++        child = data.get('qualification_attempt')
++        if child and (child not in manifests or manifests[child][1].get('parent_attempt') != data['id']
++                      or manifests[child][1].get('review_scope') != scope):
++            raise ValueError('Pending review qualification linkage is incomplete; inspect saved evidence')
++        if data.get('kind') == 'review' and (data['state']=='validated' or (path.parent/'reply.json').exists()):
+             raise ValueError('A completed review awaits recording; preserve/import it before retrying')
+         if data['state'] in ('prepared','started'):
+             for pid in [data.get('pid'),data.get('native_process_pid')]+[step.get('pid') for step in data.get('steps',[])]:
+@@ -425,13 +483,15 @@ def subject_scope(root, subject, lap=None):
+                 try: os.kill(pid,0)
+                 except ProcessLookupError: continue
+                 raise ValueError('A review attempt may still be running; inspect its saved evidence')
+-    return {'subject':subject,'lap':expected,'limit':limit}
++    scope = {'subject':subject,'lap':expected,'limit':limit}
++    if authorizations: scope['authorizations'] = authorizations
++    return scope
+ 
+ 
+ def forbidden_review_sessions(root):
+     from amc_usage import read_ledger
+     result={sid for sid,row in read_ledger(root)['sessions'].items()
+-            if row.get('role') in ('orchestrator','writer','checker','builder','scout')}
++            if row.get('role') in ('orchestrator','writer','design_writer','checker','builder','scout')}
+     result.update(x for x in (os.environ.get('CODEX_THREAD_ID'),os.environ.get('CODEX_SESSION_ID')) if x)
+     return sorted(result)
+ 
+@@ -500,7 +560,7 @@ def _review_selected(root, prompt, paths, model=None, effort=None, base=None, he
+     binding=config['reviewer_fallback']
+     try:
+         from amc_review_codex import profile_for, qualify, run
+-        profile=profile_for(root,**binding) or qualify(root,**binding,forbidden=forbidden,timeout=timeout)
++        profile=profile_for(root,**binding) or qualify(root,**binding,forbidden=forbidden,timeout=timeout,parent=execution)
+         reply,native=run(root,full,json.loads((COMMON_ROOT/'schemas/review.schema.json').read_text()),
+             execution,**binding,forbidden=forbidden,timeout=timeout,profile=profile)
+         meta={**{k:native[k] for k in ('provider','model','effort','session_id')},
+@@ -513,6 +573,7 @@ def _review_selected(root, prompt, paths, model=None, effort=None, base=None, he
+               'attempt_dir':str(execution.path),'execution_record':str(execution.record)}
+         if scope: meta['review_scope']=scope
+         validate_meta(meta)
++        meta['submission'] = bind_submission(execution, reply, full)
+         atomic_json(execution.path/'reply.json',reply);atomic_json(execution.path/'reply.meta.json',meta)
+         execution.update('validated',session_id=meta['session_id'],model=meta['model'],verdict=reply['verdict'])
+         return reply,meta,full
+diff --git a/codex/scripts/amc_review_codex.py b/codex/scripts/amc_review_codex.py
+index c1b6af52..293d05b2 100644
+--- a/codex/scripts/amc_review_codex.py
++++ b/codex/scripts/amc_review_codex.py
+@@ -1,10 +1,12 @@
+ #!/usr/bin/env python3
+ """Fresh native Codex reviewer with complete staged evidence (RULE-3, RULE-12, RULE-32)."""
+ import os
++import sys
++import time
+ from pathlib import Path
+ from amc_core import load_settings, validate_reply
+ from amc_evidence import Execution, owner, private_text
+-from amc_rpc import AppServer
++from amc_rpc import AppServer, ProtocolError
+ from amc_state import atomic_json
+ from amc_usage import budget, codex_limits, codex_tokens, register
+ 
+@@ -195,12 +197,23 @@ def run(root, prompt, schema, execution, model, effort, forbidden, timeout, prof
+             wire = encoded(text, output_schema); wire_total += len(wire)
+             if wire_total > MAX_PACKET_BYTES:
+                 raise ValueError('Aggregate Codex review packet exceeds profile; retain all evidence')
+-            codex_limits(root, server.call('account/rateLimits/read', {}))
++            usage_read = {'verified': True, 'checked_at': time.time()}
++            try:
++                reading = server.call('account/rateLimits/read', {})
++            except (ProtocolError, TimeoutError, OSError) as error:
++                usage_read.update(verified=False, exception_type=type(error).__name__)
++            else:
++                codex_limits(root, reading)
+             usage = budget(root, 'codex', 1, load_settings(root)['usage'])
++            execution.data.setdefault('usage_reads', []).append({**usage_read, 'admission': usage})
++            execution.update('started')
+             if usage.startswith('stop:'): raise ValueError('Native Codex usage gate: '+usage)
++            if usage.startswith('unknown '):
++                print('AMC review usage warning: '+usage, file=sys.stderr)
+             number = len(execution.data['native_turns'])+1
+             private_text(execution.path/f'codex.turn-{number}.json', wire.decode())
+-            entry = {'label':label,'admission':check,'usage_admission':usage,'wire_sha256':digest(wire)}
++            entry = {'label':label,'admission':check,'usage_admission':usage,
++                     'usage_read':usage_read,'wire_sha256':digest(wire)}
+             execution.data['native_turns'].append(entry); execution.update('started')
+             messages.clear()
+             returned = server.call('turn/start', {'threadId':thread['id'],
+@@ -233,8 +246,12 @@ def run(root, prompt, schema, execution, model, effort, forbidden, timeout, prof
+         return reply,native
+ 
+ 
+-def qualify(root, model, effort, forbidden, timeout=900):
++def qualify(root, model, effort, forbidden, timeout=900, parent=None):
+     execution=Execution(root,'review-probe','codex-qualification')
++    if parent is not None:
++        # Both directions and scope are durable before a native process can start.
++        execution.update('prepared', parent_attempt=parent.id, review_scope=parent.data.get('review_scope'))
++        parent.update(parent.data['state'], qualification_attempt=execution.id)
+     prompt=('Synthetic qualification only, not a project review. Requirement: both fixture functions add a+b. '
+             'FILE first.py\n1: def add(a,b):\n2:     return a-b\n' +
+             'Synthetic unrelated context with Unicode 漢字🙂 and escaped quotes.\n'*6 +
+diff --git a/codex/tests/test_review_policy.py b/codex/tests/test_review_policy.py
+index c9530223..ba7b580c 100644
+--- a/codex/tests/test_review_policy.py
++++ b/codex/tests/test_review_policy.py
+@@ -1,5 +1,6 @@
+ """Provider selection, complete native transport and one cross-provider review ledger."""
+ import copy
++import hashlib
+ import json
+ import os
+ from pathlib import Path
+@@ -53,6 +54,7 @@ class FakeServer:
+     reused=False
+     bad_context=False
+     tool=False
++    usage_error=False
+     final=READY
+     instances=[]
+     def __init__(self,cwd,event_handler,**kwargs):
+@@ -73,7 +75,9 @@ class FakeServer:
+         if name=='thread/start':return {'model':'gpt-6.1-sol','reasoningEffort':'xhigh','modelProvider':'openai',
+             'approvalPolicy':'never','sandbox':{'type':'readOnly','networkAccess':False},'thread':{'id':self.sid,'turns':[]}}
+         if name=='mcpServerStatus/list':return {'data':[]}
+-        if name=='account/rateLimits/read':return {'rateLimits':{}}
++        if name=='account/rateLimits/read':
++            if self.usage_error: raise native.ProtocolError('Synthetic account read unavailable')
++            return {'rateLimits':{}}
+         if name=='turn/start':
+             ident=str(len(self.turns)+1);self.turns[ident]=args;self.texts.append(args['input'][0]['text'])
+             return {'turn':{'id':ident}}
+@@ -94,11 +98,11 @@ class NativeBoundary(Repo):
+         super().setUp();manage.initialize(self.root)
+         self.profile={'native_cli':'amc/0.167.2'}
+         self.schema=json.loads((Path(__file__).parents[2]/'common/schemas/review.schema.json').read_text())
+-    def run_native(self,prompt,forbidden=()):
++    def run_native(self,prompt,forbidden=(),gate='ok'):
+         execution=Execution(self.root,'review','synthetic')
+         directory=self.root.parent/'synthetic-native-cwd';directory.mkdir(exist_ok=True)
+         # Fake transport does not inspect files; keep the real directory guard separately covered.
+-        with patch.object(native,'AppServer',FakeServer),patch.object(native,'budget',return_value='ok'),\
++        with patch.object(native,'AppServer',FakeServer),patch.object(native,'budget',return_value=gate),\
+              patch.object(review,'reviewer_cwd',return_value=(directory,{'TMPDIR':str(directory)})):
+             return native.run(self.root,prompt,self.schema,execution,'gpt-6.1-sol','xhigh',forbidden,10,profile=self.profile)
+     def test_large_complete_evidence_uses_one_fresh_session_and_one_verdict(self):
+@@ -125,6 +129,15 @@ class NativeBoundary(Repo):
+         with patch.object(native,'source_binding',return_value={'changed':'source'}):
+             self.assertIsNone(native.profile_for(self.root,'gpt-6.1-sol','xhigh'))
+ 
++    def test_account_read_failure_obeys_unknown_policy_and_preserves_known_stop(self):
++        with patch.object(FakeServer,'usage_error',True):
++            reply,_=self.run_native('evidence',gate='unknown codex_10080')
++            self.assertEqual(reply,READY)
++            with self.assertRaisesRegex(ValueError,'usage gate'):
++                self.run_native('evidence',gate='stop: recorded quota')
++        manifests=[json.loads(p.read_text()) for p in (self.root/'docs/supporting/temp/amc').glob('review-*/manifest.json')]
++        self.assertTrue(all(m['usage_reads'][0]['verified'] is False for m in manifests))
++
+ 
+ class RoutedReview(Repo):
+     def setUp(self):
+@@ -168,6 +181,74 @@ class RoutedReview(Repo):
+         for key,value in [('provider','claude'),('model','unrequested'),('forbidden_sessions',[meta['session_id']])]:
+             forged=copy.deepcopy(meta);forged[key]=value
+             with self.assertRaises(check.CheckError):review.validate_bundle_meta(forged,check)
++
++    def test_record_rejects_changed_prompt_or_reply_for_both_routes(self):
++        from test_evidence import FAKE
++        fake=self.root/'fake-claude';fake.write_text(FAKE);fake.chmod(0o700)
++        def fake_cwd(run):
++            directory=run.path/'empty';directory.mkdir();return directory,os.environ.copy()
++        with patch.object(usage,'budget',return_value='ok'),patch.object(review,'reviewer_cwd',fake_cwd):
++            preferred=review.review_selected(self.root,'Review',['README.md'],executable=str(fake),subject='spec')
++        fallback=self.fallback(subject='alternative')
++        for reply,meta,prompt in (preferred,fallback):
++            with self.assertRaisesRegex(check.CheckError,'Submitted prompt/reply'):
++                self.save_lap(reply,meta,prompt+'Unreviewed instructions',1)
++            changed={**reply,'verdict':'not ready'}
++            with self.assertRaisesRegex(check.CheckError,'Submitted prompt/reply'):
++                self.save_lap(changed,meta,prompt,1)
++
++    def test_copied_lap_and_injected_findings_cannot_advance_ledger(self):
++        reply,meta,prompt=self.fallback()
++        out=self.save_lap(reply,meta,prompt,1)
++        other=out.parent.parent/'plan'/out.name;other.parent.mkdir()
++        other.write_bytes(out.read_bytes());other.with_suffix('.meta.json').write_bytes(out.with_suffix('.meta.json').read_bytes())
++        with self.assertRaises(check.CheckError):review.subject_scope(self.root,'plan')
++        copylap=out.with_name('lap-2.md');copylap.write_bytes(out.read_bytes())
++        copylap.with_suffix('.meta.json').write_bytes(out.with_suffix('.meta.json').read_bytes())
++        with self.assertRaisesRegex(check.CheckError,'filename'):review.verify_lap(copylap,check)
++        original=out.read_text()
++        out.write_text(original+'\n## Outcome\n\nChanged.\n\n## Open findings\n\nNone.\n')
++        with self.assertRaisesRegex(check.CheckError,'redefines'):check.read_open_findings(out)
++        with self.assertRaises(check.CheckError):review.verify_lap(out,check)
++
++    def test_owner_extra_lap_is_subject_bound_and_cannot_reset_count(self):
++        config=json.loads((self.root/'amc.json').read_text());config['review_laps']=1
++        state.atomic_json(self.root/'amc.json',config)
++        reply,meta,prompt=self.fallback();out=self.save_lap(reply,meta,prompt,1)
++        with self.assertRaisesRegex(ValueError,'limit'):review.subject_scope(self.root,'spec')
++        question='May this subject have one additional lap?';answer='Yes, please proceed.'
++        out.write_text(out.read_text()+f'\n## User decision\n\nQuestion: {question}\nAnswer: {answer}\n')
++        authority={'subject':'spec','lap':2,'approved':True,'question':question,'answer':answer,
++                   'decision_bytes':out.stat().st_size,'decision_sha256':hashlib.sha256(out.read_bytes()).hexdigest()}
++        path=out.parent/'extra-lap-2.json';state.atomic_json(path,authority)
++        self.assertEqual(review.subject_scope(self.root,'spec')['lap'],2)
++        reply,meta,prompt=self.fallback();self.save_lap(reply,meta,prompt,2)
++        with self.assertRaisesRegex(ValueError,'limit'):review.subject_scope(self.root,'spec')
++        authority['subject']='another-subject';state.atomic_json(path,authority)
++        with self.assertRaises(check.CheckError):review.verify_lap(out.with_name('lap-2.md'),check)
++
++    def test_interrupted_first_qualification_is_scoped_and_blocks_live_child_retry(self):
++        parent=Execution(self.root,'review','spec')
++        parent.update('prepared',review_scope={'subject':'spec','lap':1,'limit':5})
++        seen=[]
++        def crash(root,prompt,schema,child,*args,**kwargs):
++            saved=json.loads((parent.path/'manifest.json').read_text())
++            self.assertEqual(saved['qualification_attempt'],child.id)
++            self.assertEqual(child.data['parent_attempt'],parent.id)
++            self.assertEqual(child.data['review_scope'],saved['review_scope'])
++            seen.append(child);raise RuntimeError('Synthetic helper interruption')
++        with patch.object(native,'run',side_effect=crash):
++            with self.assertRaises(RuntimeError):native.qualify(self.root,'gpt-6.1-sol','xhigh',[],parent=parent)
++        parent.update('failed')
++        seen[0].update('started',pid=None,native_process_pid=os.getpid())
++        with self.assertRaisesRegex(ValueError,'still be running'):review.subject_scope(self.root,'spec')
++        seen[0].update('failed',native_process_pid=None)
++        self.assertEqual(review.subject_scope(self.root,'spec')['lap'],1)
++
++    def test_design_writer_is_a_known_author_exclusion(self):
++        session=str(uuid.uuid4())
++        usage.register(self.root,session,'codex','design_writer','spec','gpt-6.1-sol','xhigh')
++        self.assertIn(session,review.forbidden_review_sessions(self.root))
+     def test_negative_preferred_verdict_never_tries_fallback(self):
+         reply={'verdict':'not ready','resolved':[],'findings':[]}
+         with patch.object(usage,'budget',return_value='ok'),patch.object(review,'review',return_value=(reply,{},'')) as preferred,\
+diff --git a/common/reference/stage-common.md b/common/reference/stage-common.md
+index 0e2fa11f..0f2857c0 100644
+--- a/common/reference/stage-common.md
++++ b/common/reference/stage-common.md
+@@ -293,7 +293,9 @@ previous lap file is lap k-1's.
+    fix, or run one more lap. Append `## User decision` to that lap file, with the question
+    and the answer word for word, and ask about the next finding the same way. Once every
+    open blocking finding has a decision, act on them. An extra lap is listed in the
+-   closeout with its reason.
++   closeout with its reason. Where the host enforces a shared lap ledger, retain a
++   subject-specific extra-lap receipt bound to this verbatim owner decision as described
++   in its host guidance; it extends that subject's limit without resetting completed laps.
+ 7. Minor fix. Once no blocking finding is open or each has the user's decision, and
+    `open_minor` > 0 or the gate records under review have open minor notes (the subject's
+    own; for the brief set, `phase-<N>/briefs`, every brief's `phase-<N>/brief/<slug>`
+diff --git a/common/scripts/amc_check.py b/common/scripts/amc_check.py
+index 5f8c0c35..5c46ca75 100644
+--- a/common/scripts/amc_check.py
++++ b/common/scripts/amc_check.py
+@@ -546,9 +546,83 @@ def validate_reply(reply):
+ OPEN_LINE = re.compile(r"(\d+)\. \*\*(L\d+-\d+)\*\* \*\*(BLOCKING|MINOR)\*\* — (.*)")
+ 
+ 
++def immutable_review_text(path):
++    """Read the reviewer-owned bytes; owner appendices cannot redefine a review."""
++    path = Path(path)
++    data = path.read_bytes()
++    sidecar = path.with_suffix('.meta.json')
++    meta = json.loads(sidecar.read_text()) if sidecar.exists() else {}
++    if 'selection' not in meta:
++        return data.decode()
++    length = meta.get('record_bytes')
++    if (type(length) is not int or not 0 < length <= len(data)
++            or meta.get('record_sha256') != hashlib.sha256(data[:length]).hexdigest()):
++        raise CheckError('Completed review record changed after validation')
++    appendix = data[length:].decode()
++    allowed = ('## Outcome', '## User decision')
++    if appendix and (not appendix.startswith(tuple('\n' + h + '\n' for h in allowed))
++            or any(line.startswith('# ') or (line.startswith('## ') and line not in allowed)
++                   for line in appendix.splitlines())):
++        raise CheckError('Review appendix redefines a reviewer-owned section')
++    return data[:length].decode()
++
++
++def review_limit(folder, base, through=None):
++    """Extra laps require a subject-specific receipt bound to the owner's recorded answer."""
++    folder = Path(folder).resolve()
++    subject = folder.as_posix().split('/docs/supporting/reviews/', 1)[-1]
++    limit, receipts = base, []
++    while through is None or limit < through:
++        lap = limit + 1
++        path = folder / f'extra-lap-{lap}.json'
++        if not path.exists() and through is None:
++            break
++        try:
++            raw = path.read_bytes(); decision = json.loads(raw)
++            previous = (folder / f'lap-{lap - 1}.md').read_bytes()
++            length = decision.get('decision_bytes')
++            if (set(decision) != {'subject','lap','approved','question','answer','decision_bytes','decision_sha256'}
++                    or decision['subject'] != subject or type(decision['lap']) is not int or decision['lap'] != lap
++                    or decision['approved'] is not True or type(length) is not int or not 0 < length <= len(previous)
++                    or decision['decision_sha256'] != hashlib.sha256(previous[:length]).hexdigest()
++                    or not all(isinstance(decision[k], str) and decision[k].strip() for k in ('question','answer'))):
++                raise ValueError('Invalid extra-lap decision')
++            sections = previous[:length].decode().split('\n## User decision\n')[1:]
++            if not any(all(decision[k] in section.split('\n## ', 1)[0] for k in ('question','answer')) for section in sections):
++                raise ValueError('Extra lap lacks its verbatim owner decision')
++        except (OSError, ValueError, TypeError) as error:
++            raise CheckError('Invalid subject-specific extra-lap authority: ' + str(path)) from error
++        receipts.append({'lap': lap, 'sha256': hashlib.sha256(raw).hexdigest()})
++        limit = lap
++    if type(through) is int and through < base:
++        raise CheckError('Review limit is below its configured base')
++    return limit, receipts
++
++
++def validate_review_scope(meta, path, lap):
++    scope = meta['review_scope']
++    if (not isinstance(scope, dict) or not {'subject','lap','limit'} <= set(scope)
++            or set(scope) - {'subject','lap','limit','authorizations'}
++            or not isinstance(scope['subject'], str)
++            or not re.fullmatch(r'[a-zA-Z0-9_-]+(?:/[a-zA-Z0-9_-]+)*', scope['subject'])
++            or not _is_int(scope['lap'], 1) or not _is_int(scope['limit'], 1)
++            or scope['lap'] != lap or lap > scope['limit']):
++        raise CheckError('Invalid shared review subject/lap budget')
++    suffix = Path('docs/supporting/reviews') / scope['subject'] / f'lap-{lap}.md'
++    if not Path(path).resolve().as_posix().endswith('/' + suffix.as_posix()):
++        raise CheckError('Review output must stay in the shared subject ledger')
++    if 'selection' in meta:
++        base = meta['policy_config'].get('review_laps')
++        if not _is_int(base, 1):
++            raise CheckError('Review policy lacks its base lap budget')
++        limit, receipts = review_limit(Path(path).parent, base, scope['limit'])
++        if limit != scope['limit'] or receipts != scope.get('authorizations', []):
++            raise CheckError('Review extra-lap authority differs from its recorded scope')
++
++
+ def read_open_findings(path):
+     """The `## Open findings` of a lap file as [(id, severity, text)] in file order."""
+-    lines = Path(path).read_text().splitlines()
++    lines = immutable_review_text(path).splitlines()
+     starts = [i for i, line in enumerate(lines) if line == "## Open findings"]
+     if not starts:
+         raise CheckError(f"{path}: no `## Open findings` section")
+@@ -673,16 +747,7 @@ def cmd_review(args):
+     validate_meta(meta)
+     if 'review_scope' in meta:
+         scope = meta['review_scope']
+-        if (not isinstance(scope, dict) or set(scope) != {'subject', 'lap', 'limit'}
+-                or not isinstance(scope['subject'], str)
+-                or not re.fullmatch(r'[a-zA-Z0-9_-]+(?:/[a-zA-Z0-9_-]+)*', scope['subject'])
+-                or not _is_int(scope['lap'], 1) or not _is_int(scope['limit'], 1)
+-                or scope['lap'] != args.lap or args.lap > scope['limit']
+-                or ('selection' in meta and scope['limit'] != meta['policy_config'].get('review_laps'))):
+-            return ['Invalid shared review subject/lap budget']
+-        suffix = Path('docs/supporting/reviews') / scope['subject'] / f'lap-{args.lap}.md'
+-        if not str(Path(args.out)).endswith('/' + str(suffix)) and Path(args.out) != suffix:
+-            return ['Review output must stay in the shared subject ledger']
++        validate_review_scope(meta, args.out, args.lap)
+         if args.previous:
+             previous = Path(args.previous)
+             fields = parse_frontmatter(previous)

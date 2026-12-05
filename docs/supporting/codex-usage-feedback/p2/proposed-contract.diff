@@ -1,0 +1,36 @@
+--- a/docs/supporting/codex-usage-feedback/contracts.md
++++ b/docs/supporting/codex-usage-feedback/contracts.md
+@@ -249,16 +249,23 @@
+ with `Review profile unqualified` and that exact preflight resume command. A normal CLI
+ upgrade therefore needs a new receipt, not a new AMC release. Do not retry indefinitely.
+ 
+-Before P2 lands, admission must also pass representative baseline spec, plan, brief-set
+-and code packets built from synthetic fixtures using the old assembler. Compare recorded
+-real packet sizes/shapes locally (including this 361,671-byte plan packet and the prior
+-project-p failure/retry sizes); do not upload those live-project contents for this test.
+-Prove both unsafe-packet rejection and admission of routine previously successful work,
+-including an in-flight subject. If the candidate arithmetic-based fallback refuses routine
+-packets and no qualified exact route admits them, P2 is blocked pending a reviewed and
+-maintainer-approved plan/profile revision. Do not ship a blanket regression or silently
+-force users to restart their existing reviews. The candidate remains provisional pending
+-this gate, not an accepted limitation or a release promise.
++Before P2 lands, admission must pass representative baseline spec, plan,
++brief-set and code packets built from synthetic fixtures using the old assembler.
++Compare recorded real packet sizes/shapes locally; do not upload live-project
++contents for this test. Prove safe admission of routine previously successful
++packets under a qualified route, including an in-flight subject. Historical
++success does not override verified context limits or configured reserves. Classify
++the recorded near-window project-p retries and original overflow as unsafe for
++unsplit dispatch under the retained reserves, and demonstrate their preserved
++in-flight partition path using synthetic evidence. Such a refusal must retain the
++original subject, completed laps, findings and exact resume information. It consumes
++no completed lap. Before dispatching a split, require the existing explicit parent,
++child, cross-part and finding-ownership declaration and its owner approval; total
++allocations cannot exceed the parent's remaining budget without explicit added-lap
++authority. The compatibility gate fails if routine safe packets regress, required
++unique evidence is lost, a subject silently restarts, or the preserved partition
++path cannot be demonstrated. Provider-specific qualification remains mandatory;
++there is no automatic cap increase or reserve reduction.
+ 
+ If neither counter nor fallback is qualified, stop before review with a specific
+ unsupported-profile diagnostic. Do not weaken the profile automatically. Even admitted

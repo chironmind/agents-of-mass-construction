@@ -1,0 +1,89 @@
+{
+  "verdict": "not ready",
+  "resolved": [
+    {
+      "finding": 1,
+      "status": "RESOLVED",
+      "evidence": "L1-5's inventory omissions are corrected in docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-5/measure_lap5.py:288, which checks each assembled inventory against the authoritative required inputs."
+    },
+    {
+      "finding": 2,
+      "status": "NOT RESOLVED",
+      "evidence": "L2-1 remains unresolved at docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-5/rc2_code_dispatch.py:127 because the ledger can record a different reply from the one verified against the native result."
+    },
+    {
+      "finding": 3,
+      "status": "NOT RESOLVED",
+      "evidence": "L2-3's adopted loader is implemented, but docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-5/candidate-proposal.md:69 still mandates the obsolete estimator, whose adoption-path checks reject the lap-5 bindings."
+    },
+    {
+      "finding": 4,
+      "status": "NOT RESOLVED",
+      "evidence": "L3-2 remains unresolved at docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-5/rc2_code_dispatch.py:113 because dispatch verification reads the canonical reply while recording subsequently accepts a separate reply argument."
+    },
+    {
+      "finding": 5,
+      "status": "RESOLVED",
+      "evidence": "L3-3's incomplete forecast inventory is corrected by docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-5/measure_lap5.py:288, which enforces complete inventories for every allocated lap and conservative variant."
+    },
+    {
+      "finding": 6,
+      "status": "RESOLVED",
+      "evidence": "L4-1 is resolved by docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-5/rc2_code_split.py:225, which derives attributed findings from committed history, with the large-record-to-L2 assembly exercised at test_lap5.py:186."
+    },
+    {
+      "finding": 7,
+      "status": "NOT RESOLVED",
+      "evidence": "L4-2 remains unresolved at docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-5/rc2_code_dispatch.py:28 because qualification is accepted from a state string without verifying the execution's persisted native identity, profile and source binding."
+    },
+    {
+      "finding": 8,
+      "status": "RESOLVED",
+      "evidence": "L4-3 is resolved at docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-5/measure_lap5.py:283, which selects the corrected current drafts with the 2+2+1 allocations and host cross-part ownership."
+    }
+  ],
+  "findings": [
+    {
+      "severity": "BLOCKING",
+      "file": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-5/rc2_code_dispatch.py",
+      "line": 127,
+      "problem": "verify_dispatch validates folder/reply.json against the native result, but record passes its independent reply argument to ReviewLedger.record. A caller can therefore supply an alternate ready reply, producing a ready record with no findings while the verified native reply contains findings; gate checks those two different replies through separate paths.",
+      "fix": "Require ledger recording to consume the exact reply file and bytes verified against the native result, and add an alternate-reply-path rejection fixture."
+    },
+    {
+      "severity": "BLOCKING",
+      "file": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-5/rc2_code_dispatch.py",
+      "line": 28,
+      "problem": "Qualification is reduced to context_profile.state and self-reported metadata matches; the execution manifest's native identity, session_id, context_profile and source_binding are never checked. The successful Ex fixture omits those producer facts entirely, and even relabelling metadata.provider would pass this acceptance path.",
+      "fix": "Verify provider, session, effective native controls, complete profile and source binding against the persisted execution and existing qualification before recording."
+    },
+    {
+      "severity": "BLOCKING",
+      "file": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-5/rc2_code_dispatch.py",
+      "line": 64,
+      "problem": "Request verification accepts any nonempty developerInstructions, examines only input[0], and accepts arbitrary final instructions beginning with FINAL REVIEW:. Extra input items or contradictory control instructions can therefore pass while the admitted packet and submission hashes remain unchanged.",
+      "fix": "Validate the complete request payloads against the qualified driver's exact role, input arrays, schemas and final control text, with rejection fixtures for altered instructions and extra inputs."
+    },
+    {
+      "severity": "BLOCKING",
+      "file": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-5/rc2_code_split.py",
+      "line": 166,
+      "problem": "The proposal excludes rc2_code_dispatch.py on the promise that its digest is bound in each lap manifest, but the admission binding contains no such digest, the generated manifest exports only inventory rows, and the native source_binding covers only Codex modules. The reviewed acceptance implementation is therefore absent from the promised per-lap mechanism binding.",
+      "fix": "Persist adoption-bound digests for the dispatcher and its dispatch dependencies in each lap's admission and execution manifest, and verify them during recording and settlement."
+    },
+    {
+      "severity": "BLOCKING",
+      "file": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-5/test_lap5.py",
+      "line": 123,
+      "problem": "The success fixture writes attempt.state=validated before recording, whereas the supplied real controller calls ReviewLedger.record first and marks the attempt validated afterward at review_sizing_lap5.py:57\u201358. Consequently neither this fixture nor the compatibility probe on an already completed record establishes a working producer path through the new admission and recording hooks.",
+      "fix": "Wire the split hooks into a producer-compatible work controller and exercise its complete admission, send, validation and recording sequence with the native transport stubbed."
+    },
+    {
+      "severity": "BLOCKING",
+      "file": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-5/candidate-proposal.md",
+      "line": 69,
+      "problem": "The mandatory before-code procedure still requires test_lap4b.py and measure_lap4b.py rather than the corrected lap-5 programs. The old estimator requires lap-4b selection and proposal bindings, so it cannot perform the specified adopted gate for this amendment.",
+      "fix": "Update the mandatory before-code procedure to invoke test_lap5.py and measure_lap5.py with the lap-5 adoption bindings."
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "state": "PASS",
+  "scope": "Two tiny synthetic turns across app-server restart; no review lap",
+  "execution": "docs/supporting/codex-usage-feedback/dump/reviewer-fallback/native-product-fixture-1/docs/supporting/temp/amc/review-probe-codex-reviewer-continuity-20261113T215105-38adbf41ce17",
+  "turns": [
+    {
+      "number": 1,
+      "session_id": "01a1d6e4-9464-78f0-9563-9a4df1833f94",
+      "turn_id": "01a1d6e4-9488-7fb3-8d54-adfff2d8c68a",
+      "resumed": false,
+      "native_cli": "amc/0.167.2",
+      "prompt_bytes": 247,
+      "reply": {
+        "verdict": "ready with edits",
+        "resolved": [],
+        "findings": [
+          {
+            "severity": "MINOR",
+            "file": "virtual.txt",
+            "line": 1,
+            "problem": "d0e9787f5c3c47f0b9c8e05e4dd4df29|A",
+            "fix": "Continue probe."
+          }
+        ]
+      },
+      "usage": {
+        "total": {
+          "totalTokens": 9758,
+          "inputTokens": 9615,
+          "cachedInputTokens": 0,
+          "cacheWriteInputTokens": 0,
+          "outputTokens": 143,
+          "reasoningOutputTokens": 65
+        },
+        "last": {
+          "totalTokens": 9758,
+          "inputTokens": 9615,
+          "cachedInputTokens": 0,
+          "cacheWriteInputTokens": 0,
+          "outputTokens": 143,
+          "reasoningOutputTokens": 65
+        },
+        "modelContextWindow": 475000
+      },
+      "retained_context_observation": 9758,
+      "usage_admission": "ok"
+    },
+    {
+      "number": 2,
+      "session_id": "01a1d6e4-9464-78f0-9563-9a4df1833f94",
+      "turn_id": "01a1d6e4-ad5a-7c43-9931-db622341f43d",
+      "resumed": true,
+      "native_cli": "amc/0.167.2",
+      "prompt_bytes": 226,
+      "reply": {
+        "verdict": "ready",
+        "resolved": [
+          {
+            "finding": 1,
+            "status": "RESOLVED",
+            "evidence": "d0e9787f5c3c47f0b9c8e05e4dd4df29|B"
+          }
+        ],
+        "findings": []
+      },
+      "usage": {
+        "total": {
+          "totalTokens": 19654,
+          "inputTokens": 19415,
+          "cachedInputTokens": 9472,
+          "cacheWriteInputTokens": 0,
+          "outputTokens": 239,
+          "reasoningOutputTokens": 94
+        },
+        "last": {
+          "totalTokens": 9896,
+          "inputTokens": 9800,
+          "cachedInputTokens": 9472,
+          "cacheWriteInputTokens": 0,
+          "outputTokens": 96,
+          "reasoningOutputTokens": 29
+        },
+        "modelContextWindow": 475000
+      },
+      "retained_context_observation": 9896,
+      "usage_admission": "ok"
+    }
+  ],
+  "driver_sha256": "b487aaa13df1c122bb28fb72abc2f54661da82f836498832e2033d2cc555e79c",
+  "limitations": "Two synthetic turns only; no production qualification, larger-packet fit, lost-reply/compaction recovery, or quota saving is claimed."
+}

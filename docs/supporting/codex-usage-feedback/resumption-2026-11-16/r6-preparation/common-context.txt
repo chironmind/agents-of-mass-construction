@@ -1,0 +1,366 @@
+SOURCE EXTRACT: common/scripts/amc_check.py
+Revision: 9ff7fe2a50043d8be078f63ab3652463de98768c
+SHA256: 4c237ccb81546618408277e1826709f7069852f2419c9fd43f91c4aaccb34aa2
+Complete source definitions used at the Sites/shared context boundary; remaining shared internals retain their R3 review.
+
+LINES 1-97
+#!/usr/bin/env python3
+"""AMC's deterministic checks (RULE-21). Python standard library only.
+
+  frontmatter FILE...                  required fields per document type (RULE-2, RULE-8, RULE-34)
+  caps [DOCS_DIR]                      line caps per document type (RULE-19)
+  diff BRIEF --base REF                a change stays within its brief's files (RULE-9)
+  snapshot --out FILE                  the content hash of every changed or untracked file (RULE-2, RULE-11)
+  stray --since FILE --allow PATH...   paths changed since the snapshot, outside the allowed ones (RULE-2)
+  review REPLY --prompt F --meta F --out F ...
+                                       validate the reviewer's JSON reply and the lap's metadata (the
+                                       reviewer's provider, model, effort and session), write the lap
+                                       file (RULE-12, RULE-18, RULE-31)
+  temp --label NAME                    a new scratch folder under docs/supporting/temp/, which ignores
+                                       itself in git (RULE-18)
+  decision --body-file F --label NAME  save a commit body's question, options and answer as a decision
+                                       record in docs/supporting/decisions/, and print its path (RULE-18)
+  issues [--base main]                 each line added to docs/KNOWN-ISSUES.md since BASE is a six-part
+                                       accepted issue linking a committed decision record that names
+                                       its issue and place and holds the user's answer (RULE-36)
+  readiness [--review F] [--triage F]  report recorded policy or effective review disposition as JSON;
+                                       required checks and owner approvals are separate gates (RULE-12, RULE-36)
+  status [--activity TEXT] [--compact] the project's state as JSON, for its progress page (RULE-28);
+                                       --compact: the current work only, for the orchestrator (RULE-2)
+  settings [--raw]                     the merged, validated settings as JSON (RULE-11, RULE-12, RULE-13, RULE-19, RULE-31);
+                                       --raw: without the host's effective_settings hook, for writing amc.json
+  approve DOC... --message MSG         set `status: approved` on draft specs, plans and briefs, then commit
+                                       (RULE-13, RULE-15, RULE-21). Every DOC is validated before any is
+                                       changed. The commit takes everything the caller has staged, not only
+                                       the DOCs (e.g. a risk report staged first).
+  mark PHASE SLUG STATE                record a brief's run state (building, gate, lap-K, fixing, merged)
+                                       under the git common dir (RULE-33)
+  stage NAME [--phase N]               print where a stage starts, so the session transcript carries the marker
+                                       (usage reads it to attribute the orchestrator's own turns, RULE-32)
+  lock take --what TEXT | release | show
+                                       the one-run-at-a-time lock in the git common dir (RULE-33)
+
+Run state lives in the git *common* dir, so the main checkout and every builder worktree share it.
+
+`--host <plugin root>`, before the command, names the edition that runs it (RULE-21). Settings come
+from common/defaults.json, then the host's defaults.json, then the project's amc.json, the settings
+file (RULE-11, RULE-12, RULE-19); commands that read settings need it. The host's
+scripts/amc_host.py, when present, adds hooks: COMMAND_PREFIX (`next`'s prefix), register(sub)
+(its own commands, such as usage and budget), usage_status(root) (status's usage block),
+effective_settings(root, settings) and git(repo, argv, text=...) (every Git call here).
+A name register returns that is already a command here replaces that command's handler: the
+host's handler wraps the common one and must call it, so a change here still applies (the
+Codex host wraps `review` to check its reviewer's bundle, then calls cmd_review).
+Exit 0 = pass, 1 = check failed, 2 = usage error.
+"""
+import argparse
+import datetime
+import fnmatch
+import hashlib
+import importlib.util
+import json
+import os
+import re
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+COMMON_ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(COMMON_ROOT / 'scripts'))
+import amc_review_policy as review_policy
+import amc_readiness as readiness_policy
+import amc_context
+HOST_ROOT = None    # the edition's plugin root, from --host
+HOST_MODULE = None  # its scripts/amc_host.py, when present
+
+# RULE-8: brief fields. Q7 (docs/supporting/v1-build/plan.md): every document has type + summary.
+REQUIRED = {
+    "agents": [],  # a project's AGENTS.md, written from AMC's own template (E2, run 6)
+    "reference": [],  # a project's README and source/reference documents (E2, run 6)
+    "intake": [],
+    "deliverables": [],
+    "glossary": [],
+    "spec": ["status", "phases", "checks", "merge"],
+    "plan": ["phase", "status", "ui"],  # ui: RULE-34
+    "brief": ["phase", "wave", "model", "effort", "depends_on", "files", "test", "status"],
+    "closeout": ["phase"],
+    "review": ["lap", "verdict"],
+    "risks": ["questions_for", "checked_with", "high", "medium", "low"],  # RULE-29, RULE-30
+    "proposals": [],  # RULE-24
+    "known-issues": [],  # RULE-36
+    "log": [],  # records the orchestrator writes to docs/supporting/ (handoff note, maintainer notes)
+}
+STATUS = {"spec": {"draft", "approved"}, "plan": {"draft", "approved"},
+          "brief": {"draft", "approved", "merged"}}
+LISTS = {"phases", "checks", "depends_on", "files", "doc_checks"}
+NONEMPTY_LISTS = {"phases", "checks", "files"}
+INTS = {"phase", "wave", "lap", "high", "medium", "low"}
+VERDICTS = {"ready", "ready with edits", "not ready"}
+
+
+class CheckError(Exception):
+    pass
+
+LINES 100-107
+class _Core:
+    """A live view of this module for the host module: its hooks see the current names."""
+
+    def __getattr__(self, name):
+        try:
+            return globals()[name]
+        except KeyError:
+            raise AttributeError(name) from None
+
+LINES 134-139
+def _git_run(repo, argv, text=True):
+    """Every Git call of the common checks goes through the host's `git` hook when it has one."""
+    hook = _hook("git")
+    if hook:
+        return hook(repo, list(argv), text=text)
+    return subprocess.run(["git", "-C", str(repo), *argv], capture_output=True, text=text)
+
+LINES 174-216
+def validate_settings(s):
+    """Closed list of settings keys and their values (RULE-11, RULE-12, RULE-13, RULE-19, RULE-31)."""
+    top = {"send_backs", "review_laps", "caps", "models", "efforts", "stops", "risk_check",
+           "design", "usage", "roles", "progress_url", "review_fallback"}
+    for key in s:
+        if key not in top:
+            raise CheckError(f"amc.json: unknown key `{key}` (allowed: {sorted(top)})")
+    for key, minimum in (("send_backs", 0), ("review_laps", 1)):
+        if not _is_int(s.get(key), minimum):
+            raise CheckError(f"amc.json: `{key}` must be a whole number >= {minimum}")
+    _closed_dict(s["caps"], {"spec", "plan", "brief", "closeout", "risks"}, "caps")
+    for key, value in s["caps"].items():
+        if not _is_int(value, 1):
+            raise CheckError(f"amc.json: `caps.{key}` must be a whole number >= 1")
+    _name_list(s["models"], "models")
+    _name_list(s["efforts"], "efforts")
+    stops = s["stops"]
+    if not isinstance(stops, list) or any(x not in ("plan", "briefs", "wave", "merge") for x in stops):
+        raise CheckError("amc.json: `stops` must be a list of plan, briefs, wave, merge")
+    if len(set(stops)) != len(stops):
+        raise CheckError("amc.json: `stops` has a duplicate")
+    for key, allowed in (("risk_check", ("spec-and-plans", "spec", "off")), ("design", ("ask", "off")),
+                         ("review_fallback", ("usage-only", "never"))):
+        if s[key] not in allowed:
+            raise CheckError(f"amc.json: `{key}` must be one of {list(allowed)}")
+    usage = s["usage"]
+    _closed_dict(usage, {"claude_five_hour_max", "claude_weekly_max", "codex_weekly_max",
+                         "default_spawn_pct", "default_lap_pct", "save_reserve_pct"}, "usage")
+    for key, value in usage.items():
+        low_ok = key.endswith("_pct")
+        if not _is_num(value) or not (0 <= value <= 100 if low_ok else 0 < value <= 100):
+            raise CheckError(f"amc.json: `usage.{key}` must be a number in "
+                             f"{'[0, 100]' if low_ok else '(0, 100]'}")
+    _closed_dict(s["roles"], {"design_writer", "writer", "checker", "scout"}, "roles")
+    for role, value in s["roles"].items():
+        if not isinstance(value, dict) or set(value) != {"model", "effort"}:
+            raise CheckError(f"amc.json: `roles.{role}` must have exactly `model` and `effort`")
+        if value["model"] not in s["models"]:
+            raise CheckError(f"amc.json: `roles.{role}.model` must be one of {s['models']}")
+        if value["effort"] not in s["efforts"]:
+            raise CheckError(f"amc.json: `roles.{role}.effort` must be one of {s['efforts']}")
+    if "progress_url" in s and not (s["progress_url"] is None or isinstance(s["progress_url"], str)):
+        raise CheckError("amc.json: `progress_url` must be text or null")
+
+LINES 219-239
+def load_settings(root, raw=False):
+    """The merged, validated settings; the host's effective_settings hook applies unless `raw`."""
+    if HOST_ROOT is None:
+        raise CheckError("settings need the host: run with --host <plugin root> before the command")
+    settings = _merge(json.loads((COMMON_ROOT / "defaults.json").read_text()),
+                      json.loads((HOST_ROOT / "defaults.json").read_text()))
+    override = Path(root) / "amc.json"
+    if override.exists():
+        try:
+            data = json.loads(override.read_text())
+        except json.JSONDecodeError as e:
+            raise CheckError(f"{override}: not valid JSON: {e}")
+        if not isinstance(data, dict):
+            raise CheckError(f"{override}: must be a JSON object")
+        settings = _merge(settings, data)
+    validate_settings(settings)
+    hook = None if raw else _hook("effective_settings")
+    if hook:
+        settings = hook(Path(root), settings)
+        validate_settings(settings)
+    return settings
+
+LINES 267-288
+def parse_frontmatter_text(text, path):
+    lines = text.splitlines()
+    if not lines or lines[0] != "---":
+        raise CheckError(f"{path}: no frontmatter (first line must be ---)")
+    try:
+        end = lines.index("---", 1)
+    except ValueError:
+        raise CheckError(f"{path}: frontmatter is not closed with ---")
+    fields = {}
+    for n, line in enumerate(lines[1:end], start=2):
+        if not line.strip():
+            continue
+        m = re.fullmatch(r"([a-z_]+):\s*(.*)", line)
+        if not m:
+            raise CheckError(f"{path}:{n}: not a `key: value` line: {line!r}")
+        key, value = m.group(1), m.group(2).strip()
+        if value.startswith("[") and value.endswith("]"):
+            value = _parse_list(value, f"{path}:{n}")
+        elif len(value) >= 2 and value[0] == value[-1] and value[0] in "\"'":
+            value = value[1:-1]
+        fields[key] = value
+    return fields
+
+LINES 346-350
+def _git(repo, *argv):
+    result = _git_run(repo, argv)
+    if result.returncode != 0:
+        raise CheckError(f"git {' '.join(argv)}: {result.stderr.strip()}")
+    return [line for line in result.stdout.splitlines() if line]
+
+LINES 516-518
+def review_readiness(root, review, triage=None, ref=None):
+    """Shared normal/work-record review gate; never changes raw reviews or lap ledgers."""
+    return readiness_policy.effective(_Core(), Source(root, ref), review, triage)
+
+LINES 931-990
+class Source:
+    """Project files from the working tree (ref None) or from a git ref."""
+
+    def __init__(self, root, ref=None, deliverable=None):
+        self.root, self.ref = Path(root), ref
+        self.deliverable = deliverable
+
+    @property
+    def context(self):
+        try:
+            return amc_context.resolve(self, self.deliverable)
+        except (ValueError, OSError) as error:
+            raise CheckError(str(error)) from error
+
+    def _path(self, path):
+        try:
+            target = amc_context.safe_path(self.root, path)
+        except ValueError as error:
+            raise CheckError(str(error)) from error
+        if self.ref is not None:
+            parts = Path(path).parts
+            prefixes = [str(Path(*parts[:n])) for n in range(1, len(parts) + 1)]
+            entries = _git_run(self.root, ['ls-tree', self.ref, '--', *prefixes])
+            if any(line.startswith('120000 ') for line in entries.stdout.splitlines()):
+                raise CheckError('Committed deliverable path is a symlink: ' + path)
+        return target
+
+    def exists(self, path):
+        target = self._path(path)
+        if self.ref is None:
+            return target.is_file()
+        return _git_ok(self.root, "cat-file", "-e", f"{self.ref}:{path}")
+
+    def read_bytes(self, path):
+        target = self._path(path)
+        if self.ref is None:
+            return target.read_bytes()
+        result = _git_run(self.root, ['show', f'{self.ref}:{path}'], text=False)
+        if result.returncode:
+            raise CheckError('Missing committed source: ' + path)
+        return result.stdout
+
+    def read(self, path):
+        return self.read_bytes(path).decode()
+
+    def list(self, prefix, suffix=".md"):
+        self._path(prefix)
+        if self.ref is None:
+            base = self.root / prefix
+            return sorted(str(p.relative_to(self.root)) for p in base.rglob("*" + suffix)) if base.is_dir() else []
+        return sorted(f for f in _git(self.root, "ls-tree", "-r", "--name-only", self.ref, "--", prefix)
+                      if f.endswith(suffix))
+
+    def frontmatter(self, path):
+        if not self.exists(path):
+            return None
+        try:
+            return parse_frontmatter_text(self.read(path), path)
+        except CheckError:
+            return {}
+
+LINES 993-994
+def _git_ok(root, *argv):
+    return _git_run(root, argv).returncode == 0
+
+LINES 997-998
+def deliverable_context(root, ref=None, deliverable=None):
+    return Source(root, ref, deliverable).context
+
+LINES 1001-1010
+def require_current_context(root, pin=None):
+    """Mutation guard: a worktree/controller cannot switch scope by reading new main."""
+    validate_deliverable_history(root, 'HEAD')
+    context = deliverable_context(root, 'HEAD')
+    main = deliverable_context(root, 'main')
+    if context.pin != main.pin or (pin is not None and pin != context.pin):
+        raise CheckError('Deliverable context changed; preserve this work and resume the active deliverable on main')
+    if deliverable_context(root).pin != context.pin:
+        raise CheckError('Deliverable index must be committed and unchanged before mutation')
+    return context
+
+LINES 1013-1025
+def validate_deliverable_history(root, ref='main'):
+    """An index can append identities, but never erase or rename an old scope."""
+    previous = []
+    commits = _git_run(root, ['log', '--reverse', '--format=%H', ref, '--', amc_context.INDEX])
+    if commits.returncode:
+        raise CheckError('Cannot inspect deliverable index history')
+    for commit in commits.stdout.splitlines():
+        value, _ = amc_context.index(Source(root, commit))
+        entries = value['entries'] if value else []
+        identity = lambda e: (e['id'], e['layout'], e.get('slug'))
+        if len(entries) < len(previous) or any(identity(a) != identity(b) for a, b in zip(previous, entries)):
+            raise CheckError('Deliverable IDs, layouts and slugs are immutable; preserve the historical index')
+        previous = entries
+
+LINES 1028-1034
+def deliverable_complete(root, context):
+    main = Source(root, 'main')
+    spec = main.frontmatter(context.paths['spec'])
+    phases = spec.get('phases') if spec else None
+    return bool(spec and spec.get('type') == 'spec' and spec.get('status') == 'approved'
+                and isinstance(phases, list) and phases and all(isinstance(p, str) and p.strip() for p in phases)
+                and all(main.exists(context.phase(n) + '/closeout.md') for n in range(1, len(phases) + 1)))
+
+LINES 1037-1045
+def deliverable_states(root):
+    try:
+        contexts = amc_context.contexts(Source(root))
+    except ValueError as error:
+        raise CheckError(str(error)) from error
+    rows = [dict(c.as_dict(), complete=deliverable_complete(root, c), active=c == contexts[-1]) for c in contexts]
+    if any(not r['complete'] for r in rows[:-1]):
+        raise CheckError('A historical deliverable is not complete on main')
+    return rows
+
+LINES 1565-1586
+def _reviews(src, prefix):
+    """Lap count and last verdict per review subject under docs/supporting/reviews/."""
+    subjects = {}
+    for path in src.list(prefix):
+        m = re.fullmatch(re.escape(review_root(src)) + r"(.+)/lap-(\d+)\.md", path)
+        if m:
+            subjects.setdefault(m.group(1), []).append((int(m.group(2)), path))
+    result = {}
+    for subject, laps in sorted(subjects.items()):
+        last = max(laps)[1]
+        result[subject] = {"laps": len(laps), "verdict": (src.frontmatter(last) or {}).get("verdict")}
+        if readiness_policy.policy(_Core(), src)['adopted']:
+            effective = readiness_policy.effective(_Core(), src, last)
+            if effective['policy'] == readiness_policy.POLICY:
+                result[subject].update(effective)
+    parents, members = _split_declarations(src)
+    split_status = _split_status(src, parents, members)
+    for parent, declaration in parents.items():
+        if (review_root(src) + parent).startswith(prefix):
+            for subject in [parent] + [c['subject'] for c in declaration['children']]:
+                result[subject] = split_status[subject]
+    return result

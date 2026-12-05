@@ -1,0 +1,49 @@
+{
+  "verdict": "ready with edits",
+  "resolved": [
+    {
+      "finding": 1,
+      "status": "RESOLVED",
+      "evidence": "plan.md:42-44 says the relay forwards only the user's next reply, word for word, with its pending question ID, never answers for the user, and records session/question provenance; plan.md:55-56 accepts only explicit offered labels, keeps raw replies and asks again when a reply is ambiguous instead of defaulting to guided; plan.md:84 says receipts are not proof of a human."
+    },
+    {
+      "finding": 2,
+      "status": "RESOLVED",
+      "evidence": "plan.md:41-42 turns off PTY echo and canonical input, always supplies the adapter callback (so the isatty branch at amc_run.py:53 can't be reached), and sends controller stdout/stderr through one JSON writer; plan.md:97 requires proof that every line is framed despite stderr and long answers."
+    },
+    {
+      "finding": 3,
+      "status": "RESOLVED",
+      "evidence": "plan.md:97-101 adds a test through the real Codex exec/write-stdin route across a real user question and reply, records the launch permissions, saves the tool session handle for the relay to reattach, falls back to the saved boundary recovery if the handle is lost, and records any unprobed compaction limit."
+    },
+    {
+      "finding": 4,
+      "status": "RESOLVED",
+      "evidence": "plan.md:58-63 saves typed pending questions with IDs (stage, setup, permission, recovery); recovery asks stage questions again and discards stale permission/setup requests; when dirty work is kept, the execution choice waits for the recovered stage's clean checkpoint, which avoids the clean() failure at amc_manage.py:80."
+    },
+    {
+      "finding": 5,
+      "status": "RESOLVED",
+      "evidence": "The owner-required location is kept: amc_evidence.py:14 and 67-81 write the '*' ignore rule, amc_manage.py:52-54 commits it, and amc_evidence.py:84-90 checks it before any Execution is created (line 102), so docs/supporting/temp/amc/ stays out of the porcelain checks at amc_run.py:177 and 262, as plan.md:80-83 states."
+    },
+    {
+      "finding": 6,
+      "status": "RESOLVED",
+      "evidence": "plan.md:45-47 offers the bounded execution choice in chat whenever there is no valid grant, including a completed or revoked one; plan.md:63-64 records the reason for a stale grant and offers a new choice in chat, never sending the user to a terminal; plan.md:51-52 adds a callback route under the controller lock; plan.md:40 and 85-86 remove terminal and single-stage wording from the guidance."
+    },
+    {
+      "finding": 7,
+      "status": "RESOLVED",
+      "evidence": "plan.md:65-69 limits guided scope to the starting phase, requires an explicitly approved spec, restricts PBBM to plan/briefs/build/merge, and returns a saved outcome naming the required command for intake/spec or anything else outside scope."
+    }
+  ],
+  "findings": [
+    {
+      "severity": "MINOR",
+      "file": "docs/supporting/codex-plugin/pbbm-continuation/plan.md",
+      "line": 82,
+      "problem": "The never-dirty proof covers only the private logs. Execution defaults to public=True and rewrites an unignored docs/supporting/executions record on every update (amc_evidence.py:101, 113, 123-140), which would fail the clean check at amc_run.py:262 partway through the chain; also, amc_run.py:207-208 can first commit the ignore rule on the active amc/phase-N branch (amc_manage.py:163 shows the main checkout sits on that branch), so when the local merge checks out main, the continuously written adapter logs are briefly untracked and not ignored.",
+      "fix": "Specify that the adapter's Execution uses public=False with only the controller-state pointer, and require the clean-Git test to run the adapter through every stage clean check and the local merge's checkout of main, including when the layout was first committed on a phase branch (require main:docs/supporting/temp/.gitignore before logging, or stop with a saved outcome)."
+    }
+  ]
+}

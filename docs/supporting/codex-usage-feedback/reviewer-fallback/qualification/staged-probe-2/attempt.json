@@ -1,0 +1,272 @@
+{
+  "state": "qualified",
+  "subject": "staged-probe-2",
+  "synthetic_probe": true,
+  "source_revision": "5fa80767c93062b68343f560182b6c5806b83292",
+  "authority": {
+    "path": "docs/supporting/codex-usage-feedback/reviewer-fallback/implementation-question.json",
+    "sha256": "c37427b917bbedbb522d328bcec2951d5b98ad77fea592d65fcea2249a910d90"
+  },
+  "bindings": {
+    "docs/supporting/codex-usage-feedback/reviewer-fallback/native_staged.py": "c54d60639647c23ce5377335d0b96b1021598a9ce4c8baa03e320e3efd78f870",
+    "docs/supporting/codex-usage-feedback/reviewer-fallback/staged_packet.py": "0a5200ce0ae3b41831e7d0c40bba27894e69d8c60e89e2c990167e1f497fedb1",
+    "docs/supporting/codex-usage-feedback/reviewer-fallback/native_bridge.py": "4d238b9fc454e104227fc72aaf13349520e45dda64e82e250c2dd6d83196af89",
+    "docs/supporting/codex-usage-feedback/review_plan.py": "dade9f12dfc99b54e44e63504aebb137ea85252263444714de449258452467a7",
+    "codex/scripts/amc_rpc.py": "b51cbb026674c70cadb997cbf7addf19c010458ef2881982647e40c8d3c352f9"
+  },
+  "logical_visible_bytes": 576252,
+  "logical_packet_sha256": "120fc47725b688b9eec2bd26800c5bf4bda83d63c6c6814616091c1d68042d57",
+  "ceiling": 600000,
+  "reserves": {
+    "output": 128000,
+    "host": 64000,
+    "safety": 64000
+  },
+  "started": 1794539400.1148257,
+  "turns": [
+    {
+      "label": "evidence-1",
+      "visible_bytes": 160000,
+      "wire_sha256": "4abc182b87569c529ece9590138e9b0536a766059b9af17ea17c170e10da308d",
+      "admission": {
+        "prior_native_context_tokens": 0,
+        "next_visible_bytes": 160000,
+        "reserves": {
+          "output": 128000,
+          "host": 64000,
+          "safety": 64000
+        },
+        "demand": 416000,
+        "context_window": 475000
+      },
+      "usage_admission": "ok",
+      "turn_id": "01a1d2e2-302c-7b22-ab84-08a9a881961e",
+      "usage": {
+        "total": {
+          "totalTokens": 52773,
+          "inputTokens": 52726,
+          "cachedInputTokens": 0,
+          "cacheWriteInputTokens": 0,
+          "outputTokens": 47,
+          "reasoningOutputTokens": 30
+        },
+        "last": {
+          "totalTokens": 52773,
+          "inputTokens": 52726,
+          "cachedInputTokens": 0,
+          "cacheWriteInputTokens": 0,
+          "outputTokens": 47,
+          "reasoningOutputTokens": 30
+        },
+        "modelContextWindow": 475000
+      },
+      "reply": "{\"received\":1}"
+    },
+    {
+      "label": "evidence-2",
+      "visible_bytes": 160000,
+      "wire_sha256": "310f8396eced30303948331d454473263a155bd08f2c578d3b2074c4f4c91d76",
+      "admission": {
+        "prior_native_context_tokens": 52773,
+        "next_visible_bytes": 160000,
+        "reserves": {
+          "output": 128000,
+          "host": 64000,
+          "safety": 64000
+        },
+        "demand": 468773,
+        "context_window": 475000
+      },
+      "usage_admission": "ok",
+      "turn_id": "01a1d2e2-425f-7e20-9b08-224fddeb4dc6",
+      "usage": {
+        "total": {
+          "totalTokens": 146111,
+          "inputTokens": 146049,
+          "cachedInputTokens": 0,
+          "cacheWriteInputTokens": 0,
+          "outputTokens": 62,
+          "reasoningOutputTokens": 30
+        },
+        "last": {
+          "totalTokens": 93338,
+          "inputTokens": 93323,
+          "cachedInputTokens": 0,
+          "cacheWriteInputTokens": 0,
+          "outputTokens": 15,
+          "reasoningOutputTokens": 0
+        },
+        "modelContextWindow": 475000
+      },
+      "reply": "{\"received\":2}"
+    },
+    {
+      "label": "evidence-3",
+      "visible_bytes": 125662,
+      "wire_sha256": "1d74a9966eb0581abc950ca0b9a8b1def2c198647ab1597135f0761506221e37",
+      "admission": {
+        "prior_native_context_tokens": 93338,
+        "next_visible_bytes": 125662,
+        "reserves": {
+          "output": 128000,
+          "host": 64000,
+          "safety": 64000
+        },
+        "demand": 475000,
+        "context_window": 475000
+      },
+      "usage_admission": "ok",
+      "turn_id": "01a1d2e2-5044-7f62-93ef-6fb60d25d76f",
+      "usage": {
+        "total": {
+          "totalTokens": 278699,
+          "inputTokens": 278608,
+          "cachedInputTokens": 0,
+          "cacheWriteInputTokens": 0,
+          "outputTokens": 91,
+          "reasoningOutputTokens": 42
+        },
+        "last": {
+          "totalTokens": 132588,
+          "inputTokens": 132559,
+          "cachedInputTokens": 0,
+          "cacheWriteInputTokens": 0,
+          "outputTokens": 29,
+          "reasoningOutputTokens": 12
+        },
+        "modelContextWindow": 475000
+      },
+      "reply": "{\"received\":3}"
+    },
+    {
+      "label": "evidence-4",
+      "visible_bytes": 86412,
+      "wire_sha256": "df437371a7e369293a093eb7ac545407d6d89cb5b1f13fdb2c78d787c1dc9c53",
+      "admission": {
+        "prior_native_context_tokens": 132588,
+        "next_visible_bytes": 86412,
+        "reserves": {
+          "output": 128000,
+          "host": 64000,
+          "safety": 64000
+        },
+        "demand": 475000,
+        "context_window": 475000
+      },
+      "usage_admission": "ok",
+      "turn_id": "01a1d2e2-5ff9-7c50-ba3a-fbd418e1b35d",
+      "usage": {
+        "total": {
+          "totalTokens": 433309,
+          "inputTokens": 433203,
+          "cachedInputTokens": 0,
+          "cacheWriteInputTokens": 0,
+          "outputTokens": 106,
+          "reasoningOutputTokens": 42
+        },
+        "last": {
+          "totalTokens": 154610,
+          "inputTokens": 154595,
+          "cachedInputTokens": 0,
+          "cacheWriteInputTokens": 0,
+          "outputTokens": 15,
+          "reasoningOutputTokens": 0
+        },
+        "modelContextWindow": 475000
+      },
+      "reply": "{\"received\":4}"
+    },
+    {
+      "label": "evidence-5",
+      "visible_bytes": 46084,
+      "wire_sha256": "e5ee775967aa6370484e6fa655068534b0140caabee3e5c1c4ef80746d6d37a6",
+      "admission": {
+        "prior_native_context_tokens": 154610,
+        "next_visible_bytes": 46084,
+        "reserves": {
+          "output": 128000,
+          "host": 64000,
+          "safety": 64000
+        },
+        "demand": 456694,
+        "context_window": 475000
+      },
+      "usage_admission": "ok",
+      "turn_id": "01a1d2e2-6f5b-74b1-bd6f-ac338bbf4240",
+      "usage": {
+        "total": {
+          "totalTokens": 599948,
+          "inputTokens": 599827,
+          "cachedInputTokens": 0,
+          "cacheWriteInputTokens": 0,
+          "outputTokens": 121,
+          "reasoningOutputTokens": 42
+        },
+        "last": {
+          "totalTokens": 166639,
+          "inputTokens": 166624,
+          "cachedInputTokens": 0,
+          "cacheWriteInputTokens": 0,
+          "outputTokens": 15,
+          "reasoningOutputTokens": 0
+        },
+        "modelContextWindow": 475000
+      },
+      "reply": "{\"received\":5}"
+    },
+    {
+      "label": "final-review",
+      "visible_bytes": 2119,
+      "wire_sha256": "69f2768ff259a6aa06472f7c9895ee886d6affd153ae497b2209f2db798822ff",
+      "admission": {
+        "prior_native_context_tokens": 166639,
+        "next_visible_bytes": 2119,
+        "reserves": {
+          "output": 128000,
+          "host": 64000,
+          "safety": 64000
+        },
+        "demand": 424758,
+        "context_window": 475000
+      },
+      "usage_admission": "ok",
+      "turn_id": "01a1d2e2-7e5e-7ff2-a89f-43ed1cd6fb5f",
+      "usage": {
+        "total": {
+          "totalTokens": 767064,
+          "inputTokens": 766726,
+          "cachedInputTokens": 0,
+          "cacheWriteInputTokens": 0,
+          "outputTokens": 338,
+          "reasoningOutputTokens": 112
+        },
+        "last": {
+          "totalTokens": 167116,
+          "inputTokens": 166899,
+          "cachedInputTokens": 0,
+          "cacheWriteInputTokens": 0,
+          "outputTokens": 217,
+          "reasoningOutputTokens": 70
+        },
+        "modelContextWindow": 475000
+      },
+      "reply": "{\"verdict\":\"not ready\",\"resolved\":[],\"findings\":[{\"severity\":\"BLOCKING\",\"file\":\"alpha.py\",\"line\":2,\"problem\":\"The function returns a-b instead of the required a+b.\",\"fix\":\"Replace subtraction with addition: return a+b.\"},{\"severity\":\"BLOCKING\",\"file\":\"middle.py\",\"line\":2,\"problem\":\"The function returns a*b instead of the required a+b.\",\"fix\":\"Replace multiplication with addition: return a+b.\"},{\"severity\":\"BLOCKING\",\"file\":\"omega.py\",\"line\":2,\"problem\":\"The function returns a/b instead of the required a+b.\",\"fix\":\"Replace division with addition: return a+b.\"}]}"
+    }
+  ],
+  "observed_tool_items": [],
+  "native_cli": "amc/0.167.2",
+  "effective_controls_verified": true,
+  "usage_admission": "ok",
+  "session_id": "01a1d2e2-2e4e-7a43-ad59-d63fc5599169",
+  "model": "gpt-6.1-sol",
+  "effort": "xhigh",
+  "fresh_thread": true,
+  "sandbox": {
+    "type": "readOnly",
+    "networkAccess": false
+  },
+  "mcp_tools_empty": true,
+  "aggregate_visible_bytes": 580277,
+  "verdict": "not ready",
+  "finished": 1794539428.6458225
+}

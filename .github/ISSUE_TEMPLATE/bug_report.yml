@@ -1,0 +1,50 @@
+name: Bug report
+description: Report something in AMC that does not work as documented.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Include no secrets and no personal data (home paths, emails).
+        A vulnerability is never an issue: use the private reporting that SECURITY.md
+        describes (Security, then Report a vulnerability).
+  - type: dropdown
+    id: edition
+    attributes:
+      label: Edition
+      options:
+        - Claude Code edition
+        - Codex edition
+    validations:
+      required: true
+  - type: input
+    id: amc-version
+    attributes:
+      label: AMC version
+      description: A release tag or a commit.
+    validations:
+      required: true
+  - type: input
+    id: cli-versions
+    attributes:
+      label: Claude Code and Codex CLI versions
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+  - type: textarea
+    id: output
+    attributes:
+      label: Relevant records or output

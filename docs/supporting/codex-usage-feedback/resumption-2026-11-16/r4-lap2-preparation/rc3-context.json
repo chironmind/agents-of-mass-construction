@@ -1,0 +1,63 @@
+{
+  "source": "docs/supporting/codex-usage-feedback/reviewer-continuity/rc3/offline-validation.json",
+  "source_sha256": "4d7adbe10b8c6599b17ca4f1a51b5db5cdfd1776085a262ac765e40007fce4ad",
+  "evidence": {
+    "kind": "Offline RC3 validation; no current native qualification or independent review claimed",
+    "source_parent": "40d1822177d57ee74a034ce0b5230074b1597130",
+    "source_changes": {
+      "codex/scripts/amc_review.py": "61c1e05d602ebe0754f96347e2c10569ed34eae0d7d624f054fea8c40fbf9b8d",
+      "codex/tests/test_review_sessions.py": "efac125e177c0d499f8c937e56ff3c304dfddd77d2297691956fc9c7877f8913"
+    },
+    "unchanged_parent_trees": {
+      "common": "730a88bbaf085382602818dc522b970f1c1fd88e",
+      "claude": "081378c53746ed6f9821d65628f8b41289484274"
+    },
+    "offline_probes": {
+      "command": [
+        "python3",
+        "-B",
+        "docs/supporting/codex-usage-feedback/reviewer-continuity/rc3/offline_integration.py",
+        "~/Projects/amc"
+      ],
+      "exit_code": 0,
+      "tests": 8,
+      "seconds": 52.192,
+      "usage_observations": [
+        {
+          "foreign_session": "ae3dea4c-366f-4947-8061-63c0bee59b0a",
+          "claude_counts": 1,
+          "codex_counts": 0,
+          "repeat_reads_stable": true,
+          "limit": "Observation only; per-host stable reporting is not complete cross-host attribution."
+        }
+      ],
+      "log": "docs/supporting/codex-usage-feedback/dump/rc3-offline-2026-11-16/final-integration.log",
+      "log_sha256": "b583f3c2e9ecbfefae680997cae9fe96c3a339c5247d6d81265a1289144cc54a"
+    },
+    "criteria": {
+      "real_host_recording_both_orders": "passed with scripted provider responses",
+      "foreign_lap_breaks_continuation_and_carries_findings": "passed; fresh replacement, five-lap limit preserved",
+      "cross_process_dispatch_and_qualification_locks": "passed both directions",
+      "cross_process_recording_locks": "passed both directions after Codex correction",
+      "retry_after_lock_without_resend": "passed",
+      "legacy_record_retained_without_invented_sidecar": "passed",
+      "packaged_recovery_and_recording_no_source_reads": "passed",
+      "copied_package_delivery_and_export": "passed",
+      "mixed_usage_complete_attribution": "NOT MET: RC3-LOCAL-2 policy-deferred reporting limitation",
+      "historical_B1_inventory": "33/33 reconciled; no observed activity; server-request coverage unknown",
+      "current_native_qualification": "pending",
+      "independent_integration_reviews": "pending"
+    },
+    "activity_audit": {
+      "path": "docs/supporting/codex-usage-feedback/reviewer-continuity/rc3/activity-audit.json",
+      "sha256": "e2a4ea79cdc017b7678595a2f0c2f33617e64ca3d1dd0ca25f39ac6d8aabfe67"
+    },
+    "claude_product_unchanged": true,
+    "claude_acceptance_tests_unchanged_since": "9833bc63",
+    "new_model_calls": 0,
+    "new_review_rounds": 0,
+    "installed": false,
+    "disposition": "RC3-LOCAL-1 fixed and locally validated; RC3-LOCAL-2 deferred under adopted policy. No combined release readiness or owner acceptance inferred."
+  },
+  "omission_note": "Historical suite commands/log hashes, duplicate package hashes, retained-failed-run inventories and summary counts remain in the original record. All actual probe outcomes, qualification limits and dispositions retained; current suites are re-run for the correction."
+}

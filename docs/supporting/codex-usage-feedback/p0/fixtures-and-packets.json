@@ -1,0 +1,305 @@
+{
+  "fixture_source": "unchanged baseline runtime, synthetic records only",
+  "source_commit": "85850728ab236efab10d735fa0e3113599850325",
+  "runtime_baseline": "eced6859; common/claude/codex diff asserted empty",
+  "script_sha256": "afc65ed4df23ee0310631345126e2a8c2c94585c22488ae243538f594aa819b9",
+  "fixture": "docs/supporting/codex-usage-feedback/dump/p0/legacy-fixture-expanded",
+  "checkpoints": [
+    {
+      "label": "draft-intake",
+      "head": "31b635c69a9dd9ddd4571958b160e24462f271de",
+      "stage": "intake",
+      "branch": "main",
+      "files": {
+        "README.md": "f7a891a88bbe140f3b29d2532cc7762ecc10292b676a6abcf84a11df00981395",
+        "amc-codex.json": "45c94009234f3105787423bbe89d0788b2c563dd9c3d63373756ec0cf91930fa",
+        "amc.json": "78a82ee56b7756cbc52e5dc7992aba84fe5ca0d701bf2675a489942e668eb5ee",
+        "docs/supporting/intake.md": "1e30f01b7d55587dd3a4f8c94c3cf49ad7f12acf00417bc48914f3a4f2a7f1d6",
+        "docs/supporting/temp/.gitignore": "aae815b9313ef60fb99d51bec324f3de1cea5256d6bbf58a660578b3e2d5815c",
+        "docs/supporting/temp/README.md": "7909875cd96e6fd97c9e145b28ae318237454777ffe12e73c67a4502e12d70b6"
+      }
+    },
+    {
+      "label": "approved-spec",
+      "head": "66cb6e157eb48680b6cbd447ee8cb25e41d1ee9c",
+      "stage": "plan",
+      "branch": "main",
+      "files": {
+        "README.md": "f7a891a88bbe140f3b29d2532cc7762ecc10292b676a6abcf84a11df00981395",
+        "amc-codex.json": "45c94009234f3105787423bbe89d0788b2c563dd9c3d63373756ec0cf91930fa",
+        "amc.json": "78a82ee56b7756cbc52e5dc7992aba84fe5ca0d701bf2675a489942e668eb5ee",
+        "docs/spec.md": "4b401bb6e85addecb279b5f964c289a6d86cc70380e6149d2dae79c0863e6f28",
+        "docs/supporting/intake.md": "5b82edd9facc6ddb49f537917366b5303ed86f2cf12e0d3319383018ad5c1a9b",
+        "docs/supporting/temp/.gitignore": "aae815b9313ef60fb99d51bec324f3de1cea5256d6bbf58a660578b3e2d5815c",
+        "docs/supporting/temp/README.md": "7909875cd96e6fd97c9e145b28ae318237454777ffe12e73c67a4502e12d70b6"
+      }
+    },
+    {
+      "label": "revised-spec-draft",
+      "head": "04e25cbb4395722033def548f50f77b244d30d2d",
+      "stage": "spec",
+      "branch": "main",
+      "files": {
+        "README.md": "f7a891a88bbe140f3b29d2532cc7762ecc10292b676a6abcf84a11df00981395",
+        "amc-codex.json": "45c94009234f3105787423bbe89d0788b2c563dd9c3d63373756ec0cf91930fa",
+        "amc.json": "78a82ee56b7756cbc52e5dc7992aba84fe5ca0d701bf2675a489942e668eb5ee",
+        "docs/spec.md": "943aed01f1bcd0d2c18bef8493593553dd425e79678d087b392abae35c1df1a2",
+        "docs/supporting/intake.md": "5b82edd9facc6ddb49f537917366b5303ed86f2cf12e0d3319383018ad5c1a9b",
+        "docs/supporting/temp/.gitignore": "aae815b9313ef60fb99d51bec324f3de1cea5256d6bbf58a660578b3e2d5815c",
+        "docs/supporting/temp/README.md": "7909875cd96e6fd97c9e145b28ae318237454777ffe12e73c67a4502e12d70b6"
+      }
+    },
+    {
+      "label": "mid-wave",
+      "head": "d54854ba58cd98b982a1a8df8649f9c4c9f105c4",
+      "stage": "build",
+      "branch": "amc/phase-1",
+      "files": {
+        "README.md": "f7a891a88bbe140f3b29d2532cc7762ecc10292b676a6abcf84a11df00981395",
+        "amc-codex.json": "45c94009234f3105787423bbe89d0788b2c563dd9c3d63373756ec0cf91930fa",
+        "amc.json": "78a82ee56b7756cbc52e5dc7992aba84fe5ca0d701bf2675a489942e668eb5ee",
+        "docs/phase-1/plan.md": "a5673f77be3203515f510ac6dce14a8b88a00c9409d307c0ccc15823fa02915d",
+        "docs/phase-1/wave-1/sum.md": "c93c0f4508c543e58095ac463fac83abb832e7f4fb6e26e08429909f892a976c",
+        "docs/spec.md": "4b401bb6e85addecb279b5f964c289a6d86cc70380e6149d2dae79c0863e6f28",
+        "docs/supporting/intake.md": "5b82edd9facc6ddb49f537917366b5303ed86f2cf12e0d3319383018ad5c1a9b",
+        "docs/supporting/temp/.gitignore": "aae815b9313ef60fb99d51bec324f3de1cea5256d6bbf58a660578b3e2d5815c",
+        "docs/supporting/temp/README.md": "7909875cd96e6fd97c9e145b28ae318237454777ffe12e73c67a4502e12d70b6"
+      }
+    },
+    {
+      "label": "completed-deliverable",
+      "head": "0fe2cfe96775e696841b71e9eb5008c6206600b4",
+      "stage": "done",
+      "branch": "main",
+      "files": {
+        "README.md": "f7a891a88bbe140f3b29d2532cc7762ecc10292b676a6abcf84a11df00981395",
+        "amc-codex.json": "45c94009234f3105787423bbe89d0788b2c563dd9c3d63373756ec0cf91930fa",
+        "amc.json": "78a82ee56b7756cbc52e5dc7992aba84fe5ca0d701bf2675a489942e668eb5ee",
+        "docs/phase-1/closeout.md": "29c77aff28c38e4add54d296de8734d9a0520b5ca73b3913c7421fbc65fdfacc",
+        "docs/phase-1/plan.md": "a5673f77be3203515f510ac6dce14a8b88a00c9409d307c0ccc15823fa02915d",
+        "docs/phase-1/wave-1/sum.md": "dcc95a42fc3b90af9ed235ad07fa6bdbb288d4e9bf2cea20a7c26684e249decc",
+        "docs/spec.md": "4b401bb6e85addecb279b5f964c289a6d86cc70380e6149d2dae79c0863e6f28",
+        "docs/supporting/decisions/1794516131049673533.md": "fd2528cd1cd8a4a0e133ed37c5adc6e6d86e753906ffdad442fb67015ba6da05",
+        "docs/supporting/decisions/1794516131082099762.md": "6d65b754ea543ffb40a0a29c6596ea275d5668e7c941177de2d9292836ea8c9f",
+        "docs/supporting/intake.md": "5b82edd9facc6ddb49f537917366b5303ed86f2cf12e0d3319383018ad5c1a9b",
+        "docs/supporting/temp/.gitignore": "aae815b9313ef60fb99d51bec324f3de1cea5256d6bbf58a660578b3e2d5815c",
+        "docs/supporting/temp/README.md": "7909875cd96e6fd97c9e145b28ae318237454777ffe12e73c67a4502e12d70b6",
+        "sum.py": "3251dbf18617cd67c47707cb9bd1611dbac212ff0ee9814a75b8ce1f34b85aad"
+      }
+    }
+  ],
+  "packets": [
+    {
+      "kind": "spec",
+      "inputs": [
+        {
+          "path": "docs/supporting/intake.md",
+          "source": "project",
+          "revision": "04ebc8ad4954883b674f70b3521b92368a449792",
+          "hash": "5b82edd9facc6ddb49f537917366b5303ed86f2cf12e0d3319383018ad5c1a9b"
+        },
+        {
+          "path": "docs/spec.md",
+          "source": "project",
+          "revision": "04ebc8ad4954883b674f70b3521b92368a449792",
+          "hash": "4b401bb6e85addecb279b5f964c289a6d86cc70380e6149d2dae79c0863e6f28"
+        }
+      ],
+      "revisions": null,
+      "bundle_bytes": 1910,
+      "visible_bytes": 3760,
+      "admitted_by_candidate": true,
+      "packet_sha256": "aba995dd41f4466c62e749d95dccede8e74a2144ae7266725e8d1d856be4fa8b"
+    },
+    {
+      "kind": "plan",
+      "inputs": [
+        {
+          "path": "docs/spec.md",
+          "source": "project",
+          "revision": "04ebc8ad4954883b674f70b3521b92368a449792",
+          "hash": "4b401bb6e85addecb279b5f964c289a6d86cc70380e6149d2dae79c0863e6f28"
+        },
+        {
+          "path": "docs/phase-1/plan.md",
+          "source": "project",
+          "revision": "04ebc8ad4954883b674f70b3521b92368a449792",
+          "hash": "a5673f77be3203515f510ac6dce14a8b88a00c9409d307c0ccc15823fa02915d"
+        }
+      ],
+      "revisions": null,
+      "bundle_bytes": 1927,
+      "visible_bytes": 3777,
+      "admitted_by_candidate": true,
+      "packet_sha256": "579ae80c7c35d89d1f88d8e8104a322ca4de64f618523605df781acb53161cbf"
+    },
+    {
+      "kind": "brief-set",
+      "inputs": [
+        {
+          "path": "docs/spec.md",
+          "source": "project",
+          "revision": "04ebc8ad4954883b674f70b3521b92368a449792",
+          "hash": "4b401bb6e85addecb279b5f964c289a6d86cc70380e6149d2dae79c0863e6f28"
+        },
+        {
+          "path": "docs/phase-1/plan.md",
+          "source": "project",
+          "revision": "04ebc8ad4954883b674f70b3521b92368a449792",
+          "hash": "a5673f77be3203515f510ac6dce14a8b88a00c9409d307c0ccc15823fa02915d"
+        },
+        {
+          "path": "docs/phase-1/wave-1/sum.md",
+          "source": "project",
+          "revision": "04ebc8ad4954883b674f70b3521b92368a449792",
+          "hash": "c93c0f4508c543e58095ac463fac83abb832e7f4fb6e26e08429909f892a976c"
+        }
+      ],
+      "revisions": null,
+      "bundle_bytes": 2191,
+      "visible_bytes": 4046,
+      "admitted_by_candidate": true,
+      "packet_sha256": "42d154974f93e0cf3ce028bd2b9654645db60fa51c3d8324d779c7705e8a32e9"
+    },
+    {
+      "kind": "code",
+      "inputs": [
+        {
+          "path": "docs/spec.md",
+          "source": "project",
+          "revision": "04ebc8ad4954883b674f70b3521b92368a449792",
+          "hash": "4b401bb6e85addecb279b5f964c289a6d86cc70380e6149d2dae79c0863e6f28"
+        },
+        {
+          "path": "docs/phase-1/wave-1/sum.md",
+          "source": "project",
+          "revision": "04ebc8ad4954883b674f70b3521b92368a449792",
+          "hash": "c93c0f4508c543e58095ac463fac83abb832e7f4fb6e26e08429909f892a976c"
+        },
+        {
+          "path": "sum.py",
+          "source": "project",
+          "revision": "04ebc8ad4954883b674f70b3521b92368a449792",
+          "hash": "3251dbf18617cd67c47707cb9bd1611dbac212ff0ee9814a75b8ce1f34b85aad"
+        }
+      ],
+      "revisions": {
+        "base": "c72e5bb277058fee87a638b9dee750cbdfaa8831",
+        "head": "04ebc8ad4954883b674f70b3521b92368a449792"
+      },
+      "bundle_bytes": 2340,
+      "visible_bytes": 4190,
+      "admitted_by_candidate": true,
+      "packet_sha256": "137034cc50c418c2c50093ff6e6652fbe8d4899e5da4e703f778ec0c96fa6218"
+    }
+  ],
+  "baseline_decision_records": [
+    {
+      "path": "docs/supporting/codex-usage-feedback/dump/p0/baseline-decisions-expanded/controller-pending-v1.json",
+      "sha256": "17faf98faf32e700562337b8d3ccc2a20f9bcfa84ee1bb0ff464c5691ae2a9a8",
+      "producer": "baseline Controller.question"
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/dump/p0/baseline-decisions-expanded/legacy-answer-envelope.json",
+      "sha256": "6d6413a6cced890f47ff545069530eff61439e5e358d4a74c2e2fe38935de8c1",
+      "producer": "synthetic client serialization consumed by unchanged baseline Relay"
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/dump/p0/baseline-decisions-expanded/legacy-relay-events.jsonl",
+      "sha256": "565cfac091907e01f9d4868d0215ff08ae3ab63027886020a637579868746313",
+      "producer": "baseline Relay.question"
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/dump/p0/baseline-decisions-expanded/answered-decision-v1.md",
+      "sha256": "fd2528cd1cd8a4a0e133ed37c5adc6e6d86e753906ffdad442fb67015ba6da05",
+      "producer": "baseline Controller.question and decision"
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/dump/p0/baseline-decisions-expanded/joined-label-decision-v1.md",
+      "sha256": "6d65b754ea543ffb40a0a29c6596ea275d5668e7c941177de2d9292836ea8c9f",
+      "producer": "baseline Controller._request joined label/description"
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/dump/p0/baseline-decisions-expanded/controller-answered-v1.json",
+      "sha256": "8a3fd4241373cb6f8fe1e32adfcb897323cd1d30b9ca8e7bcef50b7732586616",
+      "producer": "baseline Controller after both answered decisions"
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/dump/p0/question-resumption/relay-eof-pending.json",
+      "sha256": "4a5deeb682a5d37d1bcfba5e40ba83aea5d15765482018b14de041e4b56bb591",
+      "producer": "unchanged baseline Relay.question after EOF"
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/dump/p0/question-resumption/relay-eof-events.jsonl",
+      "sha256": "8ec02d7f1af418e0647aace0df005907ab8e85e3a3dba78b78366f6723762fca",
+      "producer": "unchanged baseline Relay.question after EOF"
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/dump/p0/question-resumption/controller-recovered-state.json",
+      "sha256": "16003b1362be932b1aebcce2fa725fd10f8c60f4047f7658ebb3b36fada118b9",
+      "producer": "unchanged baseline Controller.recover"
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/dump/p0/question-resumption/controller-recovered-decision.md",
+      "sha256": "693828121481d272b5b1688d2e74c0a7a5484d03721bae707ae50b7cd8306c59",
+      "producer": "unchanged baseline Controller.recover re-asks with a new UUID"
+    }
+  ],
+  "candidate_visible_budget": 672000,
+  "real_packet_comparison": [
+    {
+      "label": "successful AMC plan",
+      "visible_bytes": 361671,
+      "admitted": true
+    },
+    {
+      "label": "failed project-p original",
+      "visible_bytes": 2334478,
+      "bundle_bytes": 2329382,
+      "admitted": false
+    },
+    {
+      "label": "successful project-p retry lap 1",
+      "visible_bytes": 1864149,
+      "bundle_bytes": 1858019,
+      "admitted": false
+    },
+    {
+      "label": "successful project-p retry lap 2",
+      "visible_bytes": 2195857,
+      "input_tokens_including_cache": 956411,
+      "admitted": false
+    }
+  ],
+  "compatibility_gate": "FAIL: candidate rejects previously successful retry; no qualified exact counter",
+  "resumption_capture": {
+    "source_revision": "2dba475839f973ef04f1fbe0ef34ee0d0e87334c",
+    "script_path": "docs/supporting/codex-usage-feedback/p0/capture_question_resumption.py",
+    "script_sha256_at_execution": "78c4d8c413291f08d6d4d0b61b0c9518ed84de11b51477fce1c65070fd4bc323",
+    "binding": "exact execution bytes hashed by the running script; uncommitted at execution",
+    "relay": "EOF preserves original pending ID unchanged",
+    "controller": "recover re-asks the text with a new UUID; original pending ID is not preserved in the written decision",
+    "original_capture": "controller-pending-v1 was superseded unanswered; original answered/joined examples are independent, not its resolution chain",
+    "native_joined_limit": "baseline joined decision drops the native question ID and separate label/description"
+  },
+  "capture_script_binding": {
+    "status": "exact execution hash; script uncommitted at execution",
+    "retained_revision": "999d3835",
+    "recorded_execution_sha256": "afc65ed4df23ee0310631345126e2a8c2c94585c22488ae243538f594aa819b9",
+    "retained_script_sha256": "afc65ed4df23ee0310631345126e2a8c2c94585c22488ae243538f594aa819b9",
+    "identity_verified": true
+  },
+  "editorial_annotations": {
+    "method": "Codex hand annotation after the two captures; these sections are not output claimed from either capture script",
+    "real_packet_comparison": {
+      "source": "p0/compatibility-failure.json comparison_packets: successful AMC plan and three named project-p attempts",
+      "source_sha256": "869fce7e1af718a11e4378722aa8a03ce592a21ecc5f6c9d0463e0400e01ebf7",
+      "transformation": "Copy complete visible bytes; retain separately labelled bundle bytes; compare each visible size with 672000"
+    },
+    "capture_script_binding": {
+      "source": "Git 999d3835:p0/capture_fixtures.py and original inventory.script_sha256",
+      "command": "git show 999d3835:docs/supporting/codex-usage-feedback/p0/capture_fixtures.py; compare SHA-256 to recorded script_sha256",
+      "result": "equal; both afc65ed4df23ee0310631345126e2a8c2c94585c22488ae243538f594aa819b9"
+    }
+  }
+}

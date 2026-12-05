@@ -1,0 +1,90 @@
+{
+  "verdict": "not ready",
+  "resolved": [],
+  "findings": [
+    {
+      "severity": "BLOCKING",
+      "file": "codex/scripts/amc_review_budget.py",
+      "line": 237,
+      "problem": "The underestimate gate compares tokens added over baseline with the case's total serialized bytes, so the baseline's ~1,799 visible bytes become slack. At the recorded case sizes, a tokenizer producing about 1.45\u20131.64 tokens per added byte still qualifies, which contradicts C3's rule that a measured underestimate blocks the fallback; the 4x fake at test_review_budget.py:216 cannot detect this.",
+      "fix": "Record the baseline case's serialized visible bytes, fail when `peak-baseline > visible-baseline_visible`, and add a fake-CLI test just above 1.0 added token per added byte that must not qualify."
+    },
+    {
+      "severity": "BLOCKING",
+      "file": "codex/scripts/amc_review_budget.py",
+      "line": 215,
+      "problem": "The reserve check raises when native maxOutputTokens is below output_reserve, which is a safe over-reservation. It accepts any larger native output capacity, the case where the 128,000 reserved output tokens no longer cover the request inside the 1,000,000 window.",
+      "fix": "Require an integer `0 < maxOutputTokens <= output_reserve` (missing/unknown fails) and add a fake-CLI test where maxOutputTokens exceeds the reserve and qualification is refused."
+    },
+    {
+      "severity": "BLOCKING",
+      "file": "codex/scripts/amc_review_budget.py",
+      "line": 192,
+      "problem": "profile_for() does not check native_cli, so after a Codex CLI upgrade the stale native staged profile is reused here. run() then raises 'Native CLI changed; requalify' at the first probe, so the documented budget preflight can never refresh the native transport qualification (host-codex.md:266-269); the early return at line 176 also never validates the native profile.",
+      "fix": "Accept a native profile only when `native_profile['native_cli'].rsplit('/',1)[-1] == identity['cli_version'].split()[-1]` (on both the reuse and early-return paths), otherwise run native_qualify, and add a changed-native-CLI test."
+    },
+    {
+      "severity": "BLOCKING",
+      "file": "codex/scripts/amc_review_budget.py",
+      "line": 248,
+      "problem": "When a committed receipt exists but its private probe evidence is gone (for example after the documented end-of-run temp cleanup), _qualify reruns native qualification and all six probes. Only then does it refuse because the receipt path exists, spending quota with no path to success.",
+      "fix": "Check `receipt_path(root,identity).exists()` before any usage gate or probe and fail immediately with a specific invalid-receipt diagnostic and recovery instruction."
+    },
+    {
+      "severity": "BLOCKING",
+      "file": "codex/tests/test_review_budget.py",
+      "line": 91,
+      "problem": "The compatibility test admits and refuses only through the Codex 600,000-byte profile, using tiny hand-built strings rather than old-assembler packets. C3's preferred Claude candidate (672,000) is never shown to admit the recorded 361,671-byte success or refuse the recorded near-window retries and the 2,329,382-byte overflow, and 1,000,000 is not a recorded near-window size.",
+      "fix": "Parametrize over the Claude and Codex profiles, building packets with review.evidence() from synthetic fixtures at the recorded routine, near-window and overflow sizes/shapes, and assert admission or refusal for every class under each provider."
+    },
+    {
+      "severity": "MINOR",
+      "file": "codex/scripts/amc_review.py",
+      "line": 451,
+      "problem": "Normal Claude reviews never compare the dispatched stream's init.claude_code_version or modelUsage contextWindow with the admitted receipt binding. A CLI auto-update or reduced window between admission and dispatch therefore goes undetected, whereas Codex run() does check native_cli.",
+      "fix": "After extract(), verify the init version and the observed contextWindow against the admission report's binding/profile, and fail the attempt as unqualified on mismatch."
+    },
+    {
+      "severity": "MINOR",
+      "file": "codex/scripts/amc_review_budget.py",
+      "line": 200,
+      "problem": "Claude probes go through review() with a non-'preflight' stage and Codex probes call run() with probe=False. All six qualification sessions are therefore registered in the usage ledger as accepted 'reviewer' sessions.",
+      "fix": "Add an explicit probe-registration argument (without enabling run()'s 256-character probe chunking) and treat the qualification stage as a probe with accepted_review false in claude_attempt."
+    },
+    {
+      "severity": "MINOR",
+      "file": "codex/scripts/amc_preflight.py",
+      "line": 34,
+      "problem": "Every unqualified attempt is listed as a pending resume, including laps since recorded and the subject-less host-preflight probe, whose resume command lacks --subject, so main() would dispatch it as formal subject 'preflight'. The host-preflight paragraph also does not say its reviewer check now needs a prior --review-budget qualification.",
+      "fix": "Save resume commands only for scoped reviews, list only attempts whose review_scope is still the next unfinished lap, and document the budget-preflight prerequisite in host-codex.md's host-preflight paragraph."
+    },
+    {
+      "severity": "MINOR",
+      "file": "codex/scripts/amc_preflight.py",
+      "line": 28,
+      "problem": "Only ValueError/OSError become the structured 'unqualified' result, so ProtocolError (RuntimeError) from native probes or CheckError from settings escape as tracebacks. A CLI-version/binding failure also occurs before _qualify creates its Execution, so no durable 'Review profile unqualified' checkpoint is retained.",
+      "fix": "Create the qualification Execution before binding_record and catch Exception in review_budget_preflight, returning the structured unqualified result with the attempt path."
+    },
+    {
+      "severity": "MINOR",
+      "file": "codex/scripts/amc_review.py",
+      "line": 200,
+      "problem": "Record-time verification checks serialized-packet.json against the report but never re-derives it from the submitted prompt.txt or checks the report's provider. The admission is therefore not bound to the packet actually dispatched.",
+      "fix": "Recompute serialize(meta['provider'], prompt.txt, schema) and require its digest to equal report['packet_sha256'] and report['provider'] to equal meta['provider']."
+    },
+    {
+      "severity": "MINOR",
+      "file": "codex/scripts/amc_review.py",
+      "line": 330,
+      "problem": "Claude prompt_too_long is categorized only through transport_error on a nonzero exit and only when the literal 'prompt_too_long' appears, a shape supplied by the synthetic fake without retained native CLI evidence (unlike the Codex ErrorNotification schema). An is_error result with exit 0, or differently worded error text, would not set overflow_packet and would allow an unchanged retry.",
+      "fix": "Classify from the single structured result event regardless of exit code and retain captured native Claude prompt-too-long stream evidence for the qualified CLI version."
+    },
+    {
+      "severity": "MINOR",
+      "file": "codex/scripts/amc_review_budget.py",
+      "line": 125,
+      "problem": "The scoped diff (up to 2 MB) is folded into a single 'instructions/schema/diff/serialization' contributor. A code-review refusal therefore cannot tell the author whether files or the diff need splitting.",
+      "fix": "Have evidence() return the diff section's visible bytes and report diff, instructions/schema and JSON-escaping overhead as separate largest-contributor entries."
+    }
+  ]
+}

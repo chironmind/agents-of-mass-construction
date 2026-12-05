@@ -1,0 +1,14 @@
+{
+  "result": "PASS",
+  "actual_source_patch_entry_with_transport": 591729,
+  "future_validation_qualification_dispositions": 6000,
+  "projection": 597729,
+  "ceiling": 600000,
+  "preparation": "Full dependency excerpt uses numbered 25-line blocks with exact reconstructed original framing checked; every source line and header remains. No source, finding or metadata omitted.",
+  "proof": {
+    "json_documents": 34,
+    "shared_objects": 231,
+    "verification": "Every expanded JSON document equals the canonical original, including types. All other full bodies retained."
+  },
+  "fix_sha256": "e3c478b232b626588224804063ba3c061661c0144ba8e82453e3e606c0ab1b18"
+}

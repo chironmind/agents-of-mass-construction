@@ -1,0 +1,151 @@
+{
+  "result": "PASS",
+  "scope": "Existing fresh-session route on updated CLI, not reviewer continuation",
+  "receipt": {
+    "state": "qualified",
+    "binding": {
+      "provider": "claude",
+      "binding": {
+        "model": "claude-opus-5-5",
+        "effort": "xhigh"
+      },
+      "profile": {
+        "version": 1,
+        "model": "claude-opus-5-5",
+        "context_window": 1000000,
+        "visible_input_budget": 672000,
+        "output_reserve": 128000,
+        "host_reserve": 100000,
+        "safety_margin": 100000,
+        "count_mode": "utf8-bytes-v1"
+      },
+      "cli_version": "2.1.325 (Claude Code)",
+      "package_hash": "6f87b0915a1e38b9f11536b474fe081ab4883251a464064adc923bca60bcce1b",
+      "counter_method_version": 2,
+      "schema_sha256": "8d9c7263285738d8adc54716ee408d0ad892132116f22b7482afe0b61f5a8d9f"
+    },
+    "baseline_host_schema_tokens": 3384,
+    "baseline_visible_bytes": 1799,
+    "probes": [
+      {
+        "case": "baseline",
+        "visible_bytes": 1799,
+        "window": 1000000,
+        "first_input_tokens": 3384,
+        "peak_input_tokens": 3384,
+        "added_tokens": 0,
+        "session_id": "c2626257-e8b4-4ab5-92c8-7355bc01e140",
+        "execution_record": "docs/supporting/executions/review-review-budget-qualification-20261114T102703-7adbd29b5734.md",
+        "evidence": {
+          "docs/supporting/temp/amc/review-review-budget-qualification-20261114T102703-7adbd29b5734/review.stdout.jsonl": "55b62781feeea2150a23ab63b3cbd57fd0c62912548a5b8729da03957845977b",
+          "docs/supporting/temp/amc/review-review-budget-qualification-20261114T102703-7adbd29b5734/prompt.txt": "9dcc3d9988d075440ad7f606bf3b193bea0d7ec3c7c75e477803564fd9860bd3",
+          "docs/supporting/temp/amc/review-review-budget-qualification-20261114T102703-7adbd29b5734/manifest.json": "7facbb8a23669fe17acbf1ff2fb9105a604f4cf3979a0e9e72008eb4935c074e"
+        }
+      },
+      {
+        "case": "prose",
+        "visible_bytes": 4599,
+        "window": 1000000,
+        "first_input_tokens": 4185,
+        "peak_input_tokens": 4185,
+        "added_tokens": 801,
+        "session_id": "2c1b8952-eab8-46ab-9c38-00e17ed57823",
+        "execution_record": "docs/supporting/executions/review-review-budget-qualification-20261114T102708-4d66b4086a04.md",
+        "evidence": {
+          "docs/supporting/temp/amc/review-review-budget-qualification-20261114T102708-4d66b4086a04/review.stdout.jsonl": "fe279c712171575c5797b784a8760b0b8580775a9092e5c1e578e000c39ec583",
+          "docs/supporting/temp/amc/review-review-budget-qualification-20261114T102708-4d66b4086a04/prompt.txt": "e79d0b6c6ff7458b01533eeeb67b4c6f0e5cca448e3a7ffd61d091ac1e1c9bee",
+          "docs/supporting/temp/amc/review-review-budget-qualification-20261114T102708-4d66b4086a04/manifest.json": "c7bffa31aeb988fdeea42772ca0851bec56952db31676d5e076aa01250204be4"
+        }
+      },
+      {
+        "case": "code",
+        "visible_bytes": 3999,
+        "window": 1000000,
+        "first_input_tokens": 4385,
+        "peak_input_tokens": 4385,
+        "added_tokens": 1001,
+        "session_id": "5099451b-fdcd-4cdd-b005-6263d629ad9a",
+        "execution_record": "docs/supporting/executions/review-review-budget-qualification-20261114T102713-1cae4284f5f9.md",
+        "evidence": {
+          "docs/supporting/temp/amc/review-review-budget-qualification-20261114T102713-1cae4284f5f9/review.stdout.jsonl": "c9e821d3f29c7a65251c7b714ddcf5b0d394c1a3b9c64c4beda67e1ba1f944f0",
+          "docs/supporting/temp/amc/review-review-budget-qualification-20261114T102713-1cae4284f5f9/prompt.txt": "5156f2da0b255e5dbfb9ee22efe3f8c521d8d1ae357b4c4ab8dbd3830fc32fa8",
+          "docs/supporting/temp/amc/review-review-budget-qualification-20261114T102713-1cae4284f5f9/manifest.json": "e00ca12c9fbc4d29d611929fe88086d9d65f466d54eb63d5643f467a0136bde2"
+        }
+      },
+      {
+        "case": "hex",
+        "visible_bytes": 5757,
+        "window": 1000000,
+        "first_input_tokens": 5934,
+        "peak_input_tokens": 5934,
+        "added_tokens": 2550,
+        "session_id": "a95116e4-f163-4e76-a1a7-87c6739599ec",
+        "execution_record": "docs/supporting/executions/review-review-budget-qualification-20261114T102719-726ea02af3b4.md",
+        "evidence": {
+          "docs/supporting/temp/amc/review-review-budget-qualification-20261114T102719-726ea02af3b4/review.stdout.jsonl": "875228a1c087090cd82ae3443547a6d67d089b7868d5aa414ff6bd4a6649d918",
+          "docs/supporting/temp/amc/review-review-budget-qualification-20261114T102719-726ea02af3b4/prompt.txt": "3a634acbd197b9f84094ea5687e6e393e76b78f9e3212c88ebae56114e64e426",
+          "docs/supporting/temp/amc/review-review-budget-qualification-20261114T102719-726ea02af3b4/manifest.json": "6174f41cc915f231f1be6949cd539ef49487c40cc2f275995c9b8dc4bb327026"
+        }
+      },
+      {
+        "case": "unicode",
+        "visible_bytes": 4424,
+        "window": 1000000,
+        "first_input_tokens": 4397,
+        "peak_input_tokens": 4397,
+        "added_tokens": 1013,
+        "session_id": "e9a41090-287a-4f2f-890a-30765baaae63",
+        "execution_record": "docs/supporting/executions/review-review-budget-qualification-20261114T102725-948af78509fa.md",
+        "evidence": {
+          "docs/supporting/temp/amc/review-review-budget-qualification-20261114T102725-948af78509fa/review.stdout.jsonl": "3d331cbcae5a3fb0396be5f94555bcec23094a17ac224be2a439dd71b16fa3a6",
+          "docs/supporting/temp/amc/review-review-budget-qualification-20261114T102725-948af78509fa/prompt.txt": "f230601f5f26ae504b46d6f0ec873131827ccce721a664366214c6ce4b0c6ef1",
+          "docs/supporting/temp/amc/review-review-budget-qualification-20261114T102725-948af78509fa/manifest.json": "2dbf00bfcd21438b40e32a9545b79517ca72be6d90c9cf8810370691128bc1b3"
+        }
+      },
+      {
+        "case": "structured",
+        "visible_bytes": 3961,
+        "window": 1000000,
+        "first_input_tokens": 4354,
+        "peak_input_tokens": 4354,
+        "added_tokens": 970,
+        "session_id": "467f59ed-8d89-486f-ba9c-ebd33dc4b7e3",
+        "execution_record": "docs/supporting/executions/review-review-budget-qualification-20261114T102731-db0a88f4565c.md",
+        "evidence": {
+          "docs/supporting/temp/amc/review-review-budget-qualification-20261114T102731-db0a88f4565c/review.stdout.jsonl": "30cc147eb832aa3af1d107b595932fa0a321eb7277df05cb1835f80b4b546ae4",
+          "docs/supporting/temp/amc/review-review-budget-qualification-20261114T102731-db0a88f4565c/prompt.txt": "3445acfe56ade51df5518d474c21ec54ed9ffddfdd01d948c6f81db5d7da4f1d",
+          "docs/supporting/temp/amc/review-review-budget-qualification-20261114T102731-db0a88f4565c/manifest.json": "ba44cc73f74e5c1fc8c22a7d1e6890295afc8987408aa9195a8bff7cc719d67f"
+        }
+      }
+    ],
+    "execution": "docs/supporting/temp/amc/review-probe-budget-claude-20261114T102702-324b006f84ea",
+    "receipt": "docs/supporting/review-profiles/claude-40b8482866113aa524fc65d4b387c08ee4df793b423a7593c5a54dbec7e2fa42.json",
+    "receipt_sha256": "7cc0ad8f3b07dcf393655c9f00d3f602fd969490be4e6da6d24702de84d8c171"
+  },
+  "response": {
+    "state": "qualified",
+    "selection": {
+      "provider": "claude",
+      "route": "preferred",
+      "reason": "ok",
+      "basis": {
+        "preferred": "claude",
+        "policy": "usage-only",
+        "preferred_usage": "ok",
+        "fallback_usage": "unknown codex_10080",
+        "quota_refusal": false
+      },
+      "policy_hash": "e2c7a88878ea0216d672297713839823ba195fb6130554eb30c604454729a947"
+    },
+    "receipt": "docs/supporting/review-profiles/claude-40b8482866113aa524fc65d4b387c08ee4df793b423a7593c5a54dbec7e2fa42.json",
+    "receipt_sha256": "7cc0ad8f3b07dcf393655c9f00d3f602fd969490be4e6da6d24702de84d8c171",
+    "resume_reviews": [],
+    "completed_review_laps_added": 0
+  },
+  "raw_result_path": "docs/supporting/codex-usage-feedback/dump/reviewer-continuity/claude-2.1.325-qualification.stdout.json",
+  "raw_result_sha256": "61694b1f330b3911c1af551cc11879c1da3960da32eba9d4c54554f90ef767ee",
+  "fixture_receipt_commit": "e6638e7ce8dc65bd3a0dca107bb66ba89aadcb60",
+  "completed_review_laps_added": 0,
+  "usage_policy": "Normal measured policy; no override",
+  "supersedes_for_current_dispatch": "Historical 2.1.322 receipt remains archived; current native binding uses this actual six-case receipt"
+}

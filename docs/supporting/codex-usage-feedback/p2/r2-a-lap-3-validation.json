@@ -1,0 +1,42 @@
+{
+  "result": "PASS",
+  "review_subject": "R2-A",
+  "fixes_after_reviewed_revision": "5892d85a",
+  "checks": [
+    {
+      "command": "python3 -m unittest discover -s common/tests",
+      "tests": 106,
+      "exit_code": 0,
+      "log": "docs/supporting/codex-usage-feedback/dump/p2-a/common-lap3-final.log",
+      "sha256": "7eaa50023e52542af82a5c5ebf7f794f0e49773078bcf67faefbe7b27aea0b3f"
+    },
+    {
+      "command": "python3 -m unittest discover -s claude/tests",
+      "tests": 69,
+      "exit_code": 0,
+      "log": "docs/supporting/codex-usage-feedback/dump/p2-a/claude-lap3-final.log",
+      "sha256": "d45e55ca4d16a4b9cc426d7f4ab24d483236ae30f4878a67d50e3ff7d7612b61"
+    },
+    {
+      "command": "python3 -m unittest discover -s codex/tests",
+      "tests": 197,
+      "exit_code": 0,
+      "log": "docs/supporting/codex-usage-feedback/dump/p2-a/codex-lap3-final.log",
+      "sha256": "f8282f064c687b3d65693ccb1c66614fd78b8eea56115773974b144cf736d72c"
+    }
+  ],
+  "files": {
+    "common/scripts/amc_check.py": "0b1aca4164ee887324c26c824abda8913c1c5689535feaed8ffa42c9b81fb131",
+    "common/reference/stage-common.md": "899d86c44f21b4a294a60b59b87656d8a3645100528b07a60f0ed4187b7e9b29",
+    "common/tests/test_amc_check.py": "c201574b3f04f11da7526c312208b38ebcc9913d4b7c40c1689514a24f2ecc00",
+    "common/tests/test_common_layer.py": "be4d2d15498eb27e871eee0f51513a6006a27c285a765237d9dbba79ca4e4f92"
+  },
+  "findings_addressed": [
+    "L2-1",
+    "L2-2",
+    "L2-3",
+    "L2-4"
+  ],
+  "independent_follow_up": "due; no finding claimed reviewer-resolved",
+  "scope": "Three allowed common files changed; no host source edits or R2-B/R2-I work."
+}

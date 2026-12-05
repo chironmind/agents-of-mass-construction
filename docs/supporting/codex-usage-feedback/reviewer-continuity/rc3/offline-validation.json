@@ -1,0 +1,147 @@
+{
+  "kind": "Offline RC3 validation; no current native qualification or independent review claimed",
+  "source_parent": "40d1822177d57ee74a034ce0b5230074b1597130",
+  "source_changes": {
+    "codex/scripts/amc_review.py": "61c1e05d602ebe0754f96347e2c10569ed34eae0d7d624f054fea8c40fbf9b8d",
+    "codex/tests/test_review_sessions.py": "efac125e177c0d499f8c937e56ff3c304dfddd77d2297691956fc9c7877f8913"
+  },
+  "unchanged_parent_trees": {
+    "common": "730a88bbaf085382602818dc522b970f1c1fd88e",
+    "claude": "081378c53746ed6f9821d65628f8b41289484274"
+  },
+  "driver_sha256": "5f7ea8fe886a8707674dff4832a1885208ef78abcc02089f18dac5bc6783acb2",
+  "suites": [
+    {
+      "name": "common",
+      "command": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "common/tests"
+      ],
+      "exit_code": 0,
+      "tests": 143,
+      "seconds": 20.424,
+      "log": "docs/supporting/codex-usage-feedback/dump/rc3-offline-2026-11-16/common.log",
+      "log_sha256": "aa24d66d05f29207a8b93916b0eb9d472cbc1dc4c809f2e2382081888be3d51e"
+    },
+    {
+      "name": "claude",
+      "command": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "claude/tests"
+      ],
+      "exit_code": 0,
+      "tests": 137,
+      "seconds": 124.483,
+      "log": "docs/supporting/codex-usage-feedback/dump/rc3-offline-2026-11-16/claude.log",
+      "log_sha256": "56b4c5155953187040f85011f71fbf9b5c3bc3fd4d783a61b87b8b11509164b1"
+    },
+    {
+      "name": "codex",
+      "command": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "codex/tests"
+      ],
+      "exit_code": 0,
+      "tests": 277,
+      "seconds": 194.788,
+      "log": "docs/supporting/codex-usage-feedback/dump/rc3-offline-2026-11-16/codex-recheck.log",
+      "log_sha256": "8efa5e19282a85e15f39e29da29c854de3ca73642b38ab07064f8ec7bc993e10"
+    }
+  ],
+  "tests_passed": 557,
+  "skips": 0,
+  "offline_probes": {
+    "command": [
+      "python3",
+      "-B",
+      "docs/supporting/codex-usage-feedback/reviewer-continuity/rc3/offline_integration.py",
+      "~/Projects/amc"
+    ],
+    "exit_code": 0,
+    "tests": 8,
+    "seconds": 52.192,
+    "usage_observations": [
+      {
+        "foreign_session": "ae3dea4c-366f-4947-8061-63c0bee59b0a",
+        "claude_counts": 1,
+        "codex_counts": 0,
+        "repeat_reads_stable": true,
+        "limit": "Observation only; per-host stable reporting is not complete cross-host attribution."
+      }
+    ],
+    "log": "docs/supporting/codex-usage-feedback/dump/rc3-offline-2026-11-16/final-integration.log",
+    "log_sha256": "b583f3c2e9ecbfefae680997cae9fe96c3a339c5247d6d81265a1289144cc54a"
+  },
+  "package": {
+    "hash": "77fd34513bc63ebff08ffde09a3996a8ad818e7f21f7842a5a661761446dcb59",
+    "runtime_files": 96,
+    "smoke": {
+      "state": "passed",
+      "bundle_hash": "77fd34513bc63ebff08ffde09a3996a8ad818e7f21f7842a5a661761446dcb59",
+      "active": "d0002",
+      "source_reads": "denied by audit hook",
+      "checks": [
+        "bundled imports",
+        "two deliverables",
+        "history preservation",
+        "static export",
+        "clean fixture"
+      ]
+    },
+    "copied_hashes_verified": true,
+    "installed": false,
+    "log": "docs/supporting/codex-usage-feedback/dump/rc3-offline-2026-11-16/package-smoke.log",
+    "log_sha256": "3ff951a18fad32e310dcc552d3dc23d0c8af53928299c06c20d8a1b47482d870"
+  },
+  "criteria": {
+    "real_host_recording_both_orders": "passed with scripted provider responses",
+    "foreign_lap_breaks_continuation_and_carries_findings": "passed; fresh replacement, five-lap limit preserved",
+    "cross_process_dispatch_and_qualification_locks": "passed both directions",
+    "cross_process_recording_locks": "passed both directions after Codex correction",
+    "retry_after_lock_without_resend": "passed",
+    "legacy_record_retained_without_invented_sidecar": "passed",
+    "packaged_recovery_and_recording_no_source_reads": "passed",
+    "copied_package_delivery_and_export": "passed",
+    "mixed_usage_complete_attribution": "NOT MET: RC3-LOCAL-2 policy-deferred reporting limitation",
+    "historical_B1_inventory": "33/33 reconciled; no observed activity; server-request coverage unknown",
+    "current_native_qualification": "pending",
+    "independent_integration_reviews": "pending"
+  },
+  "activity_audit": {
+    "path": "docs/supporting/codex-usage-feedback/reviewer-continuity/rc3/activity-audit.json",
+    "sha256": "e2a4ea79cdc017b7678595a2f0c2f33617e64ca3d1dd0ca25f39ac6d8aabfe67"
+  },
+  "retained_failed_runs": [
+    {
+      "path": "docs/supporting/codex-usage-feedback/dump/rc3-offline-2026-11-16/first-run.log",
+      "sha256": "f46ac03ebf5737f35b229d424cae8523d2c0087c167c895459990fb5381c61dc",
+      "reason": "Confirmed missing lock plus synthetic replacement-history setup error"
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/dump/rc3-offline-2026-11-16/codex.log",
+      "sha256": "6100e913e3f211d09aafcf6cedffe86b08c6129eb2ea49e07bacecd2e669bbde",
+      "reason": "New regression test snapshot preceded its helper-created input; runtime fix unchanged on retry"
+    }
+  ],
+  "claude_product_unchanged": true,
+  "claude_acceptance_tests_unchanged_since": "9833bc63",
+  "new_model_calls": 0,
+  "new_review_rounds": 0,
+  "installed": false,
+  "disposition": "RC3-LOCAL-1 fixed and locally validated; RC3-LOCAL-2 deferred under adopted policy. No combined release readiness or owner acceptance inferred."
+}

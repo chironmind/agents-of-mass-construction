@@ -1,0 +1,90 @@
+{
+  "verdict": "not ready",
+  "resolved": [],
+  "findings": [
+    {
+      "severity": "BLOCKING",
+      "file": "docs/supporting/codex-usage-feedback/p0/report.md",
+      "line": 137,
+      "problem": "review-subjects.md:47-49 requires each subject's planned evidence to be estimated against R0's qualified routine-packet profile before that subject is implemented, and the R0 row (review-subjects.md:24) expects selected profile parameters, but R0 has none (report.md:113, 138-139). The report says P1 can follow R0 without saying how R1's packet will be sized, so the stated P1 entry does not meet an approved precondition.",
+      "fix": "Add a P1-entry section that inventories R1's planned evidence with an estimated full visible byte size, compares it with the 672,000-byte provisional bound (no measured underestimate) and the demonstrated 361,671-byte success as conservative sizing rather than qualification, and records a maintainer decision accepting that basis in place of the qualified profile, or proposes the R1 partition required by review-subjects.md:49."
+    },
+    {
+      "severity": "BLOCKING",
+      "file": "docs/supporting/codex-usage-feedback/p0/report.md",
+      "line": 27,
+      "problem": "The retained checkpoints are mostly handwritten lifecycle files plus initialize() output (capture_fixtures.py:41-55). No baseline-written v1 pending question, legacy {id,answer}/decision record or relay-joined 'label \u2014 description' answer (amc_run.py:140) is inventoried with hashes, although P1 changes exactly those writers and must keep such records resumable (plan.md:62-63, 92-93; contracts.md:201). The relay pending.json written by probe_questions.py:36 sits uninventoried in dump, and the completed-deliverable checkpoint records no file hashes (fixtures-and-packets.json:67-72).",
+      "fix": "Before any P1 edit, extend capture_fixtures.py at eced6859 to produce baseline-runtime pending-question, answered-decision and joined-label relay records (and file hashes for the completed checkpoint), and list their paths and SHA-256s in fixtures-and-packets.json."
+    },
+    {
+      "severity": "MINOR",
+      "file": "docs/supporting/codex-usage-feedback/p0/report.md",
+      "line": 50,
+      "problem": "capability-inventory.json:16 shows owning-chat replies arrive as ordinary asynchronous user messages with neither a question ID nor an option ID, and the usage answer arrived while the colour question was still outstanding, so it was attributed by content. The report records the missing option ID but not the missing question correlation, nor whether 'Yes, extend the allowance' exactly matched a displayed label; usage-question.md is cited (usage-authorization.md:8) but absent from this packet.",
+      "fix": "State in the report and capability-inventory.json that owning-chat answers carry no question ID, so correlation must come from the relay's single outstanding pending record; record whether the owner's text equals a displayed option label; and include usage-question.md in the follow-up packet."
+    },
+    {
+      "severity": "MINOR",
+      "file": "docs/supporting/codex-usage-feedback/p0/report.md",
+      "line": 63,
+      "problem": "The native probe ran under collaborationMode 'plan' (probe_native_question.py:68), and the request carried isOther: true although the prompt did not ask for it (native-question.json:15). The schemas are marked EXPERIMENTAL, and answers is a string array of unconstrained length. 'Native backend protocol is verified' omits these limits, which matter for P1's free-text and duplicate handling.",
+      "fix": "Qualify the report and capability-inventory.json: availability was proven only in plan collaboration mode; isOther free text is indistinguishable from a label on the wire; zero or multiple answers must be handled; and the experimental schema is bound to Codex 0.167.2."
+    },
+    {
+      "severity": "MINOR",
+      "file": "docs/supporting/codex-usage-feedback/p0/question-probes.json",
+      "line": 11,
+      "problem": "stale_id_rejected and the report's 'rejecting a stale answer' (report.md:46-47) overstate the probe, which submitted only an unrelated 'wrong-id' (probe_questions.py:40); no consumed, expired or duplicate ID was replayed.",
+      "fix": "Rename the field to wrong_id_rejected and correct report.md:46-47, or add a probe that resubmits the already-consumed ID and record its result."
+    },
+    {
+      "severity": "MINOR",
+      "file": "docs/supporting/codex-usage-feedback/p0/report.md",
+      "line": 68,
+      "problem": "The model is observed on the measured request (init and modelUsage), but xhigh is confirmed only by a separate '/effort status' process (probe_claude.py:83, 101-103). The measured stream has no effort field, and thinking_tokens is 0 in every probe, so effort on the measured request is inferred, not observed.",
+      "fix": "Reword as requested xhigh via --effort/CLAUDE_CODE_EFFORT_LEVEL and confirmed by a separate /effort status call with identical flags, and state that the measured request's wire metadata does not expose effort."
+    },
+    {
+      "severity": "MINOR",
+      "file": "docs/supporting/codex-usage-feedback/p0/claude-probes-attempt-2.json",
+      "line": 365,
+      "problem": "The probe records bind CLI, model, package and schema but not the source commit or the probe_claude.py/usage_scope.py hashes, nor a profile hash or counter method; native-question.json and question-probes.json also lack a source revision. baseline.json binds eced6859, but no recorded runtime diff against approved 91661b9b supports report.md:9, and the no-counter conclusion (capability-inventory.json:39) has no retained CLI help capture.",
+      "fix": "Add source_commit, script SHA-256s, candidate-profile hash and counter_method ('post-hoc per-request native usage; no pre-dispatch counter') to each probe record, and record an empty common/claude/codex diff from 91661b9b plus the hash of the captured claude --help output."
+    },
+    {
+      "severity": "MINOR",
+      "file": "docs/supporting/codex-usage-feedback/p0/probe-analysis.json",
+      "line": 9,
+      "problem": "estimate_check: true has no stated predicate or committed generator. The arithmetic checks out (each total = input + cache_read + cache_creation; deltas and byte differences match), but total input exceeds visible bytes for baseline, code, hex and structured, so the check holds only if it means total <= visible + host_reserve and marginal tokens <= marginal bytes.",
+      "fix": "Record the exact predicate(s) and the generating script with its hash in probe-analysis.json."
+    },
+    {
+      "severity": "MINOR",
+      "file": "docs/supporting/codex-usage-feedback/p0/probe_claude.py",
+      "line": 69,
+      "problem": "Only 'stop:' blocks dispatch, so attempt 2's first (baseline) request ran with 'unknown claude_300, claude_10080' (claude-probes-attempt-2.json:8-9), i.e. no fresh five-hour reading. report.md:81-82 says five-hour limits stayed in force without disclosing this.",
+      "fix": "Disclose in report.md that the first attempt-2 dispatch had no fresh short-window reading, and cite the normal admission rule that permits unknown readings (or, if the normal review path stops on unknown, state that the probe diverged from it)."
+    },
+    {
+      "severity": "MINOR",
+      "file": "docs/supporting/codex-usage-feedback/p0/compatibility-failure.json",
+      "line": 8,
+      "problem": "completed_retry_input_tokens: 809071 does not show whether it is the input + cache_read + cache_creation sum the report applies to the synthetic probes (report.md:86-87) or only the uncached input_tokens field, which would understate the request. It is also the only large successful packet inventoried for calibrating the required revision.",
+      "fix": "Record that request's input, cache_read, cache_creation and output counters and their sum, and add the other locally recorded successful and failed review packets (bytes and native totals) to compatibility-failure.json."
+    },
+    {
+      "severity": "MINOR",
+      "file": "docs/supporting/codex-usage-feedback/p0/report.md",
+      "line": 116,
+      "problem": "809,071 measured tokens already exceed the 672,000 budget, so an exact counter with the candidate reserves would still reject the successful retry: after the 128,000 output reserve only 62,929 tokens remain for host plus safety. The report offers 'supported counting' as an investigation path without saying that it cannot pass the gate alone.",
+      "fix": "State this arithmetic in the compatibility section so any revision addresses reserves and/or reviewed partitioning, not only the counting method."
+    },
+    {
+      "severity": "MINOR",
+      "file": "docs/supporting/codex-usage-feedback/p0/report.md",
+      "line": 124,
+      "problem": "sites-tools.json retains eight declarations whose own text depends on unretained tools (get_deployment_status, create_source_repository_write_credential, deploy_site_version, list_sites, list_available_access_groups); whether those are exposed is not stated, though C4 resume and status depend on them. The report also omits that create_site and get_site responses carry tokens (source_repository_credential.token, siwc_bypass_bearer_token) and that the tools publish by default, which constrain C4's credential-free bindings and receipt retention (contracts.md:326, 355-356).",
+      "fix": "Record whether each referenced tool is exposed in the owning surface (retaining declarations for those that are), and list the credential-bearing response fields and the publish-by-default guidance as P6/C4 constraints in the Sites section."
+    }
+  ]
+}

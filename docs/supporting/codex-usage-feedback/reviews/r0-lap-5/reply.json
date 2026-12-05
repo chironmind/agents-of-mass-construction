@@ -1,0 +1,11 @@
+{
+  "verdict": "ready",
+  "resolved": [
+    {
+      "finding": 1,
+      "status": "RESOLVED",
+      "evidence": "review-dispositions.md:3 and repair-validation.md:3 now hold cumulative summaries that no longer name a stale lap, report.md:238-240 now requires only the remaining minor repairs to pass follow-up review and states the actual P1 decision was confirmed by R0 lap 3, and review-dispositions.md:88-99 records the lap-4 outcome and this repair, matching review-fixes-lap-4.diff hunks at lines 5-9, 17-28 and 33-57 (supplied revision and full-file hashes not recomputed here)."
+    }
+  ],
+  "findings": []
+}

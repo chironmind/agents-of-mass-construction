@@ -1,0 +1,51 @@
+{
+ "type": "rc2-code split: deterministic source-selection definitions (work-only; bound by sha256 at adoption)",
+ "pinned_revision": "f7da3707b401ece3d551061a9d2e7a24cd390063",
+ "product_trees_equal_at": "ef7094d7e19096a617dedae0861316272d0d2713",
+ "product_trees": {"claude": "51e7cd493133e611a76af45ebff28982015f0547", "common": "a778d0b835414987397e237019cd4c3376440e9b", "codex": "ae1b9e42915aff6058b503d57503f27ea69a10cf"},
+ "plan": {"path": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/lap-7/candidate.md", "sha256": "b6ee785a30eded42e19deea71cc4096d6a8a89ddc37e005c05e70a71cebb737d", "lines": 1151},
+ "rules": {
+  "ranges": "inclusive original line numbers at pinned_revision; every omitted range is listed with its byte count and sha256 in the excerpt",
+  "union": "every plan line and every RC2-relevant parent line is quoted in at least one child",
+  "json": "kept keys complete; every other top-level or kept-parent block is listed by sha256 of its canonical JSON",
+  "python_selection": "top-level definitions by AST, complete source lines; context = depth-1 same-module callees (complete for host source, signature plus docstring for transport source)",
+  "allowance": "a placeholder of exactly the allowance size stands in until the actual file exists at the measured revision; then the actual bytes are measured and must not exceed the allowance, or the forecast is regenerated and the gate decides",
+  "child_checks": "names and outcomes only, no timings or ids, so unchanged results are byte-identical"
+ },
+ "transport": {
+  "subject": "rc2-code-transport",
+  "plan_quote": [[1, 12], [143, 292], [320, 592], [598, 773], [801, 931], [1034, 1083], [1114, 1151]],
+  "plan_omit": [[13, 142, "sections 1-2, history and interview: quoted in host"], [293, 319, "6.1 host file: host"], [593, 597, "6.10 fallback: host"], [774, 800, "tests 16-20: host"], [932, 1033, "section 12: replaced for RC2-code by the amended requirements; quoted in host"], [1084, 1113, "RC3 needs and later continuation: host"]],
+  "parent_quote": [[76, 189]],
+  "o1": {"from": "docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/excerpts/rc2-protocol-observation.substituted.json", "drop": ["o1", "plan_checks", "blockers", "corrections_needed", "non_blocking_observations"], "why": "step-1 observation at the inherited binding and its stop narrative: O2 re-ran O1's scope at the same codex-cli 0.167.2 with the bound profile, and plan section 1 (in host) restates B1, B2 and C1"},
+  "o2": "complete",
+  "rc1": "docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/excerpts/rc1-continuity.json",
+  "interfaces": "docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/excerpts/amc-check-interfaces.md",
+  "surface": {"of": ["claude/scripts/amc_host.py"], "names": ["register", "_usage_paths", "read_windows"], "plus": "every top-level name of amc_host.py that the candidate transport modules reference", "context": "complete", "growth_allowance": 7000},
+  "checks": {"scope": "claude/tests/test_codex_review.py", "allowance": 10000}
+ },
+ "host": {
+  "subject": "rc2-code-host",
+  "plan_quote": [[1, 319], [470, 534], [551, 681], [774, 817], [867, 1151]],
+  "plan_omit": [[320, 469, "6.2-6.5 transport internals: transport"], [535, 550, "6.8 attempts and recovery: transport"], [682, 773, "tests 1-15: transport"], [818, 866, "section 10 step 1: transport"]],
+  "parent_quote": [[1, 75], [190, 303], [331, 350]],
+  "parent_omit": [[76, 189, "session contract and budgets: transport"], [304, 330, "R2-I amendment: no RC2 relevance"]],
+  "o1_keep": [["identities"], ["o0", "exec_surface"], ["o0", "continuation"]],
+  "o2_keep": [["identities"], ["observer"], ["boundary"], ["o2", "thread_start"], ["o2", "seal"], ["o2", "rollout"], ["o2", "final_recheck"], ["o2_failure_conditions"], ["limits"]],
+  "interfaces": ["_parse_list", "parse_frontmatter", "parse_frontmatter_text", "validate_meta", "cmd_review", "main"],
+  "surface": {"of": ["claude/scripts/amc_codex_review.py", "claude/scripts/amc_codex_rpc.py"], "rule": "top-level definitions the candidate amc_host.py references by name, or whose source contains a contract token", "tokens": ["codex-review", "codex-qualify", "cmd_review_bound", "ok ", "import ", "unqualified:", "running ", "recovery-needed ", "stop:", "FAIL ", "claude-app-server-v1", "manifest.json", "meta.json", "recording.json", "claude-edition-codex-", "review-profiles", "claude-edition-reviewer-cwd", "AMC_CLAUDE_REVIEWER_CWD", "amc-claude"], "context": "signatures and docstrings", "allowance": 20000, "over_allowance": "stop before dispatch; regenerate the forecast"},
+  "checks": {"scope": "every other claude/ test, the common and codex suites, plugin validate and details, the inventory check", "allowance": 10000},
+  "change_map": "zero-context hunks of base-to-candidate; removed lines verbatim; additions as candidate line ranges"
+ },
+ "both": {
+  "charter": "common/CHARTER.md",
+  "helpers": ["docs/supporting/codex-usage-feedback/review_ledger.py", "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-2/rc2_code_split.py", "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-2/rc2-code-split-declaration.draft.json"],
+  "allowances": {
+   "instructions": {"bytes": 4000, "draft": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-2/instructions-<child>.draft.txt"},
+   "amended_requirements": {"bytes": 12000, "draft": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-2/candidate-proposal.md", "between": ["<!-- requirements:begin -->", "<!-- requirements:end -->"]},
+   "adoption_record": {"bytes": 3000, "actual": "docs/supporting/claude-reviewer-continuity/sizing-amendment/adoption.json"},
+   "owner_decision": {"bytes": 2000, "actual": "docs/supporting/claude-reviewer-continuity/sizing-amendment/decision.md"}
+  },
+  "not_in_child_packets": {"docs/supporting/claude-reviewer-continuity/native-entry-amendment/request_bytes.py": "work transport guard, bound by sha256 in each lap's metadata", "work review driver": "dispatch mechanism, bound by sha256 in each lap's metadata; reviewed with this amendment"}
+ }
+}

@@ -1,0 +1,326 @@
+{
+  "baseline_plan_sha256": "650e96548900be819c9b58cf21b2a5ded71ada5075bd9812512ae72adba726ac",
+  "baseline_ready_review": "RC2-plan lap5",
+  "complete_original_diff_sha256": "161352c9f50120f8361ab8f42ced5bf9165dfe0ada4d293c294f8d8eefa71017",
+  "complete_original_diff_bytes": 18722,
+  "segments": [
+    {
+      "literal": "diff --git a/docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md b/docs/supporting/claude-reviewer-continuity/astra-model-amendment/candidate-strict.md\nindex 8fda1fe3..cac85d77 100644\n--- a/docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md\n+++ b/docs/supporting/claude-reviewer-continuity/astra-model-amendment/candidate-strict.md\n@@ -67,0 +68,6 @@ The parent plan is approved: `docs/supporting/codex-usage-feedback/reviewer-cont\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/candidate-strict.md",
+      "start": 68,
+      "count": 6,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -149 +155 @@ User:\n-       - `environments: []` is the one candidate control. The generated schema describes an empty list as disabling environment access, but whether it removes any declaration is unobserved.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/candidate-strict.md",
+      "start": 155,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -151 +157 @@ User:\n-     - **Without the boundary, the route stays unqualified.** No receipt is `qualified`, no app-server is started for a lap, and RC2 stops before code (\u00a711 step 1b). \u00a710 states the practical consequence.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/candidate-strict.md",
+      "start": 157,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -171,2 +177,2 @@ User:\n-     - model `gpt-6.1-sol`, effort `xhigh`, provider `openai`;\n-     - context window 475,000;\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/candidate-strict.md",
+      "start": 177,
+      "count": 2,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -186 +192,2 @@ User:\n-     - **Window.** Only the `modelContextWindow` of each `thread/tokenUsage/updated` bound to this thread and turn, checked after that turn and before the next request. The preflight's update gives the first reading, before any evidence.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/candidate-strict.md",
+      "start": 192,
+      "count": 2,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -190 +197 @@ User:\n-       - `config/read`'s `model_context_window` and `model_provider`, both null at O1;\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/candidate-strict.md",
+      "start": 197,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -193,0 +201 @@ User:\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/candidate-strict.md",
+      "start": 201,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -195 +203,2 @@ User:\n-     - Step 1 showed why the departure is needed: the user's configuration resolves to `gpt-6-astra` at `xhigh`, with a window of 258,400. That leaves W \u2212 256,000 = 2,400 tokens, so even a 581-byte synthetic packet failed the check before its second turn (B2).\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/candidate-strict.md",
+      "start": 203,
+      "count": 2,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -198 +207 @@ User:\n-   - **Nothing transfers.** The profile's values are those of the RC1-qualified Codex-edition profile (\u00a71), chosen for comparability. That qualification does not transfer: O2 (\u00a710) and this edition's own receipt (\u00a76.9) must observe and prove the values for this transport.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/candidate-strict.md",
+      "start": 207,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -200,0 +210 @@ User:\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/candidate-strict.md",
+      "start": 210,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -223,0 +234 @@ Records go under `docs/supporting/claude-reviewer-continuity/`:\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/candidate-strict.md",
+      "start": 234,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -281 +292 @@ Rewritten to say the following (RULE-3, RULE-12, RULE-17, RULE-31, RULE-32):\n-2. **Fresh only.** Continuing a reviewer session is unavailable in this edition, for two reasons. Codex's resume cannot set `dynamicTools`, `selectedCapabilityRoots` or `allowProviderModelFallback`, and its thread read cannot prove their values (checked with codex-cli 0.167.2). And the edition has no qualified continuation adapter. Every lap, retry and replacement is a new thread with the complete evidence for its RULE-12 scope. Every lap runs the fixed reviewer profile, `gpt-6.1-sol` at `xhigh` (\u00a73.8), not the model in `~/.codex/config.toml`, which is never changed. Evidence is sent only after the seal proves that the thread declares no native tool and selects no environment. Any tool activity fails the attempt (\u00a76.5).\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/candidate-strict.md",
+      "start": 292,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -349 +360 @@ Each check runs before the native request it guards. A refusal is `stop:`, not a\n-  - W is the reviewer profile's window, 475,000 (\u00a73.8), which the receipt must have proved for this transport.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/candidate-strict.md",
+      "start": 360,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -378 +389 @@ Everything runs under an exclusive non-blocking lock on `<git common dir>/amc-re\n-   - `model=\"gpt-6.1-sol\"` and `model_reasoning_effort=\"xhigh\"`, the reviewer profile (\u00a73.8), so that `config/read` shows the bound values from the session flags, not the user's;\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/candidate-strict.md",
+      "start": 389,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -389 +400 @@ Everything runs under an exclusive non-blocking lock on `<git common dir>/amc-re\n-   - Its `model` and `model_reasoning_effort` must equal the profile's and the receipt's.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/candidate-strict.md",
+      "start": 400,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -399 +410 @@ Everything runs under an exclusive non-blocking lock on `<git common dir>/amc-re\n-   - `dynamicTools: []`, `selectedCapabilityRoots: []` and `environments: []`. The generated schema describes an empty `environments` list as disabling environment access. Whether that removes any tool declaration is unobserved; O2 observes it (\u00a710).\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/candidate-strict.md",
+      "start": 410,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -462 +473 @@ If step 1 shows that the user-message echo is in neither the notifications nor t\n-  - `reviewer_profile: {model, effort, provider, window, reserves, source: \"fixed\"}`, equal to the receipt's;\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/candidate-strict.md",
+      "start": 473,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -544 +555 @@ If step 1 shows that the user-message echo is in neither the notifications nor t\n-  - the reviewer profile: model, effort, provider, window and reserves (\u00a73.8);\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/candidate-strict.md",
+      "start": 555,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -656 +667 @@ The fake app-server is a Python script the test writes to a temporary folder and\n-1. **Start controls.** The launch has `--strict-config` and every `-c` control, the profile's `model` and `model_reasoning_effort` included. `initialize` sets `experimentalApi`. `thread/start` carries exactly the \u00a76.5 parameters: the three named fields, `environments: []`, and the profile's model and provider. Every `turn/start` carries the profile's model and effort, and `environments: []`. This holds when the fake's user configuration names another model, such as `gpt-6-astra`.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/candidate-strict.md",
+      "start": 667,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -659 +670 @@ The fake app-server is a Python script the test writes to a temporary folder and\n-   - a `config/read` model or effort other than the profile's;\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/candidate-strict.md",
+      "start": 670,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -661 +672 @@ The fake app-server is a Python script the test writes to a temporary folder and\n-   - a model list missing the profile's model, or that model's `xhigh`;\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/candidate-strict.md",
+      "start": 672,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -754 +765 @@ The fake app-server is a Python script the test writes to a temporary folder and\n-    - names the fixed profile, `gpt-6.1-sol` at `xhigh`, and says it does not come from the user's Codex configuration;\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/candidate-strict.md",
+      "start": 765,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -802 +813 @@ This is RC2's engineering qualification of the Claude edition's own fresh route:\n-  - it runs only after this corrected plan's digest is approved;\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/candidate-strict.md",
+      "start": 813,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -809 +820 @@ This is RC2's engineering qualification of the Claude edition's own fresh route:\n-  - It runs O1's scope, with the \u00a76.5 controls plus `-c model=\"gpt-6.1-sol\"` and `-c model_reasoning_effort=\"xhigh\"`: the preflight turn, two acknowledgements and the final turn. Every prompt is a fixed acknowledgement or review text, and none asks for a tool.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/candidate-strict.md",
+      "start": 820,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -811 +822,2 @@ This is RC2's engineering qualification of the Claude edition's own fresh route:\n-    - that `--strict-config` accepts the two profile keys, and that `config/read` shows them from the session flags;\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/candidate-strict.md",
+      "start": 822,
+      "count": 2,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -823 +835 @@ This is RC2's engineering qualification of the Claude edition's own fresh route:\n-  - **A failed boundary** is a recorded result, not a reason to probe further. The route stays unqualified at this binding, no qualification runs and no lap dispatches. In practice:\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/candidate-strict.md",
+      "start": 835,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -832 +844 @@ This is RC2's engineering qualification of the Claude edition's own fresh route:\n-- **N2.** A lap 1 of a synthetic subject of about 200,000 bytes, so that production chunking gives at least two evidence turns, through `codex-review` and the wrapper. The admission records are checked against the native counters, and every request must have kept C + B + R + 12,000 \u2264 600,000. The preflight turn and the seal pass, with no declared tool and a `thread.environments` of `[]`; every counter reports the window 475,000, and every `turn_context` names `gpt-6.1-sol` at `xhigh`.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/candidate-strict.md",
+      "start": 844,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -869 +881 @@ Each commit names this plan's path and step (RULE-15).\n-   - **1b. Once this corrected plan's digest is approved:** run O2 (\u00a710). Commit `rc2-protocol-observation-2.json` and the updated client. Step 2 starts only if O2 passes, its boundary included. If O2 fails, stop; \u00a710 says what follows.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/candidate-strict.md",
+      "start": 881,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -989 +1001,2 @@ This is separate from the estimate, and it is also recorded before any code. Pla\n-  - an O2 boundary failure, a real risk on step 1's evidence, which stops RC2 before any code (\u00a710);\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/candidate-strict.md",
+      "start": 1001,
+      "count": 2,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -1042 +1055 @@ RC2 settles when both subjects have settled.\n-- **It does not claim:** Codex continuation, cross-host qualification, landing, release readiness or owner acceptance. Nor a tool-free thread that was not observed at the binding, nor that detecting tool activity prevents access, nor that any RC1 Codex-edition qualification covers this route.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/candidate-strict.md",
+      "start": 1055,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -1098 +1111 @@ The earlier decision approved `cb678794\u2026`. This corrected plan needs one new d\n-- the fixed reviewer profile, `gpt-6.1-sol` at `xhigh` with a window of 475,000, as a disclosed departure from inheriting `~/.codex/config.toml`;\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/candidate-strict.md",
+      "start": 1111,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -1101 +1114 @@ The earlier decision approved `cb678794\u2026`. This corrected plan needs one new d\n-- the use of RC2-plan's remaining laps for this correction.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/candidate-strict.md",
+      "start": 1114,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -1105 +1118,2 @@ It approves no weakened isolation guarantee. If O2's boundary fails, how to go o\n-The owner could choose instead either of these, each needing its own reviewed correction:\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/candidate-strict.md",
+      "start": 1118,
+      "count": 2,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -1109 +1123 @@ The owner could choose instead either of these, each needing its own reviewed co\n-Neither is planned here.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/candidate-strict.md",
+      "start": 1123,
+      "count": 1,
+      "prefix": "+"
+    }
+  ],
+  "source_inputs": {
+    "docs/supporting/claude-reviewer-continuity/astra-model-amendment/candidate-strict.md": {
+      "sha256": "f37db3247d01ace0ceed4d12a65b58e06b8e1cc76b083c84302886bc3b736c39",
+      "bytes": 110479,
+      "lines": 1123
+    }
+  },
+  "new_files_supplied_in_full": [
+    "docs/supporting/claude-reviewer-continuity/astra-model-amendment/proposal.md",
+    "docs/supporting/claude-reviewer-continuity/astra-model-amendment/review_model.py",
+    "docs/supporting/claude-reviewer-continuity/astra-model-amendment/observe_astra.py"
+  ]
+}

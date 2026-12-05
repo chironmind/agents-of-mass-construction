@@ -1,0 +1,30 @@
+{
+  "subject": "readiness-plan",
+  "limit": 1,
+  "completed": [
+    {
+      "lap": 1,
+      "provider": "claude",
+      "session_id": "51264b88-3bf3-43d0-b772-d24bdcfa37c1",
+      "verdict": "ready",
+      "evidence": {
+        "reply": {
+          "path": "reviews/readiness-plan-lap-1/reply.json",
+          "sha256": "a4a374b654b68ce7d19a036bfb1e2b98f2f637c2806412c5323334076a658519"
+        },
+        "metadata": {
+          "path": "reviews/readiness-plan-lap-1/metadata.json",
+          "sha256": "bd03e6dbda10c0d86121f87563f0b1732d3d650e7b153943a51520fa13b1e214"
+        },
+        "prompt": {
+          "path": "reviews/readiness-plan-lap-1/prompt.md",
+          "sha256": "ed14ee7ab964687602504534d2b1cbba6c12e46d6474c4b5c369b7a205406fc6"
+        },
+        "record": {
+          "path": "reviews/readiness-plan-lap-1/review.md",
+          "sha256": "9c8e4f30d4166cfc2d64da992e8bf426bf645d5d3865e0524ce4a9d1d7abba92"
+        }
+      }
+    }
+  ]
+}

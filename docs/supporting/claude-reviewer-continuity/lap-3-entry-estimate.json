@@ -1,0 +1,20 @@
+{
+  "state": "PASS",
+  "subject": "RC2-plan",
+  "next_lap": 3,
+  "current_complete_packet": 562388,
+  "packet_sha256": "15fadd82c5f8ac7e110a9b82a5aa360d12fd83c782942001bd693530bfba19a8",
+  "all_open_findings": [
+    "L2-1",
+    "L2-2",
+    "L2-3",
+    "L2-4"
+  ],
+  "planned_growth": {
+    "targeted_plan_repairs_and_complete_fix_diff": 22000,
+    "author_proof_and_framing": 3000
+  },
+  "projection": 587388,
+  "ceiling": 600000,
+  "limits": "Findings-and-fix review under RULE-12; original six findings resolved. No product code, split, extra laps or cap increase. Exact next packet and actual native aggregate admission remain mandatory."
+}

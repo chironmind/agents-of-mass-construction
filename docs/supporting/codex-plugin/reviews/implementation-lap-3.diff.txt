@@ -1,0 +1,360 @@
+--- a/codex/README.md
++++ b/codex/README.md
+@@ -50,8 +50,9 @@
+ python3 /path/to/amc/codex/scripts/amc_run.py --root /path/to/project
+ ```
+ 
+-The first command asks for explicit authority covering the spec hash, named phases, local
+-merges and no routine stops. `authorize --phases 1,2` requests an explicit subset. Host
++The first command asks for explicit authority covering the spec hash, remaining phases, local
++merges and no routine stops. `authorize --phases 1,2` requests an explicit subset starting
++with the first unfinished phase. Host
+ permissions, scope changes and blockers remain decisions. The shared `amc.json.stops`
+ never changes; the Codex overlay expires on spec/host/mode changes or completion. A copied
+ checkout without the local consent receipt asks its owner to authorize again. This receipt is an
+@@ -74,11 +75,16 @@
+ remain. The command prepares shared role settings, unstarted brief bindings and only AMC's
+ section of AGENTS.md; preserves historical models/reviews and owner guidance; validates
+ with the target's checker; and commits a handoff with the native continuation command. Approved phase-local spec
+-corrections may differ from main, but the phase definitions must agree.
+-Existing target bindings are restored; otherwise packaged explicit defaults are selected
++corrections may differ from main, but the phase definitions must agree and the active phase must contain current main.
++If main advanced, merge its approved changes into the phase and resolve conflicts first.
++A missing `CLAUDE.md` pointer is created on takeover to Claude; existing owner text is
++preserved exactly. Existing target bindings are restored; otherwise packaged explicit defaults are selected
+ and recorded. Override the fallback builder deliberately with `--builder-model` and
+ `--builder-effort`. No model equivalences are inferred. A failure preserves edits and
+-retains a recovery record and lock; inspect and finish that transaction before releasing it.
++retains a recovery journal and lock. Resolve only its recorded files, validate the target
++settings/status, and commit a clean checkpoint; then explicitly set that private journal's
++state to `recovered` before releasing the stage lock. Generic resume questions cannot bypass
++a journal still marked `writing` or `failed`.
+ Claude continues through its existing commands and manual context-clear behavior.
+ 
+ ## Records and checks
+--- a/codex/reference/settings.md
++++ b/codex/reference/settings.md
+@@ -12,7 +12,9 @@
+ `design: off` is the default here; saved designs remain inputs. Do not offer artifacts.
+ 
+ Record the exact question/options/answer; validate with `<check> settings`, then commit
+-only changed settings and the decision. No global policy edits or automatic model mapping.
++only changed settings and the decision. Apply edits to `amc.json`'s own keys only; never
++write the effective `<check> settings` output back into it, because that output can contain
++the one-shot `stops: []` overlay. No global policy edits or automatic model mapping.
+ Worker model/effort values must be in the shared allowlists. Keep historical names needed
+ by merged briefs. Explicit target bindings on takeover are recorded by `amc_manage.py`.
+ 
+--- a/codex/scripts/amc_manage.py
++++ b/codex/scripts/amc_manage.py
+@@ -11,7 +11,7 @@
+ import time
+ from pathlib import Path
+ from amc_state import (PLUGIN_ROOT, SIDECAR, approved_spec, atomic_json, common_dir,
+-                       git, main_spec_hash, revoke, settings, spec_hash)
++                       git, main_spec_hash, require_transition_finished, revoke, settings, spec_hash)
+ 
+ 
+ @contextlib.contextmanager
+@@ -83,9 +83,16 @@
+     config = settings(root)
+     if config['active_host'] != 'codex':
+         raise ValueError('Transition to Codex before enabling one-shot')
+-    phases = phases or list(range(1, len(fields['phases']) + 1))
++    import subprocess
++    remaining = [n for n in range(1, len(fields['phases']) + 1) if subprocess.run(
++        ['git','-C',str(root),'cat-file','-e',f'main:docs/phase-{n}/closeout.md'],capture_output=True).returncode]
++    if not remaining:
++        raise ValueError('Every phase is complete; no one-shot work remains')
++    phases = phases or remaining
+     if phases != sorted(set(phases)) or min(phases) < 1 or max(phases) > len(fields['phases']):
+         raise ValueError('Choose unique ascending phase numbers from the approved spec')
++    if min(phases) != remaining[0]:
++        raise ValueError(f'One-shot scope must start with the first unfinished phase, {remaining[0]}')
+     grant = {'spec_hash': spec_hash(root), 'phases': phases,
+              'merge': 'local', 'stops': []}
+     question = (f"Run phases {[(n,fields['phases'][n-1]) for n in phases]} of approved spec {grant['spec_hash']} in one-shot mode, "
+@@ -131,6 +138,7 @@
+ 
+ def boundary(root):
+     from amc_check import project_status
++    require_transition_finished(root)
+     clean(root)
+     directory = common_dir(root)
+     checkpoint = directory / 'amc-controller.json'
+@@ -149,6 +157,11 @@
+     expected = f'amc/phase-{n}' if n and git(root, 'branch', '--list', f'amc/phase-{n}') else 'main'
+     if git(root, 'branch', '--show-current') != expected:
+         raise ValueError(f'Use the saved active checkout {expected} before transitioning')
++    if expected != 'main':
++        try:
++            git(root, 'merge-base', '--is-ancestor', 'main', 'HEAD')
++        except ValueError:
++            raise ValueError('Active phase does not contain current main; merge approved main into the phase and resolve conflicts before host takeover') from None
+     if (root / 'docs/spec.md').exists():
+         from amc_check import parse_frontmatter_text
+         main = parse_frontmatter_text(git(root, 'show', 'main:docs/spec.md'), 'main:docs/spec.md')
+@@ -161,11 +174,13 @@
+ def transition(root, target, target_root, builder_model=None, builder_effort=None):
+     from amc_check import load_settings, parse_frontmatter, validate_settings
+     directory = common_dir(root)
++    require_transition_finished(root)
+     lock = directory / 'amc-run.lock'
+     fd = os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
+     os.close(fd)
+     lock.write_text(json.dumps({'what': f'host transition to {target}', 'time': time.time()}))
+     started = False
++    complete = False
+     try:
+         status = boundary(root)
+         config = settings(root)
+@@ -213,6 +228,10 @@
+             changes[name] = text
+         validate_settings(shared)
+         changes['AGENTS.md'] = guidance(root, target, target_root)
++        if target == 'claude' and not (root / 'CLAUDE.md').exists():
++            changes['CLAUDE.md'] = ('---\ntype: claude\nsummary: Claude entry point to this project\'s AMC records (RULE-35).\n---\n\n'
++                                    '# Built with AMC\n\nRead `AGENTS.md` first for the active host, records and continuation.\n'
++                                    'Load the installed Claude edition of AMC and use its `/amc:<command>` commands.\n')
+         config.update(active_host=target, mode='guided', grant=None)
+         next_command = status['next'] or '(all phases complete)'
+         if target == 'claude': next_command = next_command.replace('$amc:', '/amc:')
+@@ -225,9 +244,10 @@
+                    'RULE-16 small correction: execution bindings only; product decisions unchanged.\n'
+                    'Bindings before/after (including explicitly selected defaults):\n```json\n' + json.dumps({'before': bindings[source], 'after': {'roles':roles,'fallback_builder':builder},'briefs':brief_bindings}, indent=2) + '\n```\n'
+                    'Changed: amc.json, amc-codex.json, AGENTS.md, unstarted brief bindings listed below, this handoff.\n' + '\n'.join(changes) + '\n')
++        changed_files = list(changes) + ['amc.json', SIDECAR, 'docs/supporting/handoff.md']
+         started = True
++        atomic_json(directory / 'amc-transition.json', {'state':'writing','before':before,'target':target,'files':changed_files})
+         revoke(root)  # Common-directory revocation applies to every branch/worktree.
+-        atomic_json(directory / 'amc-transition.json', {'state':'writing','before':before,'target':target,'files':list(changes)})
+         for name, text in changes.items():
+             (root / name).write_text(text)
+         atomic_json(root / 'amc.json', shared); atomic_json(root / SIDECAR, config)
+@@ -241,14 +261,15 @@
+         save_commit(root, list(changes) + ['amc.json',SIDECAR,'docs/supporting/handoff.md'], f'settings: host transition {source} to {target}')
+         clean(root)
+         atomic_json(directory / 'amc-transition.json', {'state':'complete','checkpoint':git(root,'rev-parse','HEAD'),'target':target})
++        complete = True
+         print('resume: ' + str(next_command))
+     except BaseException as error:
+         if started:
+-            atomic_json(directory / 'amc-transition.json', {'state':'failed','error':str(error),'before':before,'target':target})
+-            raise ValueError('Transition incomplete; edits preserved and run lock retained. Inspect amc-transition.json in the Git common directory, finish/revert only its recorded edits, commit, then explicitly release the run lock. No stage launched.') from error
++            atomic_json(directory / 'amc-transition.json', {'state':'failed','error':str(error),'before':before,'target':target,'files':changed_files})
++            raise ValueError('Transition incomplete; edits preserved and run lock retained. Inspect amc-transition.json in the Git common directory, resolve its recorded edits, validate target settings/status and commit. Explicitly mark the journal recovered before releasing the stage lock. No stage launched.') from error
+         raise
+     finally:
+-        if not started or json.loads((directory / 'amc-transition.json').read_text()).get('state') == 'complete':
++        if not started or complete:
+             lock.unlink(missing_ok=True)
+ 
+ 
+@@ -264,7 +285,7 @@
+             if args.command=='init': initialize(root)
+             elif args.command=='authorize': authorize(root,[int(n) for n in args.phases.split(',')] if args.phases else None)
+             elif args.command=='guided':
+-                clean(root);revoke(root);config=settings(root);config.update(mode='guided',grant=None);atomic_json(root/SIDECAR,config);save_commit(root,[SIDECAR],'settings: guided mode selected by user')
++                revoke(root);clean(root);config=settings(root);config.update(mode='guided',grant=None);atomic_json(root/SIDECAR,config);save_commit(root,[SIDECAR],'settings: guided mode selected by user')
+             else: transition(root,args.target,Path(args.target_root).resolve(),args.builder_model,args.builder_effort)
+         return 0
+     except (ValueError,OSError) as error:
+--- a/codex/scripts/amc_review.py
++++ b/codex/scripts/amc_review.py
+@@ -154,7 +154,8 @@
+                                          config['model'], config['effort'], args.base, args.head, args.timeout, diff_paths=args.path)
+         atomic_json(args.out, reply)
+         atomic_json(args.out + '.meta.json', metadata)
+-        Path(args.out + '.prompt.txt').write_text(prompt)
++        with os.fdopen(os.open(args.out + '.prompt.txt', os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600), 'w') as handle:
++            handle.write(prompt)
+         from amc_usage import claude_review
+         claude_review(args.root, metadata, args.stage)
+         print(json.dumps({'verdict': reply['verdict'], 'session': metadata['session_id'],
+--- a/codex/scripts/amc_run.py
++++ b/codex/scripts/amc_run.py
+@@ -9,7 +9,8 @@
+ from amc_check import project_status
+ from amc_manage import ask, controller_lock, decision, initialize
+ from amc_rpc import AppServer
+-from amc_state import PLUGIN_ROOT, atomic_json, common_dir, git, grant_valid, revoke, scope_complete, settings
++from amc_state import (PLUGIN_ROOT, atomic_json, common_dir, git, grant_valid, main_spec_hash,
++                       require_transition_finished, revoke, scope_complete, settings, spec_hash)
+ from amc_usage import budget, codex_limits, codex_tokens, register
+ 
+ ASK_TOOL = {'type':'function', 'name':'amc_ask_user',
+@@ -158,6 +159,7 @@
+                 self.output(f'\n[{kind}] {item.get("command", "project files")}')
+ 
+     def recover(self):
++        require_transition_finished(self.root)
+         dirty = git(self.root,'status','--porcelain')
+         pending = self.state.get('pending')
+         if self.state.get('state') in ('running','interrupted') or self.state.get('workers'):
+@@ -215,7 +217,16 @@
+                     self.state.update(state='saved',workers={},pending=None);self.save()
+                     self.output('One-shot scope complete; choose guided mode or authorize the next scope.')
+                     return 'paused'
+-                raise ValueError('One-shot grant expired or is invalid. Select guided mode or authorize the current approved spec.')
++                grant = config.get('grant') or {}
++                if grant.get('spec_hash') not in (None, spec_hash(self.root)) or grant.get('spec_hash') not in (None, main_spec_hash(self.root)):
++                    reason = 'spec changed since authorization'
++                elif status['active_phase'] not in grant.get('phases', []):
++                    reason = 'active phase outside the grant'
++                else:
++                    reason = 'consent receipt or approval record is unavailable or changed'
++                self.state.update(state='saved',workers={},pending=None);self.save()
++                self.output(f'One-shot paused: {reason}. Run amc_manage.py --root <project> guided to continue with normal stops.')
++                return 'paused'
+             self.final=None
+             self.state.update(state='running',stage=status['stage'],phase=status['active_phase'],
+                               before=git(self.root,'rev-parse','--verify','-q','HEAD',check=False) or None,
+@@ -229,12 +240,15 @@
+                     server.call('skills/extraRoots/set',{'extraRoots':[str(PLUGIN_ROOT/'skills')]})
+                     try: codex_limits(self.root,server.call('account/rateLimits/read',{}))
+                     except Exception: self.output('Account usage unavailable; unknown-window policy applies.')
+-                    thread=server.call('thread/start',{'cwd':str(self.root),'model':config['orchestrator']['model'],
+-                              'config':{'model_reasoning_effort':config['orchestrator']['effort']},'dynamicTools':[ASK_TOOL, USAGE_TOOL]})['thread']
++                    started=server.call('thread/start',{'cwd':str(self.root),'model':config['orchestrator']['model'],
++                              'config':{'model_reasoning_effort':config['orchestrator']['effort']},'dynamicTools':[ASK_TOOL, USAGE_TOOL]})
++                    if started.get('model') != config['orchestrator']['model'] or started.get('reasoningEffort') != config['orchestrator']['effort']:
++                        raise ValueError('Native model/effort differs from the requested orchestrator binding')
++                    thread=started['thread']
+                     self.state['thread']=thread['id'];self.save()
+-                    register(self.root,thread['id'],'codex','orchestrator',self.stage_label(),config['orchestrator']['model'],config['orchestrator']['effort'])
++                    register(self.root,thread['id'],'codex','orchestrator',self.stage_label(),started['model'],started['reasoningEffort'])
+                     turn=server.call('turn/start',{'threadId':thread['id'],'effort':config['orchestrator']['effort'],
+-                              'input':[{'type':'text','text':self.prompt(status,argument)}],'outputSchema':OUTCOME})['turn']
++                              'input':[{'type':'text','text':self.prompt(status,argument if status['stage']=='intake' else '')}],'outputSchema':OUTCOME})['turn']
+                     result=server.wait_turn(turn['id'], timeout=None)
+                     if result['status']!='completed': raise ValueError('Stage turn did not complete')
+                 if self.state.get('workers') or self.state.get('worker_tracking_failed'): raise ValueError('Stage ended without reliable completed worker reports')
+--- a/codex/scripts/amc_state.py
++++ b/codex/scripts/amc_state.py
+@@ -116,6 +116,17 @@
+         ['git','-C',str(root),'cat-file','-e',f'main:docs/phase-{n}/closeout.md'],capture_output=True).returncode == 0 for n in phases)
+ 
+ 
++def require_transition_finished(root):
++    path = common_dir(root) / 'amc-transition.json'
++    if path.exists():
++        record = json.loads(path.read_text())
++        if record.get('state') in ('writing', 'failed'):
++            raise ValueError('Incomplete host transition in ' + str(path) + '; files: ' +
++                             ', '.join(record.get('files', [])) +
++                             '. Resolve those edits without discarding other work, validate target settings/status, '
++                             'commit a clean checkpoint, then explicitly mark this journal recovered and release its stage lock.')
++
++
+ def grant_valid(root, config, phase=None):
+     grant = config.get('grant')
+     if config['active_host'] != 'codex' or config['mode'] != 'one-shot' or not grant:
+--- a/codex/skills/spec/SKILL.md
++++ b/codex/skills/spec/SKILL.md
+@@ -17,3 +17,8 @@
+ In guided chat, run exactly one stage and stop for a new session. For automatic stage
+ transitions, give the user the `amc_run.py` terminal command from the host guide. Never
+ start nested controllers inside a stage, or simulate a fresh stage inside this chat.
++
++A nonempty spec argument is an explicit RULE-16 revision request: the spec procedure may
++run even when saved status is past spec. Record the request verbatim. With no argument
++and an already approved spec, give the next command and explain that revision requires
++`$amc:spec <change>`; do not redraft it.
+--- a/codex/tests/test_runtime.py
++++ b/codex/tests/test_runtime.py
+@@ -87,12 +87,20 @@
+         self.prepare();old=(self.root/'docs/phase-1/wave-1/old.md').read_bytes()
+         manage.transition(self.root,'claude',PACKAGE.parent)
+         self.assertEqual(check.parse_frontmatter(self.root/'docs/phase-1/wave-1/new.md')['model'],'sonnet')
++        pointer=(self.root/'CLAUDE.md').read_bytes();self.assertIn(b'AGENTS.md',pointer)
+         result=subprocess.run([sys.executable,str(PACKAGE.parent/'scripts/amc_check.py'),'frontmatter',str(self.root/'docs/phase-1/wave-1/old.md'),'--root',str(self.root)],capture_output=True,text=True)
+         self.assertEqual(result.returncode,0,result.stdout)
+         manage.transition(self.root,'codex',PACKAGE)
+         self.assertEqual(check.parse_frontmatter(self.root/'docs/phase-1/wave-1/new.md')['model'],'gpt-6.1-sol')
+         self.assertEqual((self.root/'docs/phase-1/wave-1/old.md').read_bytes(),old)
++        self.assertEqual((self.root/'CLAUDE.md').read_bytes(),pointer)
+         self.assertIn('Keep this.',(self.root/'AGENTS.md').read_text());self.assertIn('Keep too.',(self.root/'AGENTS.md').read_text());self.assertEqual(self.git('status','--porcelain'),'')
++    @unittest.skipUnless((PACKAGE.parent / ".claude-plugin/plugin.json").exists(), "source-checkout interchange test needs the unchanged Claude edition")
++    def test_existing_claude_guidance_is_preserved(self):
++        self.prepare();self.write('CLAUDE.md','# Owner instructions\nKeep these exactly.\n');self.commit()
++        before=(self.root/'CLAUDE.md').read_bytes();manage.transition(self.root,'claude',PACKAGE.parent)
++        self.assertEqual((self.root/'CLAUDE.md').read_bytes(),before)
++
+     def test_dirty_and_inflight_refuse_without_discarding(self):
+         self.prepare();self.write('hello.py','unsaved')
+         with self.assertRaises(ValueError):manage.transition(self.root,'claude',PACKAGE.parent)
+@@ -184,7 +192,7 @@
+             def initialize(self):pass
+             def call(self,method,params,**kwargs):
+                 calls.append((method,params))
+-                if method=='thread/start':counter.append(1);return {'thread':{'id':str(len(counter))}}
++                if method=='thread/start':counter.append(1);return {'thread':{'id':str(len(counter))},'model':params['model'],'reasoningEffort':params['config']['model_reasoning_effort']}
+                 if method=='turn/start':return {'turn':{'id':'turn'}}
+                 return {}
+             def wait_turn(self,ident,timeout=None):
+@@ -193,10 +201,12 @@
+                 owner.commit()
+                 self.events({'method':'item/completed','params':{'item':{'type':'agentMessage','text':json.dumps({'status':'done','summary':'fixture completed'})}}})
+                 return {'status':'completed'}
+-        for _ in range(2):self.assertEqual(run.Controller(self.root,server_factory=Fake,output=lambda *a,**k:None).run(),'paused')
++        for _ in range(2):self.assertEqual(run.Controller(self.root,server_factory=Fake,output=lambda *a,**k:None).run(argument='PRIVATE_ROUGH_ARGUMENT_SENTINEL'),'paused')
+         self.assertEqual(len([x for x in calls if x[0]=='thread/start']),2)
+         self.assertFalse(any('resume' in method or 'fork' in method for method,_ in calls))
+         self.assertEqual([len(p['input']) for m,p in calls if m=='turn/start'],[1,1])
++        prompts=[p['input'][0]['text'] for m,p in calls if m=='turn/start']
++        self.assertIn('PRIVATE_ROUGH_ARGUMENT_SENTINEL',prompts[0]);self.assertNotIn('PRIVATE_ROUGH_ARGUMENT_SENTINEL',prompts[1])
+     def test_no_progress_stops_and_preserves_dirty_work(self):
+         controller=run.Controller(self.root,input_fn=lambda q,o:'keep and resume')
+         self.write('user.txt','do not discard');controller.recover()
+@@ -270,4 +280,51 @@
+             result=check.project_status(self.root)['usage']
+         self.assertNotIn('sessions',result);self.assertEqual(result['totals']['codex/builder']['inputTokens'],7)
+ 
++class FinalReviewFixes(Repo):
++    def test_dirty_guided_revokes_before_refusing_commit(self):
++        self.spec();self.grant();self.write('user-work.txt','preserve')
++        result=subprocess.run([sys.executable,str(PACKAGE/'scripts/amc_manage.py'),'--root',str(self.root),'guided'],capture_output=True,text=True)
++        self.assertEqual(result.returncode,1);self.assertFalse(state.grant_valid(self.root,state.settings(self.root),1))
++        self.assertEqual((self.root/'user-work.txt').read_text(),'preserve')
++    def test_subset_starts_at_first_remaining_phase(self):
++        self.spec()
++        with self.assertRaisesRegex(ValueError,'first unfinished'):self.grant([2])
++        self.write('docs/phase-1/closeout.md','---\ntype: closeout\nsummary: done\nphase: 1\n---\n');self.commit();self.grant()
++        self.assertEqual(state.settings(self.root)['grant']['phases'],[2])
++    def test_failed_transition_cannot_be_bypassed_by_generic_resume(self):
++        manage.initialize(self.root)
++        state.atomic_json(state.common_dir(self.root)/'amc-transition.json',{'state':'failed','files':['amc.json']})
++        with self.assertRaisesRegex(ValueError,'Incomplete host transition'):
++            run.Controller(self.root,input_fn=lambda q,o:o[0]).run()
++        with self.assertRaisesRegex(ValueError,'amc.json'):manage.boundary(self.root)
++    def test_changed_spec_pauses_without_starting_a_model(self):
++        self.spec();self.grant();self.write('docs/spec.md',SPEC+'Approved changed scope.\n');self.commit();messages=[]
++        controller=run.Controller(self.root,server_factory=lambda *a,**k:self.fail('must not launch'),output=lambda text:messages.append(text))
++        self.assertEqual(controller.run(),'paused');self.assertIn('spec changed',messages[-1]);self.assertIn('guided',messages[-1])
++    def test_raw_bundle_is_private(self):
++        self.write('prompt.txt','Review instructions')
++        reply={'verdict':'ready','resolved':[],'findings':[]};meta={'provider':'claude','model':'claude-opus-5-5','effort':'xhigh','session_id':'synthetic','usage':{},'rate_limits':[],'inputs':[],'bundle_hash':'test','revisions':None}
++        out=self.root/'reply.json'
++        with patch.object(review,'review',return_value=(reply,meta,'private bundle')):
++            self.assertEqual(review.main(['--root',str(self.root),'--prompt',str(self.root/'prompt.txt'),'--out',str(out)]),0)
++        self.assertEqual(Path(str(out)+'.prompt.txt').stat().st_mode & 0o777,0o600)
++    def test_phase_local_correction_allowed_but_new_main_must_be_integrated(self):
++        self.spec();manage.initialize(self.root);self.git('switch','-qc','amc/phase-1');self.write('docs/spec.md',SPEC+'Approved local correction.\n');self.commit()
++        self.assertEqual(manage.boundary(self.root)['active_phase'],1)
++        self.git('switch','-q','main');self.write('docs/new-main-record.md','approved new main evidence');self.commit();self.git('switch','-q','amc/phase-1')
++        with self.assertRaisesRegex(ValueError,'contain current main'):manage.boundary(self.root)
++    def test_actual_model_mismatch_stops_before_turn(self):
++        owner=self
++        class Fake:
++            def __init__(self,*a,**k):pass
++            def __enter__(self):return self
++            def __exit__(self,*a):pass
++            def initialize(self):pass
++            def call(self,method,params,**kwargs):
++                if method=='thread/start':return {'thread':{'id':'synthetic'},'model':'unexpected','reasoningEffort':'high'}
++                if method=='turn/start':owner.fail('must not execute on an unexpected model')
++                return {}
++        with self.assertRaisesRegex(ValueError,'Native model/effort'):
++            run.Controller(self.root,server_factory=Fake,output=lambda *a,**k:None).run()
++
+ if __name__=='__main__':unittest.main()

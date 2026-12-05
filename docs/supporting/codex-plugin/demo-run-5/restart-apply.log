@@ -1,0 +1,26 @@
+did: keep the window's transcripts in ~/.local/share/amc/runs/project-t/run-5 with audit.py --keep (39 codex files, 0 claude files, 15,196,544 bytes -> ~/.local/share/amc/runs/project-t/run-5); never committed, never cleaned
+did: extract main's tracked files (without archive/) to a temp dir outside the repo
+did: copy ~/Projects/amc/docs/supporting/codex-plugin/demo-run-5/report.md into archive/amc-codex-0.1.0/maintainer/report.md
+did: copy ~/Projects/amc/docs/supporting/codex-plugin/demo-run-5/feedback.md into archive/amc-codex-0.1.0/maintainer/feedback.md
+did: copy ~/Projects/amc/docs/supporting/codex-plugin/demo-run-5/preflight.json into archive/amc-codex-0.1.0/maintainer/preflight.json
+did: copy ~/Projects/amc/docs/supporting/codex-plugin/demo-run-5/native-usage.json into archive/amc-codex-0.1.0/maintainer/native-usage.json
+did: copy ~/Projects/amc/docs/supporting/codex-plugin/demo-run-5/archive-manifest.json into archive/amc-codex-0.1.0/maintainer/archive-manifest.json
+did: copy ~/Projects/amc/docs/supporting/codex-plugin/demo-run-5/analyse.py into archive/amc-codex-0.1.0/maintainer/analyse.py
+did: copy ~/Projects/amc/docs/supporting/codex-plugin/demo-run-5/archive_checkpoint.py into archive/amc-codex-0.1.0/maintainer/archive_checkpoint.py
+did: copy ~/Projects/amc/docs/supporting/codex-plugin/demo-run-5/probe_claude.py into archive/amc-codex-0.1.0/maintainer/probe_claude.py
+did: write archive/amc-codex-0.1.0/git-state/manifest.json (0 archived files, 0 git-state files, 0 memory files)
+did: record 28 discard files in .git/amc-restart-5.json
+did: write archive/amc-codex-0.1.0/usage.json (usage 2026-11-05T11:06:00+00:00 to 2026-11-05T16:10:00+00:00)
+did: write archive/amc-codex-0.1.0/audit.json (audit 2026-11-05T11:06:00+00:00 to 2026-11-05T16:10:00+00:00)
+did: write archive/amc-codex-0.1.0/RUN.md
+did: tag run-5/amc-codex-0.1.0 at main (2af60f4106d8)
+did: git switch --orphan amc-restart-fresh (tracked files leave the work tree; ignored leftovers stay)
+did: restore earlier runs' archive/ from run-5/amc-codex-0.1.0
+did: move the temp folder to archive/amc-codex-0.1.0/
+did: write archive/README.md (one line per folder)
+did: write .claude/settings.json (deny Read and Edit of archive/**)
+did: git add -f archive .claude/settings.json
+did: git commit: archive: demo run 5 (AMC codex-0.1.0)
+did: verify run-5/amc-codex-0.1.0^{commit} is 2af60f4106d8 and the new commit is a root with RUN.md and manifest.json
+did: git branch -M amc-restart-fresh main
+did: remove the temp folder

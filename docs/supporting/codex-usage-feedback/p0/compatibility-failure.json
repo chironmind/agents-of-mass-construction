@@ -1,0 +1,354 @@
+{
+  "source": "docs/supporting/reviews/phase-1/wave-2/coverage-source-link-audit/lap-1.meta.json",
+  "source_sha256": "1222c6c8c161f48ef86327b937ea318273de569bd01dbc322745abb90c792fb3",
+  "reviewed_head": "276f5ff8bc3607be185acf9d747447df84803dcc",
+  "evidence": "metadata and committed lap-1/lap-2 retry disclosures read locally; no live-project payload uploaded",
+  "successful_retry_bundle_bytes": 1858019,
+  "failed_original_bundle_bytes": 2329382,
+  "completed_retry_input_tokens": 809071,
+  "usage_iterations": 1,
+  "explicit_inputs": 81,
+  "unique_file_hashes": 81,
+  "whole_file_deduplication_saves_inputs": 0,
+  "candidate_visible_bytes": 672000,
+  "candidate_rejects_successful_retry": true,
+  "limits": "Observed counts are historical metadata, not a counter for new content; no revised profile qualified",
+  "successful_retry_counters": {
+    "input_tokens": 2,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 809069,
+    "output_tokens": 35863,
+    "input_total_including_cache": 809071,
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 35863,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 809069,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 809069
+        },
+        "type": "message"
+      }
+    ]
+  },
+  "comparison_packets": [
+    {
+      "subject": "plan-lap-1",
+      "state": "validated",
+      "visible_bytes": 361671,
+      "metadata_sha256": "f3333b66f18452b6f253485dc287f785ca53eb6e3a55f2a1e8882fa61bad3f0f",
+      "native_counters": {
+        "input_tokens": 2,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 136724,
+        "output_tokens": 64248,
+        "input_total_including_cache": 136726,
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 64248,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 136724,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 136724
+            },
+            "type": "message"
+          }
+        ]
+      }
+    },
+    {
+      "subject": "plan-lap-2",
+      "state": "validated",
+      "visible_bytes": 185945,
+      "metadata_sha256": "7366d09ff9193559b96f8fc88403b9459b3b3233c57d219cd1e8f8ea333077a1",
+      "native_counters": {
+        "input_tokens": 2,
+        "cache_read_input_tokens": 2592,
+        "cache_creation_input_tokens": 68380,
+        "output_tokens": 42366,
+        "input_total_including_cache": 70974,
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 42366,
+            "cache_read_input_tokens": 2592,
+            "cache_creation_input_tokens": 68380,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 68380
+            },
+            "type": "message"
+          }
+        ]
+      }
+    },
+    {
+      "subject": "plan-lap-3",
+      "state": "usage-stop",
+      "visible_bytes": 43088,
+      "native_counters": null,
+      "reason": "No native completed request recorded"
+    },
+    {
+      "subject": "plan-lap-3-attempt-2",
+      "state": "validated",
+      "visible_bytes": 43693,
+      "metadata_sha256": "f25b846b80e9f6aca7eaf46143119856887d932b28ea89dd285bf9fd65985a95",
+      "native_counters": {
+        "input_tokens": 2,
+        "cache_read_input_tokens": 2592,
+        "cache_creation_input_tokens": 16968,
+        "output_tokens": 29871,
+        "input_total_including_cache": 19562,
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 29871,
+            "cache_read_input_tokens": 2592,
+            "cache_creation_input_tokens": 16968,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 16968
+            },
+            "type": "message"
+          }
+        ]
+      }
+    },
+    {
+      "subject": "plan-lap-4",
+      "state": "validated",
+      "visible_bytes": 33976,
+      "metadata_sha256": "9b473ca9504e22184d467ee0db135ad144dfc0bae820076bdd672c14694e6003",
+      "native_counters": {
+        "input_tokens": 2,
+        "cache_read_input_tokens": 2592,
+        "cache_creation_input_tokens": 12942,
+        "output_tokens": 20489,
+        "input_total_including_cache": 15536,
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 20489,
+            "cache_read_input_tokens": 2592,
+            "cache_creation_input_tokens": 12942,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 12942
+            },
+            "type": "message"
+          }
+        ]
+      }
+    },
+    {
+      "subject": "plan-lap-5",
+      "state": "validated",
+      "visible_bytes": 25116,
+      "metadata_sha256": "919e1974de5ee8c8145e7b806e7121e3708efea38fcaeb32affee8266718b928",
+      "native_counters": {
+        "input_tokens": 2,
+        "cache_read_input_tokens": 2592,
+        "cache_creation_input_tokens": 9503,
+        "output_tokens": 12082,
+        "input_total_including_cache": 12097,
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 12082,
+            "cache_read_input_tokens": 2592,
+            "cache_creation_input_tokens": 9503,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 9503
+            },
+            "type": "message"
+          }
+        ]
+      }
+    },
+    {
+      "subject": "r0-lap-1",
+      "state": "validated",
+      "visible_bytes": 219871,
+      "metadata_sha256": "ea4a42d47ae440b92ebe0362102ec2d405495574b6172d26892586e984043c19",
+      "native_counters": {
+        "input_tokens": 2,
+        "cache_read_input_tokens": 2592,
+        "cache_creation_input_tokens": 84402,
+        "output_tokens": 48026,
+        "input_total_including_cache": 86996,
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 48026,
+            "cache_read_input_tokens": 2592,
+            "cache_creation_input_tokens": 84402,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 84402
+            },
+            "type": "message"
+          }
+        ]
+      }
+    },
+    {
+      "subject": "r0-lap-2",
+      "state": "validated",
+      "visible_bytes": 389765,
+      "metadata_sha256": "fe431e7527f82a60b53419a94bd48745c26236c7b2423227fdfe8121f1f40878",
+      "native_counters": {
+        "input_tokens": 2,
+        "cache_read_input_tokens": 2592,
+        "cache_creation_input_tokens": 153291,
+        "output_tokens": 53534,
+        "input_total_including_cache": 155885,
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 53534,
+            "cache_read_input_tokens": 2592,
+            "cache_creation_input_tokens": 153291,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 153291
+            },
+            "type": "message"
+          }
+        ]
+      }
+    },
+    {
+      "subject": "project-p failed-original",
+      "state": "failed",
+      "source_project": "project-p",
+      "source_manifest": "docs/supporting/temp/amc/review-build-phase-1-20261110T124613-f504cbd37086/manifest.json",
+      "source_manifest_sha256": "ebb430bae7830e0d0199942a9c5e5ce987fb306f4865b641b6532fa3d221ddd6",
+      "bundle_bytes": 2329382,
+      "visible_bytes_including_schema": 2334478,
+      "native_counters": {
+        "input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 0,
+        "output_tokens": 0,
+        "input_total_including_cache": null,
+        "iterations": []
+      },
+      "native_counter_limit": "Refused request; zero/absent usage counters are not its context size",
+      "provider_reported_context_tokens": 1061402,
+      "context_count_source": "Previously verified provider failure, also recorded in docs/supporting/amc-notes.md"
+    },
+    {
+      "subject": "project-p retry-lap-1",
+      "state": "validated",
+      "source_project": "project-p",
+      "source_manifest": "docs/supporting/temp/amc/review-build-phase-1-20261111T005007-aab0a1bdbeed/manifest.json",
+      "source_manifest_sha256": "859da1ae198617ae234a5cdce1db0c31e43a0bf37c95eff56826ca371fa67b67",
+      "bundle_bytes": 1858019,
+      "visible_bytes_including_schema": 1864149,
+      "native_counters": {
+        "input_tokens": 2,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 809069,
+        "output_tokens": 35863,
+        "input_total_including_cache": 809071,
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 35863,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 809069,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 809069
+            },
+            "type": "message"
+          }
+        ]
+      }
+    },
+    {
+      "subject": "project-p retry-lap-2",
+      "state": "validated",
+      "source_project": "project-p",
+      "source_manifest": "docs/supporting/temp/amc/review-build-phase-1-20261111T011556-2904e3b0fbc9/manifest.json",
+      "source_manifest_sha256": "21b40f49698563927d471e4fe2f59475f769c4fc7e38679a4c389b9bfde60dd1",
+      "bundle_bytes": 2185433,
+      "visible_bytes_including_schema": 2195857,
+      "native_counters": {
+        "input_tokens": 2,
+        "cache_read_input_tokens": 2592,
+        "cache_creation_input_tokens": 953817,
+        "output_tokens": 25059,
+        "input_total_including_cache": 956411,
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 25059,
+            "cache_read_input_tokens": 2592,
+            "cache_creation_input_tokens": 953817,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 953817
+            },
+            "type": "message"
+          }
+        ]
+      }
+    },
+    {
+      "subject": "project-p retry-lap-3",
+      "state": "validated",
+      "source_project": "project-p",
+      "source_manifest": "docs/supporting/temp/amc/review-build-phase-1-20261111T012729-09dfb270b415/manifest.json",
+      "source_manifest_sha256": "2566e940486c977642c241944222380f872a0915644c40f830d99f672080ad54",
+      "bundle_bytes": 609428,
+      "visible_bytes_including_schema": 618227,
+      "native_counters": {
+        "input_tokens": 2,
+        "cache_read_input_tokens": 2592,
+        "cache_creation_input_tokens": 283456,
+        "output_tokens": 3664,
+        "input_total_including_cache": 286050,
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 3664,
+            "cache_read_input_tokens": 2592,
+            "cache_creation_input_tokens": 283456,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 283456
+            },
+            "type": "message"
+          }
+        ]
+      }
+    }
+  ],
+  "arithmetic": {
+    "context_window": 1000000,
+    "successful_retry_input_total": 809071,
+    "output_reserve": 128000,
+    "remaining_for_host_and_safety": 62929,
+    "candidate_host_plus_safety": 200000,
+    "conclusion": "An exact counter alone cannot admit this request with the candidate reserves",
+    "retry_lap_2": {
+      "input_total": 956411,
+      "remaining_for_output_host_and_safety": 43589,
+      "actual_output": 25059,
+      "recorded_review_output_max": 64248,
+      "required_decision": "The reviewed P2 revision must classify this packet class explicitly as routine to admit within 43589 total remaining tokens, or unsafe work requiring reviewed partitioning; no decision inferred here"
+    }
+  },
+  "source_project": "project-p",
+  "annotation_generator": {
+    "path": "docs/supporting/codex-usage-feedback/p0/enrich_provenance.py",
+    "sha256_at_execution": "c1825bf7bc3736e80ef7eabfbdc5d9de1d16c7e55c7dafa02535e3b2c2c141d4"
+  }
+}

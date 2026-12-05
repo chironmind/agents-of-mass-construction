@@ -1,0 +1,34 @@
+{
+  "verdict": "not ready",
+  "resolved": [],
+  "findings": [
+    {
+      "severity": "BLOCKING",
+      "file": "claude/scripts/amc_codex_review.py",
+      "line": 1086,
+      "problem": "Resuming from `lap-written` or `sidecar-written` skips verification of artifacts from earlier states, allowing a missing or altered lap or sidecar to be marked recorded with the original hashes. This violates \u00a76.7's durable transaction and foreign-byte refusal requirements.",
+      "fix": "Revalidate every completed artifact against the persisted intent on resume, handling missing outputs and refusing foreign bytes before marking the transaction complete."
+    },
+    {
+      "severity": "BLOCKING",
+      "file": "claude/scripts/amc_codex_review.py",
+      "line": 979,
+      "problem": "The packet is hashed with input CRLF characters preserved, but `packet.txt.read_text()` translates them before dispatch and verification. Consequently, a permitted UTF-8 CRLF input changes the admitted packet and cannot complete recording because its packet hash fails verification.",
+      "fix": "Read persisted packets without newline translation throughout dispatch, finish and verification, and add a CRLF input test."
+    },
+    {
+      "severity": "BLOCKING",
+      "file": "claude/scripts/amc_codex_review.py",
+      "line": 708,
+      "problem": "The actual `thread/start` request includes configured MCP server names, whereas preadmission projects an empty MCP map, and the actual request is sent before its aggregate size is checked. A sufficiently large MCP inventory can therefore breach the mandatory 600,000-byte ceiling before preflight stops the attempt.",
+      "fix": "Admit the actual serialized `thread/start` request against the aggregate budget before sending it, preserving the transport reserve and final-turn allowance."
+    },
+    {
+      "severity": "BLOCKING",
+      "file": "claude/scripts/amc_codex_review.py",
+      "line": 741,
+      "problem": "`Server.close()` can append inbound messages after the accepted recheck, but acceptance subsequently checks only rollout equality and never validates the final protocol log. A delayed tool notification or server request logged during shutdown can therefore reach `validated`, violating the essential accepted-record guarantee.",
+      "fix": "Validate the complete protocol log after shutdown alongside rollout equality before accepting outputs, and test a shutdown-time tool notification or server request."
+    }
+  ]
+}

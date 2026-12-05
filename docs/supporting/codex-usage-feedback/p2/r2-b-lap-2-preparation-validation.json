@@ -1,0 +1,17 @@
+{
+  "result": "PASS",
+  "actual_source_and_fix_diff_with_transport": 586249,
+  "future_validation_driver_allowance": 8000,
+  "projection": 594249,
+  "ceiling": 600000,
+  "historical_diff": "Same complete seven-file additions/deletions as original component diff, using zero unchanged hunk context; full final bodies and complete follow-up delta supply context. No source body omitted.",
+  "patch_replay": "Applied zero-context original delta to exact c3df663b blobs; all seven resulting blobs match 1eba1223 byte for byte.",
+  "followup_diff": "Complete --unified=0 delta from 1eba1223 to the current candidate; full current numbered product source remains present.",
+  "json_roundtrip": {
+    "json_documents": 29,
+    "shared_objects": 169,
+    "verification": "Every expanded JSON document equals the canonical original, including types. All other full bodies retained."
+  },
+  "current_product_diff_sha256": "ae13c10c37620f2decb4105aa95c5475f780ed9fa4de271a82f0d5475794785a",
+  "limits": "Two earlier minor findings remain planned for the final B pass. Actual complete dispatch must fit; no extra review lap or cap increase."
+}

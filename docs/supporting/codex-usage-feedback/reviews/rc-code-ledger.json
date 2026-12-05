@@ -1,0 +1,78 @@
+{
+  "subject": "rc-code",
+  "limit": 5,
+  "completed": [
+    {
+      "lap": 1,
+      "provider": "claude",
+      "session_id": "7cfd3fcc-e8fd-48c8-ae33-9ce32a95c0d9",
+      "verdict": "not ready",
+      "evidence": {
+        "reply": {
+          "path": "reviews/rc-code-lap-1/reply.json",
+          "sha256": "f6e3b86b54abd335c2fd3c1470b058c7d39438e0390c31815da711ddbe952c16"
+        },
+        "metadata": {
+          "path": "reviews/rc-code-lap-1/metadata.json",
+          "sha256": "620e9d921999e726a0096d52716af15e4f8cc2088c0c2886f2c6d590e80e27b0"
+        },
+        "prompt": {
+          "path": "reviews/rc-code-lap-1/prompt.md",
+          "sha256": "51ca4b8924021f577fcf5d08fa2a5ce162446679ced67e370a650f89549a1073"
+        },
+        "record": {
+          "path": "reviews/rc-code-lap-1/review.md",
+          "sha256": "70ba34cc8b46448797934656e4ff2300d00ff959582112211c2d1004c7f65f77"
+        }
+      }
+    },
+    {
+      "lap": 2,
+      "provider": "claude",
+      "session_id": "5b09d4e5-5f96-4251-8f94-ec62212c20e9",
+      "verdict": "not ready",
+      "evidence": {
+        "reply": {
+          "path": "reviews/rc-code-lap-2/reply.json",
+          "sha256": "4aec5deffb4578fb2f0ee89b22309957890d21e034ee414e7e41764527d08f94"
+        },
+        "metadata": {
+          "path": "reviews/rc-code-lap-2/metadata.json",
+          "sha256": "194d84e711ee533163467a52fda5f7c375226e541adee500d88cc8600e4e349c"
+        },
+        "prompt": {
+          "path": "reviews/rc-code-lap-2/prompt.md",
+          "sha256": "09b5e2d34153a0b94213da262a3e1afe74bfeab1c23b4df20a9f1ed52283926f"
+        },
+        "record": {
+          "path": "reviews/rc-code-lap-2/review.md",
+          "sha256": "1570a73c31d9fd66aca4b394a3f8fdcf8c2f264aee654203d3336131f37ed986"
+        }
+      }
+    },
+    {
+      "lap": 3,
+      "provider": "claude",
+      "session_id": "338e145c-3ca4-4720-b2e2-c25d4999bc63",
+      "verdict": "ready",
+      "evidence": {
+        "reply": {
+          "path": "reviews/rc-code-lap-3/reply.json",
+          "sha256": "fb678c31bc7ddbc3b5b1ba43e3b8aad383b8ab76a21317cbaf90dc5c0185f1b0"
+        },
+        "metadata": {
+          "path": "reviews/rc-code-lap-3/metadata.json",
+          "sha256": "f822f47f56cfffe0294dd9a38648f3dcc3f694f9b01596ac75d992882839d087"
+        },
+        "prompt": {
+          "path": "reviews/rc-code-lap-3/prompt.md",
+          "sha256": "cbb38032be163341eca9f19432ccc0cdc1ab3e42b21b9f373ab38b841daa45d6"
+        },
+        "record": {
+          "path": "reviews/rc-code-lap-3/review.md",
+          "sha256": "5a76da2f8540d69cba1ca4e11202175f4b6018a266d8b97c18dee51965868f09"
+        }
+      }
+    }
+  ]
+}

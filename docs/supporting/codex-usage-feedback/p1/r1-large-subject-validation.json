@@ -1,0 +1,44 @@
+{
+  "result": "PASS",
+  "tests": 197,
+  "seconds": 47.83,
+  "command": "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s codex/tests",
+  "source_hashes": {
+    "codex/scripts/amc_manage.py": "62eb102dd5c0ffee990cfe579c5cc2461ff258bb1e6548c1fd9a41b36daca8f9",
+    "codex/scripts/amc_run.py": "2745f5a209e70cf398a6955749dbb1a4b154fe450b802b69a615217e0a0dde41",
+    "codex/scripts/amc_pbbm.py": "4dfb42a96f4cd65d3500cefcd29f7fd412f324745bbf282a5bdd64c90dec91af",
+    "codex/reference/host-codex.md": "d60e623ed99d75e5eca7a3e8ea7d548a74ec40cb29f22c6ce40e9df975692cc7",
+    "codex/tests/test_runtime.py": "6595e407723f9cf8ff26a429702796586f2fcefa35610c2df141acf0e824aec3",
+    "codex/tests/test_pbbm.py": "8abe85308e4a1099bb129abcb473f089254868164f0029085f0b89905295bb32",
+    "codex/tests/test_iteration.py": "eb9d9af487f73fcf9c691b852d735f955d738cc08c6dcb8c951cf19f9e2cccec",
+    "codex/scripts/amc_questions.py": "3960b61f6f391c8b498d19b3b610dc3d24858b6354db5e307c9b0c94b336e5cb",
+    "codex/tests/test_questions.py": "bfffafcb66459b537e7846987e439aa1d261741079530ead0774602b534a46af"
+  },
+  "diff_check": "PASS",
+  "fix_base": "bb85cce5",
+  "fix_diff_sha256": "96ce280c5ae0ae220c579d3851ace9067b918e5f40329ae5b72a0df3d98ff533",
+  "logs": {
+    "large-subject-before.log": {
+      "path": "docs/supporting/codex-usage-feedback/dump/p1/large-subject-before.log",
+      "sha256": "4f7c93ea5d3eaee864a852a2f9d59df9e4b6b3b2010ea8ad79d607adcbdecdf3"
+    },
+    "large-subject-after.log": {
+      "path": "docs/supporting/codex-usage-feedback/dump/p1/large-subject-after.log",
+      "sha256": "0c2c3bd7960954ee6e3c0b5d7d18b97761e67312ca1952149dc38f372aa0a641"
+    },
+    "r1-large-subject-tests.log": {
+      "path": "docs/supporting/codex-usage-feedback/dump/p1/r1-large-subject-tests.log",
+      "sha256": "bbf4c13b046e92665c1083bc698e9300ae5524c1cda064a6418a1b68c7bf5d3c"
+    }
+  },
+  "memory_regression": {
+    "fixture_bytes": 17825792,
+    "before_peak_bytes": 17840366,
+    "after_peak_upper_bound_exclusive": 4194304,
+    "result": "Original whole-file allocation failed; streamed hashing passes and preserves exact digest"
+  },
+  "native_probe": "native-question-attempt-5.json",
+  "native_probe_sha256": "922c4c87cad38e9a8ebd19414a65b1ba5da9dc752aa22202e2eabf1923ba74e9",
+  "common_and_claude": "Unchanged since RF1; reuse separate passing suites 80 common and 69 Claude",
+  "scope": "Bounded-memory follow-up to prior subject-scope fixes; R1 lap 3 already resolved all findings; fresh review of these changed bytes required"
+}

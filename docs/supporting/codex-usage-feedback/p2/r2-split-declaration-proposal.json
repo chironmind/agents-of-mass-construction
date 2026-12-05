@@ -1,0 +1,40 @@
+{
+  "status": "proposed-not-effective",
+  "parent": "R2",
+  "parent_type": "change",
+  "completed_parent_laps": 0,
+  "current_parent_limit": 5,
+  "proposed_parent_limit": 9,
+  "additional_parent_laps": 4,
+  "remaining_parent_allocation": 9,
+  "carried_finding_ids": [],
+  "children": [
+    {
+      "subject": "R2-A",
+      "type": "change",
+      "cross_part": false,
+      "starting_lap": 1,
+      "allocation": 3,
+      "owned_finding_ids": []
+    },
+    {
+      "subject": "R2-B",
+      "type": "change",
+      "cross_part": false,
+      "starting_lap": 1,
+      "allocation": 3,
+      "owned_finding_ids": []
+    },
+    {
+      "subject": "R2-I",
+      "type": "change",
+      "cross_part": true,
+      "starting_lap": 1,
+      "allocation": 3,
+      "owned_finding_ids": []
+    }
+  ],
+  "source_scope": "Original P2 inventory; ownership/implementation/review/landing gates unchanged",
+  "direct_parent_review_allowed": false,
+  "conditional_adoption": "Actual owner approval plus ready independent plan review with no open findings and unchanged bound plan/declaration/schedule patch; otherwise not effective"
+}

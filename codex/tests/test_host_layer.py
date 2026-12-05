@@ -1,0 +1,117 @@
+"""The host layer (v1.4 step 1): shared procedures name host actions, the host file says how.
+
+The shared files hold no Claude-Code-only step; every cross-file section reference resolves;
+every entry point names its host file, and the commands that take an argument keep
+`$ARGUMENTS` in the entry point, the only place it is substituted.
+"""
+
+import re
+import sys
+import unittest
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parent.parent
+COMMON = REPO.parent / "common"
+HOST = REPO / "reference" / "host-codex.md"
+sys.path.insert(0,str(REPO/'scripts'))
+from amc_package import inputs
+
+# Steps that belong in the host file, never in a shared procedure.
+HOST_ONLY = [
+    "AskUserQuestion", "ArtifactData", "Artifact tool", "SendMessage", "ToolSearch",
+    "Agent call", "Agent tool", "codex exec", "CLAUDE_PLUGIN_ROOT", "amc:amc-", "/clear",
+    "claude --version", "CLAUDE.md", ".claude/",
+]
+MODEL_ALIASES = re.compile(r"\b(sonnet|opus)\b", re.IGNORECASE)
+REFERENCE = re.compile(r"`([^`\s]+\.md|<host>)`\s*→\s*\"([^\"]+)\"")
+
+
+def shared_files():
+    return sorted(p for p in (REPO / "reference").rglob("*.md") if not p.name.startswith("host-"))
+
+
+def headings(path):
+    return {re.sub(r"\s*\(RULE[^)]*\)\s*$", "", line.lstrip("#").strip())
+            for line in path.read_text().splitlines() if re.match(r"#{1,6} ", line)}
+
+
+def resolve(name):
+    if name == "<host>":
+        return HOST
+    for prefix, root in (("<common-root>/", COMMON), ("<plugin-root>/", REPO), ("${CLAUDE_PLUGIN_ROOT}/", REPO)):
+        if name.startswith(prefix):
+            target = root / name.removeprefix(prefix)
+            return target if target.exists() else None
+    for candidate in (REPO / name, REPO / "reference" / name, COMMON / name, COMMON / "reference" / name):
+        if candidate.exists():
+            return candidate
+    return None
+
+
+class References(unittest.TestCase):
+    def test_shared_named_actions_and_host_rules_are_defined(self):
+        for path in (COMMON/'reference').rglob('*.md'):
+            for name, section in REFERENCE.findall(re.sub(r'\s+',' ',path.read_text())):
+                if name=='<host>' and not section.startswith('<'):
+                    self.assertIn(section,headings(HOST),(path,section))
+
+        charter = (COMMON / "CHARTER.md").read_text()
+        defined = set(re.findall(r"^- \*\*(RULE-\d+)\b", charter, re.MULTILINE))
+        addendum = (REPO / "CHARTER.md").read_text()
+        cited = set(re.findall(r"\bRULE-\d+\b", addendum))
+        self.assertTrue(cited, "Codex addendum has no rule keys")
+        self.assertEqual(cited - defined, set(), "Undefined common rule in Codex addendum")
+
+    def test_runtime_root_paths_resolve_in_both_package_layouts(self):
+        paths={name for name,_ in inputs()}
+        for folder in ('skills','agents','reference','templates','scripts'):
+            for path in (REPO/folder).rglob('*'):
+                if path.suffix not in ('.md','.py'):continue
+                text=path.read_text()
+                self.assertNotIn('<plugin-root>/scripts/amc_check.py',text,path)
+                for root,name in re.findall(r'<(plugin|common)-root>/([\w./-]+)',text):
+                    if name in ('common','../common'):continue # two explicitly documented layouts
+                    # Directory and file tokens are tested against the runtime allowlist.
+                    target=REPO if root=='plugin' else COMMON
+                    self.assertTrue((target/name).exists(),(path,name))
+                    label=('common/' if root=='common' else '')+name
+                    self.assertTrue(label in paths or any(p.startswith(label.rstrip('/')+'/') for p in paths),(path,label))
+
+    def test_every_section_reference_resolves(self):
+        seen = 0
+        for folder in ["reference", "skills", "agents", "templates"]:
+            for path in sorted((REPO / folder).rglob("*.md")):
+                text = re.sub(r"\s+", " ", path.read_text())
+                for name, section in REFERENCE.findall(text):
+                    if section.startswith("<"):
+                        continue  # the placeholder in a definition, `<host>` → "<action>"
+                    target = resolve(name)
+                    where = f"{path.relative_to(REPO)}: `{name}` → \"{section}\""
+                    self.assertIsNotNone(target, f"{where}: no such file")
+                    self.assertIn(section, headings(target), f"{where}: no such heading")
+                    seen += 1
+        self.assertGreater(seen, 0)
+
+    def test_resolution_catches_a_missing_heading(self):
+        self.assertEqual(resolve("<common-root>/CHARTER.md"), COMMON / "CHARTER.md")
+        self.assertEqual(resolve("<plugin-root>/CHARTER.md"), REPO / "CHARTER.md")
+        self.assertNotIn("No such action", headings(HOST))
+        self.assertIsNone(resolve("stages/no-such-stage.md"))
+
+
+class EntryPoints(unittest.TestCase):
+    def test_relocatable_explicit_entry_points(self):
+        skills = sorted((REPO / "skills").glob("*/SKILL.md"))
+        stages = {"intake","spec","plan","briefs","build","merge","pbbm","settings"}
+        self.assertEqual({p.parent.name for p in skills}, stages | {"status","visuals"})
+        for path in skills:
+            text = path.read_text()
+            self.assertIn("name: " + path.parent.name, text)
+            self.assertIn("reference/host-codex.md", text)
+            self.assertNotIn("CLAUDE_PLUGIN_ROOT", text)
+            self.assertNotIn("/home/", text)
+            if path.parent.name in stages:
+                self.assertIn("allow_implicit_invocation: false", (path.parent / "agents/openai.yaml").read_text())
+
+if __name__ == "__main__":
+    unittest.main()

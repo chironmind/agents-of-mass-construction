@@ -1,0 +1,62 @@
+{
+  "verdict": "not ready",
+  "resolved": [],
+  "findings": [
+    {
+      "severity": "BLOCKING",
+      "file": "docs/supporting/codex-plugin/review-followup/plan.md",
+      "line": 27,
+      "problem": "Step 1 sends \"any edit to reviewed content\" through another Claude lap. That conflicts with CHARTER RULE-16 (lines 104-105) and stage-common.md line 355, which say RULE-16 corrections and changes never start a lap. Post-approval edits such as plan test-list corrections, cap splits and applied spec-change proposals would then start laps, and step 4's \"no unreviewed content edits\" condition could block later approvals and merges.",
+      "fix": "Limit steps 1 and 4 to subjects not yet approved or merged, state that RULE-16 corrections and changes keep their gate-only path, and add one such correction to the validation walkthrough."
+    },
+    {
+      "severity": "BLOCKING",
+      "file": "docs/supporting/codex-plugin/review-followup/plan.md",
+      "line": 40,
+      "problem": "Step 3 changes what happens after the last lap. Remaining minor findings used to be fixed without a lap; now they need a user decision, which adds new stops even in one-shot runs. The maintainer's verbatim direction (line 13) covers only laps \"if we still have laps available\", and only the maintainer changes the charter.",
+      "fix": "Either keep the existing post-cap minor-fix path, or put this post-cap change to the maintainer as one explicit question and record the answer before amending RULE-12."
+    },
+    {
+      "severity": "BLOCKING",
+      "file": "docs/supporting/codex-plugin/review-followup/plan.md",
+      "line": 37,
+      "problem": "Step 2 lets the user accept a finding before the last lap, but stage-common.md lines 215-216 paste the previous lap's Open findings verbatim, and the reply schema needs a resolved entry for every previous finding. An accepted finding is therefore judged NOT RESOLVED and stays in open_blocking/open_minor, so it is sent to fixers again or starts more laps and questions, even though acceptance should apply only to that named finding.",
+      "fix": "Say that findings with a recorded acceptance are left out of fix tasks and lap triggers and are carried into later laps marked as accepted (or name the amc_check.py change this needs), and add \"mid-loop acceptance followed by another lap\" to the walkthrough cases."
+    },
+    {
+      "severity": "BLOCKING",
+      "file": "docs/supporting/codex-plugin/review-followup/plan.md",
+      "line": 56,
+      "problem": "The inline approval brief needs goals, non-goals, decisions, checks and phases taken from the whole document, but the plan does not say who extracts them. CHARTER RULE-1 (lines 16-18) forbids the orchestrator from reading a whole document, and the plan only specifies delegation for the walkthrough.",
+      "fix": "State that a fresh subagent, usage-gated and stray-checked as read-only, writes both the approval brief and the walkthrough output from the exact revision being approved, with source line links, and that the brief shown is recorded word for word as part of the approval question."
+    },
+    {
+      "severity": "MINOR",
+      "file": "docs/supporting/codex-plugin/review-followup/plan.md",
+      "line": 63,
+      "problem": "Walkthrough excerpts are to be shown \"in chat\", but in the native controller the user interacts through relayed amc_ask_user questions (host-codex.md lines 14-17). The excerpts may never reach the user before approval is asked again.",
+      "fix": "Say that in controller mode the bounded walkthrough report goes into the text of the re-asked approval question, and in ordinary chat it is shown before the ask."
+    },
+    {
+      "severity": "MINOR",
+      "file": "docs/supporting/codex-plugin/review-followup/plan.md",
+      "line": 64,
+      "problem": "\"Record the request/answer\" does not say where the walkthrough decision record goes or when it is committed. stage-common.md lines 337-340 require a clean checkout before asking, apart from files staged for an approval commit, and step 6 rules out any new per-answer commit.",
+      "fix": "State that the walkthrough decision record is staged for the approval commit, or committed with the gate round of a requested edit, and is included in the wip commit if the run stops."
+    },
+    {
+      "severity": "MINOR",
+      "file": "docs/supporting/codex-plugin/review-followup/plan.md",
+      "line": 60,
+      "problem": "The fixed options Approve / Walk through / Request changes leave out the existing stop option and stage-specific choices, such as the spec-change question's \"apply the changes\" (stage-common.md lines 371-373).",
+      "fix": "Add Walk through to each stage file's existing approval options, keeping stop and the stage-specific choices within the four-option limit (stage-common.md lines 306-308)."
+    },
+    {
+      "severity": "MINOR",
+      "file": "docs/supporting/codex-plugin/review-followup/plan.md",
+      "line": 34,
+      "problem": "After a clean Claude lap that leaves minor checker notes open, the plan does not say what happens. A fix would use a lap, while RULE-11 (CHARTER lines 73-76) would name the notes at approval; the old step 7 fixed them without a lap.",
+      "fix": "State whether open minor checker notes on their own trigger a fix and a lap while budget remains, and how they are handled at the cap."
+    }
+  ]
+}

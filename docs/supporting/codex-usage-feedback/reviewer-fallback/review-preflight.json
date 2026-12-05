@@ -1,0 +1,10 @@
+{
+  "state": "prepared-awaiting-owner-bridge-exception",
+  "visible_bytes_before_authorization_and_native_probe": 93359,
+  "initial_bridge_ceiling": 180000,
+  "complete_packet_sha256": "65d4c152fae67c4acc10d734ba9b5c7513ed6e3da617a32151919667f9c01e9d",
+  "actual_native_context_model_effort_usage": "RF0 must freshly verify before dispatch; historical context alone is not current admission",
+  "historical_context_window": 475000,
+  "historical_context_source": "dump/p1/native-question-attempt-2/events.jsonl, thread/tokenUsage/updated.modelContextWindow",
+  "required_before_dispatch": "Exact owner exception, fresh RF0 validation and complete final packet measurement; no review currently authorized on this same-vendor route"
+}

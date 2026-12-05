@@ -1,0 +1,26 @@
+{
+  "verdict": "not ready",
+  "resolved": [
+    {
+      "finding": 1,
+      "status": "RESOLVED",
+      "evidence": "claude/scripts/amc_codex_review.py:1121 revalidates the intent and existing artifacts on every resume, rebuilds missing or torn outputs, and flushes the lap before advancing."
+    },
+    {
+      "finding": 2,
+      "status": "RESOLVED",
+      "evidence": "claude/scripts/amc_codex_review.py:995 preserves packet bytes through dispatch, finish and verification, with CRLF recording coverage in claude/tests/test_codex_review.py:405."
+    },
+    {
+      "finding": 3,
+      "status": "NOT RESOLVED",
+      "evidence": "claude/scripts/amc_codex_review.py:716 still sends the MCP-expanded thread/start before aggregate admission, allowing an oversized inventory to breach the mandatory 600,000-byte ceiling; policy deferral does not waive this unchanged essential constraint."
+    },
+    {
+      "finding": 4,
+      "status": "RESOLVED",
+      "evidence": "claude/scripts/amc_codex_review.py:751 checks the complete protocol log after shutdown and rejects tool activity, unreadable messages or an unfinished reader before accepting outputs."
+    }
+  ],
+  "findings": []
+}

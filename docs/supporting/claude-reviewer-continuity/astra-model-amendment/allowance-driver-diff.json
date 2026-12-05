@@ -1,0 +1,167 @@
+{
+  "baseline": "042f49e8",
+  "complete_original_diff_sha256": "e6baa70ffdd2c902b437e5fb26bac073238e17df8e8fbfcaeda47b9e7bf6841d",
+  "complete_original_diff_bytes": 7385,
+  "segments": [
+    {
+      "literal": "diff --git a/docs/supporting/claude-reviewer-continuity/astra-model-amendment/review-instructions.txt b/docs/supporting/claude-reviewer-continuity/astra-model-amendment/review-instructions.txt\nindex 2c683758..8d5b7e5a 100644\n--- a/docs/supporting/claude-reviewer-continuity/astra-model-amendment/review-instructions.txt\n+++ b/docs/supporting/claude-reviewer-continuity/astra-model-amendment/review-instructions.txt\n@@ -1 +1 @@\n-Independent RC2-plan lap6. Review only the owner-directed Astra model/window amendment, the separately selected boundary option (if authorized), and regressions introduced by those changes, including the accompanying work-only dispatch correction. The completed lap5 ready review and its bound baseline remain evidence, not a request to reopen unchanged design. Follow RULE-12. The selected current candidate is supplied in full; its complete diff from the ready lap5 candidate is losslessly reconstructible from the supplied segments and full current source. New work-only files named by the diff are supplied in full. All native observation/schema-map values remain present.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/review-instructions.txt",
+      "start": 1,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -7 +7 @@ The small synthetic Astra observation proves the observed setting/window and thr\n-Confirm the exact-byte guard counts thread/start and all turn/start request bytes before the binary write, preserves complete evidence and the600000 aggregate ceiling including12000 transport reserve, and never silently resets the existing five-lap ledger. Check that each future fresh thread re-establishes its selected model/window and boundary evidence. All laps remain fresh on this Codex route; continuing native reviewers has not become qualified by this amendment. The formal review must use only this supplied evidence and return the required structured result. Do not use tools or infer facts from files not supplied. Report behavioral blockers with exact actionable locations; do not manufacture new findings merely because unused implementation details are deferred by the plan.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/review-instructions.txt",
+      "start": 7,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "diff --git a/docs/supporting/claude-reviewer-continuity/astra-model-amendment/review_model.py b/docs/supporting/claude-reviewer-continuity/astra-model-amendment/review_model.py\nindex 0413acac..b23d9254 100644\n--- a/docs/supporting/claude-reviewer-continuity/astra-model-amendment/review_model.py\n+++ b/docs/supporting/claude-reviewer-continuity/astra-model-amendment/review_model.py\n@@ -2 +2 @@\n-\"\"\"Prepare RC2-plan lap6; dispatch only after a bound owner grant, never reset laps.\"\"\"\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/review_model.py",
+      "start": 2,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -32,0 +33,2 @@ BINDING = {'model': 'gpt-6.1-sol', 'effort': 'xhigh'}\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/review_model.py",
+      "start": 33,
+      "count": 2,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -41 +43 @@ def ledger():\n-    assert data['limit'] in (5, 6)\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/review_model.py",
+      "start": 43,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -74 +76,3 @@ def authorization(variant):\n-    assert value['additional_lap'] == 6 and value['new_limit'] == 6\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/review_model.py",
+      "start": 76,
+      "count": 3,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -78,0 +83,5 @@ def authorization(variant):\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/review_model.py",
+      "start": 83,
+      "count": 5,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -110 +119,2 @@ def packet(variant):\n-        HERE / 'direction.json', HERE / 'decision-proposal.json', HERE / 'decision.md',\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/review_model.py",
+      "start": 119,
+      "count": 2,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -126,0 +137 @@ def packet(variant):\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/review_model.py",
+      "start": 137,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -147 +158,2 @@ def main():\n-    preflight = HERE / f'{args.variant}-preflight.json'\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/review_model.py",
+      "start": 158,
+      "count": 2,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -173 +185 @@ def main():\n-        # This changes only the authorized limit, preserving every prior completed entry.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/review_model.py",
+      "start": 185,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -175 +187 @@ def main():\n-            data['limit'] = 6\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/review_model.py",
+      "start": 187,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -177 +189 @@ def main():\n-        ReviewLedger(OWN, 'rc2-plan', 6).admit(6)\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/review_model.py",
+      "start": 189,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -182 +194,2 @@ def main():\n-            'lap': 6, 'limit': 6, 'variant': args.variant,\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/review_model.py",
+      "start": 194,
+      "count": 2,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -217 +230,2 @@ def main():\n-                work_review_scope={'subject': 'RC2-plan', 'lap': 6, 'limit': 6,\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/review_model.py",
+      "start": 230,
+      "count": 2,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -226 +240 @@ def main():\n-            ReviewLedger(OWN, 'rc2-plan', 6).record(6, public / 'reply.json', public / 'metadata.json', public / 'prompt.md', public / 'review.md')\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/review_model.py",
+      "start": 240,
+      "count": 1,
+      "prefix": "+"
+    }
+  ],
+  "source_inputs": {
+    "docs/supporting/claude-reviewer-continuity/astra-model-amendment/review-instructions.txt": {
+      "sha256": "616eecf81e1d9affc233197d8b940b1d005687f5c3f0f32dd6d857c078c2c786",
+      "bytes": 3506,
+      "lines": 7
+    },
+    "docs/supporting/claude-reviewer-continuity/astra-model-amendment/review_model.py": {
+      "sha256": "fc5d27802062e5e09f094df83b859b9d47417ea858f9c888115cd27d9a42566e",
+      "bytes": 14518,
+      "lines": 254
+    }
+  },
+  "new_files_supplied_in_full": [
+    "docs/supporting/claude-reviewer-continuity/astra-model-amendment/allowance-decision.md",
+    "docs/supporting/claude-reviewer-continuity/astra-model-amendment/authorization.json"
+  ]
+}

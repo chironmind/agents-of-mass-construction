@@ -1,0 +1,39 @@
+{
+  "result": "PASS",
+  "meaning": "Validated completed review, not a gate pass",
+  "source_revision": "3b4b3956d85b4ada7fc2087ecb42bb8e668770e2",
+  "product_candidate": "7365c4e7",
+  "verdict": "ready with edits",
+  "session_id": "b7eb29ce-ba7e-4287-b470-eefec3a25f5c",
+  "open_findings": [
+    "L1-1",
+    "L1-2",
+    "L1-3",
+    "L1-4",
+    "L1-5",
+    "L1-6"
+  ],
+  "severity": "MINOR",
+  "completed_I_laps": 1,
+  "remaining_I_laps": 2,
+  "parent_completed": 7,
+  "parent_limit": 9,
+  "evidence": {
+    "reply": {
+      "path": "reviews/r2-i-lap-1/reply.json",
+      "sha256": "87f159a05b7aa9bf89e612e80aefd7eeca6fa3051958e04f141991da5f82069a"
+    },
+    "metadata": {
+      "path": "reviews/r2-i-lap-1/metadata.json",
+      "sha256": "e499c3913fccc6961c66a29469635e39f97971e0ea4c7369b71bd403e6d53a8c"
+    },
+    "prompt": {
+      "path": "reviews/r2-i-lap-1/prompt.md",
+      "sha256": "14763a59f4af7e0fe684876de110a84150ec1bfdfd29d67bb48d3348aa90bbb7"
+    },
+    "record": {
+      "path": "reviews/r2-i-lap-1/review.md",
+      "sha256": "9915749d8e04b67e2872347e32e42d0b55579efaf85f96798d2a72074b970ba6"
+    }
+  }
+}

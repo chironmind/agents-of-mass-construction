@@ -1,0 +1,71 @@
+{
+  "state": "PASS",
+  "meaning": "Author provenance and offline checks passed for independent re-review only. No plan adoption or implementation authority.",
+  "session_id": "460e0361-d4ff-402b-a90e-a761ff4491d1",
+  "native_author_binding": {
+    "model": "claude-opus-5-5",
+    "effort": "xhigh",
+    "same_session": true,
+    "permission_denials": []
+  },
+  "source_revision": "be5aa5377117fa6a6c005092cea8ad1c6e6b996e",
+  "earlier_candidate_snapshot": "be5aa537",
+  "earlier_attempt_validation": {
+    "path": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-2/authoring/attempt-1-validation.json",
+    "sha256": "f4fc85fc0bfc43fefa381892896f354c6d2d979f9cf10bd6ec0a924343d348b5",
+    "state": "NEEDS_CORRECTION at that snapshot"
+  },
+  "bindings": {
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-2/candidate-proposal.md": "2580a9027cc112dc0e959a8c44ccc3082d9062ed86cb25bef26dbb2f43b9810b",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-2/estimate.json": "3ecdb556c3db19d1575f0332109e92c7b9efbfd9efeaed3e19221078ccceb163",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-2/forecast.json": "5e87f823716e6f7e74bb82d5a64a3c21341a1e692189779cf5ceb32e05fecd2f",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-2/instructions-host.draft.txt": "38bbc49c9d04f5519f11f17976a3f986097b643a240305f92bbe5adb76f65918",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-2/instructions-transport.draft.txt": "65ee5b4cc3328f9451953d2058f30954761d994622f9bde69b901ffd41e1b29d",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-2/manifest.json": "39728107f8829faab0bc6ac2d0f9c58ac25aa231f9894a8fc6cf233ed33be3be",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-2/measure_lap2.py": "4d7ec0231fbb8b8489b1c76c74d8bf137ab212382e7fa487f6a86c9c2e4a2e54",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-2/rc2-code-split-declaration.draft.json": "2358e7c215e6fb9e6eb41c449074b694506fddeb4235ddea646b686ae63fdaba",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-2/rc2_code_split.py": "b66443e3055bd16ed19ba0ce5c56adc7ea882e35450243c6cebacde1716e3339",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-2/responses.md": "9ce89997560d8bb798f21c3290422c074ed0f9cff50d8f69d1663e47b44cee30",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-2/review-packet-projection.json": "03012d0ab53f80a44df834c02242eb633e73b15ed59e15e188bac597ff78517b",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-2/selection.json": "2175b29983cbca5910e17a382b27c0976b3f6b867726f35bd8f5e4bc297c71d0",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-2/test_rc2_code_split.py": "1fd3e4de27432c68d9115ea32b11f93ff95a9096c9727b6791198528c66f1b81"
+  },
+  "native_evidence": {
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-2/authoring/metadata.json": "bae1676f1da6354864d574a5add8c7cda0b4098adc788093965cdb87657fc551",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-2/authoring/result.json": "b80d4b668ec3fa04cbe2f64badab45f35c62f357125d484645c6b48e60f00ca7",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-2/authoring/repair-1/prompt.md": "8ff89216f47eeb0c9694f9c266a835e57525ea691317219bba30795b989be1a2",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-2/authoring/repair-1/request.json": "a469c0f379a05aa324aa3826a2c8ac61e59298e1e446f2bbccfc89de32ac0b80",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-2/authoring/repair-1/metadata.json": "85dddaa6f7cbd0616968f6f664c74be89e24ef04711ab8acbc2ad8bf3d3107d1",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-2/authoring/repair-1/result.json": "a5e8588e007d3f9d7331b5e5e185be36a13f3e20a62237190a69965932e38252"
+  },
+  "checks": {
+    "tests": "11 passed, including raw ready with unresolved carried findings rejected, NOT RESOLVED rejected, exact finding resolution accepted, stale tree/evidence refused",
+    "deterministic_regeneration": "estimate.json, forecast.json and manifest.json reproduced byte-for-byte at be5aa537",
+    "syntax": "all lap2 Python parsed and JSON loaded",
+    "original_inputs_unchanged": true,
+    "foreign_notes_unchanged": true,
+    "product_sources_unchanged_from": "ef7094d7",
+    "additional_tool_result_bytes": {
+      "sizing-lap2-author": 51959,
+      "sizing-lap2-gate-repair": 15007
+    },
+    "root_finding_1": "closed by common canonical open-findings read in gate; new regression tests pass",
+    "root_finding_2": "old test-only carry exception removed; full-tree stale rule and ordering now explicit, for independent review"
+  },
+  "private_check_evidence": {
+    "tests": {
+      "path": "docs/supporting/codex-usage-feedback/dump/rc2-implementation/sizing-lap2-root-tests.log",
+      "sha256": "ad2a4721463fce4a5d2c81d8a1d087757fbf3ab284adc3eab7f2a2af7597c4f1"
+    },
+    "measurement": {
+      "path": "docs/supporting/codex-usage-feedback/dump/rc2-implementation/sizing-lap2-root-measure.log",
+      "sha256": "50639b5f5525e6d782d78c14c793455771505048c796ddf38424ccbee6676d6b"
+    }
+  },
+  "review_cycle": {
+    "completed": 1,
+    "allowance": 10,
+    "next": 2
+  },
+  "next": "Measure complete corrected packet, sign inputs, dispatch independent lap2 under standing exchange consent."
+}

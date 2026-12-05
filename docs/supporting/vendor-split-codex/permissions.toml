@@ -1,0 +1,9 @@
+# Repository ownership boundary (RULE-37, vendor-split Q5).
+# This is a project setting, not a product-project or global policy.
+default_permissions = "amc-maintainer"
+
+[permissions.amc-maintainer]
+extends = ":workspace"
+
+[permissions.amc-maintainer.filesystem.":workspace_roots"]
+claude = "read"

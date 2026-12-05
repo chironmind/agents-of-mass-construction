@@ -1,0 +1,84 @@
+{
+  "outcome": "paused",
+  "next_stage": "merge",
+  "records": [
+    {
+      "number": 1,
+      "calls": [
+        1
+      ],
+      "handshake": {
+        "userAgent": "amc/0.166.0 (Pop!_OS 24.4.0; x86_64) xterm-256color (amc; 0.2.0)",
+        "codexHome": "~/.codex",
+        "platformFamily": "unix",
+        "platformOs": "linux"
+      },
+      "thread": "01a1af93-75f5-70c0-a861-92fef6e5e243",
+      "model": "gpt-6.1-sol",
+      "effort": "high",
+      "native_metadata": {
+        "id": "01a1af93-75f5-70c0-a861-92fef6e5e243",
+        "timestamp": "2026-11-06T06:37:19.964Z",
+        "cwd": "~/Projects/amc/docs/supporting/codex-plugin/run6-iteration/private/native-wave-probe-final",
+        "cli_version": "0.166.0",
+        "source": "vscode",
+        "model_provider": "openai"
+      }
+    },
+    {
+      "number": 2,
+      "calls": [
+        2
+      ],
+      "handshake": {
+        "userAgent": "amc/0.166.0 (Pop!_OS 24.4.0; x86_64) xterm-256color (amc; 0.2.0)",
+        "codexHome": "~/.codex",
+        "platformFamily": "unix",
+        "platformOs": "linux"
+      },
+      "thread": "01a1af93-9221-7c72-8699-40fa6bc1c914",
+      "model": "gpt-6.1-sol",
+      "effort": "high",
+      "native_metadata": {
+        "id": "01a1af93-9221-7c72-8699-40fa6bc1c914",
+        "timestamp": "2026-11-06T06:37:26.442Z",
+        "cwd": "~/Projects/amc/docs/supporting/codex-plugin/run6-iteration/private/native-wave-probe-final",
+        "cli_version": "0.166.0",
+        "source": "vscode",
+        "model_provider": "openai"
+      }
+    }
+  ],
+  "state": {
+    "archive_baseline": {},
+    "pending": null,
+    "state": "saved",
+    "stage": "build",
+    "phase": 1,
+    "before": "3177a356d8efb82a6524e6b89fe493b0efece21b",
+    "workers": {},
+    "worker_tracking_failed": false,
+    "telemetry_warning": false,
+    "thread": "01a1af93-9221-7c72-8699-40fa6bc1c914",
+    "checkpoint": "f3cbfcf26856058c08f80d96b27d877b12e4a684",
+    "answers": [],
+    "kept_dirty": false,
+    "wave_basis": {
+      "effective_stops": [],
+      "grant_record": null,
+      "basis": "existing stage/scope authority; no configured wave stop",
+      "checkpoint": "3177a356d8efb82a6524e6b89fe493b0efece21b"
+    }
+  },
+  "limitations": "Actual native controller/threads and renewal validation; deterministic synthetic stage work, no product build, no subagents, no owner decisions.",
+  "executables": {
+    "codex": {
+      "path": "~/.nvm/versions/node/v24.14.0/lib/node_modules/@openai/codex/bin/codex.js",
+      "version": "codex-cli 0.166.0"
+    },
+    "claude": {
+      "path": "~/.local/share/claude/versions/2.1.318",
+      "version": "2.1.318 (Claude Code)"
+    }
+  }
+}

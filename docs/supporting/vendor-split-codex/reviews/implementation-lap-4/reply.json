@@ -1,0 +1,26 @@
+{
+  "verdict": "ready",
+  "resolved": [
+    {
+      "finding": 1,
+      "status": "RESOLVED",
+      "evidence": "codex/reference/host-codex.md:71-74 states the handoff shares the intake record's pre-question clean-tree exception, stays uncommitted between interview questions, and is recovered with that record under common intake resume, committed unchanged without a writer or gate."
+    },
+    {
+      "finding": 2,
+      "status": "RESOLVED",
+      "evidence": "codex/reference/host-codex.md:63-67 finalizes and records the pending question before the blocking tool or turn end, and requires a writer usage gate, fresh snapshot and fresh stray check with the same allowed paths around every writing follow-up, including Clear final-status follow-ups."
+    },
+    {
+      "finding": 3,
+      "status": "RESOLVED",
+      "evidence": "codex/reference/host-codex.md:204-206 gates and dispatches exactly one checkpoint writer at a normal end when none exists, and lines 207-210 start no worker at a usage stop and follow common Stopping (stage-common.md:541-546), consistent with RULE-32 (CHARTER.md:251-256)."
+    },
+    {
+      "finding": 4,
+      "status": "RESOLVED",
+      "evidence": "codex/reference/host-codex.md:46-55 names `amc_manage.py grant-check --phase <N>`, appends the grant line to B with exactly one --body-file, and on failure reloads raw stops and asks; amc_manage.py:398-404 implements a lock-free fail-closed check covered by test_shared_runtime.py:35-50."
+    }
+  ],
+  "findings": []
+}

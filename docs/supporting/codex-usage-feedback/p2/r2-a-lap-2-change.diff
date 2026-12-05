@@ -1,0 +1,1023 @@
+diff --git a/common/reference/stage-common.md b/common/reference/stage-common.md
+index 0f2857c0..c4a28a4f 100644
+--- a/common/reference/stage-common.md
++++ b/common/reference/stage-common.md
+@@ -243,7 +243,10 @@ only; `off`, never.
+ ## Review lap (RULE-3, RULE-12, RULE-17, RULE-18, RULE-31)
+ 
+ k is the lap's number: one more than the highest lap file committed for the subject. The
+-previous lap file is lap k-1's.
++previous lap file is lap k-1's. For a declared split, use "Review partitions" instead of
++counting files: effective lap numbers and child/shared remaining budgets control admission.
++Before either host dispatches any review, run `<check> review-admit --root <project root>
++--subject <subject> --lap <k>`. A failed check starts no reviewer and consumes no lap.
+ 1. Check usage for one lap. If the preferred provider's gate stops, have the host evaluate
+    the recorded RULE-3 fallback policy before stopping the stage. Announce and record the
+    actual reviewer and reason; a negative verdict never triggers a vendor switch. Unknown
+@@ -329,6 +332,98 @@ previous lap file is lap k-1's.
+    the lap, the gate and the decisions; an outcome stands only while its subject is
+    unchanged.
+ 
++## Review partitions (RULE-3, RULE-12, RULE-16, RULE-18)
++
++When complete required evidence cannot fit a qualified route, prepare a concrete partition
++and obtain the owner's decision before dispatch. Preserve unique evidence, parent history,
++accepted decisions and every carried finding. Do not start a fresh five-lap budget for
++each child. Children and their required cross-part review share the parent's remainder;
++additional laps require explicit owner approval. The cross-part type matches the parent:
++`change`, `document` or `brief set`. Review from the third **effective** lap is still
++limited to earlier findings and fix differences.
++
++Commit `docs/supporting/reviews/splits/<parent>.json` with exactly: `version: 1`, `parent`,
++`type`, `completed_parent_laps`, `parent_limit`, `history`, `children`, `scope`,
++`acceptances`, and `decision`.
++`history` maps every existing parent lap path to its complete SHA-256. Each child has
++`subject`, matching `type`, boolean `cross_part`, `starting_lap`, positive `allocation`,
++and `owned_finding_ids`. Start at completed parent laps + 1, even when its directory is
++empty. Declare exactly one cross-part child. Every still-listed parent finding ID has
++one child owner, including an accepted finding whose standing decision is carried too.
++Allocations sum to at most parent_limit minus completed parent laps. A later approved
++amendment may increase limits/allocations but cannot rename children, move ownership,
++reset effective laps, remove history, reduce allocations or create nested splits.
++Declarations stay present after completion; removing one cannot restore legacy admission.
++`scope` records an immutable committed `base` and `source_ref` (null for the current
++source, or an explicitly approved `refs/heads/...` code branch). Existing clean-worktree
++gates still apply; a branch reference verifies committed source, not uncommitted edits
++in a different checkout. Canonical parent names identify the authoritative spec,
++phase document, brief set or phase/wave/brief; unknown scope cannot settle checked fixes.
++`acceptances` maps carried finding IDs to their original parent decision objects.
++Reuse the actual original question, answer and record under the parent subject, without
++rewriting it as a child approval. Include all parent `settlements.json` acceptances;
++normalize older human records with their exact source provenance before declaring a split.
++
++`decision` has `record: {path, sha256}`, `question`, and the actual `answer`. Its committed
++supporting Markdown record contains one adjacent `**Asked:**` / `**Answer:**` pair
++verbatim, a blank line, then one fenced `amc-review-split` JSON block containing the complete declaration except
++`decision`. The owner sees that concrete allocation and scope before answering; a tool
++checking its binding does not interpret arbitrary free text as approval. Extra budget
++must be included explicitly in the question and its bound declaration.
++
++The common `review-admit` command validates the declaration, committed decision, history,
++finding ownership and both remaining budgets before dispatch. Put its `review_scope`
++object unchanged in the reply metadata. Recording runs the same check again; a declared
++parent cannot dispatch or record a new direct lap. For a child's first lap, use the last
++parent lap as `--previous` (none for a new parent); supply only this child's owned carried
++findings in their parent order, with all applicable standing decisions. Later laps use
++the preceding child lap. A failed attempt keeps the same unfinished effective lap.
++
++Status keeps the parent's historical laps/verdict and reports `status: split`, child
++statuses, `shared_parent_remaining`, `aggregate_verdict` and `gate_complete`. Each child
++reports `last_effective_lap` (null before starting), `completed_child_laps`, `allocation`,
++`child_remaining`, `shared_parent_remaining` and `follow_up_due`. Use these fields in
++steps 5–8 of "Review lap", not directory length or the historical parent verdict.
++The stage gate requires the parent's `gate_complete`; one ready child cannot pass it,
++and the cross-part review must actually finish. Preserve the original reviewer verdicts.
++
++Record dispositions in the child's committed `settlements.json`: `{subject, findings}`.
++Each finding has `id`, `status: accepted`, and `decision` in the same bound-record form,
++using an `amc-review-finding` block `{subject, id, action: accept}`. Accepted decisions
++survive later NOT RESOLVED replies. A checked fix instead has `id`, `status: fixed`,
++`review_sha256` (the child's status field, excluding later outcome/decision appendices),
++`fix_commit`, `checks: {path, sha256}`, and
++`decision` (null unless an exhausted blocking fix needs the owner's apply-fix choice).
++The committed checks JSON names `checked_commit`, `result: pass`, nonempty `commands`
++of `{command, exit_code: 0}`, and `files` mapping checked paths to SHA-256. Include every
++required project check and the complete authoritative affected scope; current and
++fix-commit bytes must match, with null for a deleted file. The checker derives document
++frontmatter/caps/doc_checks or the brief test/spec checks/diff command from the original
++parent scope. In the receipt, normalize only the common tool prefix to literal `<check>`;
++retain complete arguments, including the declared base for diff. The file manifest covers
++every parent document or expanded brief file pattern, plus its spec/brief/plan authorities,
++including original/current/fix scopes and deletions. An arbitrary subset is refused.
++For an exhausted blocking fix the decision block is
++`{subject, id, action: apply-fix, fix_commit}` and binds the actual owner's choice.
++
++A checked fix while both budgets permit another lap makes follow-up due. After child
++quota or shared remainder is exhausted it can settle only with passing required checks,
++and for a blocking finding the apply-fix decision. Child, parent, outcome and any approval
++question must disclose its ID, fix commit, evidence and **not re-reviewed: lap limit
++reached**. It is not reviewer-resolved or accepted. A later budget extension makes that
++follow-up due again and retains the fix/evidence as **not re-reviewed: follow-up due**
++until a covering review occurs. A later reviewer reply invalidates an older checked-fix assertion;
++save any subsequent fix and checks against the new reply. Missing evidence, an unstarted
++required review or any due follow-up keeps the aggregate gate closed.
++
++After a fix of checker minor notes alone, also save a bound child revision in the
++optional `revisions` array of `settlements.json`, using the same checked-fix fields and
++an ID beginning `checker-` that names its gate note. Do this even if the last reviewer
++reply was ready with no findings. It makes follow-up due while budget remains, or
++requires full passing checks and the same explicit disclosure at exhaustion. Retain
++that revision history after follow-up; it is covered only when a subsequent review's
++recorded source revision actually contains the fix commit.
++
+ ## Approval (RULE-1, RULE-7, RULE-8, RULE-11, RULE-12, RULE-13, RULE-27, RULE-29)
+ 
+ When a stage file says to approve documents:
+diff --git a/common/scripts/amc_check.py b/common/scripts/amc_check.py
+index 5c46ca75..ff596bc8 100644
+--- a/common/scripts/amc_check.py
++++ b/common/scripts/amc_check.py
+@@ -552,6 +552,10 @@ def immutable_review_text(path):
+     data = path.read_bytes()
+     sidecar = path.with_suffix('.meta.json')
+     meta = json.loads(sidecar.read_text()) if sidecar.exists() else {}
++    return _immutable_review_data(data, meta)
++
++
++def _immutable_review_data(data, meta):
+     if 'selection' not in meta:
+         return data.decode()
+     length = meta.get('record_bytes')
+@@ -602,7 +606,7 @@ def review_limit(folder, base, through=None):
+ def validate_review_scope(meta, path, lap):
+     scope = meta['review_scope']
+     if (not isinstance(scope, dict) or not {'subject','lap','limit'} <= set(scope)
+-            or set(scope) - {'subject','lap','limit','authorizations'}
++            or set(scope) - {'subject','lap','limit','authorizations','split'}
+             or not isinstance(scope['subject'], str)
+             or not re.fullmatch(r'[a-zA-Z0-9_-]+(?:/[a-zA-Z0-9_-]+)*', scope['subject'])
+             or not _is_int(scope['lap'], 1) or not _is_int(scope['limit'], 1)
+@@ -611,6 +615,22 @@ def validate_review_scope(meta, path, lap):
+     suffix = Path('docs/supporting/reviews') / scope['subject'] / f'lap-{lap}.md'
+     if not Path(path).resolve().as_posix().endswith('/' + suffix.as_posix()):
+         raise CheckError('Review output must stay in the shared subject ledger')
++    if 'split' in scope:
++        root = Path(path).resolve().as_posix()[:-len('/' + suffix.as_posix())]
++        _, members = _split_declarations(Source(root))
++        member = members.get(scope['subject'])
++        if not member or not isinstance(scope['split'], dict):
++            raise CheckError('Review metadata names an undeclared split child')
++        declaration = SPLIT_ROOT + member['parent'] + '.json'
++        for revision in _git(root, 'log', '--format=%H', 'HEAD', '--', declaration):
++            old, sha = _saved_review_json(Source(root, revision), declaration)
++            child = next((c for c in old['children'] if c['subject'] == scope['subject']), None)
++            if (child and scope == {'subject':scope['subject'], 'lap':lap,
++                    'limit':child['starting_lap'] + child['allocation'] - 1,
++                    'split':{'parent':member['parent'], 'sha256':sha}}
++                    and child['starting_lap'] <= lap <= scope['limit']):
++                return  # An extension preserves valid earlier reviewed scopes.
++        raise CheckError('Review scope does not bind a committed split allocation')
+     if 'selection' in meta:
+         base = meta['policy_config'].get('review_laps')
+         if not _is_int(base, 1):
+@@ -622,7 +642,11 @@ def validate_review_scope(meta, path, lap):
+ 
+ def read_open_findings(path):
+     """The `## Open findings` of a lap file as [(id, severity, text)] in file order."""
+-    lines = immutable_review_text(path).splitlines()
++    return _open_findings_text(immutable_review_text(path), path)
++
++
++def _open_findings_text(text, path):
++    lines = text.splitlines()
+     starts = [i for i, line in enumerate(lines) if line == "## Open findings"]
+     if not starts:
+         raise CheckError(f"{path}: no `## Open findings` section")
+@@ -731,6 +755,13 @@ def render_lap(reply, prompt, summary, lap, phase, open_findings, meta=None, rev
+ 
+ 
+ def cmd_review(args):
++    split = None
++    output = Path(args.out).resolve().as_posix()
++    if '/docs/supporting/reviews/' in output:
++        root, tail = output.rsplit('/docs/supporting/reviews/', 1)
++        subject = str(Path(tail).parent)
++        admission = review_admission(root, subject, args.lap)
++        split = admission.get('split')
+     try:
+         reply = json.loads(Path(args.reply).read_text())
+     except json.JSONDecodeError as e:
+@@ -745,10 +776,12 @@ def cmd_review(args):
+     except (OSError, json.JSONDecodeError) as e:
+         return [f"{args.meta}: not a lap's metadata: {e}"]
+     validate_meta(meta)
++    if split and meta.get('review_scope') != admission['review_scope']:
++        return ['Review metadata must bind its approved split admission']
+     if 'review_scope' in meta:
+         scope = meta['review_scope']
+         validate_review_scope(meta, args.out, args.lap)
+-        if args.previous:
++        if args.previous and not split:
+             previous = Path(args.previous)
+             fields = parse_frontmatter(previous)
+             if (previous.resolve().parent != Path(args.out).resolve().parent
+@@ -764,10 +797,24 @@ def cmd_review(args):
+     if args.reviewed and (meta.get("revisions") or {}).get("head") not in (None, args.reviewed):
+         return [f"--reviewed {args.reviewed} does not match the metadata's reviewed head"]
+     carried = read_open_findings(args.previous) if args.previous else []
++    if split:
++        expected = admission['previous']
++        if (str(Path(args.previous).resolve()) if args.previous else None) != expected:
++            return ['Split review must carry its immediately preceding child or parent lap']
++        if admission['completed_child_laps'] == 0:
++            carried = [f for f in carried if f[0] in split['child']['owned_finding_ids']]
+     still_open = open_after_lap(reply, args.lap, carried)
+     Path(args.out).parent.mkdir(parents=True, exist_ok=True)
+-    Path(args.out).write_text(render_lap(reply, Path(args.prompt).read_text(), args.summary, args.lap,
+-                                         args.phase, still_open, meta, args.reviewed))
++    text = render_lap(reply, Path(args.prompt).read_text(), args.summary, args.lap,
++                      args.phase, still_open, meta, args.reviewed)
++    if split:
++        try:
++            with open(args.out, 'x') as handle:
++                handle.write(text)
++        except FileExistsError:
++            return ['Split review lap already exists; do not overwrite its history']
++    else:
++        Path(args.out).write_text(text)
+     count = lambda sev: sum(f[1] == sev for f in still_open)
+     print(f"open_blocking={count('BLOCKING')} open_minor={count('MINOR')} "
+           f"verdict={reply['verdict']} written={args.out}")
+@@ -790,12 +837,12 @@ class Source:
+             return (self.root / path).read_text()
+         return "\n".join(_git(self.root, "show", f"{self.ref}:{path}")) + "\n"
+ 
+-    def list(self, prefix):
++    def list(self, prefix, suffix=".md"):
+         if self.ref is None:
+             base = self.root / prefix
+-            return sorted(str(p.relative_to(self.root)) for p in base.rglob("*.md")) if base.is_dir() else []
++            return sorted(str(p.relative_to(self.root)) for p in base.rglob("*" + suffix)) if base.is_dir() else []
+         return sorted(f for f in _git(self.root, "ls-tree", "-r", "--name-only", self.ref, "--", prefix)
+-                      if f.endswith(".md"))
++                      if f.endswith(suffix))
+ 
+     def frontmatter(self, path):
+         if not self.exists(path):
+@@ -810,6 +857,390 @@ def _git_ok(root, *argv):
+     return _git_run(root, argv).returncode == 0
+ 
+ 
++REVIEW_ROOT = 'docs/supporting/reviews/'
++SPLIT_ROOT = REVIEW_ROOT + 'splits/'
++SUBJECT_NAME = re.compile(r'[A-Za-z0-9_-]+(?:/[A-Za-z0-9_-]+)*')
++
++
++def _review_bytes(src, path):
++    if not isinstance(path, str) or not path.startswith('docs/supporting/'):
++        raise CheckError('Review evidence must be project supporting data')
++    target = (src.root / path).resolve()
++    if not target.is_relative_to(src.root.resolve()) or '..' in Path(path).parts:
++        raise CheckError('Review evidence escapes its project')
++    if src.ref is None:
++        try:
++            return target.read_bytes()
++        except OSError as error:
++            raise CheckError('Missing review evidence: ' + path) from error
++    result = _git_run(src.root, ['show', f'{src.ref}:{path}'], text=False)
++    if result.returncode:
++        raise CheckError('Missing committed review evidence: ' + path)
++    return result.stdout
++
++
++def _saved_review_json(src, path):
++    raw = _review_bytes(src, path)
++    if src.ref is None and raw != _review_bytes(Source(src.root, 'HEAD'), path):
++        raise CheckError('Review declaration/evidence must be committed and unchanged: ' + path)
++    try:
++        return json.loads(raw), hashlib.sha256(raw).hexdigest()
++    except (ValueError, UnicodeError) as error:
++        raise CheckError('Invalid review JSON: ' + path) from error
++
++
++def _saved_review_text(src, path):
++    sidecar = str(Path(path).with_suffix('.meta.json'))
++    meta = json.loads(_review_bytes(src, sidecar)) if src.exists(sidecar) else {}
++    return _immutable_review_data(_review_bytes(src, path), meta)
++
++
++def _split_review_hash(src, path):
++    text = _saved_review_text(src, path)
++    start = text.rfind('\n## Open findings\n')
++    if start < 0:
++        raise CheckError('Split review lacks its final Open findings section')
++    appendix = re.search(r'\n## (?:Outcome|User decision)\n', text[start:])
++    if appendix:
++        text = text[:start + appendix.start()]
++    return hashlib.sha256(text.encode()).hexdigest()
++
++
++def _bound_review_record(src, ref):
++    if not isinstance(ref, dict) or set(ref) != {'path', 'sha256'}:
++        raise CheckError('Review evidence needs its path and SHA-256')
++    raw = _review_bytes(src, ref['path'])
++    if hashlib.sha256(raw).hexdigest() != ref['sha256']:
++        raise CheckError('Review evidence hash changed: ' + ref['path'])
++    if src.ref is None and raw != _review_bytes(Source(src.root, 'HEAD'), ref['path']):
++        raise CheckError('Review evidence is not committed: ' + ref['path'])
++    return raw.decode()
++
++
++def _review_decision(src, decision, tag, payload):
++    if (not isinstance(decision, dict) or set(decision) != {'record', 'question', 'answer'}
++            or not all(isinstance(decision[k], str) and decision[k].strip() for k in ('question', 'answer'))):
++        raise CheckError('Split/outcome needs an explicit owner decision')
++    text = _bound_review_record(src, decision['record'])
++    blocks = re.findall(r'```' + tag + r'\n(.*?)\n```', text, re.S)
++    try:
++        valid = len(blocks) == 1 and json.loads(blocks[0]) == payload
++    except ValueError:
++        valid = False
++    exact = f"**Asked:** {decision['question']}\n**Answer:** {decision['answer']}\n\n```{tag}\n"
++    if (not valid or text.count(exact) != 1
++            or len(re.findall(r'^\*\*(?:Asked|Answer):\*\* ', text, re.M)) != 2):
++        raise CheckError('Owner answer does not bind this exact review decision')
++
++
++def _subject_laps(src, subject):
++    rows = []
++    for path in src.list(REVIEW_ROOT + subject):
++        match = re.fullmatch(re.escape(REVIEW_ROOT + subject) + r'/lap-([1-9][0-9]*)\.md', path)
++        if match:
++            number = int(match[1])
++            fields = src.frontmatter(path) or {}
++            if str(fields.get('lap')) != str(number) or fields.get('verdict') not in VERDICTS:
++                raise CheckError('Review lap filename and metadata differ: ' + path)
++            rows.append((number, path))
++    return sorted(rows)
++
++
++def _split_declarations(src):
++    """Committed, owner-bound partitions; amendments may extend allocations, not reset history."""
++    parents, members = {}, {}
++    paths = set(src.list(SPLIT_ROOT, '.json'))
++    if _git_ok(src.root, 'rev-parse', '--verify', src.ref or 'HEAD'):
++        history = {p for p in _git(src.root, 'log', '--format=', '--name-only', src.ref or 'HEAD', '--', SPLIT_ROOT)
++                   if p.startswith(SPLIT_ROOT) and p.endswith('.json')}
++        if history - paths:
++            raise CheckError('Missing active split declaration; deleting it cannot restore unsplit admission')
++    for path in sorted(paths):
++        d, sha = _saved_review_json(src, path)
++        keys = {'version', 'parent', 'type', 'completed_parent_laps', 'parent_limit',
++                'history', 'children', 'decision', 'scope', 'acceptances'}
++        if (not isinstance(d, dict) or set(d) != keys or type(d['version']) is not int or d['version'] != 1
++                or not isinstance(d['parent'], str) or not SUBJECT_NAME.fullmatch(d['parent'])
++                or d['parent'].split('/')[0] == 'splits' or path != SPLIT_ROOT + d['parent'] + '.json'
++                or d['type'] not in ('change', 'document', 'brief set')
++                or not _is_int(d['completed_parent_laps'], 0) or not _is_int(d['parent_limit'], 1)
++                or not isinstance(d['children'], list) or len(d['children']) < 2):
++            raise CheckError('Invalid review split declaration: ' + path)
++        scope = d['scope']
++        if (not isinstance(scope, dict) or set(scope) != {'base', 'source_ref'}
++                or not isinstance(scope['base'], str) or not re.fullmatch(r'[0-9a-f]{40,64}', scope['base'])
++                or (scope['source_ref'] is not None and (not isinstance(scope['source_ref'], str)
++                    or not re.fullmatch(r'refs/heads/[A-Za-z0-9_/-]+', scope['source_ref'])))
++                or not _git_ok(src.root, 'cat-file', '-e', scope['base'] + '^{commit}')):
++            raise CheckError('Split needs its authoritative committed base and optional source branch')
++        payload = {k:v for k,v in d.items() if k != 'decision'}
++        _review_decision(src, d['decision'], 'amc-review-split', payload)
++        laps = _subject_laps(src, d['parent'])
++        if [n for n, _ in laps] != list(range(1, d['completed_parent_laps'] + 1)):
++            raise CheckError('Split parent history changed or a direct parent lap was added')
++        history = {name:hashlib.sha256(_review_bytes(src, name)).hexdigest() for _, name in laps}
++        if d['history'] != history:
++            raise CheckError('Split must preserve every parent lap and its exact history')
++        carried = _open_findings_text(_saved_review_text(src, laps[-1][1]), laps[-1][1]) if laps else []
++        if not isinstance(d['acceptances'], dict) or not set(d['acceptances']) <= {f[0] for f in carried}:
++            raise CheckError('Invalid carried parent acceptances')
++        for fid, decision in d['acceptances'].items():
++            _review_decision(src, decision, 'amc-review-finding', {'subject':d['parent'], 'id':fid, 'action':'accept'})
++        old_outcomes = REVIEW_ROOT + d['parent'] + '/settlements.json'
++        if src.exists(old_outcomes):
++            outcomes, _ = _saved_review_json(src, old_outcomes)
++            accepted = {f['id']:f['decision'] for f in outcomes.get('findings', []) if f.get('status') == 'accepted'}
++            if any(d['acceptances'].get(fid) != decision for fid,decision in accepted.items() if fid in {f[0] for f in carried}):
++                raise CheckError('Split dropped an existing parent acceptance')
++        owned, cross, total = [], 0, 0
++        for c in d['children']:
++            if (not isinstance(c, dict) or set(c) != {'subject', 'type', 'cross_part', 'starting_lap', 'allocation', 'owned_finding_ids'}
++                    or not isinstance(c['subject'], str) or not SUBJECT_NAME.fullmatch(c['subject'])
++                    or c['subject'].split('/')[0] == 'splits' or c['subject'] == d['parent']
++                    or c['type'] != d['type'] or type(c['cross_part']) is not bool
++                    or not _is_int(c['starting_lap'], 1) or c['starting_lap'] != d['completed_parent_laps'] + 1
++                    or not _is_int(c['allocation'], 1) or not isinstance(c['owned_finding_ids'], list)
++                    or any(not isinstance(fid, str) for fid in c['owned_finding_ids'])):
++                raise CheckError('Invalid split child or effective starting lap')
++            if c['subject'] in members:
++                raise CheckError('Review child has more than one declaration/owner')
++            members[c['subject']] = {'parent':d['parent'], 'child':c, 'sha256':sha}
++            owned.extend(c['owned_finding_ids']);cross += c['cross_part'];total += c['allocation']
++        if (cross != 1 or sorted(owned) != sorted(f[0] for f in carried)
++                or len(set(owned)) != len(owned) or total > d['parent_limit'] - len(laps)):
++            raise CheckError('Split needs one cross-part review, one owner per finding and bounded allocations')
++        # Check all earlier declarations, so an intervening commit cannot hide a reset.
++        versions = _git(src.root, 'log', '--format=%H', src.ref or 'HEAD', '--', path)
++        for revision in versions[1:]:
++            old, _ = _saved_review_json(Source(src.root, revision), path)
++            topology = lambda x: ({k:v for k,v in x.items() if k not in ('decision', 'parent_limit', 'children')},
++                                  [{k:v for k,v in c.items() if k != 'allocation'} for c in x['children']])
++            if (topology(old) != topology(d) or d['parent_limit'] < old['parent_limit']
++                    or any(n['allocation'] < o['allocation'] for o,n in zip(old['children'], d['children']))):
++                raise CheckError('Split amendment cannot reset subjects, findings, history or allocations')
++        parents[d['parent']] = d
++    if set(parents) & set(members):
++        raise CheckError('Nested review splits are unsupported; preserve the existing declared partition')
++    return parents, members
++
++
++def _split_file_bytes(src, name):
++    if not isinstance(name, str) or Path(name).is_absolute() or '..' in Path(name).parts:
++        raise CheckError('Invalid checked scope path')
++    if not (src.root/name).resolve().is_relative_to(src.root.resolve()):
++        raise CheckError('Checked scope escapes its project')
++    if not src.exists(name):
++        return None
++    return (src.root/name).read_bytes() if src.ref is None else _git_run(src.root, ['show', f'{src.ref}:{name}'], text=False).stdout
++
++
++def _split_requirements(src, declaration, extra_ref=None):
++    """Derive checks and the entire affected scope from the original parent, not a receipt's subset."""
++    scope = declaration['scope'];current = Source(src.root, scope['source_ref']) if scope['source_ref'] else src
++    sources = [Source(src.root, scope['base']), current]
++    if extra_ref:sources.append(Source(src.root, extra_ref))
++    parent, kind = declaration['parent'], declaration['type']
++    phase = re.fullmatch(r'phase-([1-9][0-9]*)/(.+)', parent)
++    commands, paths, patterns, documents = set(), {'docs/spec.md'}, set(), set()
++    for source in sources:
++        spec = source.frontmatter('docs/spec.md') or {}
++        checks = spec.get('checks' if kind == 'change' else 'doc_checks', [])
++        if not isinstance(checks, list) or any(not isinstance(c, str) or not c.strip() for c in checks):
++            raise CheckError('Invalid authoritative project checks')
++        commands.update(checks)
++        if kind == 'change':
++            if not phase or not re.fullmatch(r'wave-[1-9][0-9]*/[A-Za-z0-9_-]+', phase[2]):
++                raise CheckError('Change split requires its canonical phase/wave/brief parent')
++            brief = 'docs/' + parent + '.md';fields = source.frontmatter(brief) or {}
++            files, test = fields.get('files'), fields.get('test')
++            if not isinstance(files, list) or not files or not isinstance(test, str) or not test.strip():
++                raise CheckError('Change split is missing its authoritative brief/test/scope')
++            if any(not isinstance(n, str) or Path(n).is_absolute() or '..' in Path(n).parts for n in files):
++                raise CheckError('Invalid authoritative brief scope')
++            patterns.update(files);paths.add(brief)
++            commands.update([test, f"<check> diff {brief} --base {scope['base']}"])
++        else:
++            if kind == 'brief set' and phase and phase[2] == 'briefs':
++                documents.update(n for n in source.list('docs/phase-' + phase[1])
++                                 if re.fullmatch(r'docs/phase-' + phase[1] + r'/wave-[1-9][0-9]*/[^/]+\.md', n))
++            elif kind == 'document' and parent in ('spec', 'spec/risks'):
++                documents.add('docs/spec.md' if parent == 'spec' else 'docs/risks.md')
++            elif kind == 'document' and phase and phase[2] in ('plan', 'risks', 'closeout', 'spec-change'):
++                documents.add('docs/supporting/phase-' + phase[1] + '-spec-change.md'
++                              if phase[2] == 'spec-change' else 'docs/' + parent + '.md')
++            else:
++                raise CheckError('Document split requires an authoritative canonical parent scope')
++            paths.update(documents)
++    if phase:paths.add('docs/phase-' + phase[1] + '/plan.md')
++    if kind != 'change':
++        if not documents:raise CheckError('Document/brief-set split has no reviewed documents')
++        commands.update('<check> frontmatter ' + name for name in documents)
++        commands.add('<check> caps docs')
++    if patterns:
++        names = set()
++        for source in sources:
++            names.update(_git(src.root, 'ls-tree', '-r', '--name-only', source.ref or 'HEAD'))
++        if current.ref is None:
++            entries = _git_run(src.root, ['status', '--porcelain', '-z', '--untracked-files=all'], text=False).stdout.decode().split('\0')
++            i = 0
++            while i < len(entries):
++                entry = entries[i];i += 1
++                if not entry:continue
++                names.add(entry[3:])
++                if entry[0] in 'RC' and i < len(entries):names.add(entries[i]);i += 1
++        paths.update(n for n in names if _allowed(n, patterns))
++        paths.update(n for n in patterns if not n.endswith('/') and not any(c in n for c in '*?['))
++    # Keep explicit missing/deleted subject files; optional plan context is present when applicable.
++    optional = {'docs/phase-' + phase[1] + '/plan.md'} if phase else set()
++    if kind != 'change':optional -= documents
++    paths -= {n for n in optional if not any(source.exists(n) for source in sources)}
++    return current, paths, commands
++
++
++def _split_checked_fix(src, declaration, item):
++    try:
++        checks = json.loads(_bound_review_record(src, item['checks']))
++    except ValueError as error:
++        raise CheckError('Invalid checked-fix JSON') from error
++    commit = item['fix_commit']
++    if not isinstance(commit, str) or not re.fullmatch(r'[0-9a-f]{40,64}', commit):
++        raise CheckError('Invalid checked fix commit')
++    current, paths, required = _split_requirements(src, declaration, commit)
++    if (not isinstance(checks, dict)
++            or commit not in _git(src.root, 'log', '--format=%H', current.ref or 'HEAD')
++            or checks.get('checked_commit') != commit or checks.get('result') != 'pass'
++            or not isinstance(checks.get('commands'), list) or not checks['commands']
++            or any(not isinstance(c, dict) or not isinstance(c.get('command'), str) or not c['command'].strip()
++                   or type(c.get('exit_code')) is not int or c['exit_code'] != 0 for c in checks['commands'])
++            or not isinstance(checks.get('files'), dict) or set(checks['files']) != paths):
++        raise CheckError('Checked fix lacks passing checks and the complete authoritative affected scope')
++    if not required <= {c['command'] for c in checks['commands']}:
++        raise CheckError('Checked fix omitted required project/brief/document checks')
++    for name, sha in checks['files'].items():
++        for source in (current, Source(src.root, commit)):
++            raw = _split_file_bytes(source, name)
++            if (hashlib.sha256(raw).hexdigest() if raw is not None else None) != sha:
++                raise CheckError('Checked fix evidence is stale')
++
++
++def _split_settlements(src, declaration, child, last, findings, exhausted):
++    subject = child['subject']
++    path = REVIEW_ROOT + subject + '/settlements.json'
++    outcomes, revisions = {}, set()
++    if src.exists(path):
++        data, _ = _saved_review_json(src, path)
++        if (not isinstance(data, dict) or set(data) not in ({'subject', 'findings'}, {'subject', 'findings', 'revisions'})
++                or data['subject'] != subject or not isinstance(data['findings'], list)
++                or not isinstance(data.get('revisions', []), list)):
++            raise CheckError('Invalid split finding settlements')
++        for item in data['findings']:
++            if not isinstance(item, dict) or not isinstance(item.get('id'), str) or item['id'] in outcomes:
++                raise CheckError('Duplicate or invalid finding settlement')
++            outcomes[item['id']] = item
++        for item in data.get('revisions', []):
++            if (not isinstance(item, dict) or item.get('id') in outcomes
++                    or not isinstance(item.get('id'), str) or not item['id'].startswith('checker-')
++                    or item.get('status') != 'fixed'):
++                raise CheckError('Invalid checker-note revision receipt')
++            hashes = {_split_review_hash(src, path) for _,path in _subject_laps(src, subject)}
++            if item.get('review_sha256') not in hashes:
++                raise CheckError('Checker-note fix is not bound to this child review history')
++            if item['review_sha256'] != _split_review_hash(src, last):
++                fields = src.frontmatter(last) or {};reviewed = fields.get('reviewed_head') or fields.get('reviewed')
++                if (isinstance(reviewed, str) and re.fullmatch(r'[0-9a-f]{40,64}', reviewed)
++                        and item.get('fix_commit') in _git(src.root, 'log', '--format=%H', reviewed)):
++                    continue  # A subsequent review actually covered this revision.
++            outcomes[item['id']] = item;revisions.add(item['id'])
++            findings = [*findings, (item['id'], 'MINOR', 'Checker-note-only revision')]
++    pending, disclosures, accepted, due = [], [], [], False
++    for fid, severity, text in findings:
++        item = outcomes.get(fid)
++        if fid in child['owned_finding_ids'] and fid in declaration['acceptances']:
++            accepted.append(fid);continue  # Original parent decision was validated under its original subject.
++        if item and item.get('status') == 'accepted':
++            if set(item) != {'id', 'status', 'decision'}:
++                raise CheckError('Invalid accepted finding receipt')
++            _review_decision(src, item['decision'], 'amc-review-finding',
++                             {'subject':subject, 'id':fid, 'action':'accept'})
++            accepted.append(fid);continue
++        if item and item.get('status') == 'fixed':
++            if set(item) != {'id', 'status', 'review_sha256', 'fix_commit', 'checks', 'decision'}:
++                raise CheckError('Invalid checked fix receipt')
++            # A later NOT RESOLVED reply invalidates an older checked-fix assertion.
++            if item['review_sha256'] == _split_review_hash(src, last) or fid in revisions:
++                _split_checked_fix(src, declaration, item);commit = item['fix_commit']
++                if severity == 'BLOCKING' and exhausted:
++                    _review_decision(src, item['decision'], 'amc-review-finding',
++                                     {'subject':subject, 'id':fid, 'action':'apply-fix', 'fix_commit':commit})
++                disclosures.append({'id':fid, 'fix_commit':commit, 'checks':item['checks'],
++                                    'coverage':'not re-reviewed: lap limit reached' if exhausted else 'not re-reviewed: follow-up due'})
++                if exhausted:continue
++                due = True
++        pending.append({'id':fid, 'severity':severity, 'text':text})
++    return pending, disclosures, accepted, due
++
++
++def _split_status(src, parents, members):
++    result = {}
++    for parent, d in parents.items():
++        rows = {c['subject']:_subject_laps(src, c['subject']) for c in d['children']}
++        shared = d['parent_limit'] - d['completed_parent_laps'] - sum(map(len, rows.values()))
++        if shared < 0:
++            raise CheckError('Split parent shared budget exceeded')
++        children = {}
++        for c in d['children']:
++            subject = c['subject'];laps = rows[subject];remaining = c['allocation'] - len(laps)
++            if remaining < 0 or [n for n,_ in laps] != list(range(c['starting_lap'], c['starting_lap'] + len(laps))):
++                raise CheckError('Split child exceeded its allocation or reset/skipped effective laps')
++            findings = _open_findings_text(_saved_review_text(src, laps[-1][1]), laps[-1][1]) if laps else []
++            pending, disclosed, accepted, due = _split_settlements(src, d, c, laps[-1][1], findings,
++                                                                 remaining == 0 or shared == 0) if laps else ([], [], [], False)
++            verdict = (src.frontmatter(laps[-1][1]) or {}).get('verdict') if laps else None
++            gate = bool(laps) and not pending and not due and (verdict == 'ready' or bool(disclosed or accepted))
++            children[subject] = {'laps':laps[-1][0] if laps else None, 'last_effective_lap':laps[-1][0] if laps else None,
++                'completed_child_laps':len(laps), 'allocation':c['allocation'], 'child_remaining':remaining,
++                'shared_parent_remaining':shared, 'verdict':verdict,
++                'review_sha256':_split_review_hash(src, laps[-1][1]) if laps else None,
++                'gate_complete':gate, 'follow_up_due':due, 'open_findings':pending,
++                'accepted_findings':accepted, 'not_re_reviewed':disclosed, 'cross_part':c['cross_part']}
++        gate = all(c['gate_complete'] for c in children.values())
++        minor_only = all((c['gate_complete'] or c['open_findings']) and not c['follow_up_due'] and
++                         all(f['severity']=='MINOR' for f in c['open_findings']) for c in children.values())
++        old = _subject_laps(src, parent)
++        history = {'laps':len(old), 'verdict':(src.frontmatter(old[-1][1]) or {}).get('verdict') if old else None}
++        result[parent] = {**history, 'status':'split', 'history':history, 'shared_parent_remaining':shared,
++                          'children':children, 'gate_complete':gate,
++                          'aggregate_verdict':'ready' if gate else ('ready with edits' if minor_only else 'not ready'),
++                          'not_re_reviewed':[dict(item, subject=s) for s,c in children.items() for item in c['not_re_reviewed']]}
++        result.update(children)
++    return result
++
++
++def review_admission(root, subject, lap):
++    """Both hosts call this before dispatch; cmd_review calls it again before recording."""
++    if not isinstance(subject, str) or not SUBJECT_NAME.fullmatch(subject) or not _is_int(lap, 1):
++        raise CheckError('Invalid review subject/effective lap')
++    src = Source(root);parents, members = _split_declarations(src)
++    if subject in parents:
++        raise CheckError('Split parent cannot dispatch or record another direct review lap')
++    if subject not in members:
++        return {'subject':subject, 'lap':lap}
++    split = members[subject];c = split['child'];status = _split_status(src, parents, members)[subject]
++    if (lap != c['starting_lap'] + status['completed_child_laps']
++            or status['child_remaining'] <= 0 or status['shared_parent_remaining'] <= 0):
++        raise CheckError('Split review is outside its next effective lap or remaining allocation')
++    previous_subject = subject if status['completed_child_laps'] else split['parent']
++    previous = str((Path(root)/REVIEW_ROOT/previous_subject/f'lap-{lap-1}.md').resolve()) if lap > 1 else None
++    return {**status, 'subject':subject, 'lap':lap, 'split':split, 'previous':previous,
++            'review_scope':{'subject':subject, 'lap':lap, 'limit':c['starting_lap']+c['allocation']-1,
++                            'split':{'parent':split['parent'], 'sha256':split['sha256']}}}
++
++
++def cmd_review_admit(args):
++    print(json.dumps(review_admission(args.root, args.subject, args.lap)))
++    return []
++
++
+ def _reviews(src, prefix):
+     """Lap count and last verdict per review subject under docs/supporting/reviews/."""
+     subjects = {}
+@@ -821,6 +1252,12 @@ def _reviews(src, prefix):
+     for subject, laps in sorted(subjects.items()):
+         last = max(laps)[1]
+         result[subject] = {"laps": len(laps), "verdict": (src.frontmatter(last) or {}).get("verdict")}
++    parents, members = _split_declarations(src)
++    split_status = _split_status(src, parents, members)
++    for parent, declaration in parents.items():
++        if (REVIEW_ROOT + parent).startswith(prefix):
++            for subject in [parent] + [c['subject'] for c in declaration['children']]:
++                result[subject] = split_status[subject]
+     return result
+ 
+ 
+@@ -871,7 +1308,7 @@ def _phase(root, n, name, current):
+     phase["risks"] = _risks(src.frontmatter(f"{base}/risks.md"))
+     phase["closeout"] = src.exists(f"{base}/closeout.md")
+     reviews = _reviews(src, f"docs/supporting/reviews/phase-{n}")
+-    phase["reviews"] = {s: r for s, r in reviews.items() if "/wave-" not in s}
++    phase["reviews"] = {s: r for s, r in reviews.items() if "/wave-" not in s or r.get('status') == 'split'}
+     waves = {}
+     common = _common_dir(root)
+     for path in src.list(base):
+@@ -899,6 +1336,21 @@ def _stage(status):
+     spec = status["spec"]
+     if not spec or spec.get("status") != "approved":
+         return "spec", prefix + "spec", None
++    # A pre-split approval/verdict cannot bypass an unfinished required partition.
++    reviews = dict(status['reviews'])
++    for phase in status['phases']:
++        reviews.update(phase['reviews'])
++    for subject, review in sorted(reviews.items()):
++        if review.get('status') != 'split' or review['gate_complete']:
++            continue
++        if subject in ('spec', 'spec/risks'):
++            return 'spec', prefix + 'spec', None
++        match = re.fullmatch(r'phase-(\d+)/(plan|risks|spec-change|closeout|briefs|wave-\d+/.+)', subject)
++        if match:
++            phase, kind = match.groups()
++            stage = 'merge' if kind == 'closeout' else ('plan' if kind in ('plan', 'risks', 'spec-change')
++                                                       else ('briefs' if kind == 'briefs' else 'build'))
++            return stage, prefix + stage, int(phase)
+     for phase in status["phases"]:
+         if phase["complete"]:
+             continue
+@@ -1223,6 +1675,10 @@ def main(argv=None):
+     p.add_argument("--reviewer-session", help="checked against the metadata's session_id")
+     p.add_argument("--codex-session", help="the same check, as earlier releases spelled it")
+     p.add_argument("--reviewed", help="the commit reviewed")
++    p = sub.add_parser('review-admit')
++    p.add_argument('--subject', required=True)
++    p.add_argument('--lap', required=True, type=int)
++    p.add_argument('--root', default='.')
+     p = sub.add_parser("status")
+     p.add_argument("--root", default=".")
+     p.add_argument("--activity", default="", help="what is happening now, in a few words")
+@@ -1267,7 +1723,7 @@ def main(argv=None):
+     host_commands = _hook("register")(sub) if _hook("register") else {}
+     args = parser.parse_args(argv)
+     commands = {"frontmatter": cmd_frontmatter, "caps": cmd_caps, "diff": cmd_diff,
+-                "review": cmd_review, "status": cmd_status, "settings": cmd_settings,
++                "review": cmd_review, "review-admit": cmd_review_admit, "status": cmd_status, "settings": cmd_settings,
+                 "approve": cmd_approve, "stage": cmd_stage, "mark": cmd_mark, "lock": cmd_lock,
+                 "snapshot": cmd_snapshot, "stray": cmd_stray, "temp": cmd_temp,
+                 "decision": cmd_decision, "issues": cmd_issues, **host_commands}
+diff --git a/common/tests/test_amc_check.py b/common/tests/test_amc_check.py
+index bbd97b12..69deae0c 100644
+--- a/common/tests/test_amc_check.py
++++ b/common/tests/test_amc_check.py
+@@ -676,6 +676,317 @@ class GitRepo(TempDir):
+         return r.stdout.strip()
+ 
+ 
++class ReviewPartitions(GitRepo):
++    parent = 'phase-1/briefs'
++    children = ['phase-1/brief-a', 'phase-1/brief-b', 'phase-1/brief-integration']
++
++    def commit(self):
++        self.git('add', '-A');self.git('commit', '-qm', 'fixture', '--allow-empty')
++        return self.git('rev-parse', 'HEAD')
++
++    def ref(self, path):
++        return {'path':path, 'sha256':amc.hashlib.sha256((self.dir/path).read_bytes()).hexdigest()}
++
++    def owner(self, name, tag, payload):
++        path = 'docs/supporting/decisions/' + name + '.md'
++        self.write(path, '**Asked:** approve this exact scope?\n**Answer:** Approved\n\n```' + tag +
++                   '\n' + json.dumps(payload) + '\n```\n')
++        return {'record':self.ref(path), 'question':'approve this exact scope?', 'answer':'Approved'}
++
++    scope_file = 'docs/phase-1/wave-1/a.md'
++
++    def declare(self, allocations=(1, 1, 1), accept_parent=False, kind='brief set'):
++        self.write('docs/spec.md', SPEC.replace('status: draft', 'status: approved').replace(
++            'checks:', 'doc_checks: ["python3 validate_docs.py"]\nchecks:', 1) + '\n')
++        self.write(self.scope_file, BRIEF.replace('wave: 2', 'wave: 1'))
++        self.write('docs/phase-1/wave-1/b.md', BRIEF.replace('wave: 2', 'wave: 1'))
++        base = self.commit()
++        carried = []
++        for n in (1, 2):
++            path = amc.REVIEW_ROOT + self.parent + f'/lap-{n}.md'
++            reply = {'verdict':'not ready', 'resolved':[], 'findings':[
++                {'severity':severity, 'file':'src.py', 'line':1, 'problem':'fixture', 'fix':'fix'}
++                for severity in ('BLOCKING', 'MINOR')] if n == 1 else []}
++            carried = amc.open_after_lap(reply, n, carried)
++            self.write(path, amc.render_lap(reply, 'fixture', 'fixture', n, 1, carried))
++        self.declaration = {'version':1, 'parent':self.parent, 'type':kind,
++            'completed_parent_laps':2, 'parent_limit':2 + sum(allocations),
++            'scope':{'base':base, 'source_ref':None}, 'acceptances':{},
++            'history':{amc.REVIEW_ROOT+self.parent+f'/lap-{n}.md':self.ref(amc.REVIEW_ROOT+self.parent+f'/lap-{n}.md')['sha256'] for n in (1, 2)},
++            'children':[{'subject':s, 'type':kind, 'cross_part':i==2, 'starting_lap':3,
++                         'allocation':allocations[i], 'owned_finding_ids':[f'L1-{i+1}'] if i<2 else []}
++                        for i,s in enumerate(self.children)]}
++        if accept_parent:
++            decision = self.owner('parent-accept', 'amc-review-finding', {'subject':self.parent, 'id':'L1-1', 'action':'accept'})
++            self.declaration['acceptances']['L1-1'] = decision
++            self.write(amc.REVIEW_ROOT+self.parent+'/settlements.json', json.dumps({'subject':self.parent,
++                       'findings':[{'id':'L1-1', 'status':'accepted', 'decision':decision}]}))
++        self.save_declaration()
++
++    def save_declaration(self):
++        payload = {k:v for k,v in self.declaration.items() if k != 'decision'}
++        self.declaration['decision'] = self.owner('split', 'amc-review-split', payload)
++        self.write(amc.SPLIT_ROOT+self.parent+'.json', json.dumps(self.declaration))
++        self.commit()
++
++    def statuses(self, ref=None):
++        return amc._reviews(amc.Source(self.dir, ref), amc.REVIEW_ROOT)
++
++    def record(self, index, resolve=True, provider='codex'):
++        subject = self.children[index];laps = amc._subject_laps(amc.Source(self.dir), subject)
++        lap = 3 + len(laps);admission = amc.review_admission(self.dir, subject, lap)
++        previous = admission['previous']
++        count = len(amc.read_open_findings(previous)) if laps else len(admission['split']['child']['owned_finding_ids'])
++        reply = {'verdict':'ready' if resolve else 'not ready', 'findings':[], 'resolved':[
++            {'finding':i+1, 'status':'RESOLVED' if resolve else 'NOT RESOLVED', 'evidence':'fixture'} for i in range(count)]}
++        self.write('reply.json', json.dumps(reply));self.write('prompt.md', 'fixture')
++        self.write('meta.json', json.dumps({'provider':provider, 'session_id':'fixture', 'model':'fixture',
++                                          'effort':'high', 'review_scope':admission['review_scope'],
++                                          'revisions':{'head':self.git('rev-parse', 'HEAD')}}))
++        path = amc.REVIEW_ROOT+subject+f'/lap-{lap}.md'
++        code,out = run('review', self.dir/'reply.json', '--prompt', self.dir/'prompt.md',
++                       '--meta', self.dir/'meta.json', '--out', self.dir/path, '--lap', lap,
++                       '--summary', 'fixture', '--previous', previous)
++        self.assertEqual(code, 0, out);self.commit()
++        return path
++
++    def settle(self, index, fixed=False, apply_fix=False):
++        subject = self.children[index];lap = amc._subject_laps(amc.Source(self.dir), subject)[-1][1]
++        fid = f'L1-{index+1}'
++        if fixed:
++            with (self.dir/self.scope_file).open('a') as handle:handle.write('\nfixed\n')
++            commit = self.commit()
++            checkpath = 'docs/supporting/checks.json'
++            _, paths, commands = amc._split_requirements(amc.Source(self.dir), self.declaration, commit)
++            self.write(checkpath, json.dumps({'checked_commit':commit, 'result':'pass',
++                'commands':[{'command':c, 'exit_code':0} for c in sorted(commands)],
++                'files':{n:self.ref(n)['sha256'] if (self.dir/n).exists() else None for n in sorted(paths)}}))
++            decision = self.owner('apply', 'amc-review-finding', {'subject':subject, 'id':fid,
++                'action':'apply-fix', 'fix_commit':commit}) if apply_fix else None
++            item = {'id':fid, 'status':'fixed', 'fix_commit':commit, 'checks':self.ref(checkpath),
++                    'review_sha256':self.ref(lap)['sha256'], 'decision':decision}
++        else:
++            item = {'id':fid, 'status':'accepted', 'decision':self.owner('accept', 'amc-review-finding',
++                    {'subject':subject, 'id':fid, 'action':'accept'})}
++        self.write(amc.REVIEW_ROOT+subject+'/settlements.json', json.dumps({'subject':subject, 'findings':[item]}))
++        self.commit()
++
++    def test_inflight_split_preserves_numbering_owners_and_cross_part_gate(self):
++        self.declare();status = self.statuses()
++        self.assertEqual(status[self.parent]['history'], {'laps':2, 'verdict':'not ready'})
++        self.assertIsNone(status[self.children[0]]['last_effective_lap'])
++        self.assertEqual(amc.review_admission(self.dir, self.children[0], 3)['previous'],
++                         str(self.dir/amc.REVIEW_ROOT/self.parent/'lap-2.md'))
++        self.record(0, provider='claude');self.record(1)
++        status = self.statuses();self.assertFalse(status[self.parent]['gate_complete'])
++        self.assertEqual(status[self.children[0]]['completed_child_laps'], 1)
++        self.assertEqual(status[self.children[0]]['last_effective_lap'], 3)
++        self.assertEqual(status[self.parent]['shared_parent_remaining'], 1)
++        self.record(2);status = self.statuses()
++        self.assertTrue(status[self.parent]['gate_complete'])
++        self.assertEqual(status[self.parent]['aggregate_verdict'], 'ready')
++        self.assertEqual(status[self.parent]['verdict'], 'not ready')
++        self.assertEqual(status, self.statuses('HEAD'))
++
++    def test_split_parent_dispatch_and_record_refused_and_child_budget_not_reset(self):
++        self.declare()
++        code,out = run('review-admit', '--root', self.dir, '--subject', self.parent, '--lap', 3)
++        self.assertEqual(code, 1);self.assertIn('Split parent', out)
++        code,out = run('review', 'unused', '--prompt', 'unused', '--meta', 'unused', '--summary', 'x',
++                       '--out', self.dir/amc.REVIEW_ROOT/self.parent/'lap-3.md', '--lap', 3)
++        self.assertEqual(code, 1);self.assertIn('Split parent', out)
++        self.record(0)
++        for lap in (1, 3, 4):
++            with self.assertRaises(amc.CheckError):amc.review_admission(self.dir, self.children[0], lap)
++
++    def test_owner_binding_and_committed_declaration_are_required(self):
++        self.declare();path = self.dir/amc.SPLIT_ROOT/(self.parent+'.json')
++        path.write_text(path.read_text()+' ')
++        with self.assertRaisesRegex(amc.CheckError, 'committed'):self.statuses()
++        self.commit()
++        self.declaration['decision']['answer'] = 'invented'
++        path.write_text(json.dumps(self.declaration));self.commit()
++        with self.assertRaisesRegex(amc.CheckError, 'answer'):self.statuses()
++
++    def test_invalid_allocations_or_finding_ownership_cannot_be_approved(self):
++        self.declare();original = json.dumps(self.declaration)
++        for change in ('duplicate', 'orphan', 'overbudget', 'crosspart', 'start', 'type'):
++            self.declaration = json.loads(original);children = self.declaration['children']
++            if change == 'duplicate':children[1]['owned_finding_ids'] = ['L1-1']
++            if change == 'orphan':children[0]['owned_finding_ids'] = []
++            if change == 'overbudget':self.declaration['parent_limit'] = 4
++            if change == 'crosspart':children[2]['cross_part'] = False
++            if change == 'start':children[0]['starting_lap'] = 1
++            if change == 'type':children[2]['type'] = 'change'
++            self.save_declaration()
++            with self.assertRaises(amc.CheckError, msg=change):self.statuses()
++        self.declaration = json.loads(original)
++
++    def test_checked_minor_fix_needs_followup_then_exhaustion_discloses_and_extension_reopens(self):
++        self.declare((1, 2, 1));self.record(0);self.record(1, resolve=False);self.record(2)
++        previous_scope = json.loads((self.dir/'meta.json').read_text())
++        self.settle(1, fixed=True);status = self.statuses()
++        self.assertTrue(status[self.children[1]]['follow_up_due']);self.assertFalse(status[self.parent]['gate_complete'])
++        self.record(1, resolve=False)  # NOT RESOLVED invalidates the old checked fix.
++        self.assertFalse(self.statuses()[self.children[1]]['gate_complete'])
++        self.settle(1, fixed=True);status = self.statuses()
++        self.assertTrue(status[self.parent]['gate_complete'])
++        self.assertEqual(status[self.parent]['not_re_reviewed'][0]['coverage'], 'not re-reviewed: lap limit reached')
++        self.declaration['parent_limit'] += 1;self.declaration['children'][1]['allocation'] += 1
++        self.save_declaration();status = self.statuses()
++        amc.validate_review_scope(previous_scope, self.dir/amc.REVIEW_ROOT/self.children[2]/'lap-3.md', 3)
++        self.assertTrue(status[self.children[1]]['follow_up_due']);self.assertFalse(status[self.parent]['gate_complete'])
++        disclosure = status[self.parent]['not_re_reviewed'][0]
++        self.assertEqual(disclosure['coverage'], 'not re-reviewed: follow-up due')
++        self.assertTrue(disclosure['fix_commit']);self.assertTrue(disclosure['checks'])
++        self.record(1);self.assertTrue(self.statuses()[self.parent]['gate_complete'])
++
++    def test_exhausted_blocking_fix_requires_owner_apply_choice_and_current_checks(self):
++        self.declare();self.record(0, resolve=False);self.record(1);self.record(2)
++        self.settle(0, fixed=True)
++        with self.assertRaisesRegex(amc.CheckError, 'owner decision'):self.statuses()
++        self.settle(0, fixed=True, apply_fix=True);self.assertTrue(self.statuses()[self.parent]['gate_complete'])
++        with (self.dir/self.scope_file).open('a') as handle:handle.write('changed after checks\n')
++        with self.assertRaisesRegex(amc.CheckError, 'stale'):self.statuses()
++
++    def test_acceptance_survives_not_resolved_and_cannot_waive_unstarted_integration(self):
++        self.declare((2, 1, 1));self.record(0, resolve=False);self.settle(0)
++        self.record(0, resolve=False);self.record(1)
++        self.assertTrue(self.statuses()[self.children[0]]['gate_complete'])
++        self.assertFalse(self.statuses()[self.parent]['gate_complete'])
++        self.record(2);self.assertTrue(self.statuses()[self.parent]['gate_complete'])
++
++    def test_split_gate_controls_stage_and_legacy_status_stays_unchanged(self):
++        self.declare();status = {'intake':{'committed':True}, 'spec':{'status':'approved'},
++            'reviews':{}, 'phases':[{'n':1, 'complete':False, 'reviews':self.statuses(),
++            'plan':{'status':'approved'}, 'waves':[{'briefs':[{'status':'approved'}]}]}]}
++        self.assertEqual(amc._stage(status)[0], 'briefs')
++        for i in range(3):self.record(i)
++        status['phases'][0]['reviews'] = self.statuses()
++        self.assertEqual(amc._stage(status)[0], 'build')
++        self.write(amc.REVIEW_ROOT+'other/lap-1.md', '---\ntype: review\nsummary: x\nlap: 1\nverdict: ready\n---\n')
++        self.assertEqual(self.statuses()['other'], {'laps':1, 'verdict':'ready'})
++        self.assertNotIn(self.parent, amc._reviews(amc.Source(self.dir), amc.REVIEW_ROOT+'spec'))
++
++    def test_two_later_declarations_cannot_hide_a_topology_reset(self):
++        self.declare()
++        self.declaration['children'][0]['subject'] = 'phase-1/restarted'
++        self.save_declaration()
++        self.declaration['parent_limit'] += 1
++        self.save_declaration()
++        with self.assertRaisesRegex(amc.CheckError, 'cannot reset'):self.statuses()
++
++    def test_owner_answer_must_match_the_whole_recorded_answer(self):
++        self.declare();decision = self.declaration['decision'];path = self.dir/decision['record']['path']
++        path.write_text(path.read_text().replace('**Answer:** Approved', '**Answer:** Approved only without extra laps'))
++        decision['record'] = self.ref(decision['record']['path'])
++        self.write(amc.SPLIT_ROOT+self.parent+'.json', json.dumps(self.declaration));self.commit()
++        with self.assertRaisesRegex(amc.CheckError, 'answer'):self.statuses()
++
++    def test_outcome_append_preserves_checked_fix_but_reviewer_change_does_not(self):
++        self.declare();self.record(0);self.record(1, resolve=False);self.record(2);self.settle(1, fixed=True)
++        before = self.statuses()[self.children[1]]['review_sha256']
++        path = self.dir/amc.REVIEW_ROOT/self.children[1]/'lap-3.md'
++        path.write_text(path.read_text()+'\n## Outcome\n\nChecked fix; not re-reviewed: lap limit reached.\n');self.commit()
++        self.assertTrue(self.statuses()[self.parent]['gate_complete'])
++        self.assertEqual(self.statuses()[self.children[1]]['review_sha256'], before)
++        path.write_text(path.read_text().replace('**Fix:** fix', '**Fix:** new required fix'));self.commit()
++        self.assertFalse(self.statuses()[self.parent]['gate_complete'])
++
++    def test_deleting_an_active_declaration_never_restores_legacy_admission(self):
++        self.declare();(self.dir/amc.SPLIT_ROOT/(self.parent+'.json')).unlink()
++        for committed in (False, True):
++            if committed:self.commit()
++            with self.assertRaisesRegex(amc.CheckError, 'Missing active'):self.statuses()
++            with self.assertRaisesRegex(amc.CheckError, 'Missing active'):
++                amc.review_admission(self.dir, self.parent, 3)
++
++    def test_wrong_output_filename_cannot_record_an_unaccounted_review(self):
++        self.declare();a = amc.review_admission(self.dir, self.children[0], 3)
++        self.write('reply.json', json.dumps({'verdict':'ready', 'findings':[], 'resolved':[]}))
++        self.write('meta.json', json.dumps(dict(ReviewCommand.META, review_scope=a['review_scope'])))
++        self.write('prompt.md', 'fixture')
++        for name in ('result.md', 'lap-4.md'):
++            path = self.dir/amc.REVIEW_ROOT/self.children[0]/name
++            code,out = run('review', self.dir/'reply.json', '--prompt', self.dir/'prompt.md', '--meta', self.dir/'meta.json',
++                '--out', path, '--lap', 3, '--summary', 'fixture', '--previous', a['previous'])
++            self.assertEqual(code, 1);self.assertIn('shared subject ledger', out);self.assertFalse(path.exists())
++
++    def rewrite_check(self, change):
++        path = self.dir/'docs/supporting/checks.json';check = json.loads(path.read_text());change(check)
++        path.write_text(json.dumps(check));settlement = self.dir/amc.REVIEW_ROOT/self.children[1]/'settlements.json'
++        data = json.loads(settlement.read_text());data['findings'][0]['checks'] = self.ref('docs/supporting/checks.json')
++        settlement.write_text(json.dumps(data));self.commit()
++
++    def test_document_required_checks_and_complete_manifest_cannot_be_replaced_by_readme(self):
++        self.declare();self.record(0);self.record(1, resolve=False);self.record(2);self.settle(1, fixed=True)
++        self.rewrite_check(lambda c:c.update(commands=[x for x in c['commands'] if x['command'] != 'python3 validate_docs.py']))
++        with self.assertRaisesRegex(amc.CheckError, 'required'):self.statuses()
++        self.settle(1, fixed=True)
++        self.rewrite_check(lambda c:c.update(commands=[{'command':'unrelated', 'exit_code':0}]))
++        with self.assertRaisesRegex(amc.CheckError, 'required'):self.statuses()
++        self.settle(1, fixed=True)
++        self.rewrite_check(lambda c:c.update(files={'README.md':self.ref('README.md')['sha256']}))
++        with self.assertRaisesRegex(amc.CheckError, 'complete authoritative'):self.statuses()
++
++    def test_change_scope_requires_brief_test_diff_and_deleted_file_identity(self):
++        self.parent = 'phase-1/wave-1/a'
++        self.write('src/fetch.py', 'before\n');self.write('tests/test_fetch.py', 'test fixture\n')
++        self.declare(kind='change');self.scope_file = 'src/fetch.py'
++        self.record(0);self.record(1, resolve=False);self.record(2)
++        (self.dir/'tests/test_fetch.py').unlink();self.settle(1, fixed=True)
++        check = json.loads((self.dir/'docs/supporting/checks.json').read_text())
++        self.assertIsNone(check['files']['tests/test_fetch.py'])
++        commands = {c['command'] for c in check['commands']}
++        self.assertIn('python3 -m unittest tests.test_fetch', commands)
++        self.assertTrue(any(c.startswith('<check> diff ') for c in commands))
++        self.assertTrue(self.statuses()[self.parent]['gate_complete'])
++        self.rewrite_check(lambda c:c.update(commands=[x for x in c['commands'] if not x['command'].startswith('<check> diff ')]))
++        with self.assertRaisesRegex(amc.CheckError, 'required'):self.statuses()
++
++    def test_parent_acceptance_is_reused_with_its_original_subject_and_answer(self):
++        self.declare(accept_parent=True);decision = self.declaration['acceptances']['L1-1']
++        before = (self.dir/decision['record']['path']).read_bytes()
++        self.record(0, resolve=False);self.record(1);self.record(2)
++        self.assertTrue(self.statuses()[self.parent]['gate_complete'])
++        self.assertEqual((self.dir/decision['record']['path']).read_bytes(), before)
++        self.assertFalse((self.dir/amc.REVIEW_ROOT/self.children[0]/'settlements.json').exists())
++
++    def test_checker_only_fix_requires_followup_or_disclosed_checked_exhaustion(self):
++        self.declare((1, 2, 1));self.record(0);self.record(1);self.record(2);self.settle(1, fixed=True)
++        path = self.dir/amc.REVIEW_ROOT/self.children[1]/'settlements.json'
++        data = json.loads(path.read_text());item = data['findings'].pop();item['id'] = 'checker-1'
++        data['revisions'] = [item];path.write_text(json.dumps(data));self.commit()
++        self.assertTrue(self.statuses()[self.children[1]]['follow_up_due'])
++        self.record(1);self.assertTrue(self.statuses()[self.parent]['gate_complete'])
++        self.settle(1, fixed=True)
++        data = json.loads(path.read_text());item = data['findings'].pop();item['id'] = 'checker-2'
++        data['revisions'] = [item];path.write_text(json.dumps(data));self.commit()
++        status = self.statuses()[self.parent]
++        self.assertTrue(status['gate_complete']);self.assertEqual(status['not_re_reviewed'][0]['id'], 'checker-2')
++
++    def test_checked_fix_uses_the_real_codex_archive_exclusion_git_contract(self):
++        self.declare();self.record(0);self.record(1, resolve=False);self.record(2);self.settle(1, fixed=True)
++        hook_spec = importlib.util.spec_from_file_location('split_codex_host', REPO.parent/'codex/scripts/amc_host.py')
++        host = importlib.util.module_from_spec(hook_spec);hook_spec.loader.exec_module(host);host.core = amc._Core()
++        import amc_state
++        settings = amc_state.settings(self.dir);settings['exclude_archives'] = True
++        self.write('amc-codex.json', json.dumps(settings));self.commit()
++        with mock.patch.object(amc, '_hook', side_effect=lambda name:host.git if name == 'git' else None):
++            self.assertTrue(self.statuses()[self.parent]['gate_complete'])
++
++    def test_incomplete_closeout_partition_cannot_hide_behind_a_completed_phase(self):
++        self.parent = 'phase-1/closeout'
++        self.write('docs/phase-1/closeout.md', '---\ntype: closeout\nsummary: fixture\nphase: 1\n---\n')
++        self.declare(kind='document')
++        status = {'intake':{'committed':True}, 'spec':{'status':'approved'}, 'reviews':{},
++                  'phases':[{'n':1, 'complete':True, 'reviews':self.statuses()}]}
++        self.assertEqual(amc._stage(status)[0], 'merge')
++        for i in range(3):self.record(i)
++        status['phases'][0]['reviews'] = self.statuses()
++        self.assertEqual(amc._stage(status)[0], 'done')
++
++
+ class ApproveCommand(GitRepo):
+     def test_approves_all_and_commits_with_staged_extras(self):
+         docs = {"docs/phase-1/plan.md": PLAN,

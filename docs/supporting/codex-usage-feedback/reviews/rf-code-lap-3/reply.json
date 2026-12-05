@@ -1,0 +1,21 @@
+{
+  "verdict": "ready",
+  "resolved": [
+    {
+      "finding": 1,
+      "status": "RESOLVED",
+      "evidence": "codex/scripts/amc_review.py:190 requires routed provenance for every new record, and line 192 verifies the native submission unconditionally."
+    },
+    {
+      "finding": 2,
+      "status": "RESOLVED",
+      "evidence": "codex/scripts/amc_review.py:109 rejects routed metadata without subject scope, and line 237 validates that scope against the canonical lap path."
+    },
+    {
+      "finding": 3,
+      "status": "RESOLVED",
+      "evidence": "codex/scripts/amc_review.py:162 checks the original instructions, line 163 separately verifies the retained packet, and line 177 checks the native verdict."
+    }
+  ],
+  "findings": []
+}

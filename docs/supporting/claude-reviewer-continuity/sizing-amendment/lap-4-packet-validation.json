@@ -1,0 +1,24 @@
+{
+  "state": "PASS",
+  "scope": "Exact findings-and-fix lap4 review packet; no native attempt yet",
+  "initial_local_assembly_total": 655326,
+  "final_total_with_reserve": 591618,
+  "ceiling": 600000,
+  "complete_raw_fix_diff_bytes": 284244,
+  "complete_raw_fix_diff_sha256": "b6819171f563c883cbc5d67529921ec27a614188c34bcab28a216369dd03d142",
+  "source_diff_reconstruction": "byte-identical",
+  "json_before_images_reconstruction": "Every full original typed value reconstructs its original bytes and hash",
+  "canonical_json_roundtrip": "Existing lossless assembler validates every expanded original document, including types",
+  "unchanged_context": "Attribution and exact range verification in lap-4-context-validation.json; unchanged completed O2 gate reused with all original hashes checked by driver",
+  "bindings": {
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4-preflight.json": "349fe1808e5a3ad56184d24979ff94762b1b33535a4c37130b97d89953e86dba",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4-inputs.json": "ad053f3d76334980ec82ffd61a0e2cd61160ed45b3ca14e7339eb3d99f5df252",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4-complete-change.json": "fa896678f9262775595f943f87fb9ed46e173931c572f17c70f311e283fb53a0",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4-base-context.md": "72cd03c27c7ba1435df3df307e420c77e557bbf79c6e4c6118a8e9f06b606abc",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4-common-context.md": "a57e44c0fc848bb7d55090fb05ade512bbc88c2e60e788c8f8aa00d8b2433a05",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4-host-context.md": "92550275a56039cf8c2b5a125efa4c8e37f285547ea05936bc7c1d92224cc967",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4-context-validation.json": "b0f272908fc697526c2bd73d063be263764a071067b2a26e015d16aca81369d0",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/review_sizing_lap4.py": "896f68ea5212ac7b3bc90131ef01befd3fd492b6c89977d47695d880bf0eb718",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4-instructions.txt": "6c92f3162dcf97d86508e7b25bcdf2a5cc099339e8ae69f53362feb9d8be56fa"
+  }
+}

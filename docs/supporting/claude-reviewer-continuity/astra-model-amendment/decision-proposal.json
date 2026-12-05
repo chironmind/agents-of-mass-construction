@@ -1,0 +1,52 @@
+{
+  "status": "awaiting-owner",
+  "question": "May I proceed with the saved Astra plan under the weaker tool rule, plus one extra plan review (lap 6)? Tools remain available, so the reviewer could read outside its packet before detection; any review that attempts tool use is rejected. Sol/xhigh would review this revision once, while the planned reviewer stays Astra/xhigh. If it passes unchanged, your approval lets Claude continue through the plan\u2019s remaining checks; otherwise I stop. The alternative keeps strict isolation and leaves this part blocked.",
+  "options": [
+    "Approve this route (Recommended)",
+    "Keep the strict isolation requirement"
+  ],
+  "recommended_variant": "validated-review",
+  "subject": "RC2-plan",
+  "additional_lap": 6,
+  "current_limit": 5,
+  "proposed_limit": 6,
+  "review_binding": {
+    "model": "gpt-6.1-sol",
+    "effort": "xhigh"
+  },
+  "product_binding": {
+    "model": "gpt-6-astra",
+    "effort": "xhigh",
+    "requested_context_window": 500000,
+    "expected_effective_window": 475000
+  },
+  "conditional_adoption": "Only after validated independent lap6 returns ready with no open findings and the exact candidate and proposal unchanged; otherwise no adoption or implementation authority",
+  "subsequent_checks": "Claude O2, complete code-review packet estimate, existing implementation and qualification gates; no weakened or skipped gate beyond the explicitly selected boundary claim",
+  "unchanged_limits": {
+    "aggregate_bytes": 600000,
+    "transport_reserve_bytes": 12000,
+    "usage": "normal measured policy",
+    "RC2_code_laps": 5,
+    "RC3": "separate existing budgets"
+  },
+  "authority": [
+    "common/CHARTER.md RULE-12",
+    "common/CHARTER.md RULE-25",
+    "docs/supporting/claude-reviewer-continuity/plan.md section10"
+  ],
+  "bindings": {
+    "docs/supporting/claude-reviewer-continuity/astra-model-amendment/candidate-strict.md": "f37db3247d01ace0ceed4d12a65b58e06b8e1cc76b083c84302886bc3b736c39",
+    "docs/supporting/claude-reviewer-continuity/astra-model-amendment/candidate-validated-review.md": "ef47e18202f5cfeeb0f6fdf25ca3b979cd5afcb48aa9819d772c411090ca4f0d",
+    "docs/supporting/claude-reviewer-continuity/astra-model-amendment/proposal.md": "14a62fca908e69d040faf0e610855d941f8e74c09c93f7ffa0bad4ae28824256",
+    "docs/supporting/claude-reviewer-continuity/astra-model-amendment/decision.md": "eb65eadac17fe48dd65dbfbc766a92317683a87248ab83b0fa512d7e186f651d",
+    "docs/supporting/claude-reviewer-continuity/astra-model-amendment/observation.json": "b90ad361d98398c5b3b41e244e8d39b17c8d193ee44e424d41c9187d783ae550",
+    "docs/supporting/claude-reviewer-continuity/astra-model-amendment/review_model.py": "ac37b69a825843fc9c3e19e620e6eced85f4df71573736a2a161823f66374d2f",
+    "docs/supporting/claude-reviewer-continuity/astra-model-amendment/review-instructions.txt": "d1f0712c32687851e772fa588ec36e0c2df831bff940e71bb95669fe092ab06e",
+    "docs/supporting/claude-reviewer-continuity/astra-model-amendment/observe_astra.py": "4a6ef0279d503ffec2db4d072c9c02367e45e2b26d7201e0a1870817ff13f55d",
+    "docs/supporting/claude-reviewer-continuity/astra-model-amendment/authoring/current.json": "e6a96dc254f17b14bd78d32973adeee7ba95912a8de2d390c75de393d45dc4bf",
+    "docs/supporting/claude-reviewer-continuity/astra-model-amendment/authoring/import-validation.json": "2fa18ec97b1a0adb436fa1c7a1174ab8b434dee3a060e5c0a049bce4f37cb71c",
+    "docs/supporting/claude-reviewer-continuity/astra-model-amendment/authoring/attempt-2/metadata.json": "bfe256b46f9fc393d4cd35321249f45e23763682e7247879239807aac6acd7f1",
+    "docs/supporting/claude-reviewer-continuity/astra-model-amendment/context-selection.json": "45477c89fac8b462c09089c2cc71d3ed3c1ceb07cbec52c74c907d2a486dc5d6",
+    "docs/supporting/claude-reviewer-continuity/native-entry-amendment/plan-review-validation.json": "7a5e281a8f6e66e3ad0718d9d7839216e1d00236f14ddaada42a7a989e0a5890"
+  }
+}

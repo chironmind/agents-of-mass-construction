@@ -1,0 +1,143 @@
+{
+ "type": "rc2-transport-lap-1-selected-repair-validation",
+ "summary": "Root-selected L1-1, L1-2 and L1-4 corrected locally. L1-3 is not fixed: it is policy-deferred. Three new focused tests were written first and failed on the original source in 15 of 15 subcases; they pass on the repaired source. Five single-guard mutations each fail exactly their own cases. The three suites pass (common 128, Claude 105, Codex 255), as do plugin validation and details, AGENTS frontmatter and the inventory check. No native, model, reviewer or qualification call was made, and Git was not changed.",
+ "status": "locally-verified-pending-root-signing-and-N1-N7-requalification",
+ "checked_at_head": "908eb811975eb9725cbd5724b72205e83b147186",
+ "triage": {
+  "path": "docs/supporting/claude-reviewer-continuity/reviews/rc2-code-transport-lap-1/triage.md",
+  "commit": "ed7f37ce1cb18eee8bfab33b8a0461fa259a7db9",
+  "sha256": "cf8b2bdb7d4f5bbe72ca2432954377d360961b4cf01388356cabf49b85fa77c9",
+  "sha256_equals_committed_blob": true,
+  "selected": ["L1-1", "L1-2", "L1-4"],
+  "deferred_not_fixed": ["L1-3"]
+ },
+ "reply": {"path": "docs/supporting/claude-reviewer-continuity/reviews/rc2-code-transport-lap-1/reply.json", "sha256": "8fd0f0a3b63c786e31457a29462b8c998403837b5887c9ad914e19fdffa031d1"},
+ "repair_forecast_inspected": {
+  "path": "docs/supporting/claude-reviewer-continuity/resumption-2026-11-15/review-preparation/repair-forecast.json",
+  "fits": true,
+  "transport_L2": {"risk": "MEDIUM", "headroom": 50621, "assumed_growth_bytes": {"claude/tests/test_codex_review.py": 30000}, "findings_plus_responses_cap": 15000, "real_findings_bytes": 5803},
+  "limits_unchanged": {"request": 588000, "reserve": 12000, "complete": 600000},
+  "actual_growth_bytes": {"claude/scripts/amc_codex_review.py": 2825, "claude/tests/test_codex_review.py": 8671, "total": 11496},
+  "responses_md_bytes": 6480,
+  "findings_plus_responses_bytes": 12283,
+  "note": "Forecast only. Root measures the actual repaired packets before dispatch, and no evidence was omitted to fit."
+ },
+ "edited_files": {
+  "claude/scripts/amc_codex_review.py": {
+   "before_sha256": "0a0c1d41132c54cf26919f83d7d254134d174588f1861ed47a97f9e3fde396b4", "before_bytes": 71006,
+   "after_sha256": "c9a0b4eec85351400f2260b3b826bda78d6241f7a734ec33745cb7cd89fd1ff0", "after_bytes": 73831,
+   "changed_definitions": ["Seen.replay", "Transport.run", "dispatch", "finish", "prepare", "probe", "steps", "verify"],
+   "added_definitions": ["flush", "intent_problem"],
+   "change": {
+    "L1-1": "steps() checks the same things on every run, whatever step it resumes at, before any write. First intent_problem(): the intent's expected lap and sidecar hashes and lengths must equal expected-lap.md and --meta; its out, lap, previous and admission must equal the dispatch block, whose sha256 is checked; its prompt, reply and meta hashes must equal the attempt's instructions.md, reply.json and meta.json; an attempt already recorded must carry the same hashes. Then the lap: equal is done; missing or a strict prefix is rebuilt by core.cmd_review and compared; other bytes are recovery-needed. Then the sidecar: equal is done; missing is rewritten atomically; other bytes are recovery-needed. All refusals happen before any write. flush() fsyncs the lap and its folder before lap-written is persisted. aborted is set only from intent.",
+    "L1-2": "packet.txt is written and read as exact UTF-8 bytes in prepare, dispatch, finish (instructions.md is written as UTF-8 bytes), verify (raw bytes hashed, decoded only after the hash matches) and probe.",
+    "L1-4": "After Server.close(), Transport.run replays the complete protocol log and runs check_events with the dispatched turns' context. It fails if the reader thread is still alive (the output had not ended), and saves the first bad event's type and item id. This happens before the existing rollout equality check and before any accepted output. Seen.replay counts an inbound line that is not a JSON object as 'unreadable message' activity instead of skipping it."
+   }
+  },
+  "claude/tests/test_codex_review.py": {
+   "before_sha256": "8500aacdeb6e5926cb4ef321cc56dc8dae12777d36a4327bc07fc8ffe88f9496", "before_bytes": 63742,
+   "after_sha256": "47c1fef7bbd4b2123c5f4a4fdceb4b304650495b665dab46e8044ee52c4e4b37", "after_bytes": 72413,
+   "added_tests": ["Packet.test_a_crlf_input_is_kept_exactly_to_recording", "Activity.test_shutdown_activity_is_never_accepted",
+                   "Recording.test_a_resumed_transaction_checks_its_intent_and_every_claimed_artifact"],
+   "support_changes": ["FAKE on_term: one line writes scenario key exit_raw to stdout during SIGTERM handling (absent from every existing scenario)",
+                       "Base.record: optional out= (default unchanged), used to rerun with the arguments in recording.json"],
+   "existing_test_methods_changed": []
+  }
+ },
+ "unchanged_bound_file": {"claude/scripts/amc_codex_rpc.py": "d9e0e25273a78aec41aa33ec76e1c2908bcc297896c95a8d29933734863fb644"},
+ "red_green": {
+  "red_final": {
+   "how": "author/scratch_run.py original: an ignored scratch copy of claude/ and common/ with the original amc_codex_review.py and the FINAL test file; the three focused tests",
+   "command": "python3 -B -m unittest -v claude.tests.test_codex_review.Packet.test_a_crlf_input_is_kept_exactly_to_recording claude.tests.test_codex_review.Activity.test_shutdown_activity_is_never_accepted claude.tests.test_codex_review.Recording.test_a_resumed_transaction_checks_its_intent_and_every_claimed_artifact",
+   "sources": {"amc_codex_review.py": "0a0c1d41132c54cf26919f83d7d254134d174588f1861ed47a97f9e3fde396b4", "test_codex_review.py": "47c1fef7bbd4b2123c5f4a4fdceb4b304650495b665dab46e8044ee52c4e4b37"},
+   "exit_code": 1, "tests": 3, "outcome": "FAILED (failures=12, errors=3): 15 of 15 subcases",
+   "reasons": {
+    "L1-1": "recover cases: recorded with the lap or sidecar missing (FileNotFoundError on the claimed file, 3) or with an empty lap (sha e3b0..., 1); refusal cases: recorded silently, empty output and exit 0, instead of recovery-needed (6)",
+    "L1-2": "the sent chunks were LF-normalized and differed from packet.txt, which keeps CRLF",
+    "L1-4": "all four shutdown cases were accepted: 'ok', exit 0"
+   },
+   "log": "docs/supporting/codex-usage-feedback/dump/rc2-transport-repair/author/scratch-original.log",
+   "log_sha256": "e127422653676bc89f1384f933db5d80ffd9ce45ed0f10596a6a3fc1b333c3b6"
+  },
+  "earlier_red_runs_disclosed": [
+   {"tests_sha256": "392da740b16531b3ad6511c8cb6793852aa33d4a0a95df33c3c9fd3b56ee515b", "outcome": "FAILED (failures=14, errors=1)",
+    "note": "Author test-harness flaw: the L1-1 per-case reset ran at the end of the subtest, so after the first failure the later cases failed at setup with 'lap already recorded'. Not meaningful red. Fixed by resetting at the start of each case.",
+    "log": "docs/supporting/codex-usage-feedback/dump/rc2-transport-repair/author/red-focused-harness-flaw.log", "log_sha256": "445ac85f4390368706ee18d5fd71f21bda4f97958b9830ad1e04f3a54b71da93"},
+   {"tests_sha256": "d8c81d22702990562257a130ebf730ee5afa2b93ba2da73400be07726ad66584", "outcome": "FAILED (failures=12, errors=3), the same 15 subcases, in the repository on the original source",
+    "note": "After green, assertions were tightened (exact L1-4 reason text; exact L1-1 recovery reason per case), so red was regenerated on the final test file above",
+    "log": "docs/supporting/codex-usage-feedback/dump/rc2-transport-repair/author/red-focused-pre-tightening.log", "log_sha256": "3f334a44649f6f6b9e2fad2e226a3e097d1ea4b0a345047f70333ba3f00aee2e"}
+  ],
+  "green": {
+   "command": "same three focused tests, in the repository",
+   "sources": {"amc_codex_review.py": "c9a0b4eec85351400f2260b3b826bda78d6241f7a734ec33745cb7cd89fd1ff0", "amc_codex_rpc.py": "d9e0e25273a78aec41aa33ec76e1c2908bcc297896c95a8d29933734863fb644", "test_codex_review.py": "47c1fef7bbd4b2123c5f4a4fdceb4b304650495b665dab46e8044ee52c4e4b37"},
+   "exit_code": 0, "tests": 3, "outcome": "OK",
+   "log": "docs/supporting/codex-usage-feedback/dump/rc2-transport-repair/author/green-focused.log",
+   "log_sha256": "a24f16a4e171988297bb7eb7be3f5a166561a4271f9193c9fba1a9f5f36db754"
+  },
+  "single_guard_mutations": {
+   "how": "author/scratch_run.py <name>: the repaired source with exactly one guard removed, in an ignored scratch tree, with the final tests; each run exits 1",
+   "results": [
+    {"mutation": "no-lap-flush", "outcome": "FAILED (failures=10)", "fails": "all 10 L1-1 cases at the fsync-before-lap-written assertion", "log_sha256": "2147c79215d1754e785864b812a7d17e06c52172dfe97445483fd3f8e4f2c4be"},
+    {"mutation": "no-intent-check", "outcome": "FAILED (failures=3)", "fails": "exactly: expected lap source changed; intent's expected lap changed; intent names another lap", "log_sha256": "2696d1769200a295a439e7130fa0218b3e3f265132176ec9fb28faacce458a8a"},
+    {"mutation": "replay-skips-unreadable", "outcome": "FAILED (failures=1)", "fails": "exactly the truncated shutdown message", "log_sha256": "213e730ad7bdafb98917ea78558a0a9b51876f4f631c386f2935aa238834c337"},
+    {"mutation": "no-reader-check", "outcome": "FAILED (failures=1)", "fails": "exactly the output-not-ended case", "log_sha256": "7f86bf82b14a87719cdade8e2c702fd8dced69f28195fb81a8841cdc37bfd921"},
+    {"mutation": "no-shutdown-log-check", "outcome": "FAILED (failures=4)", "fails": "all four L1-4 cases", "log_sha256": "fe0a250b6b84ee04c7b032466e380219d4ee4f8be7f6b40769f2e855198e4744"}
+   ],
+   "record": "docs/supporting/codex-usage-feedback/dump/rc2-transport-repair/author/mutations.jsonl",
+   "record_sha256": "ab70299950039ae71c5a5636d1cfa725358016b5dcdfa0037cf60241a343984c",
+   "runner_sha256": "7e0af51773a95f397d0f4ecf97e12dae86db85747a2d37fee696a78abca20fca",
+   "runner_note": "The first no-reader-check pattern had an author typo, and the runner refused it (assert on match count). It was corrected and rerun; the other four mutations' patterns were unchanged."
+  }
+ },
+ "commands": [
+  {"command": "python3 -m unittest discover -s common/tests", "exit_code": 0, "tests": 128, "result": "OK",
+   "log": "docs/supporting/codex-usage-feedback/dump/rc2-transport-repair/author/suite-common.log", "log_sha256": "cd464b5a83056bfd1a600a7dcb877ef678583a4d8c4580fbf5875b0195830ec4"},
+  {"command": "python3 -m unittest discover -s claude/tests", "exit_code": 0, "tests": 105, "result": "OK", "note": "102 earlier tests plus the 3 new ones",
+   "log": "docs/supporting/codex-usage-feedback/dump/rc2-transport-repair/author/suite-claude.log", "log_sha256": "0bd9178741391d540048d08c0277fde827b9ce80535ec27314499c73321e52b4"},
+  {"command": "python3 -m unittest discover -s codex/tests", "exit_code": 0, "tests": 255, "result": "OK",
+   "note": "'Ran 255 tests' and 'OK' at log lines 52-54; the last line 'FAIL synthetic failure' is a Codex test's own stdout after the summary, as in earlier validations",
+   "log": "docs/supporting/codex-usage-feedback/dump/rc2-transport-repair/author/suite-codex.log", "log_sha256": "1261bfe397942ec95796c80297bfb4dbdf28a67613630e4c2bc3273bc6fd017e"},
+  {"command": "claude plugin validate claude", "exit_code": 0, "result": "Validation passed with warnings (README, LICENSE, icon, author: known distribution items)",
+   "log": "docs/supporting/codex-usage-feedback/dump/rc2-transport-repair/author/plugin-validate.log", "log_sha256": "983113da16f6c9a32cded2e50f839c31e0e70b8c7275df3a108062933e8b7f46",
+   "equals_earlier_log": "docs/supporting/codex-usage-feedback/dump/rc2-native-qualification-completion/plugin-validate.log"},
+  {"command": "claude --plugin-dir claude plugin details amc", "exit_code": 0, "skills": 8, "agents": 5,
+   "log": "docs/supporting/codex-usage-feedback/dump/rc2-transport-repair/author/plugin-details.log", "log_sha256": "9e4a6b82d838e6837336ba61754f2ca7d359a06fc52d861a8de7ec243f28fa4b", "equals_earlier_log_sha256": true},
+  {"command": "python3 common/scripts/amc_check.py --host claude frontmatter claude/AGENTS.md", "exit_code": 0, "output": "ok"},
+  {"command": "python3 -I -B docs/supporting/codex-usage-feedback/dump/rc2-product-continue-1/inventory_check.py", "exit_code": 0,
+   "result": "outside_inventory [], common_or_codex_changed [], host-file sections touched []",
+   "log": "docs/supporting/codex-usage-feedback/dump/rc2-transport-repair/author/inventory-check.json", "log_sha256": "e85f7decb66b53f83ee9d787e9c358e938db0b861bc72eed8db452bf862c7ea1"}
+ ],
+ "tests_total": 488,
+ "suite_environment": "Each suite ran in its own process, once, on the final source (hashes recorded before and after in author/suite-sources.txt, unchanged). TMPDIR and PYTHONPYCACHEPREFIX came from the launcher, under the ignored dump folder.",
+ "baseline_before_edits": {"command": "python3 -B -m unittest claude.tests.test_codex_review", "exit_code": 0, "tests": 27, "result": "OK",
+                           "log_sha256": "d447f479888e7f882d33e0820f88067276a3fed321984b6739239d40cdba61f2"},
+ "scope_checks": {
+  "git_diff_vs_HEAD_product": ["claude/scripts/amc_codex_review.py", "claude/tests/test_codex_review.py"],
+  "ast_scope": {
+   "record": "docs/supporting/codex-usage-feedback/dump/rc2-transport-repair/author/ast-scope.json",
+   "record_sha256": "9c83abbd677cc9408d2aa7a2811e4d730deecef542d9122c4982ef25d6112a4b",
+   "unchanged_AST": ["fixtures", "qualify", "PROFILE", "RESERVES", "FEATURES", "CONTROLS", "CEILING/TRANSPORT_RESERVE/CHUNK_MAX/MIN_CHUNK/INPUT_MAX/DIFF_MAX",
+                     "WAIT/POLL/RUNNING_WAIT/TURN_TIMEOUT", "CASES", "Q1", "Q2", "PREFLIGHT*", "FINAL", "DEVELOPER", "PREFACE", "RESULT",
+                     "ROLLOUT_TYPES", "ALLOWED_ITEMS", "ITEM_METHODS", "FAIL_METHODS", "thread_params", "turn_params", "preadmit", "prelaunch",
+                     "receipt_problems", "find_receipt", "check_events", "check_history", "recheck", "inspect", "record", "cmd_review_bound",
+                     "Transport.turn", "Transport.rollout_turn", "Transport.on_message", "build_packet", "render_files", "numbered", "cut", "Seen.feed"],
+   "amc_codex_rpc.py": "byte-identical",
+   "existing_test_methods": "all unchanged; the 6 Fixtures/Q1/Q2 pins are unchanged"
+  },
+  "L1-3_path": "The thread/start request construction and send (now amc_codex_review.py:714-716, formerly 706-708) are unchanged; the 8-line shift comes from the Seen.replay edit above them",
+  "deferred_RC2_A1_A6": "untouched, including A4's dead no-op block in test_foreign_bytes_refusal_and_rendering_change",
+  "not_edited": "host adapters, documentation, AGENTS, charters, common/, codex/, control/mechanism files, docs/supporting/claude-usage-feedback/",
+  "concurrent_non_author_changes_seen": [
+   "M docs/supporting/codex-usage-feedback/resumption-2026-11-15/handoff.md",
+   "?? docs/supporting/claude-reviewer-continuity/resumption-2026-11-15/launch_qualification_after_transport_repair.py",
+   "?? docs/supporting/claude-reviewer-continuity/resumption-2026-11-15/qualification-attempts/pre-transport-repair/"
+  ],
+  "concurrent_note": "These appeared in git status during this turn and were not written or modified by this author"
+ },
+ "native_evidence_read_only": "The retained N1-N7 attempt logs (~/.local/share/amc/rc2-native-qualification-attempt-2/fixture) were read only. Every validated or recorded attempt has no inbound message after the final turn/completed, no unparseable inbound line and exit 0, consistent with the stricter post-shutdown check. This observation is not a requalification.",
+ "binding_note": "amc_codex_review.py's sha256 is bound by the qualification receipt, so the current receipt no longer matches. Root must sign the candidate, then requalify N1-N7.",
+ "raw_logs": "docs/supporting/codex-usage-feedback/dump/rc2-transport-repair/author/",
+ "not_done": "No native, model, reviewer or qualification call. No Git mutation. L1-3 was not fixed, and nothing else was refactored.",
+ "remaining_blockers": [],
+ "next": ["root signs the candidate", "N1-N7 native requalification at the new binding", "actual repaired packets measured before the remaining transport lap"]
+}

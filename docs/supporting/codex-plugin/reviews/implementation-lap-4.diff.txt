@@ -1,0 +1,34 @@
+--- reviewed/codex/scripts/amc_manage.py
++++ current/codex/scripts/amc_manage.py
+@@ -120,10 +120,11 @@
+     text = path.read_text() if path.exists() else '# Project instructions\n'
+     start, end = '<!-- AMC:START -->', '<!-- AMC:END -->'
+     command = '$amc:pbbm' if target == 'codex' else '/amc:pbbm'
+-    block = (f'{start}\n## Built with AMC\n\nActive host: {target}. Records: docs/spec.md, docs/GLOSSARY.md, '
++    reviewer = 'claude' if target == 'codex' else 'codex'
++    block = (f'{start}\n## Built with AMC\n\nActive host: {target}. Independent reviewer: {reviewer}. Records: docs/spec.md, docs/GLOSSARY.md, '
+              'docs/phase-*/plan.md and briefs. Read summaries before full documents; supporting records answer why.\n'
+              'Run `python3 <plugin-root>/scripts/amc_check.py status` for the next action. '
+-             f'Continue with `{command}` in a fresh host session. A reviewer follows its supplied prompt (RULE-35).\n{end}')
++             f'The phase command `{command}` resumes the saved next stage in a fresh host session; the handoff also gives its single-stage command. A reviewer follows its supplied prompt (RULE-35).\n{end}')
+     if start in text and end in text:
+         text = re.sub(re.escape(start) + r'.*?' + re.escape(end), lambda _: block, text, flags=re.S)
+     elif re.search(r'^## Built with AMC\s*$', text, re.M):
+@@ -237,6 +238,7 @@
+         if target == 'claude': next_command = next_command.replace('$amc:', '/amc:')
+         handoff = ('---\ntype: log\nsummary: ' + status['stage'] + ': saved host transition (RULE-33).\n---\n\n'
+                    f'Source: {source}\nTarget: {target}\nPre-transition: {before}\n'
++                   f'Independent reviewer for new work: {"claude" if target == "codex" else "codex"}. Historical reviews retain their recorded provider.\n'
+                    'Codex edition: 0.1.0\nTarget plugin root: <plugin-root> in the selected host installation\n'
+                    f'Completed: committed records at {before}; no active workers or unfinished worktrees.\n'
+                    f'Remaining: {status["stage"]}, phase {status["active_phase"]}; resume: {next_command}\n'
+--- reviewed/codex/templates/project-agents.md
++++ current/codex/templates/project-agents.md
+@@ -10,6 +10,7 @@
+ 
+ <project> is built with AMC, a Codex plugin for spec-driven development: every
+ decision is in committed markdown. AMC's charter asks for this section (RULE-35).
++Codex orchestrates and builds; Claude independently reviews its documents and code (RULE-3).
+ 
+ `python3 <plugin-root>/scripts/amc_check.py status`, from the project root, prints the
+ project's state: `active_phase` (N below) and `next`, the command that continues the work.

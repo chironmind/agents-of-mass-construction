@@ -1,0 +1,11 @@
+{
+  "verdict": "ready",
+  "resolved": [
+    {
+      "finding": 1,
+      "status": "RESOLVED",
+      "evidence": "codex/tests/test_iteration.py:712 now asserts check.read_open_findings(current)==[] (a NOT RESOLVED carried L3-1 would be re-rendered as an Open findings line and fail it), and codex/tests/test_iteration.py:717 asserts on both hosts that the child's status open_findings is [] and gate_complete is True, while line 718 keeps the parent gate incomplete."
+    }
+  ],
+  "findings": []
+}

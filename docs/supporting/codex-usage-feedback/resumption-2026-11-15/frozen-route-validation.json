@@ -1,0 +1,26 @@
+{
+  "result": "qualified-existing-frozen-route",
+  "native_calls": 0,
+  "binding": {
+    "model": "gpt-6.1-sol",
+    "effort": "xhigh"
+  },
+  "producer_revision": "f885d693ddea1d8be66cd498a33f3a1d2bf805ed",
+  "frozen_proof": "docs/supporting/review-readiness/frozen-driver.json",
+  "qualification_receipt": "docs/supporting/review-profiles/codex-72fea0a2bfe2a92eb88b0aff58c8a104375132e24f2cf4967a801a866f22c74a.json",
+  "qualification_sha256": "7de266a9bcf31160ae22c76528580d59f57e2b01f16bf0cd259285c242ef0eed",
+  "source_binding": {
+    "amc_review_codex.py": "15a1252ca090331188fa38f2f9b74bafdd650e925e7a2a8b706026ab28140385",
+    "amc_rpc.py": "b51cbb026674c70cadb997cbf7addf19c010458ef2881982647e40c8d3c352f9",
+    "amc_review.py": "6da42d8a03946929beb22bf549b991d6cea71aaaa89b02ea69a42704a7efa4c9"
+  },
+  "context_window": 475000,
+  "ceiling": 600000,
+  "current_product_base": "d10bf7bd79ff368f124f06242e336012120a8f74",
+  "current_trees": {
+    "common": "97dcadb6be736916a12dc248611f4272b3b5ccb4",
+    "codex": "0da4ea15652c9e6c50c1fe1fd82bc1aab886d26b",
+    "claude": "f32c3ff4a9016ceea4071e8e6bdba30bfd69a5b5"
+  },
+  "limits": "This qualifies the unchanged frozen producer only, not live changed package bytes or the future Claude-edition product adapter."
+}

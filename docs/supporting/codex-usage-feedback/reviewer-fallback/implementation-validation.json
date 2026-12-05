@@ -1,0 +1,54 @@
+{
+  "state": "RF1-independent-review-ready-all-suites-and-native-probe-pass",
+  "base": "0ad533e4",
+  "source_hashes": {
+    "codex/codex-defaults.json": "d071c3236070979083a5fd65ce2a4c8854f3ec8e5fb57c55deddb6662e0dfcf9",
+    "codex/reference/host-codex.md": "f4183468e1040d9fcf3bd6a131c6a44260814c70d734bc61c414974a01b0e50f",
+    "codex/scripts/amc_preflight.py": "e137f94d20e8ee1e6295cc27c732c8521dfad275ff44cb4e61774c4460fe015e",
+    "codex/scripts/amc_review.py": "2a3fe15ef6a32f9c9e45b3e3d90d58397854e46187915cba91fb37305918ee1f",
+    "codex/scripts/amc_review_codex.py": "e4bba5e9fc9a61554a26e00913305de0c5492fd5c9f5b415ee0e6bfd2057ad8a",
+    "codex/scripts/amc_state.py": "2f97eda36fd59ebc243d60e1aef6349ad9461db987bdabcc43a376d9f0e6786e",
+    "codex/scripts/amc_usage.py": "99e9efc6933614d4d42940b5bce82174f76a06326ea4258d390e5a9e0e0eacde",
+    "codex/tests/test_review_policy.py": "0411adab6292152c547b97a643375d386771eb4c3a4da45650989b75229d59a0",
+    "common/defaults.json": "6e2c1fe2f20693de63cc55ad3038c5df0129e82626ecb3e6ae38754c7f534ee6",
+    "common/reference/settings.md": "a33a92c5ea078b53f5093e8c8d03ccadce515f684fade24a8df54ee6a30d7eb0",
+    "common/reference/stage-common.md": "ebfda26fa5d24919f7cc63fe74931103a5ffaf21d955018ab5ee439a68774264",
+    "common/scripts/amc_check.py": "604b880641ee3d60d3793064fc493cfc4791ece439b61712c884242468d9b3a0",
+    "common/scripts/amc_review_policy.py": "9875a40657eb3cfcb8b0b63dffff637376360fa33fcd65893c83e92002da48a8",
+    "common/tests/test_amc_check.py": "c6852ed6a154ca4f99149bc4f878ae5dd6f55ad417ca3d2ac3680b513029b4cf",
+    "codex/tests/test_runtime.py": "6595e407723f9cf8ff26a429702796586f2fcefa35610c2df141acf0e824aec3",
+    "codex/tests/test_shared_runtime.py": "24421464f44708cb6df63ae8d8640e7545bc4d7e16dce3c3199ee50bee3fde68"
+  },
+  "suites": {
+    "common": {
+      "passed": 80,
+      "log": "docs/supporting/codex-usage-feedback/dump/reviewer-fallback/common-suite-lap-2-fixes.log",
+      "sha256": "e0f1e6c158ce0c70d4ed3a0fe148a3f8a7bf9faf89993238bc822b9084250056"
+    },
+    "claude": {
+      "passed": 69,
+      "log": "docs/supporting/codex-usage-feedback/dump/reviewer-fallback/claude-suite-lap-2-fixes.log",
+      "sha256": "74ee60e16de37d0df2e4cd80e00cad630d154ca9253653a0cb2df4c3cd18ade0"
+    },
+    "codex": {
+      "passed": 186,
+      "log": "docs/supporting/codex-usage-feedback/dump/reviewer-fallback/codex-suite-lap-2-fixes.log",
+      "sha256": "5428a77cd46f0fe07cbf3c5133306f0abbd90f0cf91a5d3d5763678d7fa7f8ff"
+    }
+  },
+  "diff_check": "PASS",
+  "claude_sources": "unchanged; 69-test suite passes",
+  "p1": "P1 question runtime and question-test behavior unchanged; current host guidance/state and existing native metadata CLI tests include separately reviewed RF1 context.",
+  "native_product_probe": "qualification/product-probe-3.json",
+  "reviewed_fix_source": "f5c4c9d7",
+  "independent_review": {
+    "subject": "RF-code",
+    "completed_laps": 3,
+    "total_limit": 5,
+    "verdict": "ready",
+    "open_findings": 0,
+    "reviewed_revision": "bf36676e7ea82ea78a6ff8888ede540e340f762f",
+    "session_id": "01a1d304-8393-7cc1-9f6b-a0e94f2e5cb6",
+    "record": "docs/supporting/codex-usage-feedback/reviews/rf-code-lap-3/review.md"
+  }
+}

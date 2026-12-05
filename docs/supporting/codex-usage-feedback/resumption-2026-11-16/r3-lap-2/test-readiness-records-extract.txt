@@ -1,0 +1,60 @@
+UNCHANGED TEST HELPER EXTRACT
+Source: common/tests/test_readiness.py
+Revision: 9ff7fe2a50043d8be078f63ab3652463de98768c
+File SHA256: 98b4aab183a3559eb698577767a18463681bfcb6620d08bc05cb10bc273a042b
+Ranges are inclusive and preserve exact source lines.
+
+LINES 2-9 (imports and module binding)
+import contextlib
+import hashlib
+import io
+import json
+from pathlib import Path
+
+import test_amc_check as old
+amc = old.amc
+
+LINES 12-54 (complete Records helper class)
+class Records:
+    def commit(self):
+        self.git('add', '-A');self.git('commit', '-qm', 'fixture', '--allow-empty')
+        return self.git('rev-parse', 'HEAD')
+
+    def ref(self, path):
+        return {'path': path, 'sha256': hashlib.sha256((self.dir/path).read_bytes()).hexdigest()}
+
+    def adopt(self):
+        self.write('docs/supporting/review-policy.md',
+                   '**Asked:** Adopt release-readiness-v1 for this project?\n**Answer:** Approved\n\n'
+                   '```amc-review-policy\n{"policy":"release-readiness-v1"}\n```\n')
+        self.commit()
+
+    def review(self, severities=('MINOR',), path='docs/supporting/reviews/spec/lap-1.md'):
+        reply = {'verdict': 'not ready' if 'BLOCKING' in severities else 'ready with edits',
+                 'resolved': [], 'findings': [{'severity': sev, 'file': 'src.py', 'line': i+1,
+                 'problem': 'Recoverable interruption' if sev == 'MINOR' else 'Required behavior fails',
+                 'fix': 'Proposed remedy'} for i, sev in enumerate(severities)]}
+        self.write(path, amc.render_lap(reply, 'input', 'fixture', 1, None, amc.open_after_lap(reply, 1, [])))
+        self.commit()
+        return path
+
+    def triage(self, review, changes=None, path=None):
+        path = path or str(Path(review).parent/'triage.md')
+        rows = []
+        for fid, sev, text in amc.read_open_findings(self.dir/review):
+            row = dict(id=fid, original_severity=sev, severity=sev,
+                       disposition='deferred' if sev == 'MINOR' else 'blocking', origin='existing limitation',
+                       issue='Issue '+fid, location='src.py:'+fid, requirement='Agreed deliverable',
+                       trigger='Interrupt operation', impact='Some progress may need repeating',
+                       evidence='Code-path evidence; not reproduced', reason='Does not prevent agreed release',
+                       recovery='Retry is proposed, not tested')
+            row.update((changes or {}).get(fid, {}));rows.append(row)
+        data = {'policy': self.ref('docs/supporting/review-policy.md'),
+                'review': {'path': review, 'sha256': amc._split_review_hash(amc.Source(self.dir), review)},
+                'actor': 'orchestrator', 'findings': rows}
+        self.write(path, '```amc-review-triage\n'+json.dumps(data)+'\n```\n')
+        self.write('docs/KNOWN-ISSUES.md', '\n'.join(
+            f"- 2026-11-15 — {r['issue']} — {r['location']} — Deferred under policy — Changed impact — decision: {path}"
+            for r in rows if r['disposition'] == 'deferred')+'\n')
+        self.commit()
+        return path

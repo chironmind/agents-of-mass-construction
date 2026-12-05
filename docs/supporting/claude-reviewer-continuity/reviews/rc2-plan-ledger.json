@@ -1,0 +1,174 @@
+{
+  "subject": "rc2-plan",
+  "limit": 15,
+  "completed": [
+    {
+      "lap": 1,
+      "provider": "codex",
+      "session_id": "01a1da6a-292e-71c3-b115-2a17297cc0e6",
+      "verdict": "not ready",
+      "evidence": {
+        "reply": {
+          "path": "reviews/rc2-plan-lap-1/reply.json",
+          "sha256": "d2250494bda2c4379485de7c3b8fee26b6890a135ead5dd4b98295b264c1216a"
+        },
+        "metadata": {
+          "path": "reviews/rc2-plan-lap-1/metadata.json",
+          "sha256": "d968e68b1715232d1cb18302d25e3f24fb7d9de84b91b949afae9a5289b26605"
+        },
+        "prompt": {
+          "path": "reviews/rc2-plan-lap-1/prompt.md",
+          "sha256": "604962a93b546a93ef19a42d8a53c73849e815d7e8a3efbc56c91bed81b97211"
+        },
+        "record": {
+          "path": "reviews/rc2-plan-lap-1/review.md",
+          "sha256": "1228a210e7fd627c8c59f733e751855b90991bb6d2c545563cc6f5d966532de9"
+        }
+      }
+    },
+    {
+      "lap": 2,
+      "provider": "codex",
+      "session_id": "01a1da8a-c110-7930-9e37-ae85f706031d",
+      "verdict": "not ready",
+      "evidence": {
+        "reply": {
+          "path": "reviews/rc2-plan-lap-2/reply.json",
+          "sha256": "066c45c61e08dd5bc96e2322c81fd0eec6485cc1d0403e10bcfd2215f1566eba"
+        },
+        "metadata": {
+          "path": "reviews/rc2-plan-lap-2/metadata.json",
+          "sha256": "c34f98354badf83026b81a315e2e2b5a68de5966b114c1df5d11316a2ebeb181"
+        },
+        "prompt": {
+          "path": "reviews/rc2-plan-lap-2/prompt.md",
+          "sha256": "a19f3587d50bcb66c72cd5a65876381cadac001e1d6537692375161bed74b28f"
+        },
+        "record": {
+          "path": "reviews/rc2-plan-lap-2/review.md",
+          "sha256": "f1434453e974f6586771e79c0027a213462eaf1eeeda37f7f6f9e7419ebfb9de"
+        }
+      }
+    },
+    {
+      "lap": 3,
+      "provider": "codex",
+      "session_id": "01a1da99-f2ee-7070-8497-fecdb30911c3",
+      "verdict": "ready",
+      "evidence": {
+        "reply": {
+          "path": "reviews/rc2-plan-lap-3/reply.json",
+          "sha256": "4ef73c610ba9e52fcee656c013a52e79da042308a6cba932d426589a4f271609"
+        },
+        "metadata": {
+          "path": "reviews/rc2-plan-lap-3/metadata.json",
+          "sha256": "41d7c2110721464e924a144ba343c9a4aef2e161eb0cb38df3d5ac6f7fec7efd"
+        },
+        "prompt": {
+          "path": "reviews/rc2-plan-lap-3/prompt.md",
+          "sha256": "fe0d13611da609f90df27c9c32f1ee23c292344cfbeddc95dd1d5c55fe41fc88"
+        },
+        "record": {
+          "path": "reviews/rc2-plan-lap-3/review.md",
+          "sha256": "849aa29b295cac7763245a3b5fbe35e847418a39b5ca5a8ad220fdab1faebb4e"
+        }
+      }
+    },
+    {
+      "lap": 4,
+      "provider": "codex",
+      "session_id": "01a1dbbf-76f0-7dd3-851a-faec9f29933a",
+      "verdict": "not ready",
+      "evidence": {
+        "reply": {
+          "path": "reviews/rc2-plan-lap-4/reply.json",
+          "sha256": "ae2a5ae538cdced1ff156a9755e929cc6a31e1fb07c7b72a8d3649bce7d2058a"
+        },
+        "metadata": {
+          "path": "reviews/rc2-plan-lap-4/metadata.json",
+          "sha256": "e1babb30ce0634acc2c81efcd688d82738789f430c87ca2b445b8486e611c31e"
+        },
+        "prompt": {
+          "path": "reviews/rc2-plan-lap-4/prompt.md",
+          "sha256": "a5920ed1da0870cec98aa0afeb5a811ac1e703b7d0d499053f15e002b3cff3a3"
+        },
+        "record": {
+          "path": "reviews/rc2-plan-lap-4/review.md",
+          "sha256": "0193c88f0a7a0f241db4e0514694360140105af08480c0ec806cd7b9f41568e6"
+        }
+      }
+    },
+    {
+      "lap": 5,
+      "provider": "codex",
+      "session_id": "01a1dbe0-9d9f-7c51-8318-bb9ba8164017",
+      "verdict": "ready",
+      "evidence": {
+        "reply": {
+          "path": "reviews/rc2-plan-lap-5/reply.json",
+          "sha256": "c6a83f86b891a4edaca7b1d5fcbe93f0e9660a16b6d8f51d6d6c6184d53b2acc"
+        },
+        "metadata": {
+          "path": "reviews/rc2-plan-lap-5/metadata.json",
+          "sha256": "549c798d7abb67726d61c33e3a5f34bf4e1487ed8be7a9c6d75a9ee8fbcf6f62"
+        },
+        "prompt": {
+          "path": "reviews/rc2-plan-lap-5/prompt.md",
+          "sha256": "6db0cb62cb7e1ecb560738680ec8ccb222293676ab46e8e9047f031b4614a260"
+        },
+        "record": {
+          "path": "reviews/rc2-plan-lap-5/review.md",
+          "sha256": "3c15b28aea1628948ee795c57259bd6eefa051e897910357c27c4c8cbca1083e"
+        }
+      }
+    },
+    {
+      "lap": 6,
+      "provider": "codex",
+      "session_id": "01a1dc2c-9ba2-7ee3-b12b-ab98ce4e0a7f",
+      "verdict": "not ready",
+      "evidence": {
+        "reply": {
+          "path": "reviews/rc2-plan-lap-6/reply.json",
+          "sha256": "91eab78810e17255450e0c97e2f08294f50231936d7866ad8dd2351f18bcea69"
+        },
+        "metadata": {
+          "path": "reviews/rc2-plan-lap-6/metadata.json",
+          "sha256": "9e1a6cea2d5ebd7271fdd11f322b570351a28e3ed612a9a32082cef233937817"
+        },
+        "prompt": {
+          "path": "reviews/rc2-plan-lap-6/prompt.md",
+          "sha256": "42064ab3f981e74e3c491faab2e0f55de168176a4a5e94b4c77a40053d660f22"
+        },
+        "record": {
+          "path": "reviews/rc2-plan-lap-6/review.md",
+          "sha256": "e944139e46c8fef2c6152bf2120cbf0ce771a15f6e2ec41bfccde5379397602b"
+        }
+      }
+    },
+    {
+      "lap": 7,
+      "provider": "codex",
+      "session_id": "01a1dc3a-925a-7053-94a5-18b660f444ac",
+      "verdict": "ready",
+      "evidence": {
+        "reply": {
+          "path": "reviews/rc2-plan-lap-7/reply.json",
+          "sha256": "bea71c35ae3c6f2a324da774f228b1a671142e3a084d4058d2044270f24b198e"
+        },
+        "metadata": {
+          "path": "reviews/rc2-plan-lap-7/metadata.json",
+          "sha256": "17f7784b4409fbd3cc8320d4432abb868a8068a1fb238472589d2a8fc2773303"
+        },
+        "prompt": {
+          "path": "reviews/rc2-plan-lap-7/prompt.md",
+          "sha256": "905d17990b6b05eef9e3ecbd8d045b84263b34ad9dfbde51643ec9ba05e46270"
+        },
+        "record": {
+          "path": "reviews/rc2-plan-lap-7/review.md",
+          "sha256": "57f26a1ac54a58e1750e6b3c0962a47b4a85a7e03aeee41bf85c9d230ffbcfce"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "verdict": "ready",
+  "resolved": [
+    {
+      "finding": 1,
+      "status": "RESOLVED",
+      "evidence": "codex/reference/session.md:66-67 now excludes \"intake's kept record, decision, side-note and handoff edits\" from the writer and gate, and codex/reference/stage-common.md:27-28 names the same four edit types for the recovery without a writer or document gate. session.md:72-74 refers to \"those kept intake files\", committed unchanged as `intake: resume: <what>`, which matches the list at session.md:70."
+    }
+  ],
+  "findings": []
+}

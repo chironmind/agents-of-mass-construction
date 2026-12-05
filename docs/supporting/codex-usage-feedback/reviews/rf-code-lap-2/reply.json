@@ -1,0 +1,49 @@
+{
+  "verdict": "not ready",
+  "resolved": [
+    {
+      "finding": 1,
+      "status": "NOT RESOLVED",
+      "evidence": "codex/scripts/amc_review.py:187 still makes submission verification conditional on selection, so removing that key from new Claude metadata lets an altered reply pass through the legacy path."
+    },
+    {
+      "finding": 2,
+      "status": "NOT RESOLVED",
+      "evidence": "codex/scripts/amc_review.py:232 skips subject binding when review_scope is absent, while line 454 permits unscoped routed results, leaving such pairs copyable between subject ledgers."
+    },
+    {
+      "finding": 3,
+      "status": "RESOLVED",
+      "evidence": "common/scripts/amc_check.py:625 reads findings from immutable_review_text, whose checks at line 563 reject appendices that redefine reviewer-owned sections."
+    },
+    {
+      "finding": 4,
+      "status": "RESOLVED",
+      "evidence": "common/scripts/amc_check.py:570 validates sequential subject-specific extra-lap receipts, and codex/scripts/amc_review.py:465 applies them without resetting completed laps."
+    },
+    {
+      "finding": 5,
+      "status": "RESOLVED",
+      "evidence": "codex/scripts/amc_review_codex.py:201 retains account-read failures as unverified evidence and applies the existing budget policy before dispatch."
+    },
+    {
+      "finding": 6,
+      "status": "RESOLVED",
+      "evidence": "codex/scripts/amc_review_codex.py:251 persists qualification links and pending scope before execution, and codex/scripts/amc_review.py:480 checks scoped attempts for live processes."
+    },
+    {
+      "finding": 7,
+      "status": "RESOLVED",
+      "evidence": "codex/scripts/amc_review.py:494 includes design_writer among forbidden reviewer roles."
+    }
+  ],
+  "findings": [
+    {
+      "severity": "BLOCKING",
+      "file": "codex/scripts/amc_review.py",
+      "line": 159,
+      "problem": "The documented recording command supplies the original instruction file as --prompt, but this comparison requires the assembled packet's hash. main saves that packet separately at line 617, so the normal helper-to-record workflow rejects successful routed reviews.",
+      "fix": "Compare --prompt against instructions_sha256 and verify the retained assembled packet separately against packet_sha256."
+    }
+  ]
+}

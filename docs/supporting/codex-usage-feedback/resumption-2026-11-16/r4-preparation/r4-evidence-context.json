@@ -1,0 +1,143 @@
+{
+  "historical_P4_validation": {
+    "source": "docs/supporting/codex-usage-feedback/resumption-2026-11-15/local-validation.json",
+    "source_sha256": "1c504922437a8ca8d93405a10da4d8a1e99d261bc4354e274684f85cf3b248aa",
+    "omitted_field": "source_files checksum table; source binding remains implementation_commit; exact original retained at source path",
+    "evidence": {
+      "version": 1,
+      "implementation_commit": "ea4325b60579e1750f238939cab0da35eed8e7b7",
+      "signature": "git verify-commit: good",
+      "status": "local-prepared-integration-blocked",
+      "suites": [
+        {
+          "name": "common",
+          "command": "python3 -m unittest discover -s common/tests",
+          "run": 142,
+          "passed": 142,
+          "exit_code": 0,
+          "log": "docs/supporting/codex-usage-feedback/dump/local-preparation/common.log",
+          "log_sha256": "8e643eb2d9b5f72b3d2b4fb7905c43cf9e06bea0f45e77f7819cd1475534fc5d",
+          "failures": []
+        },
+        {
+          "name": "claude",
+          "command": "python3 -m unittest discover -s claude/tests",
+          "run": 105,
+          "passed": 105,
+          "exit_code": 0,
+          "log": "docs/supporting/codex-usage-feedback/dump/local-preparation/claude.log",
+          "log_sha256": "380186a46a970af142444ac535b97c7d0b3d2c28199b254abd41c2ce4ffb9530",
+          "failures": []
+        },
+        {
+          "name": "codex",
+          "command": "python3 -m unittest discover -s codex/tests",
+          "run": 275,
+          "passed": 271,
+          "exit_code": 1,
+          "log": "docs/supporting/codex-usage-feedback/dump/local-preparation/codex.log",
+          "log_sha256": "88bd4aabcc413c02e7509d5d645e2a3445e905e0b30cab45a35dd55e74993dd2",
+          "failures": [
+            "test_legacy_origin_requires_transition_and_restores_claude_defaults (test_runtime.ReviewFixes.test_legacy_origin_requires_transition_and_restores_claude_defaults)",
+            "test_both_directions_keep_history_and_owner_guidance (test_runtime.Takeover.test_both_directions_keep_history_and_owner_guidance)",
+            "test_existing_claude_guidance_is_preserved (test_runtime.Takeover.test_existing_claude_guidance_is_preserved)",
+            "test_cache_layout_is_self_contained_and_transition_uses_explicit_target (test_shared_runtime.Bundle.test_cache_layout_is_self_contained_and_transition_uses_explicit_target)"
+          ]
+        }
+      ],
+      "totals": {
+        "run": 522,
+        "passed": 518,
+        "blocked_integration": 4
+      },
+      "focused": {
+        "run": 40,
+        "passed": 40,
+        "scope": "deliverables, Sites, reviewer continuity",
+        "log": "docs/supporting/codex-usage-feedback/dump/local-preparation/focused.log",
+        "log_sha256": "1b087caa29e2d06085e37d3df079a5e706e05ff147cead626677b0053b2b8823"
+      },
+      "package": {
+        "hash": "b2adc5568802838bf96f9c0336798d2f40d2216e39c80f9a3d5963aa382462e3",
+        "runtime_files": 96,
+        "path": "codex/.package/amc",
+        "installed": false,
+        "smoke": {
+          "state": "passed",
+          "bundle_hash": "b2adc5568802838bf96f9c0336798d2f40d2216e39c80f9a3d5963aa382462e3",
+          "active": "d0002",
+          "source_reads": "denied by audit hook",
+          "checks": [
+            "bundled imports",
+            "two deliverables",
+            "history preservation",
+            "static export",
+            "clean fixture"
+          ]
+        }
+      },
+      "protected_patch": "common/Codex portions reverse-apply cleanly against the approved patch",
+      "claude_tree_unchanged": true,
+      "claude_model_sessions": 0,
+      "sites_tool_calls": 0,
+      "implementation_reviews_this_turn": 0,
+      "pending": [
+        "Claude P5 adapter and protected wording",
+        "four actual takeover regressions blocked by absent boundary hook",
+        "RC3/RI native integration and applicable independent reviews",
+        "owner acceptance and separate landing/install/release authority",
+        "optional separately authorized private Sites trial for hosted enablement"
+      ]
+    }
+  },
+  "R3_metadata_binding": {
+    "source": "docs/supporting/codex-usage-feedback/reviews/r3-lap-2/metadata.json",
+    "source_sha256": "f42486a490a333dc51237449587c1393da1b0a9e090e4ffe7cb8d9e413009c79",
+    "selection": [
+      "session_id",
+      "provider",
+      "model",
+      "effort",
+      "effort_status",
+      "revisions",
+      "work_review_scope",
+      "measurement"
+    ],
+    "omitted_metadata": "usage/transport/packet inventories; measurement.inputs omitted as repeated R3 input inventory; original unchanged at source path",
+    "metadata": {
+      "session_id": "963fa0aa-f30d-41d2-8bd6-d1752898ef72",
+      "provider": "claude",
+      "model": "claude-opus-5-5",
+      "effort": "xhigh",
+      "effort_status": "Current effort level: xhigh (Deeper reasoning than high, just below maximum (on supported models))",
+      "revisions": {
+        "base": "7ed28b90b1d243197c6c104386fc12ef163c60a5",
+        "head": "afb9e9f24c548421df9a4b8061547a7a20c39260"
+      },
+      "work_review_scope": {
+        "subject": "R3",
+        "lap": 2,
+        "limit": 5
+      },
+      "measurement": {
+        "subject": "R3",
+        "lap": 2,
+        "limit": 5,
+        "source_revision": "afb9e9f24c548421df9a4b8061547a7a20c39260",
+        "product_candidate": "9ff7fe2a50043d8be078f63ab3652463de98768c",
+        "visible_bytes": 580075,
+        "reserve": 12000,
+        "total": 592075,
+        "ceiling": 600000,
+        "packet_sha256": "05b0aa2b774be9164335ce90241a34377484b782089721473d98b8b3ea0831c9",
+        "instructions_sha256": "aba029db8283663ac2788f88cd2c11575d7630b6b30e438690c8ced9bf4e7f73",
+        "lossless": {
+          "json_documents": 3,
+          "shared_objects": 7,
+          "verification": "Every expanded JSON document equals the canonical original, including types. All other full bodies retained."
+        },
+        "frozen_proof_sha256": "e29f919db29b2ac942c5df35129308ca54ab16b6dcc5acd41d1481557754dd83"
+      }
+    }
+  }
+}

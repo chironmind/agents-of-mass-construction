@@ -1,0 +1,47 @@
+......................................................................................./usr/lib/python3.12/unittest/case.py:589: ResourceWarning: unclosed file <_io.TextIOWrapper name=5 encoding='UTF-8'>
+  if method() is not None:
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.12/unittest/case.py:589: ResourceWarning: unclosed file <_io.TextIOWrapper name=6 encoding='UTF-8'>
+  if method() is not None:
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.AMC status scope: active project; historical archive/ excluded explicitly.
+E...........................................
+======================================================================
+ERROR: test_explicit_archive_exclusion_keeps_new_active_files_visible (test_evidence.ScopeAndProcedure.test_explicit_archive_exclusion_keeps_new_active_files_visible)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Projects/amc/codex/scripts/amc_check.py", line 306, in _dirty
+    result = git_process(root, ['status', '--porcelain', '-z', '--untracked-files=all'])
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/Projects/amc/codex/scripts/amc_state.py", line 52, in git_process
+    raise ValueError('Git status could not inspect its declared scope: ' + error.strip())
+ValueError: Git status could not inspect its declared scope: warning: could not open directory 'archive/': Permission denied
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "~/Projects/amc/codex/tests/test_evidence.py", line 233, in test_explicit_archive_exclusion_keeps_new_active_files_visible
+    result=check._dirty(self.root)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/Projects/amc/codex/scripts/amc_check.py", line 308, in _dirty
+    raise CheckError(str(error)) from error
+amc_check.CheckError: Git status could not inspect its declared scope: warning: could not open directory 'archive/': Permission denied
+
+----------------------------------------------------------------------
+Ran 132 tests in 9.054s
+
+FAILED (errors=1)
+Approve scope?
+Options: approve | stop
+{"verdict": "ready", "session": "synthetic", "model": "claude-opus-5-5", "effort": "xhigh", "reply": "~/Projects/amc/docs/supporting/codex-plugin/run5-fixes/private/test-scratch/tmpr74g1b4n/docs/supporting/temp/amc/scratch-fixture-20261105T182539-d196f5a64038/reply.json", "attempt": "~/Projects/amc/docs/supporting/codex-plugin/run5-fixes/private/test-scratch/tmpr74g1b4n/docs/supporting/temp/amc/scratch-fixture-20261105T182539-d196f5a64038", "record": null}
+resume: $amc:plan
+FAIL Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+FAIL New Claude laps require --meta from amc_review.py
+open_blocking=0 open_minor=0 verdict=ready written=~/Projects/amc/docs/supporting/codex-plugin/run5-fixes/private/test-scratch/tmpuvq9g56z/lap-1.md
+The prior AMC controller did not finish. Verify its process and workers have stopped; preserve all work. Resume from saved records?
+Options: workers stopped; resume | stop
+The prior AMC controller did not finish. Verify its process and workers have stopped; preserve all work. Resume from saved records?
+Options: workers stopped; resume | stop
+resume: /amc:build
+resume: $amc:build
+resume: /amc:build

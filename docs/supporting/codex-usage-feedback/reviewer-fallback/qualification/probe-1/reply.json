@@ -1,0 +1,13 @@
+{
+  "verdict": "not ready",
+  "resolved": [],
+  "findings": [
+    {
+      "severity": "BLOCKING",
+      "file": "fixture.py",
+      "line": 2,
+      "problem": "add(a,b) returns a-b instead of the required sum.",
+      "fix": "Replace return a-b with return a+b."
+    }
+  ]
+}

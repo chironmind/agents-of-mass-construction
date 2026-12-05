@@ -1,0 +1,148 @@
+{
+  "scope": "Synthetic dynamic-tool protocol test; no owner authority or product work",
+  "requests": [
+    {
+      "method": "item/tool/call",
+      "params": {
+        "threadId": "01a1d347-9ca7-7302-ac37-1111e1d1a724",
+        "turnId": "01a1d347-9cdf-7a10-a4d9-ad3d656778c8",
+        "callId": "exec-56602687-4a67-4b00-bbda-b2f6d723e193",
+        "namespace": null,
+        "tool": "amc_ask_user",
+        "arguments": {
+          "question": "Synthetic mode choice; no project authority",
+          "inputs": [],
+          "choices": [
+            {
+              "id": "keep-guided",
+              "label": "Keep guided",
+              "description": "Synthetic guided choice",
+              "aliases": [
+                "guided"
+              ]
+            },
+            {
+              "id": "stop",
+              "label": "Stop",
+              "description": "Synthetic stop choice",
+              "aliases": []
+            }
+          ]
+        }
+      },
+      "fixture_response": {
+        "success": true,
+        "contentItems": [
+          {
+            "type": "inputText",
+            "text": "{\"version\": 2, \"id\": \"089143de-247c-4d38-a99a-92e2c401cdcf\", \"answer\": \"keep guided\", \"selected_option_id\": \"keep-guided\", \"selection_source\": \"label-match\", \"record\": \"docs/supporting/decisions/question-089143de-247c-4d38-a99a-92e2c401cdcf.md\", \"provenance\": {\"question_id\": \"089143de-247c-4d38-a99a-92e2c401cdcf\", \"kind\": \"stage\", \"version\": 2, \"choices\": [{\"id\": \"keep-guided\", \"label\": \"Keep guided\", \"description\": \"Synthetic guided choice\", \"aliases\": [\"guided\"]}, {\"id\": \"stop\", \"label\": \"Stop\", \"description\": \"Synthetic stop choice\", \"aliases\": []}], \"scope\": {\"deliverable\": null, \"index_hash\": null, \"spec_hash\": null, \"documents\": {\"amc-codex.json\": null, \"amc.json\": null, \"docs/GLOSSARY.md\": null, \"docs/deliverables.md\": null, \"docs/spec.md\": null, \"docs/supporting/intake.md\": null}, \"requested_action\": {\"kind\": \"stage\", \"question\": \"Synthetic mode choice; no project authority\", \"context\": null}}, \"scope_valid\": true, \"selected_option_id\": \"keep-guided\", \"selection_source\": \"label-match\", \"question_reference\": null, \"legacy_question_id\": null, \"numbered_menu_shown\": false, \"context\": null}, \"choice\": \"keep-guided\", \"scope_valid\": true, \"replayed\": false, \"record_sha256\": \"b4642a20125aed337fa95fa241c506817f05d89b73660e5a5d3692ba02c47fc1\"}"
+          }
+        ]
+      }
+    }
+  ],
+  "messages": [
+    "I\u2019ll call the synthetic choice tool once with the supplied payload.\n",
+    "PROBE_COMPLETE"
+  ],
+  "state": "passed",
+  "started": 1794546047.4941697,
+  "source_revision": "bb85cce526945975a97d63077c1850fbae4db0c1",
+  "execution_hashes": {
+    "docs/supporting/codex-usage-feedback/p1/probe_native_question.py": "be7ba9cda13ee98b14bd330929fee9fad2e2da248d10e5a252f7740004ebc1c8",
+    "codex/scripts/amc_run.py": "2745f5a209e70cf398a6955749dbb1a4b154fe450b802b69a615217e0a0dde41",
+    "codex/scripts/amc_questions.py": "3960b61f6f391c8b498d19b3b610dc3d24858b6354db5e307c9b0c94b336e5cb",
+    "codex/scripts/amc_manage.py": "62eb102dd5c0ffee990cfe579c5cc2461ff258bb1e6548c1fd9a41b36daca8f9",
+    "codex/scripts/amc_rpc.py": "b51cbb026674c70cadb997cbf7addf19c010458ef2881982647e40c8d3c352f9"
+  },
+  "dynamic_tool": {
+    "type": "function",
+    "name": "amc_ask_user",
+    "description": "Ask the real user one AMC decision. Include all relevant summaries and options. No secrets. Never answer on their behalf.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "question": {
+          "type": "string"
+        },
+        "options": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "inputs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Project-relative subject and relevant input files whose contents bind this decision; [] only when no additional subject exists."
+        },
+        "choices": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              },
+              "description": {
+                "type": "string"
+              },
+              "aliases": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "id",
+              "label",
+              "description",
+              "aliases"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "question"
+      ],
+      "oneOf": [
+        {
+          "required": [
+            "choices",
+            "inputs"
+          ]
+        },
+        {
+          "required": [
+            "options"
+          ]
+        }
+      ],
+      "additionalProperties": false
+    }
+  },
+  "fixture_answer": "keep guided",
+  "binding": "Source and script hashes captured at execution; source may be uncommitted",
+  "initialize": {
+    "userAgent": "amc/0.167.2 (Pop!_OS 24.4.0; x86_64) xterm-256color (amc; 0.2.0)",
+    "codexHome": "<codex-home>",
+    "platformFamily": "unix",
+    "platformOs": "linux"
+  },
+  "usage_admission": "ok",
+  "thread_id": "01a1d347-9ca7-7302-ac37-1111e1d1a724",
+  "model": "gpt-6.1-sol",
+  "effort": "high",
+  "prompt": "Synthetic protocol test only. Do not read files, use shell, browser, write files, or delegate. Call the dynamic tool amc_ask_user exactly once with question \"Synthetic mode choice; no project authority\", inputs [], and choices [{\"id\":\"keep-guided\",\"label\":\"Keep guided\",\"description\":\"Synthetic guided choice\",\"aliases\":[\"guided\"]},{\"id\":\"stop\",\"label\":\"Stop\",\"description\":\"Synthetic stop choice\",\"aliases\":[]}]. The harness supplies a fixture answer. After the answer reply only PROBE_COMPLETE.",
+  "decision_record": "---\ntype: log\nsummary: Recorded user decision for AMC execution (RULE-13).\n---\n\n**Asked:** Synthetic mode choice; no project authority\n\n**Options:** [{\"id\": \"keep-guided\", \"label\": \"Keep guided\", \"description\": \"Synthetic guided choice\", \"aliases\": [\"guided\"]}, {\"id\": \"stop\", \"label\": \"Stop\", \"description\": \"Synthetic stop choice\", \"aliases\": []}]\n\n**Answer:** keep guided\n\n```amc-provenance\n{\n  \"question_id\": \"089143de-247c-4d38-a99a-92e2c401cdcf\",\n  \"kind\": \"stage\",\n  \"version\": 2,\n  \"choices\": [\n    {\n      \"id\": \"keep-guided\",\n      \"label\": \"Keep guided\",\n      \"description\": \"Synthetic guided choice\",\n      \"aliases\": [\n        \"guided\"\n      ]\n    },\n    {\n      \"id\": \"stop\",\n      \"label\": \"Stop\",\n      \"description\": \"Synthetic stop choice\",\n      \"aliases\": []\n    }\n  ],\n  \"scope\": {\n    \"deliverable\": null,\n    \"index_hash\": null,\n    \"spec_hash\": null,\n    \"documents\": {\n      \"amc-codex.json\": null,\n      \"amc.json\": null,\n      \"docs/GLOSSARY.md\": null,\n      \"docs/deliverables.md\": null,\n      \"docs/spec.md\": null,\n      \"docs/supporting/intake.md\": null\n    },\n    \"requested_action\": {\n      \"kind\": \"stage\",\n      \"question\": \"Synthetic mode choice; no project authority\",\n      \"context\": null\n    }\n  },\n  \"scope_valid\": true,\n  \"selected_option_id\": \"keep-guided\",\n  \"selection_source\": \"label-match\",\n  \"question_reference\": null,\n  \"legacy_question_id\": null,\n  \"numbered_menu_shown\": false,\n  \"context\": null\n}\n```\n",
+  "turn_status": "completed",
+  "finished": 1794546054.0111773,
+  "limitation": "Default-mode backend dynamic schema and label round trip verified; no native UI click evidence"
+}

@@ -1,0 +1,34 @@
+{
+  "scope": "synthetic local transport only; not a native chat selection or project decision",
+  "terminal": {
+    "raw_answer": "keep guided",
+    "returned_type": "string",
+    "preserved": true
+  },
+  "relay": {
+    "disconnected_question_preserved": true,
+    "same_id_resume": true,
+    "raw_answer": "Blue sample",
+    "selected_option_id": null,
+    "wrong_id_rejected": true,
+    "limits": "Unrelated wrong-id only; no consumed, expired or duplicate-ID replay was tested"
+  },
+  "native_chat_ui_response": "Colour question closed unanswered; measurements unchanged. Later actual P0/P1 owner decisions are recorded separately.",
+  "app_server_wire": "generated native schemas inspected; no model-driven UI round trip claimed",
+  "provenance": {
+    "source_commit": "eced6859",
+    "scripts": [
+      {
+        "path": "docs/supporting/codex-usage-feedback/p0/probe_questions.py",
+        "retained_revision": "c1705b69",
+        "sha256": "ab1cf1f9bf2559fe3e719dfb53b0cf5add5dc2f151562ed3f06f68e40423cb3f"
+      }
+    ],
+    "binding": "committed later with identity assumed: uncommitted at execution; no execution-time script hash",
+    "annotation_generator": {
+      "path": "docs/supporting/codex-usage-feedback/p0/enrich_provenance.py",
+      "sha256_at_execution": "c1825bf7bc3736e80ef7eabfbdc5d9de1d16c7e55c7dafa02535e3b2c2c141d4"
+    },
+    "annotation": "Updated after R0 lap 2; measurements and original private streams unchanged. Binding strength is stated per record, not inferred from a later commit."
+  }
+}

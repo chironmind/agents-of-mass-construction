@@ -1,0 +1,55 @@
+{
+  "verdict": "not ready",
+  "resolved": [],
+  "findings": [
+    {
+      "severity": "BLOCKING",
+      "file": "codex/scripts/amc_review_session.py",
+      "line": 291,
+      "problem": "Session.packet appends REVIEW SCOPE/DELIVERY lines to the instructions, so the attempt's instructions.md and its bound instructions_sha256 no longer equal the orchestrator's prompt file; verify_submission then rejects the documented `<check> review ... --prompt \"$P\"` for every session-backed lap (baseline included) and every inherited Codex replacement. Tests and qualification pass only because they record with the attempt's own instructions.md.",
+      "fix": "Move the scope/delivery lines into the evidence bundle (a bound packet section) and keep the instructions byte-identical to the caller's prompt file."
+    },
+    {
+      "severity": "BLOCKING",
+      "file": "codex/scripts/amc_review_session.py",
+      "line": 284,
+      "problem": "Continuation binds previous_record_sha256 to the whole previous lap file, but stage-common steps 5/7/8 append an Outcome (and User decisions) to that lap before lap k+1. packet then raises 'Previous lap changed' outside the ReviewFailure path, on every retry, and amc_check.py:721 and verify_lap repeat the whole-file comparison, so the normal fix\u2192outcome\u2192next-lap flow can neither continue nor fall back.",
+      "fix": "Bind and compare only the sidecar's immutable reviewer-owned bytes (record_bytes/record_sha256 via _immutable_review_data) in packet, recorded and validate_review_session, and set replace_required instead of raising when those bytes differ."
+    },
+    {
+      "severity": "BLOCKING",
+      "file": "codex/scripts/amc_review_session.py",
+      "line": 199,
+      "problem": "A 'closed' index (set for any ready lap with no open findings, including standalone Codex laps) makes Session.__init__ raise on both the Claude route and the Codex inherited route. That blocks the follow-up lap that RULE-12 and stage-common step 7 require after a fix of minor checker notes, and split checker-revision follow-ups. The private index overrides the canonical lap ledger.",
+      "fix": "Treat 'closed' like 'lap-recorded' (eligible for continuation or replacement) and leave lap admission entirely to subject_scope/review_admission."
+    },
+    {
+      "severity": "BLOCKING",
+      "file": "codex/scripts/amc_review_session.py",
+      "line": 474,
+      "problem": "After a timeout, KeyboardInterrupt/SIGTERM, or helper death before provider launch, the stream has no result event. recover_pending then marks recovery-needed and raises 'ambiguous' on every later dispatch, and Session.__init__ refuses that state. No supported operation prepares the 'verified replacement', so an ordinary 900 s timeout permanently blocks the subject, contrary to the plan's never-started and fresh-segment recovery.",
+      "fix": "Once the recorded processes are confirmed stopped with no stream result, inspect the history suffix: no persisted prompt means never started; otherwise the history was altered. In both cases restore the previous segment with replace_required=True so the next dispatch sends a complete replacement baseline for the same lap."
+    },
+    {
+      "severity": "MINOR",
+      "file": "codex/scripts/amc_review_session.py",
+      "line": 266,
+      "problem": "An authorized change to the subject's path scope (for example a RULE-16 correction to a brief's files) makes every continued dispatch raise 'Review scope changed; prepare an authorized baseline'. Nothing can mark the segment for replacement, so the subject stays blocked.",
+      "fix": "On a diff_paths mismatch, set replace_required and send a complete replacement baseline under the new scope instead of raising."
+    },
+    {
+      "severity": "MINOR",
+      "file": "codex/scripts/amc_review_session.py",
+      "line": 261,
+      "problem": "difflib.unified_diff over keepends lines emits no 'No newline at end of file' marker, so a changed file without a trailing newline produces concatenated lines (e.g. '-A+B'). new_body is omitted for existing files, so the delta is not an unambiguous complete change.",
+      "fix": "Include the complete new body for every changed boundary, or emit git-style no-newline markers in the delta."
+    },
+    {
+      "severity": "MINOR",
+      "file": "codex/tests/test_review_sessions.py",
+      "line": 160,
+      "problem": "The tests record with the attempt's instructions.md and never append an Outcome before lap 2. They also never exercise a follow-up after a ready lap, a timed-out running turn, a scope change or a split-child session. The production-flow failures above therefore pass all 425 tests and the native qualification.",
+      "fix": "Add tests that record with the caller's original prompt file and append an Outcome before the next lap, and that cover post-ready follow-up, timed-out recovery, scope change and split-child sessions."
+    }
+  ]
+}

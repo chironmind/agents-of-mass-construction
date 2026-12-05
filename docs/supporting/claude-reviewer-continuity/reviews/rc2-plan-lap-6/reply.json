@@ -1,0 +1,13 @@
+{
+  "verdict": "not ready",
+  "resolved": [],
+  "findings": [
+    {
+      "severity": "BLOCKING",
+      "file": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/candidate-validated-review.md",
+      "line": 455,
+      "problem": "The final recheck does not require the rollout to contain the final turn's task_complete, although the preflight seal explicitly accounts for rollout lag. A partial rollout can pass the listed prefix and allowlist checks before later tool-call records appear, undermining option B's accepted-record guarantee.",
+      "fix": "Require a bounded wait for the final task_complete and complete bound history for every dispatched turn before acceptance, rejecting incomplete event or rollout evidence."
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "status": "locally-verified-ready-with-disclosed-limitations",
+  "implementation_commit": "f7e6c6cb",
+  "correction_commit": "5558cf30b146a04291aeb2889268fce94cb28df4",
+  "tests": 455,
+  "checks": {
+    "path": "docs/supporting/review-readiness/blocker-fixes/checks.json",
+    "sha256": "a210805afee0d3e55e8893b716b70f073044f19424846eafb7eb427d25d6e701"
+  },
+  "hosts": {
+    "claude-readiness": {
+      "raw_verdict": "not ready",
+      "effective_verdict": "ready",
+      "deferred": 6,
+      "locally_fixed_not_re_reviewed": 2,
+      "open_release_blockers": 0,
+      "sha256": "6c9fe387d8e44daab04104cef8677400b1e20443a886bf0cf052dd47b978ce75"
+    },
+    "packaged-readiness": {
+      "raw_verdict": "not ready",
+      "effective_verdict": "ready",
+      "deferred": 6,
+      "locally_fixed_not_re_reviewed": 2,
+      "open_release_blockers": 0,
+      "sha256": "6c9fe387d8e44daab04104cef8677400b1e20443a886bf0cf052dd47b978ce75"
+    }
+  },
+  "reviews": [
+    {
+      "phase": "plan",
+      "provider": "claude",
+      "session_id": "51264b88-3bf3-43d0-b772-d24bdcfa37c1",
+      "raw_verdict": "ready",
+      "completed_laps": 1
+    },
+    {
+      "phase": "implementation",
+      "provider": "claude",
+      "session_id": "85e49f9f-7abe-47ab-83c0-9dd0eca90175",
+      "raw_verdict": "not ready",
+      "completed_laps": 1
+    }
+  ],
+  "total_formal_review_calls": 2,
+  "additional_review_calls": 0,
+  "known_issue_entries": 18,
+  "known_issue_provenance": "pass",
+  "package_hash": "aaa07837e784d171dabf0a48fd2e4310c09befff498545c067197fbf9d09d55b",
+  "limits": [
+    "Two blocker corrections are locally checked, not independently re-reviewed.",
+    "Claude-authored files received independent same-provider review coverage.",
+    "No live Claude artifact visual acceptance is claimed.",
+    "Built in repository; not installed, merged, pushed or published."
+  ]
+}

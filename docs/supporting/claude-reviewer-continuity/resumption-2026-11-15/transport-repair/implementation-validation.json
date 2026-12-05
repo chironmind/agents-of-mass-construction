@@ -1,0 +1,145 @@
+{
+  "status": "PASS: selected repair locally verified; native requalification and allocated review pending",
+  "validated_parent": "908eb811975eb9725cbd5724b72205e83b147186",
+  "author_validation": {
+    "path": "docs/supporting/claude-reviewer-continuity/resumption-2026-11-15/transport-repair/validation.json",
+    "sha256": "7e44668a891175525fd2d11f2b852d7178c00f97085962436061c2ac53a5c367"
+  },
+  "author_session": "0a189679-5938-474b-b74b-7f1957539bae",
+  "author_model": "claude-opus-5-5",
+  "product_files": {
+    "claude/CHARTER.md": "e2d168e3d75112e355c837da9e2112f942b55086fd4df91bf03279167e4989b1",
+    "claude/scripts/amc_codex_rpc.py": "d9e0e25273a78aec41aa33ec76e1c2908bcc297896c95a8d29933734863fb644",
+    "claude/scripts/amc_codex_review.py": "c9a0b4eec85351400f2260b3b826bda78d6241f7a734ec33745cb7cd89fd1ff0",
+    "claude/scripts/amc_host.py": "05097fd23d8ce772da5887878217c03a1e3ec22d3fdc2698777c14d6182d3045",
+    "claude/tests/test_codex_review.py": "47c1fef7bbd4b2123c5f4a4fdceb4b304650495b665dab46e8044ee52c4e4b37",
+    "claude/tests/test_usage.py": "bc466e62a7063537c8353d7242584f73076a942fbe0c6462890b9294906ed1c7",
+    "claude/tests/test_host_layer.py": "0018d680c155ce129565881f47140cfdcbe28330d6f56431fbaee87cd6707444",
+    "claude/reference/host-claude.md": "952e9d200c0a70dd00045f5cfe160c7a4986bcd1102cff4388615b90caeb964d",
+    "claude/GLOSSARY.md": "763eae998f5a777fdd63c82f348420b6e58f06d40473f2d100ad0e1439fcd9f2",
+    "claude/AGENTS.md": "122cb66e8897567ca901ce8ee158dfd4bf881997e35291c36d750a37bbef6ea6"
+  },
+  "tests": 488,
+  "commands": [
+    {
+      "command": "python3 -m unittest discover -s common/tests",
+      "exit_code": 0,
+      "tests": 128,
+      "result": "OK",
+      "log": "docs/supporting/codex-usage-feedback/dump/rc2-transport-repair/author/suite-common.log",
+      "log_sha256": "cd464b5a83056bfd1a600a7dcb877ef678583a4d8c4580fbf5875b0195830ec4"
+    },
+    {
+      "command": "python3 -m unittest discover -s claude/tests",
+      "exit_code": 0,
+      "tests": 105,
+      "result": "OK",
+      "note": "102 earlier tests plus the 3 new ones",
+      "log": "docs/supporting/codex-usage-feedback/dump/rc2-transport-repair/author/suite-claude.log",
+      "log_sha256": "0bd9178741391d540048d08c0277fde827b9ce80535ec27314499c73321e52b4"
+    },
+    {
+      "command": "python3 -m unittest discover -s codex/tests",
+      "exit_code": 0,
+      "tests": 255,
+      "result": "OK",
+      "note": "'Ran 255 tests' and 'OK' at log lines 52-54; the last line 'FAIL synthetic failure' is a Codex test's own stdout after the summary, as in earlier validations",
+      "log": "docs/supporting/codex-usage-feedback/dump/rc2-transport-repair/author/suite-codex.log",
+      "log_sha256": "1261bfe397942ec95796c80297bfb4dbdf28a67613630e4c2bc3273bc6fd017e"
+    },
+    {
+      "command": "claude plugin validate claude",
+      "exit_code": 0,
+      "result": "Validation passed with warnings (README, LICENSE, icon, author: known distribution items)",
+      "log": "docs/supporting/codex-usage-feedback/dump/rc2-transport-repair/author/plugin-validate.log",
+      "log_sha256": "983113da16f6c9a32cded2e50f839c31e0e70b8c7275df3a108062933e8b7f46",
+      "equals_earlier_log": "docs/supporting/codex-usage-feedback/dump/rc2-native-qualification-completion/plugin-validate.log"
+    },
+    {
+      "command": "claude --plugin-dir claude plugin details amc",
+      "exit_code": 0,
+      "skills": 8,
+      "agents": 5,
+      "log": "docs/supporting/codex-usage-feedback/dump/rc2-transport-repair/author/plugin-details.log",
+      "log_sha256": "9e4a6b82d838e6837336ba61754f2ca7d359a06fc52d861a8de7ec243f28fa4b",
+      "equals_earlier_log_sha256": true
+    },
+    {
+      "command": "python3 common/scripts/amc_check.py --host claude frontmatter claude/AGENTS.md",
+      "exit_code": 0,
+      "output": "ok"
+    },
+    {
+      "command": "python3 -I -B docs/supporting/codex-usage-feedback/dump/rc2-product-continue-1/inventory_check.py",
+      "exit_code": 0,
+      "result": "outside_inventory [], common_or_codex_changed [], host-file sections touched []",
+      "log": "docs/supporting/codex-usage-feedback/dump/rc2-transport-repair/author/inventory-check.json",
+      "log_sha256": "e85f7decb66b53f83ee9d787e9c358e938db0b861bc72eed8db452bf862c7ea1"
+    }
+  ],
+  "red_green": {
+    "red_final": {
+      "how": "author/scratch_run.py original: an ignored scratch copy of claude/ and common/ with the original amc_codex_review.py and the FINAL test file; the three focused tests",
+      "command": "python3 -B -m unittest -v claude.tests.test_codex_review.Packet.test_a_crlf_input_is_kept_exactly_to_recording claude.tests.test_codex_review.Activity.test_shutdown_activity_is_never_accepted claude.tests.test_codex_review.Recording.test_a_resumed_transaction_checks_its_intent_and_every_claimed_artifact",
+      "sources": {
+        "amc_codex_review.py": "0a0c1d41132c54cf26919f83d7d254134d174588f1861ed47a97f9e3fde396b4",
+        "test_codex_review.py": "47c1fef7bbd4b2123c5f4a4fdceb4b304650495b665dab46e8044ee52c4e4b37"
+      },
+      "exit_code": 1,
+      "tests": 3,
+      "outcome": "FAILED (failures=12, errors=3): 15 of 15 subcases",
+      "reasons": {
+        "L1-1": "recover cases: recorded with the lap or sidecar missing (FileNotFoundError on the claimed file, 3) or with an empty lap (sha e3b0..., 1); refusal cases: recorded silently, empty output and exit 0, instead of recovery-needed (6)",
+        "L1-2": "the sent chunks were LF-normalized and differed from packet.txt, which keeps CRLF",
+        "L1-4": "all four shutdown cases were accepted: 'ok', exit 0"
+      },
+      "log": "docs/supporting/codex-usage-feedback/dump/rc2-transport-repair/author/scratch-original.log",
+      "log_sha256": "e127422653676bc89f1384f933db5d80ffd9ce45ed0f10596a6a3fc1b333c3b6"
+    },
+    "green": {
+      "command": "same three focused tests, in the repository",
+      "sources": {
+        "amc_codex_review.py": "c9a0b4eec85351400f2260b3b826bda78d6241f7a734ec33745cb7cd89fd1ff0",
+        "amc_codex_rpc.py": "d9e0e25273a78aec41aa33ec76e1c2908bcc297896c95a8d29933734863fb644",
+        "test_codex_review.py": "47c1fef7bbd4b2123c5f4a4fdceb4b304650495b665dab46e8044ee52c4e4b37"
+      },
+      "exit_code": 0,
+      "tests": 3,
+      "outcome": "OK",
+      "log": "docs/supporting/codex-usage-feedback/dump/rc2-transport-repair/author/green-focused.log",
+      "log_sha256": "a24f16a4e171988297bb7eb7be3f5a166561a4271f9193c9fba1a9f5f36db754"
+    }
+  },
+  "triage": {
+    "path": "docs/supporting/claude-reviewer-continuity/reviews/rc2-code-transport-lap-1/triage.md",
+    "commit": "ed7f37ce1cb18eee8bfab33b8a0461fa259a7db9",
+    "sha256": "cf8b2bdb7d4f5bbe72ca2432954377d360961b4cf01388356cabf49b85fa77c9",
+    "sha256_equals_committed_blob": true,
+    "selected": [
+      "L1-1",
+      "L1-2",
+      "L1-4"
+    ],
+    "deferred_not_fixed": [
+      "L1-3"
+    ]
+  },
+  "responses": {
+    "path": "docs/supporting/claude-reviewer-continuity/resumption-2026-11-15/transport-repair/responses.md",
+    "sha256": "45577f3d6061bb879a239cc7ca88875d5f1a1ad9066915fb2867771d164cc43a"
+  },
+  "root_verification": "Exact before/after source and command-log hashes, all three nonzero suite results, meaningful original-source failures and repaired-source pass, two-file product scope, unchanged qualification functions and real complete responses verified. No suite relabelled or rerun.",
+  "author_implementation_choices": [
+    "Lap and directory fsync are within L1-1: the triage explicitly requires supported crash recovery to preserve authentic audit artifacts.",
+    "Unreadable inbound messages and a still-running reader cannot establish a complete harmless final protocol log; fail-closed checks implement L1-4. Existing live behavior already rejects unreadable messages.",
+    "Rebuilding an authentic torn lap retains the approved section 6.7 recovery behavior.",
+    "Refusing a foreign sidecar before writing the lap preserves the selected no-foreign-bytes requirement."
+  ],
+  "forecast_note": "Author quoted 50,621 bytes of baseline forecast headroom. The signed context-adjusted T2 forecast is 50,213 bytes (549,787 complete). Actual packets will be measured after new native qualification; no cap or evidence inventory changes.",
+  "qualification": "Old PASS archived unchanged; changed bound module requires N1-N7 at this new source.",
+  "review_allocation_remaining": {
+    "transport": 1,
+    "host": 2,
+    "docs": 1
+  }
+}

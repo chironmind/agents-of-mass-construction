@@ -1,0 +1,257 @@
+diff --git a/codex/scripts/amc_review.py b/codex/scripts/amc_review.py
+index 0508f838..804610e5 100644
+--- a/codex/scripts/amc_review.py
++++ b/codex/scripts/amc_review.py
+@@ -629,0 +630,5 @@ def _review_selected(root, prompt, paths, model=None, effort=None, base=None, he
++    # Read-only admission may inspect common legacy history; native dispatch needs the pair.
++    if scope and scope.get('split'):
++        from amc_core import check
++        previous=check.review_admission(owner(root),subject,scope['lap'])['previous']
++        if previous:verify_lap(previous,check)
+diff --git a/codex/tests/test_iteration.py b/codex/tests/test_iteration.py
+index c70e7eb2..5c63b316 100644
+--- a/codex/tests/test_iteration.py
++++ b/codex/tests/test_iteration.py
+@@ -9,0 +10 @@ import signal
++import shlex
+@@ -582 +583,4 @@ class ReviewIntegration(unittest.TestCase):
+-        script=script.replace("'resolved':[]","'resolved':[{'finding':i+1,'status':'RESOLVED','evidence':'Synthetic checked child'} for i in range(int(os.environ.get('AMC_TEST_RESOLVED_COUNT','0')))]")
++        script=script.replace("'structured_output':{'verdict':'ready','resolved':[],'findings':[]}",
++            "'structured_output':json.loads(os.environ.get('AMC_TEST_REVIEW_REPLY',"+
++            repr(json.dumps({'verdict':'ready','resolved':[],'findings':[]}))+
++            "))")
+@@ -618 +622,11 @@ class ReviewIntegration(unittest.TestCase):
+-    def child(self,index,provider='claude',paths=None):
++    def record(self,meta,admission,out,code=0):
++        directory=Path(meta['attempt_dir'])
++        result=subprocess.run([sys.executable,str(PACKAGE.parent/'common/scripts/amc_check.py'),
++            '--host',str(PACKAGE),'review',str(directory/'reply.json'),
++            '--meta',str(directory/'reply.meta.json'),'--prompt',str(directory/'instructions.md'),
++            '--out',str(out),'--summary','Synthetic routed integration','--lap',str(meta['review_scope']['lap']),
++            '--phase','1','--previous',admission['previous']],cwd=self.root,capture_output=True,text=True)
++        self.assertEqual(result.returncode,code,result.stdout+result.stderr)
++        return result.stdout+result.stderr
++
++    def child(self,index,provider='claude',paths=None,reply=None,parent_refusal=False):
+@@ -622,2 +636,2 @@ class ReviewIntegration(unittest.TestCase):
+-        reply={'verdict':'ready','resolved':[{'finding':i+1,'status':'RESOLVED','evidence':'Synthetic checked child'} for i in range(len(owned))],'findings':[]}
+-        with patch.dict(os.environ,{'AMC_TEST_RESOLVED_COUNT':str(len(owned))}),patch.object(self.server,'final',reply):
++        reply=reply or {'verdict':'ready','resolved':[{'finding':i+1,'status':'RESOLVED','evidence':'Synthetic checked child'} for i in range(len(owned))],'findings':[]}
++        with patch.dict(os.environ,{'AMC_TEST_REVIEW_REPLY':json.dumps(reply)}),patch.object(self.server,'final',reply):
+@@ -627,6 +641,7 @@ class ReviewIntegration(unittest.TestCase):
+-        directory=Path(meta['attempt_dir']);out=self.root/check.REVIEW_ROOT/subject/f"lap-{scope['lap']}.md"
+-        args=types.SimpleNamespace(reply=str(directory/'reply.json'),meta=str(directory/'reply.meta.json'),
+-            prompt=str(directory/'instructions.md'),out=str(out),summary='Synthetic routed integration',lap=scope['lap'],
+-            phase=1,previous=admission['previous'],reviewer=None,reviewer_session=None,codex_session=None,reviewed=None)
+-        self.assertEqual(self.review.record_lap(args,check),[]);self.review.verify_lap(out,check);self.fixture.commit()
+-        return meta
++        if parent_refusal:
++            parent=self.root/check.REVIEW_ROOT/self.fixture.parent/'lap-3.md'
++            self.assertIn('Split parent',self.record(meta,admission,parent,code=1))
++            self.assertFalse(parent.exists());self.assertFalse(parent.with_suffix('.meta.json').exists())
++        out=self.root/check.REVIEW_ROOT/subject/f"lap-{scope['lap']}.md"
++        self.record(meta,admission,out);self.review.verify_lap(out,check);self.fixture.commit()
++        return json.loads(out.with_suffix('.meta.json').read_text())
+@@ -650 +665 @@ class ReviewIntegration(unittest.TestCase):
+-        self.child(0);self.child(1,'codex')
++        self.child(0,parent_refusal=True);self.child(1,'codex')
+@@ -653,0 +669 @@ class ReviewIntegration(unittest.TestCase):
++            self.assertEqual(parent['aggregate_verdict'],'not ready')
+@@ -662 +678,3 @@ class ReviewIntegration(unittest.TestCase):
+-            for child in f.children:self.cli(host,'review-admit','--root',self.root,'--subject',child,'--lap',4,code=1)
++            for child in f.children:
++                self.assertIn('outside its next effective lap or remaining allocation',
++                    self.cli(host,'review-admit','--root',self.root,'--subject',child,'--lap',4,code=1))
+@@ -665,0 +684,35 @@ class ReviewIntegration(unittest.TestCase):
++    def test_bare_parent_pair_is_refused_before_either_native_adapter(self):
++        self.declare();parent=self.root/check.REVIEW_ROOT/self.fixture.parent/'lap-2.md'
++        parent.with_suffix('.meta.json').unlink();self.fixture.commit()
++        with patch.object(self.review,'invoke') as invoke,patch.object(self.native,'AppServer') as server:
++            for provider in ('claude','codex'):
++                self.provider=provider
++                with self.assertRaisesRegex(check.CheckError,'Incomplete lap metadata pair'):
++                    self.review.review_selected(self.root,'Must refuse',['README.md'],
++                        subject=self.fixture.children[0],lap=3,executable=str(self.fake))
++            invoke.assert_not_called();server.assert_not_called()
++
++    def test_second_effective_child_lap_carries_own_finding_across_providers(self):
++        self.declare(allocations=(2,1,1));self.qualify();subject=self.fixture.children[0]
++        finding={'severity':'MINOR','file':'README.md','line':1,'problem':'Synthetic child finding','fix':'Apply synthetic fix'}
++        first={'verdict':'ready with edits','resolved':[{'finding':1,'status':'RESOLVED','evidence':'Parent finding fixed'}],
++               'findings':[finding]}
++        self.child(0,reply=first)
++        previous=self.root/check.REVIEW_ROOT/subject/'lap-3.md'
++        for host in ('claude','codex'):
++            admitted=self.cli(host,'review-admit','--root',self.root,'--subject',subject,'--lap',4)
++            self.assertEqual(admitted['previous'],str(previous.resolve()))
++            status=self.phase_reviews(host)[subject]
++            self.assertEqual((status['last_effective_lap'],status['completed_child_laps'],status['shared_parent_remaining']),(3,1,3))
++        self.assertIn('Synthetic child finding',previous.read_text())
++        second={'verdict':'ready','resolved':[{'finding':1,'status':'RESOLVED','evidence':'Synthetic child finding fixed'}],'findings':[]}
++        self.child(0,'codex',reply=second)
++        current=self.root/check.REVIEW_ROOT/subject/'lap-4.md'
++        self.assertIn('Synthetic child finding fixed',current.read_text())
++        self.assertNotIn('UNRESOLVED',current.read_text())
++        for host in ('claude','codex'):
++            status=self.phase_reviews(host)[subject]
++            self.assertEqual((status['last_effective_lap'],status['completed_child_laps'],status['shared_parent_remaining']),(4,2,2))
++            self.assertEqual(status['verdict'],'ready')
++            self.assertFalse(self.phase_reviews(host)[self.fixture.parent]['gate_complete'])
++
+@@ -678,0 +732 @@ class ReviewIntegration(unittest.TestCase):
++        scope=self.review.subject_scope(self.root,f.children[0])
+@@ -680 +734 @@ class ReviewIntegration(unittest.TestCase):
+-            with self.assertRaisesRegex(self.review.ReviewFailure,'exceeds budget'):
++            with self.assertRaisesRegex(self.review.ReviewFailure,'exceeds budget') as refused:
+@@ -682 +736,10 @@ class ReviewIntegration(unittest.TestCase):
+-        self.assertEqual(self.review.subject_scope(self.root,f.children[0])['lap'],3)
++        directory=Path(refused.exception.attempt_dir);manifest=json.loads((directory/'manifest.json').read_text())
++        report=manifest['review_budget'];wire=(directory/'serialized-packet.json').read_bytes()
++        self.assertEqual(report['budget'],672000)
++        self.assertEqual(report['admission_total'],len(wire))
++        self.assertEqual(report['required_reduction'],len(wire)-672000)
++        self.assertGreater(report['required_reduction'],0)
++        self.assertEqual(manifest['overflow_packet'],hashlib.sha256(wire).hexdigest())
++        self.assertEqual(report['packet_sha256'],manifest['overflow_packet'])
++        self.assertEqual(manifest['review_scope'],scope)
++        self.assertEqual(self.review.subject_scope(self.root,f.children[0]),scope)
+@@ -697 +760,9 @@ class ReviewIntegration(unittest.TestCase):
+-        for index,group in groups.items():self.child(index,paths=group)
++        command=shlex.split(result['resume_reviews'][0]['command'])
++        self.assertEqual([command[i+1] for i,arg in enumerate(command) if arg=='--input'],
++                         [str((self.root/name).resolve()) for name in groups[0]])
++        recorded=[]
++        for index,group in groups.items():
++            meta=self.child(index,paths=group)
++            recorded.extend((item['path'],item['hash']) for item in meta['inputs'] if item['path'] in paths)
++        self.assertEqual(len(recorded),81)
++        self.assertEqual(sorted(recorded),sorted((name,hashlib.sha256((self.root/name).read_bytes()).hexdigest()) for name in paths))
+diff --git a/docs/supporting/codex-usage-feedback/p2/review_r2_i_claude.py b/docs/supporting/codex-usage-feedback/p2/review_r2_i_claude.py
+index e0e4956b..6addff40 100644
+--- a/docs/supporting/codex-usage-feedback/p2/review_r2_i_claude.py
++++ b/docs/supporting/codex-usage-feedback/p2/review_r2_i_claude.py
+@@ -4 +3,0 @@ import argparse
+-import datetime
+@@ -8,0 +8 @@ import json
++import re
+@@ -29 +29,2 @@ BINDING={'model':'claude-opus-5-5','effort':'xhigh'}
+-AUTH=WORK/'usage-through-exhaustion.json'
++RC=WORK/'reviewer-continuity'
++AUTH=RC/'approval.json'
+@@ -30,0 +32 @@ LAP=1
++USAGE_RECORD=None
+@@ -48,4 +50,21 @@ def check_authority(require_commit=True):
+-    actual=json.loads(AUTH.read_text())
+-    if actual['status']!='authorized' or actual['usage']!={'claude_five_hour_max':100,'claude_weekly_max':100,'codex_weekly_max':100,'default_spawn_pct':0,'default_lap_pct':0,'save_reserve_pct':0}:
+-        raise ValueError('Actual both-provider usage instruction required')
+-    if time.time()>=datetime.datetime.fromisoformat(actual['expires_utc'].replace('Z','+00:00')).timestamp():raise ValueError('Current-run usage authority expired')
++    actual=json.loads(AUTH.read_text());decision=json.loads((RC/'approval-question.json').read_text())
++    if actual['status']!='approved' or actual['answer']!='Approved' or actual['interpreted_scope']!=decision['options'][0]:
++        raise ValueError('Actual full-plan/inventory approval required')
++    if digest(RC/'approval-question.json')!=actual['question_sha256'] or actual['bindings']!=decision['bindings']:
++        raise ValueError('Approval question or bound scope changed')
++    for name,sha in actual['bindings'].items():
++        if digest(RC/name)!=sha:raise ValueError('Approved inventory/plan changed: '+name)
++    ready=json.loads((WORK/'reviews/rc-plan-lap-4/reply.json').read_text())
++    if ready['verdict']!='ready' or ready['findings'] or any(r['status']!='RESOLVED' for r in ready['resolved']):
++        raise ValueError('Ready independent amendment review required')
++    if digest(ROOT/actual['independent_ready_review'])!=actual['independent_ready_review_sha256']:
++        raise ValueError('Independent review record changed')
++    schedule=actual['schedule']
++    original=subprocess.check_output(['git','show',schedule['original_revision']+':'+str((WORK/'review-subjects.md').relative_to(ROOT))],cwd=ROOT)
++    if hashlib.sha256(original).hexdigest()!=schedule['original_sha256'] or digest(WORK/'review-subjects.md')!=schedule['adopted_sha256']:
++        raise ValueError('Original or approved schedule hash changed')
++    actual_diff=subprocess.check_output(['git','diff','--no-ext-diff',schedule['original_revision'],'--',str((WORK/'review-subjects.md').relative_to(ROOT))],cwd=ROOT,text=True)
++    # Git's extra diff/index headers are not part of the exact approved unified patch.
++    actual_diff=actual_diff[actual_diff.index('--- a/'):]
++    actual_diff=re.sub(r'^(@@ -[0-9,]+ \+[0-9,]+ @@).*$',r'\1',actual_diff,flags=re.M)
++    if actual_diff!=(RC/'review-schedule.diff').read_text():raise ValueError('Schedule differs from exact approved patch')
+@@ -60 +79 @@ def check_authority(require_commit=True):
+-    if digest(WORK/'review-subjects.md')!=json.loads((HERE/'r2-entry-amendment-review-validation.json').read_text())['review_schedule_sha256']:raise ValueError('Review allocations changed')
++    if schedule['original_sha256']!=json.loads((HERE/'r2-entry-amendment-review-validation.json').read_text())['review_schedule_sha256']:raise ValueError('Review allocations changed')
+@@ -91 +110 @@ def check_authority(require_commit=True):
+-        'scoped_instruction':str(AUTH.relative_to(ROOT)),'sha256':digest(AUTH),'bounds':actual['usage'],
++        'approved_inventory':str(AUTH.relative_to(ROOT)),'sha256':digest(AUTH),'usage_policy':'normal only; expired override is historical',
+@@ -94 +112,0 @@ def check_authority(require_commit=True):
+-@contextmanager
+@@ -96,4 +114,15 @@ def scoped_usage():
+-    original=(FIXTURE/'amc.json').read_bytes();normal=load_settings(ROOT)['usage']
+-    if load_settings(FIXTURE)['usage']!=normal:raise ValueError('Fixture policy is not normal before scoped execution')
+-    fresh=json.loads((WORK/'reviewer-fallback/preferred-usage-refresh.json').read_text())
+-    if not 0<=time.time()-fresh['observed_at']<=300:raise ValueError('Refresh native Claude usage first')
++    raise ValueError('Historical run-scoped allowance expired; current work uses normal_usage')
++
++@contextmanager
++def normal_usage(reading=None):
++    normal=load_settings(ROOT)['usage']
++    if load_settings(FIXTURE)['usage']!=normal:raise ValueError('Fixture must use normal policy')
++    if reading is not None:
++        path=Path(reading).resolve()
++        if not path.is_relative_to(RC/'usage'):raise ValueError('Use a new immutable native usage reading')
++        fresh=json.loads(path.read_text())
++    else:
++        saved=json.loads(USAGE_RECORD.read_text())
++        path=ROOT/saved['reading_path'];fresh=json.loads(path.read_text())
++        if digest(path)!=saved['reading_sha256']:raise ValueError('Native reading changed')
++    if not 0<=time.time()-fresh['observed_at']<=300:raise ValueError('Refresh native usage before dispatch')
+@@ -101,8 +130,7 @@ def scoped_usage():
+-    scoped=dict(json.loads(AUTH.read_text())['usage'])
+-    normal_gate=budget(FIXTURE,'claude',1,normal);scoped_gate=budget(FIXTURE,'claude',1,scoped)
+-    if scoped_gate.startswith('stop:') or 'claude_10080' in scoped_gate:raise ValueError('Scoped Claude usage not admitted: '+scoped_gate)
+-    if scoped_gate.startswith('unknown '):print('Usage warning: '+scoped_gate,flush=True)
+-    data=json.loads(original);data['usage']=scoped
+-    receipt={'normal':normal_gate,'scoped':scoped_gate,'normal_policy':normal,'scoped_policy':scoped,
+-             'fresh_native_reading':fresh,'authority_sha256':digest(AUTH)}
+-    atomic_json(FIXTURE/'amc.json',data)
++    gate=budget(FIXTURE,'claude',1,normal)
++    selected=review_policy.receipt('claude',load_settings(FIXTURE)['review_fallback'],gate,budget(FIXTURE,'codex',1,normal))
++    if selected['provider']!='claude':raise ValueError('Normal preferred gate stopped; prepare qualified fallback separately')
++    receipt={'normal':gate,'admission':gate,'normal_policy':normal,'override':False,
++        'fresh_native_reading':fresh,'reading_path':str(path.relative_to(ROOT)),'reading_sha256':digest(path),
++        'authority_sha256':digest(AUTH),'route':selected}
++    if reading is None and receipt!=saved:raise ValueError('Actual normal usage/route differs from packet record')
+@@ -111,2 +139 @@ def scoped_usage():
+-        (FIXTURE/'amc.json').write_bytes(original)
+-        if load_settings(FIXTURE)['usage']!=normal:raise ValueError('Failed to restore normal fixture usage')
++        if load_settings(FIXTURE)['usage']!=normal:raise ValueError('Fixture normal policy changed')
+@@ -114 +141 @@ def scoped_usage():
+-def qualification(proof):
++def qualification(proof,reading):
+@@ -117 +144 @@ def qualification(proof):
+-    with scoped_usage() as usage:
++    with normal_usage(reading) as usage:
+@@ -130,2 +157,2 @@ def qualification(proof):
+-            'previous_attempt':'Codex qualification stopped by normal weekly usage before model turns; preserved in r2-i-qualification-usage-stop.json',
+-            'limits':'Claude current package/profile qualified. Codex changed-source qualification remains stopped; no claim that Claude probes qualify Codex.'})
++            'previous_attempt':'No I Codex qualification was attempted. Historical B usage stops are not I attempts.',
++            'limits':'Claude current package/profile qualified. I Codex qualification has not been attempted; no claim that Claude probes qualify Codex.'})
+@@ -138 +165 @@ def packet():
+-    expected|={str((HERE/f'r2-i-lap-{LAP}-{suffix}').relative_to(ROOT)) for suffix in ('validation.json','fix.diff','dispositions.md')}
++    expected|={str((HERE/f'r2-i-lap-{LAP}-{suffix}').relative_to(ROOT)) for suffix in ('validation.json','fix.diff','dispositions.md','qualification-change.json')}
+@@ -140 +167,3 @@ def packet():
+-    expected|=set(json.loads((HERE/'r2-i-entry-inputs.json').read_text()))
++    expected|=set(json.loads((RC/'r2-i-focused-inventory.json').read_text())['proposed_existing_inputs'])
++    expected|={str((RC/n).relative_to(ROOT)) for n in ('approval-question.json','r2-i-focused-inventory.json','r2-i-inventory-amendment.md','review-schedule.diff')}
++    expected.add(str(USAGE_RECORD.relative_to(ROOT)))
+@@ -153,2 +182,4 @@ def main():
+-    global LAP
+-    parser=argparse.ArgumentParser();parser.add_argument('mode',choices=['qualify','measure','review']);parser.add_argument('--lap',type=int,choices=[1,2,3],default=1);args=parser.parse_args();LAP=args.lap
++    global LAP,USAGE_RECORD
++    parser=argparse.ArgumentParser();parser.add_argument('mode',choices=['qualify','usage','measure','review']);parser.add_argument('--lap',type=int,choices=[2,3],default=2);parser.add_argument('--usage-reading');parser.add_argument('--usage-record');args=parser.parse_args();LAP=args.lap
++    USAGE_RECORD=HERE/(args.usage_record or f'r2-i-lap-{LAP}-usage-and-route.json')
++    if USAGE_RECORD.parent!=HERE or not re.fullmatch(rf'r2-i-lap-{LAP}-usage-and-route(?:-attempt-[0-9]+)?\.json',USAGE_RECORD.name):raise ValueError('Invalid immutable usage record path')
+@@ -156,0 +188,5 @@ def main():
++    if args.mode=='usage':
++        target=USAGE_RECORD
++        if target.exists():raise ValueError('Preserve immutable usage record; inspect attempt before fresh preparation')
++        with normal_usage(args.usage_reading) as usage:atomic_json(target,usage)
++        return
+@@ -162 +198 @@ def main():
+-        if args.mode=='qualify':qualification(proof);return
++        if args.mode=='qualify':qualification(proof,args.usage_reading);return
+@@ -166 +202 @@ def main():
+-        with scoped_usage() as usage, (common_dir(FIXTURE)/'amc-review-dispatch.lock').open('a') as transport_lock:
++        with normal_usage() as usage, (common_dir(FIXTURE)/'amc-review-dispatch.lock').open('a') as transport_lock:
+@@ -177 +213 @@ def main():
+-                selected=review_policy.receipt('claude',config['review_fallback'],usage['scoped'],budget(FIXTURE,'codex',1,config['usage']))
++                selected=review_policy.receipt('claude',config['review_fallback'],usage['admission'],budget(FIXTURE,'codex',1,config['usage']))

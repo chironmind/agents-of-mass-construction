@@ -1,0 +1,36 @@
+{
+  "verdict": "ready with edits",
+  "resolved": [
+    {
+      "finding": 13,
+      "status": "RESOLVED",
+      "evidence": "plan.md:175-178 turns off detached auto-GC and maintenance with per-command settings and no global config change, lets an inherited live lock from a custom hook block with a diagnostic instead of being taken, and adds a fixture that forces auto-GC and then checks that the lock can be acquired again."
+    },
+    {
+      "finding": 14,
+      "status": "RESOLVED",
+      "evidence": "plan.md:178-180 copies closed journals and listings to amc-archive-history/ in the shared Git directory as soon as flags are restored, so they survive removal of a linked worktree, blocks removal while a journal is open, and requires run archival to include this evidence."
+    },
+    {
+      "finding": 15,
+      "status": "RESOLVED",
+      "evidence": "plan.md:181-182 makes every probe record the resolved CLI executable and the native handshake or session metadata instead of the PATH version alone, and records surface or version mismatches separately."
+    }
+  ],
+  "findings": [
+    {
+      "severity": "MINOR",
+      "file": "docs/supporting/codex-plugin/run6-iteration/plan.md",
+      "line": 186,
+      "problem": "The refinement and item 3 (lines 126-128) cover only the case where the configured wave question is asked, but line 128 still requires a committed continue record before renewal. When no wave stop is configured, an implementation could block renewal, ask anyway (extra user work, against section 3), or write a made-up continue record that looks like an owner answer.",
+      "fix": "State that when no wave stop is configured, the controller asks nothing and renews on the existing stage/scope grant, writing a receipt that cites the config value and grant path as its basis and has no answer field, so it can never be read as an owner response."
+    },
+    {
+      "severity": "MINOR",
+      "file": "docs/supporting/codex-plugin/run6-iteration/plan.md",
+      "line": 187,
+      "problem": "Renewal conditions are checked before the question, but the answer may arrive much later, and the controller's decision commit moves HEAD past the checked checkpoint. Nothing requires a re-check after the answer, so spec, scope or brief changes, or another commit made while the question was waiting, could reach the renewed thread.",
+      "fix": "Commit the decision record under the run lock through the archive-safe wrapper, then re-run every renewal condition from lines 129-131 just before starting the thread, require that the only change since the checked checkpoint is the decision record and receipt, and return paused with a diagnostic on any other change."
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "status": "PASS: fixture correction locally verified; native attempt 2 and review pending",
+  "validated_parent": "59d88918c7240ace297a2f09086f08f7157e928c",
+  "author_validation": {
+    "path": "docs/supporting/claude-reviewer-continuity/resumption-2026-11-15/fixture-correction/validation.json",
+    "sha256": "52aaee606c68976b9b55c2d71650aec5df7e0f35ff49ef288c5c499984d61e00"
+  },
+  "author_session": "ccf6b9d7-594c-4b5b-b2ca-f79abe6f0cb6",
+  "author_model": "claude-opus-5-5",
+  "product_files": {
+    "claude/CHARTER.md": "e2d168e3d75112e355c837da9e2112f942b55086fd4df91bf03279167e4989b1",
+    "claude/scripts/amc_codex_rpc.py": "d9e0e25273a78aec41aa33ec76e1c2908bcc297896c95a8d29933734863fb644",
+    "claude/scripts/amc_codex_review.py": "0a0c1d41132c54cf26919f83d7d254134d174588f1861ed47a97f9e3fde396b4",
+    "claude/scripts/amc_host.py": "05097fd23d8ce772da5887878217c03a1e3ec22d3fdc2698777c14d6182d3045",
+    "claude/tests/test_codex_review.py": "8500aacdeb6e5926cb4ef321cc56dc8dae12777d36a4327bc07fc8ffe88f9496",
+    "claude/tests/test_usage.py": "bc466e62a7063537c8353d7242584f73076a942fbe0c6462890b9294906ed1c7",
+    "claude/tests/test_host_layer.py": "0018d680c155ce129565881f47140cfdcbe28330d6f56431fbaee87cd6707444",
+    "claude/reference/host-claude.md": "952e9d200c0a70dd00045f5cfe160c7a4986bcd1102cff4388615b90caeb964d",
+    "claude/GLOSSARY.md": "763eae998f5a777fdd63c82f348420b6e58f06d40473f2d100ad0e1439fcd9f2",
+    "claude/AGENTS.md": "ceed540613c6b41958b6b031ab9b8a0839869d475bc809145552d2b92ac2e076"
+  },
+  "tests": 485,
+  "commands": [
+    {
+      "command": "python3 -m unittest discover -s common/tests",
+      "exit_code": 0,
+      "tests": 128,
+      "result": "OK",
+      "log": "docs/supporting/codex-usage-feedback/dump/rc2-n1-fixture-correction/suite-common.log",
+      "log_sha256": "ecbaf49cccbab47588f27a27f0fda3886a43ee2b9f56ba14e6a241311f008901"
+    },
+    {
+      "command": "python3 -m unittest discover -s claude/tests",
+      "exit_code": 0,
+      "tests": 102,
+      "result": "OK",
+      "log": "docs/supporting/codex-usage-feedback/dump/rc2-n1-fixture-correction/suite-claude.log",
+      "log_sha256": "e145f1a70b8d99d39295901231fbafe5800f6d626ab756bac9575905bb696711"
+    },
+    {
+      "command": "python3 -m unittest discover -s codex/tests",
+      "exit_code": 0,
+      "tests": 255,
+      "result": "OK",
+      "note": "the runner prints 'Ran 255 tests' and 'OK' at log lines 52-54; the log's last line 'FAIL synthetic failure' is a Codex test's own stdout printed after the summary, not a test failure",
+      "log": "docs/supporting/codex-usage-feedback/dump/rc2-n1-fixture-correction/suite-codex.log",
+      "log_sha256": "931d4459e78dd4ffe88786415fba7c0d150fe333f6cf78abd83e6f7ac21b7c24"
+    }
+  ],
+  "root_checks": {
+    "all_log_hashes_match": true,
+    "red_green_logs_match": true,
+    "all_nonfixture_module_AST_unchanged": true,
+    "changed_product_files_exactly_authorized_two": true
+  },
+  "reused_plugin_validation": {
+    "path": "docs/supporting/claude-reviewer-continuity/resumption-2026-11-15/product-authoring/continuation-1/validation.json",
+    "sha256": "df2c038352233220570e1d338146666964a7dbc1b27c2a3ada33b6d4f49bcee4"
+  },
+  "reuse_reason": "No manifest, directory structure, skills, agents or documentation changed from signed 8d0fbf55; all three suites rerun on corrected source.",
+  "native_qualification": "Attempt 1 retained FAIL; attempt 2 N1-N7 required at these hashes.",
+  "remaining_code_review_allocations": {
+    "transport": 2,
+    "host": 2,
+    "docs": 1
+  }
+}

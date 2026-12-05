@@ -1,0 +1,272 @@
+{
+  "state": "validated",
+  "subject": "rf-code-lap-2",
+  "synthetic_probe": false,
+  "source_revision": "0960da1a031256a93af8eb4a4e4c9cec7bb8c29d",
+  "authority": {
+    "path": "docs/supporting/codex-usage-feedback/reviewer-fallback/implementation-question.json",
+    "sha256": "c37427b917bbedbb522d328bcec2951d5b98ad77fea592d65fcea2249a910d90"
+  },
+  "bindings": {
+    "docs/supporting/codex-usage-feedback/reviewer-fallback/native_staged.py": "c54d60639647c23ce5377335d0b96b1021598a9ce4c8baa03e320e3efd78f870",
+    "docs/supporting/codex-usage-feedback/reviewer-fallback/staged_packet.py": "0a5200ce0ae3b41831e7d0c40bba27894e69d8c60e89e2c990167e1f497fedb1",
+    "docs/supporting/codex-usage-feedback/reviewer-fallback/native_bridge.py": "4d238b9fc454e104227fc72aaf13349520e45dda64e82e250c2dd6d83196af89",
+    "docs/supporting/codex-usage-feedback/review_plan.py": "dade9f12dfc99b54e44e63504aebb137ea85252263444714de449258452467a7",
+    "codex/scripts/amc_rpc.py": "b51cbb026674c70cadb997cbf7addf19c010458ef2881982647e40c8d3c352f9"
+  },
+  "logical_visible_bytes": 586904,
+  "logical_packet_sha256": "9e8472584b0c594edc80bd89ddd50b98b96c0ab6e066da4fcd414a236af6f193",
+  "ceiling": 600000,
+  "reserves": {
+    "output": 128000,
+    "host": 64000,
+    "safety": 64000
+  },
+  "started": 1794540914.0195334,
+  "turns": [
+    {
+      "label": "evidence-1",
+      "visible_bytes": 159999,
+      "wire_sha256": "ed7c581de5c791963da3550dc1c21c9bcefd86b43aa61e67d76201ffdb0b56e0",
+      "admission": {
+        "prior_native_context_tokens": 0,
+        "next_visible_bytes": 159999,
+        "reserves": {
+          "output": 128000,
+          "host": 64000,
+          "safety": 64000
+        },
+        "demand": 415999,
+        "context_window": 475000
+      },
+      "usage_admission": "ok",
+      "turn_id": "01a1d2f9-49b2-7382-9a91-87de043350ff",
+      "usage": {
+        "total": {
+          "totalTokens": 51612,
+          "inputTokens": 51572,
+          "cachedInputTokens": 0,
+          "cacheWriteInputTokens": 0,
+          "outputTokens": 40,
+          "reasoningOutputTokens": 23
+        },
+        "last": {
+          "totalTokens": 51612,
+          "inputTokens": 51572,
+          "cachedInputTokens": 0,
+          "cacheWriteInputTokens": 0,
+          "outputTokens": 40,
+          "reasoningOutputTokens": 23
+        },
+        "modelContextWindow": 475000
+      },
+      "reply": "{\"received\":1}"
+    },
+    {
+      "label": "evidence-2",
+      "visible_bytes": 160000,
+      "wire_sha256": "3ba3685069ce0e0eaa520148f56920aec36ac8911e1e090d9b0a5345ed31b69b",
+      "admission": {
+        "prior_native_context_tokens": 51612,
+        "next_visible_bytes": 160000,
+        "reserves": {
+          "output": 128000,
+          "host": 64000,
+          "safety": 64000
+        },
+        "demand": 467612,
+        "context_window": 475000
+      },
+      "usage_admission": "ok",
+      "turn_id": "01a1d2f9-5fd5-7d92-b2dd-f9afc1a92396",
+      "usage": {
+        "total": {
+          "totalTokens": 141806,
+          "inputTokens": 141751,
+          "cachedInputTokens": 0,
+          "cacheWriteInputTokens": 0,
+          "outputTokens": 55,
+          "reasoningOutputTokens": 23
+        },
+        "last": {
+          "totalTokens": 90194,
+          "inputTokens": 90179,
+          "cachedInputTokens": 0,
+          "cacheWriteInputTokens": 0,
+          "outputTokens": 15,
+          "reasoningOutputTokens": 0
+        },
+        "modelContextWindow": 475000
+      },
+      "reply": "{\"received\":2}"
+    },
+    {
+      "label": "evidence-3",
+      "visible_bytes": 128806,
+      "wire_sha256": "22433b3501afac0aa2fae05a4f1cdacd3e5e7c21993372150b1d17ae6dc7d49a",
+      "admission": {
+        "prior_native_context_tokens": 90194,
+        "next_visible_bytes": 128806,
+        "reserves": {
+          "output": 128000,
+          "host": 64000,
+          "safety": 64000
+        },
+        "demand": 475000,
+        "context_window": 475000
+      },
+      "usage_admission": "ok",
+      "turn_id": "01a1d2f9-6e20-7223-aa22-d5631ca7a048",
+      "usage": {
+        "total": {
+          "totalTokens": 263192,
+          "inputTokens": 263122,
+          "cachedInputTokens": 0,
+          "cacheWriteInputTokens": 0,
+          "outputTokens": 70,
+          "reasoningOutputTokens": 23
+        },
+        "last": {
+          "totalTokens": 121386,
+          "inputTokens": 121371,
+          "cachedInputTokens": 0,
+          "cacheWriteInputTokens": 0,
+          "outputTokens": 15,
+          "reasoningOutputTokens": 0
+        },
+        "modelContextWindow": 475000
+      },
+      "reply": "{\"received\":3}"
+    },
+    {
+      "label": "evidence-4",
+      "visible_bytes": 97614,
+      "wire_sha256": "3c56026e4aee8cff2ef76b459cc8e3c4e9bb734010967330c5edfb8a185f2339",
+      "admission": {
+        "prior_native_context_tokens": 121386,
+        "next_visible_bytes": 97614,
+        "reserves": {
+          "output": 128000,
+          "host": 64000,
+          "safety": 64000
+        },
+        "demand": 475000,
+        "context_window": 475000
+      },
+      "usage_admission": "ok",
+      "turn_id": "01a1d2f9-7c3a-7ee1-b103-398855cd62fa",
+      "usage": {
+        "total": {
+          "totalTokens": 411215,
+          "inputTokens": 411110,
+          "cachedInputTokens": 0,
+          "cacheWriteInputTokens": 0,
+          "outputTokens": 105,
+          "reasoningOutputTokens": 41
+        },
+        "last": {
+          "totalTokens": 148023,
+          "inputTokens": 147988,
+          "cachedInputTokens": 0,
+          "cacheWriteInputTokens": 0,
+          "outputTokens": 35,
+          "reasoningOutputTokens": 18
+        },
+        "modelContextWindow": 475000
+      },
+      "reply": "{\"received\":4}"
+    },
+    {
+      "label": "evidence-5",
+      "visible_bytes": 42391,
+      "wire_sha256": "ff5fe1c89b9f6b5170350f889c38c7e6599b819e1bf5e783e128f0a213b483a2",
+      "admission": {
+        "prior_native_context_tokens": 148023,
+        "next_visible_bytes": 42391,
+        "reserves": {
+          "output": 128000,
+          "host": 64000,
+          "safety": 64000
+        },
+        "demand": 446414,
+        "context_window": 475000
+      },
+      "usage_admission": "ok",
+      "turn_id": "01a1d2f9-8a52-7fa3-8942-30044482a832",
+      "usage": {
+        "total": {
+          "totalTokens": 569845,
+          "inputTokens": 569725,
+          "cachedInputTokens": 0,
+          "cacheWriteInputTokens": 0,
+          "outputTokens": 120,
+          "reasoningOutputTokens": 41
+        },
+        "last": {
+          "totalTokens": 158630,
+          "inputTokens": 158615,
+          "cachedInputTokens": 0,
+          "cacheWriteInputTokens": 0,
+          "outputTokens": 15,
+          "reasoningOutputTokens": 0
+        },
+        "modelContextWindow": 475000
+      },
+      "reply": "{\"received\":5}"
+    },
+    {
+      "label": "final-review",
+      "visible_bytes": 2119,
+      "wire_sha256": "69f2768ff259a6aa06472f7c9895ee886d6affd153ae497b2209f2db798822ff",
+      "admission": {
+        "prior_native_context_tokens": 158630,
+        "next_visible_bytes": 2119,
+        "reserves": {
+          "output": 128000,
+          "host": 64000,
+          "safety": 64000
+        },
+        "demand": 416749,
+        "context_window": 475000
+      },
+      "usage_admission": "ok",
+      "turn_id": "01a1d2f9-9cf4-7552-b221-c7a6e399f7c6",
+      "usage": {
+        "total": {
+          "totalTokens": 741931,
+          "inputTokens": 728615,
+          "cachedInputTokens": 0,
+          "cacheWriteInputTokens": 0,
+          "outputTokens": 13316,
+          "reasoningOutputTokens": 12689
+        },
+        "last": {
+          "totalTokens": 172086,
+          "inputTokens": 158890,
+          "cachedInputTokens": 0,
+          "cacheWriteInputTokens": 0,
+          "outputTokens": 13196,
+          "reasoningOutputTokens": 12648
+        },
+        "modelContextWindow": 475000
+      },
+      "reply": "{\n  \"verdict\": \"not ready\",\n  \"resolved\": [\n    {\n      \"finding\": 1,\n      \"status\": \"NOT RESOLVED\",\n      \"evidence\": \"codex/scripts/amc_review.py:187 still makes submission verification conditional on selection, so removing that key from new Claude metadata lets an altered reply pass through the legacy path.\"\n    },\n    {\n      \"finding\": 2,\n      \"status\": \"NOT RESOLVED\",\n      \"evidence\": \"codex/scripts/amc_review.py:232 skips subject binding when review_scope is absent, while line 454 permits unscoped routed results, leaving such pairs copyable between subject ledgers.\"\n    },\n    {\n      \"finding\": 3,\n      \"status\": \"RESOLVED\",\n      \"evidence\": \"common/scripts/amc_check.py:625 reads findings from immutable_review_text, whose checks at line 563 reject appendices that redefine reviewer-owned sections.\"\n    },\n    {\n      \"finding\": 4,\n      \"status\": \"RESOLVED\",\n      \"evidence\": \"common/scripts/amc_check.py:570 validates sequential subject-specific extra-lap receipts, and codex/scripts/amc_review.py:465 applies them without resetting completed laps.\"\n    },\n    {\n      \"finding\": 5,\n      \"status\": \"RESOLVED\",\n      \"evidence\": \"codex/scripts/amc_review_codex.py:201 retains account-read failures as unverified evidence and applies the existing budget policy before dispatch.\"\n    },\n    {\n      \"finding\": 6,\n      \"status\": \"RESOLVED\",\n      \"evidence\": \"codex/scripts/amc_review_codex.py:251 persists qualification links and pending scope before execution, and codex/scripts/amc_review.py:480 checks scoped attempts for live processes.\"\n    },\n    {\n      \"finding\": 7,\n      \"status\": \"RESOLVED\",\n      \"evidence\": \"codex/scripts/amc_review.py:494 includes design_writer among forbidden reviewer roles.\"\n    }\n  ],\n  \"findings\": [\n    {\n      \"severity\": \"BLOCKING\",\n      \"file\": \"codex/scripts/amc_review.py\",\n      \"line\": 159,\n      \"problem\": \"The documented recording command supplies the original instruction file as --prompt, but this comparison requires the assembled packet's hash. main saves that packet separately at line 617, so the normal helper-to-record workflow rejects successful routed reviews.\",\n      \"fix\": \"Compare --prompt against instructions_sha256 and verify the retained assembled packet separately against packet_sha256.\"\n    }\n  ]\n}"
+    }
+  ],
+  "observed_tool_items": [],
+  "native_cli": "amc/0.167.2",
+  "effective_controls_verified": true,
+  "usage_admission": "ok",
+  "session_id": "01a1d2f9-47ce-7953-8b38-ccd55621c4ab",
+  "model": "gpt-6.1-sol",
+  "effort": "xhigh",
+  "fresh_thread": true,
+  "sandbox": {
+    "type": "readOnly",
+    "networkAccess": false
+  },
+  "mcp_tools_empty": true,
+  "aggregate_visible_bytes": 590929,
+  "verdict": "not ready",
+  "finished": 1794541308.4022055
+}

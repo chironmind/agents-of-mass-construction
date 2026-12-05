@@ -1,0 +1,79 @@
+{
+  "codex_cli_version": "0.167.2",
+  "claude_cli_version": "2.1.322",
+  "sites_skill_version": "1.1.6",
+  "sites_skill_sha256": "e203320d1810d204b82f770288e08f232c3c87de416b234c11ad1694aaedb554",
+  "app_server_schema_command": "codex app-server generate-json-schema --experimental --out <private schema dir>",
+  "app_server_response": "answers is a map from question ID to {answers: string[]}; no option ID or authenticated selection source",
+  "app_server_option": "{label:string,description:string}; no separate option ID",
+  "owning_chat": {
+    "tool": "functions.request_user_input_async",
+    "contract_source": "Tool declaration in owning conversation; field transcription, not an SDK JSON-schema export",
+    "question_fields": {
+      "title": "string",
+      "options": "optional string[]"
+    },
+    "reply_delivery": "Observed ordinary asynchronous user message and send_user_message_question_reply wrapper; availability is response-specific",
+    "call": {
+      "questions": [
+        {
+          "title": "For AMC\u2019s question-control check, please select either sample answer. This only tests the selectable-answer UI and makes no project decision.",
+          "options": [
+            "Blue sample",
+            "Green sample"
+          ]
+        }
+      ]
+    },
+    "immediate_result": {
+      "accepted": true
+    },
+    "actual_user_answer": null,
+    "state": "Closed unanswered after the investigation; no authority inferred",
+    "answer_correlation": "Always keep exactly one outstanding owning-chat question, regardless of expected reply shape. P1 must save any available tool-call/item reference when asking and match any supplied reply reference to that saved ask. An unmatched or unbound supplied reference is no decision; preserve the response and use a supported single-question fallback. This manual P0 ask did not persist an ask-side tool-call reference, so the later host-asserted reference is consistent with the single outstanding question, not independently verified correlation.",
+    "usage_answer_observation": {
+      "raw": "Yes, extend the allowance",
+      "equals_displayed_option_label": false,
+      "displayed_labels": [
+        "Use remaining allowance for P0",
+        "Wait until 14 November, 07:00 UTC"
+      ],
+      "question_id_returned": false,
+      "option_id_returned": false,
+      "limit": "Colour and usage questions overlapped in this manual P0 investigation; interpretation followed explicit conversational context, not a demonstrated correlated UI protocol."
+    },
+    "p1_reply_observation": {
+      "source": "p1-entry-decision.md",
+      "wrapper": "send_user_message_question_reply",
+      "question_reference_field": "questionItemId",
+      "reference": "[\"request_user_input_async\",\"call_a98c362b6a484e8d9f9155c6867f7a62\",0]",
+      "question_echo": "truncated; not a correlation key",
+      "answer": "Accept bounded P1 review basis",
+      "equals_displayed_option_label": true,
+      "option_id_returned": false,
+      "selection_provenance": "label-match, not authenticated option ID or physical UI click proof",
+      "correlation_limit": "No ask-side tool-call reference was retained. The reply is host-asserted and consistent with the single outstanding P1 question; not proof of independent ask/reply reference matching."
+    }
+  },
+  "official_sources": [
+    "https://learn.chatgpt.com/docs/app-server#mcp-tool-call-approvals-apps",
+    "https://code.claude.com/docs/en/commands",
+    "https://platform.claude.com/docs/en/build-with-claude/token-counting"
+  ],
+  "counter_conclusion": "CLI help and official commands expose no arbitrary pre-dispatch input counter on this route; API endpoint is a separate capability and was not called",
+  "sites_qualification": "Owning-conversation advertised contracts inspected; no hosting calls or exports performed; live owner-private trial remains pending",
+  "subsequent_evidence": {
+    "native_backend": "native-question.json; one actual request with a synthetic label response",
+    "owning_chat_usage_answer": "Yes, extend the allowance",
+    "answer_provenance": "plain-text user message; no option ID or UI click proof",
+    "synthetic_colour_answer": null
+  },
+  "native_backend_limits": {
+    "cli": "0.167.2",
+    "schema": "EXPERIMENTAL",
+    "collaboration_mode_proved": "plan only",
+    "isOther": true,
+    "wire": "string array; free text indistinguishable from selected label",
+    "required_handling": "Zero or multiple answers cannot select a single authorizing option; preserve raw response and request one unambiguous answer."
+  }
+}

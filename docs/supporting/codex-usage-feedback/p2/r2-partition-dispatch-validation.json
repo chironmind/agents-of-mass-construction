@@ -1,0 +1,24 @@
+{
+  "result": "PASS",
+  "checks": [
+    "Actual conditional approval and unchanged original proposal hashes accepted",
+    "Refuses invalid authority status",
+    "Refuses invalid authority R0_authorized_laps",
+    "Refuses invalid authority additional_R2_laps",
+    "Refuses invalid authority normal_usage_only",
+    "Refuses invalid authority question_sha256",
+    "Nine prior laps intact; lap 10 admitted and skipped lap refused",
+    "Qualified native engine and normal usage bindings unchanged",
+    "Exact serialization deterministic within 600000-byte qualified ceiling",
+    "Oversized complete packet refused before dispatch"
+  ],
+  "driver_sha256": "ed081b91e7cb02108ebe47a3aa5867917bedd0fc6309bcce82dc3152bc4e817f",
+  "authority_sha256": "4e4d1f11e1cb84494ea478a99f316a35cae06a99e9b9aea12aa6b38a26a86f2a",
+  "product_changes": false,
+  "usage_refresh_repair": {
+    "failed_attempt": "docs/supporting/codex-usage-feedback/dump/reviewer-fallback/claude-usage-refresh-1794564093081584647",
+    "diagnostic": "Native inactive session reports 0% with no reset; old parser rejected the output before recording any window.",
+    "repair": "Retain the short window as unknown; record the actual weekly reading without inventing a reset. Weekly stop is sufficient for the already-reviewed selector.",
+    "product_changes": false
+  }
+}

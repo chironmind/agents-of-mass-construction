@@ -1,0 +1,82 @@
+{
+  "state": "complete",
+  "role": "writer",
+  "purpose": "Only two pre-review author corrections A1/A2; no product code or review",
+  "session_id": "d0561473-2485-4bfb-95ff-0dcfec93a8fa",
+  "requested_model": "claude-opus-5-5",
+  "requested_effort": "xhigh",
+  "permission_mode_requested": "plan",
+  "command": [
+    "claude",
+    "-p",
+    "--resume",
+    "d0561473-2485-4bfb-95ff-0dcfec93a8fa",
+    "--model",
+    "claude-opus-5-5",
+    "--effort",
+    "xhigh",
+    "--safe-mode",
+    "--restricted",
+    "--tools",
+    "",
+    "--permission-mode",
+    "plan",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--json-schema",
+    "{\n  \"type\": \"object\",\n  \"additionalProperties\": false,\n  \"required\": [\n    \"edits\",\n    \"summary\"\n  ],\n  \"properties\": {\n    \"edits\": {\n      \"type\": \"array\",\n      \"items\": {\n        \"type\": \"object\",\n        \"additionalProperties\": false,\n        \"required\": [\n          \"file\",\n          \"old\",\n          \"new\"\n        ],\n        \"properties\": {\n          \"file\": {\n            \"type\": \"string\",\n            \"enum\": [\n              \"candidate-validated-review.md\",\n              \"proposal.md\"\n            ]\n          },\n          \"old\": {\n            \"type\": \"string\"\n          },\n          \"new\": {\n            \"type\": \"string\"\n          }\n        }\n      }\n    },\n    \"summary\": {\n      \"type\": \"string\"\n    }\n  }\n}\n"
+  ],
+  "source_revision": "e554b13c8a0d8b09896dc5151d634448ceaf6e1d",
+  "base_sha256": "650e96548900be819c9b58cf21b2a5ded71ada5075bd9812512ae72adba726ac",
+  "first_author_metadata_sha256": "c53fa98d4decc04706c375d2672ae32acc7712c7eb1a1c30a5b131c71eda5b4b",
+  "prompt_sha256": "ac6f02a2352711b08881aa24f3530741374859b4b48b585436fdf04e5000fa43",
+  "private_evidence": "docs/supporting/codex-usage-feedback/dump/rc2-implementation/astra-correction-bd55ac9b6abf424e8168f8f2eb2cc05d",
+  "started_at": 1794694298.271225,
+  "permission_mode_observed": "plan",
+  "native_result_id": "d360650e-417d-41dc-9be8-9f37aab29f3c",
+  "native_cli": "2.1.325",
+  "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 519924,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 1647,
+    "output_tokens_details": {
+      "thinking_tokens": 801
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 519924,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 4,
+        "output_tokens": 1647,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 519924,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 519924
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "native_output_sha256": "30efbb597a869fc277e516517b535f7ab6f89def4b30da54b6a9f36c3ee28ade",
+  "strict_candidate_sha256": "f37db3247d01ace0ceed4d12a65b58e06b8e1cc76b083c84302886bc3b736c39",
+  "optional_candidate_sha256": "ef47e18202f5cfeeb0f6fdf25ca3b979cd5afcb48aa9819d772c411090ca4f0d",
+  "proposal_sha256": "14a62fca908e69d040faf0e610855d941f8e74c09c93f7ffa0bad4ae28824256",
+  "applied_edits": 3,
+  "finished_at": 1794694322.6218567
+}

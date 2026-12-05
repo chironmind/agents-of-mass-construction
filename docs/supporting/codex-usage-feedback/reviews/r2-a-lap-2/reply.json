@@ -1,0 +1,80 @@
+{
+  "verdict": "not ready",
+  "resolved": [
+    {
+      "finding": 1,
+      "status": "RESOLVED",
+      "evidence": "common/scripts/amc_check.py:930 matches complete adjacent question/answer fields through the fence boundary, with conditional-answer rejection covered at common/tests/test_amc_check.py:879."
+    },
+    {
+      "finding": 2,
+      "status": "RESOLVED",
+      "evidence": "common/scripts/amc_check.py:952 compares declaration paths against committed history, and common/tests/test_amc_check.py:896 covers both working-tree and committed deletion."
+    },
+    {
+      "finding": 3,
+      "status": "RESOLVED",
+      "evidence": "common/scripts/amc_check.py:783 now applies canonical path validation to split records, with incorrect filenames rejected at common/tests/test_amc_check.py:904."
+    },
+    {
+      "finding": 4,
+      "status": "RESOLVED",
+      "evidence": "common/scripts/amc_check.py:1110 uses permitted Git log operations for ancestry, and common/tests/test_amc_check.py:968 exercises the actual Codex archive-exclusion hook."
+    },
+    {
+      "finding": 5,
+      "status": "RESOLVED",
+      "evidence": "common/scripts/amc_check.py:1037 derives type-specific commands enforced at line 1117, with omitted document checks and change diff checks rejected at common/tests/test_amc_check.py:921 and :932."
+    },
+    {
+      "finding": 6,
+      "status": "RESOLVED",
+      "evidence": "common/scripts/amc_check.py:1115 rejects arbitrary manifest subsets and line 1120 verifies current/fix bytes, with README substitution and deletion cases covered at common/tests/test_amc_check.py:921 and :932."
+    },
+    {
+      "finding": 7,
+      "status": "RESOLVED",
+      "evidence": "common/scripts/amc_check.py:987 validates parent-scoped decisions and line 1158 reuses them through ownership, with unchanged original provenance demonstrated at common/tests/test_amc_check.py:947."
+    },
+    {
+      "finding": 8,
+      "status": "RESOLVED",
+      "evidence": "common/scripts/amc_check.py:1140 represents checker-only fixes as bound revisions, with follow-up and exhausted disclosure after ready replies covered at common/tests/test_amc_check.py:955."
+    },
+    {
+      "finding": 9,
+      "status": "RESOLVED",
+      "evidence": "common/scripts/amc_check.py:1175 retains fix commits and checks while follow-up is due, including the budget-extension assertions at common/tests/test_amc_check.py:839."
+    }
+  ],
+  "findings": [
+    {
+      "severity": "BLOCKING",
+      "file": "common/scripts/amc_check.py",
+      "line": 1192,
+      "problem": "Child accounting trusts only currently existing lap files, without checking committed child history. Deleting a completed child lap restores consumed quota; deleting a later not-ready lap can also expose an earlier ready verdict and pass the aggregate gate.",
+      "fix": "Validate child ledgers against committed history, preserving completed lap identities and reviewer-owned content while permitting authorized appendices, and cover committed and uncommitted lap deletion."
+    },
+    {
+      "severity": "BLOCKING",
+      "file": "common/scripts/amc_check.py",
+      "line": 1046,
+      "problem": "Missing or malformed spec frontmatter becomes an empty object, and missing required change checks become an empty list. A canonical change with a valid brief but no usable authoritative spec can therefore settle using only its test and diff commands, silently accepting unknown project checks.",
+      "fix": "Require valid authoritative spec fields and nonempty change checks, distinguishing an omitted optional doc_checks list from missing or malformed authority, and add rejection tests."
+    },
+    {
+      "severity": "BLOCKING",
+      "file": "common/scripts/amc_check.py",
+      "line": 1066,
+      "problem": "Canonical document scope omits companion documents: spec excludes docs/GLOSSARY.md despite stage-common.md:545 assigning it to that subject, and plan excludes the proposal reviewed with it at stage-common.md:564. Those files can change after checking while the manifest still matches and an exhausted gate completes.",
+      "fix": "Include every document belonging to the original canonical parent, including applicable glossary and proposal files across original/current/fix sources, and test stale edits to those companions."
+    },
+    {
+      "severity": "BLOCKING",
+      "file": "common/scripts/amc_check.py",
+      "line": 1149,
+      "problem": "Checker revisions can be covered only by a lap carrying reviewed_head or reviewed, whereas the supplied document/brief-set workflow leaves revisions null and supplies --reviewed only for changes. A covering document follow-up therefore remains due and eventually receives a false not-re-reviewed disclosure; the fixture masks this by injecting revisions.head at test_amc_check.py:743.",
+      "fix": "Persist a verifiable source binding for every review type and use it to establish checker-revision coverage, with a regression using normal document metadata."
+    }
+  ]
+}

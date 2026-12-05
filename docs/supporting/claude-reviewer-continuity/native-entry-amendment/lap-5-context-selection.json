@@ -1,0 +1,29 @@
+{
+  "basis": "RULE-12 findings/fix-only final lap and approved parent focused-packet rule; no subject split or cap change",
+  "unchanged_source": "docs/supporting/claude-reviewer-continuity/probes/observe_app_server.py",
+  "source_sha256": "b504d8598dfe491d56ff320fb0d50ac8ad2d219d758681c5b3d243beaf1250b4",
+  "last_supplied_in_full": "reviews/rc2-plan-lap-4/prompt.md",
+  "replacement": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/lap-5-observer-context.md",
+  "replacement_sha256": "0936345d3d3f37165c10cfc37af1c788a378dd81af025821f885ed3376d5349e",
+  "exact_line_ranges": [
+    [
+      29,
+      59
+    ],
+    [
+      478,
+      549
+    ],
+    [
+      585,
+      604
+    ]
+  ],
+  "retained_relevance": [
+    "Existing control declarations and synthetic role text",
+    "Model/config/feature observations and exact thread/start parameters",
+    "Exact turn/start parameters and bound per-turn counter selection"
+  ],
+  "excluded_context": "Unchanged CLI/fixture/process/rollout/report-formatting implementation from completed O1; none is changed or owns an L4 finding. Full actual rollout facts and protocol schemas remain in the signed observation. Relevant production/native RPC interfaces and all changed code/tests remain full.",
+  "required_evidence_preserved": "Complete signed rc2-protocol-observation.json, all its schemas and470-file hash map, complete candidate/proposal/fix diff, all6 findings, authority, current author proof, full actual review driver and native dependencies/tests. The proposed future code-packet map projection is not used."
+}

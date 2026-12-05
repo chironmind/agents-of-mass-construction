@@ -1,0 +1,151 @@
+{
+  "candidate": "17ccc3aab2843079b5e21b30562746b77a804284",
+  "inputs": [
+    {
+      "path": "claude/scripts/amc_codex_review.py",
+      "revision": "17ccc3aab2843079b5e21b30562746b77a804284",
+      "sha256": "21c7f43d2f970ca815d6b9f03fab838d9b0e66577192f12532e4fb810046e4db",
+      "bytes": 77775
+    },
+    {
+      "path": "claude/scripts/amc_host.py",
+      "revision": "17ccc3aab2843079b5e21b30562746b77a804284",
+      "sha256": "090d05387cd19e4129a5d0381a86632f1b372e65f2fdb30207f36331e5578b9c",
+      "bytes": 39848
+    },
+    {
+      "path": "claude/tests/test_codex_review.py",
+      "revision": "17ccc3aab2843079b5e21b30562746b77a804284",
+      "sha256": "74ed04308f0560b5c36aba70c50a95a7aefa44d682e6893092dba141d3b0406a",
+      "bytes": 87913
+    },
+    {
+      "path": "claude/tests/test_takeover.py",
+      "revision": "17ccc3aab2843079b5e21b30562746b77a804284",
+      "sha256": "632a7aab7f1cf458f9aaf4e2059d2508f8dbe559b5c425b0835851a7f57337e2",
+      "bytes": 18283
+    },
+    {
+      "path": "codex/scripts/amc_core.py",
+      "revision": "17ccc3aab2843079b5e21b30562746b77a804284",
+      "sha256": "5fb8a2765204feea59fcb863a461a617b56b0d052febcccfeb12966f1b7113c0",
+      "bytes": 789
+    },
+    {
+      "path": "codex/scripts/amc_host.py",
+      "revision": "17ccc3aab2843079b5e21b30562746b77a804284",
+      "sha256": "cd9559c4e4714a9ceee237f0c9927b526508e4e8f48af5ef050d97d1eb573321",
+      "bytes": 8859
+    },
+    {
+      "path": "codex/scripts/amc_manage.py",
+      "revision": "17ccc3aab2843079b5e21b30562746b77a804284",
+      "sha256": "9c3446cff1a1526bff3ab1848194e491e98e48cbc9f999d10ea42123a4c61d85",
+      "bytes": 30487
+    },
+    {
+      "path": "codex/scripts/amc_paths.py",
+      "revision": "17ccc3aab2843079b5e21b30562746b77a804284",
+      "sha256": "27acd1676da0d9a96229f59d15a7810ca181883bcc0e9a32e4a0e9d6c96362bc",
+      "bytes": 613
+    },
+    {
+      "path": "codex/scripts/amc_pbbm.py",
+      "revision": "17ccc3aab2843079b5e21b30562746b77a804284",
+      "sha256": "35792c0876242e9d5d06d72d768a80205c7b9c9319a5723465297b53f9f0a412",
+      "bytes": 12225
+    },
+    {
+      "path": "codex/scripts/amc_questions.py",
+      "revision": "17ccc3aab2843079b5e21b30562746b77a804284",
+      "sha256": "e4b10ef2dde181a51825bb7f1f209eb7489db76bdcccb12042202ccd617715a1",
+      "bytes": 12768
+    },
+    {
+      "path": "codex/scripts/amc_review.py",
+      "revision": "17ccc3aab2843079b5e21b30562746b77a804284",
+      "sha256": "61c1e05d602ebe0754f96347e2c10569ed34eae0d7d624f054fea8c40fbf9b8d",
+      "bytes": 56819
+    },
+    {
+      "path": "codex/scripts/amc_review_session.py",
+      "revision": "17ccc3aab2843079b5e21b30562746b77a804284",
+      "sha256": "6ab44a2def4b664659d700e823ca5148ba6418258cad9466fed36ff206949aae",
+      "bytes": 45166
+    },
+    {
+      "path": "codex/scripts/amc_run.py",
+      "revision": "17ccc3aab2843079b5e21b30562746b77a804284",
+      "sha256": "4eb0914b3cdb0ed000740b1db820d8bb6b80220fe635275dcfedc0d27b57140f",
+      "bytes": 59801
+    },
+    {
+      "path": "codex/scripts/amc_state.py",
+      "revision": "17ccc3aab2843079b5e21b30562746b77a804284",
+      "sha256": "6cafbddf24b16c5cceaff0b93262cdca18a409354bd2ba12980d5a1b665e86ec",
+      "bytes": 12202
+    },
+    {
+      "path": "codex/tests/test_deliverables.py",
+      "revision": "17ccc3aab2843079b5e21b30562746b77a804284",
+      "sha256": "7d5064a96ed42451cd2b555f6227a3379b07bedd1aeb43b269a0e94e2610fdaa",
+      "bytes": 16442
+    },
+    {
+      "path": "codex/tests/test_review_sessions.py",
+      "revision": "17ccc3aab2843079b5e21b30562746b77a804284",
+      "sha256": "efac125e177c0d499f8c937e56ff3c304dfddd77d2297691956fc9c7877f8913",
+      "bytes": 36903
+    },
+    {
+      "path": "codex/tests/test_runtime.py",
+      "revision": "17ccc3aab2843079b5e21b30562746b77a804284",
+      "sha256": "fea603ce036b1548fdcde1a747335aaa9349aadfdcfe4e4d1bf6d96590610d7c",
+      "bytes": 30269
+    },
+    {
+      "path": "codex/tests/test_shared_runtime.py",
+      "revision": "17ccc3aab2843079b5e21b30562746b77a804284",
+      "sha256": "24421464f44708cb6df63ae8d8640e7545bc4d7e16dce3c3199ee50bee3fde68",
+      "bytes": 12930
+    },
+    {
+      "path": "common/scripts/amc_check.py",
+      "revision": "17ccc3aab2843079b5e21b30562746b77a804284",
+      "sha256": "4c237ccb81546618408277e1826709f7069852f2419c9fd43f91c4aaccb34aa2",
+      "bytes": 111786
+    },
+    {
+      "path": "common/scripts/amc_context.py",
+      "revision": "17ccc3aab2843079b5e21b30562746b77a804284",
+      "sha256": "1f25f0db0966e4004f3d90d8fa7546dad610fef0bb1cc6994e89386f54b5fcc3",
+      "bytes": 28515
+    },
+    {
+      "path": "common/scripts/amc_readiness.py",
+      "revision": "17ccc3aab2843079b5e21b30562746b77a804284",
+      "sha256": "b2d1a00c963a8edde42825b979e62a80831779a8ec50a243a0f0e47d0d5146f1",
+      "bytes": 17131
+    },
+    {
+      "path": "common/tests/fixture_host/scripts/amc_host.py",
+      "revision": "17ccc3aab2843079b5e21b30562746b77a804284",
+      "sha256": "6259f82e1d28c5810a1dc344de0adb6857b2f6ac652f867d834979a43904e6d7",
+      "bytes": 284
+    },
+    {
+      "path": "common/tests/test_amc_check.py",
+      "revision": "17ccc3aab2843079b5e21b30562746b77a804284",
+      "sha256": "79e3deb5921672d33368cedb0ad23c510abfbbe1e704ac31de464aa910ec60ce",
+      "bytes": 83705
+    },
+    {
+      "path": "common/tests/test_deliverables.py",
+      "revision": "17ccc3aab2843079b5e21b30562746b77a804284",
+      "sha256": "62f9f0b4f00fe2da3406be48fdd679fca7cacdeface6d49e86d7d588e7e3745f",
+      "bytes": 17560
+    }
+  ],
+  "source_reads": "git show exact committed candidate; no product imports or tests executed",
+  "package_sha256": "4af0f94f1180f2f2213a391305835bc55dc81ea5c873c9ed3cecc2f257c67e3a"
+}

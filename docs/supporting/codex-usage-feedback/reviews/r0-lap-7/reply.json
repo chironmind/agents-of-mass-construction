@@ -1,0 +1,46 @@
+{
+  "verdict": "not ready",
+  "resolved": [
+    {
+      "finding": 1,
+      "status": "RESOLVED",
+      "evidence": "sizing-projections.json:20-56 replaces the 7,000-byte guess with measured rows (amendment, extra-review record, lap-6 reply, dispositions, usage result and a 3,981-byte proxy, 20,631 section bytes reconciling 358,197 to 378,951), and :234-256 counts 13,000 bytes in full files, complete patch and fix diff for a 442,951-byte lap 2; the remaining headroom shortfall is raised as a new finding."
+    },
+    {
+      "finding": 2,
+      "status": "RESOLVED",
+      "evidence": "review_plan.py:22-44 is the single assembler, called at :91 ahead of both the measure-only return (:94-107) and dispatch; dispatch-preflight.json:6-13,154-160 pins revision fbfeffdd and the driver hash, and its 1,055+76+355,520+48+1+1,497 breakdown sums exactly to 358,197."
+    },
+    {
+      "finding": 3,
+      "status": "RESOLVED",
+      "evidence": "sizing-amendment.md:55-58 cites the 389,765-byte R0 lap-2 success with 155,885 input and 53,534 output tokens, matching compatibility-failure.json:201-210; it states the correct 60,235-byte margin and keeps the no-proof/no-qualification limits at :58-62."
+    },
+    {
+      "finding": 4,
+      "status": "RESOLVED",
+      "evidence": "sizing-amendment.md:72-78 says ceiling approval does not clear usage admission and states the fresh 93% weekly stop until 2026-11-14 07:00 UTC (matching r1-usage-after-sizing-review.json:4,12-16) and the warn-and-continue limit; sizing-repair-question.md:10 gave the owner the same stop."
+    },
+    {
+      "finding": 5,
+      "status": "RESOLVED",
+      "evidence": "sizing-amendment.md:66-70 requires binding and disclosure; sizing-repair-question.md:10,33-38 discloses that the fixes were not re-reviewed, binds amendment 0c4a4977\u2026 and fix diff 61870489\u2026 at 5070797d (matching sizing-repair-validation.json:16-17), and records the owner's choice of one further lap."
+    }
+  ],
+  "findings": [
+    {
+      "severity": "BLOCKING",
+      "file": "docs/supporting/codex-usage-feedback/p1/sizing-projections.json",
+      "line": 254,
+      "problem": "The lap-2 projection leaves 7,049 bytes and has no reserve for the further lap the amendment offered (sizing-amendment.md:66-67). By the precedent of carrying extra-review-question.md and the lap-6 reply/dispositions, R1 would also carry sizing-repair-question.md (roughly 4.5 KB numbered, already larger than the 3,981-byte 'conservative' proxy), this lap-7 reply and any lap-7 dispositions, which together likely exceed 7,049 bytes, so 450,000 is again foreseeably exceeded at R1 lap 2 after R0's authorized laps are spent.",
+      "fix": "Before the ceiling decision, record which R0 sizing records R1 must carry and reproject with the actual sizing-repair-question.md, lap-7 reply and dispositions, using a decision proxy no smaller than sizing-repair-question.md; then either show non-negative lap-2 headroom that includes an explicit reserve for later authority records or propose a correspondingly larger ceiling."
+    },
+    {
+      "severity": "MINOR",
+      "file": "docs/supporting/codex-usage-feedback/p1/measure_sizing_repair.py",
+      "line": 45,
+      "problem": "lap3_plus_next_lap_bound adds only one 13,000-byte full-file growth allowance to the lap-1 packet, omitting lap 2's and each later lap's growth, so it understates lap 3 by 13,000 bytes and lap 5 by 39,000. Headroom stays positive (about 62,246 and 36,246 bytes), but the 75,246-byte figure is not a bound for any lap after lap 2.",
+      "fix": "Report each of laps 3-5 as lap-1 bytes minus 55,197, plus (N-1)x13,000 full-file growth, 13,000 fix diff and 25,000 findings/dispositions, together with the authority reserve required by the blocking finding."
+    }
+  ]
+}

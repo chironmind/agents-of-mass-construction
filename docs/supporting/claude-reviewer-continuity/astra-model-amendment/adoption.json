@@ -1,0 +1,28 @@
+{
+  "status": "approved-for-gated-execution",
+  "plan_path": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/lap-7/candidate.md",
+  "plan_sha256": "b6ee785a30eded42e19deea71cc4096d6a8a89ddc37e005c05e70a71cebb737d",
+  "review_gate_path": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/plan-review-validation.json",
+  "review_gate_sha256": "1b1554d06e6df8438ea343a70ff22571b416cd80f92302ec78a6d51b4bc5e55e",
+  "owner_answer_verbatim": "Let's double the allowance and keep going. Also the allowance should be reset every time we make an actual amendment to the plan as we're reviewing something fresh.",
+  "owner_decision_path": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/allowance-decision.md",
+  "owner_decision_sha256": "31692f3feae64d2d62b4fb7452dd4df8da9025dd99fd29d231fb5c08fe627550",
+  "basis": "The owner approved continuing the selected Astra route through a ten-lap amendment cycle. L6-1 is a routine correction enforcing the same already-approved complete-history acceptance guarantee, not a new scope, tradeoff, model or limit. The later keep-going direction permits completing that correction and proceeding once independently ready. This is the orchestrator's application of existing authority, not a new owner answer or a claim that the owner named this digest.",
+  "prior_condition": "The earlier proposed one-lap/unchanged-only continuation was superseded by the owner's later ten-lap keep-going instruction. No blanket approval of future substantive amendments is inferred.",
+  "allowed_next_step": "Fresh Claude implementation session, step1b O2 only initially; then step2 sizing/forecast if O2 passes. Product implementation only after all plan gates pass.",
+  "unchanged_limits": {
+    "packet_bytes": 600000,
+    "usage": "normal",
+    "RC2_code_laps": 5,
+    "RC3": "separate existing budgets"
+  },
+  "scope_exclusions": [
+    "new substantive design or weakened guarantee",
+    "failed gates or open findings",
+    "quota changes",
+    "installation",
+    "push",
+    "merge",
+    "publication"
+  ]
+}

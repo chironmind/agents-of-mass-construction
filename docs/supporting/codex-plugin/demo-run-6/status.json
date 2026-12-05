@@ -1,0 +1,290 @@
+{
+  "scope": {
+    "excluded_paths": [
+      "archive/"
+    ]
+  },
+  "project": "project-t",
+  "generated_at": "2026-11-06T05:17:04+00:00",
+  "activity": "",
+  "branch": "main",
+  "intake": {
+    "started": true,
+    "questions": 9,
+    "committed": true,
+    "status": "done"
+  },
+  "spec": {
+    "status": "approved",
+    "summary": "project-t builds a personal local website with a manually refreshed shortlist of recent AI software development updates."
+  },
+  "risks": {
+    "high": 0,
+    "medium": 2,
+    "low": 1
+  },
+  "reviews": {
+    "spec": {
+      "laps": 2,
+      "verdict": "ready with edits"
+    }
+  },
+  "phases": [
+    {
+      "n": 1,
+      "name": "complete-app",
+      "complete": true,
+      "branch": true,
+      "plan": {
+        "status": "approved",
+        "summary": "Phase 1 delivers the complete local manual-refresh project-t, evidenced sources, deterministic selection, persistence and browser reader."
+      },
+      "risks": {
+        "high": 0,
+        "medium": 2,
+        "low": 2
+      },
+      "closeout": true,
+      "reviews": {
+        "phase-1/briefs": {
+          "laps": 3,
+          "verdict": "ready with edits"
+        },
+        "phase-1/plan": {
+          "laps": 2,
+          "verdict": "ready with edits"
+        }
+      },
+      "waves": [
+        {
+          "wave": 1,
+          "briefs": [
+            {
+              "slug": "contracts-and-time-windows",
+              "title": "contracts-and-time-windows",
+              "status": "merged",
+              "model": "gpt-6.1-sol",
+              "effort": "high",
+              "laps": 2,
+              "verdict": "ready",
+              "run": "merged"
+            }
+          ]
+        },
+        {
+          "wave": 2,
+          "briefs": [
+            {
+              "slug": "atomic-latest-state",
+              "title": "atomic-latest-state",
+              "status": "merged",
+              "model": "gpt-6.1-sol",
+              "effort": "high",
+              "laps": 1,
+              "verdict": "ready with edits",
+              "run": "merged"
+            },
+            {
+              "slug": "source-selection-and-evidence",
+              "title": "source-selection-and-evidence",
+              "status": "merged",
+              "model": "gpt-6.1-sol",
+              "effort": "xhigh",
+              "laps": 1,
+              "verdict": "ready with edits",
+              "run": "merged"
+            },
+            {
+              "slug": "topic-ranking-and-consolidation",
+              "title": "topic-ranking-and-consolidation",
+              "status": "merged",
+              "model": "gpt-6.1-sol",
+              "effort": "high",
+              "laps": 1,
+              "verdict": "ready with edits",
+              "run": "merged"
+            }
+          ]
+        },
+        {
+          "wave": 3,
+          "briefs": [
+            {
+              "slug": "bounded-public-http",
+              "title": "bounded-public-http",
+              "status": "merged",
+              "model": "gpt-6.1-sol",
+              "effort": "high",
+              "laps": 1,
+              "verdict": "ready with edits",
+              "run": "merged"
+            },
+            {
+              "slug": "reader-presentation",
+              "title": "reader-presentation",
+              "status": "merged",
+              "model": "gpt-6.1-sol",
+              "effort": "high",
+              "laps": 1,
+              "verdict": "ready with edits",
+              "run": "merged"
+            },
+            {
+              "slug": "selected-source-adapters",
+              "title": "selected-source-adapters",
+              "status": "merged",
+              "model": "gpt-6.1-sol",
+              "effort": "high",
+              "laps": 5,
+              "verdict": "ready with edits",
+              "run": "merged"
+            }
+          ]
+        },
+        {
+          "wave": 4,
+          "briefs": [
+            {
+              "slug": "manual-refresh-service",
+              "title": "manual-refresh-service",
+              "status": "merged",
+              "model": "gpt-6.1-sol",
+              "effort": "high",
+              "laps": 1,
+              "verdict": "ready with edits",
+              "run": "merged"
+            }
+          ]
+        },
+        {
+          "wave": 5,
+          "briefs": [
+            {
+              "slug": "loopback-reader-server",
+              "title": "loopback-reader-server",
+              "status": "merged",
+              "model": "gpt-6.1-sol",
+              "effort": "high",
+              "laps": 1,
+              "verdict": "ready",
+              "run": "merged"
+            }
+          ]
+        },
+        {
+          "wave": 6,
+          "briefs": [
+            {
+              "slug": "complete-app-acceptance-and-setup",
+              "title": "complete-app-acceptance-and-setup",
+              "status": "merged",
+              "model": "gpt-6.1-sol",
+              "effort": "high",
+              "laps": 1,
+              "verdict": "ready with edits",
+              "run": "merged"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "stage": "done",
+  "next": null,
+  "active_phase": null,
+  "awaiting": null,
+  "proposals": [],
+  "known_issues": [
+    {
+      "date": "2026-11-06",
+      "issue": "Underscore-formatted `__Contributors__` boilerplate remains visible",
+      "where": "`src/ai_digest/adapters.py` existing boilerplate filter",
+      "why": "outside L4-1 fix",
+      "when": "worth fixing when expanding boilerplate recognition."
+    }
+  ],
+  "usage": {
+    "windows": {
+      "codex_10080": {
+        "used": 65,
+        "resets": 1794196354,
+        "measured_at": 1793940751.1314268
+      },
+      "claude_300": {
+        "used": 3.0,
+        "resets": 1793950200,
+        "measured_at": 1793939002.4894192
+      },
+      "claude_10080": {
+        "used": 88.0,
+        "resets": 1794034800,
+        "measured_at": 1793939002.4894192
+      }
+    },
+    "totals": {
+      "codex/orchestrator": {
+        "inputTokens": 125938642,
+        "cachedInputTokens": 125109376,
+        "cacheWriteInputTokens": 0,
+        "outputTokens": 335592,
+        "reasoningOutputTokens": 80242
+      },
+      "claude/probe": {
+        "inputTokens": 2,
+        "cachedInputTokens": 0,
+        "cacheWriteInputTokens": 3319,
+        "outputTokens": 160
+      },
+      "codex/writer": {
+        "inputTokens": 18400167,
+        "cachedInputTokens": 17030400,
+        "cacheWriteInputTokens": 0,
+        "outputTokens": 128733,
+        "reasoningOutputTokens": 8906
+      },
+      "claude/reviewer": {
+        "inputTokens": 44,
+        "cachedInputTokens": 51870,
+        "cacheWriteInputTokens": 1018091,
+        "outputTokens": 509976
+      },
+      "codex/design_writer": {
+        "inputTokens": 3560169,
+        "cachedInputTokens": 3290368,
+        "cacheWriteInputTokens": 0,
+        "outputTokens": 42086,
+        "reasoningOutputTokens": 10788
+      },
+      "codex/checker": {
+        "inputTokens": 12276313,
+        "cachedInputTokens": 10787584,
+        "cacheWriteInputTokens": 0,
+        "outputTokens": 34674,
+        "reasoningOutputTokens": 7323
+      },
+      "codex/scout": {
+        "inputTokens": 444661,
+        "cachedInputTokens": 412288,
+        "cacheWriteInputTokens": 0,
+        "outputTokens": 5721,
+        "reasoningOutputTokens": 923
+      },
+      "codex/builder": {
+        "inputTokens": 19014384,
+        "cachedInputTokens": 17802112,
+        "cacheWriteInputTokens": 0,
+        "outputTokens": 243346,
+        "reasoningOutputTokens": 60229
+      }
+    },
+    "coverage": {
+      "unresolved": [],
+      "unmeasured_sessions": [],
+      "orchestrator_measured": true
+    },
+    "refresh": {
+      "state": "ok",
+      "measured_at": 1793940751.1500125
+    }
+  }
+}

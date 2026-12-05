@@ -1,0 +1,30 @@
+{
+  "subject": "readiness-implementation",
+  "limit": 1,
+  "completed": [
+    {
+      "lap": 1,
+      "provider": "claude",
+      "session_id": "85e49f9f-7abe-47ab-83c0-9dd0eca90175",
+      "verdict": "not ready",
+      "evidence": {
+        "reply": {
+          "path": "reviews/readiness-implementation-lap-1/reply.json",
+          "sha256": "518f9ae88afb804d8d3337035c9499144adf808068d727791b91ec2999b22a75"
+        },
+        "metadata": {
+          "path": "reviews/readiness-implementation-lap-1/metadata.json",
+          "sha256": "b4603dec8a469753d2b75990d7c590def5592122e83571753cccb6066c181e06"
+        },
+        "prompt": {
+          "path": "reviews/readiness-implementation-lap-1/prompt.md",
+          "sha256": "7e7c91f24fed72116fb898c7f99e865a0cec3b12c5cac65cbab0b2ed2ba74c48"
+        },
+        "record": {
+          "path": "reviews/readiness-implementation-lap-1/review.md",
+          "sha256": "e9a1c69b9361dc2edabdd0752d6c2c97bf3c36c4bde8496a82fa1673557f9f93"
+        }
+      }
+    }
+  ]
+}

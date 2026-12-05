@@ -1,0 +1,74 @@
+{
+  "state": "PASS",
+  "revision": "7585c172bda17cd0c03450ee47958262212924d1",
+  "scope": "Unchanged context selection for lap4 findings only; all modified/current files and complete fix states remain full.",
+  "sources": [
+    {
+      "source": "codex/scripts/amc_review_codex.py",
+      "sha256": "15a1252ca090331188fa38f2f9b74bafdd650e925e7a2a8b706026ab28140385",
+      "ranges": [
+        [
+          1,
+          251
+        ]
+      ],
+      "reason": "Complete module configuration and all review producer definitions including run(); unchanged qualify() is omitted because its completed qualified profile is reused, not being requalified by this amendment."
+    },
+    {
+      "source": "codex/scripts/amc_review.py",
+      "sha256": "6da42d8a03946929beb22bf549b991d6cea71aaaa89b02ea69a42704a7efa4c9",
+      "ranges": [
+        [
+          1,
+          24
+        ],
+        [
+          157,
+          164
+        ]
+      ],
+      "reason": "Complete bind_submission producer and imports. Other review entry paths are unchanged and outside this correction; the supplied work controller invokes this exact function."
+    },
+    {
+      "source": "common/scripts/amc_review_policy.py",
+      "sha256": "9875a40657eb3cfcb8b0b63dffff637376360fa33fcd65893c83e92002da48a8",
+      "ranges": [
+        [
+          1,
+          7
+        ]
+      ],
+      "reason": "Complete canonical hash producer used by bind_submission and work_route. Other policy selection functions are unchanged and outside this correction."
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/lap-7/candidate.md",
+      "sha256": "b6ee785a30eded42e19deea71cc4096d6a8a89ddc37e005c05e70a71cebb737d",
+      "ranges": [
+        [
+          132,
+          147
+        ],
+        [
+          470,
+          534
+        ],
+        [
+          932,
+          1083
+        ],
+        [
+          1114,
+          1135
+        ]
+      ],
+      "reason": "Focused authority/profile, metadata/recording, review/budget/forecast/settlement and owner boundaries for the remaining findings. The unchanged ownership partition, product design, source selection and completed observation were supplied previously and introduce no current changes. The complete current amendment and every before/current correction remain supplied."
+    }
+  ],
+  "bindings": {
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-5-native-context.md": "f7826624894dc62d497dc4be6757643034b6e586fa5e798ea8a0d5356f798d02",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-5-base-context.md": "9124298c10e4f128a6d93d14916b6142abb52ceea78515c4034406535f1cbb20",
+    "codex/scripts/amc_evidence.py": "c7c02f27cadddf46cef789ba4625de2a45bd208b61cf8371dec37be8ca5a3b47"
+  },
+  "host_context": "Not sent: unchanged source-selector findings were resolved before lap4; current selector helper remains supplied.",
+  "common_context": "Full existing74KB attributed closure remains supplied; no narrowing there."
+}

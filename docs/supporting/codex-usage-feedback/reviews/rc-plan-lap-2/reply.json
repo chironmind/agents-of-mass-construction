@@ -1,0 +1,137 @@
+{
+  "verdict": "not ready",
+  "resolved": [
+    {
+      "finding": 1,
+      "status": "RESOLVED",
+      "evidence": "protected-wording.diff (common RULE-3 hunk, lines 12-21) now requires that every initial, replacement or provider-switch session receive complete scoped evidence in a fresh read-only session, drops 'bounded', and keeps subject, lap count, findings and owner decisions."
+    },
+    {
+      "finding": 2,
+      "status": "RESOLVED",
+      "evidence": "plan.md:62-68 makes the manifest cover every previously delivered file or excerpt, including interfaces outside the inventory, with delivered and current hashes, a mandatory resend for each changed item, and a stop on any missing before-image or failed rehash."
+    },
+    {
+      "finding": 3,
+      "status": "RESOLVED",
+      "evidence": "plan.md:195-204 settles P2 on its existing source before any RC product work, keeps RC bytes out of the I candidate, pins settled P2 as RC1's baseline and says earlier A/B/I verdicts never cover RC bytes."
+    },
+    {
+      "finding": 4,
+      "status": "RESOLVED",
+      "evidence": "plan.md:208-211 and the proposed common RULE-3 ('Continued laps additionally bind native turn/result identities') restrict the new identity and chain duties to continued laps, so fresh Claude-host records stay compliant."
+    },
+    {
+      "finding": 5,
+      "status": "RESOLVED",
+      "evidence": "plan.md:83-87 binds a persistent outside-Git cwd, its emptiness and isolation proof, and the runtime and native-history locations, and requires qualification through two distinct production Execution instances."
+    },
+    {
+      "finding": 6,
+      "status": "RESOLVED",
+      "evidence": "r2-i-focused-inventory.json accounts for all 67 entries of r2-i-entry-inputs.json, and plan.md:284-289 requires explicit owner approval bound to its digest, plus inclusion in I lap 2, before any I repair or dispatch."
+    },
+    {
+      "finding": 7,
+      "status": "RESOLVED",
+      "evidence": "plan.md:294-295 and the inventory's additional_existing_records retain p2/review_r2_i_claude.py and p2/r2-i-native-qualification.json as targets of I finding 6."
+    },
+    {
+      "finding": 8,
+      "status": "RESOLVED",
+      "evidence": "plan.md:224-226 removes the bridge, and plan.md:249-252 places any later continuing_review.py and continuing_ledger.py in RC-code, independently ready before formal use."
+    },
+    {
+      "finding": 9,
+      "status": "RESOLVED",
+      "evidence": "plan.md:195-200 finishes R2-I through the current qualified fresh route and does not depend on RC1 or on qualifying continuation."
+    },
+    {
+      "finding": 10,
+      "status": "RESOLVED",
+      "evidence": "plan.md:170-177 makes result.usage (with its iterations) the per-invocation source keyed by result ID, treats modelUsage as cumulative, and deduplicates streaming snapshots by message ID."
+    },
+    {
+      "finding": 11,
+      "status": "RESOLVED",
+      "evidence": "plan.md:127-133 requires starting with every production control (dynamicTools, selectedCapabilityRoots, allowProviderModelFallback included) and proving through supported reads that they persist across resume and restart, or refusing continuation."
+    },
+    {
+      "finding": 12,
+      "status": "RESOLVED",
+      "evidence": "plan.md:118-125 names the known-session transcript path, binds the persisted user and assistant chain plus a qualified result-UUID mapping, and rejects the separate /effort status process as evidence for a resumed invocation."
+    },
+    {
+      "finding": 13,
+      "status": "RESOLVED",
+      "evidence": "plan.md:104-108 binds a Codex lap to its ordered acknowledgement turns plus the final-review turn, and treats an incomplete chunk sequence as history-altering."
+    },
+    {
+      "finding": 14,
+      "status": "RESOLVED",
+      "evidence": "plan.md:147-150 applies the byte cap per complete lap, with lifetime bytes diagnostic only, and plan.md:159-161 defines stale as unbound to the verified final turn and history head, not wall-clock age."
+    },
+    {
+      "finding": 15,
+      "status": "RESOLVED",
+      "evidence": "plan.md:89-93 commits only safe checkpoint metadata, keeps private bodies ignored and native history external, and requires a fresh segment when history is missing (the storage location is raised as a new finding)."
+    },
+    {
+      "finding": 16,
+      "status": "RESOLVED",
+      "evidence": "plan.md:211-213 decides against any new setting and keeps defaults unchanged, and plan.md:234-236 adds amc_host.py, amc_rpc.py and test_host_layer.py to the inventory."
+    },
+    {
+      "finding": 17,
+      "status": "RESOLVED",
+      "evidence": "plan.md:258-263 gives RC integration separate author-vendor verdicts and budgets, each with the other provider as preferred reviewer, and requires both to pass."
+    },
+    {
+      "finding": 18,
+      "status": "RESOLVED",
+      "evidence": "claude-handoff.md:25-28 flags the first-turn_context setdefault behaviour and requires binding each lap to its matching native turn_context."
+    },
+    {
+      "finding": 19,
+      "status": "RESOLVED",
+      "evidence": "claude-protected-wording.diff applies to the supplied full claude/CHARTER.md (hunk -7,7 over lines 7-13) and its entry explicitly starts a fresh independent session with complete scoped evidence."
+    }
+  ],
+  "findings": [
+    {
+      "severity": "BLOCKING",
+      "file": "docs/supporting/codex-usage-feedback/reviewer-continuity/plan.md",
+      "line": 202,
+      "problem": "RC1 starts 'after P2 is settled', and P3 'remains behind the original aggregate gate', so both become eligible at the same moment. RC1's inventory (amc_check.py, stage-common.md, the review templates, amc_package.py, amc_host.py) overlaps the R3/R4 scopes ('shared procedure/template changes', 'Codex caller/adaptor/authority/package changes'), and neither lineage lands until RC2 or RI. No subject therefore reviews the RC\u00d7P3\u2013P5 interactions, and a later rebase would place unreviewed bytes under earlier verdicts, the same defect class as L1-3.",
+      "fix": "State one serialization: either RC1\u2013RC3 settle before P3 starts or P3\u2013P7 settle before RC1 starts; the later work pins the earlier settled source as its baseline, and any rebased bytes and interactions are reviewed under the later subject."
+    },
+    {
+      "severity": "MINOR",
+      "file": "docs/supporting/codex-usage-feedback/reviewer-continuity/plan.md",
+      "line": 90,
+      "problem": "The product session contract stores private prompt/reply bodies and runtime streams in 'ignored dump/'. That is this work's fixture location, not the product's: codex/CHARTER.md RULE-18 keeps them under ignored docs/supporting/temp/, and a project has no ignored dump/. The plan also binds absolute cwd, runtime and native-history locations (lines 83-84) without stating that they stay out of committed checkpoints, unlike attempt_dir/execution_record, which amc_review.py:237 strips.",
+      "fix": "Specify that product session bodies and the absolute cwd, runtime and native-history locations live in an ignored record under docs/supporting/temp/amc and are excluded from committed checkpoint metadata, as attempt_dir and execution_record are."
+    },
+    {
+      "severity": "MINOR",
+      "file": "docs/supporting/codex-usage-feedback/reviewer-continuity/plan.md",
+      "line": 259,
+      "problem": "The per-vendor RC integration verdicts are named 'RI-Codex' and 'RI-Claude', which reuses the existing RI subject from review-subjects.md (P3\u2013P5 integration, 1\u20135 laps per provider). Ledgers, budgets and gate references could be confused with the original feature's RI allowance.",
+      "fix": "Rename them to distinct canonical subjects, such as RC-integration/codex and RC-integration/claude, and state that they are unrelated to the original RI subject's budget."
+    },
+    {
+      "severity": "MINOR",
+      "file": "docs/supporting/codex-usage-feedback/reviewer-continuity/r2-i-focused-inventory.json",
+      "line": 277,
+      "problem": "reviewer-fallback/preferred-usage-refresh.json is marked 'replaced' with itself as the replacement. It is unclear whether I lap 2 receives the stale committed reading or a rewritten committed record, which would contradict 'nothing is deleted' and the hash-bound history.",
+      "fix": "Mark it archived (or retained as explicitly historical), and name the new current usage and route-decision record that I lap 2 will receive under a separate path, never overwriting the committed file."
+    },
+    {
+      "severity": "MINOR",
+      "file": "docs/supporting/codex-usage-feedback/reviewer-continuity/plan.md",
+      "line": 195,
+      "problem": "R2-I's inventory amendment takes effect only once this whole continuation plan is approved. The unamended I packet does not fit 600,000 bytes, so if RC-plan does not reach ready within its laps, or the maintainer defers the retained-reviewer feature, P2 and therefore P3 have no path. An unrelated new feature's review then blocks them.",
+      "fix": "Allow the maintainer to approve the exact inventory map and amendment, bound by digest, as a separate recorded decision that does not depend on RC-plan readiness or on adopting the continuation feature."
+    }
+  ]
+}

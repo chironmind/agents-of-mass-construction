@@ -1,0 +1,34 @@
+{
+  "summary": "Verified cleanup plan awaiting maintainer confirmation",
+  "command": [
+    "python3",
+    "demo/restart.py",
+    "--repo",
+    "~/Projects/project-t",
+    "--run",
+    "5",
+    "--amc",
+    "codex-0.1.0",
+    "--clean"
+  ],
+  "restart_actions": [
+    "delete 0 archived leftover files (outputs, compared with the commit)",
+    "delete 28 discard files",
+    "delete 0 .git state files",
+    "delete 0 memory files",
+    "remove the directories left empty",
+    "delete .git/amc-restart-5.json"
+  ],
+  "private_evidence_preserved_at": "~/.local/share/amc/runs/project-t/run-5",
+  "verified_dump_files": 28,
+  "additional_stale_codex_state_to_remove_after_confirmation": [
+    ".git/amc-controller.lock",
+    ".git/amc-codex-usage.lock",
+    ".git/amc-codex-usage.json"
+  ],
+  "not_performed": [
+    "cleanup",
+    "remote push",
+    "run 6 setup or launch"
+  ]
+}

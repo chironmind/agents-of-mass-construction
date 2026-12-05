@@ -1,0 +1,189 @@
+{
+  "marketplace": "amc-stage-b-probe-1793986404479864727",
+  "commands": [
+    {
+      "argv": [
+        "plugin",
+        "marketplace",
+        "add",
+        "~/Projects/amc/docs/supporting/vendor-split-codex/private/amc-stage-b-probe-1793986404479864727/market",
+        "--json"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "plugin",
+        "add",
+        "amc@amc-stage-b-probe-1793986404479864727",
+        "--json"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "plugin",
+        "list",
+        "--marketplace",
+        "amc-stage-b-probe-1793986404479864727",
+        "--json"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "plugin",
+        "remove",
+        "amc@amc-stage-b-probe-1793986404479864727",
+        "--json"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "plugin",
+        "marketplace",
+        "remove",
+        "amc-stage-b-probe-1793986404479864727",
+        "--json"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "version": "codex-cli 0.166.0",
+  "install": {
+    "pluginId": "amc@amc-stage-b-probe-1793986404479864727",
+    "name": "amc",
+    "marketplaceName": "amc-stage-b-probe-1793986404479864727",
+    "version": "0.2.0",
+    "installedPath": "~/.codex/plugins/cache/amc-stage-b-probe-1793986404479864727/amc/0.2.0",
+    "authPolicy": "ON_INSTALL"
+  },
+  "listing": {
+    "installed": [
+      {
+        "pluginId": "amc@amc-stage-b-probe-1793986404479864727",
+        "name": "amc",
+        "marketplaceName": "amc-stage-b-probe-1793986404479864727",
+        "version": "0.2.0",
+        "installed": true,
+        "enabled": true,
+        "source": {
+          "source": "local",
+          "path": "~/Projects/amc/docs/supporting/vendor-split-codex/private/amc-stage-b-probe-1793986404479864727/market/.package/amc"
+        },
+        "marketplaceSource": {
+          "sourceType": "local",
+          "source": "~/Projects/amc/docs/supporting/vendor-split-codex/private/amc-stage-b-probe-1793986404479864727/market"
+        },
+        "installPolicy": "AVAILABLE",
+        "authPolicy": "ON_INSTALL"
+      }
+    ],
+    "available": []
+  },
+  "cached": {
+    "modules": {
+      "amc_paths": "scripts/amc_paths.py",
+      "_amc_common_check": "common/scripts/amc_check.py",
+      "amc_core": "scripts/amc_core.py",
+      "amc_state": "scripts/amc_state.py",
+      "amc_manage": "scripts/amc_manage.py",
+      "amc_package": "scripts/amc_package.py",
+      "amc_evidence": "scripts/amc_evidence.py",
+      "amc_review": "scripts/amc_review.py",
+      "amc_rpc": "scripts/amc_rpc.py",
+      "amc_usage": "scripts/amc_usage.py",
+      "amc_git": "scripts/amc_git.py",
+      "amc_run": "scripts/amc_run.py"
+    },
+    "settings": {
+      "send_backs": 2,
+      "review_laps": 5,
+      "caps": {
+        "spec": 400,
+        "plan": 300,
+        "brief": 150,
+        "closeout": 200,
+        "risks": 150
+      },
+      "stops": [
+        "plan",
+        "merge"
+      ],
+      "risk_check": "spec-and-plans",
+      "models": [
+        "sonnet",
+        "opus",
+        "haiku",
+        "fable",
+        "gpt-6.1-sol",
+        "gpt-6-astra",
+        "gpt-6.1-terra",
+        "gpt-6-sol",
+        "gpt-6-luna"
+      ],
+      "efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "design": "off",
+      "usage": {
+        "claude_five_hour_max": 90,
+        "claude_weekly_max": 95,
+        "codex_weekly_max": 95,
+        "default_spawn_pct": 2,
+        "default_lap_pct": 1,
+        "save_reserve_pct": 3
+      },
+      "roles": {
+        "design_writer": {
+          "model": "gpt-6.1-sol",
+          "effort": "high"
+        },
+        "writer": {
+          "model": "gpt-6.1-sol",
+          "effort": "medium"
+        },
+        "checker": {
+          "model": "gpt-6.1-sol",
+          "effort": "medium"
+        },
+        "scout": {
+          "model": "gpt-6.1-sol",
+          "effort": "medium"
+        }
+      }
+    },
+    "skills": [
+      "settings",
+      "build",
+      "plan",
+      "visuals",
+      "pbbm",
+      "status",
+      "spec",
+      "merge",
+      "intake",
+      "briefs"
+    ]
+  },
+  "native_skill_paths": [
+    "~/.codex/plugins/cache/amc-stage-b-probe-1793986404479864727/amc/0.2.0/skills/briefs/SKILL.md",
+    "~/.codex/plugins/cache/amc-stage-b-probe-1793986404479864727/amc/0.2.0/skills/build/SKILL.md",
+    "~/.codex/plugins/cache/amc-stage-b-probe-1793986404479864727/amc/0.2.0/skills/intake/SKILL.md",
+    "~/.codex/plugins/cache/amc-stage-b-probe-1793986404479864727/amc/0.2.0/skills/merge/SKILL.md",
+    "~/.codex/plugins/cache/amc-stage-b-probe-1793986404479864727/amc/0.2.0/skills/pbbm/SKILL.md",
+    "~/.codex/plugins/cache/amc-stage-b-probe-1793986404479864727/amc/0.2.0/skills/plan/SKILL.md",
+    "~/.codex/plugins/cache/amc-stage-b-probe-1793986404479864727/amc/0.2.0/skills/settings/SKILL.md",
+    "~/.codex/plugins/cache/amc-stage-b-probe-1793986404479864727/amc/0.2.0/skills/spec/SKILL.md",
+    "~/.codex/plugins/cache/amc-stage-b-probe-1793986404479864727/amc/0.2.0/skills/status/SKILL.md",
+    "~/.codex/plugins/cache/amc-stage-b-probe-1793986404479864727/amc/0.2.0/skills/visuals/SKILL.md"
+  ],
+  "state": "passed",
+  "existing_cache_unchanged": true,
+  "configuration_unchanged": true
+}

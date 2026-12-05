@@ -1,0 +1,45 @@
+{
+  "subject": "RI/codex",
+  "state": "ready under release-readiness-v1",
+  "raw_verdict": "not ready",
+  "reviewed_source": "d2b8de2ac0afe3820a97eb2c69b22917e87746b3",
+  "product_candidate": "17ccc3aab2843079b5e21b30562746b77a804284",
+  "reviewer": {
+    "provider": "codex",
+    "model": "gpt-6.1-sol",
+    "effort": "xhigh",
+    "session_id": "01a1e3e5-beff-7fb1-aa7c-9c0d890e7b6b"
+  },
+  "resolved": [],
+  "policy_deferred": [
+    "L1-1",
+    "L1-2"
+  ],
+  "raw_blocking_effectively_deferred": [
+    "L1-1"
+  ],
+  "laps_used": 1,
+  "lap_limit": 5,
+  "validation": {
+    "path": "docs/supporting/codex-usage-feedback/reviews/r4-lap-1/validation.json",
+    "sha256": "9e00f54cdcfecd672c298387cd681dfd762b14b6cb5d891c940c4582d94206e3",
+    "reuse": "Existing567 tests; bounded offline synthetic investigation is separate"
+  },
+  "investigation": {
+    "path": "docs/supporting/codex-usage-feedback/reviews/ri/codex-lap-1/investigation.json",
+    "sha256": "92fa3e9f72b1dec855cea17af24dd5975d5dfb127e3a1b7041bc8f87d4532d4c"
+  },
+  "triage_sha256": "07a7a67b2e2460abd3ebb38479585edddf6a728b081cfa55516bb082d4abcfed",
+  "remaining_gates": [
+    "Parent aggregate RI disposition and committed readiness check",
+    "RC3 integration settlement",
+    "current-source native qualification remains declined/unverified",
+    "R7 and owner acceptance"
+  ],
+  "limits": [
+    "Raw blocker/not-ready preserved; no owner-specific acceptance.",
+    "Normal validated return state, confirmed missing result boundary and duplicate-cost/progress risk remain.",
+    "Extra/post-completion result stranding is demonstrated; ordinary required-workflow failure and recovery after actual successor start are not proven.",
+    "Nested Codex pending-intent real-command matrix remains unproven."
+  ]
+}

@@ -1,0 +1,89 @@
+{
+ "type": "lap-6 to lap-7 fix map",
+ "reviewed_lap6_commit": "87119af2",
+ "lap6": {
+  "candidate-proposal.md": {
+   "sha256": "d647b586fb2e0e6813f8e85d67c92625be9050436c744ee97c6cb3169510e62c",
+   "fate": "corrected: lap-7/candidate-proposal.md (lap-7 commands, recovery row, figures)"
+  },
+  "estimate.json": {
+   "sha256": "c56ac1363beb4fbc8915d7b692593bf02b4f7a188552d2651dc894ca84d668d6",
+   "fate": "regenerated in lap 7"
+  },
+  "fix-map.json": {
+   "sha256": "6c4cbdb541841b816c867a23c8348d8ce00b2f8faf6abb5cfadc6ab8c76942da",
+   "fate": "regenerated in lap 7"
+  },
+  "forecast.json": {
+   "sha256": "398c181dd3b379c90e402da1776d0718c3f11c3d9b5b7498fdc8c11166174b58",
+   "fate": "regenerated in lap 7"
+  },
+  "instructions-docs.draft.txt": {
+   "sha256": "882af23f34cfd20bade5c1f9c065aadc9736dc52499be8ac8071e10d6284b412",
+   "fate": "copied unchanged: lap-7/instructions-docs.draft.txt"
+  },
+  "instructions-host.draft.txt": {
+   "sha256": "512fcd0a294a7e84de7ea886a82157b0e05f54b227e026136f03f6bfb90d93c9",
+   "fate": "copied unchanged: lap-7/instructions-host.draft.txt"
+  },
+  "instructions-transport.draft.txt": {
+   "sha256": "93d51422a00116a18758026c0f637d8105e1e458dae993b36165bcbab705b7dd",
+   "fate": "copied unchanged: lap-7/instructions-transport.draft.txt"
+  },
+  "manifest.json": {
+   "sha256": "4ec0dd41cc563df008de536a807e7b4eaccb25d43630294bdd3ff028541274e4",
+   "fate": "regenerated in lap 7"
+  },
+  "measure_lap6.py": {
+   "sha256": "ebdfd864794a583858fcce51aef11d1db885fa1f586ec7ffbb943b45184d2198",
+   "fate": "path-only: lap-7/measure_lap7.py (lap-7 paths, fix map, usage)"
+  },
+  "mechanism.json": {
+   "sha256": "78360a68ec23eae1fdcb0a3905af363d69dba207471c6d7bef47e71e0f5192d8",
+   "fate": "regenerated: lap-7/mechanism.json (lap-7 paths and digests)"
+  },
+  "rc2_code_dispatch.py": {
+   "sha256": "8c66d154befa46abadfd98369f2febde2d09caaa8f4a9b778d22e76a66339bcc",
+   "fate": "path-only: lap-7/rc2_code_dispatch.py (MECHANISM names the lap-7 files)"
+  },
+  "rc2_code_review.py": {
+   "sha256": "1508944c33c359867002183175ac1e80ed528194cf5ba1f6e3d765826c8768e0",
+   "fate": "corrected: lap-7/rc2_code_review.py (L6-1: an admission persisted without an attempt is re-verified and reused)"
+  },
+  "rc2_code_split.py": {
+   "sha256": "516c632f835e9fe5739a2810cf1f318fa2a205bf94847991a91d5440cb7b7ccb",
+   "fate": "copied unchanged: lap-7/rc2_code_split.py"
+  },
+  "responses.md": {
+   "sha256": "b83d2903651216a8e5db39364291e074b8c4987a8516ae08331b5da6b60010ad",
+   "fate": "superseded: lap-7/responses.md"
+  },
+  "selection.json": {
+   "sha256": "b6dac05a1c3adfbaf9818efa90e1a771d831085eaa23b85d384c70265b890b91",
+   "fate": "path-only: lap-7/selection.json (lap-7 paths)"
+  },
+  "test_lap6.py": {
+   "sha256": "99e13e56181568c340a64b08806592a2513b5b556a2d6e7064f5a28292bb9e8c",
+   "fate": "extended: lap-7/test_lap7.py (L6-1 interruption fixture)"
+  }
+ },
+ "lap7": {
+  "candidate-proposal.md": "15bdc230bbc830a68df7741843b83478d05dc933efc606b78af321e194bb97a6",
+  "instructions-docs.draft.txt": "882af23f34cfd20bade5c1f9c065aadc9736dc52499be8ac8071e10d6284b412",
+  "instructions-host.draft.txt": "512fcd0a294a7e84de7ea886a82157b0e05f54b227e026136f03f6bfb90d93c9",
+  "instructions-transport.draft.txt": "93d51422a00116a18758026c0f637d8105e1e458dae993b36165bcbab705b7dd",
+  "measure_lap7.py": "79d56b2084638e282a725ba72e803e8ef051804f219cf4bef421e9af6cf609ae",
+  "mechanism.json": "2c40aef4ff0fb5f95652f55a1cb8b29d9afe4c8ec76a4b82fcb5ebbb40861d6c",
+  "rc2_code_dispatch.py": "7bdb7fdf79e577846b12884eefcf85d7d8adf53391e4ab350d033975d53b1654",
+  "rc2_code_review.py": "ff11fee60e3dfd9daa3bd36760de8783c803df90bbd877a18739ee710d4801e2",
+  "rc2_code_split.py": "516c632f835e9fe5739a2810cf1f318fa2a205bf94847991a91d5440cb7b7ccb",
+  "responses.md": "e27bc582b3a50388263e739c7497e12a79db1af53e1f2e42c23ac86d4d736bf9",
+  "selection.json": "936e5743d3326111db8165816a9764f204b366314bc3f72dd508e11db4413451",
+  "test_lap7.py": "a9e79b7326e8fbbd7cd17c43010b3f13b3fb3aff99f9523df20e7ecac66640cf"
+ },
+ "new": {},
+ "findings": {
+  "L6-1": "rc2_code_review.readmit and dispatch (admission without attempt), resume refusal; test Controller.test_interrupted_between_admission_and_first_attempt",
+  "resolved at lap 6, unchanged": ["L2-1", "L2-3", "L3-2", "L4-2", "L5-1", "L5-2", "L5-3", "L5-4", "L5-5", "L5-6"]
+ }
+}

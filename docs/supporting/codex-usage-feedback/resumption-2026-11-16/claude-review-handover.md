@@ -1,0 +1,13 @@
+---
+type: handoff
+summary: Optional future Claude-owned reviewer-boundary hardening; two policy-deferred issues, no implementation request or authorization.
+---
+
+# Deferred Claude reviewer issues
+
+This records future options only. It does not request a Claude session, authorize code/test changes, reopen a review budget or require implementation to finish the currently authorized Codex/shared repairs. Codex never edits `claude/`. Current dispositions are in `reviews/rc-integration/claude-lap-1/{triage.md,closeout.json,source-assessment.json}`; raw not-ready/BLOCKING history remains unchanged.
+
+1. **Cross-host pending/losing results (RC/Claude L1-1; RI/Codex L1-1 and RI/Claude L1-2).** `claude/scripts/amc_codex_review.py::inspect` searches Claude attempts, missing completed Codex-host results for the same deliverable, subject and lap. If two attempts complete and the Codex result wins canonical recording, the validated Claude loser remains non-withdrawable and can persistently block start/takeover. Canonical winner and private results survive. No ordinary single-result recording failure or automatic settlement is proven. A future fix could detect exact foreign pending results under shared dispatch serialization and return their real import/record/recovery route before another dispatch. Any losing-result settlement needs a deliberate preserved-evidence design; do not silently discard completed results or loosen canonical transaction identity. Until scheduled, record/import the original result before transfer and avoid duplicate calls; preserve all evidence and stop for diagnosis if duplicates already exist.
+2. **Unsupported state classification (RC/Claude L1-2; original P5/R5 I1-2).** The boundary accepts any string manifest state, and `pending_kind` can classify an unknown state without final evidence as withdrawable. A future fix could validate the exact supported states and dynamic turn-state forms before classification, preserving qualification-probe handling and completed-result protections. This remains a malformed/future-state defensive MINOR limitation; no changed supported-state regression was found.
+
+Both are effective MINOR/deferred under release-readiness-v1, without individual owner acceptance. No new runtime probe was performed for the source assessment. Product-native qualification remains declined/unverified; frozen review-producer qualification is separate. A later owner-scheduled change should use its existing owning-vendor authority and review rules, retain original findings and use meaningful regression evidence. No message or implementation request has been sent to Claude.

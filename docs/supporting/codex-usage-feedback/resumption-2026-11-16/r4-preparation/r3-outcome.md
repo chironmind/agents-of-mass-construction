@@ -1,0 +1,3 @@
+# R3 dependency outcome
+
+Lap 2 returned raw `ready` at preparation source `afb9e9f2` / product source `9ff7fe2a`. The current lap-2 reply resolves L1-1, L1-2 and L1-4. Orchestrator triage defers L1-3, L1-5, L2-1, L2-2 and L2-3 under adopted policy; no further R3 follow-up is due. The R3 ledger records 2 of 5 laps used. No R4, R6, RC3, RI, qualification or owner acceptance is implied. Exact reply, triage, closeout, metadata and ledger are separate packet inputs. Actual R3 closeout is committed at eac1331c; no estimated future R3 reserve remains. Any later source or disposition change requires reassembly and remeasurement.

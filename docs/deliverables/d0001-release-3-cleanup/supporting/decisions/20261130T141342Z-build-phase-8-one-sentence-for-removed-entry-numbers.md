@@ -1,0 +1,10 @@
+---
+type: log
+summary: build-phase-8-one-sentence-for-removed-entry-numbers: the user's answer, word for word (RULE-1, RULE-18).
+---
+
+**Asked:** Now: wave 2's backlog clean-up removes the 26 finished entries, and 30 lines in the entries that stay still name five of them by number: 20 are source lines ending "read for B18", the other 10 name B8, B9, B17 and B29 (such as "Split from B8 on 2026-11-21" and "It is easier after B9's consolidation"). Nothing fails, and the file's new opening line already says "A done or closed entry is removed; git history keeps it." Suggested by the checker (a minor note): reword each such line to say the entry was removed, or leave them. Why I ask: the approved brief keeps every other line of a kept entry word for word and its test pins that, and the opening lines too, so any fix changes the plan's row and the brief. I recommend one sentence in the opening lines instead (my own suggestion, not the checker's): "A number with no entry in this file names a removed one." What should happen to these 30 lines?
+
+**Options:** One sentence up top (Recommended) — The backlog's opening line gains "A number with no entry in this file names a removed one." The 30 lines stay word for word. The plan's row and the brief's test change by that sentence; a fresh builder adds it, then the gate and Codex's review as usual. About six subagent runs (wave 1's same path took seven). No known-issues line. | Reword all 30 lines — The checker's first suggestion: each line says the entry it names was removed. The plan's row and the brief's test change for all 30 lines, by the same path. Each later removal of a finished entry would need the same sweep of the entries that name it. | Leave them — The lines and the opening stay as built. Your answer closes the note, and it is listed as a known issue you accepted. That new line is not on main, so wave 4's known-issues sweep, whose test compares every kept line with main, needs its brief corrected (a writer and a recheck).
+
+**Answer:** One sentence up top (Recommended)

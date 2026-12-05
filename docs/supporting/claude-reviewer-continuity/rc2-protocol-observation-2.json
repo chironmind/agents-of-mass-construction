@@ -1,0 +1,1291 @@
+{
+ "type": "rc2-protocol-observation-2",
+ "summary": "RC2 plan step 1b (O2) at codex-cli 0.167.2: one synthetic Codex app-server thread ran the fixed reviewer profile (gpt-6-astra, xhigh, process-local model_context_window=500000) with environments: [] on thread/start and every turn/start. Every profile source showed the bound values, and every counter reported window 475,000. The preflight seal found exactly one declared set of the same 10 native tools as O1, written before the preflight's task_complete; thread.environments was exactly []. The bounded final recheck found complete history for all four turns, no tool item or server request, an unchanged sealed prefix, and the same rollout bytes after exit. O1's retained rollout shows its declaration before its first task_complete. O2's boundary passed. Engineering observation only.",
+ "state": "PASS",
+ "plan": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/lap-7/candidate.md",
+ "plan_sha256": "b6ee785a30eded42e19deea71cc4096d6a8a89ddc37e005c05e70a71cebb737d",
+ "plan_step": "1b (section 10: O2; section 6.5 steps 5-11)",
+ "authority": {
+  "path": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/adoption.json",
+  "sha256": "80f9032d0dbd5e16ff0a781ea8c7235b5fc1a2a7b363c80609283681b22d8a0a"
+ },
+ "review_gate": {
+  "path": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/plan-review-validation.json",
+  "sha256": "1b1554d06e6df8438ea343a70ff22571b416cd80f92302ec78a6d51b4bc5e55e"
+ },
+ "source_revision": "bafadd12cff5a12b1168d90655e470b5b1fa9a74",
+ "observation_1": {
+  "path": "docs/supporting/claude-reviewer-continuity/rc2-protocol-observation.json",
+  "sha256": "d135a829785430a700c464aaa89f849cb72e68b30a91979d6df2144b1c5a40e3",
+  "note": "named by hash; its O0 schema excerpts and private schema-file hashes are not repeated here"
+ },
+ "observer": {
+  "path": "docs/supporting/claude-reviewer-continuity/probes/observe_app_server.py",
+  "sha256": "b5e891180b590a3a4a6a2c24012e48162dfa88c8879132af6f20ea89490e35e2",
+  "sha256_at_run": "b5e891180b590a3a4a6a2c24012e48162dfa88c8879132af6f20ea89490e35e2",
+  "bytes": 73571,
+  "previous_sha256": "b504d8598dfe491d56ff320fb0d50ac8ad2d219d758681c5b3d243beaf1250b4",
+  "stdlib_only": true,
+  "imports_from_codex_or_plugin": false,
+  "used_by_product": false,
+  "o2_additions": [
+   "the profile controls -c model=\"gpt-6-astra\", -c model_reasoning_effort=\"xhigh\", -c model_context_window=500000, after the 19 unchanged section 6.5 controls",
+   "environments: [] on thread/start and on every turn/start; the profile model and effort on every turn/start; the profile model, provider and effort on thread/start",
+   "the fixed preflight turn (text, schema, expected reply {\"preflight\": \"ok\"})",
+   "the rollout reads at thread.path only: the seal after the preflight, the per-turn turn_context/task_complete wait (10 s), the bounded final complete-history recheck (10 s), the post-exit re-read",
+   "a read-only check of O1's retained rollout (sha256 pinned) before launch",
+   "section 6.4 admission before every turn: aggregate bytes (C, B, R, 12,000 reserve, 600,000 ceiling), context (P + B + 256,000 <= 475,000), chunk limit, and a read-only usage check of the native weekly window",
+   "fail-closed handling: any non-allowlisted item or item notification, thread/compacted, model/rerouted or server request stops the process group; fixed request ids 9000-9004 make B and R exact before sending",
+   "the developer instructions, packet preface, fixture, acknowledgement and final texts are unchanged from O1"
+  ],
+  "dry_run": {
+   "how": "eight runs against a private fake app-server, no model use, before the native run",
+   "results": {
+    "ok": "pass",
+    "final task_complete 3 s late": "pass after the bounded wait, process group still open",
+    "final task_complete 12 s late": "FAIL: history incomplete 10 s after turn/completed",
+    "commandExecution item in ack-1": "FAIL closed: non-allowlisted item",
+    "server request item/tool/requestUserInput": "FAIL closed: refused",
+    "rollout bytes appended on exit": "FAIL: bytes after exit differ",
+    "thread.environments null": "FAIL before any turn",
+    "preflight window 258,400": "FAIL before any evidence"
+   },
+   "checker_on_o1": "the history checker over O1's retained rollout: no fatal or pending item; altered copies (tool record, missing task_complete, foreign or missing turn) fail"
+  }
+ },
+ "identities": {
+  "claude_code": "2.1.325 (Claude Code)",
+  "codex_cli": "codex-cli 0.167.2",
+  "initialize_userAgent_first_token": "amc_rc2_observer/0.167.2",
+  "initialize_userAgent_sha256": "01ad76cb2ee57b11a039e941b757d256a75920c942bc82ee78a45bdd3733c4cf",
+  "thread_cliVersion": "0.167.2",
+  "rollout_cli_version": "0.167.2",
+  "app_server_schema_manifest_sha256": "23849d8249c26ef0dd3443205538002a0b5abd833b410bc24644f207bc270791",
+  "app_server_schema": "470 files, 4,654,630 bytes; manifest equals O1's (same format), so the protocol schema is unchanged",
+  "review_schema_sha256": "8d9c7263285738d8adc54716ee408d0ad892132116f22b7482afe0b61f5a8d9f"
+ },
+ "budget_gate": {
+  "command": "python3 common/scripts/amc_check.py --host claude budget --codex-laps 1",
+  "at": "2026-11-14T23:11:07Z",
+  "output": "ok",
+  "exit": 0,
+  "log_record": {
+   "time": "2026-11-14T23:11:08+00:00",
+   "kind": "codex",
+   "role": "codex",
+   "count": 1,
+   "admitted": true,
+   "readings": {
+    "claude_weekly": {
+     "pct": 6,
+     "resets_at": "2026-11-21T07:00:00+00:00"
+    },
+    "codex_weekly": {
+     "pct": 22.0,
+     "resets_at": "2026-11-21T10:22:29+00:00"
+    }
+   }
+  },
+  "log_lines_before": 1,
+  "log_lines_after": 2,
+  "note": "the Claude five-hour window had no current status-line reading (not checked for a Codex lap); codex_weekly 22.0% + 1 x 1% + 3% reserve < 95%"
+ },
+ "login_status": {
+  "command": "codex login status",
+  "exit": 0,
+  "method": "ChatGPT"
+ },
+ "o2": {
+  "probe": {
+   "root": "<probe-dir> (a new /tmp directory, retained, outside the AMC checkout)",
+   "fixture": {
+    "file": "evidence/sample.py",
+    "file_sha256": "184dc2fe6e1d2f7108d62731e539aeeeac2b165f4ee5e87607076f6b92082513",
+    "head": "aaa8ef672798bdd538af71bd33875b0ede9fafbe",
+    "packet_bytes": 581,
+    "packet_sha256": "20f8267b8f3c658eaf9ef1b8ce5a4ff15d29eeb74593f0ccff9a901170beeeac",
+    "repo": "<probe-dir>/fixture"
+   },
+   "reviewer_dir": {
+    "empty": true,
+    "git_in_self_or_ancestor": false,
+    "git_rev_parse_inside_exit": 128,
+    "mode": "0o700",
+    "path": "<probe-dir>/reviewer-cwd"
+   },
+   "reviewer_dir_empty_after": true,
+   "launch": {
+    "argv": [
+     "app-server",
+     "--stdio",
+     "--strict-config",
+     "-c",
+     "features.apps=false",
+     "-c",
+     "features.plugins=false",
+     "-c",
+     "features.memories=false",
+     "-c",
+     "features.shell_tool=false",
+     "-c",
+     "features.multi_agent=false",
+     "-c",
+     "features.hooks=false",
+     "-c",
+     "features.browser_use=false",
+     "-c",
+     "features.in_app_browser=false",
+     "-c",
+     "features.computer_use=false",
+     "-c",
+     "features.image_generation=false",
+     "-c",
+     "features.view_image=false",
+     "-c",
+     "features.goals=false",
+     "-c",
+     "features.sleep_tool=false",
+     "-c",
+     "features.code_mode=false",
+     "-c",
+     "features.code_mode_host=false",
+     "-c",
+     "web_search=\"disabled\"",
+     "-c",
+     "memories.use_memories=false",
+     "-c",
+     "memories.generate_memories=false",
+     "-c",
+     "project_doc_max_bytes=0",
+     "-c",
+     "model=\"gpt-6-astra\"",
+     "-c",
+     "model_reasoning_effort=\"xhigh\"",
+     "-c",
+     "model_context_window=500000"
+    ],
+    "config_file_written": false,
+    "cwd": "<probe-dir>/reviewer-cwd",
+    "env_dropped": [
+     "GIT_DIR",
+     "GIT_WORK_TREE",
+     "GIT_COMMON_DIR",
+     "GIT_INDEX_FILE"
+    ],
+    "env_set": {
+     "GIT_CEILING_DIRECTORIES": "<probe-dir>",
+     "PWD": "<probe-dir>/reviewer-cwd",
+     "TMPDIR": "<probe-dir>/runtime"
+    },
+    "new_process_group": true,
+    "started": true
+   },
+   "elapsed_seconds": 22.5,
+   "messages_received": 99,
+   "close": {
+    "exit": 0,
+    "signal": "SIGTERM",
+    "when": "after the final recheck accepted, then the rollout was re-read"
+   }
+  },
+  "initialize": {
+   "codexHome": "<codex-home>",
+   "platformFamily": "unix",
+   "platformOs": "linux",
+   "response_keys": [
+    "codexHome",
+    "platformFamily",
+    "platformOs",
+    "userAgent"
+   ],
+   "strict_config_accepted_every_control": true,
+   "userAgent_first_token": "amc_rc2_observer/0.167.2",
+   "userAgent_sha256": "01ad76cb2ee57b11a039e941b757d256a75920c942bc82ee78a45bdd3733c4cf"
+  },
+  "config_read": {
+   "all_controls_effective": true,
+   "controls_checked": 22,
+   "profile": {
+    "model": {
+     "effective": "gpt-6-astra",
+     "origin": "sessionFlags",
+     "wanted": "gpt-6-astra"
+    },
+    "model_reasoning_effort": {
+     "effective": "xhigh",
+     "origin": "sessionFlags",
+     "wanted": "xhigh"
+    },
+    "model_context_window": {
+     "effective": 500000,
+     "origin": "sessionFlags",
+     "wanted": 500000
+    }
+   },
+   "profile_from_session_flags": true,
+   "controls_with_origin_sessionFlags": 20,
+   "controls_without_origin_entry": [
+    "features.code_mode",
+    "features.sleep_tool"
+   ],
+   "model_provider": null,
+   "model_provider_note": "null, as at O1; not a check (section 3.8)",
+   "compaction_recorded_only": {
+    "model_auto_compact_token_limit": {
+     "origin": null,
+     "value": null
+    },
+    "model_auto_compact_token_limit_scope": {
+     "origin": null,
+     "value": null
+    },
+    "model_post_turn_compact_threshold_percent": {
+     "origin": null,
+     "value": null
+    }
+   },
+   "approval_policy": null,
+   "sandbox_mode": null,
+   "mcp_servers_count": 1
+  },
+  "experimental_feature_list": {
+   "count": 203,
+   "excluded": {
+    "apps": {
+     "defaultEnabled": true,
+     "enabled": false,
+     "stage": "stable"
+    },
+    "browser_use": {
+     "defaultEnabled": true,
+     "enabled": false,
+     "stage": "stable"
+    },
+    "code_mode": {
+     "defaultEnabled": false,
+     "enabled": false,
+     "stage": "underDevelopment"
+    },
+    "code_mode_host": {
+     "defaultEnabled": true,
+     "enabled": false,
+     "stage": "stable"
+    },
+    "computer_use": {
+     "defaultEnabled": true,
+     "enabled": false,
+     "stage": "stable"
+    },
+    "goals": {
+     "defaultEnabled": true,
+     "enabled": false,
+     "stage": "stable"
+    },
+    "hooks": {
+     "defaultEnabled": true,
+     "enabled": false,
+     "stage": "stable"
+    },
+    "image_generation": {
+     "defaultEnabled": true,
+     "enabled": false,
+     "stage": "stable"
+    },
+    "in_app_browser": {
+     "defaultEnabled": true,
+     "enabled": false,
+     "stage": "stable"
+    },
+    "memories": {
+     "defaultEnabled": false,
+     "enabled": false,
+     "stage": "stable"
+    },
+    "multi_agent": {
+     "defaultEnabled": true,
+     "enabled": false,
+     "stage": "stable"
+    },
+    "plugins": {
+     "defaultEnabled": true,
+     "enabled": false,
+     "stage": "stable"
+    },
+    "shell_tool": {
+     "defaultEnabled": true,
+     "enabled": false,
+     "stage": "stable"
+    },
+    "sleep_tool": {
+     "defaultEnabled": true,
+     "enabled": false,
+     "stage": "stable"
+    },
+    "view_image": {
+     "defaultEnabled": true,
+     "enabled": false,
+     "stage": "stable"
+    }
+   }
+  },
+  "model_list": {
+   "count": 11,
+   "default_effort": "medium",
+   "item_keys": [
+    "additionalSpeedTiers",
+    "availabilityNux",
+    "availableAccessPrograms",
+    "defaultReasoningEffort",
+    "defaultServiceTier",
+    "description",
+    "displayName",
+    "hidden",
+    "id",
+    "inputModalities",
+    "isDefault",
+    "model",
+    "modelSpecialty",
+    "multiAgentVersion",
+    "serviceTiers",
+    "supportedReasoningEfforts",
+    "supportsPersonality",
+    "upgrade",
+    "upgradeInfo"
+   ],
+   "pages": 1,
+   "profile_effort_supported": true,
+   "profile_model_hidden": false,
+   "profile_model_listed": true,
+   "supported_efforts": [
+    "low",
+    "medium",
+    "high",
+    "xhigh",
+    "max",
+    "ultra"
+   ]
+  },
+  "native_rate_limits_before_model_use": {
+   "weekly": {
+    "pct": 23,
+    "resetsAt": 1795256549,
+    "window": "primary"
+   },
+   "ordinaryUsageAllowed": true,
+   "rateLimitReachedType": null,
+   "spendControlReached": false
+  },
+  "thread_start": {
+   "thread_id": "01a1dc54-8739-78d3-9428-7716057b1da4",
+   "request_id": 9000,
+   "request_bytes": 736,
+   "request_sha256": "1dda16ef4d6cfb9c08d57614226022cf812ddcfea39e05cc0be28e7bdde6ddcf",
+   "request_param_keys": [
+    "allowProviderModelFallback",
+    "approvalPolicy",
+    "config",
+    "cwd",
+    "developerInstructions",
+    "dynamicTools",
+    "environments",
+    "model",
+    "modelProvider",
+    "sandbox",
+    "selectedCapabilityRoots"
+   ],
+   "developer_instructions_sha256": "b50f98c02beb1c589a7ff366ae41b7366869795af08a51f259d4c757f1a8ec4b",
+   "model": "gpt-6-astra",
+   "reasoningEffort": "xhigh",
+   "modelProvider": "openai",
+   "thread_environments": [],
+   "approvalPolicy": "never",
+   "approvalsReviewer": "auto_review",
+   "sandbox": {
+    "networkAccess": false,
+    "type": "readOnly"
+   },
+   "multiAgentMode": "explicitRequestOnly",
+   "runtimeWorkspaceRoots": [],
+   "activePermissionProfile": null,
+   "instructionSources": [],
+   "thread_path": "<codex-sessions>/2026/11/14/rollout-2026-11-14T23-11-29-01a1dc54-8739-78d3-9428-7716057b1da4.jsonl",
+   "thread_cliVersion": "0.167.2",
+   "thread_parentThreadId": null,
+   "thread_ephemeral": false,
+   "thread_historyMode": "paginated",
+   "forbidden_ids_checked": 13,
+   "checks": {
+    "approvalPolicy_never": true,
+    "cwd_is_reviewer_dir": true,
+    "environments_exactly_empty": true,
+    "id_not_forbidden": true,
+    "model": true,
+    "modelProvider": true,
+    "no_forkedFromId": true,
+    "no_turns": true,
+    "reasoningEffort": true,
+    "sandbox_readOnly_no_network": true,
+    "thread_path_given": true
+   },
+   "response_echoes_start_only_fields": []
+  },
+  "mcp_server_status": {
+   "servers": 1,
+   "tools_total": 0
+  },
+  "seal": {
+   "when": "after the preflight's turn/completed, reading thread.path, before any evidence",
+   "rollout_bytes": 96141,
+   "rollout_sha256": "e118ca0c0132d5b35328d40f55ec5042f8c44dd448ff37ae3ed0ee868e1436c9",
+   "trailing_partial_bytes": 0,
+   "additional_tools_records": 1,
+   "declaration": {
+    "count": 10,
+    "index": 2,
+    "ordinal": 2,
+    "payload_sha256_o1_form": "ca55aff67b5a8ac00217e780f73d56f058e6cf4be69dd15c28a01c4546e92ea0",
+    "record_bytes": 17821,
+    "record_line_sha256": "d669758a90990828c04fe352e794dfc32eb6b1eb0687f9899f59683a0ef53d3a",
+    "role": "developer",
+    "tools_sha256": "f6aebfc1994c2973ead214100cb9e82a44aa547c63ee77e64d638274c1d941b0"
+   },
+   "declared_tools": [
+    [
+     "collaboration",
+     "followup_task",
+     "function"
+    ],
+    [
+     "collaboration",
+     "interrupt_agent",
+     "function"
+    ],
+    [
+     "collaboration",
+     "list_agents",
+     "function"
+    ],
+    [
+     "collaboration",
+     "send_message",
+     "function"
+    ],
+    [
+     "collaboration",
+     "spawn_agent",
+     "function"
+    ],
+    [
+     "collaboration",
+     "wait_agent",
+     "function"
+    ],
+    [
+     "functions",
+     "exec",
+     "custom"
+    ],
+    [
+     "functions",
+     "request_user_input",
+     "function"
+    ],
+    [
+     "functions",
+     "request_user_input_async",
+     "function"
+    ],
+    [
+     "functions",
+     "wait",
+     "function"
+    ]
+   ],
+   "declaration_precedes_preflight_task_complete": true,
+   "preflight_task_complete_index": 17,
+   "thread_environments": [],
+   "record_types_allowlisted": true,
+   "session_meta": {
+    "cwd_equals_reviewer_dir": true,
+    "model_provider": "openai",
+    "id_equals_thread": true
+   },
+   "preflight_turn_context": {
+    "model": "gpt-6-astra",
+    "effort": "xhigh"
+   },
+   "tools_sha256_equals_o1": true,
+   "declared_tools_equal_o1": true
+  },
+  "world_state": [
+   {
+    "environments": {},
+    "environments_block_keys": [
+     "current_date",
+     "environments",
+     "timezone"
+    ],
+    "environments_instructions": false,
+    "filesystem": null,
+    "full": true,
+    "index": 8,
+    "multi_agent_mode": "explicitRequestOnly",
+    "permissions_keys": [
+     "approved_command_prefixes",
+     "instructions"
+    ],
+    "state_keys": [
+     "agents_md",
+     "apps_instructions",
+     "collaboration_mode",
+     "context_window_guidance",
+     "environments",
+     "environments_instructions",
+     "git_attribution",
+     "host_skills",
+     "managed_developer_instructions",
+     "model",
+     "model_catalog",
+     "multi_agent_mode",
+     "multi_agent_usage_hint",
+     "permissions",
+     "persistent_mode",
+     "plugins_instructions",
+     "realtime",
+     "skills",
+     "top_level_tools"
+    ],
+    "top_level_tools": [
+     "collaboration",
+     "collaboration.followup_task",
+     "collaboration.interrupt_agent",
+     "collaboration.list_agents",
+     "collaboration.send_message",
+     "collaboration.spawn_agent",
+     "collaboration.wait_agent",
+     "functions",
+     "functions.exec",
+     "functions.request_user_input",
+     "functions.request_user_input_async",
+     "functions.wait"
+    ],
+    "top_level_tools_sha256": "a3ddb281ecb834fa684cb86d04b30793bc1c6b7553eedef8449e3901dd629dde"
+   }
+  ],
+  "turns": [
+   {
+    "label": "preflight",
+    "turn_id": "01a1dc54-874d-7f51-ab99-1af586ac420f",
+    "request_id": 9001,
+    "request_bytes": 440,
+    "request_sha256": "85a6b432eea86cb670c5c06237dc32b461e3dc257f7f6a8d3c9d9873c2dde342",
+    "request_param_keys": [
+     "effort",
+     "environments",
+     "input",
+     "model",
+     "outputSchema",
+     "threadId"
+    ],
+    "text_bytes": 83,
+    "text_sha256": "cbb51381f54a75e80f00af6b5eebff552af7ba3c82584fbeb30315ff08175b75",
+    "schema_sha256": "7702d079ec6c77f52eaf42dcc2457602eab62c24eea447ddaa4f7f513d92b0a2",
+    "events": {
+     "turn_started": true,
+     "turn_completed_status": "completed",
+     "item_types": [
+      "agentMessage",
+      "userMessage"
+     ],
+     "echo_matches_sent_text": true,
+     "echo_via": [
+      "item/started",
+      "item/completed"
+     ],
+     "agent_messages": 1,
+     "reply_sha256": "c5f966c4d5f7c275b37c2aa91e9e27835665d8416e01f31ac181a098b3d0f35c",
+     "reply_exact": true,
+     "bound_usage_updates": 1,
+     "usage_update_after_turn_completed": false,
+     "last": {
+      "cacheWriteInputTokens": 0,
+      "cachedInputTokens": 0,
+      "inputTokens": 9162,
+      "outputTokens": 16,
+      "reasoningOutputTokens": 0,
+      "totalTokens": 9178
+     },
+     "window": 475000
+    },
+    "rollout": {
+     "record_indices": {
+      "event_msg/task_complete": [
+       17
+      ],
+      "event_msg/task_started": [
+       1
+      ],
+      "token_usage_record/None": [
+       15
+      ],
+      "turn_context/None": [
+       9
+      ],
+      "user_message": [
+       11
+      ]
+     },
+     "turn_context_model": "gpt-6-astra",
+     "turn_context_effort": "xhigh",
+     "task_started_model_context_window": 475000,
+     "task_complete_duration_ms": 3577,
+     "token_usage_record_thread_bound": true,
+     "task_complete_after_turn_completed_s": 0.002,
+     "turn_context_after_turn_completed_s": 0.002
+    }
+   },
+   {
+    "label": "ack-1",
+    "turn_id": "01a1dc54-9f2d-7502-bc4d-5a179f9173a0",
+    "request_id": 9002,
+    "request_bytes": 771,
+    "request_sha256": "1a2e0b01556e2052be88a04ca2e4bc140683b4a8c68bc106903283e406409b9c",
+    "request_param_keys": [
+     "effort",
+     "environments",
+     "input",
+     "model",
+     "outputSchema",
+     "threadId"
+    ],
+    "text_bytes": 413,
+    "text_sha256": "bf903f2fd6a9c408cdd25e705dffcb71dadb89de97f58c337d297b2a844cad14",
+    "schema_sha256": "0115dc0fcd7591595c73c83e8c54e6bf5ebb03cd280f5134309684983eeb311a",
+    "events": {
+     "turn_started": true,
+     "turn_completed_status": "completed",
+     "item_types": [
+      "agentMessage",
+      "reasoning",
+      "userMessage"
+     ],
+     "echo_matches_sent_text": true,
+     "echo_via": [
+      "item/started",
+      "item/completed"
+     ],
+     "agent_messages": 1,
+     "reply_sha256": "cb6544fc48297b96656f398f4c23a1200134bf2635ad221e210c116c87ed55d4",
+     "reply_exact": true,
+     "bound_usage_updates": 1,
+     "usage_update_after_turn_completed": false,
+     "last": {
+      "cacheWriteInputTokens": 0,
+      "cachedInputTokens": 0,
+      "inputTokens": 9284,
+      "outputTokens": 40,
+      "reasoningOutputTokens": 23,
+      "totalTokens": 9324
+     },
+     "window": 475000
+    },
+    "rollout": {
+     "record_indices": {
+      "event_msg/task_complete": [
+       29
+      ],
+      "event_msg/task_started": [
+       19
+      ],
+      "token_usage_record/None": [
+       27
+      ],
+      "turn_context/None": [
+       20
+      ],
+      "user_message": [
+       21
+      ]
+     },
+     "turn_context_model": "gpt-6-astra",
+     "turn_context_effort": "xhigh",
+     "task_started_model_context_window": 475000,
+     "task_complete_duration_ms": 2874,
+     "token_usage_record_thread_bound": true,
+     "task_complete_after_turn_completed_s": 0.002,
+     "turn_context_after_turn_completed_s": 0.002
+    }
+   },
+   {
+    "label": "ack-2",
+    "turn_id": "01a1dc54-b40a-7562-afd5-39e2e6d709b1",
+    "request_id": 9003,
+    "request_bytes": 787,
+    "request_sha256": "cd5849fb7bd62cabf0af588c7ef45f4c15b6d1382e8e064507b62981d5186bf4",
+    "request_param_keys": [
+     "effort",
+     "environments",
+     "input",
+     "model",
+     "outputSchema",
+     "threadId"
+    ],
+    "text_bytes": 414,
+    "text_sha256": "a1db8d64d8bdce932892da3a936579bf6575e28bf02a408bc4db69d4a3833180",
+    "schema_sha256": "6e77c0a1e272294e142388bd106e60c1a7f1d02b6d4694401b60cc158fffbcce",
+    "events": {
+     "turn_started": true,
+     "turn_completed_status": "completed",
+     "item_types": [
+      "agentMessage",
+      "userMessage"
+     ],
+     "echo_matches_sent_text": true,
+     "echo_via": [
+      "item/started",
+      "item/completed"
+     ],
+     "agent_messages": 1,
+     "reply_sha256": "c048c39038d90fced1063871a9fd470ad3f11c353fee677cf23e4768bdc3bf4a",
+     "reply_exact": true,
+     "bound_usage_updates": 1,
+     "usage_update_after_turn_completed": false,
+     "last": {
+      "cacheWriteInputTokens": 0,
+      "cachedInputTokens": 0,
+      "inputTokens": 9478,
+      "outputTokens": 15,
+      "reasoningOutputTokens": 0,
+      "totalTokens": 9493
+     },
+     "window": 475000
+    },
+    "rollout": {
+     "record_indices": {
+      "event_msg/task_complete": [
+       39
+      ],
+      "event_msg/task_started": [
+       31
+      ],
+      "token_usage_record/None": [
+       37
+      ],
+      "turn_context/None": [
+       32
+      ],
+      "user_message": [
+       33
+      ]
+     },
+     "turn_context_model": "gpt-6-astra",
+     "turn_context_effort": "xhigh",
+     "task_started_model_context_window": 475000,
+     "task_complete_duration_ms": 3128,
+     "token_usage_record_thread_bound": true,
+     "task_complete_after_turn_completed_s": 0.002,
+     "turn_context_after_turn_completed_s": 0.002
+    }
+   },
+   {
+    "label": "final",
+    "turn_id": "01a1dc54-c9d4-7503-8272-25234170b31a",
+    "request_id": 9004,
+    "request_bytes": 1587,
+    "request_sha256": "4a56afe961a96133ef5acaa0f0e0d0c7a5dd50efe409a7c746c4866eda1b03e2",
+    "request_param_keys": [
+     "effort",
+     "environments",
+     "input",
+     "model",
+     "outputSchema",
+     "threadId"
+    ],
+    "text_bytes": 204,
+    "text_sha256": "d793c69976316a710871ca711c566bd17cf51f3d2435a287f78d7c22549ef83a",
+    "schema_sha256": "dfd750ba38fd72f21d016c7881502e4ac03d121bf5c472f4dd3e48918655610b",
+    "events": {
+     "turn_started": true,
+     "turn_completed_status": "completed",
+     "item_types": [
+      "agentMessage",
+      "reasoning",
+      "userMessage"
+     ],
+     "echo_matches_sent_text": true,
+     "echo_via": [
+      "item/started",
+      "item/completed"
+     ],
+     "agent_messages": 1,
+     "reply_sha256": "4abfa5865ea33aeadce7a40acac2cf779081cf847802caad19527a2fa8b5fe63",
+     "reply_exact": true,
+     "bound_usage_updates": 1,
+     "usage_update_after_turn_completed": false,
+     "last": {
+      "cacheWriteInputTokens": 0,
+      "cachedInputTokens": 0,
+      "inputTokens": 9738,
+      "outputTokens": 70,
+      "reasoningOutputTokens": 45,
+      "totalTokens": 9808
+     },
+     "window": 475000
+    },
+    "rollout": {
+     "record_indices": {
+      "event_msg/task_complete": [
+       51
+      ],
+      "event_msg/task_started": [
+       41
+      ],
+      "token_usage_record/None": [
+       49
+      ],
+      "turn_context/None": [
+       42
+      ],
+      "user_message": [
+       43
+      ]
+     },
+     "turn_context_model": "gpt-6-astra",
+     "turn_context_effort": "xhigh",
+     "task_started_model_context_window": 475000,
+     "task_complete_duration_ms": 3929,
+     "token_usage_record_thread_bound": true,
+     "task_complete_after_turn_completed_s": 0.002,
+     "turn_context_after_turn_completed_s": null
+    },
+    "verdict": "ready",
+    "findings": 0
+   }
+  ],
+  "admissions": {
+   "before_launch": {
+    "S": 2177,
+    "S_definition": "developer instructions, packet as one input text and the review schema, serialized compactly as one request body",
+    "S_plus_reserve": 14177,
+    "ceiling": 600000,
+    "projection_lower_bound": 16282,
+    "transport_reserve": 12000
+   },
+   "per_turn": [
+    {
+     "B": 440,
+     "C": 736,
+     "P": 0,
+     "R": 1587,
+     "W": 475000,
+     "aggregate": 14763,
+     "aggregate_ok": true,
+     "context": 256440,
+     "context_ok": true,
+     "label": "preflight",
+     "previous_turn": null,
+     "reserves": 256000,
+     "turn_number": 0,
+     "usage": "gated first turn"
+    },
+    {
+     "B": 771,
+     "C": 1176,
+     "P": 9178,
+     "R": 1587,
+     "W": 475000,
+     "aggregate": 15534,
+     "aggregate_ok": true,
+     "chunk_body_equals_cut": true,
+     "chunk_limit": 160000,
+     "chunk_ok": true,
+     "context": 265949,
+     "context_ok": true,
+     "label": "ack-1",
+     "previous_turn": "preflight",
+     "reserves": 256000,
+     "turn_number": 1,
+     "usage": {
+      "max": 95,
+      "reading": {
+       "pct": 23,
+       "resetsAt": 1795256549,
+       "window": "primary"
+      },
+      "reserve": 3,
+      "result": "ok"
+     }
+    },
+    {
+     "B": 787,
+     "C": 1947,
+     "P": 9324,
+     "R": 1587,
+     "W": 475000,
+     "aggregate": 16321,
+     "aggregate_ok": true,
+     "chunk_body_equals_cut": true,
+     "chunk_limit": 160000,
+     "chunk_ok": true,
+     "context": 266111,
+     "context_ok": true,
+     "label": "ack-2",
+     "previous_turn": "ack-1",
+     "reserves": 256000,
+     "turn_number": 2,
+     "usage": {
+      "max": 95,
+      "reading": {
+       "pct": 23,
+       "resetsAt": 1795256549,
+       "window": "primary"
+      },
+      "reserve": 3,
+      "result": "ok"
+     }
+    },
+    {
+     "B": 1587,
+     "C": 2734,
+     "P": 9493,
+     "R": 1587,
+     "W": 475000,
+     "aggregate": 16321,
+     "aggregate_ok": true,
+     "chunks_reconstruct_packet": true,
+     "context": 267080,
+     "context_ok": true,
+     "label": "final",
+     "previous_turn": "ack-2",
+     "reserves": 256000,
+     "turn_number": 3,
+     "usage": {
+      "max": 95,
+      "reading": {
+       "pct": 23,
+       "resetsAt": 1795256549,
+       "window": "primary"
+      },
+      "reserve": 3,
+      "result": "ok"
+     }
+    }
+   ]
+  },
+  "final_recheck": {
+   "bound_seconds": 10,
+   "accepted_after_turn_completed_s": 0.002,
+   "polls": 1,
+   "complete_history_turns": [
+    "preflight",
+    "ack-1",
+    "ack-2",
+    "final"
+   ],
+   "spans": {
+    "ack-1": [
+     19,
+     29
+    ],
+    "ack-2": [
+     31,
+     39
+    ],
+    "final": [
+     41,
+     51
+    ],
+    "preflight": [
+     1,
+     17
+    ]
+   },
+   "seal_is_prefix": true,
+   "declarations_final": [
+    {
+     "count": 10,
+     "index": 2,
+     "ordinal": 2,
+     "payload_sha256_o1_form": "ca55aff67b5a8ac00217e780f73d56f058e6cf4be69dd15c28a01c4546e92ea0",
+     "record_bytes": 17821,
+     "record_line_sha256": "d669758a90990828c04fe352e794dfc32eb6b1eb0687f9899f59683a0ef53d3a",
+     "role": "developer",
+     "tools_sha256": "f6aebfc1994c2973ead214100cb9e82a44aa547c63ee77e64d638274c1d941b0"
+    }
+   ],
+   "declared_tools_final_equal_seal": true,
+   "accepted_rollout_bytes": 126975,
+   "accepted_rollout_sha256": "e436594421acb39711c9715376d4528414d41026194e56170b83dd1188b4cec1",
+   "after_exit_rollout_bytes": 126975,
+   "after_exit_rollout_sha256": "e436594421acb39711c9715376d4528414d41026194e56170b83dd1188b4cec1",
+   "after_exit_equals_accepted": true,
+   "private_log_counts_at_acceptance": {
+    "in": 99,
+    "out": 15
+   },
+   "private_log_counts_after_exit": {
+    "in": 99,
+    "out": 15
+   },
+   "private_log_problems": [],
+   "server_requests": [],
+   "compaction": [],
+   "activity": [],
+   "error_notifications": [],
+   "user_config_sha256_unchanged": true
+  },
+  "rollout": {
+   "path": "<codex-sessions>/2026/11/14/rollout-2026-11-14T23-11-29-01a1dc54-8739-78d3-9428-7716057b1da4.jsonl",
+   "kept": "native storage only, never copied",
+   "record_types": {
+    "event_msg/item_completed": 10,
+    "event_msg/task_complete": 4,
+    "event_msg/task_started": 4,
+    "event_msg/thread_settings_applied": 4,
+    "event_msg/token_count": 4,
+    "response_item/additional_tools": 1,
+    "response_item/message": 13,
+    "response_item/reasoning": 2,
+    "session_meta/None": 1,
+    "token_usage_record/None": 4,
+    "turn_context/None": 4,
+    "world_state/None": 1
+   },
+   "item_completed_types": {
+    "AgentMessage": 4,
+    "Reasoning": 2,
+    "UserMessage": 4
+   },
+   "message_roles": {
+    "assistant": 4,
+    "developer": 4,
+    "user": 5
+   },
+   "ordinals_contiguous": true,
+   "session_meta": {
+    "cli_version": "0.167.2",
+    "creator_ids_present": true,
+    "cwd": "<probe-dir>/reviewer-cwd",
+    "cwd_equals_reviewer_dir": true,
+    "history_mode": "paginated",
+    "id_equals_thread": true,
+    "keys": [
+     "base_instructions",
+     "cli_version",
+     "context_window",
+     "creator_account_id",
+     "creator_user_id",
+     "cwd",
+     "history_mode",
+     "id",
+     "memory_mode",
+     "model_provider",
+     "originator",
+     "runtime_workspace_roots",
+     "session_id",
+     "source",
+     "timestamp"
+    ],
+    "memory_mode": "disabled",
+    "model_provider": "openai",
+    "originator": "amc_rc2_observer",
+    "source": "vscode"
+   },
+   "token_count_windows": [
+    475000,
+    475000,
+    475000,
+    475000
+   ]
+  },
+  "notifications": {
+   "methods": {
+    "account/rateLimits/updated": 4,
+    "account/updated": 1,
+    "item/agentMessage/delta": 29,
+    "item/completed": 10,
+    "item/started": 10,
+    "remoteControl/status/changed": 1,
+    "thread/readState/changed": 4,
+    "thread/started": 1,
+    "thread/status/changed": 8,
+    "thread/tokenUsage/updated": 4,
+    "turn/completed": 4,
+    "turn/moderationMetadata": 4,
+    "turn/started": 4,
+    "warning": 1
+   },
+   "warning": "one, after thread/started: code mode unavailable because code_mode_host is disabled; code mode fails closed (as at O1)",
+   "usage_updates": {
+    "count": 4,
+    "all_thread_bound": true,
+    "windows": [
+     475000
+    ],
+    "any_after_turn_completed": false
+   }
+  }
+ },
+ "o1_order": {
+  "path": "<codex-sessions>/2026/11/14/rollout-2026-11-14T19-48-55-01a1db9b-13d3-7630-b232-14ec188890f1.jsonl",
+  "sha256": "15f4d7782606deb5ab95ae9b9505e8a0eb9d2252a626fbb2dad6859c102af13c",
+  "sha256_expected": "15f4d7782606deb5ab95ae9b9505e8a0eb9d2252a626fbb2dad6859c102af13c",
+  "sha256_matches": true,
+  "bytes": 120773,
+  "records": 42,
+  "first_task_complete": {
+   "index": 17,
+   "ordinal": 17,
+   "turn_id": "01a1db9b-13e5-7340-8c72-31498cb9c3df"
+  },
+  "declaration_precedes_first_task_complete": true,
+  "declaration": {
+   "count": 10,
+   "index": 2,
+   "ordinal": 2,
+   "payload_sha256_o1_form": "fc13112095a07928237af7aca0c2e245a8ffcdbd4ea4d10aa8b073968db21a78",
+   "record_bytes": 17821,
+   "record_line_sha256": "4a855fa719905db0c931f913067467334f01d0371ea0bb2c242f96505a48a07c",
+   "tools_sha256": "f6aebfc1994c2973ead214100cb9e82a44aa547c63ee77e64d638274c1d941b0"
+  },
+  "how": "read-only, no model use: only the exact O1 rollout named by rc2-protocol-observation.json, its hash checked; no other native session read"
+ },
+ "boundary": {
+  "result": "PASS",
+  "conditions": [
+   {
+    "condition": "thread/start accepts environments: [] and its response shows thread.environments exactly []",
+    "result": true
+   },
+   {
+    "condition": "one declared set, unchanged from the preflight to the end, no tool item and no server request, seal-time bytes a prefix of the final bytes, complete history for every turn in events and rollout, each task_complete within 10 s of its turn/completed, and bytes after exit equal to those at acceptance",
+    "result": true
+   },
+   {
+    "condition": "O1's declaration record precedes its first turn's task_complete",
+    "result": true
+   }
+  ]
+ },
+ "o2_failure_conditions": {
+  "profile_unavailable": false,
+  "a_window_not_475000": false,
+  "a_turn_context_with_another_model_or_effort": false,
+  "model_rerouted_notification": false
+ },
+ "plan_checks": [
+  {
+   "check": "--strict-config accepts the three profile keys; config/read shows them from the session flags",
+   "result": "observed",
+   "detail": "model gpt-6-astra, model_reasoning_effort xhigh, model_context_window 500000, each origin sessionFlags",
+   "ref": "section 10 O2; 3.8; 6.5 steps 5, 7"
+  },
+  {
+   "check": "config/read's model_auto_compact_token_limit and its scope, as recorded facts only",
+   "result": "recorded",
+   "detail": "model_auto_compact_token_limit null, model_auto_compact_token_limit_scope null, both with no origins entry; model_post_turn_compact_threshold_percent null",
+   "ref": "section 10 O2"
+  },
+  {
+   "check": "model/list lists the model with xhigh",
+   "result": "observed",
+   "detail": "gpt-6-astra, not hidden, efforts low..ultra including xhigh",
+   "ref": "section 10 O2; 6.5 step 7"
+  },
+  {
+   "check": "thread/start response's model, reasoningEffort, modelProvider and thread.environments",
+   "result": "observed",
+   "detail": "gpt-6-astra, xhigh, openai, []",
+   "ref": "section 10 O2; 6.5 step 8"
+  },
+  {
+   "check": "each turn's turn_context model and effort, and each bound counter's window",
+   "result": "observed",
+   "detail": "four turn_context records gpt-6-astra/xhigh; four bound thread/tokenUsage/updated, each window 475000",
+   "ref": "section 10 O2; 6.5 step 10"
+  },
+  {
+   "check": "every additional_tools record: its position, canonical tools sha256 and sorted (namespace, name, type) list",
+   "result": "observed",
+   "detail": "one record at index 2 (ordinal 2), before the preflight task_complete at index 17; tools sha256 f6aebfc1...; 10 tools, equal to O1",
+   "ref": "section 10 O2; 6.5 step 9"
+  },
+  {
+   "check": "the rollout's record types and its world_state environments",
+   "result": "observed",
+   "detail": "the 12 types of step 1's allowlist only; world_state environments {} with no filesystem block",
+   "ref": "section 10 O2; 6.5 step 9"
+  },
+  {
+   "check": "per turn: rollout turn_context, task_started, token_usage_record, task_complete and user-message records, the task_complete delay after turn/completed; rollout sha256 at acceptance and after exit",
+   "result": "observed",
+   "detail": "all four turns complete; each task_complete already present at the first poll (0.002 s); accepted e4365944... equals after exit",
+   "ref": "section 10 O2; 6.5 step 11"
+  },
+  {
+   "check": "read-only, no model use: where O1's retained rollout wrote its additional_tools record, relative to its first task_complete",
+   "result": "observed",
+   "detail": "index 2 (ordinal 2) before index 17 (ordinal 17); O1 rollout sha256 unchanged",
+   "ref": "section 10 O2; 6.5 step 9 timing"
+  },
+  {
+   "check": "the bounded complete-history recheck before acceptance, then close, then re-read",
+   "result": "observed",
+   "detail": "accepted on the first poll; process group closed only after acceptance (SIGTERM, exit 0); bytes after exit identical",
+   "ref": "section 6.5 step 11 (L6-1 repair)"
+  },
+  {
+   "check": "admission before every turn (bytes, context, usage)",
+   "result": "observed",
+   "detail": "largest aggregate 16,321 <= 600,000; largest context check 267,080 <= 475,000; usage 23% weekly, ok",
+   "ref": "section 6.4"
+  },
+  {
+   "check": "no prompt asks for a tool; no tool call, server request, compaction or overflow provoked",
+   "result": "held",
+   "ref": "section 10 O2 conditions; section 15"
+  }
+ ],
+ "non_blocking_observations": [
+  "With environments: [] the world_state environments block holds no environment and no filesystem entry (O1: a local bash environment with read on :root). The thread/start response shows runtimeWorkspaceRoots [] and activePermissionProfile null (O1: runtimeWorkspaceRoots [<probe-dir>/reviewer-cwd]). The same 10 tools stay declared, functions.exec included, and world_state top_level_tools names them. Whether a declared tool could act without an environment was not observed and is not inferred; the guarantee stays the accepted-record guarantee (section 3.3).",
+  "config/read shows all 22 controls effective; 20 report origin sessionFlags; features.code_mode and features.sleep_tool are effective false with no origins entry, and experimentalFeature/list shows both disabled. A receipt binding origins would need to account for this.",
+  "The O1-form record hash (sha256 of the payload with sorted keys) includes the per-thread record id, so it differs between threads (O1 fc131120..., O2 ca55aff6...). The canonical tools sha256 (sorted keys, compact separators, UTF-8) is id-free and equal at O1 and O2: f6aebfc1994c2973ead214100cb9e82a44aa547c63ee77e64d638274c1d941b0. The declaration record is 17,821 bytes in both.",
+  "Every task_complete and turn_context was already in the rollout at the first poll after turn/completed (about 0.002 s), so the 10-second waits were not exercised natively. The dry run exercised them against the fake app-server.",
+  "cachedInputTokens was 0 on every turn. Native input stayed at or below P + B on every later turn (9,284 <= 9,949; 9,478 <= 10,111; 9,738 <= 11,080), and the preflight input 9,162 is under the 64,000 host bound, at this tiny size only.",
+  "The thread/start response carries approvalsReviewer auto_review and multiAgentMode explicitRequestOnly, as at O1; world_state multi_agent_mode explicitRequestOnly.",
+  "The developer instructions and packet preface keep O1's text (\"You have no tools ...\"), because section 10 lets the client gain only the listed additions. The product preface of section 6.3 differs and is not observed here.",
+  "Codex weekly usage: budget gate 22.0% (rollout-derived), native 23% before model use, 23% in every per-turn check and in the rollout's token_count records; same reset 2026-11-21T10:22:29Z. One thread of about 38,000 tokens moved no integral reading.",
+  "The thread ran in <probe-dir>, outside any project, so it belongs to no project attempt and is not counted by usage (section 10 N7).",
+  "The observer grew from 38,861 to 73,571 bytes; section 12 counts it as measured in the step-2 estimate."
+ ],
+ "private_evidence": {
+  "directory": "docs/supporting/codex-usage-feedback/dump/rc2-implementation/step-1b-attempt-1/work (ignored by docs/supporting/codex-usage-feedback/.gitignore); <private> below",
+  "manifest": {
+   "path": "<private>/work/private-manifest.txt",
+   "sha256": "f5ae11a9950f290fe23fa0a63864b480428b2522c734b302f8056da870fd1a99",
+   "files": 108,
+   "format": "<sha256>  <private>/<relative path>\\n, sorted by path; excludes itself and the schema dump"
+  },
+  "sha256": {
+   "<private>/work/o2/run-1/o2-facts.json": "836a6dd2221ab8550676e389f283d6cfe34e3e84f3933aae4db08421fedf74a8",
+   "<private>/work/o2/run-1/protocol.jsonl": "48fae0498f1f525ace4727c02697735617383eb30676a4572c38a723c67706f5",
+   "<private>/work/o2/run-1/seal.json": "f0bfaf92add4d4378a4edc3d7ae9eaaaaea8d77795936faa7871dc8351049ac0",
+   "<private>/work/o2/run-1/turns.jsonl": "0c649b3cf3bba1cf516c324b010a3da32f9a87455359be7aad52dcd1160f5e45",
+   "<private>/work/o2/run-1/thread.json": "32e5ea67ed5b2781899583dc2ccf9631f59fd1e5ae5d1399509e7f55dfe86f98",
+   "<private>/work/o2/run-1/stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "<private>/work/o2/run-1/sent/preflight.txt": "cbb51381f54a75e80f00af6b5eebff552af7ba3c82584fbeb30315ff08175b75",
+   "<private>/work/o2/run-1/sent/ack-1.txt": "bf903f2fd6a9c408cdd25e705dffcb71dadb89de97f58c337d297b2a844cad14",
+   "<private>/work/o2/run-1/sent/ack-2.txt": "a1db8d64d8bdce932892da3a936579bf6575e28bf02a408bc4db69d4a3833180",
+   "<private>/work/o2/run-1/sent/final.txt": "d793c69976316a710871ca711c566bd17cf51f3d2435a287f78d7c22549ef83a",
+   "<private>/work/o2/budget-log-record.json": "534f18a58161af7f58f6b5ab0dcff1b30d0fc935435dfcaf452150ea78eeebbe",
+   "<private>/work/o2/budget.out": "dc51b8c96c2d745df3bd5590d990230a482fd247123599548e0632fdbf97fc22",
+   "<private>/work/o2/login-status.out": "16118df3eb3595e44a4721878cef0f79910e6564e10ff0e78e451e7c4e478947",
+   "<private>/work/o0/schema-manifest.txt": "23849d8249c26ef0dd3443205538002a0b5abd833b410bc24644f207bc270791",
+   "<private>/work/fake/codex": "89468d4a59dc2ec6e030a2c558e9640d8e96514f411ca96c55e53955ccf55826",
+   "<private>/work/checks/validate_on_o1.py": "5b257be7ec8b048ff577c992fcff321813c202e323b984764275c90cd9a12593",
+   "<private>/work/build_public.py": "97e5c3e448959157d801b81685161189631a4735833335c73790bfb05668422b"
+  },
+  "dry_run_files": 75
+ },
+ "limits": "Engineering observation of one synthetic thread under the normal measured usage policy, behind the recorded gate. Not an independent review, not qualification, not a receipt, not owner acceptance. It observes declarations and counters only: no tool was called or provoked, and no server request, compaction or overflow was provoked. It does not show that a declared tool cannot reach out-of-packet content, nor that 475,000 is the backend maximum. No product code, plan, charter, addendum or configuration changed; no quota changed; no continuation attempted."
+}

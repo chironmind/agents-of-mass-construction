@@ -1,0 +1,459 @@
+diff --git a/docs/supporting/codex-usage-feedback/charter-proposal.md b/docs/supporting/codex-usage-feedback/charter-proposal.md
+index 4b3a3247..bd799303 100644
+--- a/docs/supporting/codex-usage-feedback/charter-proposal.md
++++ b/docs/supporting/codex-usage-feedback/charter-proposal.md
+@@ -10,7 +10,7 @@ charter. Keep rule IDs. Other approval, reviewer, ownership and privacy rules st
+ 
+ | Rule/location | Proposed amendment |
+ |---|---|
+-| RULE-5 | Intake starts or resumes one deliverable in a continuing project. After a deliverable completes, the user's next intake starts a new record and may cite settled project decisions instead of re-asking them. |
++| RULE-5 | Intake starts or resumes one deliverable in a continuing project. Its record is in the resolved deliverable supporting directory (legacy: `docs/supporting/`; nested: `docs/deliverables/<id>-<slug>/supporting/`). After completion, the user's next intake starts a new record and may cite settled project decisions instead of re-asking them. |
+ | RULE-6 | A spec governs one deliverable and its phases; that deliverable has its own intake citations, review and approval. Project glossary remains shared. |
+ | RULE-10 | Completion of all approved phases completes the deliverable. It does not close the project to future intake, grant authority for another deliverable or create owner acceptance beyond recorded decisions. |
+ | RULE-15 | Commits for new indexed work name deliverable identity as well as stage/phase or brief path. Historical commits are not rewritten. |
+@@ -21,6 +21,7 @@ charter. Keep rule IDs. Other approval, reviewer, ownership and privacy rules st
+ | RULE-28 | Progress shows the active deliverable and completed-deliverable history, with the source revision/time for hosted snapshots. |
+ | RULE-33 | The phase command is scoped to one deliverable. Project-level locking prevents concurrent runs; another deliverable starts only at the user's request after completion. |
+ | RULE-34 | The selected design is saved with every required source/asset under the deliverable's design directory; the legacy layout keeps `docs/design/`. |
++| RULE-36 | Candidate issues live in the resolved deliverable supporting directory (legacy: `docs/supporting/issue-candidates.md`; nested: `docs/deliverables/<id>-<slug>/supporting/issue-candidates.md`). The project-wide known-issues list links the actual scoped or project-level decision accepting the limitation. |
+ | Codex addendum RULE-28 | Native progress/inline briefs remain the default; optional Sites presents committed progress and designs where available, with native fallback and the same recorded approvals. |
+ | Codex addendum RULE-13/16/33/35 | Bind execution grants, revisions, controller continuation and host transition to the active deliverable; preserve existing permission and approval boundaries. |
+ | Claude addendum corresponding lifecycle/design/progress bullets | Bind existing Claude host actions to the shared active deliverable and paths; retain Claude's artifact and approval implementations. Maintainer coordinates wording with Claude's adapter plan. |
+@@ -34,6 +35,7 @@ docs/
+   supporting/
+     handoff.md                       current-deliverable pointer
+     amc-notes.md, executions/, temp/  shared notes/attempt index/private scratch
++    project-decisions/, start-recovery/  project choices and preserved start recovery
+   deliverables/
+     d0001-first-delivery/
+       spec.md, risks.md, design/
+diff --git a/docs/supporting/codex-usage-feedback/claude-handoff.md b/docs/supporting/codex-usage-feedback/claude-handoff.md
+index 207faf25..63113197 100644
+--- a/docs/supporting/codex-usage-feedback/claude-handoff.md
++++ b/docs/supporting/codex-usage-feedback/claude-handoff.md
+@@ -9,14 +9,17 @@ Read `plan.md` P3–P5 and `contracts.md` C1, approved maintainer amendments, an
+ eventual common resolver API/tests. This handoff authorizes no implementation today.
+ 
+ Codex provides `common/scripts/amc_context.py`, shared command/status contracts and
+-legacy/nested fixtures. Claude implements its own files on the same feature branch,
+-with a Codex-reviewed adapter plan and implementation. Do not edit `codex/`.
++legacy/nested fixtures. Before implementation, Claude must obtain Codex RULE-12 review
++and recorded maintainer approval of its adapter plan. Then implement its own files on
++the same feature branch and obtain Codex implementation review. Do not edit `codex/`.
+ 
+ Required changes:
+ 
+ - Resolve intake/spec/phase/review/risk/design/handoff paths from the shared context.
+ - Let explicit next-deliverable intake pass the done-stage guard without overwriting
+   legacy intake. Preserve resume and RULE-16 revisions within one active deliverable.
++- Implement both boundary hooks and C1's routing/recovery/usage-marker contracts, so
++  saved pending state cannot cross into a new deliverable.
+ - Update Artifact progress to show active/history identity and scoped pending decisions.
+   Preserve ArtifactData semantics and all Claude approval/clear behavior.
+ - Save selected designs to the scoped design root; retain legacy `docs/design/`.
+@@ -25,7 +28,8 @@ Required changes:
+ - Run Claude tests with scratch/bytecode outside its source tree; add actual coverage
+   for legacy/nested operation and cross-host handoff. Both editions' suites are mandatory.
+ 
+-Expected file set is P5's row. Report a missing file or contract as a proposed plan
+-correction before adding scope. Retain Claude's review prompts/replies, checks and handoff
++Expected file set is P5's proposed row; Claude's reviewed, maintainer-approved adapter
++plan may correct it. Report a missing file/contract before adding scope. Retain reviews
++and checks according to `review-subjects.md`, with Claude's records and handoff
+ under `docs/supporting/deliverables-claude/`. Do not merge until all suites and both
+ vendors' required reviews are complete. Maintainer controls publication and merge.
+diff --git a/docs/supporting/codex-usage-feedback/contracts.md b/docs/supporting/codex-usage-feedback/contracts.md
+index 2225cd02..b1d69fd2 100644
+--- a/docs/supporting/codex-usage-feedback/contracts.md
++++ b/docs/supporting/codex-usage-feedback/contracts.md
+@@ -14,7 +14,16 @@ project lock, usage ledger and `docs/supporting/temp/` private evidence root.
+ deliverable identity. Each deliverable owns its intake, spec, risk/design records,
+ plans/briefs/closeouts, decisions, gates, review subjects, issue candidates and handoff.
+ Keep `docs/supporting/handoff.md` as the project entry pointer for indexed projects;
+-it names the active ID and links its scoped handoff. Legacy handoffs remain unchanged.
++it names the active ID and links its scoped handoff. Before replacing a legacy handoff,
++copy its exact bytes to `docs/supporting/legacy-d0001-handoff.md` and link that snapshot.
++Start may rewrite only the index, this project pointer and the marked AMC section of
++`AGENTS.md`; every other pre-existing tracked byte remains unchanged. Record these
++explicit pointer exceptions in the compatibility proof; preserve all owner text.
++Project-level decisions (settings, setup, takeover, lock/recovery and starting a new
++deliverable) go to `docs/supporting/project-decisions/`, distinct from legacy d0001's
++`docs/supporting/decisions/`. `issues` accepts committed unchanged decisions only from
++these two roots or an indexed deliverable's resolved decisions root, with existing
++path/consent checks. A project issue links the actual scoped source, not a copied answer.
+ 
+ The committed `docs/deliverables.md` contains frontmatter `type: deliverables`, a
+ summary, and exactly one `amc-deliverables` JSON fence. Example:
+@@ -27,7 +36,9 @@ summary, and exactly one `amc-deliverables` JSON fence. Example:
+ ```
+ 
+ IDs are strictly ascending `d` plus at least four decimal digits, never reused;
+-allocation uses max(existing)+1. Reject duplicate IDs, unknown versions/keys,
++Allocation uses the largest numeric ID in the committed index, any open/closed start
++journal or committed start-resolution decision, plus one; abandoned IDs stay reserved.
++Reject duplicate numeric IDs (including alternate zero padding), unknown versions/keys,
+ duplicate or missing active entries and more than one legacy entry. Legacy is first
+ and `d0001`. Slugs match `[a-z0-9]+(?:-[a-z0-9]+)*`, at most 64 characters, immutable.
+ Active is the final entry. Prior entries must be complete on main. Do not store a
+@@ -58,6 +69,10 @@ and naming functions. Nested branches: `amc/<id>/phase-<N>` and
+ `amc/<id>/brief/phase-<N>/<slug>`; worktrees/run markers get the same ID component.
+ Legacy branches/markers retain current names. The project lock remains global and
+ stores the pinned deliverable; adding an ID must not allow simultaneous project runs.
++New indexed transcript marker: `stage <stage> deliverable <id> [phase <N>]`; intake/spec
++omit phase. The common `stage` command and both usage readers use this format. No-index
++work keeps the existing marker; readers accept both and retain unknown historical
++attribution where no recorded identity exists. Never infer it from a repeated phase name.
+ 
+ Resolve from the invocation's recorded source (working tree for inspection, committed
+ HEAD/main for authorization). Pin ID/index hash at start. Before writes, compare active
+@@ -73,6 +88,37 @@ setup/preflight and acquiring the project lock. Require clean main and no other
+ controller, transition or worker; verify ownership when called by an intake controller.
+ Current deliverable must be complete unless this is first setup.
+ 
++Both hosts implement `deliverable_boundary(root, context)`, a read-only common hook
++returning `{pending:[{id,kind,record,resume}],host}`. Inspect saved as well as live state:
++unanswered questions, unfinished spec revisions, wave gates, active one-shot chains,
++incomplete transitions and controller receipts. A completed/settled chain is not pending;
++an expired setting alone grants no authority. Unknown/corrupt state or a missing hook
++blocks start with an actionable diagnostic. Common-only fixtures supply an explicit stub.
++Start refuses while any prior-deliverable item is unresolved. Resume its named flow and
++answer, or explicitly withdraw the pending intent through a committed project decision.
++The corresponding `resolve_deliverable_boundary(root, context, decision)` hook validates
++the recorded withdrawal against exact pending IDs/scope, preserves original records,
++marks only those items resolved and revokes associated receipts. Common exposes it as
++`deliverable-resolve --decision PATH`; this command never creates an answer. Re-run the
++read hook before start. No stale revision or one-shot mode is carried into the new scope.
++
++Routing applies equally to both skill entry points and the terminal controller:
++
++| State | Intake / terminal rough-idea argument | Spec request / PBBM `--revision` |
++|---|---|---|
++| No prior records | Explicit idea starts nested d0001; without one ask | Preserve supplied request; direct to first intake without drafting a spec |
++| Open intake | Resume when no new idea; differing supplied idea uses the decision below | Preserve request as an intake change; finish intake before spec |
++| Intake done, deliverable unfinished | No idea resumes the recorded next stage; differing idea uses the decision below | Draft changes follow spec normally; approved spec changes use RULE-16 |
++| Deliverable complete | Explicit invocation asks for an idea if absent, then starts next deliverable after boundary checks | Refuse reopening; preserve request and point to next-deliverable intake, without reinterpreting it automatically |
++
++A differing idea while work is unfinished produces one recorded Resume / Revise current
++scope / Stop question carrying the exact new text. Resume retains it as unapplied input;
++Revise appends an intake change or invokes RULE-16 for the active approved spec; Stop
++preserves it and checkpoints. Never overwrite the original rough idea or discard text.
++`amc_run.py --argument` follows this routing before its done return. PBBM without a
++revision still ends at done. Complete-deliverable specs cannot gain/reorder phases by
++revision and accidentally inherit old phase-N closeouts. These routes require tests.
++
+ Start writes a journal in Git's common directory containing expected HEAD, allocated ID,
+ explicit intended paths/hashes and transaction ID. Write index and initial open intake
+ with verbatim rough idea; commit them together with that transaction ID. On restart,
+@@ -81,6 +127,18 @@ unexpected HEAD/files stop for a decision. Never overwrite dirty records, alloca
+ second ID for the same transaction or reset history. Keep journal on failure.
+ Project pointer updates belong in that transaction. A full phase retains existing
+ closeout/merge semantics; no extra deliverable closeout or new owner acceptance is inferred.
++Status surfaces an open journal as a start blocker with
++`deliverable-recover --transaction ID`. Recovery offers Resume as journaled / Abandon
++uncommitted start / Stop and preserves the actual answer in a project decision. Resume
++requires expected HEAD and file hashes, or a separately inspected reconciliation.
++Abandon first copies journal-owned files and before-images unchanged into a committed
++`docs/supporting/start-recovery/<transaction>/` record, then restores only proven
++journal-owned pointer edits and clears only exact new files whose bytes were preserved.
++Unexpected/user-modified files are left in place and must be reconciled before closing
++the journal. Record the reserved ID in the committed decision; retain the closed journal.
++A matching start commit already on main is completed bookkeeping, not an abandonable
++transaction; never roll it back. Until recovery reaches a clean saved boundary, no new
++start runs. Tests inject faults around writes, commit and journal closing.
+ 
+ Status keeps existing stage values; adds `deliverable` and `deliverables`. On completion
+ `stage: done`, `next: null` still ends the current controller invocation, while a separate
+@@ -96,15 +154,19 @@ deliverable, spec hash when applicable, document content hashes and requested ac
+ unrelated record-only commits do not change that document scope. Invalid
+ or duplicate mappings are rejected before asking. Preserve existing permission context.
+ 
+-New answer: `{version:2,id,answer,selected_option_id}`; answer is the exact actual user
+-response, selected ID is nullable. Validate pending ID and scope, then consume once.
+-When the host exposes only a label, record `selection_source: label-match`; when a native
+-ID is returned, record `native-id`. Number mapping is permitted only when that exact
+-numbered menu was shown. Preserve host provenance without claiming authentication it lacks.
++New answer: `{version:2,id,answer,selected_option_id,selection_source}`; answer is the
++exact user response and selected ID is nullable. Sources are `native-id`, `label-match`,
++`number-match`, `alias-match` or `free-text`. The relay asserts this provenance; it is
++not host authentication. Validate pending ID and scope, then consume once. Number
++mapping is permitted only when that exact numbered menu was shown.
+ 
+ Normalize Unicode whitespace, case and only declared aliases. Never strip arbitrary
+ punctuation, match substrings, infer "yes" across unrelated choices, or ignore conditions.
+-An ID with contradictory attached text is not unconditional consent. Display labels are
++For every authorizing kind, an ID is accepted only when the raw answer normalizes
++exactly to that choice's ID, displayed label/number or declared alias. Any other text,
++including `after changing X`, is deterministically a change request with no authorizing
++selection, even if an ID accompanies it. Do not run a semantic-consent classifier.
++Display labels are
+ short (e.g. "Keep guided"); descriptions explain scope. Keep all option descriptions in
+ the record even when the native tool has a compact layout. No default submission.
+ 
+@@ -114,6 +176,9 @@ available, and falls back to numbered text only when no usable choice tool exist
+ Option limits never silently drop a choice; use a supported alternate presentation.
+ Legacy `{id,answer}` and pending records stay readable through exact stored mappings.
+ Never upgrade an ambiguous old answer into an approval or reuse another question's ID.
++Before P3 exists, P1 records implicit legacy `d0001` and `index_hash: null` (or null
++deliverable before initial setup); P4 adopts the shared resolver. Creating an index
++invalidates all earlier pending scopes, v1 and v2 alike, without rewriting their answers.
+ 
+ Persist the raw answer and selected meaning before actions; replay returns the stored
+ receipt rather than running the action again. Scope changed while waiting means no action,
+@@ -123,10 +188,12 @@ host adapter and exact requested permissions, not generic execution-mode authori
+ ## C3 — Review admission
+ 
+ New host setting `review_budget` is a closed object: profile version, reviewer model,
+-qualified CLI version, context window, visible-input budget, output reserve, host reserve,
+-safety margin and count mode. Validate positive integers and total <= context window.
+-Changing model/CLI/profile invalidates qualification. Counts never alter review subject,
+-provider, required evidence or review-lap accounting.
++context window, visible-input budget, output reserve, host reserve, safety margin and
++count mode. Validate positive integers and total <= context window. Shipped defaults
++contain candidate profile parameters, not a claim that a CLI version is qualified.
++Qualification receipts bind actual CLI version, model, profile hash, package identity,
++counter method and execution evidence. Changing any binding requires requalification.
++Counts never alter review subject, provider, required evidence or review-lap accounting.
+ 
+ Prefer a supported exact counter from the already-authorized CLI route if P0 establishes
+ one. Treat API-only token counting as unavailable without separate authorization. Count
+@@ -142,6 +209,29 @@ windows need a reviewed qualified profile; do not assume all Claude models have
+ P0 compares estimates with actual synthetic request usage, including high-entropy text,
+ and records the qualified version. A measured underestimate blocks this fallback.
+ 
++Runtime requalification is part of `amc_preflight.py --review-budget --root PROJECT`.
++When a binding changes, preflight runs the same finite synthetic qualification set via
++the already-authorized CLI route, subject to the usage gate. This bootstrap uses fixed
++tiny inputs (each <=8 KiB), no project data and no normal review admission recursion.
++It measures native input usage including cache counters without double-counting, retains
++the baseline host/schema overhead and verifies the configured reserves and model window.
++Actual window evidence must be present; an unknown window does not pass. Commit a safe
++execution record and receipt referencing the private probe streams; success resumes the
++original unfinished lap with its subject/findings/budget unchanged. Failure checkpoints
++with `Review profile unqualified` and that exact preflight resume command. A normal CLI
++upgrade therefore needs a new receipt, not a new AMC release. Do not retry indefinitely.
++
++Before P2 lands, admission must also pass representative baseline spec, plan, brief-set
++and code packets built from synthetic fixtures using the old assembler. Compare recorded
++real packet sizes/shapes locally (including this 361,671-byte plan packet and the prior
++project-p failure/retry sizes); do not upload those live-project contents for this test.
++Prove both unsafe-packet rejection and admission of routine previously successful work,
++including an in-flight subject. If the candidate 200,000-byte fallback refuses routine
++packets and no qualified exact route admits them, P2 is blocked pending a reviewed and
++maintainer-approved plan/profile revision. Do not ship a blanket regression or silently
++force users to restart their existing reviews. The 200,000 value is provisional pending
++this gate, not an accepted limitation or a release promise.
++
+ If neither counter nor fallback is qualified, stop before review with a specific
+ unsupported-profile diagnostic. Do not weaken the profile automatically. Even admitted
+ requests can hit provider limits; retain the exact failure and require new preparation
+@@ -151,24 +241,49 @@ All resource guards still apply. Admission includes instructions/schema/line num
+ not only evidence files. Refusal reports method, totals, budget, largest contributors,
+ and required reduction. No completed lap/false reviewer verdict is recorded. Deduplication
+ stores one full canonical text plus aliases; omitted unique evidence cannot be replaced
+-by a hash or reference that the tool-free reviewer cannot open. A scope split includes
+-an explicit cross-part review subject so interface inconsistencies remain reviewable.
++by a hash or reference that the tool-free reviewer cannot open. The preplanned subjects
++and their timing/budgets are in `review-subjects.md`. A later split requires a recorded
++user decision naming parent, children, each starting lap, allocated remaining quota and
++every carried finding ID's single owning child. Resolved/accepted history is preserved.
++Children plus their cross-part subject share the parent's remaining completed-lap budget;
++their allocations cannot sum above it without explicit additional-lap authorization.
++Cross-part review is a RULE-12 `change` subject for code (a `document` subject for a
++document split), with its allocation recorded before dispatch. It checks integration
++of the parts and cannot erase another child's open finding. Invalid or exhausted
++allocations block dispatch; regression tests cover split after lap 2 and no orphaned IDs.
+ 
+ ## C4 — Sites ownership and data
+ 
+ Host sidecar adds closed `presentation` settings: progress `native|sites` (default native)
+ and design `local|sites` (default local); the existing design `off|ask` setting still gates
+-design. Store Site bindings/provenance under host `bindings`, without credentials: project
+-progress ID and deliverable design IDs, version, URL, source hash/revision and update time.
++design. Store Site bindings/provenance in a dedicated closed `site_bindings` sidecar
++key, separate from transition role/brief `bindings`: project progress ID and deliverable
++design IDs, version, URL, source hash/revision and update time, without credentials.
++Host transition preserves `site_bindings` unchanged and never treats it as role settings.
+ The project records the user opt-in and exact presentation scope before any hosted write.
+ 
++Hosted publication is release-gated by a recorded, separately owner-authorized synthetic
++private-Site trial that verifies actual access, source export, version/update and resume
++behavior. Until it passes, settings validation rejects `sites` for either presentation
++setting; release behavior is native progress, local design and portable export only.
++An absent, unauthorized or failed trial removes hosted publication from this release,
++with that qualification gap disclosed for maintainer release/acceptance decisions.
++The isolated trial calls native tools directly with synthetic content; it does not need
++to enable a live project's `sites` setting. Its receipt binds tested tool/skill versions;
++a changed unqualified surface falls back until qualified again. Tool presence is not proof.
++
+ Owning relay detects available native tools and follows the installed Sites skill.
+ No tool names hard-coded into a Python network client. If missing, use native progress
+ and local design and record the limitation once. An already-bound Site preserves its
+ audience; only explicit user direction changes access. New Sites start owner-private.
+ 
+-Progress payload is an allowlisted projection of committed status, summaries and pending
+-question text approved for presentation. Never upload raw transcripts, review bundles,
++Progress payload is an allowlisted projection of committed status and summaries under
++the project's recorded presentation opt-in. Only validated `stage`, `approval` and `wave`
++questions, their displayed options and approval briefs may appear after RULE-17 redaction.
++Permission, recovery and unknown kinds render only `host decision pending`; never include
++their commands, request JSON, paths or options. Host adapters classify these kinds before
++projection; model-supplied labels cannot downgrade a host permission/recovery question.
++Never upload raw transcripts, review bundles,
+ credentials, arbitrary repository files or private temp paths. One updater processes
+ the latest source revision in order; stale updates cannot replace a newer projection.
+ Keep Site source in a separate ignored checkout; it must not push the product repository.
+diff --git a/docs/supporting/codex-usage-feedback/plan.md b/docs/supporting/codex-usage-feedback/plan.md
+index 05d4a5d2..7f89393f 100644
+--- a/docs/supporting/codex-usage-feedback/plan.md
++++ b/docs/supporting/codex-usage-feedback/plan.md
+@@ -48,7 +48,8 @@ Runtime Python stays stdlib-only. Claude retains its own artifacts and edition o
+   Codex writes common/Codex; Claude writes Claude; maintainer owns charter/addenda edits.
+ 
+ The detailed data/transition contracts in [contracts.md](contracts.md) are part of this
+-plan. [charter-proposal.md](charter-proposal.md) specifies maintainer-only amendments;
++plan; [review-subjects.md](review-subjects.md) fixes the review order, inputs and budgets.
++[charter-proposal.md](charter-proposal.md) specifies maintainer-only amendments;
+ approval of implementation does not authorize an agent to edit those protected files.
+ 
+ ## P0 — Authority, baseline and capability qualification
+@@ -68,8 +69,9 @@ Owner: Codex for records/probes; maintainer for charter/addenda. Depends on plan
+   the existing authentication route. Do not scrape credentials or call an undocumented
+   subscription endpoint. Record actual model, CLI version, counting method and limits.
+ - Qualify the fallback in C3 against synthetic prose, code, hex manifests, Unicode and
+-  structured-schema overhead. A failure blocks P2; revise/re-review its contract before
+-  proceeding. Capability evidence cannot silently select a materially different design.
++  structured-schema overhead and routine baseline spec/plan/brief/code packets. A failure
++  or regression blocks P2; revise/re-review and obtain maintainer approval before proceeding.
++  Capability evidence cannot silently select a materially different design.
+ - Inspect native Sites tools and installed skill in the owning surface; retain their
+   actual schemas and source/version behavior. No Site creation/deployment during planning.
+   Missing capability keeps P6's fallback testable and hosted qualification pending.
+@@ -83,6 +85,7 @@ Owner: Codex. Depends on P0. Files and tests are in the table below.
+   host permission semantics; normal AMC options never grant host permissions.
+ - Implement C2's versioned question/answer envelopes and human labels. Present options
+   through the host tool's `options` field, not just prose inside a free-text question.
++  P1 binds implicit legacy identity; P4 invalidates pre-index pending scopes on start.
+ - Record raw answer, displayed options, selected ID, provenance and scope binding.
+   Normalize only exact selection/labels/numbers/declared aliases. Conditional or conflicting
+   free text stays a change request; silence/preselection never produces a decision.
+@@ -98,6 +101,8 @@ Owner: Codex. Depends on P0; serialized after P1 because tests/host guidance ove
+ - Add `amc_review_budget.py`, C3's validated settings, and deterministic pre-dispatch
+   admission. Assemble the exact visible request including numbered files, diff, review
+   prompt and schema before budgeting. Account for reserved output and CLI overhead.
++  Runtime preflight can requalify changed CLI/model bindings using finite synthetic
++  probes and committed receipts; unknown/failing profiles checkpoint with a resume command.
+ - Keep current resource byte guards. Report measured versus estimated tokens, model,
+   context/budget profile, overhead reserve and largest input contributors. Budget refusal
+   creates a safe attempt record without launching the reviewer or completing a lap.
+@@ -111,6 +116,8 @@ Owner: Codex. Depends on P0; serialized after P1 because tests/host guidance ove
+ - Prove a synthetic sub-4-MB hash packet is blocked, prompts/schemas count, model changes
+   invalidate qualification, required inputs survive deduplication, and failure/timeout
+   streams and strict actual-model/effort/JSON validation remain intact.
++  Routine previously successful/in-flight packets must remain reviewable. Verify that
++  splitting a subject cannot reset laps or orphan carried findings (C3).
+ 
+ ## P3 — Shared deliverable context and lifecycle
+ 
+@@ -119,7 +126,8 @@ Owner: Codex in common. Depends on P0 amendments and P2. No independent merge be
+ - Implement `common/scripts/amc_context.py` as the single stdlib path/identity resolver,
+   used by both CLI and imported common checker. C1 defines the committed index, read-only
+   legacy behavior, fixed paths, branch/worktree names and pinned context.
+-- Add `context`, `deliverables` and `deliverable-start` commands; resolve all shared
++- Add `context`, `deliverables`, `deliverable-start`, `deliverable-resolve` and
++  `deliverable-recover` commands plus C1's two host boundary hooks; resolve all shared
+   stage/status/review/run-marker/decision/issue paths through that context. Read-only
+   commands never initialize an index. No-index status preserves its existing shape plus
+   additive identity fields; compact output exposes current deliverable and next intake.
+@@ -130,6 +138,8 @@ Owner: Codex in common. Depends on P0 amendments and P2. No independent merge be
+ - Starting a deliverable is a checked transaction on clean `main` under the project lock.
+   The prior deliverable must be complete; initial rough idea and new index entry commit
+   together. Journal interrupted writes/commit receipt and resume without a duplicate ID.
++  Saved pending revisions/questions/chains block start until answered or explicitly
++  withdrawn. Apply C1's routing table to every intake/spec/PBBM/terminal entry path.
+ - Final phase closeout on main determines completion; no second manually maintained done
+   flag. New intake freezes the prior ID in the index and activates the new ID. Old paths,
+   approval hashes and historical closeouts remain unchanged.
+@@ -160,8 +170,10 @@ Owner: Codex. Depends on P3. No independent merge before P5.
+ 
+ Owner: Claude for `claude/`; Codex supplies [handoff](claude-handoff.md). Depends on P3/P4.
+ 
+-- Claude plans its adapter changes against C1 and has Codex review them and their
+-  implementation; Codex never edits Claude source/tests. Keep this work on one branch.
++- Claude plans its adapter changes against C1, obtains Codex RULE-12 plan review and
++  recorded maintainer approval before implementing, then has Codex review implementation.
++  P5's file row is the proposed handoff inventory; Claude's approved plan may correct it.
++  Codex never edits Claude source/tests. Keep this work on one branch.
+ - Adapt Claude host instructions/skills, project pointers, usage/audit attribution,
+   progress artifact projection and design save paths. Preserve Artifact/ArtifactData,
+   Claude's approval/clear behavior, Codex reviewer and model bindings.
+@@ -193,6 +205,8 @@ Owner: Codex. Depends on P4/P5 so it presents the final lifecycle.
+ - Test absent tools, disabled setting, stale/failed updates, resumed creation, scope-safe
+   projection and portable source export. A separate owner-authorized synthetic private
+   Site trial verifies actual hosting; mocks do not establish hosted acceptance.
++  Until that trial passes, reject `sites` settings; an unauthorized/failed trial leaves
++  hosted publication out of the release. Never project permission/recovery request details.
+ 
+ ## P7 — Qualification, review and delivery
+ 
+@@ -204,6 +218,8 @@ Owner: each vendor for its changes, other vendor for review; maintainer for acce
+ - External implementation reviews follow RULE-12: initial complete subject, at most five
+   completed laps; from lap 3 only carried findings and fix diff. Fix minor findings too;
+   follow-up laps are required while capacity remains. Preserve failed attempts separately.
++  The subject table fixes reviews before dependent work, including P3–P5 integration;
++  further partitioning requires a recorded amendment with C3's shared remaining budget.
+ - Keep interview, approved plan revision, raw prompt/reply, actual reviewer model/effort,
+   dispositions, commands/results and final handoff under this work record. Safe records
+   are signed commits; transport scratch stays ignored. No retrospective approvals.
+@@ -224,7 +240,7 @@ not arbitrary new files. New files are named explicitly. Overlapping steps run s
+ | P0 | Maintainer/Codex; plan approval | Maintainer only: `common/CHARTER.md`, `codex/CHARTER.md`, `claude/CHARTER.md`; Codex: this work record and its ignored `dump/` | Baseline suites; capability/ownership snapshots |
+ | P1 | Codex; P0 | `codex/scripts/amc_questions.py` (new), `amc_manage.py`, `amc_run.py`, `amc_pbbm.py`; `codex/reference/host-codex.md`; `codex/tests/test_questions.py` (new), `test_runtime.py`, `test_pbbm.py`, `test_iteration.py` | C2 interaction/replay/permission tests; Codex suite |
+ | P2 | Codex; P0/P1 | `codex/scripts/amc_review_budget.py` (new), `amc_review.py`, `amc_state.py`, `amc_preflight.py`; `codex/codex-defaults.json`; `codex/reference/host-codex.md`; `codex/tests/test_review_budget.py` (new), `test_runtime.py`, `test_evidence.py`, `test_iteration.py` | C3 packet/metadata/failure tests; Codex suite |
+-| P3 | Codex/common; P0/P2 | `common/scripts/amc_context.py` (new), `amc_check.py`; `common/GLOSSARY.md`; `common/reference/session.md`, `stage-common.md`, `settings.md`, `stages/*.md`; `common/templates/*.md`; `common/tests/test_deliverables.py` (new), `test_amc_check.py`, `test_common_layer.py` | C1 lifecycle/transaction/path tests; common suite |
++| P3 | Codex/common; P0/P2 | `AGENTS.md` (hook contract); `common/scripts/amc_context.py` (new), `amc_check.py`; `common/GLOSSARY.md`; `common/reference/session.md`, `stage-common.md`, `settings.md`, `stages/*.md`; `common/templates/*.md`; `common/tests/test_deliverables.py` (new), `fixture_host/amc_host.py` (new), `test_amc_check.py`, `test_common_layer.py` | C1 lifecycle/transaction/path tests; common suite |
+ | P4 | Codex; P3 | `codex/scripts/amc_{core,paths,host,state,manage,run,pbbm,evidence,review,usage,audit,assets,preflight,package}.py`; `codex/skills/*/SKILL.md`; `codex/agents/*.md`; `codex/reference/host-codex.md`, `visuals.md`; `codex/templates/*.md`; `codex/GLOSSARY.md`, `README.md`; `codex/tests/test_{runtime,pbbm,evidence,iteration,shared_runtime,host_layer}.py` | PBBM B cycle; grant/transition/package tests |
+ | P5 | Claude; P3/P4 | `claude/scripts/amc_host.py`, `amc_statusline.py`; `claude/demo/audit.py`, `restart.py`; `claude/skills/*/SKILL.md`; `claude/agents/*.md`; `claude/reference/host-claude.md`; `claude/templates/*`; `claude/GLOSSARY.md`, `README.md`; `claude/tests/test_{host_layer,audit,usage,restart,amc_statusline}.py` | Claude suite; both takeover directions; all suites |
+ | P6 | Codex; P4/P5 | `codex/scripts/amc_sites.py` (new), `amc_state.py`, `amc_run.py`, `amc_pbbm.py`, `amc_assets.py`; `codex/codex-defaults.json`; `codex/templates/progress.html` (new); `codex/reference/sites.md` (new), `host-codex.md`, `visuals.md`, `offerings.md`; `codex/skills/visuals/SKILL.md`; `codex/GLOSSARY.md`, `README.md`; `codex/tests/test_sites.py` (new), `test_pbbm.py`, `test_iteration.py`, `test_host_layer.py` | Projection/export/fallback/resume tests; optional hosted trial |
+diff --git a/docs/supporting/codex-usage-feedback/risks-and-validation.md b/docs/supporting/codex-usage-feedback/risks-and-validation.md
+index c33202e9..23d42457 100644
+--- a/docs/supporting/codex-usage-feedback/risks-and-validation.md
++++ b/docs/supporting/codex-usage-feedback/risks-and-validation.md
+@@ -11,7 +11,7 @@ stage or independent checker ran. Mitigations below are incorporated in the plan
+ | Risk | Required mitigation | Proof |
+ |---|---|---|
+ | New delivery inherits old approval/completion | Bind ID and spec revision everywhere authority is consumed | Two specs with identical bytes and matching phase/brief names still cannot share grants, decisions, completion or markers |
+-| Migration loses audit links | Legacy resolver; no renames or rewritten records | Baseline fixtures retain every old tracked byte/link after new intake |
++| Migration loses audit links | Legacy resolver; no moves; exact old handoff snapshot | Retain every old tracked byte/link except the explicitly listed index/project-handoff/AGENTS AMC-pointer edits; snapshot the old handoff unchanged |
+ | Interrupted index creation duplicates work | Journal, expected HEAD, exact paths/hashes, commit receipt | Faults before/after each write and commit resume one ID or preserve an actionable blocker |
+ | Stale worktree/controller crosses deliverables | Pin context; compare main and stored identity before mutations | Paused A worker/answer/grant cannot mutate B |
+ | Token estimate mistaken for exact fit | Qualified model/version profile, reserves, explicit estimate label, provider failure handling | Hash-heavy rejection; observed estimate checks; unknown/model-upgrade profile refuses safely |
+@@ -26,10 +26,10 @@ stage or independent checker ran. Mitigations below are incorporated in the plan
+ | ID | Scenario and expected outcome | Step |
+ |---|---|---|
+ | A1 | Native option selection, terminal number, label and `keep guided` select the same offered choice once, preserving exact raw wording | P1 |
+-| A2 | Conditional/free-text answer, missing answer, stale question, changed scope and replay cannot produce a new approval | P1 |
++| A2 | Conditional/free-text answer, missing answer, stale question, changed scope and replay cannot produce a new approval; even an attached approval ID requires an exact permitted raw-answer mapping | P1 |
+ | A3 | Real host permission adapters preserve denial/cancel and request-specific scope | P1 |
+ | A4 | Complete assembled synthetic hash packet below old 4 MB cap exceeds budget and never launches Claude | P2 |
+-| A5 | Schema/instructions/line-number overhead counts; profile changes invalidate qualification; model/effort/schema checks remain required | P2 |
++| A5 | Schema/instructions/line-number overhead counts; runtime preflight requalifies changed versions using synthetic probes, or checkpoints with the exact resume command; model/effort/schema checks remain required | P2 |
+ | A6 | Duplicate text appears once with aliases; unique authority/deliverable/diff evidence remains complete; failed attempt is not a lap | P2 |
+ | A7 | Finish A, intake/spec/approve/build/merge B, start C; A/B records remain readable and scoped | P3–P5 |
+ | A8 | Existing no-index projects resume draft intake, revised spec and mid-wave build unchanged; completed ones can start nested B | P3–P5 |
+@@ -37,9 +37,16 @@ stage or independent checker ran. Mitigations below are incorporated in the plan
+ | A10 | Same-text specs in A/B cannot share grants, pending decisions, markers, risk/review results or completion | P4/P5 |
+ | A11 | Both directions of host transition preserve ID, history, owner guidance and actual review attribution | P5 |
+ | A12 | Optional Sites disabled/absent/failing permits workflow; successful projection shows source revision and scoped records | P6 |
+-| A13 | Interrupted Site creation reuses ID; out-of-order update cannot replace newer data; no private scratch in payload | P6 |
++| A13 | Interrupted Site creation reuses ID; out-of-order update cannot replace newer data; no private scratch or permission/recovery commands, paths, JSON or options appear in payload even under malicious model-supplied labels | P6 |
+ | A14 | Selected design export is complete, hashed, linked to its actual Site/version and decision; later hosted edits do not change it | P6 |
+ | A15 | Generated package resolves common context without the source checkout; all named actions/paths resolve | P7 |
++| A16 | Boundary hooks detect saved pending questions/revisions/wave gates/chains, not only processes; answer or scoped recorded withdrawal resolves them before a new start | P3–P5 |
++| A17 | Each C1 routing-table cell behaves identically in skills and terminal/PBBM entry points; complete specs cannot reopen, and a differing idea is preserved and receives Resume/Revise/Stop | P3–P5 |
++| A18 | Recovery after changed HEAD/files offers explicit choices, archives original bytes, reserves abandoned IDs, refuses committed-start rollback and exposes status/resume instructions | P3–P5 |
++| A19 | Representative baseline spec/plan/brief/code packets and in-flight reviews remain admissible; routine regression blocks P2 until a reviewed, approved revision | P0/P2 |
++| A20 | Split after lap 2 assigns every carried ID exactly once and cannot allocate more than the parent's remaining budget without an actual extra-lap decision | P2 |
++| A21 | P1 legacy/null v2 pending scopes invalidate after indexing; both usage readers distinguish indexed A/B markers while accepting legacy syntax | P4/P5 |
++| A22 | Without successful hosted qualification, both `sites` settings reject; transition preserves dedicated Site bindings; disabled release still supports native/local/export behavior | P6 |
+ 
+ ## Required implementation commands
+ 

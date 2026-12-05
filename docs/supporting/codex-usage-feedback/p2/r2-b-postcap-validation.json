@@ -1,0 +1,46 @@
+{
+  "result": "PASS",
+  "subject": "R2-B",
+  "finding": "L3-1",
+  "status": "checked minor fix",
+  "coverage": "not re-reviewed: lap limit reached",
+  "files": {
+    "codex/scripts/amc_review_budget.py": "27cee5a60f90f7e6eb386d283ae21eaaa85472673b19126259a52390fa2b4b83",
+    "codex/scripts/amc_review.py": "a72531225a08a47e6707afd33a775f2087a00a5f93ca7bde003f90c2a8ffa566",
+    "codex/scripts/amc_state.py": "a0e9807859bae71b3fabb2db288570d16173ecb1dbe46e629d3bce7f0a32141b",
+    "codex/scripts/amc_preflight.py": "50a3123b9a0c8e488cd0b4fd5179ec66495a54f8dca6d045e7909362459e0b20",
+    "codex/codex-defaults.json": "ab3cd5f352cd5d1eb580919700a725699fbe78b3de51856cc84cffb17af43447",
+    "codex/reference/host-codex.md": "b8004b13bdabbb8430c27e51ba067881876dcb4c5a28c0d416904df3e57c51db",
+    "codex/tests/test_review_budget.py": "bb66e4e6bb87ba330fae467bd76dd1c97c6145be629d9b788f0001a4652622d6",
+    "codex/tests/test_runtime.py": "c880b2e242b0f3b198c70118a588fdab740944f3d4462a8c3c18c6fd27eeaf9c",
+    "codex/tests/test_evidence.py": "a60d00aae237e9578993e5b3e013957b97016035168676979f7c71e21531e593"
+  },
+  "checks": [
+    {
+      "suite": "common",
+      "tests": 106,
+      "result": "PASS",
+      "log": "docs/supporting/codex-usage-feedback/dump/p2-b/postcap-common.log",
+      "sha256": "9fb4c11af99e7d6482644dd69d5e9c3107a93037d79b8fc9402e2c21a0ddadbf"
+    },
+    {
+      "suite": "claude",
+      "tests": 69,
+      "result": "PASS",
+      "log": "docs/supporting/codex-usage-feedback/dump/p2-b/postcap-claude.log",
+      "sha256": "420c8d324470d0253309ce2ea80c7b1110832fb37a68aba778580e8f065b4751"
+    },
+    {
+      "suite": "codex",
+      "tests": 229,
+      "result": "PASS",
+      "log": "docs/supporting/codex-usage-feedback/dump/p2-b/postcap-codex.log",
+      "sha256": "8d56ebe69b61117cdd8920c6161d77f06d20a0b3573c40ee33ce973c60402adb"
+    }
+  ],
+  "regression": "Pending split child survives checkpoint/qualification HEAD movement; wrong declaration hash remains excluded. 29 focused budget tests passed.",
+  "review_source": "06183a9d",
+  "review_sha256": "2a028042237bd28e259d3a7f58668a1e650b8407eaeec90ed765b08e28201c42",
+  "authority": "RULE-12 and approved C3: minor fixes after child lap exhaustion get checks without another lap; original reviewer verdict retained.",
+  "native_qualification": "Current-source native proof follows signed fix; this unit check does not establish native qualification."
+}

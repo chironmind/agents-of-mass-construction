@@ -1,0 +1,197 @@
+diff --git a/claude/AGENTS.md b/claude/AGENTS.md
+index d75d933b..d1782115 100644
+--- a/claude/AGENTS.md
++++ b/claude/AGENTS.md
+@@ -72 +72 @@ Marketplace distribution is not in v1, so those are expected.
+-  `v1.5-build/`, `vendor-split/`, `claude-review-readiness/`. The Codex edition's are
++  `v1.5-build/`, `vendor-split/`, `claude-review-readiness/`, `claude-reviewer-continuity/`. The Codex edition's are
+@@ -232 +232,2 @@ Checked 2026-11-06 with Claude Code 2.1.318 and Codex CLI 0.166.0 (the vendor sp
+-  (`model`, `effort`) and its CLI version in `session_meta`; `<check> codex-meta` reads them.
++  (`model`, `effort`) and its CLI version in `session_meta`. Retired: `<check> codex-meta`,
++  which read them, was removed with the `codex exec` lap (RC2).
+@@ -236,0 +238,21 @@ Checked 2026-11-06 with Claude Code 2.1.318 and Codex CLI 0.166.0 (the vendor sp
++Checked 2026-11-15 with Claude Code 2.1.325 and Codex CLI 0.167.2 (RC2 native qualification
++N1–N7 on synthetic fixtures, 12 threads; `claude-reviewer-continuity/rc2-native-qualification.json`):
++
++- **The reviewer profile.** `codex app-server --stdio --strict-config` accepts every
++  `codex-review` control. `config/read` shows `gpt-6-astra`, `xhigh` and
++  `model_context_window` 500,000 from the session flags; every turn's
++  `thread/tokenUsage/updated` reports `modelContextWindow` 475,000, and every rollout
++  `turn_context` names `gpt-6-astra` at `xhigh`.
++- **Declared tools.** Each thread writes one `additional_tools` rollout record, the same 10
++  native tools every time, before the preflight's `task_complete`, although
++  `thread.environments` echoes `[]`. No control removed them; no thread used one.
++- **Rollouts.** Each thread's `~/.codex/sessions/…/rollout-*.jsonl` starts with a
++  `session_meta` whose `id` is the thread and whose `cwd` is its reviewer directory, and
++  holds every turn's history within the 10-second bound after `turn/completed`.
++- **A dead client ends the server.** When the `codex-review` helper dies mid-turn, its app-server
++  process group exits by itself within about 50 ms, so a rerun finds nothing running and
++  replaces the attempt. `running` appears only while that group is still alive.
++- **Tokens per byte vary by content.** Native input stayed within P + B (bytes) on every turn,
++  but hex text cost about 0.56 tokens per request byte against about 0.28 for simple code, so
++  qualification cases add to one common baseline rather than replace it.
++
+diff --git a/claude/CHARTER.md b/claude/CHARTER.md
+index 2bbec340..dfd75596 100644
+--- a/claude/CHARTER.md
++++ b/claude/CHARTER.md
+@@ -10 +10,8 @@ common rule they serve.
+-- **RULE-3 The reviewer** is Codex, run read-only on each document, brief set or change.
++- **RULE-3, RULE-12 The reviewer** prefers Codex under the common provider/fallback policy.
++  Each document, brief set or change starts in a fresh independent read-only session with
++  complete scoped evidence. Qualified correction turns may resume that exact session
++  with verified history and complete deltas. Continued laps additionally bind native
++  turns/results and evidence history and check packet plus retained-context limits.
++  Replacement sessions and provider switches receive complete scoped evidence and
++  preserve subject, findings and remaining laps. Unavailable continuation retains the
++  qualified fresh-review route; existing standalone metadata remains valid.
+diff --git a/claude/GLOSSARY.md b/claude/GLOSSARY.md
+index 982aa816..d05dce8d 100644
+--- a/claude/GLOSSARY.md
++++ b/claude/GLOSSARY.md
+@@ -10,0 +11 @@ both. Where a term comes from a rule in `common/CHARTER.md` or its Claude addend
++| **declared tool** | A native tool the reviewer's Codex thread declares and no start control removes. Before any evidence, a seal binds the exact declared set the qualification receipt names; any tool activity fails the attempt. A declared tool is never called, and never counted as removed. RULE-3, RULE-12, RULE-32. |
+@@ -14,0 +16,2 @@ both. Where a term comes from a rule in `common/CHARTER.md` or its Claude addend
++| **qualification receipt** | The committed record `codex-qualify` writes at `docs/supporting/review-profiles/claude-edition-codex-<binding sha256>.json`: its synthetic probe threads showed the fixed reviewer profile, the sealed declared tools, no tool activity and complete history at one exact binding of adapter, CLI and protocol. Every dispatch checks it first, and any change to the binding needs a new one. RULE-3, RULE-12, RULE-32. |
++| **review attempt** | One `codex-review` dispatch: a fresh Codex thread for one subject and lap, kept with its manifest and private native log in `docs/supporting/temp/amc-claude/codex-review-<id>/`. A failed, stopped or replaced attempt uses no lap; a validated one is recorded once. RULE-3, RULE-12, RULE-32. |
+diff --git a/claude/reference/host-claude.md b/claude/reference/host-claude.md
+index 6564c901..50c9fd12 100644
+--- a/claude/reference/host-claude.md
++++ b/claude/reference/host-claude.md
+@@ -43 +43 @@ returns a new final message.
+-## Review lap (RULE-3, RULE-12, RULE-17)
++## Review lap (RULE-3, RULE-12, RULE-17, RULE-31, RULE-32)
+@@ -45,10 +45,53 @@ returns a new final message.
+-- Preflight: `codex --version` and `codex login status`; both must succeed.
+-- A lap, with the filled prompt in `$P`, from `<dir>` (the project root, or the brief's
+-  worktree for a change):
+-  `codex exec --json -s read-only -C <dir> --output-schema <common-root>/schemas/review.schema.json -o "$P.json" - < "$P" > "$P.events"`
+-  The reply is `$P.json`. The Codex session id is the output of
+-  `head -1 "$P.events" | python3 -c 'import json,sys; print(json.load(sys.stdin)["thread_id"])'`.
+-  Then the lap's metadata: `<check> codex-meta --session <id> --out "$P.meta.json"`, which
+-  reads the model and effort the lap ran with from Codex's session file (RULE-31); on `FAIL`,
+-  ask the user (a blocker) with that line. This host keeps no other lap records.
+-- A preflight result is never reused: it runs at the start of every run.
++- Preflight: `codex --version` and `codex login status`; both must succeed. A preflight
++  result is never reused: it runs at the start of every run.
++- **Fresh only.** Continuing a reviewer session is unavailable in this edition: Codex's
++  resume cannot set `dynamicTools`, `selectedCapabilityRoots` or `allowProviderModelFallback`,
++  and its thread read cannot prove their values (checked with codex-cli 0.167.2), and this
++  edition has no qualified continuation adapter. Every lap, retry and replacement is a new
++  thread with the complete evidence for its RULE-12 scope.
++- **A fixed reviewer profile:** `gpt-6-astra` at `xhigh`, with a process-local window request
++  of 500,000 (an effective 475,000). The transport sets it on every launch, thread and turn;
++  it does not come from `~/.codex/config.toml`, which is never changed. `gpt-6.1-sol` at
++  `xhigh` is only an alternative the owner may choose separately, with its own reviewed
++  correction and receipt; the transport never switches model.
++- **Declared tools are sealed, not removed.** The thread declares native tools that no start
++  control removes. Before any evidence, a seal binds that exact declared set; any tool
++  activity fails the attempt, and a verdict is kept only after a complete recheck of the
++  thread's history. This protects accepted reviews; it does not prove that no out-of-packet
++  access happened before a rejection.
++- **Inputs.** The filled prompt is in `$P`. Name every file the prompt refers the reviewer to
++  as `--input`: the subject, its inputs, the glossaries and the charter. A change also names
++  its diff, with `--base`, `--head` and one `--path` per brief file. The reviewer is sent
++  nothing else, so a file that is not supplied is not reviewed. Denied paths are never named
++  ("Project files").
++- **The usage gate:** `<check> budget --codex-laps 1`.
++- **Dispatch**, from the project root:
++  `<check> codex-review --subject <subject> --lap <n> --prompt "$P" --dir <dir> [--input <path>]... [--base <ref> --head <ref> --path <path>...]`,
++  where `<dir>` is the project root, or the brief's worktree for a change. It prints one line:
++  - `ok <attempt>`: the attempt folder holds `reply.json`, `meta.json` and `instructions.md`.
++    Record it.
++  - `import <attempt>`: a validated result for this subject and lap whose recording never
++    started or never finished; no model call was made. Record it. For an unfinished
++    recording the line also names the attempt's `recording.json`, whose arguments the
++    recording reuses.
++  - `unqualified: <why>`: no app-server was started. Run `<check> budget --codex-laps 7`,
++    then `<check> codex-qualify`. Commit the receipt it names alone as
++    `<stage>[ phase <N>]: qualify Codex reviewer` (RULE-15), then dispatch again. If
++    `codex-qualify` prints `FAIL boundary: <why>`, no Codex reviewer is admitted: save the
++    work and stop (RULE-3), telling the user that line.
++  - `running <attempt>`: an earlier attempt's processes are still alive. Never start a
++    second one; tell the user, and dispatch again once it has stopped.
++  - `recovery-needed <attempt>: <why>`: ask the user (a blocker) with that line. Never resend.
++  - `stop: <why>`: a packet, context or usage limit refused the attempt. Nothing is recorded
++    and no lap is used. For a usage limit, stop as `stage-common.md` → "Stopping" says; for
++    a packet that does not fit, ask the user (a blocker).
++  - `FAIL <why>`: the attempt failed. It is kept, and no lap is used. Ask the user (a
++    blocker) with that line. A retry dispatches again; recovery first proves the old attempt
++    has finished.
++- **Record:** `<check> review <attempt>/reply.json --prompt <attempt>/instructions.md --meta <attempt>/meta.json --out <lap file> --lap <n> [--previous <the dispatch's admitted previous lap>] --reviewer codex --reviewer-session <its meta.json session_id> --summary <text>`.
++  This host's recording wrapper takes the shared dispatch lock, rechecks the attempt, its
++  binding and its admitted review scope, then records the lap, its `.meta.json` sidecar and
++  the attempt's `recorded` state as one durable transaction. If it was interrupted, rerun it
++  with the arguments its `recording.json` holds; it completes exactly once. Commit both files.
++- **No fallback reviewer.** This edition has no Claude-reviewer route: when the Codex usage
++  gate prints `stop:`, the run saves its work and stops (`stage-common.md` → "Stopping").
+@@ -308,3 +351,7 @@ its own, and `<common-root>` (`common/`) is shared: `skills/` (the entry points)
+-`scripts/amc_host.py` (the transcript and status-line readers behind `usage` and `budget`, and
+-the `/amc:` command prefix) and `defaults.json` (the role models, the design default and the
+-usage limits, merged over the common defaults by `<check>`'s `--host`).
++`scripts/amc_host.py` (the transcript and status-line readers behind `usage` and `budget`, the
++`/amc:` command prefix, and the `codex-review`, `codex-qualify` and `review` wrapper
++subcommands), `scripts/amc_codex_review.py` (the fresh Codex reviewer: the fixed profile, the
++packet and its admission, the sealed transport, the recording transaction, recovery and
++qualification), `scripts/amc_codex_rpc.py` (its PID-gated `codex app-server` client) and
++`defaults.json` (the role models, the design default and the usage limits, merged over the
++common defaults by `<check>`'s `--host`).
+diff --git a/claude/tests/test_host_layer.py b/claude/tests/test_host_layer.py
+index 3a5f5e4c..093bc95f 100644
+--- a/claude/tests/test_host_layer.py
++++ b/claude/tests/test_host_layer.py
+@@ -132,0 +133,54 @@ class AgentReplies(unittest.TestCase):
++ADDENDUM = """- **RULE-3, RULE-12 The reviewer** prefers Codex under the common provider/fallback policy.
++  Each document, brief set or change starts in a fresh independent read-only session with
++  complete scoped evidence. Qualified correction turns may resume that exact session
++  with verified history and complete deltas. Continued laps additionally bind native
++  turns/results and evidence history and check packet plus retained-context limits.
++  Replacement sessions and provider switches receive complete scoped evidence and
++  preserve subject, findings and remaining laps. Unavailable continuation retains the
++  qualified fresh-review route; existing standalone metadata remains valid.
++"""
++
++
++class ReviewerRoute(unittest.TestCase):
++    """RC2 (RULE-3, RULE-12): the fresh Codex reviewer, as the host file and the addendum state it."""
++
++    def section(self, name):
++        text = HOST.read_text()
++        start = text.index(f"\n## {name} (")
++        return re.sub(r"\s+", " ", text[start:text.find("\n## ", start + 1)])
++
++    def test_review_lap_states_the_fresh_sealed_route_and_the_profile(self):
++        lap = self.section("Review lap")
++        for phrase in ["Fresh only", "Continuing a reviewer session is unavailable", "codex-review", "codex-qualify",
++                       "recording wrapper", "Declared tools are sealed, not removed", "any tool activity fails the attempt",
++                       "This protects accepted reviews; it does not prove that no out-of-packet access happened before a "
++                       "rejection", "`gpt-6-astra` at `xhigh`", "process-local window request of 500,000",
++                       "it does not come from `~/.codex/config.toml`", "`gpt-6.1-sol` at `xhigh` is only an alternative "
++                       "the owner may choose separately"]:
++            self.assertIn(phrase, lap)
++        self.assertNotRegex(lap, r"(?i)\bno tools\b|has no (native )?tools")
++        for folder in ["reference", "skills", "agents"]:
++            for path in (CLAUDE / folder).rglob("*.md"):
++                self.assertNotIn("codex exec", path.read_text(), path)
++        for folder in ["scripts", "reference"]:
++            for path in [*(CLAUDE / folder).rglob("*.py"), *(CLAUDE / folder).rglob("*.md")]:
++                for word in ["thread/resume", "exec resume", "--last"]:
++                    self.assertNotIn(word, path.read_text(), path)
++
++    def test_the_addendum_carries_the_approved_wording(self):
++        text = (CLAUDE / "CHARTER.md").read_text()
++        self.assertIn(ADDENDUM, text)
++        self.assertNotIn("**RULE-3 The reviewer** is Codex, run read-only", text)
++
++    def test_no_script_imports_or_names_the_codex_edition(self):
++        names = re.compile(r"\b(amc_rpc|amc_review_codex|amc_review_budget|amc_review_session|amc_evidence|amc_core|"
++                           r"amc_state|amc_usage|amc_paths|amc_package|amc_review)\b|(?<![\w.~-])codex/")
++        for path in sorted((CLAUDE / "scripts").glob("*.py")):
++            self.assertIsNone(names.search(path.read_text()), path)
++
++    def test_host_specific_files_name_both_new_scripts(self):
++        files = self.section("Host-specific files")
++        for name in ["scripts/amc_codex_review.py", "scripts/amc_codex_rpc.py"]:
++            self.assertIn(name, files)
++
++

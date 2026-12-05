@@ -1,0 +1,1019 @@
+{
+ "excerpt_of": "docs/supporting/claude-reviewer-continuity/rc2-protocol-observation.json",
+ "revision": "ef7094d7e19096a617dedae0861316272d0d2713",
+ "sha256": "d135a829785430a700c464aaa89f849cb72e68b30a91979d6df2144b1c5a40e3",
+ "kept_complete": [
+  "identities",
+  "o0.exec_surface",
+  "o0.continuation",
+  "o1.rollout",
+  "o1.thread_started_notification",
+  "o1.notifications"
+ ],
+ "omitted_blocks_sha256": {
+  "type": "a350fbbbe62e4b6fc14ef9f90711445c68c0a477431228956f74f389b352a8e0",
+  "summary": "35d0368ac81f0134d57a7727e15abfd07009781caaf2cc4fcaebe0d8ac9ea25a",
+  "plan": "2b3f6fce0c08ada7c0b91ba6530a2e6a435471c8be94a93bb44b3aac3bfab79b",
+  "plan_sha256": "299b4e5daa19fc6db126a82c5b34e9e4cad28dc57935d1e4e13e868159ed07ea",
+  "plan_step": "4cf7ebe0650924adb01a43ec831c0a55144df305e2885292807aa420bd0dfb10",
+  "source_revision": "fe266426f45b2983ef0e10dce7a6a055c4f1daf55988aba07c501edc2fc8eb79",
+  "state": "0b5e064c8b72fcf9e231828c9a5721d449e3f8d3b1787795bb7d517fb36217b8",
+  "observer": "72ec63f3879a439a3b8a33bee75592f2bc2e12c21553cf98f10e9dc5481d40dc",
+  "o0.commands": "a6db697e6b411d6dc3174fed47e84036599525bde56a84f970b1b273313b1faa",
+  "o0.app_server_help_sha256": "5efe729cff9feb216c601d7dca7b677c07ff57cce9914ccd5044cbebd08384d5",
+  "o0.schema": "ebc0e2d10f526214d565095bcfe2733c4d7059b3b452f6690f1f8baeca12d08d",
+  "o0.matches_rc1_schema_facts": "bb70bb7348b22b04a3c1ab7cd9baab84d2342ff367fb29a8ae165ca5f747be82",
+  "o0.methods": "3a1e56c339a37c01fbea0dfae8f1e1cc50cc39bbd530f5a9534fdcc96ef0838c",
+  "o0.thread_item_types": "27631cdc8ce708d24340d268fe0079111035f3c2e0f7329ac4400020122a374e",
+  "o0.config_schema": "7473d0ab469a22e29620ec34c337aed762260d55ec26ffb4eb6364e5dcaf829e",
+  "o0.feature_set": "e32a897fc663f2275fdfecf3ae6e804ce62450ec602aa4d631d8d0ddcbd31d11",
+  "o0.excerpts_note": "f00f108f2827cb57ea0cb72580f04e941261a727cf9036b0b626df580dd099b5",
+  "o0.excerpts": "3c6c44946a2ec152e59ce8e18db2d1d273dae34b4d47ad7b615f55b3b5f2d88b",
+  "o0.file_sha256": "4835d0b6ba118eeb86011dcf04b00608058846608f1eda6dc46257abc913fe4c",
+  "o1.budget_gate": "d3fa459c7503ea16be47d1bb0fb9027985c6624d9fffe1c94fa5eae9f82b2841",
+  "o1.login_status": "0663342636e4cf21b6a4969f031d465a2db3a59cc643dcbb7e24342695eed161",
+  "o1.native_rate_limits_before_model_use": "fbcffdc337ec097487b0463b16e8096e177a8fa507b3d1008d1fb2c96de1e523",
+  "o1.native_rate_limits_after_turns": "ef75d13b6dd5d317d96df85c2a859a941b494f24c5f12b4593c2df079ba70f08",
+  "o1.rate_limit_comparison": "5fe26d51f0e3fd23f1bcde0d3c2f243c3db0a1950af44bc8cd3693d510752e98",
+  "o1.probe": "7c9848aeca26867c54e8a522272d0276a971273424777899e585abec5f8c9acf",
+  "o1.initialize": "e0b422988b86a7fc115e839edde37d1b6afb859d9c5faa28b7e228d8fd750f1e",
+  "o1.config_read": "79f19ca64a2bfe3c534151f0197d12f38aac408146b9b5e77dac8503c18f0483",
+  "o1.experimental_feature_list_shape": "463381e9b41df1810d29d3835c392070a99698c046d45c1efe428df9f81103ae",
+  "o1.model_list": "6f570c370472b96537da28a1ebae7828e15de71db2afc811c1f304ada3e469d0",
+  "o1.thread_start": "ef79bfdc99bd839e9673f175bcd266b82f4839d4704057ac370d09c0991d92da",
+  "o1.mcp_server_status": "2c04cd2263bcee4390f2d01f36be4e5e1a9515414ca8a2ba5c971796a962ac72",
+  "o1.turns": "25613ffd76d1f4480e008473d828ab7ad0314f8f641a3a630dbfa3481b0a2ef7",
+  "o1.window_constant": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+  "plan_checks": "92200b619710257be83fc0bafbed1f53974455952d2f9e7643556110cfca7eb9",
+  "blockers": "7698d0f3b5dc8dbd7ae1aef4c16af0cf46a0f601f6e894ddf5e76e47cb557c8d",
+  "corrections_needed": "b69e69630fbb3d0790841c9b65f8d97e845632993c7fa65c67a2feed4c218d8c",
+  "non_blocking_observations": "ae0cafde03e5c0a2f6cca3ff407d425247c1f7e3eb85c51c1e1e306b68ffd25f",
+  "private_evidence": "9f87d9b114070bbab86db2c4d68430825bc5caf8db5316012911c58cdeb1decd",
+  "limits": "22fea3670689db810144932a7208b9efd4e754849ad39c160d9b3fbcc0291c4b"
+ },
+ "record": {
+  "identities": {
+   "claude_code": "2.1.325 (Claude Code)",
+   "codex_cli": "codex-cli 0.167.2",
+   "codex_package": "@openai/codex 0.167.2 (npm, linux-x64 optional dependency)",
+   "app_server_version": "appServerVersion 0.167.2 (--print-startup-config)",
+   "initialize_userAgent_first_token": "amc_rc2_observer/0.167.2",
+   "initialize_userAgent_sha256": "01ad76cb2ee57b11a039e941b757d256a75920c942bc82ee78a45bdd3733c4cf",
+   "thread_cliVersion": "0.167.2",
+   "rollout_cli_version": "0.167.2",
+   "bound_model": "gpt-6-astra",
+   "bound_effort": "xhigh",
+   "bound_provider": "openai",
+   "model_context_window": 258400,
+   "model_effort_origin": "config/read origins: user layer (the user's Codex config.toml)",
+   "controls_origin": "config/read origins: sessionFlags (the -c overrides)",
+   "review_schema_sha256": "8d9c7263285738d8adc54716ee408d0ad892132116f22b7482afe0b61f5a8d9f"
+  },
+  "o0": {
+   "exec_surface": {
+    "help_sha256": "df0d864ca2076f7654288c6a1e3394e3eaa2ea8f15021df2524efdd90c70986c",
+    "result": "codex exec has no flag or option for dynamicTools, selectedCapabilityRoots or allowProviderModelFallback, runs one prompt per process with no per-turn ids, and reports usage only as --json events; it also offers resume. Section 3.2 retirement stands; no plan correction from O0."
+   },
+   "continuation": {
+    "ThreadResumeParams_properties": [
+     "approvalPolicy",
+     "approvalsReviewer",
+     "baseInstructions",
+     "config",
+     "cwd",
+     "developerInstructions",
+     "excludeTurns",
+     "history",
+     "initialTurnsPage",
+     "model",
+     "modelProvider",
+     "path",
+     "permissions",
+     "personality",
+     "runtimeWorkspaceRoots",
+     "sandbox",
+     "serviceTier",
+     "threadId"
+    ],
+    "ThreadReadResponse_properties": [
+     "readState",
+     "thread"
+    ],
+    "ThreadReadResponse_thread_properties": [
+     "agentNickname",
+     "agentRole",
+     "canAcceptDirectInput",
+     "cliVersion",
+     "createdAt",
+     "cwd",
+     "daybreakEnabled",
+     "environments",
+     "ephemeral",
+     "extra",
+     "forkedFromId",
+     "gitInfo",
+     "historyMode",
+     "id",
+     "model",
+     "modelProvider",
+     "name",
+     "originator",
+     "parentThreadId",
+     "path",
+     "preview",
+     "projectId",
+     "reasoningEffort",
+     "recencyAt",
+     "section",
+     "sectionEnteredAt",
+     "sessionId",
+     "source",
+     "status",
+     "threadSource",
+     "turns",
+     "updatedAt"
+    ],
+    "ThreadResumeResponse_properties": [
+     "activePermissionProfile",
+     "approvalPolicy",
+     "approvalsReviewer",
+     "collaborationMode",
+     "cwd",
+     "disabledPluginIds",
+     "initialTurnsPage",
+     "instructionSources",
+     "itemsBackwardsCursor",
+     "model",
+     "modelProvider",
+     "multiAgentMode",
+     "reasoningEffort",
+     "runtimeWorkspaceRoots",
+     "sandbox",
+     "serviceTier",
+     "thread",
+     "turnsBackwardsCursor"
+    ],
+    "result": "unavailable, re-confirmed: resume cannot set dynamicTools, selectedCapabilityRoots or allowProviderModelFallback, and neither read nor resume returns a typed field proving them; the thread/start response did not echo them either. Nothing observed justifies a plan correction toward resume."
+   }
+  },
+  "o1": {
+   "rollout": {
+    "path": "<codex-sessions>/2026/11/14/rollout-2026-11-14T19-48-55-01a1db9b-13d3-7630-b232-14ec188890f1.jsonl",
+    "found_by": "thread.path",
+    "bytes": 120773,
+    "sha256": "15f4d7782606deb5ab95ae9b9505e8a0eb9d2252a626fbb2dad6859c102af13c",
+    "kept": "native storage only, never copied",
+    "record_types": {
+     "event_msg/item_completed": 8,
+     "event_msg/task_complete": 3,
+     "event_msg/task_started": 3,
+     "event_msg/thread_settings_applied": 3,
+     "event_msg/token_count": 3,
+     "response_item/additional_tools": 1,
+     "response_item/message": 11,
+     "response_item/reasoning": 2,
+     "session_meta/None": 1,
+     "token_usage_record/None": 3,
+     "turn_context/None": 3,
+     "world_state/None": 1
+    },
+    "session_meta": {
+     "cli_version": "0.167.2",
+     "cwd": "<probe-dir>/reviewer-cwd",
+     "cwd_equals_reviewer_dir": true,
+     "id_equals_thread": true,
+     "keys": [
+      "base_instructions",
+      "cli_version",
+      "context_window",
+      "creator_account_id",
+      "creator_user_id",
+      "cwd",
+      "history_mode",
+      "id",
+      "memory_mode",
+      "model_provider",
+      "originator",
+      "runtime_workspace_roots",
+      "session_id",
+      "source",
+      "timestamp"
+     ],
+     "originator": "amc_rc2_observer",
+     "source": "vscode"
+    },
+    "session_meta_extra": {
+     "base_instructions_sha256": "8e1c880fafd741599ff467abcea3ce5aba1d81b62867e6a5ae7b6efb97cf6267",
+     "context_window": {
+      "window_id": "01a1db9b-13d7-73c2-bf23-001ebe9ee312"
+     },
+     "creator_ids_present": true,
+     "history_mode": "paginated",
+     "memory_mode": "disabled",
+     "model_provider": "openai",
+     "runtime_workspace_roots": [
+      "<probe-dir>/reviewer-cwd"
+     ],
+     "session_id_equals_id": true
+    },
+    "turn_context": [
+     {
+      "approval_policy": "never",
+      "cwd_equals_reviewer_dir": true,
+      "effort": "xhigh",
+      "keys": [
+       "approval_policy",
+       "approvals_reviewer",
+       "collaboration_mode",
+       "comp_hash",
+       "cwd",
+       "disabled_plugin_ids",
+       "effort",
+       "model",
+       "multi_agent_version",
+       "permission_profile",
+       "realtime_active",
+       "root_turn_id",
+       "sandbox_policy",
+       "summary",
+       "turn_id"
+      ],
+      "model": "gpt-6-astra",
+      "sandbox_policy": {
+       "type": "read-only"
+      },
+      "turn_id": "01a1db9b-13e5-7340-8c72-31498cb9c3df",
+      "turn": "ack-1"
+     },
+     {
+      "approval_policy": "never",
+      "cwd_equals_reviewer_dir": true,
+      "effort": "xhigh",
+      "keys": [
+       "approval_policy",
+       "approvals_reviewer",
+       "collaboration_mode",
+       "comp_hash",
+       "cwd",
+       "disabled_plugin_ids",
+       "effort",
+       "model",
+       "multi_agent_version",
+       "permission_profile",
+       "realtime_active",
+       "root_turn_id",
+       "sandbox_policy",
+       "summary",
+       "turn_id"
+      ],
+      "model": "gpt-6-astra",
+      "sandbox_policy": {
+       "type": "read-only"
+      },
+      "turn_id": "01a1db9b-2c2b-7cf0-81ef-b4ca985b9bca",
+      "turn": "ack-2"
+     },
+     {
+      "approval_policy": "never",
+      "cwd_equals_reviewer_dir": true,
+      "effort": "xhigh",
+      "keys": [
+       "approval_policy",
+       "approvals_reviewer",
+       "collaboration_mode",
+       "comp_hash",
+       "cwd",
+       "disabled_plugin_ids",
+       "effort",
+       "model",
+       "multi_agent_version",
+       "permission_profile",
+       "realtime_active",
+       "root_turn_id",
+       "sandbox_policy",
+       "summary",
+       "turn_id"
+      ],
+      "model": "gpt-6-astra",
+      "sandbox_policy": {
+       "type": "read-only"
+      },
+      "turn_id": "01a1db9b-4257-73a0-a411-dba893ec8bb4",
+      "turn": "final"
+     }
+    ],
+    "task_events": [
+     {
+      "keys": [
+       "collaboration_mode_kind",
+       "model_context_window",
+       "root_turn_id",
+       "started_at",
+       "turn_attribution",
+       "turn_id",
+       "type"
+      ],
+      "turn_id": "01a1db9b-13e5-7340-8c72-31498cb9c3df",
+      "type": "task_started",
+      "turn": "ack-1"
+     },
+     {
+      "keys": [
+       "completed_at",
+       "duration_ms",
+       "last_agent_message",
+       "root_turn_id",
+       "started_at",
+       "time_to_first_token_ms",
+       "turn_id",
+       "type"
+      ],
+      "turn_id": "01a1db9b-13e5-7340-8c72-31498cb9c3df",
+      "type": "task_complete",
+      "turn": "ack-1"
+     },
+     {
+      "keys": [
+       "collaboration_mode_kind",
+       "model_context_window",
+       "root_turn_id",
+       "started_at",
+       "turn_attribution",
+       "turn_id",
+       "type"
+      ],
+      "turn_id": "01a1db9b-2c2b-7cf0-81ef-b4ca985b9bca",
+      "type": "task_started",
+      "turn": "ack-2"
+     },
+     {
+      "keys": [
+       "completed_at",
+       "duration_ms",
+       "last_agent_message",
+       "root_turn_id",
+       "started_at",
+       "time_to_first_token_ms",
+       "turn_id",
+       "type"
+      ],
+      "turn_id": "01a1db9b-2c2b-7cf0-81ef-b4ca985b9bca",
+      "type": "task_complete",
+      "turn": "ack-2"
+     },
+     {
+      "keys": [
+       "collaboration_mode_kind",
+       "model_context_window",
+       "root_turn_id",
+       "started_at",
+       "turn_attribution",
+       "turn_id",
+       "type"
+      ],
+      "turn_id": "01a1db9b-4257-73a0-a411-dba893ec8bb4",
+      "type": "task_started",
+      "turn": "final"
+     },
+     {
+      "keys": [
+       "completed_at",
+       "duration_ms",
+       "last_agent_message",
+       "root_turn_id",
+       "started_at",
+       "time_to_first_token_ms",
+       "turn_id",
+       "type"
+      ],
+      "turn_id": "01a1db9b-4257-73a0-a411-dba893ec8bb4",
+      "type": "task_complete",
+      "turn": "final"
+     }
+    ],
+    "token_usage_records": [
+     {
+      "keys": [
+       "response_id",
+       "root_turn_id",
+       "session_id",
+       "thread_id",
+       "thread_token_usage",
+       "turn_id",
+       "turn_token_usage",
+       "usage"
+      ],
+      "response_id_present": true,
+      "thread_id_bound": true,
+      "turn_id": "01a1db9b-13e5-7340-8c72-31498cb9c3df",
+      "turn_token_usage_keys": [
+       "cache_write_input_tokens",
+       "cached_input_tokens",
+       "input_tokens",
+       "output_tokens",
+       "reasoning_output_tokens",
+       "total_tokens"
+      ],
+      "usage": {
+       "cache_write_input_tokens": 0,
+       "cached_input_tokens": 0,
+       "input_tokens": 9355,
+       "output_tokens": 15,
+       "reasoning_output_tokens": 0,
+       "total_tokens": 9370
+      },
+      "usage_keys": [
+       "cache_write_input_tokens",
+       "cached_input_tokens",
+       "input_tokens",
+       "output_tokens",
+       "reasoning_output_tokens",
+       "total_tokens"
+      ],
+      "turn": "ack-1"
+     },
+     {
+      "keys": [
+       "response_id",
+       "root_turn_id",
+       "session_id",
+       "thread_id",
+       "thread_token_usage",
+       "turn_id",
+       "turn_token_usage",
+       "usage"
+      ],
+      "response_id_present": true,
+      "thread_id_bound": true,
+      "turn_id": "01a1db9b-2c2b-7cf0-81ef-b4ca985b9bca",
+      "turn_token_usage_keys": [
+       "cache_write_input_tokens",
+       "cached_input_tokens",
+       "input_tokens",
+       "output_tokens",
+       "reasoning_output_tokens",
+       "total_tokens"
+      ],
+      "usage": {
+       "cache_write_input_tokens": 0,
+       "cached_input_tokens": 0,
+       "input_tokens": 9530,
+       "output_tokens": 42,
+       "reasoning_output_tokens": 25,
+       "total_tokens": 9572
+      },
+      "usage_keys": [
+       "cache_write_input_tokens",
+       "cached_input_tokens",
+       "input_tokens",
+       "output_tokens",
+       "reasoning_output_tokens",
+       "total_tokens"
+      ],
+      "turn": "ack-2"
+     },
+     {
+      "keys": [
+       "response_id",
+       "root_turn_id",
+       "session_id",
+       "thread_id",
+       "thread_token_usage",
+       "turn_id",
+       "turn_token_usage",
+       "usage"
+      ],
+      "response_id_present": true,
+      "thread_id_bound": true,
+      "turn_id": "01a1db9b-4257-73a0-a411-dba893ec8bb4",
+      "turn_token_usage_keys": [
+       "cache_write_input_tokens",
+       "cached_input_tokens",
+       "input_tokens",
+       "output_tokens",
+       "reasoning_output_tokens",
+       "total_tokens"
+      ],
+      "usage": {
+       "cache_write_input_tokens": 0,
+       "cached_input_tokens": 0,
+       "input_tokens": 9817,
+       "output_tokens": 53,
+       "reasoning_output_tokens": 28,
+       "total_tokens": 9870
+      },
+      "usage_keys": [
+       "cache_write_input_tokens",
+       "cached_input_tokens",
+       "input_tokens",
+       "output_tokens",
+       "reasoning_output_tokens",
+       "total_tokens"
+      ],
+      "turn": "final"
+     }
+    ],
+    "token_count": [
+     {
+      "info_keys": [
+       "last_token_usage",
+       "last_usage_includes_reasoning",
+       "model_context_window",
+       "total_token_usage"
+      ],
+      "last": {
+       "cache_write_input_tokens": 0,
+       "cached_input_tokens": 0,
+       "input_tokens": 9355,
+       "output_tokens": 15,
+       "reasoning_output_tokens": 0,
+       "total_tokens": 9370
+      },
+      "model_context_window": 258400,
+      "rate_limit_windows": {
+       "primary": {
+        "resets_at": 1795256549,
+        "used_percent": 14.0,
+        "window_minutes": 10080
+       },
+       "secondary": {
+        "resets_at": null,
+        "used_percent": null,
+        "window_minutes": null
+       }
+      },
+      "total": {
+       "cache_write_input_tokens": 0,
+       "cached_input_tokens": 0,
+       "input_tokens": 9355,
+       "output_tokens": 15,
+       "reasoning_output_tokens": 0,
+       "total_tokens": 9370
+      },
+      "turn_id": null
+     },
+     {
+      "info_keys": [
+       "last_token_usage",
+       "last_usage_includes_reasoning",
+       "model_context_window",
+       "total_token_usage"
+      ],
+      "last": {
+       "cache_write_input_tokens": 0,
+       "cached_input_tokens": 0,
+       "input_tokens": 9530,
+       "output_tokens": 42,
+       "reasoning_output_tokens": 25,
+       "total_tokens": 9572
+      },
+      "model_context_window": 258400,
+      "rate_limit_windows": {
+       "primary": {
+        "resets_at": 1795256549,
+        "used_percent": 14.0,
+        "window_minutes": 10080
+       },
+       "secondary": {
+        "resets_at": null,
+        "used_percent": null,
+        "window_minutes": null
+       }
+      },
+      "total": {
+       "cache_write_input_tokens": 0,
+       "cached_input_tokens": 0,
+       "input_tokens": 18885,
+       "output_tokens": 57,
+       "reasoning_output_tokens": 25,
+       "total_tokens": 18942
+      },
+      "turn_id": null
+     },
+     {
+      "info_keys": [
+       "last_token_usage",
+       "last_usage_includes_reasoning",
+       "model_context_window",
+       "total_token_usage"
+      ],
+      "last": {
+       "cache_write_input_tokens": 0,
+       "cached_input_tokens": 0,
+       "input_tokens": 9817,
+       "output_tokens": 53,
+       "reasoning_output_tokens": 28,
+       "total_tokens": 9870
+      },
+      "model_context_window": 258400,
+      "rate_limit_windows": {
+       "primary": {
+        "resets_at": 1795256549,
+        "used_percent": 14.0,
+        "window_minutes": 10080
+       },
+       "secondary": {
+        "resets_at": null,
+        "used_percent": null,
+        "window_minutes": null
+       }
+      },
+      "total": {
+       "cache_write_input_tokens": 0,
+       "cached_input_tokens": 0,
+       "input_tokens": 28702,
+       "output_tokens": 110,
+       "reasoning_output_tokens": 53,
+       "total_tokens": 28812
+      },
+      "turn_id": null
+     }
+    ],
+    "thread_settings_applied": [
+     {
+      "keys": [
+       "approval_policy",
+       "approvals_reviewer",
+       "collaboration_mode",
+       "cwd",
+       "disabled_plugin_ids",
+       "model",
+       "model_provider_id",
+       "permission_profile",
+       "reasoning_effort",
+       "runtime_workspace_roots"
+      ]
+     },
+     {
+      "keys": [
+       "approval_policy",
+       "approvals_reviewer",
+       "collaboration_mode",
+       "cwd",
+       "disabled_plugin_ids",
+       "model",
+       "model_provider_id",
+       "permission_profile",
+       "reasoning_effort",
+       "runtime_workspace_roots"
+      ]
+     },
+     {
+      "keys": [
+       "approval_policy",
+       "approvals_reviewer",
+       "collaboration_mode",
+       "cwd",
+       "disabled_plugin_ids",
+       "model",
+       "model_provider_id",
+       "permission_profile",
+       "reasoning_effort",
+       "runtime_workspace_roots"
+      ]
+     }
+    ],
+    "user_text_echo": {
+     "ack-1": [
+      "response_item/message"
+     ],
+     "ack-2": [
+      "response_item/message"
+     ],
+     "final": [
+      "response_item/message"
+     ]
+    },
+    "message_roles": {
+     "assistant": 3,
+     "developer": 4,
+     "user": 4
+    },
+    "world_state": {
+     "agents_md": {},
+     "apps_instructions": false,
+     "environments": {
+      "local": {
+       "cwd": "<probe-dir>/reviewer-cwd",
+       "shell": "bash",
+       "status": "available"
+      }
+     },
+     "environments_instructions": false,
+     "filesystem": "<filesystem><workspace_roots><root><probe-dir>/reviewer-cwd</root></workspace_roots><permission_profile type=\"managed\"><file_system type=\"restricted\"><entry access=\"read\"><special>:root</special></entry></file_system></permission_profile></filesystem>",
+     "full": true,
+     "git_attribution": false,
+     "state_keys": [
+      "agents_md",
+      "apps_instructions",
+      "collaboration_mode",
+      "context_window_guidance",
+      "environments",
+      "environments_instructions",
+      "git_attribution",
+      "host_skills",
+      "managed_developer_instructions",
+      "model",
+      "model_catalog",
+      "multi_agent_mode",
+      "multi_agent_usage_hint",
+      "permissions",
+      "persistent_mode",
+      "plugins_instructions",
+      "realtime",
+      "skills",
+      "top_level_tools"
+     ]
+    },
+    "additional_tools": {
+     "groups": {
+      "collaboration": [
+       {
+        "name": "followup_task",
+        "type": "function"
+       },
+       {
+        "name": "interrupt_agent",
+        "type": "function"
+       },
+       {
+        "name": "list_agents",
+        "type": "function"
+       },
+       {
+        "name": "send_message",
+        "type": "function"
+       },
+       {
+        "name": "spawn_agent",
+        "type": "function"
+       },
+       {
+        "name": "wait_agent",
+        "type": "function"
+       }
+      ],
+      "functions": [
+       {
+        "name": "exec",
+        "type": "custom"
+       },
+       {
+        "name": "wait",
+        "type": "function"
+       },
+       {
+        "name": "request_user_input",
+        "type": "function"
+       },
+       {
+        "name": "request_user_input_async",
+        "type": "function"
+       }
+      ]
+     },
+     "record_sha256": "fc13112095a07928237af7aca0c2e245a8ffcdbd4ea4d10aa8b073968db21a78",
+     "role": "developer"
+    }
+   },
+   "thread_started_notification": {
+    "id_equals": true,
+    "keys": [
+     "agentNickname",
+     "agentRole",
+     "canAcceptDirectInput",
+     "cliVersion",
+     "createdAt",
+     "cwd",
+     "daybreakEnabled",
+     "environments",
+     "ephemeral",
+     "extra",
+     "forkedFromId",
+     "gitInfo",
+     "historyMode",
+     "id",
+     "model",
+     "modelProvider",
+     "name",
+     "originator",
+     "parentThreadId",
+     "path",
+     "preview",
+     "projectId",
+     "reasoningEffort",
+     "recencyAt",
+     "section",
+     "sectionEnteredAt",
+     "sessionId",
+     "source",
+     "status",
+     "threadSource",
+     "turns",
+     "updatedAt"
+    ],
+    "seen": true
+   },
+   "notifications": {
+    "counts": {
+     "account/rateLimits/updated": 3,
+     "account/updated": 1,
+     "item/agentMessage/delta": 23,
+     "item/completed": 8,
+     "item/started": 8,
+     "remoteControl/status/changed": 1,
+     "thread/readState/changed": 3,
+     "thread/started": 1,
+     "thread/status/changed": 6,
+     "thread/tokenUsage/updated": 3,
+     "turn/completed": 3,
+     "turn/moderationMetadata": 3,
+     "turn/started": 3,
+     "warning": 1
+    },
+    "order_by_turn": [
+     [
+      "remoteControl/status/changed",
+      null
+     ],
+     [
+      "account/updated",
+      null
+     ],
+     [
+      "thread/started",
+      null
+     ],
+     [
+      "warning",
+      null
+     ],
+     [
+      "thread/status/changed",
+      null
+     ],
+     [
+      "turn/started",
+      "ack-1"
+     ],
+     [
+      "item/started",
+      "ack-1"
+     ],
+     [
+      "item/completed",
+      "ack-1"
+     ],
+     [
+      "item/started",
+      "ack-1"
+     ],
+     [
+      "turn/moderationMetadata",
+      "ack-1"
+     ],
+     [
+      "item/completed",
+      "ack-1"
+     ],
+     [
+      "thread/tokenUsage/updated",
+      "ack-1"
+     ],
+     [
+      "account/rateLimits/updated",
+      null
+     ],
+     [
+      "thread/readState/changed",
+      null
+     ],
+     [
+      "thread/status/changed",
+      null
+     ],
+     [
+      "turn/completed",
+      "ack-1"
+     ],
+     [
+      "thread/status/changed",
+      null
+     ],
+     [
+      "turn/started",
+      "ack-2"
+     ],
+     [
+      "item/started",
+      "ack-2"
+     ],
+     [
+      "item/completed",
+      "ack-2"
+     ],
+     [
+      "item/started",
+      "ack-2"
+     ],
+     [
+      "item/completed",
+      "ack-2"
+     ],
+     [
+      "item/started",
+      "ack-2"
+     ],
+     [
+      "turn/moderationMetadata",
+      "ack-2"
+     ],
+     [
+      "item/completed",
+      "ack-2"
+     ],
+     [
+      "thread/tokenUsage/updated",
+      "ack-2"
+     ],
+     [
+      "account/rateLimits/updated",
+      null
+     ],
+     [
+      "thread/readState/changed",
+      null
+     ],
+     [
+      "thread/status/changed",
+      null
+     ],
+     [
+      "turn/completed",
+      "ack-2"
+     ],
+     [
+      "thread/status/changed",
+      null
+     ],
+     [
+      "turn/started",
+      "final"
+     ],
+     [
+      "item/started",
+      "final"
+     ],
+     [
+      "item/completed",
+      "final"
+     ],
+     [
+      "item/started",
+      "final"
+     ],
+     [
+      "item/completed",
+      "final"
+     ],
+     [
+      "item/started",
+      "final"
+     ],
+     [
+      "turn/moderationMetadata",
+      "final"
+     ],
+     [
+      "item/completed",
+      "final"
+     ],
+     [
+      "thread/tokenUsage/updated",
+      "final"
+     ],
+     [
+      "account/rateLimits/updated",
+      null
+     ],
+     [
+      "thread/readState/changed",
+      null
+     ],
+     [
+      "thread/status/changed",
+      null
+     ],
+     [
+      "turn/completed",
+      "final"
+     ]
+    ],
+    "server_requests": [],
+    "compaction": [],
+    "error_notifications": [],
+    "warning": "one warning after thread/started: code mode unavailable because code_mode_host is disabled; code mode fails closed"
+   }
+  }
+ }
+}

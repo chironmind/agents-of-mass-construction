@@ -1,0 +1,13 @@
+{
+  "verdict": "ready",
+  "resolved": [],
+  "findings": [
+    {
+      "severity": "MINOR",
+      "file": "claude/AGENTS.md",
+      "line": 252,
+      "problem": "N4 observed the process group exiting about 50 ms after SIGCONT; helper death occurred about 60 seconds earlier while the group was stopped. Omitting that condition overstates the recorded probe evidence and can mislead interruption diagnosis.",
+      "fix": "Describe the controlled N4 case explicitly, tying the observed 50 ms exit to SIGCONT."
+    }
+  ]
+}

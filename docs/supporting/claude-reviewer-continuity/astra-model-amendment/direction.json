@@ -1,0 +1,29 @@
+{
+  "owner_answer": "Agreed",
+  "interpreted_scope": "Astra/xhigh model amendment and bounded synthetic larger-window observation; Sol only as explicit alternative",
+  "reviewed_before_image": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md",
+  "before_image_sha256": "650e96548900be819c9b58cf21b2a5ded71ada5075bd9812512ae72adba726ac",
+  "prior_ready_gate_sha256": "7a5e281a8f6e66e3ad0718d9d7839216e1d00236f14ddaada42a7a989e0a5890",
+  "probe_scope": {
+    "threads": 1,
+    "synthetic_only": true,
+    "requested_model": "gpt-6-astra",
+    "effort": "xhigh",
+    "process_context_window": 500000,
+    "expected_effective_window": 475000,
+    "unchanged_reserves": {
+      "output": 128000,
+      "host": 64000,
+      "safety": 64000
+    },
+    "environment_selection": [],
+    "max_actual_request_bytes": 588000,
+    "reserve": 12000,
+    "usage": "Normal measured admission before thread and every model turn",
+    "limitation": "Small synthetic flow only; does not establish full-window capacity or qualify the future Claude-owned product adapter."
+  },
+  "plan_review_laps_completed": 5,
+  "plan_review_limit": 5,
+  "additional_review_authorized": false,
+  "recorded_at": "2026-11-14T21:45:51.285160+00:00"
+}

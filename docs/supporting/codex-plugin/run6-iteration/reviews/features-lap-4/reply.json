@@ -1,0 +1,20 @@
+{
+  "verdict": "ready with edits",
+  "resolved": [],
+  "findings": [
+    {
+      "severity": "MINOR",
+      "file": "codex/skills/visuals/agents/openai.yaml",
+      "line": 1,
+      "problem": "The new visuals skill has no allow_implicit_invocation: false policy and codex/tests/test_host_layer.py:76-77 now exempts it, so the asset-writing skill can be selected implicitly in any host or controller-loaded stage thread, whereas plan \u00a74 (plan.md:62) specifies an explicit $amc:visuals and binding resolution 4 (plan.md:135) grants out-of-stage generation only to an explicit visuals invocation, with in-stage generation reserved to scoped workers.",
+      "fix": "Add `policy:` / `allow_implicit_invocation: false` to codex/skills/visuals/agents/openai.yaml, assert it for visuals in test_host_layer.py, and revise README.md:63-64 so only the read-only status skill is described as implicitly selectable."
+    },
+    {
+      "severity": "MINOR",
+      "file": "docs/supporting/codex-plugin/run6-iteration/validation.md",
+      "line": 54,
+      "problem": "Plan \u00a75 (plan.md:98) requires Claude-root preservation hashes and this integration check covers an unchanged Claude edition, but the validation record cites no hash comparison against baseline.json or a saved result; line 54 only states that the Claude plugin is outside the iteration.",
+      "fix": "Record the Claude-root preservation hash comparison against baseline.json, with its result and private/ evidence path, in validation.md, running it on the final tree if it has not yet been run."
+    }
+  ]
+}

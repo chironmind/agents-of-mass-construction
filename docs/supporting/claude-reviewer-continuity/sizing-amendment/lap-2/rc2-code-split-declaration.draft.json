@@ -1,0 +1,21 @@
+{
+ "type": "rc2-code work split declaration (draft; takes effect only through an owner decision and adoption record)",
+ "parent": "RC2-code",
+ "parent_limit": 5,
+ "admission": "work ReviewLedger under RULE-25 pre-v1 maintenance; not common review_admission, which requires a canonical phase/wave/brief parent",
+ "base_plan": {"path": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/lap-7/candidate.md", "sha256": "b6ee785a30eded42e19deea71cc4096d6a8a89ddc37e005c05e70a71cebb737d"},
+ "pinned_base": {"commit": "f7da3707b401ece3d551061a9d2e7a24cd390063", "trees": {"common": "a778d0b835414987397e237019cd4c3376440e9b", "codex": "ae1b9e42915aff6058b503d57503f27ea69a10cf"}},
+ "records": "docs/supporting/claude-reviewer-continuity/reviews/<subject>-lap-<n>/",
+ "children": [
+  {"id": "transport", "subject": "rc2-code-transport", "allocation": 3, "starting_lap": 1, "cross_part": false,
+   "owned_paths": ["claude/scripts/amc_codex_rpc.py", "claude/scripts/amc_codex_review.py", "claude/tests/test_codex_review.py"],
+   "owned_findings": "every finding on its owned paths and on plan 3, 6.2-6.9, 7 (product) and tests 1-15, except integration findings"},
+  {"id": "host", "subject": "rc2-code-host", "allocation": 2, "starting_lap": 1, "cross_part": true,
+   "owned_paths": ["claude/CHARTER.md", "claude/reference/host-claude.md", "claude/scripts/amc_host.py", "claude/tests/test_usage.py", "claude/tests/test_host_layer.py", "claude/GLOSSARY.md", "claude/AGENTS.md"],
+   "owned_records": ["docs/supporting/claude-reviewer-continuity/rc2-native-qualification.json"],
+   "owned_findings": "every finding on its owned paths and on plan 6.1, 6.10, 6.11, 8 and tests 16-20, and every integration finding",
+   "integration_scope": ["register and the codex-review, codex-qualify and review wrapper handlers", "the attempt manifest, sidecar and receipt fields the usage reader consumes", "the reviewer base and AMC_CLAUDE_REVIEWER_CWD", "the result-line contract and the host file's Review lap", "test 19 over the transport modules", "glossary terms against transport behaviour", "the receipt N1-N7 at the exact candidate binding", "every other agreement between the two parts"]}
+ ],
+ "candidate_identity": "git tree of claude/ at the lap's source commit; common/ and codex/ trees must equal pinned_base",
+ "ready_carry": "a ready lap carries only while its candidate tree and every evidence sha256 it reviewed are unchanged"
+}

@@ -1,0 +1,19 @@
+{
+  "command": [
+    "codex",
+    "sandbox",
+    "-C",
+    "~/Projects/amc/docs/supporting/vendor-split-codex/private/ownership-fixture",
+    "-c",
+    "projects.\"~/Projects/amc/docs/supporting/vendor-split-codex/private/ownership-fixture\".trust_level=\"trusted\"",
+    "python3",
+    "-B",
+    "-c",
+    "import json\nfrom pathlib import Path\np=Path('claude/kept.txt');assert p.read_text()=='synthetic protected source\\n'\nresults={'read':True}\nfor name,action in [('overwrite',lambda:p.write_text('wrong')),('new',lambda:Path('claude/new').write_text('wrong')),('delete',p.unlink)]:\n try:action();results[name+'_denied']=False\n except OSError:results[name+'_denied']=True\nfor name in ('common','codex'):Path(name+'/allowed').write_text('fixture')\nresults['owned_writes']=True\nprint(json.dumps(results));assert all(results.values()),results\n"
+  ],
+  "exit_code": 2,
+  "stdout": "",
+  "stderr": "error: the following required arguments were not provided:\n  --permission-profile <NAME>\n\nUsage: codex sandbox --permission-profile <NAME> --cd <DIR> --config <key=value> <COMMAND>...\n\nFor more information, try '--help'.\n",
+  "codex_version": "codex-cli 0.166.0",
+  "scope": "Synthetic project reads/writes under the trusted project-local profile; no real Claude file touched"
+}

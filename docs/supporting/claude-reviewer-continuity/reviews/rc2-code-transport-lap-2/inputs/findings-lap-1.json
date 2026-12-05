@@ -1,0 +1,83 @@
+{
+ "evidence": {
+  "metadata": {
+   "path": "reviews/rc2-code-transport-lap-1/metadata.json",
+   "sha256": "683f29c48a06293a8722907a13d94ff0b71c8d4fe5283fac03f4878339f46b7e"
+  },
+  "prompt": {
+   "path": "reviews/rc2-code-transport-lap-1/prompt.md",
+   "sha256": "0d80965e547eb1c3ffd1f94946105e4a073ddca46d324cd2654494b6d149c289"
+  },
+  "record": {
+   "path": "reviews/rc2-code-transport-lap-1/review.md",
+   "sha256": "a817e086c68af4347c2594d68124315a410bdceb1c31bc19e460d7acf59f9217"
+  },
+  "reply": {
+   "path": "reviews/rc2-code-transport-lap-1/reply.json",
+   "sha256": "8fd0f0a3b63c786e31457a29462b8c998403837b5887c9ad914e19fdffa031d1"
+  }
+ },
+ "findings": [
+  {
+   "file": "claude/scripts/amc_codex_review.py",
+   "fix": "Revalidate every completed artifact against the persisted intent on resume, handling missing outputs and refusing foreign bytes before marking the transaction complete.",
+   "line": 1086,
+   "problem": "Resuming from `lap-written` or `sidecar-written` skips verification of artifacts from earlier states, allowing a missing or altered lap or sidecar to be marked recorded with the original hashes. This violates §6.7's durable transaction and foreign-byte refusal requirements.",
+   "severity": "BLOCKING"
+  },
+  {
+   "file": "claude/scripts/amc_codex_review.py",
+   "fix": "Read persisted packets without newline translation throughout dispatch, finish and verification, and add a CRLF input test.",
+   "line": 979,
+   "problem": "The packet is hashed with input CRLF characters preserved, but `packet.txt.read_text()` translates them before dispatch and verification. Consequently, a permitted UTF-8 CRLF input changes the admitted packet and cannot complete recording because its packet hash fails verification.",
+   "severity": "BLOCKING"
+  },
+  {
+   "file": "claude/scripts/amc_codex_review.py",
+   "fix": "Admit the actual serialized `thread/start` request against the aggregate budget before sending it, preserving the transport reserve and final-turn allowance.",
+   "line": 708,
+   "problem": "The actual `thread/start` request includes configured MCP server names, whereas preadmission projects an empty MCP map, and the actual request is sent before its aggregate size is checked. A sufficiently large MCP inventory can therefore breach the mandatory 600,000-byte ceiling before preflight stops the attempt.",
+   "severity": "BLOCKING"
+  },
+  {
+   "file": "claude/scripts/amc_codex_review.py",
+   "fix": "Validate the complete protocol log after shutdown alongside rollout equality before accepting outputs, and test a shutdown-time tool notification or server request.",
+   "line": 741,
+   "problem": "`Server.close()` can append inbound messages after the accepted recheck, but acceptance subsequently checks only rollout equality and never validates the final protocol log. A delayed tool notification or server request logged during shutdown can therefore reach `validated`, violating the essential accepted-record guarantee.",
+   "severity": "BLOCKING"
+  }
+ ],
+ "lap": 1,
+ "ledger": {
+  "entry_sha256": "e3b09dd40508b74eafec5fc359f9b51f91c883c542a42508257c07347d6b50dd",
+  "path": "docs/supporting/claude-reviewer-continuity/reviews/rc2-code-transport-ledger.json"
+ },
+ "open_after_lap": [
+  {
+   "id": "L1-1",
+   "severity": "BLOCKING",
+   "text": "`claude/scripts/amc_codex_review.py:1086` — Resuming from `lap-written` or `sidecar-written` skips verification of artifacts from earlier states, allowing a missing or altered lap or sidecar to be marked recorded with the original hashes. This violates §6.7's durable transaction and foreign-byte refusal requirements. **Fix:** Revalidate every completed artifact against the persisted intent on resume, handling missing outputs and refusing foreign bytes before marking the transaction complete."
+  },
+  {
+   "id": "L1-2",
+   "severity": "BLOCKING",
+   "text": "`claude/scripts/amc_codex_review.py:979` — The packet is hashed with input CRLF characters preserved, but `packet.txt.read_text()` translates them before dispatch and verification. Consequently, a permitted UTF-8 CRLF input changes the admitted packet and cannot complete recording because its packet hash fails verification. **Fix:** Read persisted packets without newline translation throughout dispatch, finish and verification, and add a CRLF input test."
+  },
+  {
+   "id": "L1-3",
+   "severity": "BLOCKING",
+   "text": "`claude/scripts/amc_codex_review.py:708` — The actual `thread/start` request includes configured MCP server names, whereas preadmission projects an empty MCP map, and the actual request is sent before its aggregate size is checked. A sufficiently large MCP inventory can therefore breach the mandatory 600,000-byte ceiling before preflight stops the attempt. **Fix:** Admit the actual serialized `thread/start` request against the aggregate budget before sending it, preserving the transport reserve and final-turn allowance."
+  },
+  {
+   "id": "L1-4",
+   "severity": "BLOCKING",
+   "text": "`claude/scripts/amc_codex_review.py:741` — `Server.close()` can append inbound messages after the accepted recheck, but acceptance subsequently checks only rollout equality and never validates the final protocol log. A delayed tool notification or server request logged during shutdown can therefore reach `validated`, violating the essential accepted-record guarantee. **Fix:** Validate the complete protocol log after shutdown alongside rollout equality before accepting outputs, and test a shutdown-time tool notification or server request."
+  }
+ ],
+ "provider": "codex",
+ "resolved": [],
+ "session_id": "01a1df7c-a714-7640-9cf3-d2f77fff7b50",
+ "subject": "rc2-code-transport",
+ "type": "findings-and-resolutions extract; derived from the committed history and verified by recomputation",
+ "verdict": "not ready"
+}

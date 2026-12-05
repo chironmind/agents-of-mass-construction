@@ -1,0 +1,517 @@
+{
+ "type": "rc2-code-estimate",
+ "plan_step": "step 2 (section 12, first-review estimate)",
+ "state": "over-ceiling",
+ "gate": "FAIL: the complete first RC2-code packet does not fit; stop before any code",
+ "plan": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/lap-7/candidate.md",
+ "plan_sha256": "b6ee785a30eded42e19deea71cc4096d6a8a89ddc37e005c05e70a71cebb737d",
+ "authority": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/adoption.json",
+ "authority_sha256": "80f9032d0dbd5e16ff0a781ea8c7235b5fc1a2a7b363c80609283681b22d8a0a",
+ "pinned_starting_head": "ef7094d7e19096a617dedae0861316272d0d2713",
+ "measured_at_head": "deb7c432d880e2367746567c44ee90aa3c4b444a",
+ "changed_between_pin_and_measurement": [
+  "docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/metadata.json",
+  "docs/supporting/claude-reviewer-continuity/session-handoff.md"
+ ],
+ "pin_check": "every measured input equals git show <pin>:<path>, git show HEAD:<path> and the working bytes",
+ "review_target_profile": {
+  "model": "gpt-6-astra",
+  "effort": "xhigh",
+  "requested_window": 500000,
+  "effective_window": 475000,
+  "reserves": {
+   "output": 128000,
+   "host": 64000,
+   "safety": 64000
+  },
+  "note": "Sol was the independent work-plan reviewer, not the product default"
+ },
+ "unchanged_limits": {
+  "ceiling_including_reserve": 600000,
+  "transport_reserve": 12000,
+  "rc2_code_laps": 5,
+  "usage": "normal",
+  "quota_change": "none"
+ },
+ "framing": {
+  "instructions_draft": "docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/rc2-code-lap-1-instructions.draft.txt",
+  "instructions_draft_bytes": 2471,
+  "reply_schema": "common/schemas/review.schema.json, sent as outputSchema and once as evidence",
+  "driver": {
+   "docs/supporting/claude-reviewer-continuity/native-entry-amendment/packet_lossless_amendment.py": "43341f47a067a50313143bce059e7a99b16371eae10f650b96f0a7cc08d9f274",
+   "codex/scripts/amc_review_codex.py": "15a1252ca090331188fa38f2f9b74bafdd650e925e7a2a8b706026ab28140385",
+   "docs/supporting/claude-reviewer-continuity/native-entry-amendment/request_bytes.py": "2301159847118ede125977bd8eef3c7391b727159c1e71fd8d562ec2a6b31183"
+  },
+  "driver_rules": "packet = assemble(instructions, names) of the work driver (SOURCE 25-line LINES blocks, DOCUMENT exact, JSON canonical with exact value sharing); S = len(encoded(packet, schema)) with the Codex-edition adapter ROLE, ensure_ascii=False; actual requests = request_bytes.serialized",
+  "instructions_notice_shared_table_serialized": 14179,
+  "request_envelope_serialized": 1919,
+  "json_escaping_and_envelope_total": 43369,
+  "shared_json_objects": 78
+ },
+ "inventory": [
+  {
+   "path": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/lap-7/candidate.md",
+   "kind": "measured",
+   "raw_bytes": 116142,
+   "serialized_section_bytes": 118303,
+   "sha256_of_measured_bytes": "b6ee785a30eded42e19deea71cc4096d6a8a89ddc37e005c05e70a71cebb737d"
+  },
+  {
+   "path": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/adoption.json",
+   "kind": "measured",
+   "raw_bytes": 2082,
+   "serialized_section_bytes": 1902,
+   "sha256_of_measured_bytes": "80f9032d0dbd5e16ff0a781ea8c7235b5fc1a2a7b363c80609283681b22d8a0a"
+  },
+  {
+   "path": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/plan-review-validation.json",
+   "kind": "measured",
+   "raw_bytes": 1712,
+   "serialized_section_bytes": 1598,
+   "sha256_of_measured_bytes": "1b1554d06e6df8438ea343a70ff22571b416cd80f92302ec78a6d51b4bc5e55e"
+  },
+  {
+   "path": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/allowance-decision.md",
+   "kind": "measured",
+   "raw_bytes": 2632,
+   "serialized_section_bytes": 2760,
+   "sha256_of_measured_bytes": "31692f3feae64d2d62b4fb7452dd4df8da9025dd99fd29d231fb5c08fe627550"
+  },
+  {
+   "path": "docs/supporting/claude-reviewer-continuity/approval.json",
+   "kind": "measured",
+   "raw_bytes": 1746,
+   "serialized_section_bytes": 1749,
+   "sha256_of_measured_bytes": "45bae0559c30fb9820e7734e9f79fae3dd1e1c13f9e4d8d11561f698cbbe68f0"
+  },
+  {
+   "path": "docs/supporting/codex-usage-feedback/reviewer-continuity/approval.json",
+   "kind": "measured",
+   "raw_bytes": 2118,
+   "serialized_section_bytes": 2073,
+   "sha256_of_measured_bytes": "151e3d675787368007fa8f05eb1982ce79909a4df12931d4300c5788262cfc8c"
+  },
+  {
+   "path": "docs/supporting/codex-usage-feedback/reviewer-continuity/claude-handoff.md",
+   "kind": "measured",
+   "raw_bytes": 2483,
+   "serialized_section_bytes": 2605,
+   "sha256_of_measured_bytes": "9f31c581c958d8586cbfd070025838b0b88eaa1a45d2a6b89d2e49c6eb9d3658"
+  },
+  {
+   "path": "docs/supporting/codex-usage-feedback/reviewer-continuity/claude-protected-wording.diff",
+   "kind": "measured",
+   "raw_bytes": 1217,
+   "serialized_section_bytes": 1332,
+   "sha256_of_measured_bytes": "75441e90e5a0d4e4a6edcfc6e709bdd4b44fb740c9c3fd20bd15f98c990560bc"
+  },
+  {
+   "path": "docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/excerpts/parent-plan-rc2.md",
+   "kind": "measured",
+   "raw_bytes": 24726,
+   "serialized_section_bytes": 25392,
+   "sha256_of_measured_bytes": "599ea7275a32b07bead813f5a55a9e546b1ac1d04ca8bfa126097d90db780c62"
+  },
+  {
+   "path": "docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/excerpts/rc1-continuity.json",
+   "kind": "measured",
+   "raw_bytes": 7206,
+   "serialized_section_bytes": 4626,
+   "sha256_of_measured_bytes": "e48acbca271e523eaccfba1d1af23bd8960032379286ddf3da690b4908464e6e"
+  },
+  {
+   "path": "docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/excerpts/rc2-protocol-observation.substituted.json",
+   "kind": "measured",
+   "raw_bytes": 167073,
+   "serialized_section_bytes": 111670,
+   "sha256_of_measured_bytes": "db8ad42f4e9758f0cc4c04e3f7d283d41f16e23a800659b75a37658311731650"
+  },
+  {
+   "path": "docs/supporting/claude-reviewer-continuity/rc2-protocol-observation-2.json",
+   "kind": "measured",
+   "raw_bytes": 42230,
+   "serialized_section_bytes": 32170,
+   "sha256_of_measured_bytes": "b75cd8d3b22fef8ecf672c3356397c144ba8da2c201a150f9a225f41c3f02a41"
+  },
+  {
+   "path": "docs/supporting/claude-reviewer-continuity/probes/observe_app_server.py",
+   "kind": "measured",
+   "raw_bytes": 73571,
+   "serialized_section_bytes": 76036,
+   "sha256_of_measured_bytes": "b5e891180b590a3a4a6a2c24012e48162dfa88c8879132af6f20ea89490e35e2"
+  },
+  {
+   "path": "docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/excerpts/amc-check-interfaces.md",
+   "kind": "measured",
+   "raw_bytes": 18227,
+   "serialized_section_bytes": 19188,
+   "sha256_of_measured_bytes": "5d257f36fbf005acd6d872b92a108d06c3f8b67dff417dc558225eea13f923e1"
+  },
+  {
+   "path": "common/schemas/review.schema.json",
+   "kind": "measured",
+   "raw_bytes": 1497,
+   "serialized_section_bytes": 1772,
+   "sha256_of_measured_bytes": "8d9c7263285738d8adc54716ee408d0ad892132116f22b7482afe0b61f5a8d9f"
+  },
+  {
+   "path": "claude/scripts/amc_codex_rpc.py",
+   "kind": "allowance placeholder",
+   "raw_bytes": 10000,
+   "serialized_section_bytes": 10727,
+   "sha256_of_measured_bytes": null,
+   "allowance_bytes": 10000
+  },
+  {
+   "path": "claude/scripts/amc_codex_review.py",
+   "kind": "allowance placeholder",
+   "raw_bytes": 60000,
+   "serialized_section_bytes": 64392,
+   "sha256_of_measured_bytes": null,
+   "allowance_bytes": 60000
+  },
+  {
+   "path": "claude/tests/test_codex_review.py",
+   "kind": "allowance placeholder",
+   "raw_bytes": 78000,
+   "serialized_section_bytes": 84948,
+   "sha256_of_measured_bytes": null,
+   "allowance_bytes": 78000
+  },
+  {
+   "path": "claude/CHARTER.md",
+   "kind": "measured base + growth allowance",
+   "raw_bytes": 3248,
+   "serialized_section_bytes": 3345,
+   "sha256_of_measured_bytes": null,
+   "base_bytes": 2657,
+   "base_sha256_at_pin": "bf6e3c728b76d68e17c47c203fe1c6d5557db352e4ff1eb31e44b03fd8f222d1",
+   "growth_bytes": 591,
+   "growth_kind": "approved diff applied mechanically"
+  },
+  {
+   "path": "claude/reference/host-claude.md",
+   "kind": "measured base + growth allowance",
+   "raw_bytes": 28151,
+   "serialized_section_bytes": 29159,
+   "sha256_of_measured_bytes": null,
+   "base_bytes": 20151,
+   "base_sha256_at_pin": "be9301dcfe111cec554502169bb777da07391bf245ea12b36fdd77a86399867a",
+   "growth_bytes": 8000,
+   "growth_kind": "allowance"
+  },
+  {
+   "path": "claude/scripts/amc_host.py",
+   "kind": "measured base + growth allowance",
+   "raw_bytes": 33435,
+   "serialized_section_bytes": 35855,
+   "sha256_of_measured_bytes": null,
+   "base_bytes": 26435,
+   "base_sha256_at_pin": "2d4c0455661b5158c1be5f8378015cecd830738824e25f1ceaa8916985cbe6c6",
+   "growth_bytes": 7000,
+   "growth_kind": "allowance"
+  },
+  {
+   "path": "claude/tests/test_usage.py",
+   "kind": "measured base + growth allowance",
+   "raw_bytes": 29039,
+   "serialized_section_bytes": 31622,
+   "sha256_of_measured_bytes": null,
+   "base_bytes": 23039,
+   "base_sha256_at_pin": "7db183ab86b548f536c42001bf749c5173e062d4eeb8be83ed40fe03cf146b71",
+   "growth_bytes": 6000,
+   "growth_kind": "allowance"
+  },
+  {
+   "path": "claude/tests/test_host_layer.py",
+   "kind": "measured base + growth allowance",
+   "raw_bytes": 9854,
+   "serialized_section_bytes": 10706,
+   "sha256_of_measured_bytes": null,
+   "base_bytes": 5854,
+   "base_sha256_at_pin": "fcfda516dd8f82830efba9fcc9ba7e8d150b7f342896e3aa899204254ebc752e",
+   "growth_bytes": 4000,
+   "growth_kind": "allowance"
+  },
+  {
+   "path": "claude/GLOSSARY.md",
+   "kind": "measured base + growth allowance",
+   "raw_bytes": 3549,
+   "serialized_section_bytes": 3655,
+   "sha256_of_measured_bytes": null,
+   "base_bytes": 1549,
+   "base_sha256_at_pin": "0a9e6ae2ed0e3230156a816df89fdd7e339e866013b84213f700403273d0ebc1",
+   "growth_bytes": 2000,
+   "growth_kind": "allowance"
+  },
+  {
+   "path": "claude/AGENTS.md",
+   "kind": "measured base + growth allowance",
+   "raw_bytes": 19824,
+   "serialized_section_bytes": 20387,
+   "sha256_of_measured_bytes": null,
+   "base_bytes": 16824,
+   "base_sha256_at_pin": "5d5ee9f358c7be46dcce2165f7912351729841b6e2d189e7881b4aa2218fcb0d",
+   "growth_bytes": 3000,
+   "growth_kind": "allowance"
+  },
+  {
+   "path": "docs/supporting/claude-reviewer-continuity/rc2-native-qualification.json",
+   "kind": "allowance placeholder",
+   "raw_bytes": 25000,
+   "serialized_section_bytes": 26839,
+   "sha256_of_measured_bytes": null,
+   "allowance_bytes": 25000
+  },
+  {
+   "path": "docs/supporting/claude-reviewer-continuity/rc2-code-lap-1.diff",
+   "kind": "allowance placeholder",
+   "raw_bytes": 83827,
+   "serialized_section_bytes": 89914,
+   "sha256_of_measured_bytes": null,
+   "allowance_bytes": 83827
+  },
+  {
+   "path": "docs/supporting/claude-reviewer-continuity/rc2-code-check-results.txt",
+   "kind": "allowance placeholder",
+   "raw_bytes": 10000,
+   "serialized_section_bytes": 10342,
+   "sha256_of_measured_bytes": null,
+   "allowance_bytes": 10000
+  }
+ ],
+ "item_notes": {
+  "2_parent_plan": {
+   "excerpt": "docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/excerpts/parent-plan-rc2.md",
+   "source_revision": "ef7094d7e19096a617dedae0861316272d0d2713",
+   "quoted_lines": [
+    "1-303",
+    "331-350"
+   ],
+   "omitted_lines": {
+    "304-330": "R2-I amendment; a settled Codex-edition split, no RC2 relevance"
+   }
+  },
+  "3_o1": {
+   "excerpt": "docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/excerpts/rc2-protocol-observation.substituted.json",
+   "only_change": "o0.file_sha256 (470 hashes) -> manifest_sha256 + the 24 hashes whose file stem names one of the 47 o0.excerpts types",
+   "schema_excerpts": "counted once, inside O1; not sent again under item 4"
+  },
+  "3_receipt": "rc2-native-qualification.json at its 25,000 allowance, counted once (items 3 and 7 name the same bytes)",
+  "3_rc1": "excerpts/rc1-continuity.json: continuity and codex_continuity blocks, complete",
+  "4_interfaces": {
+   "excerpt": "docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/excerpts/amc-check-interfaces.md",
+   "source_revision": "ef7094d7e19096a617dedae0861316272d0d2713",
+   "ranges": [
+    {
+     "name": "_parse_list",
+     "lines": "237-254"
+    },
+    {
+     "name": "parse_frontmatter",
+     "lines": "257-259"
+    },
+    {
+     "name": "parse_frontmatter_text",
+     "lines": "262-283"
+    },
+    {
+     "name": "immutable_review_text",
+     "lines": "549-555"
+    },
+    {
+     "name": "_immutable_review_data",
+     "lines": "558-571"
+    },
+    {
+     "name": "read_open_findings",
+     "lines": "647-649"
+    },
+    {
+     "name": "_open_findings_text",
+     "lines": "652-667"
+    },
+    {
+     "name": "open_after_lap",
+     "lines": "670-685"
+    },
+    {
+     "name": "validate_review_session",
+     "lines": "691-733"
+    },
+    {
+     "name": "validate_meta",
+     "lines": "736-765"
+    },
+    {
+     "name": "render_lap",
+     "lines": "768-806"
+    },
+    {
+     "name": "cmd_review",
+     "lines": "809-884"
+    },
+    {
+     "name": "the review subparser in main",
+     "lines": "1771-1784"
+    }
+   ],
+   "review_parser": "both the frontmatter parser the readers use and the review subparser in main"
+  },
+  "6_observer": "docs/supporting/claude-reviewer-continuity/probes/observe_app_server.py, measured and included",
+  "7_charter_net_growth_computed_mechanically": 591,
+  "8_diff_bound": {
+   "twice_planned_growth": 61182,
+   "removed_regions": [
+    {
+     "path": "claude/scripts/amc_host.py",
+     "region": "codex_lap_meta",
+     "lines": "523-545",
+     "bytes": 1380,
+     "sha256": "54a32316bcab47af735cbd17092c7ac8c2bbd3761aab70c9c55e25ff09798b67"
+    },
+    {
+     "path": "claude/scripts/amc_host.py",
+     "region": "cmd_codex_meta",
+     "lines": "548-552",
+     "bytes": 203,
+     "sha256": "427f6b0f3df9c41e08867b65757cd5a041dfba6ab3a6fc4d1be7cdb61fd4a828"
+    },
+    {
+     "path": "claude/scripts/amc_host.py",
+     "region": "_usage_paths",
+     "lines": "51-58",
+     "bytes": 601,
+     "sha256": "f2d9b6af6c5f4012c73240040e7914ccd98776f4a87be6ec8cd8bffc418c2d38"
+    },
+    {
+     "path": "claude/scripts/amc_host.py",
+     "region": "select_codex_sessions",
+     "lines": "264-279",
+     "bytes": 586,
+     "sha256": "eaad2a19b82d17d36e040449e5a0db2b785200dcbd342455c2dd73d9ea1b5b51"
+    },
+    {
+     "path": "claude/scripts/amc_host.py",
+     "region": "usage_report",
+     "lines": "319-353",
+     "bytes": 1912,
+     "sha256": "87161fb3fb2712c3d3214432d654761463ccec2c54567a2a86bd2154859d9940"
+    },
+    {
+     "path": "claude/scripts/amc_host.py",
+     "region": "register codex-meta lines",
+     "lines": "573-577",
+     "bytes": 308,
+     "sha256": "ea7c4e3ccae9f6cc46c18a8b6ee7c0cca3e9706c53dcc56372b798a93b23eecf"
+    },
+    {
+     "path": "claude/reference/host-claude.md",
+     "region": "\"Review lap\"",
+     "lines": "43-55",
+     "bytes": 871,
+     "sha256": "01d95dfaa33083a0ceef091391f8e75ed92bb33d734e6d6dc45c7ca92cb685bb"
+    },
+    {
+     "path": "claude/tests/test_usage.py",
+     "region": "CodexMeta",
+     "lines": "377-407",
+     "bytes": 1695,
+     "sha256": "8c1f761004a6dc58b034f882bd08d4c0135a4750bb67bfaf22184b241015ce80"
+    },
+    {
+     "path": "claude/CHARTER.md",
+     "region": "line 10 of the addendum",
+     "lines": "10-10",
+     "bytes": 89,
+     "sha256": "e800db25fe533b7c80b3543ef658964b311bb4fd6e425b9ab7b7b84982043bca"
+    }
+   ],
+   "hunk_and_context_allowance": 15000,
+   "bound": 83827
+  }
+ },
+ "totals": {
+  "S_logical_packet_bytes": 841165,
+  "S_plus_reserve": 853165,
+  "ceiling": 600000,
+  "over_by": 253165,
+  "actual_request_projection_including_reserve": 857915,
+  "actual_request_projection_detail": {
+   "thread_start": 992,
+   "preflight": 440,
+   "maximal_chunks": 6,
+   "chunk_wire_bytes": [
+    160426,
+    159692,
+    159686,
+    159779,
+    159728,
+    43480
+   ],
+   "final_R": 1692,
+   "transport_reserve": 12000,
+   "total": 857915,
+   "fits": false,
+   "rules": "next_chunk: encoded(prefix+body, ack) <= min(160000, 475000 - 256000 - P) with P = 0 (maximal chunks, a lower bound); wire = request_bytes.serialized with id 999999, UUID thread id, Astra model/effort and environments [] on every turn/start"
+  }
+ },
+ "advisory_not_in_section_12": {
+  "files_raw_bytes": {
+   "common/CHARTER.md": 21395,
+   "common/GLOSSARY.md": 11794,
+   "claude/defaults.json": 542
+  },
+  "interfaces_named_in_section_5_only": [
+   {
+    "name": "validate_reply",
+    "lines": "521-543"
+   },
+   {
+    "name": "review_limit",
+    "lines": "574-603"
+   },
+   {
+    "name": "validate_review_scope",
+    "lines": "606-644"
+   },
+   {
+    "name": "review_admission",
+    "lines": "1324-1343"
+   },
+   {
+    "name": "_subject_laps",
+    "lines": "1016-1026"
+   }
+  ],
+  "note": "Measured for the owner; excluded from the section-12 total. They would only add to the overrun."
+ },
+ "commands_and_outputs": {
+  "committed_inputs": {
+   "wc -c": {
+    "command": "wc -c common/schemas/review.schema.json docs/supporting/claude-reviewer-continuity/approval.json docs/supporting/claude-reviewer-continuity/astra-model-amendment/adoption.json docs/supporting/claude-reviewer-continuity/astra-model-amendment/allowance-decision.md docs/supporting/claude-reviewer-continuity/astra-model-amendment/lap-7/candidate.md docs/supporting/claude-reviewer-continuity/astra-model-amendment/plan-review-validation.json docs/supporting/claude-reviewer-continuity/probes/observe_app_server.py docs/supporting/claude-reviewer-continuity/rc2-protocol-observation-2.json docs/supporting/codex-usage-feedback/reviewer-continuity/approval.json docs/supporting/codex-usage-feedback/reviewer-continuity/claude-handoff.md docs/supporting/codex-usage-feedback/reviewer-continuity/claude-protected-wording.diff claude/CHARTER.md claude/reference/host-claude.md claude/scripts/amc_host.py claude/tests/test_usage.py claude/tests/test_host_layer.py claude/GLOSSARY.md claude/AGENTS.md common/CHARTER.md common/GLOSSARY.md claude/defaults.json common/scripts/amc_check.py",
+    "stdout": "  1497 common/schemas/review.schema.json\n  1746 docs/supporting/claude-reviewer-continuity/approval.json\n  2082 docs/supporting/claude-reviewer-continuity/astra-model-amendment/adoption.json\n  2632 docs/supporting/claude-reviewer-continuity/astra-model-amendment/allowance-decision.md\n116142 docs/supporting/claude-reviewer-continuity/astra-model-amendment/lap-7/candidate.md\n  1712 docs/supporting/claude-reviewer-continuity/astra-model-amendment/plan-review-validation.json\n 73571 docs/supporting/claude-reviewer-continuity/probes/observe_app_server.py\n 42230 docs/supporting/claude-reviewer-continuity/rc2-protocol-observation-2.json\n  2118 docs/supporting/codex-usage-feedback/reviewer-continuity/approval.json\n  2483 docs/supporting/codex-usage-feedback/reviewer-continuity/claude-handoff.md\n  1217 docs/supporting/codex-usage-feedback/reviewer-continuity/claude-protected-wording.diff\n  2657 claude/CHARTER.md\n 20151 claude/reference/host-claude.md\n 26435 claude/scripts/amc_host.py\n 23039 claude/tests/test_usage.py\n  5854 claude/tests/test_host_layer.py\n  1549 claude/GLOSSARY.md\n 16824 claude/AGENTS.md\n 21395 common/CHARTER.md\n 11794 common/GLOSSARY.md\n   542 claude/defaults.json\n 97146 common/scripts/amc_check.py\n474816 total\n"
+   },
+   "sha256sum": {
+    "command": "sha256sum common/schemas/review.schema.json docs/supporting/claude-reviewer-continuity/approval.json docs/supporting/claude-reviewer-continuity/astra-model-amendment/adoption.json docs/supporting/claude-reviewer-continuity/astra-model-amendment/allowance-decision.md docs/supporting/claude-reviewer-continuity/astra-model-amendment/lap-7/candidate.md docs/supporting/claude-reviewer-continuity/astra-model-amendment/plan-review-validation.json docs/supporting/claude-reviewer-continuity/probes/observe_app_server.py docs/supporting/claude-reviewer-continuity/rc2-protocol-observation-2.json docs/supporting/codex-usage-feedback/reviewer-continuity/approval.json docs/supporting/codex-usage-feedback/reviewer-continuity/claude-handoff.md docs/supporting/codex-usage-feedback/reviewer-continuity/claude-protected-wording.diff claude/CHARTER.md claude/reference/host-claude.md claude/scripts/amc_host.py claude/tests/test_usage.py claude/tests/test_host_layer.py claude/GLOSSARY.md claude/AGENTS.md common/CHARTER.md common/GLOSSARY.md claude/defaults.json common/scripts/amc_check.py",
+    "stdout": "8d9c7263285738d8adc54716ee408d0ad892132116f22b7482afe0b61f5a8d9f  common/schemas/review.schema.json\n45bae0559c30fb9820e7734e9f79fae3dd1e1c13f9e4d8d11561f698cbbe68f0  docs/supporting/claude-reviewer-continuity/approval.json\n80f9032d0dbd5e16ff0a781ea8c7235b5fc1a2a7b363c80609283681b22d8a0a  docs/supporting/claude-reviewer-continuity/astra-model-amendment/adoption.json\n31692f3feae64d2d62b4fb7452dd4df8da9025dd99fd29d231fb5c08fe627550  docs/supporting/claude-reviewer-continuity/astra-model-amendment/allowance-decision.md\nb6ee785a30eded42e19deea71cc4096d6a8a89ddc37e005c05e70a71cebb737d  docs/supporting/claude-reviewer-continuity/astra-model-amendment/lap-7/candidate.md\n1b1554d06e6df8438ea343a70ff22571b416cd80f92302ec78a6d51b4bc5e55e  docs/supporting/claude-reviewer-continuity/astra-model-amendment/plan-review-validation.json\nb5e891180b590a3a4a6a2c24012e48162dfa88c8879132af6f20ea89490e35e2  docs/supporting/claude-reviewer-continuity/probes/observe_app_server.py\nb75cd8d3b22fef8ecf672c3356397c144ba8da2c201a150f9a225f41c3f02a41  docs/supporting/claude-reviewer-continuity/rc2-protocol-observation-2.json\n151e3d675787368007fa8f05eb1982ce79909a4df12931d4300c5788262cfc8c  docs/supporting/codex-usage-feedback/reviewer-continuity/approval.json\n9f31c581c958d8586cbfd070025838b0b88eaa1a45d2a6b89d2e49c6eb9d3658  docs/supporting/codex-usage-feedback/reviewer-continuity/claude-handoff.md\n75441e90e5a0d4e4a6edcfc6e709bdd4b44fb740c9c3fd20bd15f98c990560bc  docs/supporting/codex-usage-feedback/reviewer-continuity/claude-protected-wording.diff\nbf6e3c728b76d68e17c47c203fe1c6d5557db352e4ff1eb31e44b03fd8f222d1  claude/CHARTER.md\nbe9301dcfe111cec554502169bb777da07391bf245ea12b36fdd77a86399867a  claude/reference/host-claude.md\n2d4c0455661b5158c1be5f8378015cecd830738824e25f1ceaa8916985cbe6c6  claude/scripts/amc_host.py\n7db183ab86b548f536c42001bf749c5173e062d4eeb8be83ed40fe03cf146b71  claude/tests/test_usage.py\nfcfda516dd8f82830efba9fcc9ba7e8d150b7f342896e3aa899204254ebc752e  claude/tests/test_host_layer.py\n0a9e6ae2ed0e3230156a816df89fdd7e339e866013b84213f700403273d0ebc1  claude/GLOSSARY.md\n5d5ee9f358c7be46dcce2165f7912351729841b6e2d189e7881b4aa2218fcb0d  claude/AGENTS.md\nbb9fcec12117e57514e0f034552927bfc0dc087433cf4f72f59941a8a96f69b0  common/CHARTER.md\nd6e376af3432b2b2d8ffe302ee0974524002663139fb37bd05e885cdd6e0f62f  common/GLOSSARY.md\n120a10f000561099868d3596e2973ade2927dbf0ea961cfb2da81721cb008c51  claude/defaults.json\nf291cbfff2e6d0f164abb9d611b5a08f04f6430c6e0002a5f802f2f520d69ace  common/scripts/amc_check.py\n"
+   }
+  },
+  "excerpts": {
+   "wc -c": {
+    "command": "wc -c docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/excerpts/amc-check-advisory-interfaces.md docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/excerpts/amc-check-interfaces.md docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/excerpts/parent-plan-rc2.md docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/excerpts/rc1-continuity.json docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/excerpts/rc2-protocol-observation.substituted.json docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/excerpts/split/host-amc-check-interfaces.md docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/excerpts/split/host-o1-excerpt.json docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/excerpts/split/host-parent-plan.md docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/excerpts/split/transport-o1.json docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/excerpts/split/transport-parent-plan.md docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/excerpts/split/transport-plan.md docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/rc2-code-lap-1-instructions.draft.txt",
+    "stdout": "  8909 docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/excerpts/amc-check-advisory-interfaces.md\n 18227 docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/excerpts/amc-check-interfaces.md\n 24726 docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/excerpts/parent-plan-rc2.md\n  7206 docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/excerpts/rc1-continuity.json\n167073 docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/excerpts/rc2-protocol-observation.substituted.json\n  9690 docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/excerpts/split/host-amc-check-interfaces.md\n 26024 docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/excerpts/split/host-o1-excerpt.json\n 16068 docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/excerpts/split/host-parent-plan.md\n155987 docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/excerpts/split/transport-o1.json\n 10170 docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/excerpts/split/transport-parent-plan.md\n 87746 docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/excerpts/split/transport-plan.md\n  2471 docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/rc2-code-lap-1-instructions.draft.txt\n534297 total\n"
+   },
+   "sha256sum": {
+    "command": "sha256sum docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/excerpts/amc-check-advisory-interfaces.md docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/excerpts/amc-check-interfaces.md docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/excerpts/parent-plan-rc2.md docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/excerpts/rc1-continuity.json docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/excerpts/rc2-protocol-observation.substituted.json docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/excerpts/split/host-amc-check-interfaces.md docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/excerpts/split/host-o1-excerpt.json docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/excerpts/split/host-parent-plan.md docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/excerpts/split/transport-o1.json docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/excerpts/split/transport-parent-plan.md docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/excerpts/split/transport-plan.md docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/rc2-code-lap-1-instructions.draft.txt",
+    "stdout": "7f25e4a9d066fc50d32813779b25a55d8f7c016c41de69a99353ba98482bb21d  docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/excerpts/amc-check-advisory-interfaces.md\n5d257f36fbf005acd6d872b92a108d06c3f8b67dff417dc558225eea13f923e1  docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/excerpts/amc-check-interfaces.md\n599ea7275a32b07bead813f5a55a9e546b1ac1d04ca8bfa126097d90db780c62  docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/excerpts/parent-plan-rc2.md\ne48acbca271e523eaccfba1d1af23bd8960032379286ddf3da690b4908464e6e  docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/excerpts/rc1-continuity.json\ndb8ad42f4e9758f0cc4c04e3f7d283d41f16e23a800659b75a37658311731650  docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/excerpts/rc2-protocol-observation.substituted.json\n0e73e08d7e761e29f6d46107861d23e7d5c7d9c56b1a2c74c17deca187861f19  docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/excerpts/split/host-amc-check-interfaces.md\n332a574f8be52d46f7a186a9a923de69c2a0350b8fc4274000b8ef7a78524a6f  docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/excerpts/split/host-o1-excerpt.json\n4453f14fb8aa88f11c9870211b00ef3b55c9adc83d95cf1088c0a471a7a81a5d  docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/excerpts/split/host-parent-plan.md\n5653550e0a619f34d5a94fc3ab1afa7ee97089cc337540b90b441cbb279c2efb  docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/excerpts/split/transport-o1.json\n509a830383061d7b98e2d6d92aada281ffca4e16c47d61966cb9610c813d4384  docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/excerpts/split/transport-parent-plan.md\nde6facd04afa4380c995b3121d34f5c3af6f640038839a1260c831a9933bbed4  docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/excerpts/split/transport-plan.md\nc063e058c7b9475569a878ba6f1fb1dbef19714b4289e6e555f862606e89a0a5  docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/rc2-code-lap-1-instructions.draft.txt\n"
+   }
+  }
+ },
+ "reproduce": [
+  "python3 -I docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/measure_rc2_code.py",
+  "python3 -I docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/build_outputs.py"
+ ],
+ "decision_proposal": "docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/sizing-decision-proposal.md",
+ "limits": "A measurement before any code. Allowances are allowances, not measurements. Not a review, an admission or an approval."
+}

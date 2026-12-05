@@ -1,0 +1,7 @@
+{
+  "basis": "RULE-12 scope for the focused Astra and optional boundary amendment; preserve all new/changed work and complete current relevant interfaces",
+  "excluded_unchanged_source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/review_amendment.py",
+  "sha256": "2723615078f28523fc725ecf7d3f5f08fd9c1a0efb0f2409f81c1880fd1bba44",
+  "last_supplied_in_full": "docs/supporting/claude-reviewer-continuity/reviews/rc2-plan-lap-5/prompt.md",
+  "reason": "The old lap4/5 work dispatcher is preserved and no longer invoked or imported. The new independent review_model.py is supplied in full; it imports the unchanged packet encoder and request-byte guard, both supplied in full, and the unchanged native runtime/interfaces already included. The prior ready gate and complete lap5 metadata bind the old dispatcher. No changed source, finding, native observation/schema map or current imported guard/interface is omitted."
+}

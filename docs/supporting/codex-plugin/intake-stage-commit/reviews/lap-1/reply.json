@@ -1,0 +1,48 @@
+{
+  "verdict": "not ready",
+  "resolved": [],
+  "findings": [
+    {
+      "severity": "BLOCKING",
+      "file": "codex/reference/stages/intake.md",
+      "line": 55,
+      "problem": "\"A deliberate stop or blocker still follows 'Stopping'\" sends a blocker during intake (e.g. writer stray FAIL) into Stopping, which ends the run. stage-common.md:297-300/316/417 instead has a blocker asked as a question after committing, with Stopping only on a usage stop or a stop answer; stage-common.md:336-338 also says intake edits stay unstaged 'until its finish/stop' while 'other questions' need a clean tree, so the commit state before a mid-intake blocker question is contradictory.",
+      "fix": "Replace the sentence (and align stage-common.md:336-338) with: any non-interview question during intake (setup, continue/stop, a blocker) first commits the intake record, decisions and handoff as 'Commits' says, and only a usage stop or a stop answer follows 'Stopping'."
+    },
+    {
+      "severity": "BLOCKING",
+      "file": "codex/reference/stages/intake.md",
+      "line": 52,
+      "problem": "The controller saves a question as pending when no terminal is attached and the rerun continues in a new thread (host-codex.md:136-137, RULE-27). Under this patch that thread ends with the whole interview uncommitted and is not classed as a stop, so the fresh thread finds no committed intake (stage-common.md:17) and triggers keep/stop/stash, writer+gate and continue/stop questions, where 0.1.1 resumed cleanly from committed records plus the durable answer (session.md:65).",
+      "fix": "Add after line 55 (mirrored in session.md:43-44): if an ordinary intake Ask returns without an answer (saved as pending) or the stage otherwise ends while awaiting it, save the 'Stopping' checkpoint (wip commit of record, decisions and handoff naming the pending question) before the thread ends."
+    },
+    {
+      "severity": "MINOR",
+      "file": "codex/reference/session.md",
+      "line": 68,
+      "problem": "After an actual interruption the patch routes intake files to the resume policy, whose kept documents go through a fresh writer and the pre-review gate (session.md:63-64, stage-common.md:27-30), but no intake gate subject exists (stage-common.md:89-91), a writer may alter the verbatim record, and intake.md:20-21 then asks a second continue/stop question.",
+      "fix": "State that after the keep decision the saved intake record, decisions and handoff are committed unchanged as `intake: resume: <what>` with that question and answer in the body, without writer or gate, and the interview continues from the next question number without re-asking continue/stop."
+    },
+    {
+      "severity": "MINOR",
+      "file": "codex/reference/stages/intake.md",
+      "line": 76,
+      "problem": "With per-question commits removed, other files written during intake stay dirty until Finish: writers may edit docs/PROPOSALS.md, docs/KNOWN-ISSUES.md and docs/supporting/amc-notes.md (stage-common.md:48-49) and the session logs AMC problems to amc-notes.md (stage-common.md:62-66). Finish commits only intake.md, handoff.md and decisions, so the clean-checkpoint check at line 80 fails.",
+      "fix": "Include any of those allowed side files changed during intake in the same `intake: record` commit."
+    },
+    {
+      "severity": "MINOR",
+      "file": "codex/reference/stages/intake.md",
+      "line": 80,
+      "problem": "Finish now refers to session.md 'Finishing a stage' only for the clean check and lock release, dropping the old 'finish as that section says, with $amc:spec as the next command', which covers the controller's outcome JSON and the ordinary-chat instruction to start a new session (session.md:93-96).",
+      "fix": "End Finish with: then finish as session.md \u2192 'Finishing a stage' says (RULE-27), with `$amc:spec` as the next command, without a separate handoff commit."
+    },
+    {
+      "severity": "MINOR",
+      "file": "codex/reference/stage-common.md",
+      "line": 332,
+      "problem": "The general Commits bullet was rewritten for all stages to 'must be committed by the stage's saved finish/stop' and drops 'Uncommitted work is lost', loosening commit timing outside intake, contrary to plan item 4 (preserve other-stage commit boundaries).",
+      "fix": "Restore 'Everything a later \"why\" question could need is committed. Uncommitted work is lost.' and add the save-immediately, commit-at-finish/stop wording as an intake-only exception."
+    }
+  ]
+}

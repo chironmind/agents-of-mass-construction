@@ -1,0 +1,50 @@
+{
+  "result": "PASS",
+  "subject": "R2-B",
+  "source_base": "c3df663b",
+  "checks": [
+    {
+      "command": "python3 -m unittest discover -s common/tests",
+      "tests": 106,
+      "exit_code": 0,
+      "log": "docs/supporting/codex-usage-feedback/dump/p2-b/common-review.log",
+      "sha256": "5b284dfffce74248e1484d70a663d3c64d54fc6231f48896e40bcd81f8b800ec"
+    },
+    {
+      "command": "python3 -m unittest discover -s claude/tests",
+      "tests": 69,
+      "exit_code": 0,
+      "log": "docs/supporting/codex-usage-feedback/dump/p2-b/claude-review.log",
+      "sha256": "398d30e12bbe2ddd7ba086b374a8bbef40e0c95424f0897f53571d1717ab1435"
+    },
+    {
+      "command": "python3 -m unittest discover -s codex/tests",
+      "tests": 215,
+      "exit_code": 0,
+      "log": "docs/supporting/codex-usage-feedback/dump/p2-b/codex-review-final.log",
+      "sha256": "4c1eb6a3c176a745154967877364b45b665c52a2c1186602e557af59b98451f0"
+    }
+  ],
+  "files": {
+    "codex/scripts/amc_review_budget.py": "539502dff51f32c30055d9021641f67589cc2a565384e9931e715c837a007a0c",
+    "codex/scripts/amc_review.py": "4e5e113c55568e614dcbe3ba71e2c44b5e9f6a944570d1f8dbf5c55f9bd3d9a6",
+    "codex/scripts/amc_state.py": "a0e9807859bae71b3fabb2db288570d16173ecb1dbe46e629d3bce7f0a32141b",
+    "codex/scripts/amc_preflight.py": "9d08a57f90925c2ef9f4c0160fc1a4dbf2b82c483c2e94e9ec7a9c06a31a9c00",
+    "codex/codex-defaults.json": "ab3cd5f352cd5d1eb580919700a725699fbe78b3de51856cc84cffb17af43447",
+    "codex/reference/host-codex.md": "47a7b925ac666be17bfc594454b654a656b964fb8ff7f7d5672a65052756347b",
+    "codex/tests/test_review_budget.py": "e3b45aff80df53fd18db822a82aacfa1aa9068d92b89ac94b6aa99658b982a6c",
+    "codex/tests/test_runtime.py": "c880b2e242b0f3b198c70118a588fdab740944f3d4462a8c3c18c6fd27eeaf9c",
+    "codex/tests/test_evidence.py": "9ba918f3228861222a755cf34539cfac098187020cb268ed9ef810010529e71d"
+  },
+  "inventory": "Exactly the nine approved Codex files; common and Claude product source unchanged.",
+  "test_fixture_boundary": "Existing generic transport/controller fixtures supply a synthetic qualification boundary; all dedicated budget tests disable it and exercise receipt/admission logic with fake providers.",
+  "native_qualification": "Due before formal review; unit results do not establish live qualification.",
+  "historical_test_failure": "codex-review.log retained one nondeterministic test-order assertion; the corrected test uses the actual retry attempt identity rather than UUID filename order. Final 215-test suite passes.",
+  "protocol_evidence": {
+    "source": "Local codex app-server generate-json-schema",
+    "path": "docs/supporting/codex-usage-feedback/dump/p2-b/protocol/v2/ErrorNotification.json",
+    "sha256": "4b6e588b00241f0d1565b92991ec83b73bfdcf8dea0b96707278834ce719b444",
+    "checked_field": "ErrorNotification.error.codexErrorInfo == contextWindowExceeded; matching threadId required"
+  },
+  "independent_implementation_review": "Due; R2-B 0/3, R2-I 0/3, parent R2 3/9."
+}

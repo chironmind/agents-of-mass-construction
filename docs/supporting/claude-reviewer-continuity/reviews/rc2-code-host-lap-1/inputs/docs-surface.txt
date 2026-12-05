@@ -1,0 +1,310 @@
+QUOTED claude/reference/host-claude.md LINES 43-98 at 308f95562dbe223951770870ddc9c268358b1c37; blob sha256 952e9d200c0a70dd00045f5cfe160c7a4986bcd1102cff4388615b90caeb964d
+## Review lap (RULE-3, RULE-12, RULE-17, RULE-31, RULE-32)
+
+- Preflight: `codex --version` and `codex login status`; both must succeed. A preflight
+  result is never reused: it runs at the start of every run.
+- **Fresh only.** Continuing a reviewer session is unavailable in this edition: Codex's
+  resume cannot set `dynamicTools`, `selectedCapabilityRoots` or `allowProviderModelFallback`,
+  and its thread read cannot prove their values (checked with codex-cli 0.167.2), and this
+  edition has no qualified continuation adapter. Every lap, retry and replacement is a new
+  thread with the complete evidence for its RULE-12 scope.
+- **A fixed reviewer profile:** `gpt-6-astra` at `xhigh`, with a process-local window request
+  of 500,000 (an effective 475,000). The transport sets it on every launch, thread and turn;
+  it does not come from `~/.codex/config.toml`, which is never changed. `gpt-6.1-sol` at
+  `xhigh` is only an alternative the owner may choose separately, with its own reviewed
+  correction and receipt; the transport never switches model.
+- **Declared tools are sealed, not removed.** The thread declares native tools that no start
+  control removes. Before any evidence, a seal binds that exact declared set; any tool
+  activity fails the attempt, and a verdict is kept only after a complete recheck of the
+  thread's history. This protects accepted reviews; it does not prove that no out-of-packet
+  access happened before a rejection.
+- **Inputs.** The filled prompt is in `$P`. Name every file the prompt refers the reviewer to
+  as `--input`: the subject, its inputs, the glossaries and the charter. A change also names
+  its diff, with `--base`, `--head` and one `--path` per brief file. The reviewer is sent
+  nothing else, so a file that is not supplied is not reviewed. Denied paths are never named
+  ("Project files").
+- **The usage gate:** `<check> budget --codex-laps 1`.
+- **Dispatch**, from the project root:
+  `<check> codex-review --subject <subject> --lap <n> --prompt "$P" --dir <dir> [--input <path>]... [--base <ref> --head <ref> --path <path>...]`,
+  where `<dir>` is the project root, or the brief's worktree for a change. It prints one line:
+  - `ok <attempt>`: the attempt folder holds `reply.json`, `meta.json` and `instructions.md`.
+    Record it.
+  - `import <attempt>`: a validated result for this subject and lap whose recording never
+    started or never finished; no model call was made. Record it. For an unfinished
+    recording the line also names the attempt's `recording.json`, whose arguments the
+    recording reuses.
+  - `unqualified: <why>`: no app-server was started. Run `<check> budget --codex-laps 7`,
+    then `<check> codex-qualify`. Commit the receipt it names alone as
+    `<stage>[ phase <N>]: qualify Codex reviewer` (RULE-15), then dispatch again. If
+    `codex-qualify` prints `FAIL boundary: <why>`, no Codex reviewer is admitted: save the
+    work and stop (RULE-3), telling the user that line.
+  - `running <attempt>`: an earlier attempt's processes are still alive. Never start a
+    second one; tell the user, and dispatch again once it has stopped.
+  - `recovery-needed <attempt>: <why>`: ask the user (a blocker) with that line. Never resend.
+  - `stop: <why>`: a packet, context or usage limit refused the attempt. Nothing is recorded
+    and no lap is used. For a usage limit, stop as `stage-common.md` → "Stopping" says; for
+    a packet that does not fit, ask the user (a blocker).
+  - `FAIL <why>`: the attempt failed. It is kept, and no lap is used. Ask the user (a
+    blocker) with that line. A retry dispatches again; recovery first proves the old attempt
+    has finished.
+- **Record:** `<check> review <attempt>/reply.json --prompt <attempt>/instructions.md --meta <attempt>/meta.json --out <lap file> --lap <n> [--previous <the dispatch's admitted previous lap>] --reviewer codex --reviewer-session <its meta.json session_id> --summary <text>`.
+  This host's recording wrapper takes the shared dispatch lock, rechecks the attempt, its
+  binding and its admitted review scope, then records the lap, its `.meta.json` sidecar and
+  the attempt's `recorded` state as one durable transaction. If it was interrupted, rerun it
+  with the arguments its `recording.json` holds; it completes exactly once. Commit both files.
+- **No fallback reviewer.** This edition has no Claude-reviewer route: when the Codex usage
+  gate prints `stop:`, the run saves its work and stops (`stage-common.md` → "Stopping").
+
+QUOTED claude/reference/host-claude.md LINES 345-357 at 308f95562dbe223951770870ddc9c268358b1c37; blob sha256 952e9d200c0a70dd00045f5cfe160c7a4986bcd1102cff4388615b90caeb964d
+## Host-specific files (RULE-20)
+
+Everything under `<plugin-root>` (`claude/`) belongs to this host; the Codex edition brings
+its own, and `<common-root>` (`common/`) is shared: `skills/` (the entry points), `agents/`
+(the roles' instructions), this file, `templates/project-claude.md`,
+`templates/project-agents.md`, `templates/progress.html`, `scripts/amc_statusline.py`,
+`scripts/amc_host.py` (the transcript and status-line readers behind `usage` and `budget`, the
+`/amc:` command prefix, and the `codex-review`, `codex-qualify` and `review` wrapper
+subcommands), `scripts/amc_codex_review.py` (the fresh Codex reviewer: the fixed profile, the
+packet and its admission, the sealed transport, the recording transaction, recovery and
+qualification), `scripts/amc_codex_rpc.py` (its PID-gated `codex app-server` client) and
+`defaults.json` (the role models, the design default and the usage limits, merged over the
+common defaults by `<check>`'s `--host`).
+COMPLETE claude/GLOSSARY.md at 308f95562dbe223951770870ddc9c268358b1c37; blob sha256 763eae998f5a777fdd63c82f348420b6e58f06d40473f2d100ad0e1439fcd9f2
+# AMC glossary: the Claude Code edition
+
+The Claude Code edition's own terms, on top of `common/GLOSSARY.md`; every agent is given
+both. Where a term comes from a rule in `common/CHARTER.md` or its Claude addendum
+(`claude/CHARTER.md`), the rule's id is given.
+
+| Term | Meaning |
+|---|---|
+| **clear** | Ending a stage's context so the next stage starts fresh: approving the next step with plan mode's clear-context option, which carries the run on, or typing `/clear` before the next command. Only the user can clear. RULE-27. |
+| **Codex** | The reviewer in this edition, run read-only on each document, brief set or change. RULE-3. |
+| **declared tool** | A native tool the reviewer's Codex thread declares and no start control removes. Before any evidence, a seal binds the exact declared set the qualification receipt names; any tool activity fails the attempt. A declared tool is never called, and never counted as removed. RULE-3, RULE-12, RULE-32. |
+| **design artifact** | The project's optional Claude Design artifact of its user interface, offered at the end of intake when the project has one; the approved one is saved in `docs/design/` with every file its pages load. RULE-34. |
+| **designer** | The subagent (`amc:amc-designer`) that makes, revises and saves the design artifact. RULE-34. |
+| **plugin root** | `claude/`: this edition's own files. A procedure names them as `<plugin-root>/…`; Claude Code loads it with `claude --plugin-dir <plugin root>`. RULE-37. |
+| **progress page** | A project's private claude.ai artifact showing its progress (RULE-28): opened at the start of every run and updated after every step; its address is `progress_url` in the settings file. RULE-28. |
+| **qualification receipt** | The committed record `codex-qualify` writes at `docs/supporting/review-profiles/claude-edition-codex-<binding sha256>.json`: its synthetic probe threads showed the fixed reviewer profile, the sealed declared tools, no tool activity and complete history at one exact binding of adapter, CLI and protocol. Every dispatch checks it first, and any change to the binding needs a new one. RULE-3, RULE-12, RULE-32. |
+| **review attempt** | One `codex-review` dispatch: a fresh Codex thread for one subject and lap, kept with its manifest and private native log in `docs/supporting/temp/amc-claude/codex-review-<id>/`. A failed, stopped or replaced attempt uses no lap; a validated one is recorded once. RULE-3, RULE-12, RULE-32. |
+| **status line** | Claude Code's status line, set to `claude/scripts/amc_statusline.py`, which saves Claude's 5-hour and weekly usage for the usage gate. RULE-32. |
+COMPLETE claude/tests/test_host_layer.py at 308f95562dbe223951770870ddc9c268358b1c37; blob sha256 0018d680c155ce129565881f47140cfdcbe28330d6f56431fbaee87cd6707444
+"""The Claude host layer (v1.4 step 1, vendor split step 1): the common procedures name host
+actions, this edition's host file says how.
+
+Every cross-file section reference in the Claude edition and in common/ resolves, the `<host>`
+actions the common procedures name included; every entry point names its plugin root, the
+common root and its host file, and the commands that take an argument keep `$ARGUMENTS` in the
+entry point, the only place it is substituted. The common files' own host-neutral rules are
+tested in common/tests/test_common_layer.py.
+"""
+
+import re
+import sys
+import unittest
+from pathlib import Path
+
+CLAUDE = Path(__file__).resolve().parent.parent
+COMMON = CLAUDE.parent / "common"
+HOST = CLAUDE / "reference" / "host-claude.md"
+REFERENCE = re.compile(r"`([^`\s]+\.md|<host>)`\s*→\s*\"([^\"]+)\"")
+PREFIXES = ("${CLAUDE_PLUGIN_ROOT}/../common/", "${CLAUDE_PLUGIN_ROOT}/", "<plugin-root>/", "<common-root>/")
+
+
+def shared_files():
+    return sorted((COMMON / "reference").rglob("*.md"))
+
+
+def headings(path):
+    return {re.sub(r"\s*\(RULE[^)]*\)\s*$", "", line.lstrip("#").strip())
+            for line in path.read_text().splitlines() if re.match(r"#{1,6} ", line)}
+
+
+def resolve(name):
+    if name == "<host>":
+        return HOST
+    for prefix in PREFIXES:
+        if name.startswith(prefix):
+            name = name[len(prefix):]
+            break
+    for candidate in (CLAUDE / name, CLAUDE / "reference" / name, COMMON / name, COMMON / "reference" / name):
+        if candidate.exists():
+            return candidate
+    return None
+
+
+class HostFile(unittest.TestCase):
+    def test_the_host_file_has_every_action(self):
+        names = headings(HOST)
+        for action in ["Plugin root", "Ask", "Approval", "Subagent", "Continue a subagent", "Review lap",
+                       "Versions", "Progress page", "Usage", "Clear", "Design",
+                       "Project files", "Models", "Host-specific files"]:
+            self.assertIn(action, names)
+
+
+class References(unittest.TestCase):
+    def test_every_section_reference_resolves(self):
+        seen = 0
+        folders = [(CLAUDE, f) for f in ["reference", "skills", "agents", "templates"]] + \
+                  [(COMMON, f) for f in ["reference", "templates"]]
+        for base, folder in folders:
+            for path in sorted((base / folder).rglob("*.md")):
+                text = re.sub(r"\s+", " ", path.read_text())
+                for name, section in REFERENCE.findall(text):
+                    if section.startswith("<"):
+                        continue  # the placeholder in a definition, `<host>` → "<action>"
+                    target = resolve(name)
+                    where = f"{path.relative_to(CLAUDE.parent)}: `{name}` → \"{section}\""
+                    self.assertIsNotNone(target, f"{where}: no such file")
+                    self.assertIn(section, headings(target), f"{where}: no such heading")
+                    seen += 1
+        self.assertGreater(seen, 40)
+
+    def test_resolution_catches_a_missing_heading(self):
+        self.assertNotIn("No such action", headings(HOST))
+        self.assertIsNone(resolve("stages/no-such-stage.md"))
+
+
+class EntryPoints(unittest.TestCase):
+    def test_every_entry_point_names_its_roots_and_host_file(self):
+        skills = sorted((CLAUDE / "skills").glob("*/SKILL.md"))
+        self.assertEqual(len(skills), 8)
+        for path in skills:
+            text = path.read_text()
+            self.assertIn("Plugin root: ${CLAUDE_PLUGIN_ROOT}\n", text, path)
+            self.assertIn("Common root: ${CLAUDE_PLUGIN_ROOT}/../common\n", text, path)
+            self.assertIn("Host file: ${CLAUDE_PLUGIN_ROOT}/reference/host-claude.md\n", text, path)
+
+    def test_arguments_stay_in_the_entry_point(self):
+        for name in ["intake", "spec"]:
+            self.assertIn("$ARGUMENTS", (CLAUDE / "skills" / name / "SKILL.md").read_text(), name)
+        for path in shared_files():
+            self.assertNotIn("$ARGUMENTS", path.read_text(), path)
+
+
+class AgentReplies(unittest.TestCase):
+    """Review readiness (docs/supporting/review-readiness/proposal.md): the agents' replies
+    carry triage evidence, in the shape the shared procedures and checks read (RULE-9,
+    RULE-11, RULE-36)."""
+
+    def agent(self, name):
+        return re.sub(r"\s+", " ", (CLAUDE / "agents" / name).read_text())
+
+    def test_the_builder_report_has_every_line_the_build_stage_reads(self):
+        build = re.sub(r"\s+", " ", (COMMON / "reference" / "stages" / "build.md").read_text())
+        report = re.search(r"\*\*Report\.\*\*(.*?)Without them", build)
+        self.assertIsNotNone(report, "build.md → Report no longer names the builder's lines")
+        required = re.findall(r"`([a-z ]+:)`", report.group(1))
+        self.assertGreaterEqual(len(required), 4, required)
+        block = re.search(r"```\n(commits:.*?)```", (CLAUDE / "agents" / "amc-builder.md").read_text(), re.S)
+        lines = [line.split(":")[0] + ":" for line in block.group(1).splitlines() if line]
+        self.assertEqual([line for line in lines if line in required], required)
+        self.assertIn("candidate issue:", lines)
+
+    def test_candidate_issues_keep_their_four_parts_and_carry_the_evidence(self):
+        sys.path.insert(0, str(COMMON / "scripts"))
+        import amc_readiness
+        for name in ["amc-builder.md", "amc-writer.md"]:
+            text = self.agent(name)
+            self.assertIn("candidate issue: <issue> — <where> — <why not now> — <worth fixing when>", text, name)
+            for part in ["the trigger", "the impact", "the evidence", "the recovery"]:
+                self.assertIn(part, text, name)
+            origins = re.search(r"the origin \(([^)]*)\)", text)
+            self.assertIsNotNone(origins, name)
+            self.assertEqual(set(re.findall(r"`([^`]+)`", origins.group(1))), amc_readiness.ORIGINS, name)
+
+    def test_the_checker_tags_each_note_under_either_policy(self):
+        text = self.agent("amc-checker.md")
+        self.assertIn("G<r>-<n> [blocking|minor] <path:line> — <problem> — <what to change>", text)
+        for policy in ["`release-readiness-v1`:", "`legacy`:"]:
+            self.assertIn(policy, text)
+        self.assertIn("`legacy` when it names none", text)
+
+
+ADDENDUM = """- **RULE-3, RULE-12 The reviewer** prefers Codex under the common provider/fallback policy.
+  Each document, brief set or change starts in a fresh independent read-only session with
+  complete scoped evidence. Qualified correction turns may resume that exact session
+  with verified history and complete deltas. Continued laps additionally bind native
+  turns/results and evidence history and check packet plus retained-context limits.
+  Replacement sessions and provider switches receive complete scoped evidence and
+  preserve subject, findings and remaining laps. Unavailable continuation retains the
+  qualified fresh-review route; existing standalone metadata remains valid.
+"""
+
+
+class ReviewerRoute(unittest.TestCase):
+    """RC2 (RULE-3, RULE-12): the fresh Codex reviewer, as the host file and the addendum state it."""
+
+    def section(self, name):
+        text = HOST.read_text()
+        start = text.index(f"\n## {name} (")
+        return re.sub(r"\s+", " ", text[start:text.find("\n## ", start + 1)])
+
+    def test_review_lap_states_the_fresh_sealed_route_and_the_profile(self):
+        lap = self.section("Review lap")
+        for phrase in ["Fresh only", "Continuing a reviewer session is unavailable", "codex-review", "codex-qualify",
+                       "recording wrapper", "Declared tools are sealed, not removed", "any tool activity fails the attempt",
+                       "This protects accepted reviews; it does not prove that no out-of-packet access happened before a "
+                       "rejection", "`gpt-6-astra` at `xhigh`", "process-local window request of 500,000",
+                       "it does not come from `~/.codex/config.toml`", "`gpt-6.1-sol` at `xhigh` is only an alternative "
+                       "the owner may choose separately"]:
+            self.assertIn(phrase, lap)
+        self.assertNotRegex(lap, r"(?i)\bno tools\b|has no (native )?tools")
+        for folder in ["reference", "skills", "agents"]:
+            for path in (CLAUDE / folder).rglob("*.md"):
+                self.assertNotIn("codex exec", path.read_text(), path)
+        for folder in ["scripts", "reference"]:
+            for path in [*(CLAUDE / folder).rglob("*.py"), *(CLAUDE / folder).rglob("*.md")]:
+                for word in ["thread/resume", "exec resume", "--last"]:
+                    self.assertNotIn(word, path.read_text(), path)
+
+    def test_the_addendum_carries_the_approved_wording(self):
+        text = (CLAUDE / "CHARTER.md").read_text()
+        self.assertIn(ADDENDUM, text)
+        self.assertNotIn("**RULE-3 The reviewer** is Codex, run read-only", text)
+
+    def test_no_script_imports_or_names_the_codex_edition(self):
+        names = re.compile(r"\b(amc_rpc|amc_review_codex|amc_review_budget|amc_review_session|amc_evidence|amc_core|"
+                           r"amc_state|amc_usage|amc_paths|amc_package|amc_review)\b|(?<![\w.~-])codex/")
+        for path in sorted((CLAUDE / "scripts").glob("*.py")):
+            self.assertIsNone(names.search(path.read_text()), path)
+
+    def test_host_specific_files_name_both_new_scripts(self):
+        files = self.section("Host-specific files")
+        for name in ["scripts/amc_codex_review.py", "scripts/amc_codex_rpc.py"]:
+            self.assertIn(name, files)
+
+
+class CharterCitations(unittest.TestCase):
+    """Charter preamble: every rule in the plugin names the charter rule it serves."""
+
+    def test_claude_files_cite_existing_rules(self):
+        defined = set(re.findall(r"\*\*(RULE-\d+) ", (COMMON / "CHARTER.md").read_text()))
+        self.assertTrue(defined)
+        for folder in ["skills", "agents", "reference", "templates"]:
+            for path in (CLAUDE / folder).rglob("*.md"):
+                cited = set(re.findall(r"RULE-\d+", path.read_text()))
+                self.assertTrue(cited, f"{path} cites no charter rule")
+                self.assertFalse(cited - defined, f"{path} cites unknown rules")
+
+    def test_the_addendum_and_glossary_key_existing_rules(self):
+        """The addendum adds no rule: it and this edition's glossary name only common rules."""
+        defined = set(re.findall(r"\*\*(RULE-\d+) ", (COMMON / "CHARTER.md").read_text()))
+        for name in ["CHARTER.md", "GLOSSARY.md"]:
+            text = (CLAUDE / name).read_text()
+            cited = set(re.findall(r"RULE-\d+", text))
+            self.assertTrue(cited, name)
+            self.assertFalse(cited - defined, f"claude/{name} names unknown rules")
+
+    def test_the_v12_rules_are_each_cited(self):
+        """RULE-31 to RULE-34 (Draft 5) each have a procedure that serves them, in this edition
+        or in common."""
+        text = "".join(p.read_text() for base, folders in ((CLAUDE, ["skills", "agents", "reference", "templates"]),
+                                                            (COMMON, ["reference", "templates"]))
+                       for folder in folders for p in (base / folder).rglob("*.md"))
+        for rule in ["RULE-31", "RULE-32", "RULE-33", "RULE-34"]:
+            self.assertRegex(text, rule + r"\b", f"no plugin file cites {rule}")
+
+
+if __name__ == "__main__":
+    unittest.main()

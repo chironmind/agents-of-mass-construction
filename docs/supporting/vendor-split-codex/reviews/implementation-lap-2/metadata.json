@@ -1,0 +1,156 @@
+{
+  "session_id": "7bfd8928-655e-4062-acab-eb3369ad44b7",
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 70890,
+    "cache_read_input_tokens": 2473,
+    "output_tokens": 6760,
+    "output_tokens_details": {
+      "thinking_tokens": 5919
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 70890,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 6760,
+        "cache_read_input_tokens": 2473,
+        "cache_creation_input_tokens": 70890,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 70890
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 6760,
+      "cacheReadInputTokens": 2473,
+      "cacheCreationInputTokens": 70890,
+      "webSearchRequests": 0,
+      "costUSD": 0.7028226,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 5919,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 70890,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "duration_ms": 60944,
+  "num_turns": 2,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "rate_limits": [
+    {
+      "status": "allowed_warning",
+      "resetsAt": 1794034800,
+      "rateLimitType": "seven_day",
+      "utilization": 0.92,
+      "overageStatus": "rejected",
+      "overageDisabledReason": "org_level_disabled",
+      "isUsingOverage": false,
+      "surpassedThreshold": 0.75,
+      "unifiedWindows": {
+        "five_hour": {
+          "utilization": 0.22,
+          "resetsAt": 1793990400,
+          "status": "allowed"
+        },
+        "seven_day": {
+          "utilization": 0.92,
+          "resetsAt": 1794034800,
+          "status": "allowed_warning",
+          "surpassedThreshold": 0.75
+        }
+      },
+      "overageEnabled": false
+    }
+  ],
+  "native_claude_version": "2.1.319",
+  "effort": "xhigh",
+  "effort_status": "Current effort level: xhigh (Deeper reasoning than high, just below maximum (on supported models))",
+  "inputs": [
+    {
+      "path": "docs/supporting/vendor-split-codex/reviews/implementation-lap-1/reply.json",
+      "sha256": "8678879b3a4920460e9f60ad0fa85b5209c0ba49ae76854a00746e6604d8834e"
+    },
+    {
+      "path": "docs/supporting/vendor-split-codex/review-fixes.md",
+      "sha256": "e034ff738a70f320261b2988f90edc222cd63a8a24fffc667ab2bcac6ffba7db"
+    },
+    {
+      "path": "codex/scripts/amc_run.py",
+      "sha256": "dab0db745a8411c12005eabd34ec72443cef0d05c21dda3807cb5978bffdffba"
+    },
+    {
+      "path": "codex/scripts/amc_review.py",
+      "sha256": "0acb258d7d205536f5342a6330d867832054d29fda8d2c30f24739d7d99356ab"
+    },
+    {
+      "path": "codex/scripts/amc_package.py",
+      "sha256": "940636b48a6ede6784f765c4fb3baffcd1fb0767199cbd2ec1d1914dff1048c9"
+    },
+    {
+      "path": "codex/scripts/amc_manage.py",
+      "sha256": "58811b7fa39e0e120033eb8050e8f5793da0ca0002d5a25cd45de6c06cf328af"
+    },
+    {
+      "path": "codex/reference/host-codex.md",
+      "sha256": "9bbf5828d4f560c85545a335fd1e61d64e5b7b15d98239e5f96fd44491276190"
+    },
+    {
+      "path": "codex/skills/pbbm/SKILL.md",
+      "sha256": "b88ce4b9b5c40793a968b20a368afbd03e8076c01145167f7b12fcf2897eae0d"
+    },
+    {
+      "path": "codex/tests/test_shared_runtime.py",
+      "sha256": "417b351fddbbc0439000ff4d0926257049502198f4a44da3e132abce4a2a810f"
+    },
+    {
+      "path": "codex/tests/test_runtime.py",
+      "sha256": "a6a79a34841e3bc0314a316e8ce487c1a6758ee89de39f069af8d6b9df784193"
+    },
+    {
+      "path": "AGENTS.md",
+      "sha256": "6be84986af1ad9d3be16db3a070ee39fb519d5ddeb10a014ab6f5b05647fcc16"
+    },
+    {
+      "path": ".codex/config.toml",
+      "sha256": "a33d323761b618b36d74f8267c427755815d2021939a1c8c11d8e07431ef1479"
+    },
+    {
+      "path": "docs/supporting/vendor-split-codex/validation.json",
+      "sha256": "2ed92fc6b3ed16aac876eb3161cf544a5edb1b555f3f1851a6e516ede76319bc"
+    },
+    {
+      "path": "docs/supporting/vendor-split-codex/package-probe.json",
+      "sha256": "30ceb2e03b52bdc50d69ade020492b8c3ad2c76689b1c8b4e650ce01a6dc3084"
+    }
+  ],
+  "executables": {
+    "codex": {
+      "path": "~/.nvm/versions/node/v24.14.0/lib/node_modules/@openai/codex/bin/codex.js",
+      "version": "codex-cli 0.166.0"
+    },
+    "claude": {
+      "path": "~/.local/share/claude/versions/2.1.319",
+      "version": "2.1.319 (Claude Code)"
+    }
+  }
+}

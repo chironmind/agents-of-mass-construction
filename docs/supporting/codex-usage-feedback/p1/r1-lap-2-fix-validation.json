@@ -1,0 +1,31 @@
+{
+  "result": "PASS",
+  "command": "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s codex/tests",
+  "tests": 196,
+  "seconds": 47.605,
+  "log": "docs/supporting/codex-usage-feedback/dump/p1/r1-lap-2-fix-tests-repaired.log",
+  "log_sha256": "35163570ed9a294aba8c163dba75e11da013a4aa7bec5a346b85acc03e86e4e4",
+  "source_hashes": {
+    "codex/scripts/amc_manage.py": "62eb102dd5c0ffee990cfe579c5cc2461ff258bb1e6548c1fd9a41b36daca8f9",
+    "codex/scripts/amc_run.py": "2745f5a209e70cf398a6955749dbb1a4b154fe450b802b69a615217e0a0dde41",
+    "codex/scripts/amc_pbbm.py": "4dfb42a96f4cd65d3500cefcd29f7fd412f324745bbf282a5bdd64c90dec91af",
+    "codex/reference/host-codex.md": "d60e623ed99d75e5eca7a3e8ea7d548a74ec40cb29f22c6ce40e9df975692cc7",
+    "codex/tests/test_runtime.py": "6595e407723f9cf8ff26a429702796586f2fcefa35610c2df141acf0e824aec3",
+    "codex/tests/test_pbbm.py": "8abe85308e4a1099bb129abcb473f089254868164f0029085f0b89905295bb32",
+    "codex/tests/test_iteration.py": "eb9d9af487f73fcf9c691b852d735f955d738cc08c6dcb8c951cf19f9e2cccec",
+    "codex/scripts/amc_questions.py": "02c10c82929057c339fa6aae2a51633be9c65360e03a02cead00a045b7ea5c08",
+    "codex/tests/test_questions.py": "fa39d7d0cf0985cec95e60053fe0bc91cadcbfe4f18bce0c6c754b3fb3b0a54d"
+  },
+  "diff_check": "PASS",
+  "fix_base": "f6ffd227198f9da048754c319d2b972381a77e92",
+  "fix_diff_sha256": "cc1147f7589afba17dc16e8096214d546ce6bcda8ccec2a9f571b3c5a9d4226c",
+  "native_probe": "native-question-attempt-4.json",
+  "native_probe_sha256": "2ff921c8c78ef93fe1a8b63b4b78fe5312bdca9eff92950e96b1c6e4066373dd",
+  "retained_failed_test": {
+    "log": "docs/supporting/codex-usage-feedback/dump/p1/r1-lap-2-fix-tests.log",
+    "sha256": "d151622d94655d75b7fc0e782b92d2e720779e582ae1eb18e2e2426db3e682c2",
+    "cause": "New regression assumed .gitignore existed in a synthetic fixture; create it explicitly before testing. No runtime failure."
+  },
+  "common_and_claude": "Unchanged since RF1; reuse separate passing suites 80 common and 69 Claude",
+  "scope": "Only remaining R1 findings; independent lap 3 pending; no install or owner acceptance"
+}

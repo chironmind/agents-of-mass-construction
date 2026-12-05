@@ -1,0 +1,48 @@
+{
+  "verdict": "not ready",
+  "resolved": [],
+  "findings": [
+    {
+      "severity": "BLOCKING",
+      "file": "docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/sizing-decision-proposal.md",
+      "line": 183,
+      "problem": "The proposed RC2-code parent cannot use the unchanged common split admission API: review_admission calls _split_source_revision, whose _split_requirements requires a canonical phase/wave/brief parent for a change. RC2-code satisfies none of the supported canonical parent forms, so both child admissions would fail.",
+      "fix": "Specify a compatible admission and recording path for these exact work subjects, including its authoritative scope, pinned source snapshot and preserved five-lap ledger, and require its compatibility checks before code."
+    },
+    {
+      "severity": "BLOCKING",
+      "file": "docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/sizing-decision-proposal.md",
+      "line": 106,
+      "problem": "The common declaration requires exactly one cross_part child, but neither child is designated or assigned the independent review of cross-child correctness and integration findings. The deterministic integration gate does not supply that review responsibility.",
+      "fix": "Designate one existing child as cross_part and explicitly assign its integration review scope and finding ownership within the unchanged 3+2 allocation."
+    },
+    {
+      "severity": "BLOCKING",
+      "file": "docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/sizing-decision-proposal.md",
+      "line": 137,
+      "problem": "The opposite-child surfaces lack complete candidate-source selection rules: transport receives four base functions plus a growth placeholder, while host receives an unspecified 12,000-byte surface. The retained common-interface set also omits review_admission and the split/source/finding helpers activated by this amendment, leaving no reconstructible definition of the evidence needed to judge these boundaries.",
+      "fix": "Define deterministic candidate excerpts covering registration, handler contracts, shared paths, record schemas and result contracts, together with the applicable common admission helpers, dependency context and revision/range/hash bindings."
+    },
+    {
+      "severity": "BLOCKING",
+      "file": "docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/sizing-decision-proposal.md",
+      "line": 108,
+      "problem": "The repair rule schedules the defining child\u2019s next lap but does not require follow-up for a consumer whose reviewed interface changed. Such a repair also leaves the sibling\u2019s ready lap at an earlier source_revision, with no specified sequence for restoring the required common candidate within the remaining allocations.",
+      "fix": "Specify a repair sequence that pins the new candidate, refreshes affected evidence, reruns checks and qualification, re-reviews every affected child within its allocation, and stops for an owner decision when the integration gate cannot be completed."
+    },
+    {
+      "severity": "BLOCKING",
+      "file": "docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/split-proposal-manifest.json",
+      "line": null,
+      "problem": "Both inventories retain the Astra base authority and unsplit draft framing without allowances for the amended requirements, their owner adoption, or the split declaration and decision; neither supplies common/CHARTER.md despite the draft naming it as authority. These omissions leave the actual amended packets unestimated, particularly with only 29,982 bytes of transport L2 headroom and 24,659 bytes in the conservative host L2 forecast.",
+      "fix": "Add the applicable amended contract, governing text, owner/split authority and child-specific framing to the inventories with explicit allowances, then require regenerated complete estimates and forecasts to pass after adoption and before code."
+    },
+    {
+      "severity": "MINOR",
+      "file": "docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/sizing-decision-proposal.md",
+      "line": 179,
+      "problem": "The usage gate rejects equality, so 92% is not admissible and a 23% starting reading permits only 68 further calls at the 1% planning value, rather than 69. The forecast also retains \u201cRC2-plan is ready; none planned\u201d despite this new amendment review cycle, omitting its calls from the remaining usage forecast.",
+      "fix": "Use the strict less-than-92% boundary and account separately for amendment review calls when forecasting the remaining code cycles."
+    }
+  ]
+}

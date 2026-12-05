@@ -1,0 +1,130 @@
+{
+  "provider": "codex",
+  "model": "gpt-6.1-sol",
+  "effort": "xhigh",
+  "session_id": "01a1d303-fc68-78a3-a3f6-52004d34be4f",
+  "selection": {
+    "provider": "codex",
+    "route": "fallback",
+    "reason": "stop: claude_10080 94% resets 1794639540.0",
+    "basis": {
+      "preferred": "claude",
+      "policy": "usage-only",
+      "preferred_usage": "stop: claude_10080 94% resets 1794639540.0",
+      "fallback_usage": "unknown codex_10080",
+      "quota_refusal": false
+    },
+    "policy_hash": "e782d584b06c966956f4cfbe2cfeb55200a8df14e275e1c1aa10b4c90334f05f"
+  },
+  "requested_binding": {
+    "model": "gpt-6.1-sol",
+    "effort": "xhigh"
+  },
+  "forbidden_sessions": [
+    "01a1d0e5-3340-72a0-a018-0ad61a8a9ff4"
+  ],
+  "policy_config": {
+    "review_fallback": "usage-only",
+    "review_laps": 5,
+    "reviewer": {
+      "model": "claude-opus-5-5",
+      "effort": "xhigh"
+    },
+    "reviewer_fallback": {
+      "model": "gpt-6.1-sol",
+      "effort": "xhigh"
+    },
+    "usage": {
+      "claude_five_hour_max": 90,
+      "claude_weekly_max": 95,
+      "codex_weekly_max": 95,
+      "default_spawn_pct": 2,
+      "default_lap_pct": 1,
+      "save_reserve_pct": 3
+    }
+  },
+  "policy_config_hash": "79abb0a036519ba2d21b32f5b2d63f417445a8e37a9c309f7f482307a3484427",
+  "usage_snapshot": {
+    "checked_at": 1794541598.8153493,
+    "windows": {
+      "codex_10080": {
+        "used": 71,
+        "resets": 1794801535,
+        "measured_at": 1794540869.9370544
+      },
+      "claude_300": {
+        "used": 6,
+        "resets": 1794548940.0,
+        "measured_at": 1794541598.7184935
+      },
+      "claude_10080": {
+        "used": 94,
+        "resets": 1794639540.0,
+        "measured_at": 1794541598.7184935
+      }
+    }
+  },
+  "native": {
+    "provider": "codex",
+    "model": "gpt-6.1-sol",
+    "effort": "xhigh",
+    "session_id": "01a1d303-fc68-78a3-a3f6-52004d34be4f",
+    "native_cli": "amc/0.167.2",
+    "fresh_thread": true,
+    "sandbox": {
+      "type": "readOnly",
+      "networkAccess": false
+    },
+    "effective_controls_verified": true,
+    "mcp_tools_empty": true,
+    "context_window": 475000,
+    "final_native_context_tokens": 9798,
+    "aggregate_visible_bytes": 3029,
+    "observed_tool_items": []
+  },
+  "context_profile": {
+    "state": "qualified",
+    "source_binding": {
+      "amc_review_codex.py": "e4bba5e9fc9a61554a26e00913305de0c5492fd5c9f5b415ee0e6bfd2057ad8a",
+      "amc_rpc.py": "b51cbb026674c70cadb997cbf7addf19c010458ef2881982647e40c8d3c352f9",
+      "amc_review.py": "2a3fe15ef6a32f9c9e45b3e3d90d58397854e46187915cba91fb37305918ee1f"
+    },
+    "binding": {
+      "model": "gpt-6.1-sol",
+      "effort": "xhigh"
+    },
+    "native_cli": "amc/0.167.2",
+    "context_window": 475000,
+    "ceiling": 600000,
+    "reserves": {
+      "output": 128000,
+      "host": 64000,
+      "safety": 64000
+    },
+    "evidence": "docs/supporting/temp/amc/review-probe-codex-qualification-20261113T034638-f472d24ce051",
+    "session_id": "01a1d303-b9db-7b91-9623-335262aba5c0"
+  },
+  "revisions": null,
+  "bundle_hash": "42dad4007d8c6e934f25290bff2d14488e65a6f16db59182b60946701667e68c",
+  "inputs": [
+    {
+      "path": "add.py",
+      "source": "project",
+      "revision": "f97f86a605103b2be2e138636535df0c2196c405",
+      "hash": "ba1a531f581d2e6094e978ed6f7aca7a8d92eeb62c6e7ad73ee692f7f18bc772"
+    }
+  ],
+  "diff_paths": [],
+  "package_hash": "ce11f61d321131ef160aa3596a56248dfa08180c788c6c1b0f9872a3d70197a2",
+  "review_scope": {
+    "subject": "native-fixture-3",
+    "lap": 1,
+    "limit": 5
+  },
+  "submission": {
+    "attempt_id": "review-synthetic-20261113T034638-d408b2b769af",
+    "instructions_sha256": "360edf99f2d85f346a22c73cd0e66fb6ef49ce2e57cbfebbb1dbeaa8d66f0efe",
+    "packet_sha256": "90560a85ec09790425258841ddc12191110692317200a105511b84936d678650",
+    "reply_sha256": "8aae4476b8f8d1cb5ea7c041cb09de6eac89f0d48690fadf181c2615ef20a216"
+  }
+}

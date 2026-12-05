@@ -1,0 +1,36 @@
+{
+ "status": "draft",
+ "on_adoption": "root inspects, commits decision.draft.md unchanged as decision.md and this record as adoption.json with status adopted; any changed byte needs its binding recomputed",
+ "basis": "Orchestrator's application of existing owner approvals (decision.md); not a new owner answer, review verdict or finding acceptance.",
+ "pinned_revision": "d10bf7bd79ff368f124f06242e336012120a8f74",
+ "bindings": {
+  "amended_requirements": {
+   "path": "docs/supporting/claude-reviewer-continuity/resumption-2026-11-15/amended-requirements.md",
+   "sha256": "081b61ff9d979008529d4b93699e78ee67e3ac345d533267c7764fad993fd349"
+  },
+  "declaration": {
+   "path": "docs/supporting/claude-reviewer-continuity/resumption-2026-11-15/rc2-code/rc2-code-split-declaration.json",
+   "sha256": "9ab0c80f60ac3ce29099e9a4d4375383665db0a4bedddf5e8621b0f19aa8f084"
+  },
+  "selection": {
+   "path": "docs/supporting/claude-reviewer-continuity/resumption-2026-11-15/rc2-code/selection.json",
+   "sha256": "536fa7d77f29b9a5013a557836b678cdaa02c74a57165f3a9a1e17707d66b562"
+  },
+  "mechanism": {
+   "path": "docs/supporting/claude-reviewer-continuity/resumption-2026-11-15/rc2-code/mechanism.json",
+   "sha256": "2c148308e8a17bcde036f79397d0631a32964ab2b92344c0e057f92eee33f3ed"
+  },
+  "proposal": {
+   "path": "docs/supporting/claude-reviewer-continuity/resumption-2026-11-15/rc2-code/candidate-proposal.md",
+   "sha256": "63a69d9c930b52f172001a6e5e373d8b91ac3c33fbeeae96806dfbac4803d5d5"
+  },
+  "decision": {
+   "path": "docs/supporting/claude-reviewer-continuity/resumption-2026-11-15/decision.md",
+   "sha256": "534613e2c09b0c4642539a632aead51123b89b84b5757e0850b062fb1823ff8a"
+  },
+  "base_plan": {
+   "path": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/lap-7/candidate.md",
+   "sha256": "b6ee785a30eded42e19deea71cc4096d6a8a89ddc37e005c05e70a71cebb737d"
+  }
+ }
+}

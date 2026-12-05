@@ -1,0 +1,34 @@
+{
+  "verdict": "not ready",
+  "resolved": [],
+  "findings": [
+    {
+      "severity": "BLOCKING",
+      "file": "codex/scripts/amc_review.py",
+      "line": 833,
+      "problem": "Trigger: the Codex host reviews lap N after a legacy or Claude-edition lap while continuation is unqualified, which is the current product state, and the preferred Claude attempt gets a native quota refusal. Evidence: line 814 replaces `prepared, prompt` with the baseline packet inside the preferred try. The failed fresh attempt's Execution leaves an untracked docs/supporting/executions/<id>.md. Line 833 then packets again through the inherited Session. Its committed-evidence check (amc_review_session.py:258) allows only a saved `pending` attempt record, and this non-session route never saves one, so it raises 'Continuity requires committed evidence'. If that check were allowed, line 262 would pair the already-replaced, path-sorted inputs with the caller's paths in the wrong order, and the previous lap would be added a second time. Impact: the RULE-3 fallback never dispatches for these subjects. A retry repeats the preferred refusal unless the window readings later stop Claude, and any retry after a failed attempt is refused until its record is committed. Existing tests cover only the usage-gate fallback. Origin: new RC3 historical-baseline integration. Severity: BLOCKING, because a supported fallback workflow fails, against the plan rule that unavailable continuation must not block qualified fresh reviews.",
+      "fix": "Keep the original evidence and prompt for the fallback (use separate variables for the Claude baseline packet), pass `failed_preferred` so the inherited Session allows that attempt's execution record, and add native-quota-refusal fallback tests after a legacy lap and after a foreign lap."
+    },
+    {
+      "severity": "BLOCKING",
+      "file": "codex/scripts/amc_review_session.py",
+      "line": 298,
+      "problem": "Trigger: the previous lap of a subject was recorded by the Claude edition, and the fix deleted or renamed a project file that lap received. Evidence: prior_lap returns the foreign dispatch inputs as required (source, path) pairs. The coverage set is only the old Codex manifest plus current evidence, so line 298 refuses with 'Replacement baseline needs every previously delivered context input'. Naming the deleted path makes evidence() raise 'Review input is missing'. Codex's own manifest handles the same case by emitting 'DELETED since previous baseline'. The continued, baseline (line 814) and inherited-fallback (line 833) routes all run this packet before any Execution, so no Codex dispatch of that subject is possible. Impact: a cross-host chain stops on the Codex host after an ordinary rename or delete fix. The only ways forward are a host switch or committing a placeholder file. Origin: new RC3 foreign-input coverage. Severity: BLOCKING, because chains in both host orders and rename/delete delta coverage are required RC3 behaviour.",
+      "fix": "When a required foreign project input no longer exists at the committed HEAD, record it as an explicit attributed 'REPLACEMENT BOUNDARY <source>:<path> DELETED (foreign sha256 \u2026)' manifest entry instead of refusing, and test a Claude-edition lap followed by a Codex lap after a rename."
+    },
+    {
+      "severity": "BLOCKING",
+      "file": "common/scripts/amc_check.py",
+      "line": 758,
+      "problem": "Trigger: a project with a qualified Claude continuation receipt reviews lap N on the Codex host, and lap N-1 is a legacy record with no sidecar. Evidence: Session.packet replaces the segment, so the completed reply carries a 'baseline' review_session. record_lap then calls cmd_review, which calls validate_review_session(meta, previous, out). Line 758 reads previous.with_suffix('.meta.json') unconditionally and raises FileNotFoundError, which _record_lap turns into 'Unable to record \u2026 lap' after deleting its outputs. Impact: the paid native review can never be recorded. The session index stays reply-validated, so recover_pending keeps offering the same reply and Session refuses any new dispatch, leaving the subject stuck. Tests cover only the legacy packet and the Claude wrapper's follow-up, not Codex recording. Origin: incomplete RC3 legacy missing-sidecar fix. Severity: BLOCKING for the qualified continuation route in projects with legacy laps; it stays latent until such a receipt exists.",
+      "fix": "In validate_review_session, when the previous sidecar is absent, require mode 'baseline' with null previous_* hashes but still scan sibling sidecars for reused sessions and turns, and add a Codex record_lap test for a session baseline after a lap with no sidecar."
+    },
+    {
+      "severity": "MINOR",
+      "file": "codex/scripts/amc_review_session.py",
+      "line": 435,
+      "problem": "Trigger: a qualified-continuation Codex dispatch is interrupted, leaving the session index in turn-prepared, turn-running, reply-validated or recovery-needed; the project then switches to the Claude edition, which reviews and records the same lap. Evidence: Codex's deliverable_boundary (amc_host.py _boundary_items) lists no review sessions or validated-but-unrecorded attempts, unlike the Claude edition's boundary, so the takeover is not held. The Claude edition's admission sees only its own attempts. Back on Codex, Session.__init__ (line 198) refuses the subject while the index is not terminal. recover_pending reaches line 435 and calls verify_lap on the now-foreign lap-N, which raises 'Routed lap metadata requires selection\u2026' on every attempt. Impact: Codex reviews of that subject stay blocked until someone hand-edits the private session index, and a validated Codex result can be paid for again by the other host. Origin: new cross-host integration. Severity: MINOR, because it needs an interruption plus a host transition, continuation is currently unqualified, and the failure is closed with no loss of canonical records.",
+      "fix": "In recover_pending, when the canonical lap exists but is not this attempt's submission (foreign transport or a different attempt), keep the attempt and mark the index replace-required and terminal instead of calling verify_lap; also report non-terminal Codex review sessions and validated-but-unrecorded attempts in deliverable_boundary."
+    }
+  ]
+}

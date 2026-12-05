@@ -1,0 +1,351 @@
+--- a/docs/supporting/codex-usage-feedback/reviewer-continuity/plan.md
++++ b/docs/supporting/codex-usage-feedback/reviewer-continuity/plan.md
+@@ -86,9 +86,14 @@
+ creating a fresh temporary cwd is not a resume. Qualify this restart through two distinct
+ production Execution instances, not just two calls sharing a probe helper.
+ 
+-Commit only safe checkpoint metadata (IDs, hashes, source heads, states and counters).
+-Private prompt/reply bodies and runtime streams stay in ignored dump/; native provider
+-history remains in its native storage outside Git. Canonical completed review evidence
++Commit only safe checkpoint metadata (opaque IDs, hashes, source heads, states and
++counters). Product private prompt/reply bodies and runtime streams live under ignored
++`docs/supporting/temp/amc/`. The absolute reviewer cwd, runtime and native-history paths
++live in a private session record there, excluded from committed checkpoint metadata just
++like existing attempt_dir/execution_record fields. The public checkpoint binds that private
++record by opaque ID and content hash, without exposing machine-local paths. Native history
++itself stays in native storage outside Git. This work's synthetic fixtures may use ignored
++dump/; product projects do not depend on that work-only directory. Canonical completed review evidence
+ still follows existing committed audit rules. A clone, takeover or cleanup lacking native
+ history starts a fresh segment with complete evidence; metadata alone cannot resume it.
+ The candidate product/source identity is distinct from later checkpoint commits: allow
+@@ -192,11 +197,20 @@
+ qualified. Maintainer approval covers exact proposed common/Codex protected wording;
+ Claude-owned wording/adapter is handed to Claude, never edited by Codex.
+ 
+-P2 prerequisite — After this reviewed plan and its concrete I inventory amendment receive
+-maintainer approval, finish existing R2-I using the CURRENT qualified fresh-session route
++P2 prerequisite — The maintainer may approve the exact I inventory map and amendment by
++digest as a separate recorded decision, independently of RC-plan readiness or adoption of
++reviewer continuity. No continuation feature or new lap is implied by that approval.
++Once that inventory amendment is approved, finish existing R2-I using the CURRENT qualified fresh-session route
+ and its original two remaining laps. Measure the complete next packet before any I fix.
+ No RC product implementation precedes P2 settlement; no RC runtime bytes enter the I
+-candidate. P3 remains behind the original aggregate gate. If focused evidence cannot fit,
++candidate. If continuity is adopted, the serial order is P2 settlement, RC1–RC3 settlement,
++then P3–P7: P3 starts only after both its original aggregate gate and RC settlement.
++P3 pins the settled RC source as its baseline. Its later subjects review all new bytes,
++rebased bytes and interactions with RC under their original scopes; earlier RC verdicts
++never certify later P3–P7 changes. No parallel or interleaved implementation lineage is
++allowed. If continuity is deferred, only the independent inventory amendment may proceed;
++P3–P7 then follow the original gates. Restarting RC after that deferral requires an
++updated reviewed plan explicitly ordering it after the settled intervening work. If focused evidence cannot fit,
+ save work and request one concrete revised proposal; do not start RC1 to evade this gate.
+ 
+ RC1 — Shared contract and Codex edition, after P2 is settled, reviewed-plan approval and
+@@ -256,9 +270,10 @@
+ RC-plan: new requested feature's plan, five default completed laps, reviewed by RULE-3.
+ This is not a fresh allocation for R0 or R2. RC-code: scoped RC1 implementation, five
+ completed laps. RC-integration: RC2/RC3 shared boundary and integration changes with separate author-vendor
+-verdicts: RI-Codex reviews Codex-authored bytes, preferred reviewer Claude, five completed
+-laps; RI-Claude reviews Claude-authored bytes, preferred reviewer Codex, five completed
+-laps. Each route may use only RULE-3's existing usage fallback and independent reviewer;
++verdicts: `RC-integration/codex` reviews Codex-authored bytes, preferred reviewer Claude,
++five completed laps; `RC-integration/claude` reviews Claude-authored bytes, preferred
++reviewer Codex, five completed laps. These canonical subjects and their ledgers are
++unrelated to the original P3–P5 RI subject or its provider budgets. Each route may use only RULE-3's existing usage fallback and independent reviewer;
+ counts remain separate and both required verdicts must pass. These are predeclared subject
+ budgets, not additional RC-code laps or a reset of exhausted findings. Each packet contains
+ the complete relevant shared interfaces and the other side's evidence needed for its verdict; Claude's adapter plan/code have their own predeclared subjects in its
+@@ -282,8 +297,9 @@
+ ## Explicit amendment for the unfinished R2-I review
+ 
+ The concrete `r2-i-focused-inventory.json` accounts for every original entry input and
+-adds the records needed for the six current findings. Approval of this plan must explicitly
+-include that exact inventory map and its digest. It changes evidence selection, not I's
++adds the records needed for the six current findings. A recorded maintainer decision must explicitly
++approve that exact inventory map and amendment by digest, either alongside this plan or
++as a separate decision independent of RC-plan readiness and feature adoption. It changes evidence selection, not I's
+ behavioral scope, owned findings, lap allowance or entry/dispatch gates. Include the map,
+ actual approval record and required current evidence in I lap 2. No I repair or dispatch
+ occurs before this approval and a fitting complete pre-repair estimate.
+--- a/docs/supporting/codex-usage-feedback/reviewer-continuity/r2-i-focused-inventory.json
++++ b/docs/supporting/codex-usage-feedback/reviewer-continuity/r2-i-focused-inventory.json
+@@ -273,9 +273,8 @@
+     {
+       "path": "docs/supporting/codex-usage-feedback/reviewer-fallback/preferred-usage-refresh.json",
+       "original_sha256": "3e850ce4329419221cfddecb08b9b2ab9f072e5fe8eead8c2e97994ab0e43d39",
+-      "disposition": "replaced",
+-      "replacement": "docs/supporting/codex-usage-feedback/reviewer-fallback/preferred-usage-refresh.json",
+-      "reason": "Use the current exact package qualification or current measured usage; historical native execution remains archived. This does not relabel a prior probe as a new attempt."
++      "disposition": "archived",
++      "reason": "Historical reading at the map source revision. Preserve it unchanged; actual I lap-2 usage and route are recorded at the separately named new path."
+     },
+     {
+       "path": "docs/supporting/codex-usage-feedback/p2/r2-b-lap-3-validation.json",
+@@ -502,7 +501,6 @@
+     "docs/supporting/codex-usage-feedback/p2/r2-entry-gate.json",
+     "docs/supporting/codex-usage-feedback/usage-through-exhaustion.md",
+     "docs/supporting/codex-usage-feedback/usage-through-exhaustion.json",
+-    "docs/supporting/codex-usage-feedback/reviewer-fallback/preferred-usage-refresh.json",
+     "docs/supporting/codex-usage-feedback/p2/packet_lossless.py",
+     "docs/supporting/codex-usage-feedback/reviews/r0-lap-10/reply.json",
+     "docs/supporting/codex-usage-feedback/reviews/r0-lap-11/reply.json",
+@@ -531,7 +529,8 @@
+     "Complete current I candidate source and full original I implementation diff plus complete lap-1-to-lap-2 repair diff",
+     "All six original I findings with responses; latest actual checks, entry estimate and exact dispatch preflight",
+     "Current independently verified native qualification binding and actual usage/route decision; no fictitious I probe",
+-    "Updated work driver and corrected native-proof record for I finding 6"
++    "Updated work driver and corrected native-proof record for I finding 6",
++    "docs/supporting/codex-usage-feedback/p2/r2-i-lap-2-usage-and-route.json \u2014 new immutable current usage and route-decision record, with native reading time/hash, normal policy/admission and actual provider. Preserve historical preferred-usage-refresh.json; no overwrite or same-path replacement. Any additional attempt uses a distinct new record."
+   ],
+   "unchanged_gates": {
+     "R0": {
+@@ -558,5 +557,6 @@
+     "transport_reserve": 12000
+   },
+   "selection_rules": "Every original product/interface source and complete fixture helper retained; every still-relevant authority and all open-finding targets retained. Replaced raw transport receipts are historical; supplied current receipts are verified against archived originals. New implementation context required by any repair must also be supplied. No archive action deletes files. No unapproved source scope change or extra lap. This map itself is included in I lap 2.",
+-  "not_admission": "Measure complete required packet plus planned growth before any I repair, and exact serialization before dispatch. This static map is not a fit claim."
++  "not_admission": "Measure complete required packet plus planned growth before any I repair, and exact serialization before dispatch. This static map is not a fit claim.",
++  "approval_independence": "The maintainer may approve this exact map and r2-i-inventory-amendment.md by digest separately, independently of RC-plan readiness or adopting reviewer continuity. No extra review lap or product scope is granted."
+ }
+--- a/docs/supporting/codex-usage-feedback/reviewer-continuity/r2-i-inventory-amendment.md
++++ b/docs/supporting/codex-usage-feedback/reviewer-continuity/r2-i-inventory-amendment.md
+@@ -6,7 +6,8 @@
+ # Proposed R2-I evidence amendment
+ 
+ The explicit owner decision will bind `r2-i-focused-inventory.json` and this text by hash.
+-It replaces only the accumulated evidence selection for I with the map's required inputs.
++The decision may be made independently of RC-plan readiness or whether the retained-reviewer
++feature is adopted; a deferred feature cannot block this inventory decision. It replaces only the accumulated evidence selection for I with the map's required inputs.
+ All 16 original product/interface bodies and complete imported test helpers remain; the
+ six open I findings and their work-record targets remain. All current authority texts
+ and A/B final gate evidence are retained. Only superseded checks and raw historical
+@@ -18,7 +19,16 @@
+ or continuation driver enter its candidate. No extra R0, R2 or RC-plan lap is granted.
+ R0 remains 11/11; A/B/I remain 3/3/1 before the next I review and parent remains 7/9.
+ The second I lap still reviews the complete subject; the third checks earlier findings
+-and fix diff. Only after P2 settlement can RC implementation begin on that settled source.
++and fix diff. If continuity is adopted, finish P2, then RC1–RC3, then P3–P7. Later work pins the earlier
++settled source and reviews all new/rebased bytes and interactions in its own subjects.
++If continuity is deferred, this independent inventory approval grants no RC work; the
++original P3–P7 gates remain. RC adoption after intervening work needs a revised reviewed
++ordering. No overlapping implementation lineage is authorized.
++
++The old preferred-usage-refresh.json is historical and remains unchanged. I lap 2 must
++receive a newly created p2/r2-i-lap-2-usage-and-route.json containing actual current native
++usage and routing; any further attempt uses its own new path. Historical readings never
++stand in for current admission.
+ 
+ The original unapproved 672,000-byte work-ceiling proposal remains superseded. This is
+ proposed authority, not an owner decision; actual approval must be recorded before I work.
+--- a/docs/supporting/codex-usage-feedback/reviewer-continuity/r2-i-focused-planning-estimate.json
++++ b/docs/supporting/codex-usage-feedback/reviewer-continuity/r2-i-focused-planning-estimate.json
+@@ -1,12 +1,12 @@
+ {
+   "status": "planning-forecast-not-entry-or-dispatch-admission",
+-  "current_selected_bytes_including_12000_reserve": 542517,
++  "current_selected_bytes_including_12000_reserve": 543269,
+   "planned_repair_and_full_diff_growth": 36000,
+   "actual_owner_decision_entry_checks_dispositions_growth": 12000,
+-  "forecast": 590517,
++  "forecast": 591269,
+   "ceiling": 600000,
+-  "remaining_forecast_margin": 9483,
+-  "method": "Current full selected sources/records plus exact inventory map/amendment serialized through unchanged lossless packet builder and Claude wire serializer. Prior lap-1 instructions stand in for future instructions. Future actual records/growth are allowances, not omitted dispatch evidence.",
+-  "map_sha256": "53255971600d2e757bacef91547c6ac8a6947871a028f9a6cd1199ba14a1ba75",
++  "remaining_forecast_margin": 8731,
++  "method": "Current full selected sources/records plus exact inventory map/amendment serialized through unchanged lossless packet builder and Claude wire serializer. Prior lap-1 instructions stand in for future instructions. Future actual records/growth are allowances, not omitted dispatch evidence. The allowance also includes the newly named immutable actual usage-and-route record; no historical reading substitutes for it.",
++  "map_sha256": "61342e8d93f4a5514d92ba1d95f7b8cc1b55d96647d33346d14a16517db7764c",
+   "requirement": "After actual approval, remeasure complete next required packet before any I-specific repair and exact complete serialization before dispatch. If it exceeds 600000, stop."
+ }
+--- a/docs/supporting/codex-usage-feedback/reviewer-continuity/review_plan.py
++++ b/docs/supporting/codex-usage-feedback/reviewer-continuity/review_plan.py
+@@ -1,6 +1,8 @@
+ #!/usr/bin/env python3
+ """Fresh-session plan reviews for the newly requested RC feature; no R0/R2 lap reset."""
+ import argparse
++from contextlib import contextmanager
++import time
+ import fcntl
+ import hashlib
+ import json
+@@ -12,12 +14,12 @@
+ sys.path[:0]=[str(WORK/'p2'),str(WORK),str(ROOT/'codex/scripts')]
+ from packet_lossless import assemble
+ from review_ledger import ReviewLedger
+-from review_r2_i_claude import FIXTURE,PREFIX,scoped_usage
++from review_r2_i_claude import FIXTURE,PREFIX
+ from amc_core import load_settings,review_policy,validate_reply,validate_meta
+ from amc_review import review,forbidden_review_sessions
+ from amc_review_budget import binding_record,qualified,serialize
+ from amc_state import atomic_json,common_dir,settings
+-from amc_usage import budget,claude_review
++from amc_usage import budget,claude_review,windows
+ 
+ BINDING={'model':'claude-opus-5-5','effort':'xhigh'}
+ 
+@@ -49,7 +51,7 @@
+ 
+ def packet(lap):
+     inputs=HERE/f'lap-{lap}-inputs.json';instructions=HERE/f'lap-{lap}-instructions.txt';names=json.loads(inputs.read_text())
+-    required={str((HERE/n).relative_to(ROOT)) for n in ('plan.md','direction.json','interview.md','protected-wording.diff','capabilities.md','claude-handoff.md','review_plan.py')}
++    required={str((HERE/n).relative_to(ROOT)) for n in ('plan.md','direction.json','interview.md','protected-wording.diff','capabilities.md','claude-handoff.md','review_plan.py','resume-2026-11-14.json','refresh_usage.py')}
+     required|={str((WORK/f'reviews/rc-plan-lap-{i}'/n).relative_to(ROOT)) for i in range(1,lap) for n in ('reply.json','metadata.json')}
+     if not required<=set(names):raise ValueError('Missing current authority/plan or prior findings')
+     prompt,schema,rows,_=assemble(instructions,names);schema=json.loads(schema)
+@@ -61,9 +63,28 @@
+     return prompt,full,rows,measure
+ 
+ 
++@contextmanager
++def normal_usage(path):
++    if path is None:raise ValueError('Current immutable native usage reading required')
++    path=Path(path).resolve()
++    if not path.is_relative_to(HERE/'usage'):raise ValueError('Usage evidence must be under this work record')
++    fresh=json.loads(path.read_text());policy=load_settings(ROOT)['usage']
++    if load_settings(FIXTURE)['usage']!=policy:raise ValueError('Fixture must retain normal usage policy')
++    if not 0<=time.time()-fresh['observed_at']<=300:raise ValueError('Refresh native usage in a new immutable record')
++    windows(FIXTURE,'claude',fresh['readings'],now=fresh['observed_at'])
++    admission=budget(FIXTURE,'claude',1,policy)
++    if admission.startswith('stop:'):raise ValueError('Normal Claude usage gate: '+admission)
++    if admission.startswith('unknown '):print('Usage warning: '+admission,flush=True)
++    record={'normal':admission,'admission':admission,'policy':policy,'override':False,
++        'fresh_native_reading':fresh,'reading_path':str(path.relative_to(ROOT)),
++        'reading_sha256':digest(path),'resume_authority':str((HERE/'resume-2026-11-14.json').relative_to(ROOT))}
++    yield record
++    if load_settings(FIXTURE)['usage']!=policy:raise ValueError('Normal fixture policy changed')
++
++
+ def main():
+     p=argparse.ArgumentParser();p.add_argument('mode',choices=['measure','review']);p.add_argument('--lap',type=int,choices=range(1,6),required=True)
+-    args=p.parse_args();proof=authority(args.lap);prompt,full,rows,measurement=packet(args.lap);preflight=HERE/f'lap-{args.lap}-preflight.json'
++    p.add_argument('--usage-reading');args=p.parse_args();proof=authority(args.lap);prompt,full,rows,measurement=packet(args.lap);preflight=HERE/f'lap-{args.lap}-preflight.json'
+     if args.mode=='measure':atomic_json(preflight,measurement);print(json.dumps({k:v for k,v in measurement.items() if k!='inputs'}));return
+     if json.loads(preflight.read_text())!=measurement:raise ValueError('Actual packet differs from preflight')
+     for path in [preflight,HERE/f'lap-{args.lap}-inputs.json',HERE/f'lap-{args.lap}-instructions.txt',*[ROOT/r['path'] for r in rows]]:committed(path)
+@@ -71,12 +92,12 @@
+         if json.loads(path.read_text())['state'] in ('prepared','running'):raise ValueError('Inspect unfinished RC attempt first')
+     with (common_dir(ROOT)/'amc-rc-plan-review.lock').open('a') as lock:
+         fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+-        with scoped_usage() as usage,(common_dir(FIXTURE)/'amc-review-dispatch.lock').open('a') as transport:
++        with normal_usage(args.usage_reading) as usage,(common_dir(FIXTURE)/'amc-review-dispatch.lock').open('a') as transport:
+             fcntl.flock(transport,fcntl.LOCK_EX|fcntl.LOCK_NB)
+             current=binding_record(FIXTURE,'claude',BINDING);receipt=qualified(FIXTURE,current)
+             if not receipt:raise ValueError('Current fresh native route is unqualified')
+             config=load_settings(FIXTURE);host=settings(FIXTURE)
+-            route=review_policy.receipt('claude',config['review_fallback'],usage['scoped'],budget(FIXTURE,'codex',1,config['usage']))
++            route=review_policy.receipt('claude',config['review_fallback'],usage['admission'],budget(FIXTURE,'codex',1,config['usage']))
+             if route['provider']!='claude':raise ValueError('Use separately qualified fallback preparation; no blind provider retry')
+             policy={k:config[k] for k in ('review_fallback','review_laps','usage')};policy.update({k:host[k] for k in ('reviewer','reviewer_fallback')})
+             public=WORK/f'reviews/rc-plan-lap-{args.lap}';public.mkdir(exist_ok=False)
+--- /dev/null
++++ b/docs/supporting/codex-usage-feedback/reviewer-continuity/refresh_usage.py
+@@ -0,0 +1,75 @@
++#!/usr/bin/env python3
++"""Read native Claude /usage for this approved work; never extend a quota or call an API key."""
++import argparse
++import datetime
++import hashlib
++import json
++import os
++from pathlib import Path
++import re
++import subprocess
++import sys
++import time
++from zoneinfo import ZoneInfo
++
++HERE=Path(__file__).resolve().parent
++WORK=HERE.parent
++ROOT=WORK.parents[2]
++sys.path.insert(0,str(ROOT/'codex/scripts'))
++from amc_core import load_settings
++from amc_usage import windows,budget
++
++
++def main():
++    parser=argparse.ArgumentParser();parser.add_argument('--label',required=True);args=parser.parse_args()
++    if not re.fullmatch(r'[a-z0-9-]+',args.label):raise ValueError('Safe unique usage label required')
++    target=HERE/'usage'/args.label/'reading.json'
++    target.parent.mkdir(parents=True,exist_ok=False)
++    stamp=time.time_ns()
++    raw=WORK/'dump/reviewer-fallback'/('claude-usage-refresh-'+str(stamp));raw.mkdir()
++    cwd=Path.home()/'.local/share/amc/reviewer-cwd'/('usage-refresh-'+str(stamp));cwd.mkdir()
++    assert not any((p/'.git').exists() for p in (cwd,*cwd.parents))
++    command=['claude','-p','--model','claude-opus-5-5','--effort','xhigh','--safe-mode',
++             '--restricted','--tools','','--permission-mode','dontAsk','--strict-mcp-config',
++             '--mcp-config','{"mcpServers":{}}','--output-format','stream-json','--verbose','/usage']
++    env={k:v for k,v in os.environ.items() if k not in ('GIT_DIR','GIT_WORK_TREE','GIT_COMMON_DIR','GIT_INDEX_FILE')}
++    env['PWD']=str(cwd)
++    receipt={'purpose':'Native usage command; no product content or review','command':command,'started':time.time()}
++    try:
++        with (raw/'stdout.jsonl').open('x') as out,(raw/'stderr.log').open('x') as err:
++            result=subprocess.run(command,cwd=cwd,env=env,stdout=out,stderr=err,text=True,timeout=60)
++        receipt['exit_code']=result.returncode
++        assert result.returncode==0
++        events=[json.loads(line) for line in (raw/'stdout.jsonl').read_text().splitlines() if line.strip()]
++        results=[e for e in events if e.get('type')=='result']
++        assert len(results)==1 and results[0].get('is_error') is False
++        text=results[0]['result'];readings=[];lines=[];unreported_reset_windows=[]
++        observed=time.time();year=datetime.datetime.fromtimestamp(observed,datetime.timezone.utc).year
++        for label,duration in [('Current session',300),('Current week (all models)',10080)]:
++            match=re.search(re.escape(label)+r': ([0-9]+)% used · resets ([^\n]+) \(Europe/London\)',text)
++            if match is None and duration==300 and re.search(r'^Current session: 0% used$',text,re.M):
++                # An inactive short window has no native reset. Keep it unknown;
++                # a measured weekly stop remains sufficient to select fallback.
++                lines.append('Current session: 0% used');unreported_reset_windows.append(300)
++                continue
++            assert match,'Unrecognized native usage output; keep readings unknown'
++            used,reset=match.groups();parsed=None
++            for fmt in ('%Y %b %d, %I:%M%p','%Y %b %d, %I%p'):
++                try:parsed=datetime.datetime.strptime(str(year)+' '+reset,fmt).replace(tzinfo=ZoneInfo('Europe/London'));break
++                except ValueError:pass
++            assert parsed is not None and parsed.timestamp()>observed and 0<=int(used)<=100
++            readings.append((duration,int(used),parsed.timestamp()));lines.append(match.group())
++        windows(ROOT,'claude',readings,now=observed)
++        admission=budget(ROOT,'claude',1,load_settings(ROOT)['usage'])
++        public={'source':'Native Claude /usage command; no product content or formal review',
++                'native_output_sha256':hashlib.sha256((raw/'stdout.jsonl').read_bytes()).hexdigest(),
++                'observed_at':observed,'observed_lines':lines,'readings':readings,
++                'normal_admission':admission,'usage_extension':False,'raw_evidence':str(raw.relative_to(ROOT))}
++        public['unreported_reset_windows']=unreported_reset_windows
++        target.write_text(json.dumps(public,indent=2)+'\n')
++        print(json.dumps({'admission':admission,'reading':str(target.relative_to(ROOT))}))
++    finally:
++        receipt['finished']=time.time();(raw/'receipt.json').write_text(json.dumps(receipt,indent=2)+'\n')
++
++
++if __name__=='__main__':main()
+--- /dev/null
++++ b/docs/supporting/codex-usage-feedback/reviewer-continuity/lap-3-dispositions.md
+@@ -0,0 +1,30 @@
++---
++type: supporting
++summary: Fix responses for RC-plan lap-2 findings; independent resolution still required.
++---
++
++# Responses to lap 2
++
++All 19 lap-1 findings were independently resolved in the canonical lap-2 reply.
++The five newly reported lap-2 findings are addressed below; none is self-resolved.
++
++## L2-1
++
++Adopted one serial order: P2 settlement, RC1–RC3 settlement, then P3–P7. Later work pins the earlier settled source and independently reviews every new/rebased byte and interaction. Deferred continuity grants no RC implementation; resumption after intervening P3 work needs an updated reviewed order.
++
++## L2-2
++
++Product private bodies, runtime streams and absolute machine paths live in ignored docs/supporting/temp/amc. Committed checkpoints contain opaque IDs, hashes and safe state only. Work-only dump fixtures are explicitly distinguished.
++
++## L2-3
++
++Renamed the canonical integration subjects RC-integration/codex and RC-integration/claude and explicitly separated their ledgers and budgets from the original RI subject.
++
++## L2-4
++
++The old usage snapshot is archived at its original map revision. A new p2/r2-i-lap-2-usage-and-route.json is required for current usage/routing and no historical path is overwritten. The resumed RC review also uses a new immutable usage-reading path and normal policy; the expired Nov-13 allowance remains historical.
++
++## L2-5
++
++The exact map and amendment can be approved as an independent digest-bound maintainer decision, regardless of RC-plan readiness or adoption of continuation. No new lap or behavioral scope is inferred.
++

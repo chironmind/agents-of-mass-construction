@@ -1,0 +1,24 @@
+{
+  "state": "validated",
+  "verdict": "not ready",
+  "cycle_lap": 1,
+  "cycle_allowance": 10,
+  "remaining": 9,
+  "global_lap": 6,
+  "global_limit": 15,
+  "finding_ids": [
+    "L6-1"
+  ],
+  "reviewer_session_id": "01a1dc2c-9ba2-7ee3-b12b-ab98ce4e0a7f",
+  "reviewed_source": "634881f66e79ff2c60bd1afe17469cf0395223d3",
+  "actual_request_bytes": 587751,
+  "with_reserve": 599751,
+  "final_native_context_tokens": 168077,
+  "conditional_adoption_activated": false,
+  "next_action": "Claude fixes L6-1 and cycle lap2 reviews the complete corrected amendment within the existing allowance",
+  "native_context_source": {
+    "manifest": "docs/supporting/codex-usage-feedback/dump/reviewer-fallback/native-product-fixture-1/docs/supporting/temp/amc/review-RC2-plan-lap-6-20261114T222752-5f9587d0da62/manifest.json",
+    "sha256": "bb48b9d2f3787a95dfd188081c0590732ec3645d9f0abbda2d3b52caab39c16a",
+    "field": "native_turns[-1].usage.last.totalTokens"
+  }
+}

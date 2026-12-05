@@ -1,0 +1,574 @@
+{
+ "type": "rc2-code split forecast (lap-4 correction; forecasts, not admissions)",
+ "mode": "draft",
+ "label": "DRAFT: pre-adoption; lap-4 files from the working tree",
+ "measurement_revision": "765a92ee228132a7fbcd1bd7cb986f202be70903",
+ "baseline_product_trees": {
+  "claude": "51e7cd493133e611a76af45ebff28982015f0547",
+  "common": "a778d0b835414987397e237019cd4c3376440e9b",
+  "codex": "ae1b9e42915aff6058b503d57503f27ea69a10cf"
+ },
+ "plan_sha256": "b6ee785a30eded42e19deea71cc4096d6a8a89ddc37e005c05e70a71cebb737d",
+ "coverage": {
+  "plan_lines_quoted": 1102,
+  "plan_lines_excepted": "818-866",
+  "parent_lines_quoted": 323
+ },
+ "selection_sha256": "cb03909134c8a11c2b2372d89fe88bb0c82b3c197c18f7d83d5e89eb5801b36c",
+ "lap4_files": {
+  "candidate-proposal.md": "7912342fae74173d16b2a08aa5938ab8cca7fed9c9823b547b22e25b65a8dc56",
+  "measure_lap4.py": "859ee454f159d90bf4fb340fa2f055bcbc27b817ae113b684deb0efe1410db05",
+  "rc2_code_split.py": "e7fb2352731549bb05ffbcb1ebb195c90aca95bf0c432844a980eabedf8a41f3",
+  "responses.md": "7e5ceff6c21431d058d6ac79127f04fc8fcd9bc035d274e6ea0bd6060bf804e2",
+  "selection.json": "cb03909134c8a11c2b2372d89fe88bb0c82b3c197c18f7d83d5e89eb5801b36c",
+  "test_lap4.py": "a5bfee8f31b2210caa90dfd96a6be120616f746a5bc1682d6ffeee7074db043e"
+ },
+ "rules": {
+  "each lap": "assembled complete from rc2_code_split.required_inputs; L2 adds 30,000 repair growth, the lap-1 record (15,000) and 10,000 refreshed checks; L3 adds a further 30,000 growth, the lap-2 record and the fix change map (30,000)",
+  "context": "each assembled packet: its own maximal chunks, context-limited chunks at 3.699 and 3.0 bytes/token, 408-byte envelope per extra chunk",
+  "risk": "headroom = 600,000 - total; HIGH below 20,000; MEDIUM below 60,000"
+ },
+ "laps": {
+  "transport-L1": {
+   "lap": 1,
+   "S_plus_reserve": 524354,
+   "total": 527766,
+   "headroom": 72234,
+   "risk": "LOW",
+   "above_HIGH": 52234,
+   "maximal_chunks": 4,
+   "context": [
+    {
+     "bytes_per_token": 3.699,
+     "result": "fits",
+     "context_limited_chunks": 4,
+     "final_demand": 406059,
+     "window": 475000
+    },
+    {
+     "bytes_per_token": 3.0,
+     "result": "fits",
+     "context_limited_chunks": 5,
+     "final_demand": 438501,
+     "window": 475000
+    }
+   ],
+   "context_limited": {
+    "extra_chunks": 1,
+    "total": 528174,
+    "headroom": 71826,
+    "above_HIGH": 51826,
+    "risk": "LOW"
+   },
+   "growth": 0,
+   "conservative": false,
+   "surface": [
+    {
+     "path": "claude/scripts/amc_host.py",
+     "revision": "765a92ee228132a7fbcd1bd7cb986f202be70903",
+     "blob_sha256": "2d4c0455661b5158c1be5f8378015cecd830738824e25f1ceaa8916985cbe6c6",
+     "roots": {
+      "register": "declared",
+      "_usage_paths": "declared",
+      "read_windows": "declared"
+     },
+     "selected": [
+      "argparse",
+      "datetime",
+      "json",
+      "os",
+      "Path",
+      "CheckError",
+      "Reported",
+      "_is_num",
+      "_require_common",
+      "load_settings",
+      "BUDGET_ROLES",
+      "SNAPSHOT_MAX_AGE",
+      "_usage_paths",
+      "_epoch",
+      "latest_codex_weekly",
+      "cmd_usage",
+      "read_windows",
+      "cmd_budget",
+      "cmd_codex_meta",
+      "register"
+     ],
+     "deeper": [
+      "_codex_files",
+      "_estimate",
+      "_iso",
+      "_parse_time",
+      "_read_codex",
+      "_read_log",
+      "codex_lap_meta",
+      "format_usage",
+      "usage_report"
+     ],
+     "bytes": 9772
+    }
+   ],
+   "requirements": {
+    "mode": "draft",
+    "path": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4/candidate-proposal.md",
+    "bytes": 11262,
+    "sha256": "ff0b6e8054c0bfd7af43e4b063d2f81cb2609c53f238bffafa0547c6fc4a1182"
+   }
+  },
+  "transport-L2": {
+   "lap": 2,
+   "S_plus_reserve": 582862,
+   "total": 586274,
+   "headroom": 13726,
+   "risk": "HIGH",
+   "above_HIGH": -6274,
+   "maximal_chunks": 4,
+   "context": [
+    {
+     "bytes_per_token": 3.699,
+     "result": "fits",
+     "context_limited_chunks": 5,
+     "final_demand": 422027,
+     "window": 475000
+    },
+    {
+     "bytes_per_token": 3.0,
+     "result": "fits",
+     "context_limited_chunks": 7,
+     "final_demand": 458303,
+     "window": 475000
+    }
+   ],
+   "context_limited": {
+    "extra_chunks": 3,
+    "total": 587498,
+    "headroom": 12502,
+    "above_HIGH": -7498,
+    "risk": "HIGH"
+   },
+   "growth": 30000,
+   "conservative": false,
+   "surface": [
+    {
+     "path": "claude/scripts/amc_host.py",
+     "revision": "765a92ee228132a7fbcd1bd7cb986f202be70903",
+     "blob_sha256": "2d4c0455661b5158c1be5f8378015cecd830738824e25f1ceaa8916985cbe6c6",
+     "roots": {
+      "register": "declared",
+      "_usage_paths": "declared",
+      "read_windows": "declared"
+     },
+     "selected": [
+      "argparse",
+      "datetime",
+      "json",
+      "os",
+      "Path",
+      "CheckError",
+      "Reported",
+      "_is_num",
+      "_require_common",
+      "load_settings",
+      "BUDGET_ROLES",
+      "SNAPSHOT_MAX_AGE",
+      "_usage_paths",
+      "_epoch",
+      "latest_codex_weekly",
+      "cmd_usage",
+      "read_windows",
+      "cmd_budget",
+      "cmd_codex_meta",
+      "register"
+     ],
+     "deeper": [
+      "_codex_files",
+      "_estimate",
+      "_iso",
+      "_parse_time",
+      "_read_codex",
+      "_read_log",
+      "codex_lap_meta",
+      "format_usage",
+      "usage_report"
+     ],
+     "bytes": 9772
+    }
+   ],
+   "requirements": {
+    "mode": "draft",
+    "path": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4/candidate-proposal.md",
+    "bytes": 11262,
+    "sha256": "ff0b6e8054c0bfd7af43e4b063d2f81cb2609c53f238bffafa0547c6fc4a1182"
+   }
+  },
+  "transport-L3": {
+   "lap": 3,
+   "S_plus_reserve": 663155,
+   "total": 666976,
+   "headroom": -66976,
+   "risk": "HIGH",
+   "above_HIGH": -86976,
+   "maximal_chunks": 5,
+   "context": [
+    {
+     "bytes_per_token": 3.699,
+     "result": "fits",
+     "context_limited_chunks": 7,
+     "final_demand": 444144,
+     "window": 475000
+    },
+    {
+     "bytes_per_token": 3.0,
+     "result": "stop",
+     "chunks": 13
+    }
+   ],
+   "context_limited": {
+    "result": "does not fit the context window",
+    "risk": "HIGH"
+   },
+   "growth": 60000,
+   "conservative": false,
+   "surface": [
+    {
+     "path": "claude/scripts/amc_host.py",
+     "revision": "765a92ee228132a7fbcd1bd7cb986f202be70903",
+     "blob_sha256": "2d4c0455661b5158c1be5f8378015cecd830738824e25f1ceaa8916985cbe6c6",
+     "roots": {
+      "register": "declared",
+      "_usage_paths": "declared",
+      "read_windows": "declared"
+     },
+     "selected": [
+      "argparse",
+      "datetime",
+      "json",
+      "os",
+      "Path",
+      "CheckError",
+      "Reported",
+      "_is_num",
+      "_require_common",
+      "load_settings",
+      "BUDGET_ROLES",
+      "SNAPSHOT_MAX_AGE",
+      "_usage_paths",
+      "_epoch",
+      "latest_codex_weekly",
+      "cmd_usage",
+      "read_windows",
+      "cmd_budget",
+      "cmd_codex_meta",
+      "register"
+     ],
+     "deeper": [
+      "_codex_files",
+      "_estimate",
+      "_iso",
+      "_parse_time",
+      "_read_codex",
+      "_read_log",
+      "codex_lap_meta",
+      "format_usage",
+      "usage_report"
+     ],
+     "bytes": 9772
+    }
+   ],
+   "requirements": {
+    "mode": "draft",
+    "path": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4/candidate-proposal.md",
+    "bytes": 11262,
+    "sha256": "ff0b6e8054c0bfd7af43e4b063d2f81cb2609c53f238bffafa0547c6fc4a1182"
+   }
+  },
+  "host-L1": {
+   "lap": 1,
+   "S_plus_reserve": 489404,
+   "total": 492787,
+   "headroom": 107213,
+   "risk": "LOW",
+   "above_HIGH": 87213,
+   "maximal_chunks": 3,
+   "context": [
+    {
+     "bytes_per_token": 3.699,
+     "result": "fits",
+     "context_limited_chunks": 4,
+     "final_demand": 396603,
+     "window": 475000
+    },
+    {
+     "bytes_per_token": 3.0,
+     "result": "fits",
+     "context_limited_chunks": 4,
+     "final_demand": 426691,
+     "window": 475000
+    }
+   ],
+   "context_limited": {
+    "extra_chunks": 1,
+    "total": 493195,
+    "headroom": 106805,
+    "above_HIGH": 86805,
+    "risk": "LOW"
+   },
+   "growth": 0,
+   "conservative": false,
+   "surface": [],
+   "requirements": {
+    "mode": "draft",
+    "path": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4/candidate-proposal.md",
+    "bytes": 11262,
+    "sha256": "ff0b6e8054c0bfd7af43e4b063d2f81cb2609c53f238bffafa0547c6fc4a1182"
+   }
+  },
+  "host-L2": {
+   "lap": 2,
+   "S_plus_reserve": 546206,
+   "total": 550157,
+   "headroom": 49843,
+   "risk": "MEDIUM",
+   "above_HIGH": 29843,
+   "maximal_chunks": 4,
+   "context": [
+    {
+     "bytes_per_token": 3.699,
+     "result": "fits",
+     "context_limited_chunks": 5,
+     "final_demand": 412263,
+     "window": 475000
+    },
+    {
+     "bytes_per_token": 3.0,
+     "result": "fits",
+     "context_limited_chunks": 5,
+     "final_demand": 445964,
+     "window": 475000
+    }
+   ],
+   "context_limited": {
+    "extra_chunks": 1,
+    "total": 550565,
+    "headroom": 49435,
+    "above_HIGH": 29435,
+    "risk": "MEDIUM"
+   },
+   "growth": 30000,
+   "conservative": false,
+   "surface": [],
+   "requirements": {
+    "mode": "draft",
+    "path": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4/candidate-proposal.md",
+    "bytes": 11262,
+    "sha256": "ff0b6e8054c0bfd7af43e4b063d2f81cb2609c53f238bffafa0547c6fc4a1182"
+   }
+  },
+  "host-L2-conservative": {
+   "lap": 2,
+   "S_plus_reserve": 578369,
+   "total": 582323,
+   "headroom": 17677,
+   "risk": "HIGH",
+   "above_HIGH": -2323,
+   "maximal_chunks": 4,
+   "context": [
+    {
+     "bytes_per_token": 3.699,
+     "result": "fits",
+     "context_limited_chunks": 5,
+     "final_demand": 420958,
+     "window": 475000
+    },
+    {
+     "bytes_per_token": 3.0,
+     "result": "fits",
+     "context_limited_chunks": 7,
+     "final_demand": 456986,
+     "window": 475000
+    }
+   ],
+   "context_limited": {
+    "extra_chunks": 3,
+    "total": 583547,
+    "headroom": 16453,
+    "above_HIGH": -3547,
+    "risk": "HIGH"
+   },
+   "growth": 30000,
+   "conservative": true,
+   "surface": [],
+   "requirements": {
+    "mode": "draft",
+    "path": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4/candidate-proposal.md",
+    "bytes": 11262,
+    "sha256": "ff0b6e8054c0bfd7af43e4b063d2f81cb2609c53f238bffafa0547c6fc4a1182"
+   }
+  }
+ },
+ "worst_risk_per_lap": {
+  "transport-L1": "LOW",
+  "transport-L2": "HIGH",
+  "transport-L3": "HIGH",
+  "host-L1": "LOW",
+  "host-L2": "MEDIUM",
+  "host-L2-conservative": "HIGH"
+ },
+ "pre_code_gate": "FAIL: transport-L2, transport-L3, host-L2-conservative",
+ "alternatives_not_adopted": {
+  "transport-L3-zero-repair-growth": {
+   "lap": 3,
+   "S_plus_reserve": 597781,
+   "total": 601196,
+   "headroom": -1196,
+   "risk": "HIGH",
+   "above_HIGH": -21196,
+   "maximal_chunks": 4,
+   "context": [
+    {
+     "bytes_per_token": 3.699,
+     "result": "fits",
+     "context_limited_chunks": 5,
+     "final_demand": 426061,
+     "window": 475000
+    },
+    {
+     "bytes_per_token": 3.0,
+     "result": "fits",
+     "context_limited_chunks": 7,
+     "final_demand": 463277,
+     "window": 475000
+    }
+   ],
+   "context_limited": {
+    "extra_chunks": 3,
+    "total": 602420,
+    "headroom": -2420,
+    "above_HIGH": -22420,
+    "risk": "HIGH"
+   },
+   "growth": 0,
+   "conservative": false,
+   "surface": [
+    {
+     "path": "claude/scripts/amc_host.py",
+     "revision": "765a92ee228132a7fbcd1bd7cb986f202be70903",
+     "blob_sha256": "2d4c0455661b5158c1be5f8378015cecd830738824e25f1ceaa8916985cbe6c6",
+     "roots": {
+      "register": "declared",
+      "_usage_paths": "declared",
+      "read_windows": "declared"
+     },
+     "selected": [
+      "argparse",
+      "datetime",
+      "json",
+      "os",
+      "Path",
+      "CheckError",
+      "Reported",
+      "_is_num",
+      "_require_common",
+      "load_settings",
+      "BUDGET_ROLES",
+      "SNAPSHOT_MAX_AGE",
+      "_usage_paths",
+      "_epoch",
+      "latest_codex_weekly",
+      "cmd_usage",
+      "read_windows",
+      "cmd_budget",
+      "cmd_codex_meta",
+      "register"
+     ],
+     "deeper": [
+      "_codex_files",
+      "_estimate",
+      "_iso",
+      "_parse_time",
+      "_read_codex",
+      "_read_log",
+      "codex_lap_meta",
+      "format_usage",
+      "usage_report"
+     ],
+     "bytes": 9772
+    }
+   ],
+   "requirements": {
+    "mode": "draft",
+    "path": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4/candidate-proposal.md",
+    "bytes": 11262,
+    "sha256": "ff0b6e8054c0bfd7af43e4b063d2f81cb2609c53f238bffafa0547c6fc4a1182"
+   }
+  },
+  "host-L3-if-allocated": {
+   "lap": 3,
+   "S_plus_reserve": 624901,
+   "total": 628969,
+   "headroom": -28969,
+   "risk": "HIGH",
+   "above_HIGH": -48969,
+   "maximal_chunks": 4,
+   "context": [
+    {
+     "bytes_per_token": 3.699,
+     "result": "fits",
+     "context_limited_chunks": 6,
+     "final_demand": 433719,
+     "window": 475000
+    },
+    {
+     "bytes_per_token": 3.0,
+     "result": "fits",
+     "context_limited_chunks": 10,
+     "final_demand": 472985,
+     "window": 475000
+    }
+   ],
+   "context_limited": {
+    "extra_chunks": 6,
+    "total": 631417,
+    "headroom": -31417,
+    "above_HIGH": -51417,
+    "risk": "HIGH"
+   },
+   "growth": 60000,
+   "conservative": false,
+   "surface": [],
+   "requirements": {
+    "mode": "draft",
+    "path": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4/candidate-proposal.md",
+    "bytes": 11262,
+    "sha256": "ff0b6e8054c0bfd7af43e4b063d2f81cb2609c53f238bffafa0547c6fc4a1182"
+   }
+  }
+ },
+ "usage": {
+  "rule": "admitted only if reading + calls x 1% + 3% reserve < 95% (strict)",
+  "last_numeric_reading": {
+   "pct": 23,
+   "source": "O2 native reading before O2 model use; sizing laps 1-3 recorded only unknown codex_10080"
+  },
+  "calls_after_reading": {
+   "O2 thread": 1,
+   "rc2-sizing-plan laps 1-3": 3
+  },
+  "planning_start_pct": 27,
+  "admissible_calls_now": 64,
+  "amendment_review_calls": {
+   "planned": 1,
+   "worst_case_remaining_cycle_laps": 7
+  },
+  "code_calls_worst_case": {
+   "C1 qualification + T1": 13,
+   "C2 requalification + T2 + H1": 14,
+   "C3 requalification + T3 + H2": 14,
+   "fix after the lap limit: requalification, then owner decision": 12,
+   "total": 53
+  },
+  "worst_case_total": 60,
+  "spare_at_planning_value": 4,
+  "note": "Planning values, not measurements; the gate re-reads before every batch; no quota reset."
+ }
+}

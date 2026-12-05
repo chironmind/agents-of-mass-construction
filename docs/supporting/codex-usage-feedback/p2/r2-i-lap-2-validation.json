@@ -1,0 +1,59 @@
+{
+  "result": "PASS",
+  "subject": "R2-I",
+  "lap": 2,
+  "files": {
+    "codex/scripts/amc_review_budget.py": "27cee5a60f90f7e6eb386d283ae21eaaa85472673b19126259a52390fa2b4b83",
+    "codex/scripts/amc_review.py": "0c2af74e082a8822f82bcd5de69d13c118d24893b44dfd8a275cec8b75c376dc",
+    "codex/scripts/amc_state.py": "a0e9807859bae71b3fabb2db288570d16173ecb1dbe46e629d3bce7f0a32141b",
+    "codex/scripts/amc_preflight.py": "50a3123b9a0c8e488cd0b4fd5179ec66495a54f8dca6d045e7909362459e0b20",
+    "codex/codex-defaults.json": "ab3cd5f352cd5d1eb580919700a725699fbe78b3de51856cc84cffb17af43447",
+    "codex/reference/host-codex.md": "b8004b13bdabbb8430c27e51ba067881876dcb4c5a28c0d416904df3e57c51db",
+    "codex/tests/test_review_budget.py": "bb66e4e6bb87ba330fae467bd76dd1c97c6145be629d9b788f0001a4652622d6",
+    "codex/tests/test_runtime.py": "c880b2e242b0f3b198c70118a588fdab740944f3d4462a8c3c18c6fd27eeaf9c",
+    "codex/tests/test_evidence.py": "a60d00aae237e9578993e5b3e013957b97016035168676979f7c71e21531e593",
+    "common/scripts/amc_check.py": "0b1aca4164ee887324c26c824abda8913c1c5689535feaed8ffa42c9b81fb131",
+    "common/reference/stage-common.md": "899d86c44f21b4a294a60b59b87656d8a3645100528b07a60f0ed4187b7e9b29",
+    "common/tests/test_amc_check.py": "c201574b3f04f11da7526c312208b38ebcc9913d4b7c40c1689514a24f2ecc00",
+    "common/tests/test_common_layer.py": "be4d2d15498eb27e871eee0f51513a6006a27c285a765237d9dbba79ca4e4f92",
+    "codex/tests/test_iteration.py": "395a3fe7f7e1eb6b0124c5333ebd5fc9e8ea817fdc780ee6acb8faddd2e5598f",
+    "docs/supporting/codex-usage-feedback/p2/review_r2_i_claude.py": "1453e33665bed27dd5aa45e0f37a406cca19de8e562e7e4f32d437a4046824b2",
+    "docs/supporting/codex-usage-feedback/p2/r2-i-lap-2-fix.diff": "95fd5cb0ec54d1d55ac9c69303d66dc371a7395d81ace1f409370f050f429efc",
+    "docs/supporting/codex-usage-feedback/p2/r2-i-lap-2-qualification-change.json": "62687f335a6187373b1abe560c479d2d2d04c369b0d3bc4b4199e53fb20d8927"
+  },
+  "checks": [
+    {
+      "suite": "common",
+      "tests": 106,
+      "seconds": 9.129,
+      "result": "PASS",
+      "log": "docs/supporting/codex-usage-feedback/dump/p2-b/I-lap-2-common-recheck.log",
+      "sha256": "1994071471a72a5f58ff202cfb3e1155899f98c8eab830a95db71769173db19a"
+    },
+    {
+      "suite": "claude",
+      "tests": 69,
+      "seconds": 5.412,
+      "result": "PASS",
+      "log": "docs/supporting/codex-usage-feedback/dump/p2-b/I-lap-2-claude-recheck.log",
+      "sha256": "b9631e4553d83024ba3ae4c53a3693ed4cbc9b9694b62eef2e2f052730f9e770"
+    },
+    {
+      "suite": "codex",
+      "tests": 234,
+      "seconds": 139.19,
+      "result": "PASS",
+      "log": "docs/supporting/codex-usage-feedback/dump/p2-b/I-lap-2-codex-recheck.log",
+      "sha256": "e26b9fd168e6026dacb380446ff16302498dd798869a14fb4d37659162f54a76"
+    }
+  ],
+  "total": 409,
+  "earlier_failure": {
+    "log": "docs/supporting/codex-usage-feedback/dump/p2-b/I-lap-2-codex.log",
+    "sha256": "5485cee3ae78dc92b23dd99d8af7551aab2fb67c41a133fc3a522ae7588d5feb",
+    "cause": "Two legacy read-only admission fixtures lacked native sidecars. Native-only parent verification was moved to the locked dispatch boundary before evidence/usage/provider calls, retaining read-only admission compatibility. No test was removed or weakened."
+  },
+  "native_qualification": "Six actual current-package Claude cases passed; see r2-i-native-qualification.json. Codex I qualification is not claimed.",
+  "scope": "Four-line native dispatch provenance guard, full integration regressions and approved work-driver authority/normal-usage corrections. Original I scope and budgets unchanged.",
+  "packet_checks": "Complete JSON before/after values and types match the original reviewed Git blob and current qualification file; raw hashes match. Full code diff and current source bodies retained. Native qualification passed separately. Only work-record bookkeeping changed after the passing product suites."
+}

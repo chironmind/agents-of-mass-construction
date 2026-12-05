@@ -1,0 +1,244 @@
+{
+  "session_id": "c47e9c92-049e-478b-9adb-8826c9185979",
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 153291,
+    "cache_read_input_tokens": 2592,
+    "output_tokens": 53534,
+    "output_tokens_details": {
+      "thinking_tokens": 48361
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 153291,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 53534,
+        "cache_read_input_tokens": 2592,
+        "cache_creation_input_tokens": 153291,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 153291
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 53534,
+      "cacheReadInputTokens": 2592,
+      "cacheCreationInputTokens": 153291,
+      "webSearchRequests": 0,
+      "costUSD": 2.2975344,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 48361,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 153291,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "duration_ms": 490640,
+  "num_turns": 2,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "rate_limits": [
+    {
+      "status": "allowed_warning",
+      "resetsAt": 1794639600,
+      "rateLimitType": "seven_day",
+      "utilization": 0.93,
+      "overageStatus": "rejected",
+      "overageDisabledReason": "org_level_disabled",
+      "isUsingOverage": false,
+      "surpassedThreshold": 0.75,
+      "unifiedWindows": {
+        "five_hour": {
+          "utilization": 0.11,
+          "resetsAt": 1794525000,
+          "status": "allowed"
+        },
+        "seven_day": {
+          "utilization": 0.93,
+          "resetsAt": 1794639600,
+          "status": "allowed_warning",
+          "surpassedThreshold": 0.75
+        }
+      },
+      "overageEnabled": false
+    }
+  ],
+  "effort": "xhigh",
+  "effort_status": "Current effort level: xhigh (Deeper reasoning than high, just below maximum (on supported models))",
+  "inputs": [
+    {
+      "path": "docs/supporting/codex-usage-feedback/plan.md",
+      "sha256": "dd5a9a2fa3fd0013276be0e1185d707837885b1f8462345679feb025206c4649"
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/contracts.md",
+      "sha256": "9acaf2a3cbf57c5507374f5aca01012c87588c8ac9c91522f29869ba87573d9a"
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/review-subjects.md",
+      "sha256": "bd23082f4671e3fe98dbb5ba6205999bd88dcbb6ce37b9817bb12da73cebf116"
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/approval.md",
+      "sha256": "513b304e3c6ca5eee1afb92452c228988753095b8bf0c2dd5b4469aee57a6397"
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/p0/report.md",
+      "sha256": "17a791c76fcac045200d02ff23d2963d6dd0fe18f601862b40fd422b05912d37"
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/p0/baseline.json",
+      "sha256": "3ca131386a974e51796185265dda3ca88c1b0aa570b3d1726d93be522b5c7275"
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/p0/capture_baseline.py",
+      "sha256": "470fcffd4441f55dafbdfe976bc0bb08340694f5917c25f571eea14eaadd91be"
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/p0/fixtures-and-packets.json",
+      "sha256": "87516a334be9e9135595d00c4c8eaf70223db3a7950e96fec792b14e2599db6a"
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/p0/capture_fixtures.py",
+      "sha256": "afc65ed4df23ee0310631345126e2a8c2c94585c22488ae243538f594aa819b9"
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/p0/compatibility-failure.json",
+      "sha256": "9aab878c42754fb4eeef9b4e2aff83c69999afed2c3a1b70331d8b8879e25353"
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/p0/capability-inventory.json",
+      "sha256": "6500d36e639c2e398a93ed2edf6226ebbb0d0be97ac387df8ec378372f7a382c"
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/p0/ToolRequestUserInputParams.json",
+      "sha256": "fda15b62e7446105b59c8ed85c908abed2a47db70653e57c92c47a2f204fa77a"
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/p0/ToolRequestUserInputResponse.json",
+      "sha256": "5073b245f741fa8ce62ec52e4dd1809b7831f9c4284c279a78abc9b171f8e3f2"
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/p0/question-probes.json",
+      "sha256": "4a9ad74a338aa36367e0c91152b06891f0ab75df8608d6f75cf306ae0c6bf211"
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/p0/probe_questions.py",
+      "sha256": "bfcf7fc1e2772b74b937ab0109882e97e61e893d87da5da47fedb60fcfa4f788"
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/p0/native-question.json",
+      "sha256": "2a8ce00ccbbe34141c4b51165df6164e88d4a7210ef7d9020567dcb9bf5e0eb4"
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/p0/probe_native_question.py",
+      "sha256": "185509d52202b199485b54ffbeb819498073b65250f6fc7e0a4a8e47ef58ad08"
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/p0/probe_claude.py",
+      "sha256": "a5119d683a91c91951af6ff0bafc2b3090173feaf9a146e81b9b1441afbdc4a8"
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/p0/claude-probes-attempt-2.json",
+      "sha256": "2160030a81610b28aedf62f972d90912b2cf6ba8037827302050ab68ccd9b4d0"
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/p0/probe-analysis.json",
+      "sha256": "e3e66893699d54b9f0f7f4845b40c17f84d7afcc6b6cb5031664bb946dfe3a11"
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/p0/probe-wire-evidence.json",
+      "sha256": "a5bafab4bf88207aae1d491feeeeccd98ef59ee6127bc03c63638b3ca1302767"
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/p0/sites-tools.json",
+      "sha256": "b2fd0f85c48c232d5035be4815548cc9fecfdf4539ea76fcc6fb9e622ddfbc60"
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/p0/usage-authorization.md",
+      "sha256": "4511b5ee0ff23d6ecbc8793d37062923a61d5a457dc1c340d159ad7fffdf9da9"
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/p0/usage_scope.py",
+      "sha256": "43dd70fe660966cebf294b6eeb93e38f3a7471abdf411839a82cb5ffdaca4ee0"
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/p0/review-source-context.md",
+      "sha256": "fd901cdd450ecab398098a7a19d4d72bf54f459d2d33a270ba6a5ef7e6ad1517"
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/p0/usage-question.md",
+      "sha256": "4e132e829cae149fdaa6027c97a90ba8ee360dbf8edb34ed9744bdfead2e1d79"
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/p0/claude-probes.json",
+      "sha256": "2a5eafa49bd2384d27175095dda21d7cc784219cac4d0fbf71706a62c30c4fd4"
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/p0/analyze_probes.py",
+      "sha256": "c7e6487628571bebb0ba1472ad27c860f09bbb5b4eac44621466af973d89dd86"
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/p0/enrich_provenance.py",
+      "sha256": "2f2d5bab779a4a11e4ebb906dcbf6ee5749bc1834ac00dbac194710101b67264"
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/p0/sites-dependencies.json",
+      "sha256": "80209042f58fb0bf75750358d976601405a6ddcddf6622936a38ceea0bfc3640"
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/p0/source-provenance.json",
+      "sha256": "70683bfef16978397ca7f3b3a0b7511b52b61bcc3ab86f752c535497d5f63833"
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/p0/baseline-records.md",
+      "sha256": "63811cf6aa675f6f0101539c3073a7491b642020570f660e9541375409d65e78"
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/p0/p1-entry-proposal.md",
+      "sha256": "a76731f36979f75548769fc70599cb9964e32522fe378c5252f552b5a63464b1"
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/p0/p1-entry-question.md",
+      "sha256": "9599e88dc5a230b362d07e472254ed80f95d5d3bcd9748195485d591331611f6"
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/p0/review-dispositions.md",
+      "sha256": "e1f99e252e520bd63fe95e78f2aa0f613484dec16855d1cdabb4c1a5512739fe"
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/p0/repair-validation.md",
+      "sha256": "9b276a7caaa8a6b3fb018dc4bde20b6345ddf5f780dd4f79eaf9cd670c170663"
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/reviews/r0-lap-1/reply.json",
+      "sha256": "2086ff933a33c61ec23f037436afef2e1261fede1971cf964f7f798c4e8df908"
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/p0/review-fixes-lap-1.diff",
+      "sha256": "e63d745d6587c8c6ec31ae4b3cfbcf1398ca35ceac4cebc30f7819eace28bef7"
+    }
+  ],
+  "native_claude_version": "2.1.322",
+  "prompt_sha256": "10bc77c08cf5b181018b7c6d515d6178ba26fd48559540d76d4bb4687bbac08e",
+  "visible_bytes": 389765
+}

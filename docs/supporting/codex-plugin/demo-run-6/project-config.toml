@@ -1,0 +1,22 @@
+# Opt-in demo configuration: isolate previous solutions while allowing command networking.
+# Copy into project .codex/config.toml only under the owner's setup authority (RULE-17, RULE-30).
+# Also set "exclude_archives": true in amc-codex.json for declared active-project Git scope.
+default_permissions = "amc-demo"
+
+[permissions.amc-demo]
+extends = ":workspace"
+
+[permissions.amc-demo.filesystem.":workspace_roots"]
+archive = "deny"
+
+[permissions.amc-demo.network]
+enabled = true
+
+# Add exact owner-specific private archive/data paths as deny entries during demo setup.
+# Trust/loading, actual network access, Git checks and signing require a live host preflight.
+
+# Preserve the run-5 owner-selected private-history exclusions.
+[permissions.amc-demo.filesystem]
+"~/Projects/project-t/archive" = "deny"
+"~/.local/share/amc/runs/project-t" = "deny"
+"~/.local/share/project-t.run-4" = "deny"

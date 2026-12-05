@@ -1,0 +1,71 @@
+{
+  "state": "passed-synthetic-not-a-product-review",
+  "source_revision": "5fa80767",
+  "profile": {
+    "state": "qualified",
+    "source_binding": {
+      "amc_review_codex.py": "2126091335793bc7239a46e9c626519600a4d314b9d9601654b3e3e0e0d876a2",
+      "amc_rpc.py": "b51cbb026674c70cadb997cbf7addf19c010458ef2881982647e40c8d3c352f9",
+      "amc_review.py": "be118f7b7035aab23525355298773829a984311e918e86a39225c8a296ac8484"
+    },
+    "binding": {
+      "model": "gpt-6.1-sol",
+      "effort": "xhigh"
+    },
+    "native_cli": "amc/0.167.2",
+    "context_window": 475000,
+    "ceiling": 600000,
+    "reserves": {
+      "output": 128000,
+      "host": 64000,
+      "safety": 64000
+    },
+    "evidence": "docs/supporting/temp/amc/review-probe-codex-qualification-20261113T031026-e04b230e3dcd",
+    "session_id": "01a1d2e2-921a-7430-b02d-1cb75063337e"
+  },
+  "qualification_session": "01a1d2e2-921a-7430-b02d-1cb75063337e",
+  "fallback_session": "01a1d2e4-c9fd-78a1-b84f-ef808f8cba11",
+  "preferred_provider": "claude",
+  "actual_provider": "codex",
+  "selection": {
+    "provider": "codex",
+    "route": "fallback",
+    "reason": "stop: claude_10080 94% resets 1794639600.0",
+    "basis": {
+      "preferred": "claude",
+      "policy": "usage-only",
+      "preferred_usage": "stop: claude_10080 94% resets 1794639600.0",
+      "fallback_usage": "ok",
+      "quota_refusal": false
+    },
+    "policy_hash": "811a0c2c274e3036e4d3244562f84fe3d216d4c4787df7be6442ec1123328ebf"
+  },
+  "native": {
+    "provider": "codex",
+    "model": "gpt-6.1-sol",
+    "effort": "xhigh",
+    "session_id": "01a1d2e4-c9fd-78a1-b84f-ef808f8cba11",
+    "native_cli": "amc/0.167.2",
+    "fresh_thread": true,
+    "sandbox": {
+      "type": "readOnly",
+      "networkAccess": false
+    },
+    "effective_controls_verified": true,
+    "mcp_tools_empty": true,
+    "context_window": 475000,
+    "final_native_context_tokens": 9834,
+    "aggregate_visible_bytes": 3158,
+    "observed_tool_items": []
+  },
+  "synthetic_files": {
+    "add.py": "def add(a, b):\n    return a + b\n"
+  },
+  "canonical_record_validation": "PASS; next shared lap is 2",
+  "canonical_record_sha256": "a9bbbfbdc9aaa2d416e2b30a440206373df620006622098d5e0bee87a67d12b9",
+  "private_fixture": "docs/supporting/codex-usage-feedback/dump/reviewer-fallback/native-product-fixture-1",
+  "qualification_turns": 4,
+  "fallback_turns": 2,
+  "source_changes": "none from 5fa80767",
+  "no_owner_decision_or_real_subject_lap": true
+}

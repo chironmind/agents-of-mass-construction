@@ -1,0 +1,29 @@
+{
+  "purpose": "Read-only check of the exact saved independently completed review; no new native call",
+  "source_metadata": "docs/supporting/claude-reviewer-continuity/reviews/rc2-plan-lap-3/metadata.json",
+  "source_metadata_sha256": "41d7c2110721464e924a144ba343c9a4aef2e161eb0cb38df3d5ac6f7fec7efd",
+  "session_id": "01a1da99-f2ee-7070-8497-fecdb30911c3",
+  "model": "gpt-6.1-sol",
+  "effort": "xhigh",
+  "native_history_sha256": "a70f519d0d7bc3407f779216ca16c538531416d022817eaef4868f254e7f7438",
+  "additional_tool_records": [
+    {
+      "raw_record_sha256": "a2563cb33787dc5ace34ac25387261b3cd14738d98f942b5faa552596e123e9c",
+      "tool_names": [
+        "functions.exec",
+        "functions.wait",
+        "functions.request_user_input",
+        "functions.request_user_input_async",
+        "collaboration.followup_task",
+        "collaboration.interrupt_agent",
+        "collaboration.list_agents",
+        "collaboration.send_message",
+        "collaboration.spawn_agent",
+        "collaboration.wait_agent"
+      ]
+    }
+  ],
+  "actual_observed_tool_items": [],
+  "limits": "Offered tool declarations and actual invocation are distinct. Historical native verdict and source bindings are not rewritten. This does not establish offered tools are inert.",
+  "finding": "The saved gpt-6.1-sol review also advertises the same10 tools. No actual tool invocation was recorded. This corroborates B1 across the existing work-review binding."
+}

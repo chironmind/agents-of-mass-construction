@@ -1,0 +1,113 @@
+{
+  "session_id": "d85bb61c-f496-4828-9e58-b6c653e7149c",
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 31631,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 34747,
+    "output_tokens_details": {
+      "thinking_tokens": 30457
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 31631,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 34747,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 31631,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 31631
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 34747,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 31631,
+      "webSearchRequests": 0,
+      "costUSD": 0.9479960000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 30457,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 31631,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "duration_ms": 341694,
+  "num_turns": 2,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "rate_limits": [
+    {
+      "status": "allowed_warning",
+      "resetsAt": 1794034800,
+      "rateLimitType": "seven_day",
+      "utilization": 0.88,
+      "overageStatus": "rejected",
+      "overageDisabledReason": "org_level_disabled",
+      "isUsingOverage": false,
+      "surpassedThreshold": 0.75,
+      "unifiedWindows": {
+        "five_hour": {
+          "utilization": 0.04,
+          "resetsAt": 1793950200,
+          "status": "allowed"
+        },
+        "seven_day": {
+          "utilization": 0.88,
+          "resetsAt": 1794034800,
+          "status": "allowed_warning",
+          "surpassedThreshold": 0.75
+        }
+      },
+      "overageEnabled": false
+    }
+  ],
+  "effort": "xhigh",
+  "effort_status": "Current effort level: xhigh (Deeper reasoning than high, just below maximum (on supported models))",
+  "inputs": [
+    {
+      "path": "docs/supporting/codex-plugin/run6-iteration/plan.md",
+      "sha256": "44df86ec4a6caacf2a6fcd13d757144d611fb94f32181604fba841b6ac5e5cea"
+    },
+    {
+      "path": "docs/supporting/codex-plugin/run6-iteration/owner-direction.md",
+      "sha256": "9b822477d3351f131736c1d0f8cfe616a359d10c07e42d913bbbb9b4c88411fb"
+    },
+    {
+      "path": "docs/supporting/codex-plugin/demo-run-6/report.md",
+      "sha256": "11c9bf3e686116a2a705c126165bfffd65684e7545aca954831c1d2373f8ee33"
+    },
+    {
+      "path": "codex/CHARTER.md",
+      "sha256": "3cdf3bd5d3efce6a5fb6d11245016c541570935aba0c60dae6e3851a80b5cf92"
+    },
+    {
+      "path": "codex/scripts/amc_run.py",
+      "sha256": "c0242ec22b544d62082a56f4da60c6fed70e29944813111eaf8318e6cc77445a"
+    },
+    {
+      "path": "codex/scripts/amc_state.py",
+      "sha256": "a87267211cc5bda99bd85acdf7c1f243e1f18272d34bc11e7558addebb86c383"
+    }
+  ]
+}

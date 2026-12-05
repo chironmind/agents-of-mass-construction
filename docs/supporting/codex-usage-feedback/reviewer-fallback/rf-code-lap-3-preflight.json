@@ -1,0 +1,207 @@
+{
+  "state": "measured-before-dispatch",
+  "subject": "RF-code",
+  "lap": 3,
+  "completed_laps": 2,
+  "total_lap_limit": 5,
+  "scope": "Only L1-1, L1-2 and L2-1 plus their fix diff and fix regressions; full affected files/dependencies are context.",
+  "complete_logical_visible_bytes": 376535,
+  "wire_envelope_reserve": 12000,
+  "projected_wire_bytes": 388535,
+  "ceiling": 600000,
+  "logical_packet_sha256": "662b3faad26b8d91e4c4415708739da65952f0a6da34ee449becefb784d69074",
+  "inputs": [
+    {
+      "path": "codex/scripts/amc_review.py",
+      "sha256": "2a3fe15ef6a32f9c9e45b3e3d90d58397854e46187915cba91fb37305918ee1f",
+      "raw_bytes": 37911,
+      "section_bytes": 41030
+    },
+    {
+      "path": "codex/scripts/amc_review_codex.py",
+      "sha256": "e4bba5e9fc9a61554a26e00913305de0c5492fd5c9f5b415ee0e6bfd2057ad8a",
+      "raw_bytes": 16995,
+      "section_bytes": 18380
+    },
+    {
+      "path": "codex/scripts/amc_evidence.py",
+      "sha256": "c7c02f27cadddf46cef789ba4625de2a45bd208b61cf8371dec37be8ca5a3b47",
+      "raw_bytes": 6958,
+      "section_bytes": 7654
+    },
+    {
+      "path": "codex/reference/host-codex.md",
+      "sha256": "f4183468e1040d9fcf3bd6a131c6a44260814c70d734bc61c414974a01b0e50f",
+      "raw_bytes": 36268,
+      "section_bytes": 38609
+    },
+    {
+      "path": "codex/tests/test_review_policy.py",
+      "sha256": "0411adab6292152c547b97a643375d386771eb4c3a4da45650989b75229d59a0",
+      "raw_bytes": 21207,
+      "section_bytes": 22722
+    },
+    {
+      "path": "codex/tests/test_runtime.py",
+      "sha256": "6595e407723f9cf8ff26a429702796586f2fcefa35610c2df141acf0e824aec3",
+      "raw_bytes": 27217,
+      "section_bytes": 28946
+    },
+    {
+      "path": "codex/tests/test_shared_runtime.py",
+      "sha256": "24421464f44708cb6df63ae8d8640e7545bc4d7e16dce3c3199ee50bee3fde68",
+      "raw_bytes": 12930,
+      "section_bytes": 13961
+    },
+    {
+      "path": "common/scripts/amc_check.py",
+      "sha256": "604b880641ee3d60d3793064fc493cfc4791ece439b61712c884242468d9b3a0",
+      "raw_bytes": 61114,
+      "section_bytes": 67767
+    },
+    {
+      "path": "common/scripts/amc_review_policy.py",
+      "sha256": "9875a40657eb3cfcb8b0b63dffff637376360fa33fcd65893c83e92002da48a8",
+      "raw_bytes": 2188,
+      "section_bytes": 2379
+    },
+    {
+      "path": "AGENTS.md",
+      "sha256": "cf1e5ca1058b8c70f02d909103dd092ff30af1afd40b885061eed6b3e7602917",
+      "raw_bytes": 4008,
+      "section_bytes": 4277
+    },
+    {
+      "path": "codex/AGENTS.md",
+      "sha256": "cce03935a0912773096b1b0fa365118d662dc38e9833098da3963ee34c7958dd",
+      "raw_bytes": 1735,
+      "section_bytes": 1854
+    },
+    {
+      "path": "common/CHARTER.md",
+      "sha256": "dfd9526e15dee6be9767edf897df1f7f92abf608207c7aaa4f1bd98522d7f7fe",
+      "raw_bytes": 20683,
+      "section_bytes": 22072
+    },
+    {
+      "path": "codex/CHARTER.md",
+      "sha256": "59b636a3c72f5324fadf1da4c0cd436eaa52a0e362460857fec552f44c3d4dbd",
+      "raw_bytes": 3165,
+      "section_bytes": 3333
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/reviewer-fallback/plan.md",
+      "sha256": "34f166babc459426fba5b211ec0d2d371003fb61c343852ea73d509ce1505ca5",
+      "raw_bytes": 11154,
+      "section_bytes": 11913
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/reviewer-fallback/approval.md",
+      "sha256": "6b05e9c4cc85a29d78d7077e2ed5638dac7aeec29c65d3c1946fed5120f6313b",
+      "raw_bytes": 1304,
+      "section_bytes": 1450
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/reviewer-fallback/implementation-question.json",
+      "sha256": "c37427b917bbedbb522d328bcec2951d5b98ad77fea592d65fcea2249a910d90",
+      "raw_bytes": 1601,
+      "section_bytes": 1764
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/reviewer-fallback/qualification/staged-profile.json",
+      "sha256": "4d88ed2b5709eb3d88b6907990c9d614cc08e155ff5e595f49169c38b1dd74ad",
+      "raw_bytes": 1042,
+      "section_bytes": 1214
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/reviewer-fallback/qualification/staged-report.md",
+      "sha256": "6308688c7543e94156965ae47e85c3c66d721258fa834e9a8144b36bd3fe33d8",
+      "raw_bytes": 3388,
+      "section_bytes": 3673
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/reviewer-fallback/qualification/staged-probe-2/metadata.json",
+      "sha256": "0a56432cd8e78d660421dd870e656007cba0ee5c9f5888d3cdc6c7e603a299ec",
+      "raw_bytes": 1417,
+      "section_bytes": 1650
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/reviewer-fallback/qualification/staged-probe-2/reply.json",
+      "sha256": "f3788faed14996618c96e994c9aeb129368cf5fd199670d55fba527b10ac6ea2",
+      "raw_bytes": 734,
+      "section_bytes": 932
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/reviewer-fallback/rf-code-lap-1-disposition.md",
+      "sha256": "785747ce5c6a7b9171ea7001b4782a295c0d247049ca2c02cef9867f2d96a8e3",
+      "raw_bytes": 2346,
+      "section_bytes": 2565
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/reviewer-fallback/rf-code-lap-2-disposition.md",
+      "sha256": "7951b1334d5a96c86b618ca738674005e00ce08cfa87630097ff319fc1e6d4d1",
+      "raw_bytes": 2069,
+      "section_bytes": 2272
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/reviewer-fallback/rf-code-lap-2-fixes.patch",
+      "sha256": "02e9d244847b9be261bca0a5006a3ea1408bd77b068607cb58fadffbf474faf3",
+      "raw_bytes": 19162,
+      "section_bytes": 20489
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/reviewer-fallback/implementation-validation.json",
+      "sha256": "8b7a2dd5c3504ea7336be0257e966472a54235697c09a6f959b3e44ef56939e9",
+      "raw_bytes": 2868,
+      "section_bytes": 3125
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/reviewer-fallback/preferred-usage-refresh.json",
+      "sha256": "b268755ed8c1e87d12b58dfcf42e93470bfc95a1b2db8adc0f11a56719d25942",
+      "raw_bytes": 751,
+      "section_bytes": 926
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/reviewer-fallback/qualification/product-probe-3.json",
+      "sha256": "153bd0de727645f7f0fa2a4d3a34461765eaf8816be126f455982c830530a2de",
+      "raw_bytes": 2676,
+      "section_bytes": 3041
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/reviewer-fallback/qualification/product-probe-3-metadata.json",
+      "sha256": "da725bf7ba6a0bacf51bbd3abbd35a3daa0a4092513b2db151caf34b9c48b467",
+      "raw_bytes": 3906,
+      "section_bytes": 4551
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/reviewer-fallback/qualification/product-probe-3-reply.json",
+      "sha256": "e16cf6f9f4ce25071df87d47c3d4ad1d995df253bf2fd44454a462d75822b0b1",
+      "raw_bytes": 61,
+      "section_bytes": 176
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/reviews/rf-code-lap-1/reply.json",
+      "sha256": "a19ce8c80022bf6e412140e8a6b419ed45daa7dfd2c509db49102ed029d6d705",
+      "raw_bytes": 3713,
+      "section_bytes": 3998
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/reviews/rf-code-lap-1/metadata.json",
+      "sha256": "77d4c5c45ea287feb850b1113188bca8a475048edff792d25e54619d487e6596",
+      "raw_bytes": 9770,
+      "section_bytes": 11054
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/reviews/rf-code-lap-2/reply.json",
+      "sha256": "804c65a9f7b5013ea5ef7c8d74bd4bae3b9229b9bd10cb98272cfdfbf905397d",
+      "raw_bytes": 2293,
+      "section_bytes": 2554
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/reviews/rf-code-lap-2/metadata.json",
+      "sha256": "26bb11c7540aa8134af2badc96bfcd42c6a66f177ad2878e2aa01962e7958bf1",
+      "raw_bytes": 10755,
+      "section_bytes": 12159
+    }
+  ]
+}

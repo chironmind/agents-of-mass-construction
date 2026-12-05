@@ -1,0 +1,345 @@
+{
+  "state": "validated",
+  "source_revision": "634881f66e79ff2c60bd1afe17469cf0395223d3",
+  "subject": "RC2-plan",
+  "lap": 6,
+  "limit": 15,
+  "variant": "validated-review",
+  "review_cycle": {
+    "id": "astra-model-amendment",
+    "first_global_lap": 6,
+    "allowance": 10
+  },
+  "cycle_lap": 1,
+  "authorization_sha256": "3ffb45f4c1fa70e7bd68caabb50ad8d109de01df4767583b00920f52c3358b23",
+  "execution": "docs/supporting/codex-usage-feedback/dump/reviewer-fallback/native-product-fixture-1/docs/supporting/temp/amc/review-RC2-plan-lap-6-20261114T222752-5f9587d0da62",
+  "measurement": {
+    "variant": "validated-review",
+    "lap": 6,
+    "subject": "RC2-plan",
+    "review_cycle": {
+      "id": "astra-model-amendment",
+      "first_global_lap": 6,
+      "allowance": 10
+    },
+    "cycle_lap": 1,
+    "logical_packet_bytes": 583976,
+    "transport_reserve": 12000,
+    "pending_owner_receipt_allowance": 0,
+    "total": 595976,
+    "ceiling": 600000,
+    "packet_sha256": "4cb40baf5a4e4f47251c44ec489a3736cd3f200f3dc275bc241e582007a500da",
+    "instructions_sha256": "616eecf81e1d9affc233197d8b940b1d005687f5c3f0f32dd6d857c078c2c786",
+    "inputs": [
+      {
+        "path": "common/CHARTER.md",
+        "sha256": "bb9fcec12117e57514e0f034552927bfc0dc087433cf4f72f59941a8a96f69b0",
+        "raw_bytes": 21395,
+        "section_bytes": 21606
+      },
+      {
+        "path": "claude/CHARTER.md",
+        "sha256": "bf6e3c728b76d68e17c47c203fe1c6d5557db352e4ff1eb31e44b03fd8f222d1",
+        "raw_bytes": 2657,
+        "section_bytes": 2706
+      },
+      {
+        "path": "common/schemas/review.schema.json",
+        "sha256": "8d9c7263285738d8adc54716ee408d0ad892132116f22b7482afe0b61f5a8d9f",
+        "raw_bytes": 1497,
+        "section_bytes": 1562
+      },
+      {
+        "path": "claude/defaults.json",
+        "sha256": "120a10f000561099868d3596e2973ade2927dbf0ea961cfb2da81721cb008c51",
+        "raw_bytes": 542,
+        "section_bytes": 581
+      },
+      {
+        "path": "claude/reference/host-claude.md",
+        "sha256": "be9301dcfe111cec554502169bb777da07391bf245ea12b36fdd77a86399867a",
+        "raw_bytes": 20151,
+        "section_bytes": 20376
+      },
+      {
+        "path": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/candidate-validated-review.md",
+        "sha256": "ef47e18202f5cfeeb0f6fdf25ca3b979cd5afcb48aa9819d772c411090ca4f0d",
+        "raw_bytes": 113186,
+        "section_bytes": 113982
+      },
+      {
+        "path": "docs/supporting/claude-reviewer-continuity/approval.json",
+        "sha256": "45bae0559c30fb9820e7734e9f79fae3dd1e1c13f9e4d8d11561f698cbbe68f0",
+        "raw_bytes": 1746,
+        "section_bytes": 1443
+      },
+      {
+        "path": "docs/supporting/claude-reviewer-continuity/plan-review-validation.json",
+        "sha256": "1d35c1c4f90f7801363744c4de340ddb7ad997bad959473d0e8af92f1759d74a",
+        "raw_bytes": 2862,
+        "section_bytes": 2119
+      },
+      {
+        "path": "docs/supporting/claude-reviewer-continuity/reviews/rc2-plan-lap-5/reply.json",
+        "sha256": "c6a83f86b891a4edaca7b1d5fcbe93f0e9660a16b6d8f51d6d6c6184d53b2acc",
+        "raw_bytes": 1891,
+        "section_bytes": 1734
+      },
+      {
+        "path": "docs/supporting/claude-reviewer-continuity/reviews/rc2-plan-lap-5/metadata.json",
+        "sha256": "549c798d7abb67726d61c33e3a5f34bf4e1487ed8be7a9c6d75a9ee8fbcf6f62",
+        "raw_bytes": 29169,
+        "section_bytes": 6545
+      },
+      {
+        "path": "docs/supporting/claude-reviewer-continuity/rc2-protocol-observation.json",
+        "sha256": "d135a829785430a700c464aaa89f849cb72e68b30a91979d6df2144b1c5a40e3",
+        "raw_bytes": 173941,
+        "section_bytes": 150253
+      },
+      {
+        "path": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/lap-5-observer-context.md",
+        "sha256": "0936345d3d3f37165c10cfc37af1c788a378dd81af025821f885ed3376d5349e",
+        "raw_bytes": 8889,
+        "section_bytes": 9069
+      },
+      {
+        "path": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/allowance-parent-context.md",
+        "sha256": "12446516903569930c00fa443d1de03ab59132d9d1d682e4423f4baefcf68aaa",
+        "raw_bytes": 15192,
+        "section_bytes": 15418
+      },
+      {
+        "path": "docs/supporting/codex-usage-feedback/reviewer-continuity/approval.json",
+        "sha256": "151e3d675787368007fa8f05eb1982ce79909a4df12931d4300c5788262cfc8c",
+        "raw_bytes": 2118,
+        "section_bytes": 1841
+      },
+      {
+        "path": "docs/supporting/codex-usage-feedback/review_ledger.py",
+        "sha256": "846be0829dd431b3dfd66501e66c684d33b12caaf354d2b7c248cad0869113f5",
+        "raw_bytes": 4917,
+        "section_bytes": 4980
+      },
+      {
+        "path": "docs/supporting/codex-usage-feedback/p2/packet_lossless.py",
+        "sha256": "b49dc187ec3d07a4761b9afc15a6feb3a5ecc8533509693ad35dc446ed0b3928",
+        "raw_bytes": 6510,
+        "section_bytes": 6578
+      },
+      {
+        "path": "codex/scripts/amc_review_codex.py",
+        "sha256": "15a1252ca090331188fa38f2f9b74bafdd650e925e7a2a8b706026ab28140385",
+        "raw_bytes": 17306,
+        "section_bytes": 17518
+      },
+      {
+        "path": "codex/scripts/amc_rpc.py",
+        "sha256": "b51cbb026674c70cadb997cbf7addf19c010458ef2881982647e40c8d3c352f9",
+        "raw_bytes": 6017,
+        "section_bytes": 6130
+      },
+      {
+        "path": "docs/supporting/codex-usage-feedback/reviewer-continuity/rc-code-unchanged-context.md",
+        "sha256": "2ed625fa3062f6dbe553f782c27ac75f331b39a1dc20df653e73d448245cfb25",
+        "raw_bytes": 9118,
+        "section_bytes": 9213
+      },
+      {
+        "path": "docs/supporting/codex-usage-feedback/reviewer-continuity/rc-code-unchanged-budget.md",
+        "sha256": "4edfcb00ca11bc823d8d66933c89500c3d7fc43c9bfaae5b9ccd68f5788644ce",
+        "raw_bytes": 9412,
+        "section_bytes": 9506
+      },
+      {
+        "path": "docs/supporting/claude-reviewer-continuity/review-runtime-interfaces.md",
+        "sha256": "a9aea1e364a39f3fc3de02eddfc206f7cf02c546d909966dd3db85f9d78cc505",
+        "raw_bytes": 3256,
+        "section_bytes": 3385
+      },
+      {
+        "path": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/proposal.md",
+        "sha256": "14a62fca908e69d040faf0e610855d941f8e74c09c93f7ffa0bad4ae28824256",
+        "raw_bytes": 9178,
+        "section_bytes": 9343
+      },
+      {
+        "path": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/saved-route-tool-audit.json",
+        "sha256": "b57c649c8eee87f343240f11f26c5d04f46235eefe5de7861983bdc3e5b4295f",
+        "raw_bytes": 1449,
+        "section_bytes": 1331
+      },
+      {
+        "path": "docs/supporting/claude-reviewer-continuity/rc2-entry-validation.json",
+        "sha256": "48138f6603b70489fc3defa735c475dac765816fec23bdb51ce8fce155abcd31",
+        "raw_bytes": 13069,
+        "section_bytes": 9742
+      },
+      {
+        "path": "docs/supporting/codex-usage-feedback/reviewer-continuity/complete_diff.py",
+        "sha256": "15e7b6672df854ea1c51c64568958684f69c12bed629522502216f9f08b8c4cf",
+        "raw_bytes": 4583,
+        "section_bytes": 4666
+      },
+      {
+        "path": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/packet_lossless_amendment.py",
+        "sha256": "43341f47a067a50313143bce059e7a99b16371eae10f650b96f0a7cc08d9f274",
+        "raw_bytes": 6559,
+        "section_bytes": 6727
+      },
+      {
+        "path": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/request_bytes.py",
+        "sha256": "2301159847118ede125977bd8eef3c7391b727159c1e71fd8d562ec2a6b31183",
+        "raw_bytes": 2445,
+        "section_bytes": 2572
+      },
+      {
+        "path": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/test_request_bytes.py",
+        "sha256": "5946fe5fe0ba54f6ba6218e844117afda341a0ac3dc0dcf2128a7b17fdda35b2",
+        "raw_bytes": 4019,
+        "section_bytes": 4164
+      },
+      {
+        "path": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/request-bytes-validation.json",
+        "sha256": "dde2b0d87c591acd9a70dc96d237fc9ec7534ed82f96162a7e1ae79f4f5d8932",
+        "raw_bytes": 1408,
+        "section_bytes": 1326
+      },
+      {
+        "path": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/lap-5-context-selection.json",
+        "sha256": "921c1cb9f3dd69de05a994a35e8b3fa47af54adb5bb33dfaa656312b29ccacd3",
+        "raw_bytes": 1584,
+        "section_bytes": 1335
+      },
+      {
+        "path": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/direction.json",
+        "sha256": "dc33f1e072aad8603e44e6ee34c2c3a5361c4c345036a274c00f90257bbcb88e",
+        "raw_bytes": 1249,
+        "section_bytes": 1034
+      },
+      {
+        "path": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/interview.md",
+        "sha256": "53474641f5ee259551ced0018df2420ad5346c484e0e4812237838b55b6d29f7",
+        "raw_bytes": 1711,
+        "section_bytes": 1807
+      },
+      {
+        "path": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/model-catalog.json",
+        "sha256": "0453eeb60f4fd0b8489a5af4e48437b980b6ada6e412f75543b3edc2827d0e45",
+        "raw_bytes": 1158,
+        "section_bytes": 1046
+      },
+      {
+        "path": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/observation.json",
+        "sha256": "b90ad361d98398c5b3b41e244e8d39b17c8d193ee44e424d41c9187d783ae550",
+        "raw_bytes": 7638,
+        "section_bytes": 5329
+      },
+      {
+        "path": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/observe_astra.py",
+        "sha256": "4a6ef0279d503ffec2db4d072c9c02367e45e2b26d7201e0a1870817ff13f55d",
+        "raw_bytes": 9093,
+        "section_bytes": 9263
+      },
+      {
+        "path": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/review_model.py",
+        "sha256": "fc5d27802062e5e09f094df83b859b9d47417ea858f9c888115cd27d9a42566e",
+        "raw_bytes": 14518,
+        "section_bytes": 14762
+      },
+      {
+        "path": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/validated-review-diff.json",
+        "sha256": "02248d8e6165706dc1b1b42444aee7e181c4c7c34de1f4353a6eda212c9f65dd",
+        "raw_bytes": 33137,
+        "section_bytes": 25092
+      },
+      {
+        "path": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/dispatch-guard-validation.json",
+        "sha256": "f2c410a52a1ad2c94483529a1896555e23233669ae4abe5a7ac92b948a36f65d",
+        "raw_bytes": 425,
+        "section_bytes": 447
+      },
+      {
+        "path": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/authoring/attempt-1/metadata.json",
+        "sha256": "c53fa98d4decc04706c375d2672ae32acc7712c7eb1a1c30a5b131c71eda5b4b",
+        "raw_bytes": 4045,
+        "section_bytes": 3474
+      },
+      {
+        "path": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/authoring/attempt-2/metadata.json",
+        "sha256": "bfe256b46f9fc393d4cd35321249f45e23763682e7247879239807aac6acd7f1",
+        "raw_bytes": 3507,
+        "section_bytes": 2801
+      },
+      {
+        "path": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/authoring/attempt-2/findings.json",
+        "sha256": "40128904639e52e71cae118d836a3bc165d153c3593072a734cff145cce244c2",
+        "raw_bytes": 877,
+        "section_bytes": 768
+      },
+      {
+        "path": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/authoring/current.json",
+        "sha256": "e6a96dc254f17b14bd78d32973adeee7ba95912a8de2d390c75de393d45dc4bf",
+        "raw_bytes": 54,
+        "section_bytes": 141
+      },
+      {
+        "path": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/authoring/import-validation.json",
+        "sha256": "2fa18ec97b1a0adb436fa1c7a1174ab8b434dee3a060e5c0a049bce4f37cb71c",
+        "raw_bytes": 1709,
+        "section_bytes": 1202
+      },
+      {
+        "path": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/context-selection.json",
+        "sha256": "45477c89fac8b462c09089c2cc71d3ed3c1ceb07cbec52c74c907d2a486dc5d6",
+        "raw_bytes": 942,
+        "section_bytes": 847
+      },
+      {
+        "path": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/decision-proposal.json",
+        "sha256": "0db4dbf8387e72295029f630dd5e7d03a473c77543d0007f4325be68df4c7087",
+        "raw_bytes": 3928,
+        "section_bytes": 3366
+      },
+      {
+        "path": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/plan-review-validation.json",
+        "sha256": "7a5e281a8f6e66e3ad0718d9d7839216e1d00236f14ddaada42a7a989e0a5890",
+        "raw_bytes": 4201,
+        "section_bytes": 3262
+      },
+      {
+        "path": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/allowance-decision.md",
+        "sha256": "31692f3feae64d2d62b4fb7452dd4df8da9025dd99fd29d231fb5c08fe627550",
+        "raw_bytes": 2632,
+        "section_bytes": 2737
+      },
+      {
+        "path": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/allowance-driver-diff.json",
+        "sha256": "27c3bbb56214be95020c164a8fcf6773111a507ff93d2dafc6d57619c3f40d5a",
+        "raw_bytes": 7859,
+        "section_bytes": 5800
+      },
+      {
+        "path": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/review-instructions.txt",
+        "sha256": "616eecf81e1d9affc233197d8b940b1d005687f5c3f0f32dd6d857c078c2c786",
+        "raw_bytes": 3506,
+        "section_bytes": 3612
+      },
+      {
+        "path": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/allowance-context-selection.json",
+        "sha256": "eca6f19571f0ee0a526b73e6d1f70b01a23a380957f41d7f124327edc7d59d24",
+        "raw_bytes": 754,
+        "section_bytes": 615
+      },
+      {
+        "path": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/authorization.json",
+        "sha256": "3ffb45f4c1fa70e7bd68caabb50ad8d109de01df4767583b00920f52c3358b23",
+        "raw_bytes": 1575,
+        "section_bytes": 1244
+      }
+    ],
+    "measurement_kind": "Logical complete packet; actual envelopes capped at588000 before each binary write"
+  },
+  "session_id": "01a1dc2c-9ba2-7ee3-b12b-ab98ce4e0a7f",
+  "verdict": "not ready"
+}

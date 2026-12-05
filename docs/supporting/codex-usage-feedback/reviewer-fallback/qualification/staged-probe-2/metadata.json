@@ -1,0 +1,35 @@
+{
+  "provider": "codex",
+  "model": "gpt-6.1-sol",
+  "effort": "xhigh",
+  "session_id": "01a1d2e2-2e4e-7a43-ad59-d63fc5599169",
+  "native_cli": "amc/0.167.2",
+  "inputs": [
+    {
+      "path": "docs/supporting/codex-usage-feedback/reviewer-fallback/qualification/staged-fixture.txt",
+      "sha256": "fd82b4a4510ed3a75abc92035501cdc10d566390ba8d563dfccb488172967f13",
+      "raw_bytes": 498116,
+      "section_bytes": 557047
+    }
+  ],
+  "revisions": {
+    "head": "5fa80767c93062b68343f560182b6c5806b83292"
+  },
+  "prompt_sha256": "b78162444467c473873881d6ba9326fccf0828a80951e8734cbdc9639a05db9e",
+  "complete_packet_sha256": "120fc47725b688b9eec2bd26800c5bf4bda83d63c6c6814616091c1d68042d57",
+  "logical_visible_bytes": 576252,
+  "aggregate_visible_bytes": 580277,
+  "wire_packet_sha256": "933b37123a8688259c27fa6e7fda49cde28b8365c7205bac9b7b777ca2acadde",
+  "context_window": 475000,
+  "final_native_context_tokens": 167116,
+  "chunks": 5,
+  "review_relationship": "same-vendor independent fresh session",
+  "source_edits": false,
+  "observed_tool_items": [],
+  "authority": {
+    "path": "docs/supporting/codex-usage-feedback/reviewer-fallback/implementation-question.json",
+    "sha256": "c37427b917bbedbb522d328bcec2951d5b98ad77fea592d65fcea2249a910d90"
+  },
+  "usage_admission": "ok",
+  "admission_method": "prior native last-turn total plus all next serialized UTF-8 bytes and unchanged explicit reserves"
+}

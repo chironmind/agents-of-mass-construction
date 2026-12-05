@@ -1,0 +1,9 @@
+CHECK RESULTS from docs/supporting/claude-reviewer-continuity/resumption-2026-11-15/review-preparation/final-candidate-checks.json; sha256 a3558f922e0b289f7f83486fa586e80d735e37388212427ea9648d5b2ba4df3e
+Child scope: claude/tests/test_codex_review.py
+python3 -m unittest discover -s common/tests: PASS (exit 0); 128 tests
+python3 -m unittest discover -s claude/tests: PASS (exit 0); 102 tests
+python3 -m unittest discover -s codex/tests: PASS (exit 0); 255 tests
+claude plugin validate claude: PASS (exit 0)
+claude --plugin-dir claude plugin details amc: PASS (exit 0)
+amc_check.py --host claude frontmatter claude/AGENTS.md: PASS (exit 0)
+python3 -I -B docs/supporting/codex-usage-feedback/dump/rc2-product-continue-1/inventory_check.py: PASS (exit 0)

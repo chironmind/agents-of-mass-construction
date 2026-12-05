@@ -1,0 +1,656 @@
+AMC audit: where the context tokens went
+window: 2026-11-03T09:56:00+00:00 to 2026-11-03T23:36:47+00:00
+Claude Code versions read: 2.1.316, 2.1.317
+LIMIT: the transcript gives a step's new input only as one number. Input it does not record, arriving in a step that also has recorded items and below the 1.5 characters-per-token cap, cannot be told apart and lands in that step's categories. The exact lines are complete; the category split is an estimate, not proven complete. The unresolved total and the implied characters per token per category are the only checks.
+
+EXACT context split (tokens re-read; fixed start + own output + new input + after a drop = context)
+stage           role             requests        context    fixed start     own output      new input   after a drop      start avg        largest
+briefs phase 1  checker                48        858,278        420,366         19,274        418,638              0          8,744         36,554
+briefs phase 1  writer                 72      1,452,966        667,413         62,492        723,061              0          9,263         35,022
+briefs phase 2  checker                75      1,382,149        672,580         33,851        675,718              0          8,916         41,682
+briefs phase 2  session               196     62,207,634      8,775,508     26,141,719     27,290,407              0              0        501,565
+briefs phase 2  writer                119      3,235,747      1,175,796        368,391      1,691,560              0          9,428         88,193
+build phase 1   builder               103      1,947,658        913,587        210,394        823,677              0          8,880         51,060
+build phase 1   checker                53        761,198        462,071         13,487        285,640              0          8,727         27,234
+build phase 2   builder                71      1,178,593        622,685        115,280        440,628              0          8,785         31,536
+build phase 2   checker                48        657,981        432,572         14,740        210,669              0          8,980         24,007
+build phase 2   writer                  8        122,550         77,396          4,100         41,054              0          9,674         22,105
+intake          designer               28      1,346,563        880,937         55,824        409,802              0         31,432         60,231
+intake          session                76      8,728,389      3,472,896      1,882,178      3,373,315              0              0        155,350
+merge phase 1   checker                12        303,209        108,392         16,198        178,619              0          9,102         49,892
+merge phase 1   session                19      7,116,392        850,592      2,694,123      3,571,677              0              0        387,882
+merge phase 1   writer                 15        623,297        144,535         22,737        456,025              0          9,688         80,794
+merge phase 2   checker                13        466,220        116,554         25,131        324,535              0          8,851         58,634
+merge phase 2   writer                 13        505,967        125,135         19,636        361,196              0          9,464         71,044
+plan phase 1    checker                16        325,942        143,760         13,829        168,353              0          9,010         37,884
+plan phase 1    scout                   8        229,399         68,728         12,804        147,867              0          8,591         37,822
+plan phase 1    session                46      4,799,823      2,057,994        841,200      1,900,629              0              0        131,921
+plan phase 1    writer                 34      1,223,690        346,689        324,120        552,881              0         10,159         75,804
+plan phase 2    checker                22        415,559        194,688         17,778        203,093              0          8,842         40,818
+plan phase 2    scout                   6        158,323         49,764         11,727         96,832              0          8,294         33,623
+plan phase 2    session                57      6,578,410      2,552,460      1,174,104      2,851,846              0              0        147,820
+plan phase 2    writer                 44      2,230,913        427,671        537,604      1,265,638              0          9,580        115,368
+session         session               184     35,372,999      8,241,723     10,921,470     16,209,806              0         44,934        360,635
+spec            checker                17        259,537        153,987          4,981        100,569              0          9,154         32,631
+spec            scout                   6        113,255         49,842          8,799         54,614              0          8,307         24,399
+spec            session                72      8,482,446      3,229,128      2,103,733      3,149,585              0              0        167,273
+spec            writer                 27        582,572        270,417         72,701        239,454              0          9,915         43,281
+
+total           builder               174      3,126,251      1,536,272        325,674      1,264,305              0          8,839         51,060
+total           checker               304      5,430,073      2,704,970        159,269      2,565,834              0          8,879         58,634
+total           designer               28      1,346,563        880,937         55,824        409,802              0         31,432         60,231
+total           scout                  20        500,977        168,334         33,330        299,313              0          8,397         37,822
+total           session               650    133,286,093     29,180,301     45,758,527     58,347,265              0         44,934        501,565
+total           writer                332      9,977,702      3,235,052      1,411,781      5,330,869              0          9,480        115,368
+TOTAL                               1,508    153,667,659     37,705,866     47,744,405     68,217,388              0         10,617        501,565
+
+ESTIMATED split of new input (an estimate, see LIMIT), % of the group's context
+briefs phase 1 / checker  (context 858,278; drops 0)
+    exact: fixed start                                420,366   49.0%
+    exact: own output                                  19,274    2.2%
+    exact: new input                                  418,638   48.8%
+    exact: after a drop                                     0    0.0%
+    estimate: read: plan                              149,327   17.4%   2.43 chars/token
+    estimate: read: spec                               96,905   11.3%   2.44 chars/token
+    estimate: read: briefs                             78,769    9.2%   2.43 chars/token
+    estimate: read: glossary                           36,956    4.3%   2.47 chars/token
+    estimate: attachments                              27,231    3.2%   2.5 chars/token
+    estimate: read: other                              16,397    1.9%   2.34 chars/token
+    estimate: read: AMC procedures                      6,718    0.8%   2.36 chars/token
+    estimate: other commands                            3,264    0.4%   2.52 chars/token
+    estimate: read: diffs                               3,070    0.4%   2.72 chars/token
+    estimate: unresolved                                    0    0.0%
+    turns: work 32 (56% of context), final 16 (44% of context)
+briefs phase 1 / writer  (context 1,452,966; drops 0)
+    exact: fixed start                                667,413   45.9%
+    exact: own output                                  62,492    4.3%
+    exact: new input                                  723,061   49.8%
+    exact: after a drop                                     0    0.0%
+    estimate: read: plan                              297,404   20.5%   2.47 chars/token
+    estimate: read: spec                              185,185   12.7%   2.47 chars/token
+    estimate: read: glossary                          112,086    7.7%   2.51 chars/token
+    estimate: attachments                              50,378    3.5%   2.44 chars/token
+    estimate: read: briefs                             49,400    3.4%   2.39 chars/token
+    estimate: read: other                              14,247    1.0%   2.29 chars/token
+    estimate: read: AMC procedures                     11,150    0.8%   2.47 chars/token
+    estimate: other commands                            3,135    0.2%   2.06 chars/token
+    estimate: read: diffs                                  54    0.0%   1.5 chars/token
+    estimate: unresolved                                   22    0.0%
+    turns: work 53 (68% of context), final 19 (32% of context)
+briefs phase 2 / checker  (context 1,382,149; drops 0)
+    exact: fixed start                                672,580   48.7%
+    exact: own output                                  33,851    2.4%
+    exact: new input                                  675,718   48.9%
+    exact: after a drop                                     0    0.0%
+    estimate: read: plan                              277,738   20.1%   2.3 chars/token
+    estimate: read: briefs                            176,575   12.8%   2.24 chars/token
+    estimate: read: diffs                              54,810    4.0%   2.41 chars/token
+    estimate: attachments                              46,483    3.4%   2.41 chars/token
+    estimate: read: code                               35,235    2.5%   2.15 chars/token
+    estimate: read: AMC procedures                     27,420    2.0%   2.28 chars/token
+    estimate: read: glossary                           26,033    1.9%   2.35 chars/token
+    estimate: read: other                              21,042    1.5%   2.35 chars/token
+    estimate: read: spec                                9,773    0.7%   2.3 chars/token
+    estimate: other commands                              606    0.0%   2.68 chars/token
+    estimate: unresolved                                    3    0.0%
+    turns: work 51 (65% of context), final 24 (35% of context)
+briefs phase 2 / session  (context 62,207,634; drops 0)
+    exact: fixed start                              8,775,508   14.1%
+    exact: own output                              26,141,719   42.0%
+    exact: new input                               27,290,407   43.9%
+    exact: after a drop                                     0    0.0%
+    estimate: subagent reports and notifications      12,643,573   20.3%   3.14 chars/token
+    estimate: subagent launch notices               3,315,143    5.3%   2.75 chars/token
+    estimate: read: AMC procedures                  2,954,074    4.7%   2.52 chars/token
+    estimate: bookkeeping                           2,096,071    3.4%   2.4 chars/token
+    estimate: read: glossary                        1,200,191    1.9%   4.69 chars/token
+    estimate: read: plan                            1,054,314    1.7%   1.96 chars/token
+    estimate: read: other                             845,877    1.4%   2.11 chars/token
+    estimate: other commands                          725,474    1.2%   2.28 chars/token
+    estimate: read: spec                              564,143    0.9%   2.29 chars/token
+    estimate: read: diffs                             462,591    0.7%   2.55 chars/token
+    estimate: read: briefs                            377,114    0.6%   2.45 chars/token
+    estimate: codex                                    41,697    0.1%   2.42 chars/token
+    estimate: attachments                              33,550    0.1%   2.54 chars/token
+    estimate: other text                               12,813    0.0%   2.36 chars/token
+    estimate: read: closeout                            5,781    0.0%   2.1 chars/token
+    estimate: unresolved                              958,001    1.5%
+    turns: work 92 (48% of context), idle 46 (24% of context), bookkeeping only 23 (9% of context), spawn 32 (18% of context), text 2 (0% of context), final 1 (1% of context)
+briefs phase 2 / writer  (context 3,235,747; drops 0)
+    exact: fixed start                              1,175,796   36.3%
+    exact: own output                                 368,391   11.4%
+    exact: new input                                1,691,560   52.3%
+    exact: after a drop                                     0    0.0%
+    estimate: read: plan                              583,047   18.0%   2.31 chars/token
+    estimate: read: AMC procedures                    322,496   10.0%   2.43 chars/token
+    estimate: read: code                              160,521    5.0%   2.18 chars/token
+    estimate: read: spec                              159,185    4.9%   2.34 chars/token
+    estimate: read: glossary                          136,765    4.2%   2.38 chars/token
+    estimate: read: other                             110,386    3.4%   2.25 chars/token
+    estimate: attachments                              94,296    2.9%   2.31 chars/token
+    estimate: read: briefs                             68,611    2.1%   2.29 chars/token
+    estimate: other commands                           35,958    1.1%   2.03 chars/token
+    estimate: read: diffs                              20,176    0.6%   2.39 chars/token
+    estimate: unresolved                                  119    0.0%
+    turns: work 95 (83% of context), final 24 (17% of context)
+build phase 1 / builder  (context 1,947,658; drops 0)
+    exact: fixed start                                913,587   46.9%
+    exact: own output                                 210,394   10.8%
+    exact: new input                                  823,677   42.3%
+    exact: after a drop                                     0    0.0%
+    estimate: read: briefs                            310,660   16.0%   2.18 chars/token
+    estimate: read: code                              257,350   13.2%   2.26 chars/token
+    estimate: attachments                              89,395    4.6%   2.38 chars/token
+    estimate: other commands                           63,180    3.2%   2.31 chars/token
+    estimate: read: spec                               34,937    1.8%   2.56 chars/token
+    estimate: read: plan                               33,400    1.7%   2.32 chars/token
+    estimate: read: glossary                           24,090    1.2%   2.45 chars/token
+    estimate: read: AMC procedures                      5,535    0.3%   2.43 chars/token
+    estimate: read: other                               2,426    0.1%   3.95 chars/token
+    estimate: read: diffs                               1,725    0.1%   1.9 chars/token
+    estimate: other text                                  979    0.1%   2.37 chars/token
+    estimate: unresolved                                    0    0.0%
+    turns: work 85 (78% of context), text 1 (2% of context), final 17 (20% of context)
+build phase 1 / checker  (context 761,198; drops 0)
+    exact: fixed start                                462,071   60.7%
+    exact: own output                                  13,487    1.8%
+    exact: new input                                  285,640   37.5%
+    exact: after a drop                                     0    0.0%
+    estimate: read: briefs                            144,420   19.0%   2.36 chars/token
+    estimate: attachments                              32,217    4.2%   2.44 chars/token
+    estimate: read: code                               24,595    3.2%   2.28 chars/token
+    estimate: read: spec                               23,412    3.1%   2.47 chars/token
+    estimate: other commands                           20,619    2.7%   2.41 chars/token
+    estimate: read: plan                               19,649    2.6%   2.48 chars/token
+    estimate: read: glossary                           10,254    1.3%   2.44 chars/token
+    estimate: read: diffs                              10,139    1.3%   2.25 chars/token
+    estimate: read: other                                 284    0.0%   1.88 chars/token
+    estimate: other text                                   52    0.0%   2.71 chars/token
+    estimate: unresolved                                    0    0.0%
+    turns: work 35 (61% of context), text 1 (3% of context), final 17 (36% of context)
+build phase 2 / builder  (context 1,178,593; drops 0)
+    exact: fixed start                                622,685   52.8%
+    exact: own output                                 115,280    9.8%
+    exact: new input                                  440,628   37.4%
+    exact: after a drop                                     0    0.0%
+    estimate: read: briefs                            147,024   12.5%   2.36 chars/token
+    estimate: read: code                              138,817   11.8%   2.31 chars/token
+    estimate: attachments                              56,823    4.8%   2.37 chars/token
+    estimate: read: AMC procedures                     48,811    4.1%   2.27 chars/token
+    estimate: read: plan                               46,197    3.9%   2.24 chars/token
+    estimate: other commands                            2,522    0.2%   1.86 chars/token
+    estimate: other text                                  416    0.0%   2.3 chars/token
+    estimate: unresolved                                   18    0.0%
+    turns: work 58 (78% of context), final 13 (22% of context)
+build phase 2 / checker  (context 657,981; drops 0)
+    exact: fixed start                                432,572   65.7%
+    exact: own output                                  14,740    2.2%
+    exact: new input                                  210,669   32.0%
+    exact: after a drop                                     0    0.0%
+    estimate: read: diffs                              79,132   12.0%   2.25 chars/token
+    estimate: read: briefs                             73,232   11.1%   2.29 chars/token
+    estimate: attachments                              29,967    4.6%   2.38 chars/token
+    estimate: read: code                               10,868    1.7%   2.15 chars/token
+    estimate: other commands                            6,473    1.0%   2.41 chars/token
+    estimate: read: plan                                5,848    0.9%   2.18 chars/token
+    estimate: read: AMC procedures                      3,821    0.6%   2.42 chars/token
+    estimate: read: glossary                            1,224    0.2%   2.76 chars/token
+    estimate: other text                                  104    0.0%   2.71 chars/token
+    estimate: unresolved                                    0    0.0%
+    turns: work 31 (58% of context), text 2 (4% of context), final 15 (38% of context)
+build phase 2 / writer  (context 122,550; drops 0)
+    exact: fixed start                                 77,396   63.2%
+    exact: own output                                   4,100    3.3%
+    exact: new input                                   41,054   33.5%
+    exact: after a drop                                     0    0.0%
+    estimate: read: plan                               28,171   23.0%   2.31 chars/token
+    estimate: attachments                               5,816    4.7%   2.39 chars/token
+    estimate: read: briefs                              5,572    4.5%   2.29 chars/token
+    estimate: read: other                               1,036    0.8%   2.48 chars/token
+    estimate: read: glossary                              204    0.2%   2.56 chars/token
+    estimate: other commands                              152    0.1%   1.85 chars/token
+    estimate: read: diffs                                 104    0.1%   1.67 chars/token
+    estimate: unresolved                                    0    0.0%
+    turns: work 6 (70% of context), final 2 (30% of context)
+intake / designer  (context 1,346,563; drops 0)
+    exact: fixed start                                880,937   65.4%
+    exact: own output                                  55,824    4.1%
+    exact: new input                                  409,802   30.4%
+    exact: after a drop                                     0    0.0%
+    estimate: bookkeeping                             318,191   23.6%   2.54 chars/token
+    estimate: attachments                              58,669    4.4%   2.64 chars/token
+    estimate: read: other                              26,603    2.0%   2.65 chars/token
+    estimate: other commands                            6,257    0.5%   1.8 chars/token
+    estimate: unresolved                                   82    0.0%
+    turns: work 11 (42% of context), bookkeeping only 13 (42% of context), final 4 (17% of context)
+intake / session  (context 8,728,389; drops 0)
+    exact: fixed start                              3,472,896   39.8%
+    exact: own output                               1,882,178   21.6%
+    exact: new input                                3,373,315   38.6%
+    exact: after a drop                                     0    0.0%
+    estimate: read: other                           1,201,072   13.8%   2.12 chars/token
+    estimate: read: AMC procedures                  1,052,028   12.1%   2.53 chars/token
+    estimate: bookkeeping                             437,053    5.0%   2.49 chars/token
+    estimate: subagent reports and notifications         134,098    1.5%   2.75 chars/token
+    estimate: other commands                          107,222    1.2%   2.16 chars/token
+    estimate: attachments                             102,096    1.2%   2.4 chars/token
+    estimate: subagent launch notices                  32,393    0.4%   2.58 chars/token
+    estimate: other text                                2,730    0.0%   2.18 chars/token
+    estimate: unresolved                              304,622    3.5%
+    turns: work 38 (47% of context), idle 2 (3% of context), bookkeeping only 28 (37% of context), spawn 4 (6% of context), text 3 (4% of context), final 1 (2% of context)
+merge phase 1 / checker  (context 303,209; drops 0)
+    exact: fixed start                                108,392   35.7%
+    exact: own output                                  16,198    5.3%
+    exact: new input                                  178,619   58.9%
+    exact: after a drop                                     0    0.0%
+    estimate: read: other                              57,665   19.0%   2.43 chars/token
+    estimate: read: closeout                           42,624   14.1%   2.29 chars/token
+    estimate: read: glossary                           40,105   13.2%   2.35 chars/token
+    estimate: read: plan                               13,358    4.4%   2.31 chars/token
+    estimate: attachments                               9,308    3.1%   2.33 chars/token
+    estimate: read: briefs                              6,992    2.3%   2.48 chars/token
+    estimate: other commands                            6,071    2.0%   2.37 chars/token
+    estimate: read: AMC procedures                      1,656    0.5%   2.29 chars/token
+    estimate: read: spec                                  840    0.3%   2.4 chars/token
+    estimate: unresolved                                    0    0.0%
+    turns: work 10 (79% of context), final 2 (21% of context)
+merge phase 1 / session  (context 7,116,392; drops 0)
+    exact: fixed start                                850,592   12.0%
+    exact: own output                               2,694,123   37.9%
+    exact: new input                                3,571,677   50.2%
+    exact: after a drop                                     0    0.0%
+    estimate: subagent reports and notifications       1,852,892   26.0%   2.57 chars/token
+    estimate: subagent launch notices                 541,286    7.6%   2.82 chars/token
+    estimate: read: AMC procedures                    397,083    5.6%   - chars/token
+    estimate: bookkeeping                             175,408    2.5%   2.4 chars/token
+    estimate: read: briefs                            122,790    1.7%   2.11 chars/token
+    estimate: read: other                              87,002    1.2%   - chars/token
+    estimate: read: glossary                           67,621    1.0%   - chars/token
+    estimate: other commands                           66,213    0.9%   2.16 chars/token
+    estimate: read: plan                               48,558    0.7%   - chars/token
+    estimate: read: diffs                              43,993    0.6%   - chars/token
+    estimate: attachments                              25,658    0.4%   - chars/token
+    estimate: read: spec                               11,704    0.2%   - chars/token
+    estimate: read: closeout                            3,164    0.0%   2.18 chars/token
+    estimate: other text                                2,259    0.0%   - chars/token
+    estimate: codex                                     1,293    0.0%   - chars/token
+    estimate: unresolved                              124,751    1.8%
+    turns: work 6 (32% of context), idle 4 (21% of context), bookkeeping only 4 (21% of context), spawn 4 (21% of context), final 1 (5% of context)
+merge phase 1 / writer  (context 623,297; drops 0)
+    exact: fixed start                                144,535   23.2%
+    exact: own output                                  22,737    3.6%
+    exact: new input                                  456,025   73.2%
+    exact: after a drop                                     0    0.0%
+    estimate: read: other                             229,379   36.8%   2.25 chars/token
+    estimate: read: plan                              121,929   19.6%   2.4 chars/token
+    estimate: other commands                           53,905    8.6%   2.4 chars/token
+    estimate: read: closeout                           22,199    3.6%   2.52 chars/token
+    estimate: attachments                              12,715    2.0%   2.41 chars/token
+    estimate: read: glossary                            8,477    1.4%   2.31 chars/token
+    estimate: read: briefs                              5,308    0.9%   2.21 chars/token
+    estimate: read: AMC procedures                      2,113    0.3%   2.31 chars/token
+    estimate: unresolved                                    0    0.0%
+    turns: work 13 (83% of context), final 2 (17% of context)
+merge phase 2 / checker  (context 466,220; drops 0)
+    exact: fixed start                                116,554   25.0%
+    exact: own output                                  25,131    5.4%
+    exact: new input                                  324,535   69.6%
+    exact: after a drop                                     0    0.0%
+    estimate: read: other                             231,132   49.6%   2.39 chars/token
+    estimate: read: closeout                           59,627   12.8%   2.22 chars/token
+    estimate: read: diffs                              11,495    2.5%   2.38 chars/token
+    estimate: read: plan                               11,266    2.4%   2.15 chars/token
+    estimate: attachments                              10,402    2.2%   2.37 chars/token
+    estimate: read: briefs                                613    0.1%   2.33 chars/token
+    estimate: unresolved                                    0    0.0%
+    turns: work 11 (85% of context), final 2 (15% of context)
+merge phase 2 / writer  (context 505,967; drops 0)
+    exact: fixed start                                125,135   24.7%
+    exact: own output                                  19,636    3.9%
+    exact: new input                                  361,196   71.4%
+    exact: after a drop                                     0    0.0%
+    estimate: read: other                             155,141   30.7%   2.39 chars/token
+    estimate: read: plan                               97,516   19.3%   2.29 chars/token
+    estimate: other commands                           87,963   17.4%   2.21 chars/token
+    estimate: attachments                              11,277    2.2%   2.33 chars/token
+    estimate: read: closeout                            4,259    0.8%   2.42 chars/token
+    estimate: read: glossary                            2,820    0.6%   2.63 chars/token
+    estimate: read: AMC procedures                      2,195    0.4%   2.23 chars/token
+    estimate: unresolved                                   26    0.0%
+    turns: work 11 (83% of context), final 2 (17% of context)
+plan phase 1 / checker  (context 325,942; drops 0)
+    exact: fixed start                                143,760   44.1%
+    exact: own output                                  13,829    4.2%
+    exact: new input                                  168,353   51.7%
+    exact: after a drop                                     0    0.0%
+    estimate: read: plan                               79,516   24.4%   2.4 chars/token
+    estimate: read: diffs                              31,102    9.5%   2.45 chars/token
+    estimate: read: spec                               28,454    8.7%   2.53 chars/token
+    estimate: read: AMC procedures                     11,873    3.6%   2.35 chars/token
+    estimate: attachments                              10,699    3.3%   2.44 chars/token
+    estimate: read: other                               5,087    1.6%   2.39 chars/token
+    estimate: read: glossary                            1,622    0.5%   2.66 chars/token
+    estimate: unresolved                                    0    0.0%
+    turns: work 12 (71% of context), final 4 (29% of context)
+plan phase 1 / scout  (context 229,399; drops 0)
+    exact: fixed start                                 68,728   30.0%
+    exact: own output                                  12,804    5.6%
+    exact: new input                                  147,867   64.5%
+    exact: after a drop                                     0    0.0%
+    estimate: read: plan                               56,473   24.6%   2.45 chars/token
+    estimate: read: spec                               42,329   18.5%   2.44 chars/token
+    estimate: read: other                              24,676   10.8%   2.79 chars/token
+    estimate: read: AMC procedures                      9,697    4.2%   2.45 chars/token
+    estimate: read: glossary                            8,050    3.5%   3.13 chars/token
+    estimate: attachments                               6,638    2.9%   2.45 chars/token
+    estimate: unresolved                                    3    0.0%
+    turns: work 7 (84% of context), final 1 (16% of context)
+plan phase 1 / session  (context 4,799,823; drops 0)
+    exact: fixed start                              2,057,994   42.9%
+    exact: own output                                 841,200   17.5%
+    exact: new input                                1,900,629   39.6%
+    exact: after a drop                                     0    0.0%
+    estimate: read: AMC procedures                    617,274   12.9%   - chars/token
+    estimate: subagent reports and notifications         460,819    9.6%   2.62 chars/token
+    estimate: read: glossary                          295,436    6.2%   2.32 chars/token
+    estimate: bookkeeping                             166,258    3.5%   2.35 chars/token
+    estimate: subagent launch notices                  89,969    1.9%   2.87 chars/token
+    estimate: other commands                           31,169    0.6%   2.38 chars/token
+    estimate: read: plan                               10,387    0.2%   2.48 chars/token
+    estimate: codex                                     5,880    0.1%   2.57 chars/token
+    estimate: attachments                               3,575    0.1%   2.98 chars/token
+    estimate: read: diffs                               2,132    0.0%   2.29 chars/token
+    estimate: read: other                               1,956    0.0%   1.5 chars/token
+    estimate: other text                                1,703    0.0%   2.69 chars/token
+    estimate: unresolved                              214,073    4.5%
+    turns: work 14 (32% of context), idle 9 (19% of context), bookkeeping only 13 (29% of context), spawn 8 (16% of context), text 1 (2% of context), final 1 (3% of context)
+plan phase 1 / writer  (context 1,223,690; drops 0)
+    exact: fixed start                                346,689   28.3%
+    exact: own output                                 324,120   26.5%
+    exact: new input                                  552,881   45.2%
+    exact: after a drop                                     0    0.0%
+    estimate: read: plan                              235,273   19.2%   2.42 chars/token
+    estimate: read: spec                               88,491    7.2%   2.61 chars/token
+    estimate: read: glossary                           75,545    6.2%   2.65 chars/token
+    estimate: other commands                           73,080    6.0%   1.79 chars/token
+    estimate: read: other                              38,245    3.1%   2.06 chars/token
+    estimate: attachments                              29,324    2.4%   2.45 chars/token
+    estimate: read: AMC procedures                     11,262    0.9%   2.45 chars/token
+    estimate: read: diffs                               1,552    0.1%   2.23 chars/token
+    estimate: unresolved                                  110    0.0%
+    turns: work 31 (87% of context), final 3 (13% of context)
+plan phase 2 / checker  (context 415,559; drops 0)
+    exact: fixed start                                194,688   46.8%
+    exact: own output                                  17,778    4.3%
+    exact: new input                                  203,093   48.9%
+    exact: after a drop                                     0    0.0%
+    estimate: read: plan                               71,375   17.2%   2.39 chars/token
+    estimate: read: diffs                              59,950   14.4%   2.44 chars/token
+    estimate: read: code                               26,423    6.4%   2.35 chars/token
+    estimate: attachments                              13,995    3.4%   2.49 chars/token
+    estimate: other commands                           11,436    2.8%   2.43 chars/token
+    estimate: read: other                               7,871    1.9%   2.59 chars/token
+    estimate: read: AMC procedures                      6,582    1.6%   2.45 chars/token
+    estimate: read: spec                                4,482    1.1%   2.36 chars/token
+    estimate: read: glossary                              979    0.2%   2.24 chars/token
+    estimate: unresolved                                    0    0.0%
+    turns: work 16 (68% of context), final 6 (32% of context)
+plan phase 2 / scout  (context 158,323; drops 0)
+    exact: fixed start                                 49,764   31.4%
+    exact: own output                                  11,727    7.4%
+    exact: new input                                   96,832   61.2%
+    exact: after a drop                                     0    0.0%
+    estimate: read: plan                               30,475   19.2%   2.43 chars/token
+    estimate: read: spec                               30,428   19.2%   2.43 chars/token
+    estimate: read: code                               15,427    9.7%   2.24 chars/token
+    estimate: read: glossary                            8,595    5.4%   2.43 chars/token
+    estimate: read: AMC procedures                      6,977    4.4%   2.43 chars/token
+    estimate: attachments                               4,776    3.0%   2.43 chars/token
+    estimate: other commands                              155    0.1%   2.24 chars/token
+    estimate: unresolved                                    0    0.0%
+    turns: work 5 (79% of context), final 1 (21% of context)
+plan phase 2 / session  (context 6,578,410; drops 0)
+    exact: fixed start                              2,552,460   38.8%
+    exact: own output                               1,174,104   17.8%
+    exact: new input                                2,851,846   43.4%
+    exact: after a drop                                     0    0.0%
+    estimate: read: AMC procedures                    916,572   13.9%   2.68 chars/token
+    estimate: subagent reports and notifications         656,931   10.0%   2.56 chars/token
+    estimate: bookkeeping                             369,907    5.6%   2.39 chars/token
+    estimate: read: glossary                          251,376    3.8%   2.13 chars/token
+    estimate: subagent launch notices                 150,107    2.3%   2.78 chars/token
+    estimate: read: plan                              143,428    2.2%   2.33 chars/token
+    estimate: other commands                           44,391    0.7%   2.31 chars/token
+    estimate: read: other                              19,169    0.3%   2.65 chars/token
+    estimate: read: spec                               15,333    0.2%   - chars/token
+    estimate: codex                                     7,272    0.1%   2.56 chars/token
+    estimate: read: diffs                               5,122    0.1%   2.28 chars/token
+    estimate: attachments                               4,244    0.1%   2.1 chars/token
+    estimate: other text                                2,166    0.0%   2.67 chars/token
+    estimate: unresolved                              265,829    4.0%
+    turns: work 20 (36% of context), idle 12 (21% of context), bookkeeping only 14 (25% of context), spawn 9 (15% of context), text 1 (1% of context), final 1 (2% of context)
+plan phase 2 / writer  (context 2,230,913; drops 0)
+    exact: fixed start                                427,671   19.2%
+    exact: own output                                 537,604   24.1%
+    exact: new input                                1,265,638   56.7%
+    exact: after a drop                                     0    0.0%
+    estimate: read: code                              407,438   18.3%   2.18 chars/token
+    estimate: read: plan                              180,958    8.1%   2.29 chars/token
+    estimate: read: glossary                          180,750    8.1%   2.48 chars/token
+    estimate: read: spec                              163,580    7.3%   2.53 chars/token
+    estimate: read: AMC procedures                    119,815    5.4%   2.32 chars/token
+    estimate: read: closeout                           98,039    4.4%   2.5 chars/token
+    estimate: read: other                              64,430    2.9%   2.37 chars/token
+    estimate: attachments                              42,416    1.9%   2.46 chars/token
+    estimate: other commands                            8,213    0.4%   2.07 chars/token
+    estimate: unresolved                                    0    0.0%
+    turns: work 40 (90% of context), final 4 (10% of context)
+session / session  (context 35,372,999; drops 0)
+    exact: fixed start                              8,241,723   23.3%
+    exact: own output                              10,921,470   30.9%
+    exact: new input                               16,209,806   45.8%
+    exact: after a drop                                     0    0.0%
+    estimate: subagent reports and notifications       7,125,434   20.1%   3.17 chars/token
+    estimate: read: AMC procedures                  2,792,761    7.9%   2.59 chars/token
+    estimate: subagent launch notices               2,162,922    6.1%   2.66 chars/token
+    estimate: bookkeeping                             835,541    2.4%   2.21 chars/token
+    estimate: read: glossary                          592,546    1.7%   2.78 chars/token
+    estimate: read: other                             414,131    1.2%   2.13 chars/token
+    estimate: read: plan                              368,363    1.0%   2.36 chars/token
+    estimate: other commands                          347,528    1.0%   2.07 chars/token
+    estimate: read: diffs                             300,067    0.8%   2.57 chars/token
+    estimate: read: briefs                            296,957    0.8%   2.27 chars/token
+    estimate: attachments                             118,772    0.3%   2.37 chars/token
+    estimate: read: spec                               88,715    0.3%   2.46 chars/token
+    estimate: other text                               17,178    0.0%   2.58 chars/token
+    estimate: codex                                     4,695    0.0%   2.66 chars/token
+    estimate: unresolved                              744,196    2.1%
+    turns: work 98 (45% of context), idle 27 (18% of context), bookkeeping only 31 (18% of context), spawn 24 (17% of context), text 3 (1% of context), final 1 (1% of context)
+spec / checker  (context 259,537; drops 0)
+    exact: fixed start                                153,987   59.3%
+    exact: own output                                   4,981    1.9%
+    exact: new input                                  100,569   38.7%
+    exact: after a drop                                     0    0.0%
+    estimate: read: spec                               35,705   13.8%   2.48 chars/token
+    estimate: read: AMC procedures                     17,794    6.9%   2.66 chars/token
+    estimate: read: diffs                              14,643    5.6%   2.59 chars/token
+    estimate: read: other                              14,173    5.5%   2.56 chars/token
+    estimate: read: glossary                            9,219    3.6%   2.66 chars/token
+    estimate: attachments                               9,035    3.5%   2.63 chars/token
+    estimate: unresolved                                    0    0.0%
+    turns: work 11 (57% of context), final 6 (43% of context)
+spec / scout  (context 113,255; drops 0)
+    exact: fixed start                                 49,842   44.0%
+    exact: own output                                   8,799    7.8%
+    exact: new input                                   54,614   48.2%
+    exact: after a drop                                     0    0.0%
+    estimate: read: spec                               25,864   22.8%   2.49 chars/token
+    estimate: read: glossary                           13,816   12.2%   2.39 chars/token
+    estimate: read: AMC procedures                      6,810    6.0%   2.49 chars/token
+    estimate: attachments                               4,761    4.2%   2.45 chars/token
+    estimate: read: other                               3,256    2.9%   2.23 chars/token
+    estimate: other commands                              108    0.1%   2.7 chars/token
+    estimate: unresolved                                    0    0.0%
+    turns: work 5 (78% of context), final 1 (22% of context)
+spec / session  (context 8,482,446; drops 0)
+    exact: fixed start                              3,229,128   38.1%
+    exact: own output                               2,103,733   24.8%
+    exact: new input                                3,149,585   37.1%
+    exact: after a drop                                     0    0.0%
+    estimate: read: AMC procedures                    966,168   11.4%   2.62 chars/token
+    estimate: subagent reports and notifications         923,497   10.9%   2.71 chars/token
+    estimate: read: glossary                          284,707    3.4%   2.61 chars/token
+    estimate: bookkeeping                             259,708    3.1%   2.38 chars/token
+    estimate: subagent launch notices                 173,779    2.0%   2.78 chars/token
+    estimate: read: other                             123,123    1.5%   2.42 chars/token
+    estimate: other commands                           65,976    0.8%   2.27 chars/token
+    estimate: attachments                              16,551    0.2%   1.87 chars/token
+    estimate: read: spec                               13,124    0.2%   2.8 chars/token
+    estimate: codex                                    10,130    0.1%   2.59 chars/token
+    estimate: read: diffs                               9,768    0.1%   2.27 chars/token
+    estimate: other text                                3,483    0.0%   2.87 chars/token
+    estimate: unresolved                              299,569    3.5%
+    turns: work 24 (33% of context), idle 13 (19% of context), bookkeeping only 20 (27% of context), spawn 12 (16% of context), text 2 (2% of context), final 1 (2% of context)
+spec / writer  (context 582,572; drops 0)
+    exact: fixed start                                270,417   46.4%
+    exact: own output                                  72,701   12.5%
+    exact: new input                                  239,454   41.1%
+    exact: after a drop                                     0    0.0%
+    estimate: read: spec                               88,681   15.2%   2.53 chars/token
+    estimate: read: other                              79,210   13.6%   2.36 chars/token
+    estimate: read: glossary                           45,892    7.9%   2.61 chars/token
+    estimate: attachments                              20,237    3.5%   2.53 chars/token
+    estimate: read: AMC procedures                      3,259    0.6%   2.53 chars/token
+    estimate: other commands                            2,153    0.4%   1.97 chars/token
+    estimate: unresolved                                   22    0.0%
+    turns: work 22 (76% of context), final 5 (24% of context)
+
+total / builder  (context 3,126,251; drops 0)
+    exact: fixed start                              1,536,272   49.1%
+    exact: own output                                 325,674   10.4%
+    exact: new input                                1,264,305   40.4%
+    exact: after a drop                                     0    0.0%
+    estimate: read: briefs                            457,685   14.6%   2.25 chars/token
+    estimate: read: code                              396,167   12.7%   2.28 chars/token
+    estimate: attachments                             146,218    4.7%   2.37 chars/token
+    estimate: read: plan                               79,597    2.5%   2.28 chars/token
+    estimate: other commands                           65,702    2.1%   2.27 chars/token
+    estimate: read: AMC procedures                     54,346    1.7%   2.29 chars/token
+    estimate: read: spec                               34,937    1.1%   2.56 chars/token
+    estimate: read: glossary                           24,090    0.8%   2.45 chars/token
+    estimate: read: other                               2,426    0.1%   3.95 chars/token
+    estimate: read: diffs                               1,725    0.1%   1.9 chars/token
+    estimate: other text                                1,395    0.0%   2.34 chars/token
+    estimate: unresolved                                   18    0.0%
+    turns: work 143 (78% of context), text 1 (1% of context), final 30 (20% of context)
+total / checker  (context 5,430,073; drops 0)
+    exact: fixed start                              2,704,970   49.8%
+    exact: own output                                 159,269    2.9%
+    exact: new input                                2,565,834   47.3%
+    exact: after a drop                                     0    0.0%
+    estimate: read: plan                              628,078   11.6%   2.37 chars/token
+    estimate: read: briefs                            480,601    8.9%   2.33 chars/token
+    estimate: read: other                             353,650    6.5%   2.41 chars/token
+    estimate: read: diffs                             264,341    4.9%   2.38 chars/token
+    estimate: read: spec                              199,572    3.7%   2.44 chars/token
+    estimate: attachments                             189,336    3.5%   2.44 chars/token
+    estimate: read: glossary                          126,392    2.3%   2.45 chars/token
+    estimate: read: closeout                          102,251    1.9%   2.26 chars/token
+    estimate: read: code                               97,121    1.8%   2.22 chars/token
+    estimate: read: AMC procedures                     75,864    1.4%   2.42 chars/token
+    estimate: other commands                           48,468    0.9%   2.42 chars/token
+    estimate: other text                                  156    0.0%   2.71 chars/token
+    estimate: unresolved                                    3    0.0%
+    turns: work 209 (65% of context), text 3 (1% of context), final 92 (34% of context)
+total / designer  (context 1,346,563; drops 0)
+    exact: fixed start                                880,937   65.4%
+    exact: own output                                  55,824    4.1%
+    exact: new input                                  409,802   30.4%
+    exact: after a drop                                     0    0.0%
+    estimate: bookkeeping                             318,191   23.6%   2.54 chars/token
+    estimate: attachments                              58,669    4.4%   2.64 chars/token
+    estimate: read: other                              26,603    2.0%   2.65 chars/token
+    estimate: other commands                            6,257    0.5%   1.8 chars/token
+    estimate: unresolved                                   82    0.0%
+    turns: work 11 (42% of context), bookkeeping only 13 (42% of context), final 4 (17% of context)
+total / scout  (context 500,977; drops 0)
+    exact: fixed start                                168,334   33.6%
+    exact: own output                                  33,330    6.7%
+    exact: new input                                  299,313   59.7%
+    exact: after a drop                                     0    0.0%
+    estimate: read: spec                               98,621   19.7%   2.45 chars/token
+    estimate: read: plan                               86,948   17.4%   2.44 chars/token
+    estimate: read: glossary                           30,461    6.1%   2.57 chars/token
+    estimate: read: other                              27,932    5.6%   2.68 chars/token
+    estimate: read: AMC procedures                     23,483    4.7%   2.45 chars/token
+    estimate: attachments                              16,175    3.2%   2.44 chars/token
+    estimate: read: code                               15,427    3.1%   2.24 chars/token
+    estimate: other commands                              263    0.1%   2.41 chars/token
+    estimate: unresolved                                    3    0.0%
+    turns: work 17 (81% of context), final 3 (19% of context)
+total / session  (context 133,286,093; drops 0)
+    exact: fixed start                             29,180,301   21.9%
+    exact: own output                              45,758,527   34.3%
+    exact: new input                               58,347,265   43.8%
+    exact: after a drop                                     0    0.0%
+    estimate: subagent reports and notifications      23,797,245   17.9%   3.03 chars/token
+    estimate: read: AMC procedures                  9,695,959    7.3%   2.58 chars/token
+    estimate: subagent launch notices               6,465,599    4.9%   2.73 chars/token
+    estimate: bookkeeping                           4,339,947    3.3%   2.32 chars/token
+    estimate: read: other                           2,692,331    2.0%   2.17 chars/token
+    estimate: read: glossary                        2,691,877    2.0%   2.73 chars/token
+    estimate: read: plan                            1,625,050    1.2%   2.33 chars/token
+    estimate: other commands                        1,387,973    1.0%   2.19 chars/token
+    estimate: read: diffs                             823,674    0.6%   2.54 chars/token
+    estimate: read: briefs                            796,861    0.6%   2.35 chars/token
+    estimate: read: spec                              693,019    0.5%   2.45 chars/token
+    estimate: attachments                             304,446    0.2%   2.37 chars/token
+    estimate: codex                                    70,967    0.1%   2.54 chars/token
+    estimate: other text                               42,333    0.0%   2.48 chars/token
+    estimate: read: closeout                            8,944    0.0%   2.13 chars/token
+    estimate: unresolved                            2,911,040    2.2%
+    turns: work 292 (44% of context), idle 113 (20% of context), bookkeeping only 133 (17% of context), spawn 93 (17% of context), text 12 (1% of context), final 7 (1% of context)
+total / writer  (context 9,977,702; drops 0)
+    exact: fixed start                              3,235,052   32.4%
+    exact: own output                               1,411,781   14.1%
+    exact: new input                                5,330,869   53.4%
+    exact: after a drop                                     0    0.0%
+    estimate: read: plan                            1,544,296   15.5%   2.38 chars/token
+    estimate: read: other                             692,074    6.9%   2.3 chars/token
+    estimate: read: spec                              685,122    6.9%   2.48 chars/token
+    estimate: read: code                              567,958    5.7%   2.18 chars/token
+    estimate: read: glossary                          562,538    5.6%   2.5 chars/token
+    estimate: read: AMC procedures                    472,291    4.7%   2.4 chars/token
+    estimate: attachments                             266,459    2.7%   2.39 chars/token
+    estimate: other commands                          264,558    2.7%   2.11 chars/token
+    estimate: read: briefs                            128,891    1.3%   2.32 chars/token
+    estimate: read: closeout                          124,496    1.2%   2.5 chars/token
+    estimate: read: diffs                              21,886    0.2%   2.27 chars/token
+    estimate: unresolved                                  299    0.0%
+    turns: work 271 (82% of context), final 61 (18% of context)
+TOTAL  (context 153,667,659; drops 0)
+    exact: fixed start                             37,705,866   24.5%
+    exact: own output                              47,744,405   31.1%
+    exact: new input                               68,217,388   44.4%
+    exact: after a drop                                     0    0.0%
+    estimate: subagent reports and notifications      23,797,245   15.5%   3.03 chars/token
+    estimate: read: AMC procedures                 10,321,943    6.7%   2.49 chars/token
+    estimate: subagent launch notices               6,465,599    4.2%   2.73 chars/token
+    estimate: bookkeeping                           4,658,138    3.0%   2.44 chars/token
+    estimate: read: plan                            3,963,970    2.6%   2.37 chars/token
+    estimate: read: other                           3,795,015    2.5%   2.34 chars/token
+    estimate: read: glossary                        3,435,358    2.2%   2.52 chars/token
+    estimate: read: briefs                          1,864,039    1.2%   2.31 chars/token
+    estimate: other commands                        1,773,222    1.2%   2.22 chars/token
+    estimate: read: spec                            1,711,271    1.1%   2.46 chars/token
+    estimate: read: diffs                           1,111,626    0.7%   2.39 chars/token
+    estimate: read: code                            1,076,674    0.7%   2.23 chars/token
+    estimate: attachments                             981,302    0.6%   2.42 chars/token
+    estimate: read: closeout                          235,691    0.2%   2.37 chars/token
+    estimate: codex                                    70,967    0.0%   2.54 chars/token
+    estimate: other text                               43,884    0.0%   2.41 chars/token
+    estimate: unresolved                            2,911,445    1.9%
+    turns: work 943 (48% of context), idle 113 (18% of context), bookkeeping only 146 (15% of context), spawn 93 (14% of context), text 16 (1% of context), final 197 (4% of context)
+
+unresolved: 2,911,445 tokens (1.9% of context)
+sanity: characters per token of recorded new input: 2.43 (format check: stays between 1.5 and 4.5, unresolved under 5%)

@@ -1,0 +1,837 @@
+{
+  "subjects": {
+    "RC-integration/codex": {
+      "candidate": "17ccc3aab2843079b5e21b30562746b77a804284",
+      "wire_bytes": 587781,
+      "reserve": 12000,
+      "total": 599781,
+      "headroom": 219,
+      "owned_diff_bytes": 56202,
+      "owned_diff_sha256": "1f0a8f81916b9c9f845d6933060e8d6444faa0a1a81c794ce5a8a581076a3470",
+      "complete_git_diff_verified": true,
+      "aliases_reconstructed_from_actually_supplied_ranges": true,
+      "alias_segments": 109,
+      "alias_lines": 657,
+      "changed_lines_covered": 451,
+      "complete_definitions": 305,
+      "module_imports_state_verified": true,
+      "input_hashes_verified": 34,
+      "source_ranges": {
+        "common/scripts/amc_check.py": [
+          [
+            1,
+            288
+          ],
+          [
+            346,
+            350
+          ],
+          [
+            411,
+            413
+          ],
+          [
+            516,
+            518
+          ],
+          [
+            559,
+            1034
+          ],
+          [
+            1089,
+            1179
+          ],
+          [
+            1209,
+            1219
+          ],
+          [
+            1300,
+            1307
+          ],
+          [
+            1388,
+            1396
+          ],
+          [
+            1500,
+            1557
+          ],
+          [
+            1855,
+            1856
+          ],
+          [
+            1916,
+            1916
+          ],
+          [
+            1953,
+            1953
+          ],
+          [
+            2134,
+            2135
+          ]
+        ],
+        "common/scripts/amc_context.py": [
+          [
+            1,
+            168
+          ]
+        ],
+        "common/scripts/amc_readiness.py": [
+          [
+            1,
+            44
+          ],
+          [
+            213,
+            284
+          ]
+        ],
+        "common/scripts/amc_review_policy.py": [
+          [
+            1,
+            40
+          ]
+        ],
+        "codex/scripts/amc_review.py": [
+          [
+            1,
+            755
+          ],
+          [
+            769,
+            882
+          ],
+          [
+            927,
+            931
+          ]
+        ],
+        "codex/scripts/amc_review_session.py": [
+          [
+            1,
+            23
+          ],
+          [
+            45,
+            549
+          ]
+        ],
+        "codex/scripts/amc_host.py": [
+          [
+            1,
+            167
+          ]
+        ],
+        "codex/scripts/amc_state.py": [
+          [
+            1,
+            262
+          ]
+        ],
+        "codex/scripts/amc_usage.py": [
+          [
+            1,
+            37
+          ],
+          [
+            58,
+            79
+          ],
+          [
+            88,
+            104
+          ],
+          [
+            182,
+            314
+          ],
+          [
+            329,
+            333
+          ],
+          [
+            394,
+            395
+          ]
+        ],
+        "codex/scripts/amc_review_budget.py": [
+          [
+            1,
+            103
+          ],
+          [
+            121,
+            159
+          ]
+        ],
+        "codex/scripts/amc_review_codex.py": [
+          [
+            1,
+            99
+          ],
+          [
+            120,
+            249
+          ],
+          [
+            285,
+            294
+          ]
+        ],
+        "codex/scripts/amc_preflight.py": [
+          [
+            1,
+            51
+          ],
+          [
+            145,
+            146
+          ]
+        ],
+        "codex/scripts/amc_evidence.py": [
+          [
+            1,
+            64
+          ],
+          [
+            84,
+            90
+          ],
+          [
+            100,
+            142
+          ],
+          [
+            155,
+            156
+          ]
+        ],
+        "codex/scripts/amc_core.py": [
+          [
+            1,
+            23
+          ]
+        ],
+        "codex/scripts/amc_paths.py": [
+          [
+            1,
+            15
+          ]
+        ],
+        "codex/scripts/amc_package.py": [
+          [
+            1,
+            75
+          ]
+        ],
+        "claude/scripts/amc_codex_review.py": [
+          [
+            1,
+            86
+          ],
+          [
+            92,
+            111
+          ],
+          [
+            122,
+            154
+          ],
+          [
+            166,
+            191
+          ],
+          [
+            196,
+            197
+          ],
+          [
+            222,
+            224
+          ],
+          [
+            297,
+            307
+          ],
+          [
+            350,
+            369
+          ],
+          [
+            374,
+            412
+          ],
+          [
+            429,
+            484
+          ],
+          [
+            489,
+            554
+          ],
+          [
+            570,
+            682
+          ],
+          [
+            901,
+            902
+          ],
+          [
+            911,
+            940
+          ],
+          [
+            945,
+            1026
+          ],
+          [
+            1091,
+            1259
+          ],
+          [
+            1264,
+            1267
+          ],
+          [
+            1291,
+            1319
+          ]
+        ],
+        "claude/scripts/amc_codex_rpc.py": [
+          [
+            1,
+            26
+          ]
+        ],
+        "claude/scripts/amc_host.py": [
+          [
+            1,
+            47
+          ],
+          [
+            52,
+            123
+          ],
+          [
+            130,
+            462
+          ],
+          [
+            637,
+            778
+          ]
+        ],
+        "codex/tests/test_review_sessions.py": [
+          [
+            1,
+            52
+          ],
+          [
+            117,
+            534
+          ]
+        ],
+        "codex/tests/test_shared_runtime.py": [
+          [
+            1,
+            15
+          ],
+          [
+            121,
+            161
+          ],
+          [
+            220,
+            220
+          ]
+        ],
+        "codex/tests/test_runtime.py": [
+          [
+            1,
+            51
+          ],
+          [
+            408,
+            408
+          ]
+        ],
+        "claude/tests/test_codex_review.py": [
+          [
+            1,
+            263
+          ],
+          [
+            683,
+            961
+          ],
+          [
+            1216,
+            1316
+          ],
+          [
+            1401,
+            1402
+          ]
+        ],
+        "common/tests/test_common_layer.py": [
+          [
+            1,
+            30
+          ],
+          [
+            82,
+            118
+          ]
+        ]
+      }
+    },
+    "RC-integration/claude": {
+      "candidate": "17ccc3aab2843079b5e21b30562746b77a804284",
+      "wire_bytes": 587294,
+      "reserve": 12000,
+      "total": 599294,
+      "headroom": 706,
+      "owned_diff_bytes": 63405,
+      "owned_diff_sha256": "ed6d8f8216e92ecb5f61b54f425512d5acfadad326ba0994e9e800677619fa41",
+      "complete_git_diff_verified": true,
+      "aliases_reconstructed_from_actually_supplied_ranges": true,
+      "alias_segments": 89,
+      "alias_lines": 827,
+      "changed_lines_covered": 678,
+      "complete_definitions": 338,
+      "module_imports_state_verified": true,
+      "input_hashes_verified": 34,
+      "source_ranges": {
+        "common/scripts/amc_check.py": [
+          [
+            1,
+            288
+          ],
+          [
+            346,
+            350
+          ],
+          [
+            411,
+            413
+          ],
+          [
+            516,
+            518
+          ],
+          [
+            559,
+            1034
+          ],
+          [
+            1089,
+            1179
+          ],
+          [
+            1209,
+            1219
+          ],
+          [
+            1300,
+            1307
+          ],
+          [
+            1388,
+            1396
+          ],
+          [
+            1500,
+            1557
+          ],
+          [
+            1855,
+            1856
+          ],
+          [
+            1916,
+            1916
+          ],
+          [
+            1953,
+            1953
+          ],
+          [
+            2134,
+            2135
+          ]
+        ],
+        "common/scripts/amc_context.py": [
+          [
+            1,
+            168
+          ]
+        ],
+        "common/scripts/amc_readiness.py": [
+          [
+            1,
+            44
+          ],
+          [
+            213,
+            284
+          ]
+        ],
+        "common/scripts/amc_review_policy.py": [
+          [
+            1,
+            40
+          ]
+        ],
+        "codex/scripts/amc_review.py": [
+          [
+            1,
+            882
+          ],
+          [
+            927,
+            931
+          ]
+        ],
+        "codex/scripts/amc_review_session.py": [
+          [
+            1,
+            23
+          ],
+          [
+            45,
+            68
+          ],
+          [
+            182,
+            549
+          ]
+        ],
+        "codex/scripts/amc_host.py": [
+          [
+            1,
+            167
+          ]
+        ],
+        "codex/scripts/amc_state.py": [
+          [
+            1,
+            262
+          ]
+        ],
+        "codex/scripts/amc_usage.py": [
+          [
+            1,
+            37
+          ],
+          [
+            58,
+            79
+          ],
+          [
+            88,
+            104
+          ],
+          [
+            182,
+            314
+          ],
+          [
+            329,
+            333
+          ],
+          [
+            394,
+            395
+          ]
+        ],
+        "codex/scripts/amc_review_budget.py": [
+          [
+            1,
+            103
+          ],
+          [
+            121,
+            159
+          ]
+        ],
+        "codex/scripts/amc_evidence.py": [
+          [
+            1,
+            64
+          ],
+          [
+            84,
+            90
+          ],
+          [
+            100,
+            142
+          ],
+          [
+            155,
+            156
+          ]
+        ],
+        "codex/scripts/amc_core.py": [
+          [
+            1,
+            23
+          ]
+        ],
+        "codex/scripts/amc_paths.py": [
+          [
+            1,
+            15
+          ]
+        ],
+        "claude/scripts/amc_codex_review.py": [
+          [
+            1,
+            191
+          ],
+          [
+            196,
+            292
+          ],
+          [
+            297,
+            369
+          ],
+          [
+            374,
+            424
+          ],
+          [
+            429,
+            484
+          ],
+          [
+            489,
+            554
+          ],
+          [
+            570,
+            682
+          ],
+          [
+            901,
+            940
+          ],
+          [
+            945,
+            1026
+          ],
+          [
+            1031,
+            1037
+          ],
+          [
+            1052,
+            1086
+          ],
+          [
+            1091,
+            1259
+          ],
+          [
+            1264,
+            1267
+          ],
+          [
+            1291,
+            1319
+          ]
+        ],
+        "claude/scripts/amc_codex_rpc.py": [
+          [
+            1,
+            26
+          ]
+        ],
+        "claude/scripts/amc_host.py": [
+          [
+            1,
+            47
+          ],
+          [
+            52,
+            123
+          ],
+          [
+            130,
+            632
+          ],
+          [
+            635,
+            635
+          ],
+          [
+            636,
+            636
+          ],
+          [
+            637,
+            778
+          ]
+        ],
+        "codex/tests/test_review_sessions.py": [
+          [
+            1,
+            52
+          ],
+          [
+            117,
+            169
+          ],
+          [
+            421,
+            441
+          ],
+          [
+            534,
+            534
+          ]
+        ],
+        "codex/tests/test_runtime.py": [
+          [
+            1,
+            51
+          ],
+          [
+            408,
+            408
+          ]
+        ],
+        "claude/tests/test_codex_review.py": [
+          [
+            1,
+            263
+          ],
+          [
+            683,
+            1316
+          ],
+          [
+            1401,
+            1402
+          ]
+        ],
+        "claude/tests/test_host_layer.py": [
+          [
+            1,
+            20
+          ],
+          [
+            27,
+            29
+          ],
+          [
+            94,
+            147
+          ],
+          [
+            148,
+            148
+          ],
+          [
+            149,
+            149
+          ],
+          [
+            189,
+            240
+          ],
+          [
+            274,
+            275
+          ]
+        ],
+        "claude/tests/test_usage.py": [
+          [
+            1,
+            45
+          ],
+          [
+            54,
+            67
+          ],
+          [
+            81,
+            103
+          ],
+          [
+            378,
+            521
+          ]
+        ],
+        "common/tests/test_common_layer.py": [
+          [
+            1,
+            30
+          ],
+          [
+            82,
+            118
+          ]
+        ]
+      }
+    }
+  },
+  "archives_verified": 7,
+  "source_archives_verified": 26,
+  "settled_dependency_internal_proof": {
+    "common/scripts/amc_check.py": {
+      "settled_source": "9ff7fe2a50043d8be078f63ab3652463de98768c",
+      "verified_unchanged_bodies": [
+        {
+          "name": "_split_declarations",
+          "sha256": "a3abdb560a3df5d76f2c6b1e4c37ffaabbdadce273aa216b9947c284d00197a8"
+        },
+        {
+          "name": "_split_requirements",
+          "sha256": "f44c0d7808b134d7bc359ca3f862ef0b5e93b682906e175a60d911726cc06bee"
+        },
+        {
+          "name": "_split_settlements",
+          "sha256": "7741685599f5dc1cc1bc07eb4ed90e4a6a32f66177eeebdee8a74d8b5c4b1a6d"
+        }
+      ]
+    },
+    "common/scripts/amc_readiness.py": {
+      "settled_source": "9ff7fe2a50043d8be078f63ab3652463de98768c",
+      "verified_unchanged_bodies": [
+        {
+          "name": "_review",
+          "sha256": "c211407f9311da13e6454d3a91701e7f568b7bd9c5156bbf45e43a13d3eb0959"
+        },
+        {
+          "name": "_checked_resolution",
+          "sha256": "09fe0590605cfeaa87f3840b2db558d5f08655d1653ba5b7268cf8a78f2f3d9c"
+        },
+        {
+          "name": "_retired",
+          "sha256": "eb2fc7528b04f2ee5df1def43a7d1e241c10fa213588603e5eb3cefe315844a5"
+        },
+        {
+          "name": "_listed",
+          "sha256": "67fbac81cb39eefecd82f891c1afcac3bb4a57b2d6af766d25dd39c56003f842"
+        },
+        {
+          "name": "triage",
+          "sha256": "27550411997a2a2d59633f64e16cea05c613f71457e59a729b3eb3f9a20690ba"
+        },
+        {
+          "name": "known_issue",
+          "sha256": "c72da05f7472f203565186d15bd960d30ff7ae26852454a06673667946a4ddb0"
+        }
+      ]
+    }
+  },
+  "scope": "Deterministic read-only source, diff, range, AST and byte/hash checks only; no tests, native/model calls, qualification, source edits or git mutations."
+}

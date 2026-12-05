@@ -1,0 +1,89 @@
+SELECTION claude/scripts/amc_host.py at 89c6d3cf3dd9d05d176a9b05e045ee6ae1cec022; blob sha256 05097fd23d8ce772da5887878217c03a1e3ec22d3fdc2698777c14d6182d3045; rules: selection.json. Verbatim complete definitions; original line numbers.
+QUOTED LINES 28-28 (json: read by read_windows)
+import json
+QUOTED LINES 29-29 (os: read by _usage_paths)
+import os
+QUOTED LINES 33-33 (Path: read by _usage_paths)
+from pathlib import Path
+QUOTED LINES 36-36 (CheckError: read by _epoch)
+CheckError = core.CheckError  # noqa: F821
+QUOTED LINES 38-38 (_is_num: read by read_windows)
+_is_num = core._is_num  # noqa: F821
+QUOTED LINES 51-51 (SNAPSHOT_MAX_AGE: read by read_windows)
+SNAPSHOT_MAX_AGE = 600  # seconds: a status-line snapshot older than this is not trusted
+QUOTED LINES 56-64 (_usage_paths: declared)
+def _usage_paths(args=None):
+    """Where usage data lives. Tests point these at temp dirs (options, or AMC_* variables)."""
+    def pick(name, env, default):
+        value = getattr(args, name, None) if args is not None else None
+        return Path(value or os.environ.get(env) or default).expanduser()
+    return {"claude_projects": pick("claude_projects", "AMC_CLAUDE_PROJECTS", "~/.claude/projects"),
+            "codex_sessions": pick("codex_sessions", "AMC_CODEX_SESSIONS", "~/.codex/sessions"),
+            "claude_usage": pick("claude_usage", "AMC_CLAUDE_USAGE", "~/.claude/amc-usage.json"),
+            "reviewer_cwd": pick("reviewer_cwd", "AMC_CLAUDE_REVIEWER_CWD", "~/.local/share/amc/claude-edition-reviewer-cwd")}
+QUOTED LINES 76-90 (_epoch: direct reference of read_windows)
+def _epoch(value):
+    """Epoch seconds from epoch seconds or an ISO string; None when unreadable."""
+    if isinstance(value, bool):
+        return None
+    if isinstance(value, (int, float)):
+        return float(value)
+    if isinstance(value, str):
+        try:
+            return float(value)
+        except ValueError:
+            try:
+                return _parse_time(value).timestamp()
+            except CheckError:
+                return None
+    return None
+QUOTED LINES 329-336 (latest_codex_weekly: direct reference of read_windows)
+def latest_codex_weekly(sessions, scan=20):
+    """The newest weekly rate limit in any Codex session, account-wide: {pct, resets_at} or None."""
+    best = None
+    for path in reversed(_codex_files(sessions)[-scan:]):
+        s = _read_codex(path)
+        if s["limit"] and s["limit_time"] and (best is None or s["limit_time"] > best[0]):
+            best = (s["limit_time"], s["limit"])
+    return best[1] if best else None
+QUOTED LINES 442-480 (read_windows: declared)
+def read_windows(paths, now):
+    """{window: ({pct, resets_at (epoch)}, None) or (None, why)} for the three windows."""
+    result = {}
+    snap, why = None, "no status-line snapshot"
+    try:
+        snap = json.loads(Path(paths["claude_usage"]).read_text())
+        if not isinstance(snap, dict):
+            snap, why = None, "snapshot is not an object"
+    except (OSError, ValueError):
+        snap = None
+    taken = _epoch(snap.get("time")) if snap is not None else None
+    limits = snap.get("rate_limits") if isinstance(snap, dict) else None
+    for name, key in (("claude_five_hour", "five_hour"), ("claude_weekly", "seven_day")):
+        w = limits.get(key) if isinstance(limits, dict) else None
+        pct = w.get("used_percentage") if isinstance(w, dict) else None
+        reset = _epoch(w.get("resets_at")) if isinstance(w, dict) else None
+        # each window ages on its own `observed`; old snapshots only have the snapshot's `time`
+        seen = _epoch(w.get("observed")) if isinstance(w, dict) else None
+        seen = taken if seen is None else seen
+        if snap is None:
+            result[name] = (None, why)
+        elif not _is_num(pct) or reset is None:
+            result[name] = (None, "window absent from the snapshot")
+        elif seen is None:
+            result[name] = (None, "window has no observation time")
+        elif now.timestamp() - seen >= SNAPSHOT_MAX_AGE:
+            result[name] = (None, "window reading is stale")
+        elif reset <= now.timestamp():
+            result[name] = (None, "snapshot expired: the window has reset")
+        else:
+            result[name] = ({"pct": pct, "resets_at": reset}, None)
+    cw = latest_codex_weekly(paths["codex_sessions"])
+    if cw is None:
+        result["codex_weekly"] = (None, "no Codex rate limits")
+    elif cw["resets_at"] <= now.timestamp():
+        result["codex_weekly"] = (None, "Codex snapshot expired: the window has reset")
+    else:
+        result["codex_weekly"] = (cw, None)
+    return result
+NOT SELECTED, function bodies beyond direct references, quoted complete in the defining child: _codex_files lines 258-259; _parse_time lines 67-73; _read_codex lines 238-255

@@ -1,0 +1,21 @@
+{
+  "result": "PASS",
+  "checks": [
+    "All three proposed diffs apply without applying them",
+    "Product, protected files and active schedule remain unchanged",
+    "Original R0/R2 counts and completed review integrity preserved",
+    "Work scripts parse",
+    "Expired allowance removed from current I inputs; actual resumed authority included"
+  ],
+  "files": {
+    "docs/supporting/codex-usage-feedback/reviewer-continuity/plan.md": "c11274f855a0c5a11d5e09f07aff25d8f73806918596b13854685e208e114cb3",
+    "docs/supporting/codex-usage-feedback/reviewer-continuity/review-schedule.diff": "be4e795779687fd4efc8caf6a84eadd3c53394917d3ecbd8f986dd40f96390cd",
+    "docs/supporting/codex-usage-feedback/reviewer-continuity/r2-i-focused-inventory.json": "e4b854f18f35c93b63f118eeb23d76fc5c39c80916ca452ae73c2be46b4abfcb",
+    "docs/supporting/codex-usage-feedback/reviewer-continuity/r2-i-inventory-amendment.md": "a43643e2529b1913a3825e8673599faaa2902edfccea58e3e61b6c46bbeccbe6",
+    "docs/supporting/codex-usage-feedback/reviewer-continuity/r2-i-focused-planning-estimate.json": "3021af047e74626ff4392f07be3ef1374ff49e3f950bb90faaa059b8866f198b",
+    "docs/supporting/codex-usage-feedback/reviewer-continuity/lap-4-dispositions.md": "75488f0d945ec2e87d7ee557e483d72b2da0edc6bd8d5e669ff4efd6b273628d",
+    "docs/supporting/codex-usage-feedback/reviewer-continuity/lap-4-fix.diff": "2b833fbb09b32f870d4b515da0e165824e5e1803d2e36cfa0b28b898304bd61c"
+  },
+  "I_forecast_not_admission": 595274,
+  "ceiling": 600000
+}

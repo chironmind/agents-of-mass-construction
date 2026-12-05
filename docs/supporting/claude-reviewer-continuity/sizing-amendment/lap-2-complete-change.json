@@ -1,0 +1,219 @@
+{
+  "format": "complete-added-candidate-files-with-lossless-current-line-aliases",
+  "baseline_review_commit": "cc3f5df6b2f43791a242e0c632b93a7f17f972ab",
+  "scope": "Every corrected candidate file is new under lap-2. The original step2 files are unchanged immutable history; no original text was deleted or replaced on disk. All new candidate bodies are supplied in full. The exact addition diff is reconstructed by concatenating literal segments and current source ranges prefixed by +.",
+  "segments": [
+    {
+      "literal": "diff --git a/docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-2/candidate-proposal.md b/docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-2/candidate-proposal.md\nnew file mode 100644\nindex 00000000..7ac4cff9\n--- /dev/null\n+++ b/docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-2/candidate-proposal.md\n@@ -0,0 +1,205 @@\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-2/candidate-proposal.md",
+      "start": 1,
+      "count": 205,
+      "prefix": "+"
+    },
+    {
+      "literal": "diff --git a/docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-2/estimate.json b/docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-2/estimate.json\nnew file mode 100644\nindex 00000000..9fc3c1d6\n--- /dev/null\n+++ b/docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-2/estimate.json\n@@ -0,0 +1,572 @@\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-2/estimate.json",
+      "start": 1,
+      "count": 572,
+      "prefix": "+"
+    },
+    {
+      "literal": "diff --git a/docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-2/forecast.json b/docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-2/forecast.json\nnew file mode 100644\nindex 00000000..0440ce08\n--- /dev/null\n+++ b/docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-2/forecast.json\n@@ -0,0 +1,202 @@\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-2/forecast.json",
+      "start": 1,
+      "count": 202,
+      "prefix": "+"
+    },
+    {
+      "literal": "diff --git a/docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-2/instructions-host.draft.txt b/docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-2/instructions-host.draft.txt\nnew file mode 100644\nindex 00000000..a1e9022b\n--- /dev/null\n+++ b/docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-2/instructions-host.draft.txt\n@@ -0,0 +1,9 @@\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-2/instructions-host.draft.txt",
+      "start": 1,
+      "count": 9,
+      "prefix": "+"
+    },
+    {
+      "literal": "diff --git a/docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-2/instructions-transport.draft.txt b/docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-2/instructions-transport.draft.txt\nnew file mode 100644\nindex 00000000..bd3b6c05\n--- /dev/null\n+++ b/docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-2/instructions-transport.draft.txt\n@@ -0,0 +1,7 @@\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-2/instructions-transport.draft.txt",
+      "start": 1,
+      "count": 7,
+      "prefix": "+"
+    },
+    {
+      "literal": "diff --git a/docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-2/manifest.json b/docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-2/manifest.json\nnew file mode 100644\nindex 00000000..65104fed\n--- /dev/null\n+++ b/docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-2/manifest.json\n@@ -0,0 +1,68 @@\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-2/manifest.json",
+      "start": 1,
+      "count": 68,
+      "prefix": "+"
+    },
+    {
+      "literal": "diff --git a/docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-2/measure_lap2.py b/docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-2/measure_lap2.py\nnew file mode 100644\nindex 00000000..34916902\n--- /dev/null\n+++ b/docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-2/measure_lap2.py\n@@ -0,0 +1,287 @@\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-2/measure_lap2.py",
+      "start": 1,
+      "count": 287,
+      "prefix": "+"
+    },
+    {
+      "literal": "diff --git a/docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-2/rc2-code-split-declaration.draft.json b/docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-2/rc2-code-split-declaration.draft.json\nnew file mode 100644\nindex 00000000..ba4ab3de\n--- /dev/null\n+++ b/docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-2/rc2-code-split-declaration.draft.json\n@@ -0,0 +1,21 @@\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-2/rc2-code-split-declaration.draft.json",
+      "start": 1,
+      "count": 21,
+      "prefix": "+"
+    },
+    {
+      "literal": "diff --git a/docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-2/rc2_code_split.py b/docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-2/rc2_code_split.py\nnew file mode 100644\nindex 00000000..b03cc06d\n--- /dev/null\n+++ b/docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-2/rc2_code_split.py\n@@ -0,0 +1,112 @@\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-2/rc2_code_split.py",
+      "start": 1,
+      "count": 112,
+      "prefix": "+"
+    },
+    {
+      "literal": "diff --git a/docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-2/responses.md b/docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-2/responses.md\nnew file mode 100644\nindex 00000000..f9c251ea\n--- /dev/null\n+++ b/docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-2/responses.md\n@@ -0,0 +1,91 @@\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-2/responses.md",
+      "start": 1,
+      "count": 91,
+      "prefix": "+"
+    },
+    {
+      "literal": "diff --git a/docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-2/review-packet-projection.json b/docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-2/review-packet-projection.json\nnew file mode 100644\nindex 00000000..585b8a7b\n--- /dev/null\n+++ b/docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-2/review-packet-projection.json\n@@ -0,0 +1,47 @@\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-2/review-packet-projection.json",
+      "start": 1,
+      "count": 47,
+      "prefix": "+"
+    },
+    {
+      "literal": "diff --git a/docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-2/selection.json b/docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-2/selection.json\nnew file mode 100644\nindex 00000000..43806112\n--- /dev/null\n+++ b/docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-2/selection.json\n@@ -0,0 +1,51 @@\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-2/selection.json",
+      "start": 1,
+      "count": 51,
+      "prefix": "+"
+    },
+    {
+      "literal": "diff --git a/docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-2/test_rc2_code_split.py b/docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-2/test_rc2_code_split.py\nnew file mode 100644\nindex 00000000..6ff11722\n--- /dev/null\n+++ b/docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-2/test_rc2_code_split.py\n@@ -0,0 +1,204 @@\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-2/test_rc2_code_split.py",
+      "start": 1,
+      "count": 204,
+      "prefix": "+"
+    }
+  ],
+  "source_inputs": {
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-2/candidate-proposal.md": {
+      "sha256": "2580a9027cc112dc0e959a8c44ccc3082d9062ed86cb25bef26dbb2f43b9810b",
+      "bytes": 13230,
+      "lines": 205
+    },
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-2/estimate.json": {
+      "sha256": "3ecdb556c3db19d1575f0332109e92c7b9efbfd9efeaed3e19221078ccceb163",
+      "bytes": 25156,
+      "lines": 572
+    },
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-2/forecast.json": {
+      "sha256": "5e87f823716e6f7e74bb82d5a64a3c21341a1e692189779cf5ceb32e05fecd2f",
+      "bytes": 5220,
+      "lines": 202
+    },
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-2/instructions-host.draft.txt": {
+      "sha256": "38bbc49c9d04f5519f11f17976a3f986097b643a240305f92bbe5adb76f65918",
+      "bytes": 1322,
+      "lines": 9
+    },
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-2/instructions-transport.draft.txt": {
+      "sha256": "65ee5b4cc3328f9451953d2058f30954761d994622f9bde69b901ffd41e1b29d",
+      "bytes": 1124,
+      "lines": 7
+    },
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-2/manifest.json": {
+      "sha256": "39728107f8829faab0bc6ac2d0f9c58ac25aa231f9894a8fc6cf233ed33be3be",
+      "bytes": 8319,
+      "lines": 68
+    },
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-2/measure_lap2.py": {
+      "sha256": "4d7ec0231fbb8b8489b1c76c74d8bf137ab212382e7fa487f6a86c9c2e4a2e54",
+      "bytes": 18782,
+      "lines": 287
+    },
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-2/rc2-code-split-declaration.draft.json": {
+      "sha256": "2358e7c215e6fb9e6eb41c449074b694506fddeb4235ddea646b686ae63fdaba",
+      "bytes": 2436,
+      "lines": 21
+    },
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-2/rc2_code_split.py": {
+      "sha256": "b66443e3055bd16ed19ba0ce5c56adc7ea882e35450243c6cebacde1716e3339",
+      "bytes": 5613,
+      "lines": 112
+    },
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-2/responses.md": {
+      "sha256": "9ce89997560d8bb798f21c3290422c074ed0f9cff50d8f69d1663e47b44cee30",
+      "bytes": 9735,
+      "lines": 91
+    },
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-2/review-packet-projection.json": {
+      "sha256": "03012d0ab53f80a44df834c02242eb633e73b15ed59e15e188bac597ff78517b",
+      "bytes": 2592,
+      "lines": 47
+    },
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-2/selection.json": {
+      "sha256": "2175b29983cbca5910e17a382b27c0976b3f6b867726f35bd8f5e4bc297c71d0",
+      "bytes": 6180,
+      "lines": 51
+    },
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-2/test_rc2_code_split.py": {
+      "sha256": "1fd3e4de27432c68d9115ea32b11f93ff95a9096c9727b6791198528c66f1b81",
+      "bytes": 11647,
+      "lines": 204
+    }
+  },
+  "new_files_supplied_in_full": [
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-2/candidate-proposal.md",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-2/estimate.json",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-2/forecast.json",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-2/instructions-host.draft.txt",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-2/instructions-transport.draft.txt",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-2/manifest.json",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-2/measure_lap2.py",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-2/rc2-code-split-declaration.draft.json",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-2/rc2_code_split.py",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-2/responses.md",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-2/review-packet-projection.json",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-2/selection.json",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-2/test_rc2_code_split.py"
+  ],
+  "complete_original_diff_bytes": 117918,
+  "complete_original_diff_sha256": "2c694a4b3b53902009a6fd281dcac3c8b647e40b1d383e2319e827ad6b1263e9",
+  "original_proposal": {
+    "path": "docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/sizing-decision-proposal.md",
+    "sha256": "1c49e06b8df701bd4bba23e62bc04cd45b0a1e3e0f0ff24449ecdaa6c68c057c",
+    "role": "Superseded proposal retained in full in this review for before/after comparison; the complete approved base plan is also supplied."
+  },
+  "current_proposal": {
+    "path": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-2/candidate-proposal.md",
+    "sha256": "2580a9027cc112dc0e959a8c44ccc3082d9062ed86cb25bef26dbb2f43b9810b"
+  },
+  "product_diff_from_prior_review": "",
+  "review_findings": "docs/supporting/claude-reviewer-continuity/reviews/rc2-sizing-plan-lap-1/reply.json"
+}

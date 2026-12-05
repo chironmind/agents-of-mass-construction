@@ -1,0 +1,42 @@
+{
+  "candidate": "17ccc3aab2843079b5e21b30562746b77a804284",
+  "checked_by": "parent orchestrator",
+  "checks": "Read verify.py, reran exact source/range/AST/diff reconstruction and input hashes; independently compared driver per-author inputs with actual subject lists. No model calls or product tests.",
+  "verification_sha256": "8800ce77da7d35679c0011468e99427a38be597f0d323946dc46f66b746fc7c6",
+  "subjects": {
+    "RC-integration/codex": {
+      "candidate": "17ccc3aab2843079b5e21b30562746b77a804284",
+      "wire_bytes": 587781,
+      "reserve": 12000,
+      "total": 599781,
+      "headroom": 219,
+      "owned_diff_bytes": 56202,
+      "owned_diff_sha256": "1f0a8f81916b9c9f845d6933060e8d6444faa0a1a81c794ce5a8a581076a3470",
+      "complete_git_diff_verified": true,
+      "aliases_reconstructed_from_actually_supplied_ranges": true,
+      "alias_segments": 109,
+      "alias_lines": 657,
+      "changed_lines_covered": 451,
+      "complete_definitions": 305,
+      "module_imports_state_verified": true,
+      "input_hashes_verified": 34
+    },
+    "RC-integration/claude": {
+      "candidate": "17ccc3aab2843079b5e21b30562746b77a804284",
+      "wire_bytes": 587294,
+      "reserve": 12000,
+      "total": 599294,
+      "headroom": 706,
+      "owned_diff_bytes": 63405,
+      "owned_diff_sha256": "ed6d8f8216e92ecb5f61b54f425512d5acfadad326ba0994e9e800677619fa41",
+      "complete_git_diff_verified": true,
+      "aliases_reconstructed_from_actually_supplied_ranges": true,
+      "alias_segments": 89,
+      "alias_lines": 827,
+      "changed_lines_covered": 678,
+      "complete_definitions": 338,
+      "module_imports_state_verified": true,
+      "input_hashes_verified": 34
+    }
+  }
+}

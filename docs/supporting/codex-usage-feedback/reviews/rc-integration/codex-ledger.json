@@ -1,0 +1,54 @@
+{
+  "subject": "rc-integration/codex",
+  "limit": 5,
+  "completed": [
+    {
+      "lap": 1,
+      "provider": "claude",
+      "session_id": "38c5b344-8499-48bd-b0df-77809acb7ffc",
+      "verdict": "not ready",
+      "evidence": {
+        "reply": {
+          "path": "reviews/rc-integration/codex-lap-1/reply.json",
+          "sha256": "b19d7639e22bdd166b489a565dfb92accc541d5a1bd3a8c28a638bb0786b105c"
+        },
+        "metadata": {
+          "path": "reviews/rc-integration/codex-lap-1/metadata.json",
+          "sha256": "c9bfcde50b7abfb2ca85297b95d6558d9249550bfa16b355e5329f4685acb068"
+        },
+        "prompt": {
+          "path": "reviews/rc-integration/codex-lap-1/prompt.md",
+          "sha256": "fb6cbf5645d5e7270ad74abfe653c3d59a553563743e78ee7b69288273b8fdf4"
+        },
+        "record": {
+          "path": "reviews/rc-integration/codex-lap-1/review.md",
+          "sha256": "34c3933259d4e22c69296d2f9d3c420fd872c25af5cf0765c98e91e2a7e411a5"
+        }
+      }
+    },
+    {
+      "lap": 2,
+      "provider": "claude",
+      "session_id": "8f2a183b-991a-40ed-a8c9-b2049df7cce5",
+      "verdict": "ready",
+      "evidence": {
+        "reply": {
+          "path": "reviews/rc-integration/codex-lap-2/reply.json",
+          "sha256": "716b0489a90a59d3f5d0f16a0b560cfa4efe259bb9c8b3edcfcac7a9e066d88e"
+        },
+        "metadata": {
+          "path": "reviews/rc-integration/codex-lap-2/metadata.json",
+          "sha256": "a3dee759ef2f703e97a528f433b58017ff1343d318e34f6f9326ddb44e4a68f1"
+        },
+        "prompt": {
+          "path": "reviews/rc-integration/codex-lap-2/prompt.md",
+          "sha256": "8204e2958db17c4e661d955d4dd1a12fef549058e78011a56796bd4117dd5cd2"
+        },
+        "record": {
+          "path": "reviews/rc-integration/codex-lap-2/review.md",
+          "sha256": "fd5ced48e7a5e5467933f00958494373a0f325d23e3c16ea8d4188dac06910d3"
+        }
+      }
+    }
+  ]
+}

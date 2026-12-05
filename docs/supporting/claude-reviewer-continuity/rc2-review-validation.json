@@ -1,0 +1,139 @@
+{
+ "type": "rc2-review-validation",
+ "subject": "RC2 (RC2-plan and RC2-code): the Claude edition's fresh Codex app-server reviewer adapter",
+ "plan": {"path": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/lap-7/candidate.md",
+          "sha256": "b6ee785a30eded42e19deea71cc4096d6a8a89ddc37e005c05e70a71cebb737d", "step": "11 step 10 (close out)"},
+ "status": "RC2 engineering settled by effective readiness under the adopted policy; this closeout is authored and awaits root verification, signature and commit",
+ "settlement": {
+  "record": {"path": "docs/supporting/claude-reviewer-continuity/resumption-2026-11-15/rc2-effective-review-readiness.json",
+             "sha256": "9901378d4a1f77d6fde99f10f8c2e11de6a5fa911bcb9f18961e90a2ffcdf3ca", "committed_in": "297df062"},
+  "status": "PASS: RC2 effective review settlement at the verified product candidate",
+  "settled": true, "controller_problems": [], "verified_revision": "8993f036a48c7f1d9b0cfb1be55d64b08a66ace0",
+  "rule": "amended-requirements A5 step 8: every child's last lap effectively ready after recorded triage, raw records unchanged, at the final tree with identical inputs; all suites pass; N1-N7 PASS"
+ },
+ "product": {
+  "branch": "codex/deliverable-plan",
+  "pinned_base": "d10bf7bd79ff368f124f06242e336012120a8f74",
+  "trees": {"claude": "4607151d03cd2e78f0bb956cbb4b7c8c598de587", "common": "97dcadb6be736916a12dc248611f4272b3b5ccb4", "codex": "0da4ea15652c9e6c50c1fe1fd82bc1aab886d26b"},
+  "trees_equal_at_closeout_head": "297df0625e4ea6620941b8fb2afa497c46e7d0e7",
+  "commits": [["632c9c9f", "step 3: approved addendum applied"], ["8d0fbf55", "steps 4-7: adapter, host, docs"],
+              ["42fdc224", "step 8: N1-F1 additive fixture correction"], ["89c6d3cf", "step 8: N1-N7 PASS at 42fdc224 (now superseded)"],
+              ["f08d6db7", "step 9: selected transport repairs L1-1, L1-2, L1-4"], ["6898c6bd", "step 8 rerun: N1-N7 PASS at f08d6db7; AGENTS facts"]],
+  "files": {
+   "claude/CHARTER.md": "e2d168e3d75112e355c837da9e2112f942b55086fd4df91bf03279167e4989b1",
+   "claude/scripts/amc_codex_rpc.py": "d9e0e25273a78aec41aa33ec76e1c2908bcc297896c95a8d29933734863fb644",
+   "claude/scripts/amc_codex_review.py": "c9a0b4eec85351400f2260b3b826bda78d6241f7a734ec33745cb7cd89fd1ff0",
+   "claude/scripts/amc_host.py": "05097fd23d8ce772da5887878217c03a1e3ec22d3fdc2698777c14d6182d3045",
+   "claude/tests/test_codex_review.py": "47c1fef7bbd4b2123c5f4a4fdceb4b304650495b665dab46e8044ee52c4e4b37",
+   "claude/tests/test_usage.py": "bc466e62a7063537c8353d7242584f73076a942fbe0c6462890b9294906ed1c7",
+   "claude/tests/test_host_layer.py": "0018d680c155ce129565881f47140cfdcbe28330d6f56431fbaee87cd6707444",
+   "claude/reference/host-claude.md": "952e9d200c0a70dd00045f5cfe160c7a4986bcd1102cff4388615b90caeb964d",
+   "claude/GLOSSARY.md": "763eae998f5a777fdd63c82f348420b6e58f06d40473f2d100ad0e1439fcd9f2",
+   "claude/AGENTS.md": "b5cbb3c19ba0fbbfd963c0bc9f5631bcc146b4ba73a45a3d04aa8b1db46d07ad"
+  },
+  "common_and_codex": "unchanged from the pinned base (inventory check)"
+ },
+ "tests": {
+  "total": 488, "suites": {"common": 128, "claude": 105, "codex": 255},
+  "source": "f08d6db7ffdd60313b9187d0f88699ca6fa1be52 (claude tree 582ace0ca00096c4e9732c73a94624b5b9d51d1a)",
+  "logs": {"common": "cd464b5a83056bfd1a600a7dcb877ef678583a4d8c4580fbf5875b0195830ec4", "claude": "0bd9178741391d540048d08c0277fde827b9ce80535ec27314499c73321e52b4",
+           "codex": "1261bfe397942ec95796c80297bfb4dbdf28a67613630e4c2bc3273bc6fd017e"},
+  "reuse_basis": "Run once each at the test source and reused, not rerun or relabelled. From f08d6db7 to the settled trees, git diff over claude/, common/ and codex/ shows only claude/AGENTS.md (2 lines). No test reads claude/AGENTS.md: the Claude tests read only claude/{reference,skills,agents,templates,scripts}, and the common agents-type test writes its own synthetic file.",
+  "root_checks": {"path": "docs/supporting/claude-reviewer-continuity/resumption-2026-11-15/review-preparation/repaired-final-candidate-checks.json",
+                  "sha256": "d203898e0ca3d135c7bd26e8e9893cd36d0dab4adba4073d7ca033dd64fc8bce"}
+ },
+ "documentation_checks": {
+  "on": "the settled claude tree, including the final AGENTS.md",
+  "claude plugin validate claude": "exit 0, passed with the known distribution warnings (README, LICENSE, icon, author); log 983113da..., byte-identical to earlier runs",
+  "claude --plugin-dir claude plugin details amc": "exit 0, 8 skills, 5 agents; log 9e4a6b82..., byte-identical",
+  "frontmatter claude/AGENTS.md": "ok",
+  "inventory_check": "exit 0: nothing outside the inventory; common/ and codex/ unchanged; host-claude.md edits only in its two named sections"
+ },
+ "native_qualification": {
+  "record": {"path": "docs/supporting/claude-reviewer-continuity/rc2-native-qualification.json", "sha256": "23764b07019abed955e98bbd1f5cc7479f58d03e82b6154b654ac966232c3f7b", "bytes": 23705},
+  "state": "PASS", "cases": {"N1": "PASS", "N2": "PASS", "N3": "PASS", "N4": "PASS (controlled live-process case)", "N5": "PASS", "N6": "PASS", "N7": "PASS"},
+  "candidate": "f08d6db7", "codex_cli": "codex-cli 0.167.2", "threads": 12,
+  "receipt": {"binding_sha256": "d500898170817bb05477b4fb64c698c6368a91832e66165e5dccb60f75962b8b", "sha256": "bed9f4ad3200fc6864a7130970a3ceca5c9ab47c171af391582d5e99f8c80582",
+              "modules": {"amc_codex_review.py": "c9a0b4eec853...", "amc_codex_rpc.py": "d9e0e25273a7..."}, "location": "private synthetic fixture, committed there"},
+  "profile": "gpt-6-astra at xhigh, requested window 500,000, observed effective window 475,000, reserves output 128,000 / host 64,000 / safety 64,000",
+  "declared_tools": {"count": 10, "tools_sha256": "f6aebfc1994c2973ead214100cb9e82a44aa547c63ee77e64d638274c1d941b0", "thread_environments": []},
+  "root_verification": {"path": "docs/supporting/claude-reviewer-continuity/resumption-2026-11-15/review-preparation/repaired-native-qualification-verification.json",
+                        "sha256": "da414e6d3ea280d2f3cf589690e664fb498acbf228b6b59c849f3ae336fcacd3"},
+  "historical_attempts_unchanged": [
+   {"what": "attempt 1 at 8d0fbf55: N1 FAIL (cross-case growth predicate on replacement fixtures)", "path": "docs/supporting/claude-reviewer-continuity/resumption-2026-11-15/qualification-attempts/attempt-1/rc2-native-qualification.json", "sha256": "625447d59c1e1f1814b5829a8e08c038f086d897e1b3b3e10e355017b981840b"},
+   {"what": "attempt 2 at 42fdc224: N1-N3 PASS; N4 not demonstrated at its kill point; stopped for triage", "path": "docs/supporting/claude-reviewer-continuity/resumption-2026-11-15/qualification-attempt-2/cases.json", "sha256": "850cbfdb2f47ee3439f7c17bf39c68e2bc3c4700038ce4bc51b4dda0a5af5e45"},
+   {"what": "completion at 42fdc224: N1-N7 PASS, 14 threads; superseded when a bound module changed, archived unchanged", "path": "docs/supporting/claude-reviewer-continuity/resumption-2026-11-15/qualification-attempts/pre-transport-repair/rc2-native-qualification.json", "sha256": "16d67f8d36cd4c4d9b06860c88165ff07a21f66596a0c579609f90a009bc73c5"}
+  ],
+  "historical_note": "These are evidence of what ran at their own bindings. None is a current failure, and none was rewritten or relabelled."
+ },
+ "rc2_plan": {
+  "ledger": {"path": "docs/supporting/claude-reviewer-continuity/reviews/rc2-plan-ledger.json", "sha256": "03d3274029a64062cdedf140e15a3743bd73eaf240481aed79a02ea1a8fab226"},
+  "laps": [[1, "not ready"], [2, "not ready"], [3, "ready"], [4, "not ready"], [5, "ready"], [6, "not ready"], [7, "ready"]], "ledger_limit": 15,
+  "final": {"validation": {"path": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/plan-review-validation.json", "sha256": "1b1554d06e6df8438ea343a70ff22571b416cd80f92302ec78a6d51b4bc5e55e"},
+            "verdict": "ready at lap 7", "L6-1": "RESOLVED at lap 7", "open": 0},
+  "authority": [
+   {"what": "original plan cb678794 approval (owner instruction to launch the implementation session)", "path": "docs/supporting/claude-reviewer-continuity/approval.json", "sha256": "45bae0559c30fb9820e7734e9f79fae3dd1e1c13f9e4d8d11561f698cbbe68f0"},
+   {"what": "amended plan b6ee785a: approved-for-gated-execution, recorded as root's application of the owner's allowance decision, not a claim that the owner named this digest", "path": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/adoption.json", "sha256": "80f9032d0dbd5e16ff0a781ea8c7235b5fc1a2a7b363c80609283681b22d8a0a"}
+  ]
+ },
+ "rc2_sizing_plan": {
+  "ledger": {"path": "docs/supporting/claude-reviewer-continuity/reviews/rc2-sizing-plan-ledger.json", "sha256": "70f05a3e5d97cea32c0641bcaa46d0ae8674e868b3d7894221709c46bd5c982a"},
+  "laps": 6, "ledger_limit": 10, "raw_verdicts": "not ready at all six laps",
+  "stop": {"path": "docs/supporting/claude-reviewer-continuity/sizing-amendment/owner-review-stop.json", "sha256": "53aa80ea2d0312d5daa36459a9538ce9710508ae50455dc3117f7093f7db0edd",
+           "effect": "owner stopped further reviews; no seventh sizing review"},
+  "L6-1": "the sizing review's own L6-1 (distinct from RC2-plan L6-1): locally checked, not independently re-reviewed",
+  "successor": {"what": "RC2-code split adopted as root's application of existing owner approvals; no new owner answer, review verdict or finding acceptance",
+                "decision": {"path": "docs/supporting/claude-reviewer-continuity/resumption-2026-11-15/decision.md", "sha256": "534613e2c09b0c4642539a632aead51123b89b84b5757e0850b062fb1823ff8a"},
+                "adoption": {"path": "docs/supporting/claude-reviewer-continuity/resumption-2026-11-15/adoption.json", "sha256": "2f95e05915c3f33c2746713310dee52990d11afbd87abdae89a5ae4664c76dda"}}
+ },
+ "rc2_code": {
+  "allocation": {"total": 5, "transport": 2, "host": 2, "docs": 1}, "review_calls_used": 4,
+  "unused": {"transport": 0, "host": 1, "docs": 0},
+  "unused_note": "The spare host lap is not required: host is ready and settlement holds. Nothing is reset or carried to RC3.",
+  "reviewer": "independent Codex fresh route, gpt-6.1-sol at xhigh; complete actual packet at most 588,000 + 12,000 = 600,000 bytes",
+  "children": {
+   "transport": {"laps": [
+     {"lap": 1, "session": "01a1df7c-a714-7640-9cf3-d2f77fff7b50", "candidate": "dc205dbb", "raw_verdict": "not ready", "findings": ["L1-1", "L1-2", "L1-3", "L1-4"],
+      "triage": {"path": "docs/supporting/claude-reviewer-continuity/reviews/rc2-code-transport-lap-1/triage.md", "sha256": "cf8b2bdb7d4f5bbe72ca2432954377d360961b4cf01388356cabf49b85fa77c9"}},
+     {"lap": 2, "session": "01a1dfb8-7e86-7113-9fe9-62bef2377699", "candidate": "5a26b3f4", "actual_request_bytes": 503163, "raw_verdict": "not ready",
+      "resolved": {"L1-1": "RESOLVED", "L1-2": "RESOLVED", "L1-3": "NOT RESOLVED", "L1-4": "RESOLVED"}, "new_findings": [],
+      "triage": {"path": "docs/supporting/claude-reviewer-continuity/reviews/rc2-code-transport-lap-2/triage.md", "sha256": "0ab4bdbdd4a455de104a26befafe810da129a34794a5af3a7398b0882b156d6e"}}],
+    "effective_verdict": "ready", "raw_verdict_retained": "not ready", "deferred": ["L1-3"],
+    "ledger": {"path": "docs/supporting/claude-reviewer-continuity/reviews/rc2-code-transport-ledger.json", "sha256": "30ad0de9c5a949ae3ab254df2997c9e3a7ca2ca6fad15197e93c4b1510afca0a"}},
+   "host": {"laps": [{"lap": 1, "session": "01a1dfc3-367f-7272-ba5d-5e59a1b1e29c", "candidate": "52ed1e30", "actual_request_bytes": 371056, "raw_verdict": "ready", "findings": []}],
+    "effective_verdict": "ready", "deferred": [],
+    "ledger": {"path": "docs/supporting/claude-reviewer-continuity/reviews/rc2-code-host-ledger.json", "sha256": "e6767d6ecd1dcc2fd7cd9f0cfdcc551afbbb904566d60b12ec63e0203c72ae7c"}},
+   "docs": {"laps": [{"lap": 1, "session": "01a1dfc7-4e16-7da2-a238-88b85bdafaf4", "candidate": "c40d60f9", "actual_request_bytes": 290654, "raw_verdict": "ready", "findings": ["L1-1"],
+     "triage": {"path": "docs/supporting/claude-reviewer-continuity/reviews/rc2-code-docs-lap-1/triage.md", "sha256": "f553d11b16873f5853925f7c66041134ace9e51010fcc7e64b854bb52faedf2b"}}],
+    "effective_verdict": "ready", "deferred": ["L1-1"],
+    "ledger": {"path": "docs/supporting/claude-reviewer-continuity/reviews/rc2-code-docs-ledger.json", "sha256": "3fbebc285cc4701872967b29aa7d81d4e1b743d2168e7ab3b062f3ce929d7106"}}
+  },
+  "same_trees_reviewed": "transport lap 2, host lap 1 and docs lap 1 reviewed the settled trees 4607151d / 97dcadb6 / 0da4ea15"
+ },
+ "findings": [
+  {"id": "transport L1-1", "raw": "BLOCKING", "outcome": "RESOLVED at transport lap 2", "issue": "resumed recording could certify missing or changed output"},
+  {"id": "transport L1-2", "raw": "BLOCKING", "outcome": "RESOLVED at transport lap 2", "issue": "a CRLF input could not complete a review"},
+  {"id": "transport L1-3", "raw": "BLOCKING", "triaged": "MINOR", "outcome": "policy-deferred at laps 1 and 2; NOT RESOLVED in the lap-2 reply", "issue": "an oversized local MCP-name inventory can push the initialization-only thread/start envelope over the transport ceiling; preflight admission still stops before any model turn or evidence"},
+  {"id": "transport L1-4", "raw": "BLOCKING", "outcome": "RESOLVED at transport lap 2", "issue": "shutdown-time protocol activity could escape accepted-record validation"},
+  {"id": "docs L1-1", "raw": "MINOR", "triaged": "MINOR", "outcome": "policy-deferred", "issue": "AGENTS.md interruption timing omits the controlled pause (exit about 50 ms after SIGCONT, not after helper death)"},
+  {"id": "RC2-DOC-1", "raw": "UNCLASSIFIED (root observation, not a reviewer finding)", "triaged": "MINOR", "outcome": "policy-deferred", "issue": "AGENTS.md 'within P + B on every turn' overstates the first-turn bound; the first preflight uses the separate 64,000 host allowance",
+   "triage": {"path": "docs/supporting/claude-reviewer-continuity/resumption-2026-11-15/qualification-doc-triage.md", "sha256": "9719fca0348e8f2cbe34afe032865aa6cb66afd11c023793672bee431963b41b"}},
+  {"id": "RC2-A1..RC2-A6", "raw": "author observations", "outcome": "policy-deferred",
+   "triage": {"path": "docs/supporting/claude-reviewer-continuity/resumption-2026-11-15/author-triage.md", "sha256": "c05b090556010654d9a20d7e29f5732859c954990876b0a104c0d21b47957d98"}}
+ ],
+ "deferral_meaning": "Policy deferrals under docs/supporting/review-policy.md (39731d5f...), listed in docs/KNOWN-ISSUES.md (bdb3f0a3...). None is an individual owner acceptance, a compliance claim or a waiver. Raw verdicts and severities are unchanged.",
+ "guarantee": {
+  "name": "accepted-record",
+  "holds": "At codex-cli 0.167.2 each Claude-edition review thread still declares the 10 native tools bound by the receipt, with thread.environments [] and every start control in effect; no control removes them. The seal binds that exact set before any evidence. Any attempted or executed tool activity (an item other than userMessage, agentMessage or reasoning, a tool-call record, or a server request, refused or answered) fails the attempt. A verdict is accepted only after a bounded recheck of every dispatched turn's complete durable history and, after shutdown, of the complete protocol log and unchanged rollout bytes.",
+  "does_not_hold": "It is detection after the event, not containment or prevention. It does not prove that a rejected thread lacked access or made no out-of-packet access before rejection, and no thread is tool-free."
+ },
+ "claims": ["The Claude edition's fresh Codex app-server route is qualified at the recorded binding (modules c9a0b4ee / d9e0e252, codex-cli 0.167.2, the fixed Astra profile, the sealed 10-tool set).",
+            "RC2-code is effectively ready in all three children at the settled trees, with 488 tests, unchanged documentation checks and N1-N7 PASS."],
+ "not_claimed": ["Codex continuation in either edition", "cross-host qualification (RC3)", "both RC-integration verdicts", "installation, landing, merge, push, publication or release readiness",
+                 "owner acceptance of any finding or of RC2 as a whole", "a tool-free thread, containment, or proof of no access before a rejection",
+                 "that RC1 or the Astra observation qualifies this route", "that 475,000 is the backend's maximum capacity", "P3-P7 or the deliverable/Sites features"],
+ "later_authority_not_applied_here": {"what": "owner-approved lifecycle/Sites protected charter wording, for its later dependency point; not an RC2 product edit",
+                                      "path": "docs/supporting/codex-usage-feedback/resumption-2026-11-15/protected-wording-approval.json", "patch_sha256": "dd4b209fd331beb8b4174ae70e4bcca77d274fd179aa96883e3dc71bd1cfe3d4"},
+ "next": "RC3 under its existing gates; see docs/supporting/claude-reviewer-continuity/rc3-handoff.md",
+ "author_checks": "Recomputed every hash above against the working tree and HEAD 297df062. Settled trees and the 10 product files equal; every review record, ledger, triage and verification hash cited by the settlement equals; no product path changed since 8993f036 or, except claude/AGENTS.md, since f08d6db7. No suite, review, model, native or qualification call was made for this closeout."
+}

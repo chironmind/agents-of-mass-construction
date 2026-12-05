@@ -1,0 +1,94 @@
+{
+  "verdict": "ready with edits",
+  "resolved": [
+    {
+      "finding": 1,
+      "status": "RESOLVED",
+      "evidence": "codex/scripts/amc_assets.py:117-123 writes tool/surface/role/start time, the sanitized request, effective prompt, reference paths/hashes, inspection text and exposed response metadata verbatim into docs/supporting/visuals/<id>.md, visuals.md:75-79 documents it, and test_iteration.py:393-397 asserts the prompt, request, inspection and tool appear in that record."
+    },
+    {
+      "finding": 2,
+      "status": "RESOLVED",
+      "evidence": "stage-common.md:58-59 and amc-writer.md:24-25 allow KNOWN-ISSUES only for a task carrying the committed decision, issue_provenance (excerpt lines 14-33) checks each added line for a committed, unchanged supporting record that names the issue and location and contains an answer, merge.md:42-45 and stage-common.md:480-485 add the checker's semantic consent check, and test_iteration.py:231-238 covers an unlinked and a mismatched insertion."
+    },
+    {
+      "finding": 3,
+      "status": "RESOLVED",
+      "evidence": "visuals.md:123-131 and amc-builder.md:12-15 declare the three directory entries and limit the main-checkout exception to private evidence, and test_iteration.py:413-427 commits a worktree visual import and passes it through check.cmd_diff with an empty result."
+    },
+    {
+      "finding": 4,
+      "status": "RESOLVED",
+      "evidence": "amc_assets.py:62-77 publishes through an fsynced temporary file plus os.link with a directory fsync, fail() refuses once the recorded asset exists (lines 132-133), and test_iteration.py:429-450 interrupts both the asset link and the record publication and then resumes."
+    },
+    {
+      "finding": 5,
+      "status": "RESOLVED",
+      "evidence": "visuals.md:67-70 routes a rejected inspection through fail with a sanitized diagnostic and imports only outputs that passed inspection, and test_iteration.py:438-441 checks that a rejection creates no docs/design/assets."
+    },
+    {
+      "finding": 6,
+      "status": "RESOLVED",
+      "evidence": "amc_audit.py:52-57 handles a missing or invalid event timestamp per line while keeping the session, lines 65-66 report unreadable metadata paths in skipped_records, and test_iteration.py:217-228 checks that the session and its tokens survive with the reason recorded."
+    },
+    {
+      "finding": 7,
+      "status": "RESOLVED",
+      "evidence": "amc_audit.py:46 labels a host guardian only for source == {'subagent':{'other':'guardian'}}, and test_iteration.py:208-215 and 220-226 cover the exact guardian and an agent_path that merely contains 'guardian'."
+    },
+    {
+      "finding": 8,
+      "status": "RESOLVED",
+      "evidence": "test_iteration.py:200-204 now compares the bytes and mtime_ns of .git/index and the existing usage ledger across status and audit; the GIT_OPTIONAL_LOCKS=0 change is stated in review-resolutions.md:38, but that source was not supplied."
+    },
+    {
+      "finding": 9,
+      "status": "RESOLVED",
+      "evidence": "review-resolutions.md:39 reports the plan status now states lap 4 READY, consistent with validation.md:9; plan.md itself is not in this evidence, so this is accepted on that record."
+    }
+  ],
+  "findings": [
+    {
+      "severity": "MINOR",
+      "file": "codex/scripts/amc_assets.py",
+      "line": 134,
+      "problem": "visuals.md:58-61 tells agents to keep returned metadata and errors in the attempt and then pass `--error <error.log>` / `--response <response.json>`, but if those are the attempt's own error.log or response.json, shutil.copyfile (here and at line 98) raises SameFileError, so fail() never records the failed state and finish() refuses before importing. The tests only pass files from outside the attempt.",
+      "fix": "Skip the copy when os.path.samefile(source, destination), or reject in-attempt inputs with a clear message that visuals.md documents, and add tests passing the attempt's own error.log and response.json."
+    },
+    {
+      "severity": "MINOR",
+      "file": "codex/scripts/amc_assets.py",
+      "line": 104,
+      "problem": "finish() parses response.json only after publish(target) at line 101 has published the asset, so a non-JSON response leaves a published image with no visual record. fail() then refuses at line 132, and every retry fails the same way unless the raw response is overwritten with a substitute.",
+      "fix": "Read and validate response metadata before run.update('copying')/publish, or treat unparseable metadata as an unparsed raw file with an empty summary, and add a test with a non-JSON response."
+    },
+    {
+      "severity": "MINOR",
+      "file": "codex/scripts/amc_assets.py",
+      "line": 68,
+      "problem": "publish() creates its `.amc-*` temporary file inside public docs/design/assets or docs/supporting/visuals, so a hard kill between mkstemp and the finally block leaves a partial file there. The documented directory-wide brief scope, and the `git add docs/design/assets` used at test_iteration.py:425, would commit it while the diff check accepts it.",
+      "fix": "Name temporaries with the attempt id and delete that attempt's stale temporaries when finish resumes (or have the import/diff check refuse `.amc-*` files), with a test that leaves a stale temporary file before retrying."
+    },
+    {
+      "severity": "MINOR",
+      "file": "codex/reference/stage-common.md",
+      "line": 430,
+      "problem": "A RULE-16 change the user approves that drops behaviour must get a known-issues line, but the supplied procedures record that answer only in the commit body (B under ignored supporting/temp, lines 402-407), so there is no committed docs/supporting record to link and `<check> issues` rejects a legitimately approved entry at closeout.",
+      "fix": "Require the RULE-16 question, options and answer to be saved and committed as a docs/supporting decision record (for example with the existing decision helper) that the line links, or let issue_provenance accept a commit whose body holds the answer."
+    },
+    {
+      "severity": "MINOR",
+      "file": "docs/supporting/codex-plugin/run6-iteration/amc_check-review-excerpt.py",
+      "line": 15,
+      "problem": "issue_provenance skips every added line that does not start with '- ', so an accepted-limitation entry written as another list style or as prose passes unchecked. Issue and location matching is also a raw substring test, so a short location such as 'UI' matches inside unrelated words, which overstates stage-common.md:482's 'exact issue/location'.",
+      "fix": "Flag every added non-blank line that is not in the base, the known-issues template's own lines or a valid six-part entry, and match the issue and location on word boundaries."
+    },
+    {
+      "severity": "MINOR",
+      "file": "codex/reference/stages/merge.md",
+      "line": 42,
+      "problem": "No step says what happens when `<check> issues` fails or the checker finds no explicit deferral. If treated as a gate command failure, stage-common.md:173-174 allows only 'one more attempt' or 'stop' through closeout-writer send-backs that cannot fix it, with no route to the owner's Known-issues question. issue-candidates.md and the linked decision records are also not named in the closeout checker's hand-in (lines 19-27, 39).",
+      "fix": "State that an issues FAIL or semantic rejection asks the owner the Known-issues question (fix within scope via a brief that removes the line, explicit deferral saved as a committed decision, or stop) rather than a writer send-back, and add issue-candidates.md plus each linked decision record to the closeout checker's inputs."
+    }
+  ]
+}

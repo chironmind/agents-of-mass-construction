@@ -1,0 +1,143 @@
+{
+  "status": {
+    "project": "baseline-project",
+    "generated_at": "2026-11-06T17:24:23+00:00",
+    "branch": "main",
+    "stage": "plan",
+    "next": "$amc:plan",
+    "active_phase": 1,
+    "spec": {
+      "status": "approved",
+      "summary": "Baseline fixture."
+    },
+    "current_wave": null,
+    "briefs_merged": 0,
+    "briefs_total": 0,
+    "known_issues": "docs/KNOWN-ISSUES.md",
+    "awaiting": null
+  },
+  "raw": {
+    "send_backs": 2,
+    "review_laps": 5,
+    "caps": {
+      "spec": 400,
+      "plan": 300,
+      "brief": 150,
+      "closeout": 200,
+      "risks": 150
+    },
+    "stops": [
+      "plan",
+      "merge"
+    ],
+    "risk_check": "spec-and-plans",
+    "models": [
+      "sonnet",
+      "opus",
+      "haiku",
+      "fable",
+      "gpt-6.1-sol",
+      "gpt-6-astra",
+      "gpt-6.1-terra",
+      "gpt-6-sol",
+      "gpt-6-luna"
+    ],
+    "efforts": [
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+    ],
+    "design": "off",
+    "usage": {
+      "claude_five_hour_max": 90,
+      "claude_weekly_max": 95,
+      "codex_weekly_max": 95,
+      "default_spawn_pct": 2,
+      "default_lap_pct": 1,
+      "save_reserve_pct": 3
+    },
+    "roles": {
+      "design_writer": {
+        "model": "gpt-6.1-sol",
+        "effort": "high"
+      },
+      "writer": {
+        "model": "gpt-6.1-sol",
+        "effort": "medium"
+      },
+      "checker": {
+        "model": "gpt-6.1-sol",
+        "effort": "medium"
+      },
+      "scout": {
+        "model": "gpt-6.1-sol",
+        "effort": "medium"
+      }
+    }
+  },
+  "effective": {
+    "send_backs": 2,
+    "review_laps": 5,
+    "caps": {
+      "spec": 400,
+      "plan": 300,
+      "brief": 150,
+      "closeout": 200,
+      "risks": 150
+    },
+    "stops": [],
+    "risk_check": "spec-and-plans",
+    "models": [
+      "sonnet",
+      "opus",
+      "haiku",
+      "fable",
+      "gpt-6.1-sol",
+      "gpt-6-astra",
+      "gpt-6.1-terra",
+      "gpt-6-sol",
+      "gpt-6-luna"
+    ],
+    "efforts": [
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+    ],
+    "design": "off",
+    "usage": {
+      "claude_five_hour_max": 90,
+      "claude_weekly_max": 95,
+      "codex_weekly_max": 95,
+      "default_spawn_pct": 2,
+      "default_lap_pct": 1,
+      "save_reserve_pct": 3
+    },
+    "roles": {
+      "design_writer": {
+        "model": "gpt-6.1-sol",
+        "effort": "high"
+      },
+      "writer": {
+        "model": "gpt-6.1-sol",
+        "effort": "medium"
+      },
+      "checker": {
+        "model": "gpt-6.1-sol",
+        "effort": "medium"
+      },
+      "scout": {
+        "model": "gpt-6.1-sol",
+        "effort": "medium"
+      }
+    }
+  },
+  "dirty": {
+    "changes": {}
+  },
+  "new_lap": "passed",
+  "old_records_unchanged": true
+}

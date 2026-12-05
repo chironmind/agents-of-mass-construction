@@ -1,0 +1,179 @@
+--- a/docs/supporting/codex-usage-feedback/reviewer-continuity/plan.md
++++ b/docs/supporting/codex-usage-feedback/reviewer-continuity/plan.md
+@@ -208,7 +208,14 @@
+ P3 pins the settled RC source as its baseline. Its later subjects review all new bytes,
+ rebased bytes and interactions with RC under their original scopes; earlier RC verdicts
+ never certify later P3–P7 changes. No parallel or interleaved implementation lineage is
+-allowed. If continuity is deferred, only the independent inventory amendment may proceed;
++allowed. `review-schedule.diff` is the exact proposed schedule change; approval of RC
++adoption binds its digest and applies it to `review-subjects.md`, so fresh contexts enforce
++the same RC-before-P3 gate. An inventory-only approval does not activate that patch.
++The existing I work driver's schedule check must preserve the original bound schedule
++and verify the exact approved patch result plus actual RC adoption decision; it must not
++simply disable its checksum check. This audit-only authority adaptation stays in the
++retained I work driver and is supplied in full to I lap 2 under the unchanged allowance.
++If continuity is deferred, only the independent inventory amendment may proceed;
+ P3–P7 then follow the original gates. Restarting RC after that deferral requires an
+ updated reviewed plan explicitly ordering it after the settled intervening work. If focused evidence cannot fit,
+ save work and request one concrete revised proposal; do not start RC1 to evade this gate.
+@@ -336,6 +343,8 @@
+ 
+ Engineering checks, independent review, shared landing and owner acceptance remain
+ separate. No installation, publication, push, merge, live-project migration, API-key
+-fallback or account reset is included. The owner's current-run quota instruction remains
+-valid on its existing terms; actual exhaustion still selects an independently qualified
+-fallback or saves the unfinished work.
++fallback or account reset is included. The November 13 run-scoped 100% quota allowance
++expired at 2026-11-14T00:00:00Z and is historical only. `resume-2026-11-14.json` records
++resumption after account reset under NORMAL measured provider policy, with no scoped
++override. This applies to I lap-2 admission/routing and all current RC work. Actual
++exhaustion selects an independently qualified permitted fallback or saves unfinished work.
+--- /dev/null
++++ b/docs/supporting/codex-usage-feedback/reviewer-continuity/review-schedule.diff
+@@ -0,0 +1,31 @@
++--- a/docs/supporting/codex-usage-feedback/review-subjects.md
+++++ b/docs/supporting/codex-usage-feedback/review-subjects.md
++@@ -29,7 +29,7 @@
++ | R2-A / change | RULE-3 route | Shared split/admission/status/procedure and common tests; complete changed common source and host-boundary context | Before R2-B; all three suites separately; no shared landing | 1–3, from R2 parent |
++ | R2-B / change | RULE-3 route | Codex budget/assembler/preflight/settings and associated tests; C3 and reviewed shared API | Before R2-I; all three suites and actual qualification; no landing | 1–3, from R2 parent |
++ | R2-I / change, cross-part | RULE-3 route | Complete interface-relevant common/host code, integration test changes, component proofs and exact integration fixes | Required R2 aggregate gate before P3; all three suites and synthetic in-flight/partition continuity | 1–3, from R2 parent |
++-| R3 / change | Claude | P3 resolver/shared command changes, shared procedure/template changes, fixture host and tests; C1 plus approved amendments | Before P4. Common/legacy suites must pass; no shared landing yet | 1–5 |
+++| R3 / change | Claude | P3 resolver/shared command changes, shared procedure/template changes, fixture host and tests; C1 plus approved amendments | After R2 and, when continuity is adopted, RC1–RC3 settlement; before P4. Common/legacy suites must pass; no shared landing yet | 1–5 |
++ | R4 / change | Claude | P4 Codex caller/adaptor/authority/package changes and tests; C1, R3 API and required shared context; controller legacy/nested proofs | Before Claude's P5 implementation. Pending cross-edition qualification is explicit; no landing | 1–5 |
++ | R5 / change | Codex | P5 Claude adapter diff/full changed files, Claude-approved adapter plan and common API, tests and legacy/nested proofs | After Claude's separately reviewed/maintainer-approved adapter plan; before integration gate | 1–5 |
++ | RI / change | Both, separate verdicts | P3–P5 integration: full interface-relevant common/host code, contract delta, composed integration diff, both-direction takeover and stale-state/identity/marker tests; component review dispositions | After R3/R4/R5 pass, before P6 or any shared landing | 1–5 per provider, independently recorded |
++@@ -67,3 +67,19 @@
++ proposal; no silent truncation, cap change, lap reset or additional allowance. See the
++ bound proposal and entry policy for the exact conditions. This exception does not
++ apply before its actual owner approval and unchanged independent ready review exist.
+++
+++
+++Reviewer-continuity ordering is activated only by an actual maintainer decision adopting
+++`reviewer-continuity/plan.md` and binding `reviewer-continuity/review-schedule.diff` by
+++hash. An approval of only the separate I inventory amendment does not activate it.
+++When active, the serial order is P2 settlement, RC1–RC3 settlement, then P3–P7. RC
+++settlement requires its approved component and both `RC-integration/codex` and
+++`RC-integration/claude` verdicts, no outstanding required fixes/follow-up, qualification
+++and all three suites. P3 pins that settled source; its later subjects review every new
+++or rebased byte and RC interaction. No interleaved implementation lineage is authorized,
+++and earlier verdicts never certify later bytes. This changes no R0/R2/RI allocation.
+++If continuity is deferred, only separately approved I inventory changes apply and P3–P7
+++follow the original gates. RC may restart after intervening work only under an updated
+++reviewed and maintainer-approved ordering pinned to that settled source. A later deferral
+++of an already adopted RC gate requires an explicit recorded maintainer decision; it is
+++not inferred from unavailable continuation or a stalled review.
+--- a/docs/supporting/codex-usage-feedback/reviewer-continuity/r2-i-focused-inventory.json
++++ b/docs/supporting/codex-usage-feedback/reviewer-continuity/r2-i-focused-inventory.json
+@@ -261,14 +261,14 @@
+     {
+       "path": "docs/supporting/codex-usage-feedback/usage-through-exhaustion.md",
+       "original_sha256": "c738537b137206f58098f00ed5ada1747381e54a82f6da99206aa70d4d85378e",
+-      "disposition": "retained",
+-      "reason": "Current authority, complete imported context/helper, actual review finding, or final dependency evidence remains decision-relevant."
++      "disposition": "archived",
++      "reason": "Expired historical Nov-13 100-percent allowance; expired 2026-11-14T00:00:00Z. Current I admission/routing uses normal measured policy only under reviewer-continuity/resume-2026-11-14.json, with no scoped override."
+     },
+     {
+       "path": "docs/supporting/codex-usage-feedback/usage-through-exhaustion.json",
+       "original_sha256": "2b0a43d100d2f07da1be11c2df2805979340b06d8f92c95aea2d8c89ff859b9b",
+-      "disposition": "retained",
+-      "reason": "Current authority, complete imported context/helper, actual review finding, or final dependency evidence remains decision-relevant."
++      "disposition": "archived",
++      "reason": "Expired historical Nov-13 100-percent allowance; expired 2026-11-14T00:00:00Z. Current I admission/routing uses normal measured policy only under reviewer-continuity/resume-2026-11-14.json, with no scoped override."
+     },
+     {
+       "path": "docs/supporting/codex-usage-feedback/reviewer-fallback/preferred-usage-refresh.json",
+@@ -455,6 +455,11 @@
+       "path": "docs/supporting/codex-usage-feedback/reviews/r2-a-lap-2/reply.json",
+       "sha256": "099746a5a894c7bd8e12268fa2e2beb5730830bb531c624bf6a903edd2b86cb7",
+       "reason": "Complete open-finding target, current I review/check/diff evidence, or carried A finding needed for integration ownership."
++    },
++    {
++      "path": "docs/supporting/codex-usage-feedback/reviewer-continuity/resume-2026-11-14.json",
++      "sha256": "b4fd0990cca3c719d68e382c8f7ccfddd7f995db5bd30b387d22d5cb5fa3737a",
++      "reason": "Actual resumed-work instruction with normal measured usage policy and no extension of the expired 100-percent allowance."
+     }
+   ],
+   "proposed_existing_inputs": [
+@@ -499,8 +504,6 @@
+     "docs/supporting/codex-usage-feedback/p2/r2-entry-amendment-adoption.md",
+     "docs/supporting/codex-usage-feedback/p2/r2-entry-amendment-review-validation.json",
+     "docs/supporting/codex-usage-feedback/p2/r2-entry-gate.json",
+-    "docs/supporting/codex-usage-feedback/usage-through-exhaustion.md",
+-    "docs/supporting/codex-usage-feedback/usage-through-exhaustion.json",
+     "docs/supporting/codex-usage-feedback/p2/packet_lossless.py",
+     "docs/supporting/codex-usage-feedback/reviews/r0-lap-10/reply.json",
+     "docs/supporting/codex-usage-feedback/reviews/r0-lap-11/reply.json",
+@@ -521,7 +524,8 @@
+     "docs/supporting/codex-usage-feedback/reviews/r2-i-lap-1/reply.json",
+     "docs/supporting/codex-usage-feedback/reviews/r2-i-lap-1/metadata.json",
+     "docs/supporting/codex-usage-feedback/reviews/r2-a-lap-1/reply.json",
+-    "docs/supporting/codex-usage-feedback/reviews/r2-a-lap-2/reply.json"
++    "docs/supporting/codex-usage-feedback/reviews/r2-a-lap-2/reply.json",
++    "docs/supporting/codex-usage-feedback/reviewer-continuity/resume-2026-11-14.json"
+   ],
+   "required_at_actual_lap_2": [
+     "This exact owner-approved map and the actual recorded owner decision",
+@@ -530,7 +534,8 @@
+     "All six original I findings with responses; latest actual checks, entry estimate and exact dispatch preflight",
+     "Current independently verified native qualification binding and actual usage/route decision; no fictitious I probe",
+     "Updated work driver and corrected native-proof record for I finding 6",
+-    "docs/supporting/codex-usage-feedback/p2/r2-i-lap-2-usage-and-route.json \u2014 new immutable current usage and route-decision record, with native reading time/hash, normal policy/admission and actual provider. Preserve historical preferred-usage-refresh.json; no overwrite or same-path replacement. Any additional attempt uses a distinct new record."
++    "docs/supporting/codex-usage-feedback/p2/r2-i-lap-2-usage-and-route.json \u2014 new immutable current usage and route-decision record, with native reading time/hash, normal policy/admission and actual provider. Preserve historical preferred-usage-refresh.json; no overwrite or same-path replacement. Any additional attempt uses a distinct new record.",
++    "Admission and routing use NORMAL policy only; no scoped usage override. When RC is adopted, include the exact adopted review-schedule.diff, actual adoption binding and verified original-to-patched schedule compatibility in the retained I work driver."
+   ],
+   "unchanged_gates": {
+     "R0": {
+--- a/docs/supporting/codex-usage-feedback/reviewer-continuity/r2-i-inventory-amendment.md
++++ b/docs/supporting/codex-usage-feedback/reviewer-continuity/r2-i-inventory-amendment.md
+@@ -32,3 +32,10 @@
+ 
+ The original unapproved 672,000-byte work-ceiling proposal remains superseded. This is
+ proposed authority, not an owner decision; actual approval must be recorded before I work.
++
++The Nov-13 100% allowance expired at 2026-11-14T00:00:00Z and stays archived as history.
++I lap-2 admission and routing use normal measured policy only, with no scoped override,
++under the included reviewer-continuity/resume-2026-11-14.json. If RC is adopted, its exact
++review-schedule.diff and adoption decision also enter the I packet; the I work driver's
++existing schedule-hash gate must verify the original schedule plus that exact approved
++patch, not disable its authority check. The inventory-only approval activates no RC gate.
+--- a/docs/supporting/codex-usage-feedback/reviewer-continuity/r2-i-focused-planning-estimate.json
++++ b/docs/supporting/codex-usage-feedback/reviewer-continuity/r2-i-focused-planning-estimate.json
+@@ -1,12 +1,12 @@
+ {
+   "status": "planning-forecast-not-entry-or-dispatch-admission",
+-  "current_selected_bytes_including_12000_reserve": 543269,
++  "current_selected_bytes_including_12000_reserve": 547274,
+   "planned_repair_and_full_diff_growth": 36000,
+   "actual_owner_decision_entry_checks_dispositions_growth": 12000,
+-  "forecast": 591269,
++  "forecast": 595274,
+   "ceiling": 600000,
+-  "remaining_forecast_margin": 8731,
+-  "method": "Current full selected sources/records plus exact inventory map/amendment serialized through unchanged lossless packet builder and Claude wire serializer. Prior lap-1 instructions stand in for future instructions. Future actual records/growth are allowances, not omitted dispatch evidence. The allowance also includes the newly named immutable actual usage-and-route record; no historical reading substitutes for it.",
+-  "map_sha256": "61342e8d93f4a5514d92ba1d95f7b8cc1b55d96647d33346d14a16517db7764c",
++  "remaining_forecast_margin": 4726,
++  "method": "Current full selected sources/records plus exact inventory map/amendment serialized through unchanged lossless packet builder and Claude wire serializer. Prior lap-1 instructions stand in for future instructions. Future actual records/growth are allowances, not omitted dispatch evidence. The allowance also includes the newly named immutable actual usage-and-route record; no historical reading substitutes for it. Includes the exact conditional schedule patch and resumed normal-policy authority; expired allowance bodies remain archived.",
++  "map_sha256": "e4b854f18f35c93b63f118eeb23d76fc5c39c80916ca452ae73c2be46b4abfcb",
+   "requirement": "After actual approval, remeasure complete next required packet before any I-specific repair and exact complete serialization before dispatch. If it exceeds 600000, stop."
+ }
+--- /dev/null
++++ b/docs/supporting/codex-usage-feedback/reviewer-continuity/lap-4-dispositions.md
+@@ -0,0 +1,17 @@
++---
++type: supporting
++summary: Two minor lap-3 finding repairs, pending independent resolution.
++---
++
++# Responses
++
++L3-1: Added exact review-schedule.diff against the unchanged current schedule. RC adoption
++must bind/apply this patch; R3/P3 waits for RC1–RC3 settlement. The patch defines the
++separate inventory-only and explicit later-deferral paths. The I work driver's prior
++schedule-hash gate must verify the exact approved patch and original authority; it cannot
++be disabled. No original lap budget changes.
++
++L3-2: Both expired 100% allowance records are explicitly archived as history in the map.
++Added the actual Nov-14 resume record to I inputs. Plan closing text and amendment require
++normal-policy I admission/routing only, no override. Current RC dispatch already uses
++normal policy and separate immutable usage readings.

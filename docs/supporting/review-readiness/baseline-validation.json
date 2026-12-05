@@ -1,0 +1,27 @@
+{
+  "source_revision": "0ec26995",
+  "purpose": "Before-change required behavior baseline",
+  "suites": {
+    "common": {
+      "command": "python3 -B -m unittest discover -s common/tests",
+      "tests": 107,
+      "exit_code": 0,
+      "log": "docs/supporting/codex-usage-feedback/dump/review-readiness/baseline-common.log",
+      "sha256": "e6265ae3f6c3d830cd172feb5452aa1d61c631cec798bf7f82cf2bf545a232bc"
+    },
+    "claude": {
+      "command": "python3 -B -m unittest discover -s claude/tests",
+      "tests": 69,
+      "exit_code": 0,
+      "log": "docs/supporting/codex-usage-feedback/dump/review-readiness/baseline-claude.log",
+      "sha256": "bb25a1471b1fc9b7e4b0bdfc58934a5af1c3301b356228b07eb4408708b57517"
+    },
+    "codex": {
+      "command": "python3 -B -m unittest discover -s codex/tests",
+      "tests": 254,
+      "exit_code": 0,
+      "log": "docs/supporting/codex-usage-feedback/dump/review-readiness/baseline-codex.log",
+      "sha256": "251b05acc10562d63a0c64a5b3edab1f85205cf63f004447e71ed2325d13ad0b"
+    }
+  }
+}

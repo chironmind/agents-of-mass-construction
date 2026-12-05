@@ -1,0 +1,23 @@
+{
+  "state": "PASS",
+  "subject": "RC2-plan",
+  "next_lap": 2,
+  "current_complete_packet": 531268,
+  "packet_sha256": "6418733e65c1de3be94d10719925097c28e11c6bfe65b093b8129f9ad91fdaee",
+  "all_open_findings": [
+    "L1-1",
+    "L1-2",
+    "L1-3",
+    "L1-4",
+    "L1-5",
+    "L1-6"
+  ],
+  "planned_growth": {
+    "revised_plan_and_complete_correction_diff": 45000,
+    "author_proof_responses": 5000,
+    "driver_interface_context": 5000
+  },
+  "projection": 586268,
+  "ceiling": 600000,
+  "limits": "Claude-authored plan corrections only; no product coding. All six findings and latest native metadata retained. Exact next packet must fit before dispatch; no cap or lap increase."
+}

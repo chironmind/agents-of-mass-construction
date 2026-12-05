@@ -1,0 +1,54 @@
+{
+  "subject": "rc2-code-transport",
+  "limit": 2,
+  "completed": [
+    {
+      "lap": 1,
+      "provider": "codex",
+      "session_id": "01a1df7c-a714-7640-9cf3-d2f77fff7b50",
+      "verdict": "not ready",
+      "evidence": {
+        "reply": {
+          "path": "reviews/rc2-code-transport-lap-1/reply.json",
+          "sha256": "8fd0f0a3b63c786e31457a29462b8c998403837b5887c9ad914e19fdffa031d1"
+        },
+        "metadata": {
+          "path": "reviews/rc2-code-transport-lap-1/metadata.json",
+          "sha256": "683f29c48a06293a8722907a13d94ff0b71c8d4fe5283fac03f4878339f46b7e"
+        },
+        "prompt": {
+          "path": "reviews/rc2-code-transport-lap-1/prompt.md",
+          "sha256": "0d80965e547eb1c3ffd1f94946105e4a073ddca46d324cd2654494b6d149c289"
+        },
+        "record": {
+          "path": "reviews/rc2-code-transport-lap-1/review.md",
+          "sha256": "a817e086c68af4347c2594d68124315a410bdceb1c31bc19e460d7acf59f9217"
+        }
+      }
+    },
+    {
+      "lap": 2,
+      "provider": "codex",
+      "session_id": "01a1dfb8-7e86-7113-9fe9-62bef2377699",
+      "verdict": "not ready",
+      "evidence": {
+        "reply": {
+          "path": "reviews/rc2-code-transport-lap-2/reply.json",
+          "sha256": "f68c0b2298902263632c30504970eb4769d6fe68e3bfad1ef517187471d128d3"
+        },
+        "metadata": {
+          "path": "reviews/rc2-code-transport-lap-2/metadata.json",
+          "sha256": "50d5b81e2cc257e6f9b22bf443ac2d49de5b38826bff342973af7c122e93048f"
+        },
+        "prompt": {
+          "path": "reviews/rc2-code-transport-lap-2/prompt.md",
+          "sha256": "da5fc16b4a8e6dc621005a900ae4c152dfa05a8a4139a17adfb0be8d4c22b848"
+        },
+        "record": {
+          "path": "reviews/rc2-code-transport-lap-2/review.md",
+          "sha256": "54b3660407850e74d8363048b31cee6b99c8b2382676cc658c2c2a3032d250b6"
+        }
+      }
+    }
+  ]
+}

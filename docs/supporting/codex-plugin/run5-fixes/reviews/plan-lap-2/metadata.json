@@ -1,0 +1,105 @@
+{
+  "session_id": "646ec1bf-f8e9-43de-8bcf-8da782549847",
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 10162,
+    "cache_read_input_tokens": 2470,
+    "output_tokens": 11852,
+    "output_tokens_details": {
+      "thinking_tokens": 9957
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 10162,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 11852,
+        "cache_read_input_tokens": 2470,
+        "cache_creation_input_tokens": 10162,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 10162
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 11852,
+      "cacheReadInputTokens": 2470,
+      "cacheCreationInputTokens": 10162,
+      "webSearchRequests": 0,
+      "costUSD": 0.318838,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 9957,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 10162,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "duration_ms": 105337,
+  "num_turns": 2,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "rate_limits": [
+    {
+      "status": "allowed_warning",
+      "resetsAt": 1794034800,
+      "rateLimitType": "seven_day",
+      "utilization": 0.85,
+      "overageStatus": "rejected",
+      "overageDisabledReason": "org_level_disabled",
+      "isUsingOverage": false,
+      "surpassedThreshold": 0.75,
+      "unifiedWindows": {
+        "five_hour": {
+          "utilization": 0.01,
+          "resetsAt": 1793913600,
+          "status": "allowed"
+        },
+        "seven_day": {
+          "utilization": 0.85,
+          "resetsAt": 1794034800,
+          "status": "allowed_warning",
+          "surpassedThreshold": 0.75
+        }
+      },
+      "overageEnabled": false
+    }
+  ],
+  "effort": "xhigh",
+  "effort_status": "Current effort level: xhigh (Deeper reasoning than high, just below maximum (on supported models))",
+  "inputs": [
+    {
+      "path": "docs/supporting/codex-plugin/run5-fixes/plan.md",
+      "sha256": "356d9eae7c57e065c9af271a13196ff018c9316f98f490c2967a0a4f2860273a"
+    },
+    {
+      "path": "docs/supporting/codex-plugin/run5-fixes/native-identity-evidence.md",
+      "sha256": "632e1e1fd5280ce12ae8dc056abf8a61baa1bfb32192b176030591a4194129c4"
+    },
+    {
+      "path": "docs/supporting/codex-plugin/run5-fixes/reviews/plan-lap-1/reply.json",
+      "sha256": "e38d49ab9c9fd660eaa5c97247d4f3b97b0bc7ce9798b9c3d549963f77667904"
+    },
+    {
+      "path": "docs/supporting/codex-plugin/run5-fixes/reviews/plan-lap-1/assessment.md",
+      "sha256": "7fe7fc2a18a6f52f2b0307ca01bb2f4764ef88642b66ea0909fa0e3c5ca6523e"
+    }
+  ]
+}

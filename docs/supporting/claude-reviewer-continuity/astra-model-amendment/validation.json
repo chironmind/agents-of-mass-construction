@@ -1,0 +1,42 @@
+{
+  "state": "PASS",
+  "subject": "Prepared Astra amendment, not independent review or implementation",
+  "decision_proposal_sha256": "0db4dbf8387e72295029f630dd5e7d03a473c77543d0007f4325be68df4c7087",
+  "proposal_sha256": "14a62fca908e69d040faf0e610855d941f8e74c09c93f7ffa0bad4ae28824256",
+  "author_import_sha256": "2fa18ec97b1a0adb436fa1c7a1174ab8b434dee3a060e5c0a049bce4f37cb71c",
+  "driver_guard_sha256": "f2c410a52a1ad2c94483529a1896555e23233669ae4abe5a7ac92b948a36f65d",
+  "variants": {
+    "strict": {
+      "candidate_sha256": "f37db3247d01ace0ceed4d12a65b58e06b8e1cc76b083c84302886bc3b736c39",
+      "complete_packet_bytes_including_reserves": 579995,
+      "pending_receipt_allowance": 2000,
+      "input_count": 47,
+      "preflight_sha256": "499641c4bc5f1ab59ec1d365cd7ea0589e00a768f43b230ab6e60cba9f6578d0",
+      "diff_sha256": "1a87b07a0587d79ae26c2914f7cda66b721f19c42ff97841ba27d0e2b77aad14"
+    },
+    "validated-review": {
+      "candidate_sha256": "ef47e18202f5cfeeb0f6fdf25ca3b979cd5afcb48aa9819d772c411090ca4f0d",
+      "complete_packet_bytes_including_reserves": 595984,
+      "pending_receipt_allowance": 2000,
+      "input_count": 47,
+      "preflight_sha256": "070a37f4924845fff5d5b8b42cd5411a8f008b2c8e04670bbca80f26808ff101",
+      "diff_sha256": "02248d8e6165706dc1b1b42444aee7e181c4c7c34de1f4353a6eda212c9f65dd"
+    }
+  },
+  "ceiling": 600000,
+  "old_ready_gate_unchanged": true,
+  "old_ready_candidate_sha256": "650e96548900be819c9b58cf21b2a5ded71ada5075bd9812512ae72adba726ac",
+  "original_approved_plan_sha256": "cb678794ccc8cefe92b6cb60c42cf19f66e3f4af62426330f476fc440d97f758",
+  "product_diff_from": "753c5ef9",
+  "product_diff_empty": true,
+  "foreign_owner_notes_unchanged": true,
+  "global_config": "unchanged, as verified by the bounded observation",
+  "RC2_plan_completed_laps": 5,
+  "RC2_plan_limit": 5,
+  "new_review_authorized": false,
+  "new_review_started": false,
+  "RC2_code_completed_laps": 0,
+  "native_author_status": "Both plan-only calls complete; no author process running",
+  "tests": "Syntax, exact author replay, prior gate hashes, complete lossless diff, complete packet sizing, missing-approval refusal. Product suites not rerun: product unchanged; prior entry baseline430 passed.",
+  "limits": "No maximum-context stress test, future adapter qualification, adoption, implementation, installation, push, merge or publication."
+}

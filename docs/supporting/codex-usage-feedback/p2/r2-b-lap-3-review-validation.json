@@ -1,0 +1,35 @@
+{
+  "result": "PASS",
+  "meaning": "Validated completed review, not a zero-findings verdict",
+  "source_revision": "06183a9d",
+  "product_candidate": "0a8213c5",
+  "verdict": "ready with edits",
+  "session_id": "b9ea9af7-095e-404f-8f1b-011d0b1c4868",
+  "settled_by_reviewer": 9,
+  "open_findings": [
+    "L3-1"
+  ],
+  "severity": "MINOR",
+  "completed_B_laps": 3,
+  "parent_completed": 6,
+  "I_remaining": 3,
+  "authority_for_minor_fix": "common/CHARTER.md RULE-12 and contracts.md C3: checked minor fix after child lap exhaustion, explicitly not re-reviewed",
+  "evidence": {
+    "reply": {
+      "path": "reviews/r2-b-lap-3/reply.json",
+      "sha256": "dd8c3ddc290c9061ece350d62bcd5863de77e5ad84890a12fad6a8deedebdf18"
+    },
+    "metadata": {
+      "path": "reviews/r2-b-lap-3/metadata.json",
+      "sha256": "452d13937a7d981b5fd87b1f9d6835b921325b1dfc9f40788b876410d6f79d4c"
+    },
+    "prompt": {
+      "path": "reviews/r2-b-lap-3/prompt.md",
+      "sha256": "d0ca2cc162fc168761862a7a469759ed3ec00fe10439cd7bb1d57ed3a1669c23"
+    },
+    "record": {
+      "path": "reviews/r2-b-lap-3/review.md",
+      "sha256": "2a028042237bd28e259d3a7f58668a1e650b8407eaeec90ed765b08e28201c42"
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "verdict": "ready",
+  "resolved": [
+    {
+      "finding": 1,
+      "status": "RESOLVED",
+      "evidence": "common/scripts/amc_check.py:1864-1867 now lets only the three fixed project companions (docs/GLOSSARY.md, PROPOSALS.md, KNOWN-ISSUES.md) sit outside the active base, and 1881-1882 still refuses status-bearing paths outside it; common/tests/test_deliverables.py:96-116 approves a nested spec with byte-identical CRLF companions, and 118-137 shows foreign deliverable, status-bearing companion and unrelated paths are refused without mutation."
+    },
+    {
+      "finding": 2,
+      "status": "RESOLVED",
+      "evidence": "common/reference/stages/plan.md:52 and 58 now name `<deliverable-root>/supporting/phase-<N>-spec-change.md` for both the gate trigger and the review documents, matching stage-common.md:579/585 and amc_check.py:1351/1358, and common/tests/test_deliverables.py:16-24 pins every such reference in both procedures."
+    },
+    {
+      "finding": 3,
+      "status": "NOT RESOLVED",
+      "evidence": "Standing policy deferral, not reopened: amc_readiness.py:252-255 and amc_check.py:1260/1478-1479 still bind only {subject,id,action}, and supporting_path (amc_check.py:1113-1118) is unchanged, so there is no new evidence or impact."
+    },
+    {
+      "finding": 4,
+      "status": "RESOLVED",
+      "evidence": "common/scripts/amc_context.py:342-361 now inserts or replaces only a delimited AMC:DELIVERABLE sub-block inside the marked section and preserves the edition text, while test_deliverables.py:139-160 proves that both real project-agents templates and the surrounding owner bytes, CRLF included, survive two consecutive starts."
+    },
+    {
+      "finding": 5,
+      "status": "NOT RESOLVED",
+      "evidence": "Standing policy deferral, not reopened: Lifecycle.decision (amc_context.py:416-431) still checks only that Asked/Answer lines and one fenced action are present, and cmd_decision (amc_check.py:429) still needs a current committed context, so there is no changed evidence or impact."
+    }
+  ],
+  "findings": [
+    {
+      "severity": "MINOR",
+      "file": "common/scripts/amc_context.py",
+      "line": 308,
+      "problem": "Workflow: the first AMC intake on an existing repository that has no AMC intake or spec. Trigger: HEAD contains any owner Markdown under docs/design/ (for example ordinary design notes), docs/risks.md, docs/phase-<n>/ or docs/supporting/reviews/. Evidence: Lifecycle.start (lines 308-312) treats any such file as incomplete legacy AMC state and raises before writing anything. intake.md:24-26 makes deliverable-start the only way to initialize, while baseline 7ed28b90 intake step 4 copied the intake template unconditionally. Impact: AMC cannot be adopted on such a repository unless the owner moves their files, even though nested d0001 records would not collide with them. The check fails closed with no data loss. Origin: new start functionality that changes baseline behaviour for this trigger (code-path evidence; not executed). Severity: MINOR because it only affects repositories already using AMC's reserved legacy names, preserves all bytes and has a workaround. The orchestrator may upgrade it if onboarding such repositories is a required release workflow.",
+      "fix": "Treat these paths as partial legacy only when they carry AMC record evidence (AMC frontmatter types or AMC stage commits); otherwise ask the owner for a recorded project decision instead of refusing outright."
+    },
+    {
+      "severity": "MINOR",
+      "file": "common/scripts/amc_check.py",
+      "line": 1017,
+      "problem": "Workflow: running amc:settings as the first command in a brand-new repository (on main, no commits), which settings.md:8-11 allows on clean main. Trigger: recording any settings answer, including 'nothing ticked', runs `<check> decision` (stage-common.md:532-537) before Project setup's first commit. Evidence: cmd_decision now calls require_current_context (amc_check.py:429). Its validate_deliverable_history runs `git log HEAD -- docs/deliverables.md` (1016-1018) and raises 'Cannot inspect deliverable index history' when HEAD has no commits; baseline cmd_decision wrote the record without calling Git. Impact: the procedure cannot record or commit the settings answer. The workaround is to make any initial commit, or to run intake first, since intake's default setup commits before recording any decision. Origin: behaviour change from 7ed28b90 by code-path evidence, not executed. Severity: MINOR because the trigger is narrow, the workaround is simple and nothing is lost. The orchestrator should treat it as a regression if settings-first on an empty repository is a required path.",
+      "fix": "Treat a HEAD with no commits as an empty, unindexed history in validate_deliverable_history/require_current_context, and add an empty-repository decision test."
+    },
+    {
+      "severity": "MINOR",
+      "file": "common/GLOSSARY.md",
+      "line": 28,
+      "problem": "P3 requires glossary definitions to distinguish project context from deliverable authority. The new 'Deliverable context' section (66-73) is generic, while the table still defines deliverable-owned records only by their legacy paths: candidate issue (12), closeout (18), decision record (20), design (22), gate record (27), handoff note (28: `docs/supporting/handoff.md`, written when a run stops) and intake record (32). In an indexed project that handoff path is the project pointer written by start (amc_context.py:327-338; session.md:33), while stage-common.md:661 writes the scoped handoff. Trigger: a worker given the glossary under RULE-14 acts on a term's path. Impact: records may be read or written in the wrong place, for example a stop handoff written over the project pointer; the explicit scoped procedures and the resolver reduce this, and git history keeps the bytes. Origin: incomplete P3 glossary update in new functionality. Severity: MINOR because no supported procedure follows the stale paths.",
+      "fix": "Qualify each deliverable-owned glossary path with `<deliverable-root>` (legacy `docs`), and define the indexed `docs/supporting/handoff.md` as the project entry pointer."
+    }
+  ]
+}

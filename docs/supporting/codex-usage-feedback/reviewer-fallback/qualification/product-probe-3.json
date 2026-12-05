@@ -1,0 +1,70 @@
+{
+  "state": "passed-synthetic-not-a-product-review",
+  "source_revision": "f5c4c9d7922d2694f26bcd9d25e66bcb7b23e349",
+  "profile": {
+    "state": "qualified",
+    "source_binding": {
+      "amc_review_codex.py": "e4bba5e9fc9a61554a26e00913305de0c5492fd5c9f5b415ee0e6bfd2057ad8a",
+      "amc_rpc.py": "b51cbb026674c70cadb997cbf7addf19c010458ef2881982647e40c8d3c352f9",
+      "amc_review.py": "2a3fe15ef6a32f9c9e45b3e3d90d58397854e46187915cba91fb37305918ee1f"
+    },
+    "binding": {
+      "model": "gpt-6.1-sol",
+      "effort": "xhigh"
+    },
+    "native_cli": "amc/0.167.2",
+    "context_window": 475000,
+    "ceiling": 600000,
+    "reserves": {
+      "output": 128000,
+      "host": 64000,
+      "safety": 64000
+    },
+    "evidence": "docs/supporting/temp/amc/review-probe-codex-qualification-20261113T034638-f472d24ce051",
+    "session_id": "01a1d303-b9db-7b91-9623-335262aba5c0"
+  },
+  "qualification_session": "01a1d303-b9db-7b91-9623-335262aba5c0",
+  "fallback_session": "01a1d303-fc68-78a3-a3f6-52004d34be4f",
+  "selection": {
+    "provider": "codex",
+    "route": "fallback",
+    "reason": "stop: claude_10080 94% resets 1794639540.0",
+    "basis": {
+      "preferred": "claude",
+      "policy": "usage-only",
+      "preferred_usage": "stop: claude_10080 94% resets 1794639540.0",
+      "fallback_usage": "unknown codex_10080",
+      "quota_refusal": false
+    },
+    "policy_hash": "e782d584b06c966956f4cfbe2cfeb55200a8df14e275e1c1aa10b4c90334f05f"
+  },
+  "native": {
+    "provider": "codex",
+    "model": "gpt-6.1-sol",
+    "effort": "xhigh",
+    "session_id": "01a1d303-fc68-78a3-a3f6-52004d34be4f",
+    "native_cli": "amc/0.167.2",
+    "fresh_thread": true,
+    "sandbox": {
+      "type": "readOnly",
+      "networkAccess": false
+    },
+    "effective_controls_verified": true,
+    "mcp_tools_empty": true,
+    "context_window": 475000,
+    "final_native_context_tokens": 9798,
+    "aggregate_visible_bytes": 3029,
+    "observed_tool_items": []
+  },
+  "submission": {
+    "attempt_id": "review-synthetic-20261113T034638-d408b2b769af",
+    "instructions_sha256": "360edf99f2d85f346a22c73cd0e66fb6ef49ce2e57cbfebbb1dbeaa8d66f0efe",
+    "packet_sha256": "90560a85ec09790425258841ddc12191110692317200a105511b84936d678650",
+    "reply_sha256": "8aae4476b8f8d1cb5ea7c041cb09de6eac89f0d48690fadf181c2615ef20a216"
+  },
+  "linked_qualification": true,
+  "canonical_record_validation": "PASS; next shared lap is 2",
+  "canonical_record_sha256": "b7d7665625d0beff799dd9b5453ef73f7035790c465501c808d821a0cea42807",
+  "private_fixture": "docs/supporting/codex-usage-feedback/dump/reviewer-fallback/native-product-fixture-1",
+  "no_owner_decision_or_real_subject_lap": true
+}

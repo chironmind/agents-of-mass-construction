@@ -1,0 +1,29 @@
+{
+  "state": "NEEDS_CORRECTION",
+  "meaning": "14 tests pass, but root found two gaps in actual measurement integration before independent lap3",
+  "source_revision": "155b84c04ecdbec27b53c27d4fd91d7510d4c75a",
+  "bindings": {
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-3/measure_lap3.py": "94435ffb99272816adc0d6690a97edf455be2e634071997d53ae9f5c696e9a6c",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-3/fix-map.json": "08df79743890a79c001f850778f50170067a98039e54138f60f8eeb6cce05346",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-3/select_sources.py": "a07deefd4df711c6b6fd3f30445264e13ca6bda7e036f63d2064081b5764a71d",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-3/selection.json": "51bbe210cbf63829a576e0e24159877682e07ea46317f9636b0fe4406304ec3c",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-3/manifest.json": "95112a7a657d19e3cbff462593529f4c2bf7a6e899ccc6b13401a36f68be24b7",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-3/responses.md": "d6e49e4b20ed84686ce3ab1695d45e1a1ed045b35c7b56d32606f0c6885da10e",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-3/rc2_code_split.py": "0290c58bc1cccda7eb8a724f9349a35db325328a45564098f6abd3a6e05acd8f",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-3/forecast.json": "63b2806e0d27e4251340c3a796c67c449045ec17d341e7b32c974f8e0b6a561c",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-3/candidate-proposal.md": "2d3d77439c8089ab24585cb5ea89d4e46dc57fedff5e672b78c9badd33048935",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-3/estimate.json": "963fcde807469576beae041b6d833cd6d3ebac07932c566f88c308eb69ee66e0",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-3/test_lap3.py": "d501492661e95b78639860abe0ff30cb818d92b471c0c6afade0b919a275c55b"
+  },
+  "author_metadata_sha256": "20647d819fdd53a07646a61f39c9f295206796c115709f7c2b19cff9b6dbc5b9",
+  "author_result_sha256": "c3e78b838d856b883ab3d093314e98e0d743bc80e168fa009dfc930eb9aecf1c",
+  "root_probe": {
+    "path": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-3/authoring/root-probe.json",
+    "sha256": "33ac58a1b356e3f836c552f736e33a00e00101ef60b546bfb9bde6c17938a6db"
+  },
+  "findings": [
+    "The surface() wrapper filters missing declared/referenced names before the selector can reject them.",
+    "The actual estimator has no later committed revision/adopted mode; it pins adoption reads to selection.pinned_revision and reads own work files from working tree."
+  ],
+  "next": "Same-session focused repair, within the existing cycle; no independent lap consumed."
+}

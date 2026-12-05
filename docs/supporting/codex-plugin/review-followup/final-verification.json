@@ -1,0 +1,34 @@
+{
+  "verdict": "ready",
+  "model": "claude-opus-5-5",
+  "effort": "xhigh",
+  "files": [
+    {
+      "path": "codex/CHARTER.md",
+      "sha256": "c9f1771d3e2895ed0d70b04ea7e3453a275b1c48ec1d480ed9243123a77ba796",
+      "review": "implementation-lap-2"
+    },
+    {
+      "path": "codex/GLOSSARY.md",
+      "sha256": "25e0be644f600af75d67b2f39c765fc07d05db45e84a463fb93bc6ee34637d7b",
+      "review": "implementation-lap-2"
+    },
+    {
+      "path": "codex/reference/stage-common.md",
+      "sha256": "d21963f541717fa604a057a646a8c92a322ad7bb0065b70b1e9b4836bb6d1270",
+      "review": "implementation-lap-3"
+    },
+    {
+      "path": "codex/reference/stages/build.md",
+      "sha256": "00488cd53ae3666a3fab58e642759a64ad5573f0a2c35f77eca0aed32f0dadc6",
+      "review": "implementation-lap-3"
+    },
+    {
+      "path": "codex/reference/host-codex.md",
+      "sha256": "e6dfcde9302ed12c7bfad76373d59aea0eca417da5abfb8d9a123c5bc4db9d7c",
+      "review": "implementation-lap-2"
+    }
+  ],
+  "original_claude_files_unchanged": 51,
+  "installed_package_files_unchanged": 74
+}

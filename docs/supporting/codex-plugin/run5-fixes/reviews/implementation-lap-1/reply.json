@@ -1,0 +1,76 @@
+{
+  "verdict": "not ready",
+  "resolved": [],
+  "findings": [
+    {
+      "severity": "BLOCKING",
+      "file": "codex/reference/stage-common.md",
+      "line": 231,
+      "problem": "Every review attempt writes an untracked docs/supporting/executions/<attempt>.md into the main checkout (amc_evidence.py:113,123-138), but the lap commit here commits only the lap, its meta and reviewed documents, so the record stays dirty. The next fix builder's main-checkout stray check (build.md:51) then raises a false 'worked outside its worktree' blocker, and a lap-3 document review with --base fails evidence()'s clean-tree check (amc_review.py:49).",
+      "fix": "Require each lap commit, and the commit or blocker report after any failed attempt or preflight, to include that attempt's docs/supporting/executions/ records (including failed retries)."
+    },
+    {
+      "severity": "MINOR",
+      "file": "codex/scripts/amc_preflight.py",
+      "line": 30,
+      "problem": "Signing is treated as required only when `git config --get commit.gpgsign` returns the literal 'true'; Git also accepts yes/on/1, so those configurations skip the signing-agent check that run 5 needed.",
+      "fix": "Use `git config --type=bool --get commit.gpgsign` so Git canonicalizes the boolean before comparing."
+    },
+    {
+      "severity": "MINOR",
+      "file": "codex/scripts/amc_preflight.py",
+      "line": 56,
+      "problem": "A reviewer transport failure is reported only as the exception class plus the executions directory, so the user does not immediately see the bounded category (for example DNS lookup failed) or the exact failed attempt path the plan requires.",
+      "fix": "Have review() attach its execution diagnostic, attempt directory and record to the raised error, and include those fields in checks['reviewer']."
+    },
+    {
+      "severity": "MINOR",
+      "file": "codex/scripts/amc_review.py",
+      "line": 238,
+      "problem": "diagnostic() scans all saved stdout, including the reviewer's own stream-json assistant/structured findings text, so a later validation failure (wrong model, tools, denials) can be committed as a DNS, rate-limit or authentication category whenever the reviewed code mentions those tokens; amc_review.py:123 has the same issue.",
+      "fix": "When every step exited 0, record a fixed response-validation category; otherwise match only stderr and the final result event's error text."
+    },
+    {
+      "severity": "MINOR",
+      "file": "codex/scripts/amc_run.py",
+      "line": 84,
+      "problem": "The controller's amc_usage tool silently ignores account-refresh failures, and the stage-start read (lines 246-247) reports failure without the retained app-server stderr path, so the plan's 'surface account-refresh failure and evidence paths' is unmet on the controller route.",
+      "fix": "On refresh failure, include an unverified refresh state and str(self.server.stderr_path) in the tool response and the stage-start message."
+    },
+    {
+      "severity": "MINOR",
+      "file": "codex/scripts/amc_manage.py",
+      "line": 247,
+      "problem": "Transition handoffs still hard-code 'Codex edition: 0.1.0' after the package was bumped to 0.1.1, so committed transition records misstate provenance.",
+      "fix": "Read the edition string from PLUGIN_ROOT/plugin.json instead of hard-coding it."
+    },
+    {
+      "severity": "MINOR",
+      "file": "docs/supporting/codex-plugin/run5-fixes/implementation.md",
+      "line": 40,
+      "problem": "qualification.json's package manifest differs from the reviewed bytes for scripts/amc_check.py, reference/host-codex.md, stage-common.md, stages/build.md and stages/plan.md (qualification.json:79,84,86,89,92 vs scope-before-review.json:85,87,88,90,91), but the record presents the live preflight without disclosing that it predates those edits.",
+      "fix": "Rerun the bounded preflight on the final bytes, or record the five-file delta and why the preflight code paths are unaffected."
+    },
+    {
+      "severity": "MINOR",
+      "file": "docs/supporting/codex-plugin/run5-fixes/scope-before-review.json",
+      "line": 78,
+      "problem": "The scope inventory lists docs/supporting/risk-check-data.md, which is outside codex/, this work's run5-fixes records and the run-5 incident evidence, with no allowlist classification, so scope confinement is not shown.",
+      "fix": "Classify that path as pre-existing (with baseline evidence) or remove it from this change set, and record the allowlist used."
+    },
+    {
+      "severity": "MINOR",
+      "file": "codex/scripts/amc_review.py",
+      "line": 212,
+      "problem": "The attempt manifest records the reviewed root but not its branch, although the plan requires the reviewed cwd/branch to be recorded separately from the main-checkout owner; document reviews also carry no revision pair.",
+      "fix": "Record `git branch --show-current` and HEAD of the reviewed root in the prepared manifest alongside root and owner."
+    },
+    {
+      "severity": "MINOR",
+      "file": "codex/README.md",
+      "line": 31,
+      "problem": "Under the documented archive-deny profile, `amc_manage.py init` runs a clean() status that traverses archive/ before exclude_archives can take effect (an uncommitted sidecar edit makes clean() fail), so git_process raises at amc_state.py:56-57 and demo setup cannot initialize.",
+      "fix": "Document that the owner must commit amc-codex.json with exclude_archives: true before loading the profile or running init, or have init accept the setting explicitly."
+    }
+  ]
+}

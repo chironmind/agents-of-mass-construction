@@ -1,0 +1,34 @@
+{
+  "verdict": "ready",
+  "resolved": [],
+  "findings": [
+    {
+      "severity": "MINOR",
+      "file": "codex/scripts/amc_manage.py",
+      "line": 295,
+      "problem": "RI finding linked to R3 (common start journal) and R4 (Codex transition and controller). Trigger: a start journal is open and the tree is clean because a start was interrupted before or during its first write. Neither host hook reports start journals. transition's boundary() computes project_status but ignores its start_blockers. Controller.route_input commits the intake-idea answer (amc_run.py:687-689), or with PBBM an unapplied-input record, before Lifecycle.start checks pending(). Either AMC-authored commit moves HEAD past the journal's expected_head. Lifecycle.recover then refuses both resume and abandon ('HEAD changed beyond the recovery decision'), because the diff contains more than the decision, while start keeps refusing on the open journal. The next deliverable can then only proceed by hand-editing private journal state. This is a code-path inference and was not executed. Severity MINOR: the trigger needs an interruption and nothing committed is lost, matching the policy's treatment of R4 L1-1, but no supported recovery route remains.",
+      "fix": "Refuse transition in amc_manage.boundary, and every pre-start commit in Controller.route_input, while Lifecycle.pending() is nonempty, naming the deliverable-recover command, so AMC never moves HEAD past an open start journal."
+    },
+    {
+      "severity": "MINOR",
+      "file": "codex/scripts/amc_host.py",
+      "line": 139,
+      "problem": "RI finding linked to R4 (Codex boundary hook) and R5 (Claude reviewer admission). _boundary_items reads only controller, transition and run-marker state. So a Codex-host review that is validated but not recorded does not block takeover or start while the controller state is saved, for example after a stage paused. Such a review is a docs/supporting/temp/amc/review-* manifest in state validated or with reply.json, or a review-sessions entry that is pending or recovery-needed. Claude's hook, by contrast, blocks its own equivalent result as a non-withdrawable review-result. After a transition, Claude's inspect reads only amc-claude attempts, so it admits a fresh paid Codex call for the same canonical subject and lap. After a next-deliverable start, the Codex result can never be recorded, because cmd_review refuses an inactive deliverable. This is inferred from the code and untested. Severity MINOR: the ledger stays consistent and no committed record is lost; the impact is a stranded completed result and a duplicate reviewer cost.",
+      "fix": "Report Codex-host validated but unrecorded review manifests, and pending or recovery-needed review-session entries, from _boundary_items as non-withdrawable review-result items whose resume names the Codex import and record route."
+    },
+    {
+      "severity": "MINOR",
+      "file": "codex/scripts/amc_manage.py",
+      "line": 268,
+      "problem": "RI finding linked to R3 L1-4's fix and R4's transition. Lifecycle.start keeps the edition's text and maintains a delimited AMC:DELIVERABLE sub-block inside AGENTS.md's marked section. transition's guidance() re.sub replaces everything between AMC:START and AMC:END. Any host transition in an indexed project therefore drops that sub-block, losing its scoped intake and handoff links, its legacy-d0001-handoff snapshot link and its note that project companions stay under docs/. Severity MINOR, guidance only: the generated block still names the deliverable ID, spec and phase paths, the project pointer still links the handoffs, and the next start reinserts the sub-block.",
+      "fix": "Have guidance() carry an existing AMC:DELIVERABLE sub-block verbatim into the regenerated section, or rebuild it from the resolved context, and assert that it survives in a nested transition test."
+    },
+    {
+      "severity": "MINOR",
+      "file": "claude/tests/test_takeover.py",
+      "line": 291,
+      "problem": "Evidence gap against P5/C1: real-command transitions exercise Codex-owned pending intent only as an unfinished revision in a legacy project. The following never go through the real subprocess 'context --boundary' path in either direction; Codex-owned kinds reach transition only through a mocked host_boundary (codex/tests/test_deliverables.py) or through direct hook calls: Codex intent in the nested layout; the wave_gate, pinned chain (R4's latest origin-pin fix), question, controller-recovery and transition-recovery kinds; nested amc/<id>/brief markers and worktrees; and a nested non-withdrawable review-result. No failure is inferred and no waiver is implied. However, nested-layout Codex intent, refusing with state retention and settled by withdrawal through host codex, is currently unproven by the bidirectional matrix P5 requires.",
+      "fix": "Add a nested real-command case in which a pinned unfinished Codex chain and an incomplete wave gate, saved with state 'saved', refuse transition in both directions with snapshot retention, are withdrawn through host codex, and then allow the takeover."
+    }
+  ]
+}

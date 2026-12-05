@@ -1,0 +1,69 @@
+{
+  "verdict": "not ready",
+  "resolved": [],
+  "findings": [
+    {
+      "severity": "BLOCKING",
+      "file": "common/scripts/amc_check.py",
+      "line": 923,
+      "problem": "Owner questions and answers are checked by substring membership, so an answer such as \"Approved only after changes\" also validates a receipt claiming merely \"Approved\". This can discard conditions from split approval or an exhausted blocking apply-fix decision.",
+      "fix": "Parse the complete Asked and Answer fields and compare them exactly, preserving multiline conditions."
+    },
+    {
+      "severity": "BLOCKING",
+      "file": "common/scripts/amc_check.py",
+      "line": 944,
+      "problem": "Removing an active declaration from the working tree or committing its deletion makes the parent and children appear unsplit. This bypasses parent-review refusal, shared accounting and aggregate stage gating despite the preserved Git history.",
+      "fix": "Compare declaration paths against committed split history and reject missing active declarations before admitting legacy behavior."
+    },
+    {
+      "severity": "BLOCKING",
+      "file": "common/scripts/amc_check.py",
+      "line": 783,
+      "problem": "Split recording skips validate_review_scope's canonical output-path check. A valid lap can therefore be written as child/result.md, which status ignores, or with a filename whose number differs from --lap.",
+      "fix": "Validate that every split output is the admitted subject's exact lap-<effective lap>.md path before writing."
+    },
+    {
+      "severity": "BLOCKING",
+      "file": "common/scripts/amc_check.py",
+      "line": 1025,
+      "problem": "The new merge-base operation is rejected by the unchanged Codex Git hook when archive exclusion is enabled; that hook permits only its finite command list. Consequently valid checked-fix settlements make shared status and admission fail on that supported host configuration.",
+      "fix": "Implement the ancestry check using the existing permitted Git command contract and cover checked settlements with Codex archive exclusion enabled."
+    },
+    {
+      "severity": "BLOCKING",
+      "file": "common/scripts/amc_check.py",
+      "line": 1032,
+      "problem": "Required checks are reduced to docs/spec.md's checks list. Document settlements can omit frontmatter, caps and doc_checks, while change settlements can omit the brief's test and diff check, yet still close an exhausted review.",
+      "fix": "Derive and enforce the complete required command set from the declared review type and authoritative parent scope."
+    },
+    {
+      "severity": "BLOCKING",
+      "file": "common/scripts/amc_check.py",
+      "line": 1035,
+      "problem": "The files manifest need only contain an arbitrary nonempty subset. A receipt hashing an unchanged README can therefore remain valid after the actual fixed source changes, allowing stale evidence to complete the gate.",
+      "fix": "Require the bound manifest to cover the complete authoritative affected scope, including deletions, and validate that scope against the fix commit and current state."
+    },
+    {
+      "severity": "BLOCKING",
+      "file": "common/scripts/amc_check.py",
+      "line": 1014,
+      "problem": "Standing parent acceptances have no provenance-preserving carry path: settlement processing reads only child receipts and requires their decision payload to name the child. An original parent-scoped acceptance cannot be reused, so a subsequent child NOT RESOLVED reply makes the accepted finding pending again.",
+      "fix": "Carry original parent acceptance references through declared finding ownership and validate those decisions under their original subject."
+    },
+    {
+      "severity": "BLOCKING",
+      "file": "common/scripts/amc_check.py",
+      "line": 1075,
+      "problem": "Follow-up state accounts only for fixes attached to currently open reviewer findings. A fix of checker minor notes after a ready reply has no representable settlement, so gate_complete remains true despite RULE-12 requiring another lap while budget remains, and exhaustion produces no disclosure.",
+      "fix": "Add bound child revision/outcome accounting for checker-note-only fixes so available follow-ups remain due and exhausted fixes remain disclosed."
+    },
+    {
+      "severity": "BLOCKING",
+      "file": "common/scripts/amc_check.py",
+      "line": 1050,
+      "problem": "Extending an exhausted child's allocation correctly restores follow_up_due but removes the existing fix from both child and parent not_re_reviewed lists before another review occurs. Its fix commit and check evidence consequently disappear from status while the fix remains unreviewed.",
+      "fix": "Retain unreviewed fix coverage and evidence independently of exhaustion until a covering review occurs, while keeping the extended follow-up pending."
+    }
+  ]
+}

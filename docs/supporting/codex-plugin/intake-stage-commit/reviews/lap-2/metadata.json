@@ -1,0 +1,129 @@
+{
+  "session_id": "239c7108-169b-4ba2-b2b1-92a2f66e9f82",
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 35258,
+    "cache_read_input_tokens": 2470,
+    "output_tokens": 16337,
+    "output_tokens_details": {
+      "thinking_tokens": 14666
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 35258,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 16337,
+        "cache_read_input_tokens": 2470,
+        "cache_creation_input_tokens": 35258,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 35258
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 16337,
+      "cacheReadInputTokens": 2470,
+      "cacheCreationInputTokens": 35258,
+      "webSearchRequests": 0,
+      "costUSD": 0.609306,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 14666,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 35258,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "duration_ms": 148514,
+  "num_turns": 2,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "rate_limits": [
+    {
+      "status": "allowed_warning",
+      "resetsAt": 1794034800,
+      "rateLimitType": "seven_day",
+      "utilization": 0.85,
+      "overageStatus": "rejected",
+      "overageDisabledReason": "org_level_disabled",
+      "isUsingOverage": false,
+      "surpassedThreshold": 0.75,
+      "unifiedWindows": {
+        "five_hour": {
+          "utilization": 0.01,
+          "resetsAt": 1793932200,
+          "status": "allowed"
+        },
+        "seven_day": {
+          "utilization": 0.85,
+          "resetsAt": 1794034800,
+          "status": "allowed_warning",
+          "surpassedThreshold": 0.75
+        }
+      },
+      "overageEnabled": false
+    }
+  ],
+  "effort": "xhigh",
+  "effort_status": "Current effort level: xhigh (Deeper reasoning than high, just below maximum (on supported models))",
+  "inputs": [
+    {
+      "path": "docs/supporting/codex-plugin/intake-stage-commit/plan.md",
+      "sha256": "2de5b36ca85aa7bb561b044d3b6ed3c9c611992b650397f6a3c029ddb4452d68"
+    },
+    {
+      "path": "docs/supporting/codex-plugin/intake-stage-commit/reviews/lap-1/reply.json",
+      "sha256": "3100089e5a547aed4a3ac5b02f1d4dffd36a63a6690a5841a516e9a1ae75404d"
+    },
+    {
+      "path": "docs/supporting/codex-plugin/intake-stage-commit/reviews/lap-1/assessment.md",
+      "sha256": "0ea80c54534ddf4a728c2083a6cb54c61324c0eed1f5a7d8d580aea38f35883a"
+    },
+    {
+      "path": "docs/supporting/codex-plugin/intake-stage-commit/change-lap2.patch",
+      "sha256": "466ae6c40beb93b53b42428e52d792dfc0c3841cee36ac0a44138794b3cc76b0"
+    },
+    {
+      "path": "docs/supporting/codex-plugin/intake-stage-commit/validation-lap2.json",
+      "sha256": "4d670eda790a9377d80baa86579d95637ea98926e486cb46a896ed286c871495"
+    },
+    {
+      "path": "codex/reference/stages/intake.md",
+      "sha256": "371b3a7159d9e21bd1f13669ada6ae71203343df16ef4e88ddf77b6239cff936"
+    },
+    {
+      "path": "codex/reference/stage-common.md",
+      "sha256": "5876505345358daddfa0998770136e8ea4d974713bd6f7582435fb216d3d7799"
+    },
+    {
+      "path": "codex/reference/session.md",
+      "sha256": "2a3eb51a7b69f0e86bbc73ad7a81dcb3540f05bed32f1798e7fe5b540d8d6f19"
+    },
+    {
+      "path": "codex/scripts/amc_run.py",
+      "sha256": "421945ef440a138273ae060451812dea898b33978754072d31e8c72d28704335"
+    },
+    {
+      "path": "codex/scripts/amc_rpc.py",
+      "sha256": "a85b46232b8c43bb84e4967d6f68f43ed8a522d34fe82ecc2ca6ed5c64b2c4bc"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+interface:
+  display_name: "AMC intake"
+  short_description: "Interview from a rough idea and record every answer."
+  default_prompt: "Use $amc:intake to interview from a rough idea and record every answer."
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,240 @@
+{
+ "parent": "RC2-code",
+ "parent_limit": 5,
+ "child": "host",
+ "subject": "rc2-code-host",
+ "lap": 1,
+ "limit": 2,
+ "cross_part": true,
+ "declaration_sha256": "9ab0c80f60ac3ce29099e9a4d4375383665db0a4bedddf5e8621b0f19aa8f084",
+ "binding": {
+  "candidate": {
+   "commit": "52ed1e30c8d57bf2765d76637c0c9ee6ed0d1538",
+   "trees": {
+    "claude": "4607151d03cd2e78f0bb956cbb4b7c8c598de587",
+    "common": "97dcadb6be736916a12dc248611f4272b3b5ccb4",
+    "codex": "0da4ea15652c9e6c50c1fe1fd82bc1aab886d26b"
+   }
+  },
+  "child": "host",
+  "lap": 1,
+  "inputs": [
+   {
+    "path": "claude/scripts/amc_host.py",
+    "sha256": "05097fd23d8ce772da5887878217c03a1e3ec22d3fdc2698777c14d6182d3045",
+    "bytes": 28691
+   },
+   {
+    "path": "claude/tests/test_usage.py",
+    "sha256": "bc466e62a7063537c8353d7242584f73076a942fbe0c6462890b9294906ed1c7",
+    "bytes": 24782
+   },
+   {
+    "path": "common/CHARTER.md",
+    "sha256": "728916b0cd11b7c7336bc1cd8f5144d7bb81501e5a54a26e72f768b00fb109cb",
+    "bytes": 23125
+   },
+   {
+    "path": "common/schemas/review.schema.json",
+    "sha256": "8d9c7263285738d8adc54716ee408d0ad892132116f22b7482afe0b61f5a8d9f",
+    "bytes": 1497
+   },
+   {
+    "path": "docs/supporting/claude-reviewer-continuity/approval.json",
+    "sha256": "45bae0559c30fb9820e7734e9f79fae3dd1e1c13f9e4d8d11561f698cbbe68f0",
+    "bytes": 1746
+   },
+   {
+    "path": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/adoption.json",
+    "sha256": "80f9032d0dbd5e16ff0a781ea8c7235b5fc1a2a7b363c80609283681b22d8a0a",
+    "bytes": 2082
+   },
+   {
+    "path": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/allowance-decision.md",
+    "sha256": "31692f3feae64d2d62b4fb7452dd4df8da9025dd99fd29d231fb5c08fe627550",
+    "bytes": 2632
+   },
+   {
+    "path": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/plan-review-validation.json",
+    "sha256": "1b1554d06e6df8438ea343a70ff22571b416cd80f92302ec78a6d51b4bc5e55e",
+    "bytes": 1712
+   },
+   {
+    "path": "docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/excerpts/rc1-continuity.json",
+    "sha256": "e48acbca271e523eaccfba1d1af23bd8960032379286ddf3da690b4908464e6e",
+    "bytes": 7206
+   },
+   {
+    "path": "docs/supporting/claude-reviewer-continuity/rc2-native-qualification.json",
+    "sha256": "23764b07019abed955e98bbd1f5cc7479f58d03e82b6154b654ac966232c3f7b",
+    "bytes": 23705
+   },
+   {
+    "path": "docs/supporting/claude-reviewer-continuity/resumption-2026-11-15/rc2-code/rc2-code-split-declaration.json",
+    "sha256": "9ab0c80f60ac3ce29099e9a4d4375383665db0a4bedddf5e8621b0f19aa8f084",
+    "bytes": 3288
+   },
+   {
+    "path": "docs/supporting/claude-reviewer-continuity/resumption-2026-11-15/rc2-code/rc2_code_split.py",
+    "sha256": "bb4ba5b641b62441c426773d846bcafbe2a72596fc1720c4d9bc2fdc4dddbe41",
+    "bytes": 14775
+   },
+   {
+    "path": "docs/supporting/claude-reviewer-continuity/resumption-2026-11-15/rc2-code/selection.json",
+    "sha256": "536fa7d77f29b9a5013a557836b678cdaa02c74a57165f3a9a1e17707d66b562",
+    "bytes": 19921
+   },
+   {
+    "path": "docs/supporting/claude-reviewer-continuity/reviews/rc2-code-host-lap-1/inputs/adoption.json",
+    "sha256": "2f95e05915c3f33c2746713310dee52990d11afbd87abdae89a5ae4664c76dda",
+    "bytes": 1890
+   },
+   {
+    "path": "docs/supporting/claude-reviewer-continuity/reviews/rc2-code-host-lap-1/inputs/amended-requirements.md",
+    "sha256": "081b61ff9d979008529d4b93699e78ee67e3ac345d533267c7764fad993fd349",
+    "bytes": 12129
+   },
+   {
+    "path": "docs/supporting/claude-reviewer-continuity/reviews/rc2-code-host-lap-1/inputs/change-map.diff",
+    "sha256": "e2b62772ac4d01b2af4add3f0c6c4c53caaf45e99236ad99a2f132690787ade7",
+    "bytes": 15654
+   },
+   {
+    "path": "docs/supporting/claude-reviewer-continuity/reviews/rc2-code-host-lap-1/inputs/check-results.txt",
+    "sha256": "46e5f22cb77f0d7b2c29548e0cc147b5e630a547f42e03822d5b2cda53c144a5",
+    "bytes": 980
+   },
+   {
+    "path": "docs/supporting/claude-reviewer-continuity/reviews/rc2-code-host-lap-1/inputs/decision.md",
+    "sha256": "534613e2c09b0c4642539a632aead51123b89b84b5757e0850b062fb1823ff8a",
+    "bytes": 1347
+   },
+   {
+    "path": "docs/supporting/claude-reviewer-continuity/reviews/rc2-code-host-lap-1/inputs/docs-surface.txt",
+    "sha256": "3301d9da8fd5d6ed8c53dbeb2f2586db5c57ab85c47035179498d591ce576f51",
+    "bytes": 20133
+   },
+   {
+    "path": "docs/supporting/claude-reviewer-continuity/reviews/rc2-code-host-lap-1/inputs/instructions.txt",
+    "sha256": "f26821bcddd667456f3f3045d17d2b84f03f3a2e77fb18cdec5862718d8c6553",
+    "bytes": 1941
+   },
+   {
+    "path": "docs/supporting/claude-reviewer-continuity/reviews/rc2-code-host-lap-1/inputs/interfaces.md",
+    "sha256": "e11659b9452170ea5a7ab9bbad2dcb34a3fe8a29f43edd90083d5c926481c584",
+    "bytes": 10938
+   },
+   {
+    "path": "docs/supporting/claude-reviewer-continuity/reviews/rc2-code-host-lap-1/inputs/o1.json",
+    "sha256": "7f032ee917c03df8fef2084b0422cec3438834e71ca44e6c7360a52abb825986",
+    "bytes": 6693
+   },
+   {
+    "path": "docs/supporting/claude-reviewer-continuity/reviews/rc2-code-host-lap-1/inputs/o2.json",
+    "sha256": "16be8e673a6b151ef1371892cd632756af224fddd289860bf97c2bf234879ace",
+    "bytes": 14485
+   },
+   {
+    "path": "docs/supporting/claude-reviewer-continuity/reviews/rc2-code-host-lap-1/inputs/parent.md",
+    "sha256": "6b73e78232de7a5a487fcef166c0afff979836d263443a05ead42712d487b6cf",
+    "bytes": 16079
+   },
+   {
+    "path": "docs/supporting/claude-reviewer-continuity/reviews/rc2-code-host-lap-1/inputs/plan.md",
+    "sha256": "72e7994f40cddf6501c61601ee3b5ec0f4a1ed75f1417349d11f5023f3c631a9",
+    "bytes": 79055
+   },
+   {
+    "path": "docs/supporting/claude-reviewer-continuity/reviews/rc2-code-host-lap-1/inputs/transport-surface.txt",
+    "sha256": "0fb9437476cefa0e2637e4eef4a660b09767051780dbd77f9c74a5e3dc79c24a",
+    "bytes": 15390
+   },
+   {
+    "path": "docs/supporting/codex-usage-feedback/review_ledger.py",
+    "sha256": "846be0829dd431b3dfd66501e66c684d33b12caaf354d2b7c248cad0869113f5",
+    "bytes": 4917
+   },
+   {
+    "path": "docs/supporting/codex-usage-feedback/reviewer-continuity/approval.json",
+    "sha256": "151e3d675787368007fa8f05eb1982ce79909a4df12931d4300c5788262cfc8c",
+    "bytes": 2118
+   },
+   {
+    "path": "docs/supporting/codex-usage-feedback/reviewer-continuity/claude-handoff.md",
+    "sha256": "9f31c581c958d8586cbfd070025838b0b88eaa1a45d2a6b89d2e49c6eb9d3658",
+    "bytes": 2483
+   },
+   {
+    "path": "docs/supporting/codex-usage-feedback/reviewer-continuity/claude-protected-wording.diff",
+    "sha256": "75441e90e5a0d4e4a6edcfc6e709bdd4b44fb740c9c3fd20bd15f98c990560bc",
+    "bytes": 1217
+   }
+  ],
+  "adoption": {
+   "path": "docs/supporting/claude-reviewer-continuity/resumption-2026-11-15/adoption.json",
+   "sha256": "2f95e05915c3f33c2746713310dee52990d11afbd87abdae89a5ae4664c76dda"
+  },
+  "declaration_sha256": "9ab0c80f60ac3ce29099e9a4d4375383665db0a4bedddf5e8621b0f19aa8f084",
+  "selection_sha256": "536fa7d77f29b9a5013a557836b678cdaa02c74a57165f3a9a1e17707d66b562",
+  "manifest_sha256": "06a4e5dc6e61215e0d0e4fbdb6d6d314084d1a9652b265721175a9b13f4397f4"
+ },
+ "mechanism": {
+  "path": "docs/supporting/claude-reviewer-continuity/resumption-2026-11-15/rc2-code/mechanism.json",
+  "sha256": "2c148308e8a17bcde036f79397d0631a32964ab2b92344c0e057f92eee33f3ed",
+  "files": {
+   "docs/supporting/claude-reviewer-continuity/native-entry-amendment/packet_lossless_amendment.py": "43341f47a067a50313143bce059e7a99b16371eae10f650b96f0a7cc08d9f274",
+   "docs/supporting/claude-reviewer-continuity/native-entry-amendment/request_bytes.py": "2301159847118ede125977bd8eef3c7391b727159c1e71fd8d562ec2a6b31183",
+   "docs/supporting/claude-reviewer-continuity/resumption-2026-11-15/rc2-code/rc2_code_dispatch.py": "38b28c87b66e063941cefbabee0332b2efb7dfe6f9ac832e1e4c24c2ada0c7e0",
+   "docs/supporting/claude-reviewer-continuity/resumption-2026-11-15/rc2-code/rc2_code_review.py": "ec13b53b25a66d404144a7e5d408a85bd99ec21efb702573afc4cb5e70da5064",
+   "docs/supporting/claude-reviewer-continuity/resumption-2026-11-15/rc2-code/rc2_code_split.py": "bb4ba5b641b62441c426773d846bcafbe2a72596fc1720c4d9bc2fdc4dddbe41"
+  },
+  "reader": {
+   "invocation": "separate process: python3 -I -B common/scripts/amc_check.py readiness --root <repository> --review <lap>/review.md (triage beside it)",
+   "files": {
+    "common/scripts/amc_check.py": "e0f86253582f5ca505d1b7d8ec39c9bb5b9f185db62dc8874712d0c78833a596",
+    "common/scripts/amc_readiness.py": "1d0604cc3472e667a1eff0101ec94d0ff18e228b540236d0469fe7c64f2aa3c7",
+    "common/scripts/amc_review_policy.py": "9875a40657eb3cfcb8b0b63dffff637376360fa33fcd65893c83e92002da48a8"
+   }
+  },
+  "producer": {
+   "source_revision": "f885d693ddea1d8be66cd498a33f3a1d2bf805ed",
+   "root": "docs/supporting/codex-usage-feedback/dump/review-readiness/frozen-driver",
+   "proof": {
+    "path": "docs/supporting/review-readiness/frozen-driver.json",
+    "sha256": "e29f919db29b2ac942c5df35129308ca54ab16b6dcc5acd41d1481557754dd83"
+   },
+   "package_hash": "4dbbee7b84c95699b3394a58aed6e0c0a9c78de495d6366fd9359def3b5fc70d",
+   "files": {
+    "codex/scripts/amc_core.py": "5fb8a2765204feea59fcb863a461a617b56b0d052febcccfeb12966f1b7113c0",
+    "codex/scripts/amc_evidence.py": "c7c02f27cadddf46cef789ba4625de2a45bd208b61cf8371dec37be8ca5a3b47",
+    "codex/scripts/amc_package.py": "7a449018e22776fa1f1a5d468e3a224b6452708f2e17c90d95ec6c0683479c0d",
+    "codex/scripts/amc_paths.py": "27acd1676da0d9a96229f59d15a7810ca181883bcc0e9a32e4a0e9d6c96362bc",
+    "codex/scripts/amc_review.py": "6da42d8a03946929beb22bf549b991d6cea71aaaa89b02ea69a42704a7efa4c9",
+    "codex/scripts/amc_review_budget.py": "27cee5a60f90f7e6eb386d283ae21eaaa85472673b19126259a52390fa2b4b83",
+    "codex/scripts/amc_review_codex.py": "15a1252ca090331188fa38f2f9b74bafdd650e925e7a2a8b706026ab28140385",
+    "codex/scripts/amc_rpc.py": "b51cbb026674c70cadb997cbf7addf19c010458ef2881982647e40c8d3c352f9",
+    "codex/scripts/amc_state.py": "a0e9807859bae71b3fabb2db288570d16173ecb1dbe46e629d3bce7f0a32141b",
+    "codex/scripts/amc_usage.py": "fd0c0c3b1acf7193ca0f92d5e8d5e4f7eaeb994c5a0a75b6991196f5ed39e79d",
+    "common/scripts/amc_check.py": "f291cbfff2e6d0f164abb9d611b5a08f04f6430c6e0002a5f802f2f520d69ace",
+    "common/scripts/amc_review_policy.py": "9875a40657eb3cfcb8b0b63dffff637376360fa33fcd65893c83e92002da48a8",
+    "docs/supporting/codex-usage-feedback/review_ledger.py": "846be0829dd431b3dfd66501e66c684d33b12caaf354d2b7c248cad0869113f5"
+   }
+  },
+  "route": {
+   "provider": "codex",
+   "fixture": "docs/supporting/codex-usage-feedback/dump/reviewer-fallback/native-product-fixture-1",
+   "binding": {
+    "model": "gpt-6.1-sol",
+    "effort": "xhigh"
+   },
+   "guard_limit": 588000,
+   "reserve": 12000,
+   "ceiling": 600000
+  }
+ },
+ "packet": {
+  "prompt_sha256": "8019ed0033d4f6f8d80c4b6349ca8e7c8f306432e81477545c21c0875f81ef78",
+  "prompt_bytes": 352760,
+  "schema_sha256": "8d9c7263285738d8adc54716ee408d0ad892132116f22b7482afe0b61f5a8d9f"
+ }
+}

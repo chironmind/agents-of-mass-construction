@@ -1,0 +1,138 @@
+{
+  "source_revision": "411b0fa7a405e34cef2ed73956b5718d6723e298",
+  "assembler": "codex/scripts/amc_review.py:evidence",
+  "assembler_sha256": "0acb258d7d205536f5342a6330d867832054d29fda8d2c30f24739d7d99356ab",
+  "generator_sha256": "74c904221d4b150e4b1ffa335ebc8d60f2bf8d8a9802ed5e0ce194e3c36b104a",
+  "rows": [
+    {
+      "group": "existing",
+      "path": "codex/scripts/amc_manage.py",
+      "raw_bytes": 25173,
+      "lines": 415,
+      "numbered_bytes_with_separator": 27175,
+      "sha256": "93afe740b9ed2e58a732779ffdf71a179f7801cd20832e609edcb687442aaf5e"
+    },
+    {
+      "group": "existing",
+      "path": "codex/scripts/amc_run.py",
+      "raw_bytes": 39517,
+      "lines": 587,
+      "numbered_bytes_with_separator": 42376,
+      "sha256": "dab0db745a8411c12005eabd34ec72443cef0d05c21dda3807cb5978bffdffba"
+    },
+    {
+      "group": "existing",
+      "path": "codex/scripts/amc_pbbm.py",
+      "raw_bytes": 7834,
+      "lines": 173,
+      "numbered_bytes_with_separator": 8624,
+      "sha256": "89246de24d801fd1390da982ad115f6b10623aebd15988f65f17ba7ee317711b"
+    },
+    {
+      "group": "existing",
+      "path": "codex/reference/host-codex.md",
+      "raw_bytes": 28235,
+      "lines": 388,
+      "numbered_bytes_with_separator": 30104,
+      "sha256": "ada13b47712330408758db4ef8c51c71e2b57cb853a66ead2e03758e670de91e"
+    },
+    {
+      "group": "existing",
+      "path": "codex/tests/test_runtime.py",
+      "raw_bytes": 27060,
+      "lines": 355,
+      "numbered_bytes_with_separator": 28762,
+      "sha256": "a6a79a34841e3bc0314a316e8ce487c1a6758ee89de39f069af8d6b9df784193"
+    },
+    {
+      "group": "existing",
+      "path": "codex/tests/test_pbbm.py",
+      "raw_bytes": 19660,
+      "lines": 365,
+      "numbered_bytes_with_separator": 21409,
+      "sha256": "0ad63a6db57893840ad2b778cd6cc144fbc9bdb466d8a5585207c9c7abe56382"
+    },
+    {
+      "group": "existing",
+      "path": "codex/tests/test_iteration.py",
+      "raw_bytes": 31993,
+      "lines": 492,
+      "numbered_bytes_with_separator": 34382,
+      "sha256": "2e2b08efce5a65a03e38cab8c593782b5fb85d49444ade0f284e3cb457fdd1e1"
+    },
+    {
+      "group": "context",
+      "path": "codex/scripts/amc_state.py",
+      "raw_bytes": 10515,
+      "lines": 225,
+      "numbered_bytes_with_separator": 11566,
+      "sha256": "8dcccbfe03ccf6e13e72f851872e36494494ed8c694d747fc1fb096b6cf0069c"
+    },
+    {
+      "group": "context",
+      "path": "codex/scripts/amc_evidence.py",
+      "raw_bytes": 6958,
+      "lines": 154,
+      "numbered_bytes_with_separator": 7657,
+      "sha256": "c7c02f27cadddf46cef789ba4625de2a45bd208b61cf8371dec37be8ca5a3b47"
+    },
+    {
+      "group": "context",
+      "path": "docs/supporting/codex-usage-feedback/p0/p1-authority-context.md",
+      "raw_bytes": 5775,
+      "lines": 81,
+      "numbered_bytes_with_separator": 6168,
+      "sha256": "09e371728846a24b9905924742cad65cbd472c93e7e067845c3e748f7dcc91a5"
+    },
+    {
+      "group": "context",
+      "path": "docs/supporting/codex-usage-feedback/p0/ToolRequestUserInputParams.json",
+      "raw_bytes": 2143,
+      "lines": 98,
+      "numbered_bytes_with_separator": 2613,
+      "sha256": "fda15b62e7446105b59c8ed85c908abed2a47db70653e57c92c47a2f204fa77a"
+    },
+    {
+      "group": "context",
+      "path": "docs/supporting/codex-usage-feedback/p0/ToolRequestUserInputResponse.json",
+      "raw_bytes": 793,
+      "lines": 34,
+      "numbered_bytes_with_separator": 1009,
+      "sha256": "5073b245f741fa8ce62ec52e4dd1809b7831f9c4284c279a78abc9b171f8e3f2"
+    },
+    {
+      "group": "context",
+      "path": "docs/supporting/codex-usage-feedback/p0/p1-entry-decision.md",
+      "raw_bytes": 3420,
+      "lines": 53,
+      "numbered_bytes_with_separator": 3698,
+      "sha256": "c9d6614b819247b89efd71c42f1bdf39f98d933a7f29447ad4c05fa7f96fc25a"
+    }
+  ],
+  "generator_binding": "exact execution hash recorded by running script; uncommitted at execution, committed-byte comparison recorded separately before review",
+  "wrapper_bytes": 2612,
+  "wrapper_sha256": "065beea430e7dd5cd228a95fac718466ccbab6c85fb1ab0d14e953386dd65265",
+  "fixed_preamble_and_markers_bytes": 326,
+  "composition": "New helper/tests supplied once in full as additions with path/mode metadata; complete diff covers modified existing files. No changed code omitted. Lap 2 adds prior findings/dispositions/fix diff to the complete fixed subject.",
+  "diff_allowance_basis": "10000 raw net existing-file growth + 2*5000 replaced existing bytes + 5000 line prefixes/context/hunk/file and new-file-manifest overhead = 25000. Estimates are not per-file caps; actual full evidence is always measured.",
+  "lap2_allowance_basis": "Comparable R0 lap-2 reply 12881 + dispositions 6757 + 10000 fix-diff allowance = 29638; rounded up to 30000. Counts include serialized text; remeasure actual R1 records.",
+  "measured_numbered_bytes": {
+    "existing": 192832,
+    "context": 32711
+  },
+  "serialized_byte_allowances": {
+    "existing_file_growth_numbered": 11000,
+    "new_helper_numbered": 18000,
+    "new_tests_numbered": 27000,
+    "modified_existing_diff_and_new_file_manifest": 25000,
+    "r0_outcome_and_validation": 5000,
+    "instructions_schema_and_separators": 2740,
+    "lap2_findings_dispositions_and_fix_diff": 30000
+  },
+  "lap1_estimated_visible_bytes": 314283,
+  "lap2_estimated_visible_bytes": 344283,
+  "each_lap_hard_ceiling": 350000,
+  "lap2_headroom": 5717,
+  "scope": "Full changed files, complete scoped diff, applicable authority, dependencies, native schemas, validation and previous findings; never omit required evidence",
+  "limit": "Estimates, not a promise of fit. Re-estimate during coding and measure/hash each complete actual request before dispatch; exceeding the ceiling stops for the already-approved reproposal rule."
+}

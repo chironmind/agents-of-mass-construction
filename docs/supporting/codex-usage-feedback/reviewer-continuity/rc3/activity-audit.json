@@ -1,0 +1,1874 @@
+{
+  "kind": "B1 retained-lap structural audit",
+  "new_model_calls": 0,
+  "inventory": {
+    "canonical_codex_laps": 33,
+    "ledger_reconciled": true,
+    "native_rollouts_present": 33,
+    "notification_streams_present": 33,
+    "activity_observed_laps": 0
+  },
+  "limits": [
+    "Reasoning and message content was not inspected or reported.",
+    "Tool declarations do not establish invocation or containment.",
+    "Unknown server-request coverage neither clears nor reopens a verdict.",
+    "No historical receipt, review or verdict was rewritten; this is not current native qualification."
+  ],
+  "rpc_source": {
+    "path": "codex/scripts/amc_rpc.py",
+    "sha256": "b51cbb026674c70cadb997cbf7addf19c010458ef2881982647e40c8d3c352f9"
+  },
+  "laps": [
+    {
+      "session_id": "01a1d29f-a61c-7101-96ae-b4317ea168fe",
+      "metadata": "docs/supporting/codex-usage-feedback/reviews/rf-plan-lap-1/metadata.json",
+      "metadata_sha256": "354dc355ec11f876033af7492d9a1426714603fbd430baaf79afaec305e63d6f",
+      "ledger": {
+        "path": "docs/supporting/codex-usage-feedback/reviews/rf-plan-ledger.json",
+        "sha256": "23777d85dd59404b0a661fff6b182016497782488df8cb4233eab029196a5eb5",
+        "lap": 1
+      },
+      "native_rollout_count": 1,
+      "event_channel_count": 1,
+      "manifests": [],
+      "channels": [
+        {
+          "kind": "native-rollout",
+          "sha256": "4860cadfd257d5900ea45cf845a5f81bf52695fd5e9466b68d7e7425b1cc7d4a",
+          "bytes": 519906,
+          "path_sha256": "c8fe20762c65efb59be2751df5e64f1f856ec6a698b6e0044ee7dc0af52fb382"
+        },
+        {
+          "kind": "notification-events",
+          "path": "docs/supporting/codex-usage-feedback/dump/reviewer-fallback/rf-plan-lap-1/events.jsonl",
+          "sha256": "3c9595f21a97729e28009fcfe448e029628d383edd57e10d1a885e507b249cc8",
+          "bytes": 333298
+        }
+      ],
+      "item_counts": {
+        "UserMessage": 1,
+        "Reasoning": 19,
+        "AgentMessage": 1
+      },
+      "response_types": {
+        "additional_tools": 1,
+        "message": 7,
+        "reasoning": 19
+      },
+      "declared_tools": [
+        "collaboration.followup_task",
+        "collaboration.interrupt_agent",
+        "collaboration.list_agents",
+        "collaboration.send_message",
+        "collaboration.spawn_agent",
+        "collaboration.wait_agent",
+        "functions.exec",
+        "functions.request_user_input",
+        "functions.request_user_input_async",
+        "functions.wait"
+      ],
+      "observed_activity": [],
+      "activity_observation": "none observed in retained channels",
+      "server_request_coverage": "unknown: notification callback excludes server requests; no separately bound complete request stream is claimed"
+    },
+    {
+      "session_id": "01a1d2a7-3b1d-7f03-bcab-8bb6232487ca",
+      "metadata": "docs/supporting/codex-usage-feedback/reviews/r0-lap-8/metadata.json",
+      "metadata_sha256": "fad00cab00fb4e485be93f9cadd201fadbe93b76746a53849cfb3cc00bf636f9",
+      "ledger": {
+        "path": "docs/supporting/codex-usage-feedback/reviews/r0-ledger.json",
+        "sha256": "4515b52c9183322e00532b94344d8d9ae74b92b50f3535353320804e38e078aa",
+        "lap": 8
+      },
+      "native_rollout_count": 1,
+      "event_channel_count": 1,
+      "manifests": [],
+      "channels": [
+        {
+          "kind": "native-rollout",
+          "sha256": "e1a59133ead5102732e36031f636bca8bb8f490f5c52b2b245ff9b864fb2869a",
+          "bytes": 404257,
+          "path_sha256": "f8ee79198fff803b682686267a6204b71e24aac377ba5dbbd0f9e3a1858debf1"
+        },
+        {
+          "kind": "notification-events",
+          "path": "docs/supporting/codex-usage-feedback/dump/reviewer-fallback/r0-lap-8/events.jsonl",
+          "sha256": "a37d319fde1df1428344fd212e4be0f76b002a2fa05dd89d1f606ee1b4dcd1c0",
+          "bytes": 338652
+        }
+      ],
+      "item_counts": {
+        "UserMessage": 1,
+        "Reasoning": 6,
+        "AgentMessage": 1
+      },
+      "response_types": {
+        "additional_tools": 1,
+        "message": 7,
+        "reasoning": 6
+      },
+      "declared_tools": [
+        "collaboration.followup_task",
+        "collaboration.interrupt_agent",
+        "collaboration.list_agents",
+        "collaboration.send_message",
+        "collaboration.spawn_agent",
+        "collaboration.wait_agent",
+        "functions.exec",
+        "functions.request_user_input",
+        "functions.request_user_input_async",
+        "functions.wait"
+      ],
+      "observed_activity": [],
+      "activity_observation": "none observed in retained channels",
+      "server_request_coverage": "unknown: notification callback excludes server requests; no separately bound complete request stream is claimed"
+    },
+    {
+      "session_id": "01a1d2b4-73dd-7f23-85b9-128a7a315878",
+      "metadata": "docs/supporting/codex-usage-feedback/reviews/rf-plan-lap-2/metadata.json",
+      "metadata_sha256": "fd3f242fbb401a30e0ec3e78d7c75c5b1dffa8427b27f6620573f7ca9f30da75",
+      "ledger": {
+        "path": "docs/supporting/codex-usage-feedback/reviews/rf-plan-ledger.json",
+        "sha256": "23777d85dd59404b0a661fff6b182016497782488df8cb4233eab029196a5eb5",
+        "lap": 2
+      },
+      "native_rollout_count": 1,
+      "event_channel_count": 1,
+      "manifests": [],
+      "channels": [
+        {
+          "kind": "native-rollout",
+          "sha256": "7d549758a1eb64a3de9b839b2bdaa8a9393b789c41cb6c9782fd9757b18fefc7",
+          "bytes": 510405,
+          "path_sha256": "271bb60769c6d5ea18df705c1fae36ea3a5b4a8a4309a9482f7f435134fc0d11"
+        },
+        {
+          "kind": "notification-events",
+          "path": "docs/supporting/codex-usage-feedback/dump/reviewer-fallback/rf-plan-lap-2/events.jsonl",
+          "sha256": "21918fb4b94cb3eb7f4bf5aafad8ec8891ae2e3574dc03057a96e6acafbb5fbe",
+          "bytes": 413339
+        }
+      ],
+      "item_counts": {
+        "UserMessage": 1,
+        "Reasoning": 6,
+        "AgentMessage": 1
+      },
+      "response_types": {
+        "additional_tools": 1,
+        "message": 7,
+        "reasoning": 6
+      },
+      "declared_tools": [
+        "collaboration.followup_task",
+        "collaboration.interrupt_agent",
+        "collaboration.list_agents",
+        "collaboration.send_message",
+        "collaboration.spawn_agent",
+        "collaboration.wait_agent",
+        "functions.exec",
+        "functions.request_user_input",
+        "functions.request_user_input_async",
+        "functions.wait"
+      ],
+      "observed_activity": [],
+      "activity_observation": "none observed in retained channels",
+      "server_request_coverage": "unknown: notification callback excludes server requests; no separately bound complete request stream is claimed"
+    },
+    {
+      "session_id": "01a1d2e9-8c1e-7c50-af96-20b843933af2",
+      "metadata": "docs/supporting/codex-usage-feedback/reviews/rf-code-lap-1/metadata.json",
+      "metadata_sha256": "77d4c5c45ea287feb850b1113188bca8a475048edff792d25e54619d487e6596",
+      "ledger": {
+        "path": "docs/supporting/codex-usage-feedback/reviews/rf-code-ledger.json",
+        "sha256": "0a1de198bba2260c1af57826a61ff0820cca7b9f7c140b391ffa54c878348133",
+        "lap": 1
+      },
+      "native_rollout_count": 1,
+      "event_channel_count": 1,
+      "manifests": [],
+      "channels": [
+        {
+          "kind": "native-rollout",
+          "sha256": "2bad7047695a056acbce2895fc291e810a50ffe6ab28d4edbf446b035ae97c36",
+          "bytes": 1376817,
+          "path_sha256": "97879fc6a8106e9ffad7c359583d6f06a2983666a65136ad6d636a63bf563821"
+        },
+        {
+          "kind": "notification-events",
+          "path": "docs/supporting/codex-usage-feedback/dump/reviewer-fallback/rf-code-lap-1/events.jsonl",
+          "sha256": "3fbfe7de8e8ef1b9fbe2b47352d93a44a0d54910264a17f7a89751c906e77579",
+          "bytes": 1293631
+        }
+      ],
+      "item_counts": {
+        "UserMessage": 5,
+        "AgentMessage": 5,
+        "Reasoning": 25
+      },
+      "response_types": {
+        "additional_tools": 1,
+        "message": 15,
+        "reasoning": 25
+      },
+      "declared_tools": [
+        "collaboration.followup_task",
+        "collaboration.interrupt_agent",
+        "collaboration.list_agents",
+        "collaboration.send_message",
+        "collaboration.spawn_agent",
+        "collaboration.wait_agent",
+        "functions.exec",
+        "functions.request_user_input",
+        "functions.request_user_input_async",
+        "functions.wait"
+      ],
+      "observed_activity": [],
+      "activity_observation": "none observed in retained channels",
+      "server_request_coverage": "unknown: notification callback excludes server requests; no separately bound complete request stream is claimed"
+    },
+    {
+      "session_id": "01a1d2f9-47ce-7953-8b38-ccd55621c4ab",
+      "metadata": "docs/supporting/codex-usage-feedback/reviews/rf-code-lap-2/metadata.json",
+      "metadata_sha256": "26bb11c7540aa8134af2badc96bfcd42c6a66f177ad2878e2aa01962e7958bf1",
+      "ledger": {
+        "path": "docs/supporting/codex-usage-feedback/reviews/rf-code-ledger.json",
+        "sha256": "0a1de198bba2260c1af57826a61ff0820cca7b9f7c140b391ffa54c878348133",
+        "lap": 2
+      },
+      "native_rollout_count": 1,
+      "event_channel_count": 1,
+      "manifests": [],
+      "channels": [
+        {
+          "kind": "native-rollout",
+          "sha256": "998bddfe8131c9e6ab9a0389e26362363ab02d4b7c5ea95454db2a2884ece431",
+          "bytes": 1547562,
+          "path_sha256": "93bdaf6d4bb09a32911c105216fd6a86cf175f08d4e6de8b2c098b4d7d9710d3"
+        },
+        {
+          "kind": "notification-events",
+          "path": "docs/supporting/codex-usage-feedback/dump/reviewer-fallback/rf-code-lap-2/events.jsonl",
+          "sha256": "b62582aa858d4e45beed1a4c7036fed95ee2f9e07c115dfc6d3a01f1ea327e16",
+          "bytes": 1382078
+        }
+      ],
+      "item_counts": {
+        "UserMessage": 6,
+        "Reasoning": 27,
+        "AgentMessage": 6
+      },
+      "response_types": {
+        "additional_tools": 1,
+        "message": 17,
+        "reasoning": 27
+      },
+      "declared_tools": [
+        "collaboration.followup_task",
+        "collaboration.interrupt_agent",
+        "collaboration.list_agents",
+        "collaboration.send_message",
+        "collaboration.spawn_agent",
+        "collaboration.wait_agent",
+        "functions.exec",
+        "functions.request_user_input",
+        "functions.request_user_input_async",
+        "functions.wait"
+      ],
+      "observed_activity": [],
+      "activity_observation": "none observed in retained channels",
+      "server_request_coverage": "unknown: notification callback excludes server requests; no separately bound complete request stream is claimed"
+    },
+    {
+      "session_id": "01a1d304-8393-7cc1-9f6b-a0e94f2e5cb6",
+      "metadata": "docs/supporting/codex-usage-feedback/reviews/rf-code-lap-3/metadata.json",
+      "metadata_sha256": "7cb247bbef7dcd47bb525c4b28ed5347b910b8f381708b497b8140b2f89a4333",
+      "ledger": {
+        "path": "docs/supporting/codex-usage-feedback/reviews/rf-code-ledger.json",
+        "sha256": "0a1de198bba2260c1af57826a61ff0820cca7b9f7c140b391ffa54c878348133",
+        "lap": 3
+      },
+      "native_rollout_count": 1,
+      "event_channel_count": 1,
+      "manifests": [],
+      "channels": [
+        {
+          "kind": "native-rollout",
+          "sha256": "5cb7a8ef33348ad0fb675437489f2dec954a87a0b7f1daa80b5513b1c1d5adba",
+          "bytes": 918906,
+          "path_sha256": "a1d8c10b948bbaf5108a3297ea95d40e627cc4935a9eefc6f33e31c2bf7ae0e7"
+        },
+        {
+          "kind": "notification-events",
+          "path": "docs/supporting/codex-usage-feedback/dump/reviewer-fallback/rf-code-lap-3/events.jsonl",
+          "sha256": "8b0fb3e2ae5e4cb51200a411aa5f2ec12a8216080ba61d4c959a02e7cfe857b1",
+          "bytes": 834899
+        }
+      ],
+      "item_counts": {
+        "UserMessage": 4,
+        "Reasoning": 6,
+        "AgentMessage": 4
+      },
+      "response_types": {
+        "additional_tools": 1,
+        "message": 13,
+        "reasoning": 6
+      },
+      "declared_tools": [
+        "collaboration.followup_task",
+        "collaboration.interrupt_agent",
+        "collaboration.list_agents",
+        "collaboration.send_message",
+        "collaboration.spawn_agent",
+        "collaboration.wait_agent",
+        "functions.exec",
+        "functions.request_user_input",
+        "functions.request_user_input_async",
+        "functions.wait"
+      ],
+      "observed_activity": [],
+      "activity_observation": "none observed in retained channels",
+      "server_request_coverage": "unknown: notification callback excludes server requests; no separately bound complete request stream is claimed"
+    },
+    {
+      "session_id": "01a1d323-bbad-7253-8dd9-bc4c43bfbb44",
+      "metadata": "docs/supporting/codex-usage-feedback/reviews/r1-lap-1/metadata.json",
+      "metadata_sha256": "8c006bd04122c2751785d99ad43b414315c04b3b154e91075acc0bf0750cdd12",
+      "ledger": {
+        "path": "docs/supporting/codex-usage-feedback/reviews/r1-ledger.json",
+        "sha256": "407b81f99f4a1db61c144f01e70a82d87ea91276ade16bda8a5497ed3c864f2e",
+        "lap": 1
+      },
+      "native_rollout_count": 1,
+      "event_channel_count": 1,
+      "manifests": [
+        {
+          "path": "docs/supporting/codex-usage-feedback/dump/reviewer-fallback/native-product-fixture-1/docs/supporting/temp/amc/review-R1-r1-lap-1-20261113T042136-2d0f8bca7b67/manifest.json",
+          "sha256": "05880ed3c5c7222d6c8e7bf8ab7675d1326123f9b4797de17f893e7b0afb7bcd"
+        }
+      ],
+      "channels": [
+        {
+          "kind": "native-rollout",
+          "sha256": "71cc1c5c3cfba2e57001f2d1b696faceefe83e2aaf9ad810b8a30d29ce94cb20",
+          "bytes": 1317438,
+          "path_sha256": "2280874e05ae43e70c49b1dd6c18c6c0dd7a8fb089fbbc48250925d00af7c466"
+        },
+        {
+          "kind": "notification-events",
+          "path": "docs/supporting/codex-usage-feedback/dump/reviewer-fallback/native-product-fixture-1/docs/supporting/temp/amc/review-R1-r1-lap-1-20261113T042136-2d0f8bca7b67/codex.events.jsonl",
+          "sha256": "0729bcf52218ac89804afd2d0494fe8a3df52b7088a3273d9ba81f7fcb601ca6",
+          "bytes": 1113456
+        }
+      ],
+      "item_counts": {
+        "UserMessage": 4,
+        "AgentMessage": 4,
+        "Reasoning": 31
+      },
+      "response_types": {
+        "additional_tools": 1,
+        "message": 13,
+        "reasoning": 31
+      },
+      "declared_tools": [
+        "collaboration.followup_task",
+        "collaboration.interrupt_agent",
+        "collaboration.list_agents",
+        "collaboration.send_message",
+        "collaboration.spawn_agent",
+        "collaboration.wait_agent",
+        "functions.exec",
+        "functions.request_user_input",
+        "functions.request_user_input_async",
+        "functions.wait"
+      ],
+      "observed_activity": [],
+      "activity_observation": "none observed in retained channels",
+      "server_request_coverage": "unknown: notification callback excludes server requests; no separately bound complete request stream is claimed"
+    },
+    {
+      "session_id": "01a1d337-f701-73f0-8f36-8cb802cc2dcd",
+      "metadata": "docs/supporting/codex-usage-feedback/reviews/r1-lap-2/metadata.json",
+      "metadata_sha256": "46f1f4051c20bf56c8e4cd7f983467ac5492a1f32b4a536959d633908d6bf242",
+      "ledger": {
+        "path": "docs/supporting/codex-usage-feedback/reviews/r1-ledger.json",
+        "sha256": "407b81f99f4a1db61c144f01e70a82d87ea91276ade16bda8a5497ed3c864f2e",
+        "lap": 2
+      },
+      "native_rollout_count": 1,
+      "event_channel_count": 1,
+      "manifests": [
+        {
+          "path": "docs/supporting/codex-usage-feedback/dump/reviewer-fallback/native-product-fixture-1/docs/supporting/temp/amc/review-R1-r1-lap-2-20261113T044342-889e35971488/manifest.json",
+          "sha256": "c7a7253771464d74e33b0e4e4bb929b9712c7a298552bc3e40a8db511f8361f2"
+        }
+      ],
+      "channels": [
+        {
+          "kind": "native-rollout",
+          "sha256": "f2c868a0b3eaf5c4e5fcd31ccfa2c6208c90d3d80152d49f9ae6fbee25db5016",
+          "bytes": 1526691,
+          "path_sha256": "315702c05bf56ee8b2fe862e652a273efdaabe60f25c724d48de76513c1cf372"
+        },
+        {
+          "kind": "notification-events",
+          "path": "docs/supporting/codex-usage-feedback/dump/reviewer-fallback/native-product-fixture-1/docs/supporting/temp/amc/review-R1-r1-lap-2-20261113T044342-889e35971488/codex.events.jsonl",
+          "sha256": "267b5c804d6d234781cfc130356f34dbdf222665b28adb2e7e0b23be2ce1003c",
+          "bytes": 1312742
+        }
+      ],
+      "item_counts": {
+        "UserMessage": 5,
+        "Reasoning": 36,
+        "AgentMessage": 5
+      },
+      "response_types": {
+        "additional_tools": 1,
+        "message": 15,
+        "reasoning": 36
+      },
+      "declared_tools": [
+        "collaboration.followup_task",
+        "collaboration.interrupt_agent",
+        "collaboration.list_agents",
+        "collaboration.send_message",
+        "collaboration.spawn_agent",
+        "collaboration.wait_agent",
+        "functions.exec",
+        "functions.request_user_input",
+        "functions.request_user_input_async",
+        "functions.wait"
+      ],
+      "observed_activity": [],
+      "activity_observation": "none observed in retained channels",
+      "server_request_coverage": "unknown: notification callback excludes server requests; no separately bound complete request stream is claimed"
+    },
+    {
+      "session_id": "01a1d345-52c1-73e3-9cd3-4c5776577d53",
+      "metadata": "docs/supporting/codex-usage-feedback/reviews/r1-lap-3/metadata.json",
+      "metadata_sha256": "4773251043c02f9c71c0ff0d562f77fb2eb8710378abbe8eec1aea868693ec6c",
+      "ledger": {
+        "path": "docs/supporting/codex-usage-feedback/reviews/r1-ledger.json",
+        "sha256": "407b81f99f4a1db61c144f01e70a82d87ea91276ade16bda8a5497ed3c864f2e",
+        "lap": 3
+      },
+      "native_rollout_count": 1,
+      "event_channel_count": 1,
+      "manifests": [
+        {
+          "path": "docs/supporting/codex-usage-feedback/dump/reviewer-fallback/native-product-fixture-1/docs/supporting/temp/amc/review-R1-r1-lap-3-20261113T045817-ad6613187541/manifest.json",
+          "sha256": "b22276c655b90202caffcbf8fc3ec375091115f16311be0e2ec9e106d2aeb57f"
+        }
+      ],
+      "channels": [
+        {
+          "kind": "native-rollout",
+          "sha256": "dbb8333f39a20cfc5bb394fa2f3137318e7c412ec3966fe376d4d70098b0afbe",
+          "bytes": 1174557,
+          "path_sha256": "a755c36c62973b17f7cf1419c45014f93100a0c99f22e637a0044fa77db2cfca"
+        },
+        {
+          "kind": "notification-events",
+          "path": "docs/supporting/codex-usage-feedback/dump/reviewer-fallback/native-product-fixture-1/docs/supporting/temp/amc/review-R1-r1-lap-3-20261113T045817-ad6613187541/codex.events.jsonl",
+          "sha256": "bebfaa9df96c41b83c5fef64f3fbf7cde672f2ea0a78c55c53f6d614440e5dec",
+          "bytes": 1110419
+        }
+      ],
+      "item_counts": {
+        "UserMessage": 5,
+        "Reasoning": 7,
+        "AgentMessage": 5
+      },
+      "response_types": {
+        "additional_tools": 1,
+        "message": 15,
+        "reasoning": 7
+      },
+      "declared_tools": [
+        "collaboration.followup_task",
+        "collaboration.interrupt_agent",
+        "collaboration.list_agents",
+        "collaboration.send_message",
+        "collaboration.spawn_agent",
+        "collaboration.wait_agent",
+        "functions.exec",
+        "functions.request_user_input",
+        "functions.request_user_input_async",
+        "functions.wait"
+      ],
+      "observed_activity": [],
+      "activity_observation": "none observed in retained channels",
+      "server_request_coverage": "unknown: notification callback excludes server requests; no separately bound complete request stream is claimed"
+    },
+    {
+      "session_id": "01a1d349-8e46-74f2-af4a-60ec63591d73",
+      "metadata": "docs/supporting/codex-usage-feedback/reviews/r1-lap-4/metadata.json",
+      "metadata_sha256": "6b033f78e8dcce69777c58046faa9465518ab7a058d4a8f7ae66cf507e5466ae",
+      "ledger": {
+        "path": "docs/supporting/codex-usage-feedback/reviews/r1-ledger.json",
+        "sha256": "407b81f99f4a1db61c144f01e70a82d87ea91276ade16bda8a5497ed3c864f2e",
+        "lap": 4
+      },
+      "native_rollout_count": 1,
+      "event_channel_count": 1,
+      "manifests": [
+        {
+          "path": "docs/supporting/codex-usage-feedback/dump/reviewer-fallback/native-product-fixture-1/docs/supporting/temp/amc/review-R1-r1-lap-4-20261113T050255-c03fac1c7c9f/manifest.json",
+          "sha256": "c0acec564088318616eabb313a0e99fdc5560575af3c3bb8bcd80faff129064a"
+        }
+      ],
+      "channels": [
+        {
+          "kind": "native-rollout",
+          "sha256": "39e579a7c335f9e3c4a1213b5c9646d530a648b3a1157206f66ed74185b6cf1a",
+          "bytes": 1212152,
+          "path_sha256": "580fb642170b1b232ce8785a2a2807175de3d90fefd89e689cbf854b402356a9"
+        },
+        {
+          "kind": "notification-events",
+          "path": "docs/supporting/codex-usage-feedback/dump/reviewer-fallback/native-product-fixture-1/docs/supporting/temp/amc/review-R1-r1-lap-4-20261113T050255-c03fac1c7c9f/codex.events.jsonl",
+          "sha256": "3e6093f7be92997f6dcc255151e01690c6b85fbcf3da5262526601555e0f25db",
+          "bytes": 1111554
+        }
+      ],
+      "item_counts": {
+        "UserMessage": 5,
+        "Reasoning": 4,
+        "AgentMessage": 5
+      },
+      "response_types": {
+        "additional_tools": 1,
+        "message": 15,
+        "reasoning": 4
+      },
+      "declared_tools": [
+        "collaboration.followup_task",
+        "collaboration.interrupt_agent",
+        "collaboration.list_agents",
+        "collaboration.send_message",
+        "collaboration.spawn_agent",
+        "collaboration.wait_agent",
+        "functions.exec",
+        "functions.request_user_input",
+        "functions.request_user_input_async",
+        "functions.wait"
+      ],
+      "observed_activity": [],
+      "activity_observation": "none observed in retained channels",
+      "server_request_coverage": "unknown: notification callback excludes server requests; no separately bound complete request stream is claimed"
+    },
+    {
+      "session_id": "01a1d363-3e1e-7533-a424-5d5917718ba4",
+      "metadata": "docs/supporting/codex-usage-feedback/reviews/r0-lap-9/metadata.json",
+      "metadata_sha256": "bd839ed4dd1671440011c5fba8e3c49659758c89b0b332be4720044ef861bbab",
+      "ledger": {
+        "path": "docs/supporting/codex-usage-feedback/reviews/r0-ledger.json",
+        "sha256": "4515b52c9183322e00532b94344d8d9ae74b92b50f3535353320804e38e078aa",
+        "lap": 9
+      },
+      "native_rollout_count": 1,
+      "event_channel_count": 1,
+      "manifests": [
+        {
+          "path": "docs/supporting/codex-usage-feedback/dump/reviewer-fallback/native-product-fixture-1/docs/supporting/temp/amc/review-R0-r0-lap-9-20261113T053057-1484de551cf6/manifest.json",
+          "sha256": "840daf2b3e948f48d706d0847a09afd20f25a2adc14bf01c118cfccd73af69bd"
+        }
+      ],
+      "channels": [
+        {
+          "kind": "native-rollout",
+          "sha256": "8898799036d7d66d40542e08e9d00d15c7529dce70fab7e7ab1be8b75eeeb775",
+          "bytes": 640021,
+          "path_sha256": "6a657750ee074b4020be09434869a90f2e1b46218c85f64f687a372bb8930c16"
+        },
+        {
+          "kind": "notification-events",
+          "path": "docs/supporting/codex-usage-feedback/dump/reviewer-fallback/native-product-fixture-1/docs/supporting/temp/amc/review-R0-r0-lap-9-20261113T053057-1484de551cf6/codex.events.jsonl",
+          "sha256": "cc694063420b7e154688a918ddb33634725a7b00c3be9816c475b541c9f0dd99",
+          "bytes": 482438
+        }
+      ],
+      "item_counts": {
+        "UserMessage": 3,
+        "Reasoning": 10,
+        "AgentMessage": 3
+      },
+      "response_types": {
+        "additional_tools": 1,
+        "message": 11,
+        "reasoning": 10
+      },
+      "declared_tools": [
+        "collaboration.followup_task",
+        "collaboration.interrupt_agent",
+        "collaboration.list_agents",
+        "collaboration.send_message",
+        "collaboration.spawn_agent",
+        "collaboration.wait_agent",
+        "functions.exec",
+        "functions.request_user_input",
+        "functions.request_user_input_async",
+        "functions.wait"
+      ],
+      "observed_activity": [],
+      "activity_observation": "none observed in retained channels",
+      "server_request_coverage": "unknown: notification callback excludes server requests; no separately bound complete request stream is claimed"
+    },
+    {
+      "session_id": "01a1d45c-4905-7d40-8bf4-bd929b593a4c",
+      "metadata": "docs/supporting/codex-usage-feedback/reviews/r0-lap-10/metadata.json",
+      "metadata_sha256": "ac36c3cac526ec7c8d4bc29310d5fb833fed5f698874b8ca778b759666ddf3b6",
+      "ledger": {
+        "path": "docs/supporting/codex-usage-feedback/reviews/r0-ledger.json",
+        "sha256": "4515b52c9183322e00532b94344d8d9ae74b92b50f3535353320804e38e078aa",
+        "lap": 10
+      },
+      "native_rollout_count": 1,
+      "event_channel_count": 1,
+      "manifests": [
+        {
+          "path": "docs/supporting/codex-usage-feedback/dump/reviewer-fallback/native-product-fixture-1/docs/supporting/temp/amc/review-R0-r0-lap-10-20261113T100259-b0b19959cd2c/manifest.json",
+          "sha256": "3c560a5beb3ec36c0cd3bfb091ea6823e10130727f37accf6855c302a3d4f2e0"
+        }
+      ],
+      "channels": [
+        {
+          "kind": "native-rollout",
+          "sha256": "7263ad29d57b603c5170a7bd576b5d87a46311cd5e17bd4c62cc0cbb7c164353",
+          "bytes": 1079296,
+          "path_sha256": "0e9493bc487feeecd16e743e9f033eb78c1c1bd2c4b2397a1494bf7d8979b261"
+        },
+        {
+          "kind": "notification-events",
+          "path": "docs/supporting/codex-usage-feedback/dump/reviewer-fallback/native-product-fixture-1/docs/supporting/temp/amc/review-R0-r0-lap-10-20261113T100259-b0b19959cd2c/codex.events.jsonl",
+          "sha256": "3d486fe0a8a9d822315d3abe367d834554c4f03f80068fd6c7a4c219fb7e0f52",
+          "bytes": 873440
+        }
+      ],
+      "item_counts": {
+        "UserMessage": 4,
+        "Reasoning": 16,
+        "AgentMessage": 4
+      },
+      "response_types": {
+        "additional_tools": 1,
+        "message": 13,
+        "reasoning": 16
+      },
+      "declared_tools": [
+        "collaboration.followup_task",
+        "collaboration.interrupt_agent",
+        "collaboration.list_agents",
+        "collaboration.send_message",
+        "collaboration.spawn_agent",
+        "collaboration.wait_agent",
+        "functions.exec",
+        "functions.request_user_input",
+        "functions.request_user_input_async",
+        "functions.wait"
+      ],
+      "observed_activity": [],
+      "activity_observation": "none observed in retained channels",
+      "server_request_coverage": "unknown: notification callback excludes server requests; no separately bound complete request stream is claimed"
+    },
+    {
+      "session_id": "01a1d473-7139-7201-9b9c-ce99ee3cbf90",
+      "metadata": "docs/supporting/codex-usage-feedback/reviews/r2-a-lap-1/metadata.json",
+      "metadata_sha256": "e2d9cbbc189654958c63a98390193d351de5f5940fd74ddeb188e7e1f01e50b9",
+      "ledger": {
+        "path": "docs/supporting/codex-usage-feedback/reviews/r2-a-ledger.json",
+        "sha256": "e7826ce99c8dfb7f32b7bf280d6192b6afdd0c12f098f633d79c3ac1264fbc25",
+        "lap": 1
+      },
+      "native_rollout_count": 1,
+      "event_channel_count": 1,
+      "manifests": [
+        {
+          "path": "docs/supporting/codex-usage-feedback/dump/reviewer-fallback/native-product-fixture-1/docs/supporting/temp/amc/review-R2-A-r2-a-lap-1-20261113T102816-3340850dd0b5/manifest.json",
+          "sha256": "a20676ccd278a507be9b0fa7fcb7937fcf6c58388f7abf320ca8a8da54d660e8"
+        }
+      ],
+      "channels": [
+        {
+          "kind": "native-rollout",
+          "sha256": "4c430e9e5fcd27ce261388c21fa34aebd827981e1e75cf256b92a4b2f88fbf41",
+          "bytes": 1287590,
+          "path_sha256": "adf033122efa83e5befa94cc7f901ceb14a6d81ff435d693b3e226117d41180c"
+        },
+        {
+          "kind": "notification-events",
+          "path": "docs/supporting/codex-usage-feedback/dump/reviewer-fallback/native-product-fixture-1/docs/supporting/temp/amc/review-R2-A-r2-a-lap-1-20261113T102816-3340850dd0b5/codex.events.jsonl",
+          "sha256": "a8cf29c36dea914ced0156566593808079ad8bb0f8921bf153d45c561a679f67",
+          "bytes": 1257528
+        }
+      ],
+      "item_counts": {
+        "UserMessage": 5,
+        "AgentMessage": 5,
+        "Reasoning": 25
+      },
+      "response_types": {
+        "additional_tools": 1,
+        "message": 15,
+        "reasoning": 25
+      },
+      "declared_tools": [
+        "collaboration.followup_task",
+        "collaboration.interrupt_agent",
+        "collaboration.list_agents",
+        "collaboration.send_message",
+        "collaboration.spawn_agent",
+        "collaboration.wait_agent",
+        "functions.exec",
+        "functions.request_user_input",
+        "functions.request_user_input_async",
+        "functions.wait"
+      ],
+      "observed_activity": [],
+      "activity_observation": "none observed in retained channels",
+      "server_request_coverage": "unknown: notification callback excludes server requests; no separately bound complete request stream is claimed"
+    },
+    {
+      "session_id": "01a1d494-c0da-71a2-9218-9d0b97a05cab",
+      "metadata": "docs/supporting/codex-usage-feedback/reviews/r2-a-lap-2/metadata.json",
+      "metadata_sha256": "e3ff420f93f9ad83d04bb97e259cb923f9bf0dd382304479b0c68ebf0528bfa3",
+      "ledger": {
+        "path": "docs/supporting/codex-usage-feedback/reviews/r2-a-ledger.json",
+        "sha256": "e7826ce99c8dfb7f32b7bf280d6192b6afdd0c12f098f633d79c3ac1264fbc25",
+        "lap": 2
+      },
+      "native_rollout_count": 1,
+      "event_channel_count": 1,
+      "manifests": [
+        {
+          "path": "docs/supporting/codex-usage-feedback/dump/reviewer-fallback/native-product-fixture-1/docs/supporting/temp/amc/review-R2-A-r2-a-lap-2-20261113T110439-f000ea1f2e70/manifest.json",
+          "sha256": "eb5137734c7aa2c3e1b902cc6bc7043fa5971ea2e8db0dbf6c97dd423b4b16ce"
+        }
+      ],
+      "channels": [
+        {
+          "kind": "native-rollout",
+          "sha256": "39abb9baa013ee03ca1607c7b9edd73fcc6d0f9920059a48f4cd09264f1cacc2",
+          "bytes": 1646698,
+          "path_sha256": "6461430b22c56c86c96a18f8161ae4d73c7b7c2e078a8f5911cff6251a71f46e"
+        },
+        {
+          "kind": "notification-events",
+          "path": "docs/supporting/codex-usage-feedback/dump/reviewer-fallback/native-product-fixture-1/docs/supporting/temp/amc/review-R2-A-r2-a-lap-2-20261113T110439-f000ea1f2e70/codex.events.jsonl",
+          "sha256": "049bbb7dd798704d858b1998573a7c98ba12957ba57fab24d231acde06396d17",
+          "bytes": 1540672
+        }
+      ],
+      "item_counts": {
+        "UserMessage": 6,
+        "Reasoning": 38,
+        "AgentMessage": 6
+      },
+      "response_types": {
+        "additional_tools": 1,
+        "message": 17,
+        "reasoning": 38
+      },
+      "declared_tools": [
+        "collaboration.followup_task",
+        "collaboration.interrupt_agent",
+        "collaboration.list_agents",
+        "collaboration.send_message",
+        "collaboration.spawn_agent",
+        "collaboration.wait_agent",
+        "functions.exec",
+        "functions.request_user_input",
+        "functions.request_user_input_async",
+        "functions.wait"
+      ],
+      "observed_activity": [],
+      "activity_observation": "none observed in retained channels",
+      "server_request_coverage": "unknown: notification callback excludes server requests; no separately bound complete request stream is claimed"
+    },
+    {
+      "session_id": "01a1d4aa-731f-7462-a354-29aab5b9c07e",
+      "metadata": "docs/supporting/codex-usage-feedback/reviews/r2-a-lap-3/metadata.json",
+      "metadata_sha256": "d2b1181f7f8de7b99ce7cf1f1f2c8e02c716a9397acfaad6fd8fe23243ef023d",
+      "ledger": {
+        "path": "docs/supporting/codex-usage-feedback/reviews/r2-a-ledger.json",
+        "sha256": "e7826ce99c8dfb7f32b7bf280d6192b6afdd0c12f098f633d79c3ac1264fbc25",
+        "lap": 3
+      },
+      "native_rollout_count": 1,
+      "event_channel_count": 1,
+      "manifests": [
+        {
+          "path": "docs/supporting/codex-usage-feedback/dump/reviewer-fallback/native-product-fixture-1/docs/supporting/temp/amc/review-R2-A-r2-a-lap-3-20261113T112822-e2721224e4d0/manifest.json",
+          "sha256": "1d4eba3685bddf1111495bd531ff3f8ded95eec8c42b834d999554bdf71b1c49"
+        }
+      ],
+      "channels": [
+        {
+          "kind": "native-rollout",
+          "sha256": "8048e7c7b43284b808acb5d8744344bd61d3b5957824735d8eb1349e3a6388ce",
+          "bytes": 1271455,
+          "path_sha256": "526e88909d62d4b9c1573d73864f614858ace1caf5ac25be2b25fddc12a4e9df"
+        },
+        {
+          "kind": "notification-events",
+          "path": "docs/supporting/codex-usage-feedback/dump/reviewer-fallback/native-product-fixture-1/docs/supporting/temp/amc/review-R2-A-r2-a-lap-3-20261113T112822-e2721224e4d0/codex.events.jsonl",
+          "sha256": "cf8550a74f4fb419d46365e9c60aac0ec635cd70ac806d27dab45b0e95bf973a",
+          "bytes": 1121133
+        }
+      ],
+      "item_counts": {
+        "UserMessage": 5,
+        "AgentMessage": 5,
+        "Reasoning": 16
+      },
+      "response_types": {
+        "additional_tools": 1,
+        "message": 15,
+        "reasoning": 16
+      },
+      "declared_tools": [
+        "collaboration.followup_task",
+        "collaboration.interrupt_agent",
+        "collaboration.list_agents",
+        "collaboration.send_message",
+        "collaboration.spawn_agent",
+        "collaboration.wait_agent",
+        "functions.exec",
+        "functions.request_user_input",
+        "functions.request_user_input_async",
+        "functions.wait"
+      ],
+      "observed_activity": [],
+      "activity_observation": "none observed in retained channels",
+      "server_request_coverage": "unknown: notification callback excludes server requests; no separately bound complete request stream is claimed"
+    },
+    {
+      "session_id": "01a1d4c0-842d-74f2-8c7f-b98eda02f13d",
+      "metadata": "docs/supporting/codex-usage-feedback/reviews/r0-lap-11/metadata.json",
+      "metadata_sha256": "0c193143a5ab3ef306144b12dab75deb84c14a937dbcb0d8235298ebd306ba75",
+      "ledger": {
+        "path": "docs/supporting/codex-usage-feedback/reviews/r0-ledger.json",
+        "sha256": "4515b52c9183322e00532b94344d8d9ae74b92b50f3535353320804e38e078aa",
+        "lap": 11
+      },
+      "native_rollout_count": 1,
+      "event_channel_count": 1,
+      "manifests": [
+        {
+          "path": "docs/supporting/codex-usage-feedback/dump/reviewer-fallback/native-product-fixture-1/docs/supporting/temp/amc/review-R0-r0-lap-11-20261113T115228-7f74b9d6c770/manifest.json",
+          "sha256": "5df2c8a8e7907d97350a5d1cee9c0de541a4fcc41a3de72bd75ef088dd805c26"
+        }
+      ],
+      "channels": [
+        {
+          "kind": "native-rollout",
+          "sha256": "ccac36ec1c876f4e5e9530818d5940289ae2f791dd4ede7fc57467cd10cb9ee5",
+          "bytes": 1096145,
+          "path_sha256": "533da3c9171e50a0c938f93be169a360d860bb1dc07da9dedcfcdbe39ede66d9"
+        },
+        {
+          "kind": "notification-events",
+          "path": "docs/supporting/codex-usage-feedback/dump/reviewer-fallback/native-product-fixture-1/docs/supporting/temp/amc/review-R0-r0-lap-11-20261113T115228-7f74b9d6c770/codex.events.jsonl",
+          "sha256": "f07ad4f29c9e83b3b085f9e5e64004c65c899fed1f7d15b60be9ec3c4f4ea334",
+          "bytes": 946815
+        }
+      ],
+      "item_counts": {
+        "UserMessage": 5,
+        "AgentMessage": 5,
+        "Reasoning": 9
+      },
+      "response_types": {
+        "additional_tools": 1,
+        "message": 15,
+        "reasoning": 9
+      },
+      "declared_tools": [
+        "collaboration.followup_task",
+        "collaboration.interrupt_agent",
+        "collaboration.list_agents",
+        "collaboration.send_message",
+        "collaboration.spawn_agent",
+        "collaboration.wait_agent",
+        "functions.exec",
+        "functions.request_user_input",
+        "functions.request_user_input_async",
+        "functions.wait"
+      ],
+      "observed_activity": [],
+      "activity_observation": "none observed in retained channels",
+      "server_request_coverage": "unknown: notification callback excludes server requests; no separately bound complete request stream is claimed"
+    },
+    {
+      "session_id": "01a1da6a-292e-71c3-b115-2a17297cc0e6",
+      "metadata": "docs/supporting/claude-reviewer-continuity/reviews/rc2-plan-lap-1/metadata.json",
+      "metadata_sha256": "d968e68b1715232d1cb18302d25e3f24fb7d9de84b91b949afae9a5289b26605",
+      "ledger": {
+        "path": "docs/supporting/claude-reviewer-continuity/reviews/rc2-plan-ledger.json",
+        "sha256": "03d3274029a64062cdedf140e15a3743bd73eaf240481aed79a02ea1a8fab226",
+        "lap": 1
+      },
+      "native_rollout_count": 1,
+      "event_channel_count": 1,
+      "manifests": [
+        {
+          "path": "docs/supporting/codex-usage-feedback/dump/reviewer-fallback/native-product-fixture-1/docs/supporting/temp/amc/review-RC2-plan-lap-1-20261114T141551-07b56fe4edb2/manifest.json",
+          "sha256": "314e6e06d849ce05402d6c482f2bdefac6ebe45f3c87ac37ac37e736905f16dc"
+        }
+      ],
+      "channels": [
+        {
+          "kind": "native-rollout",
+          "sha256": "8092832d7ecdfc34146981bce84bdc379e6e425cdd9fc139d47f24c212f3aa16",
+          "bytes": 1337706,
+          "path_sha256": "f09e47f66196583d60fa3479fb38a901ea6b742c362c56dce840b3d7d63b5cfd"
+        },
+        {
+          "kind": "notification-events",
+          "path": "docs/supporting/codex-usage-feedback/dump/reviewer-fallback/native-product-fixture-1/docs/supporting/temp/amc/review-RC2-plan-lap-1-20261114T141551-07b56fe4edb2/codex.events.jsonl",
+          "sha256": "3a3a47da70d51f765a94fe2ab4290dc906d0a57453ffbd34ddf81fdb1e980d79",
+          "bytes": 1238357
+        }
+      ],
+      "item_counts": {
+        "UserMessage": 5,
+        "Reasoning": 23,
+        "AgentMessage": 5
+      },
+      "response_types": {
+        "additional_tools": 1,
+        "message": 15,
+        "reasoning": 23
+      },
+      "declared_tools": [
+        "collaboration.followup_task",
+        "collaboration.interrupt_agent",
+        "collaboration.list_agents",
+        "collaboration.send_message",
+        "collaboration.spawn_agent",
+        "collaboration.wait_agent",
+        "functions.exec",
+        "functions.request_user_input",
+        "functions.request_user_input_async",
+        "functions.wait"
+      ],
+      "observed_activity": [],
+      "activity_observation": "none observed in retained channels",
+      "server_request_coverage": "unknown: notification callback excludes server requests; no separately bound complete request stream is claimed"
+    },
+    {
+      "session_id": "01a1da8a-c110-7930-9e37-ae85f706031d",
+      "metadata": "docs/supporting/claude-reviewer-continuity/reviews/rc2-plan-lap-2/metadata.json",
+      "metadata_sha256": "c34f98354badf83026b81a315e2e2b5a68de5966b114c1df5d11316a2ebeb181",
+      "ledger": {
+        "path": "docs/supporting/claude-reviewer-continuity/reviews/rc2-plan-ledger.json",
+        "sha256": "03d3274029a64062cdedf140e15a3743bd73eaf240481aed79a02ea1a8fab226",
+        "lap": 2
+      },
+      "native_rollout_count": 1,
+      "event_channel_count": 1,
+      "manifests": [
+        {
+          "path": "docs/supporting/codex-usage-feedback/dump/reviewer-fallback/native-product-fixture-1/docs/supporting/temp/amc/review-RC2-plan-lap-2-20261114T145127-275f7f2e7c47/manifest.json",
+          "sha256": "1763294ad3fb9b49994066dd0e46e083621a877c3b3d074eb4761396fe747016"
+        }
+      ],
+      "channels": [
+        {
+          "kind": "native-rollout",
+          "sha256": "dc392eb4485cf0537ce15dc484b6519ecd9a84359d87a82c0c95a1113722beb8",
+          "bytes": 1525439,
+          "path_sha256": "d8b760bf3cdc0f38f09a0ede1c738e20500343042c5c90fc2ea413d490ac7b15"
+        },
+        {
+          "kind": "notification-events",
+          "path": "docs/supporting/codex-usage-feedback/dump/reviewer-fallback/native-product-fixture-1/docs/supporting/temp/amc/review-RC2-plan-lap-2-20261114T145127-275f7f2e7c47/codex.events.jsonl",
+          "sha256": "0e88f85adcca3b3131e19e344e53e738a3aa2b9904627587bdba80325fe55026",
+          "bytes": 1460737
+        }
+      ],
+      "item_counts": {
+        "UserMessage": 6,
+        "Reasoning": 23,
+        "AgentMessage": 6
+      },
+      "response_types": {
+        "additional_tools": 1,
+        "message": 17,
+        "reasoning": 23
+      },
+      "declared_tools": [
+        "collaboration.followup_task",
+        "collaboration.interrupt_agent",
+        "collaboration.list_agents",
+        "collaboration.send_message",
+        "collaboration.spawn_agent",
+        "collaboration.wait_agent",
+        "functions.exec",
+        "functions.request_user_input",
+        "functions.request_user_input_async",
+        "functions.wait"
+      ],
+      "observed_activity": [],
+      "activity_observation": "none observed in retained channels",
+      "server_request_coverage": "unknown: notification callback excludes server requests; no separately bound complete request stream is claimed"
+    },
+    {
+      "session_id": "01a1da99-f2ee-7070-8497-fecdb30911c3",
+      "metadata": "docs/supporting/claude-reviewer-continuity/reviews/rc2-plan-lap-3/metadata.json",
+      "metadata_sha256": "41d7c2110721464e924a144ba343c9a4aef2e161eb0cb38df3d5ac6f7fec7efd",
+      "ledger": {
+        "path": "docs/supporting/claude-reviewer-continuity/reviews/rc2-plan-ledger.json",
+        "sha256": "03d3274029a64062cdedf140e15a3743bd73eaf240481aed79a02ea1a8fab226",
+        "lap": 3
+      },
+      "native_rollout_count": 1,
+      "event_channel_count": 1,
+      "manifests": [
+        {
+          "path": "docs/supporting/codex-usage-feedback/dump/reviewer-fallback/native-product-fixture-1/docs/supporting/temp/amc/review-RC2-plan-lap-3-20261114T150803-7814fcc497f9/manifest.json",
+          "sha256": "bd2e515cd2881492ec6324f9b8d038cd06229e7e3dbac964134c5bce61751627"
+        }
+      ],
+      "channels": [
+        {
+          "kind": "native-rollout",
+          "sha256": "a70f519d0d7bc3407f779216ca16c538531416d022817eaef4868f254e7f7438",
+          "bytes": 1451203,
+          "path_sha256": "310ad32b4d631280d61991b4412c54d75f5dabf882cb5043aab14cd2be5d9859"
+        },
+        {
+          "kind": "notification-events",
+          "path": "docs/supporting/codex-usage-feedback/dump/reviewer-fallback/native-product-fixture-1/docs/supporting/temp/amc/review-RC2-plan-lap-3-20261114T150803-7814fcc497f9/codex.events.jsonl",
+          "sha256": "4d3610052161063ed434aff1cc11bbdf021028cdc45b8bbfadbe9ddc3a73ab43",
+          "bytes": 1284964
+        }
+      ],
+      "item_counts": {
+        "UserMessage": 6,
+        "Reasoning": 17,
+        "AgentMessage": 6
+      },
+      "response_types": {
+        "additional_tools": 1,
+        "message": 17,
+        "reasoning": 17
+      },
+      "declared_tools": [
+        "collaboration.followup_task",
+        "collaboration.interrupt_agent",
+        "collaboration.list_agents",
+        "collaboration.send_message",
+        "collaboration.spawn_agent",
+        "collaboration.wait_agent",
+        "functions.exec",
+        "functions.request_user_input",
+        "functions.request_user_input_async",
+        "functions.wait"
+      ],
+      "observed_activity": [],
+      "activity_observation": "none observed in retained channels",
+      "server_request_coverage": "unknown: notification callback excludes server requests; no separately bound complete request stream is claimed"
+    },
+    {
+      "session_id": "01a1dbbf-76f0-7dd3-851a-faec9f29933a",
+      "metadata": "docs/supporting/claude-reviewer-continuity/reviews/rc2-plan-lap-4/metadata.json",
+      "metadata_sha256": "e1babb30ce0634acc2c81efcd688d82738789f430c87ca2b445b8486e611c31e",
+      "ledger": {
+        "path": "docs/supporting/claude-reviewer-continuity/reviews/rc2-plan-ledger.json",
+        "sha256": "03d3274029a64062cdedf140e15a3743bd73eaf240481aed79a02ea1a8fab226",
+        "lap": 4
+      },
+      "native_rollout_count": 1,
+      "event_channel_count": 1,
+      "manifests": [
+        {
+          "path": "docs/supporting/codex-usage-feedback/dump/reviewer-fallback/native-product-fixture-1/docs/supporting/temp/amc/review-RC2-plan-lap-4-20261114T202839-966a0c2814a1/manifest.json",
+          "sha256": "8d690c98247956d7a46c8af7d195499cb10524f6ff18350d6e478c8147637e7e"
+        }
+      ],
+      "channels": [
+        {
+          "kind": "native-rollout",
+          "sha256": "1f5b2fe9e789ca279a16aabdb1baa6744ac9f2c45aaf8c53cf948eb6f161670c",
+          "bytes": 1496007,
+          "path_sha256": "6fdb5abf9a1e35ecf04a3f102a65dd59d7d6196164c2de5983f74295c58023c4"
+        },
+        {
+          "kind": "notification-events",
+          "path": "docs/supporting/codex-usage-feedback/dump/reviewer-fallback/native-product-fixture-1/docs/supporting/temp/amc/review-RC2-plan-lap-4-20261114T202839-966a0c2814a1/codex.events.jsonl",
+          "sha256": "ab5c89918fc2f31a232e7b789f8abe07d8790eefffc5f531b9da8b2fe1d11536",
+          "bytes": 1401139
+        }
+      ],
+      "item_counts": {
+        "UserMessage": 6,
+        "Reasoning": 25,
+        "AgentMessage": 6
+      },
+      "response_types": {
+        "additional_tools": 1,
+        "message": 17,
+        "reasoning": 25
+      },
+      "declared_tools": [
+        "collaboration.followup_task",
+        "collaboration.interrupt_agent",
+        "collaboration.list_agents",
+        "collaboration.send_message",
+        "collaboration.spawn_agent",
+        "collaboration.wait_agent",
+        "functions.exec",
+        "functions.request_user_input",
+        "functions.request_user_input_async",
+        "functions.wait"
+      ],
+      "observed_activity": [],
+      "activity_observation": "none observed in retained channels",
+      "server_request_coverage": "unknown: notification callback excludes server requests; no separately bound complete request stream is claimed"
+    },
+    {
+      "session_id": "01a1dbe0-9d9f-7c51-8318-bb9ba8164017",
+      "metadata": "docs/supporting/claude-reviewer-continuity/reviews/rc2-plan-lap-5/metadata.json",
+      "metadata_sha256": "549c798d7abb67726d61c33e3a5f34bf4e1487ed8be7a9c6d75a9ee8fbcf6f62",
+      "ledger": {
+        "path": "docs/supporting/claude-reviewer-continuity/reviews/rc2-plan-ledger.json",
+        "sha256": "03d3274029a64062cdedf140e15a3743bd73eaf240481aed79a02ea1a8fab226",
+        "lap": 5
+      },
+      "native_rollout_count": 1,
+      "event_channel_count": 1,
+      "manifests": [
+        {
+          "path": "docs/supporting/codex-usage-feedback/dump/reviewer-fallback/native-product-fixture-1/docs/supporting/temp/amc/review-RC2-plan-lap-5-20261114T210451-de7cd2a95200/manifest.json",
+          "sha256": "cde918f20cd83dcffe8e9620e53af8444816781ad79716c34325eed0071bc21e"
+        }
+      ],
+      "channels": [
+        {
+          "kind": "native-rollout",
+          "sha256": "83de7c922b002dd436c4ce2d5606eb5d7564360d5aa8d8d4b8bf040635d4e86e",
+          "bytes": 1433528,
+          "path_sha256": "09b499c85ae6c8df9558e88568aa85f77de9c1aaf0b36dc07a785788b046033d"
+        },
+        {
+          "kind": "notification-events",
+          "path": "docs/supporting/codex-usage-feedback/dump/reviewer-fallback/native-product-fixture-1/docs/supporting/temp/amc/review-RC2-plan-lap-5-20261114T210451-de7cd2a95200/codex.events.jsonl",
+          "sha256": "e5d7e690212fd2c5badf6dfdba67a512c0c78f0e99e0679660538b0a0139be27",
+          "bytes": 1338574
+        }
+      ],
+      "item_counts": {
+        "UserMessage": 6,
+        "AgentMessage": 6,
+        "Reasoning": 14
+      },
+      "response_types": {
+        "additional_tools": 1,
+        "message": 17,
+        "reasoning": 14
+      },
+      "declared_tools": [
+        "collaboration.followup_task",
+        "collaboration.interrupt_agent",
+        "collaboration.list_agents",
+        "collaboration.send_message",
+        "collaboration.spawn_agent",
+        "collaboration.wait_agent",
+        "functions.exec",
+        "functions.request_user_input",
+        "functions.request_user_input_async",
+        "functions.wait"
+      ],
+      "observed_activity": [],
+      "activity_observation": "none observed in retained channels",
+      "server_request_coverage": "unknown: notification callback excludes server requests; no separately bound complete request stream is claimed"
+    },
+    {
+      "session_id": "01a1dc2c-9ba2-7ee3-b12b-ab98ce4e0a7f",
+      "metadata": "docs/supporting/claude-reviewer-continuity/reviews/rc2-plan-lap-6/metadata.json",
+      "metadata_sha256": "9e1a6cea2d5ebd7271fdd11f322b570351a28e3ed612a9a32082cef233937817",
+      "ledger": {
+        "path": "docs/supporting/claude-reviewer-continuity/reviews/rc2-plan-ledger.json",
+        "sha256": "03d3274029a64062cdedf140e15a3743bd73eaf240481aed79a02ea1a8fab226",
+        "lap": 6
+      },
+      "native_rollout_count": 1,
+      "event_channel_count": 1,
+      "manifests": [
+        {
+          "path": "docs/supporting/codex-usage-feedback/dump/reviewer-fallback/native-product-fixture-1/docs/supporting/temp/amc/review-RC2-plan-lap-6-20261114T222752-5f9587d0da62/manifest.json",
+          "sha256": "bb48b9d2f3787a95dfd188081c0590732ec3645d9f0abbda2d3b52caab39c16a"
+        }
+      ],
+      "channels": [
+        {
+          "kind": "native-rollout",
+          "sha256": "194fc65d75b776283e2d6bd667341a33f26fed6561c5f694181b5030ba60bcd6",
+          "bytes": 1454097,
+          "path_sha256": "e1e2cabc2468cfc2e718dc8ce67d7787e66f9ab4bffeac724b6ca3090a855e12"
+        },
+        {
+          "kind": "notification-events",
+          "path": "docs/supporting/codex-usage-feedback/dump/reviewer-fallback/native-product-fixture-1/docs/supporting/temp/amc/review-RC2-plan-lap-6-20261114T222752-5f9587d0da62/codex.events.jsonl",
+          "sha256": "1627fca3cdf17ab93bf055f7fc009bb50977e60dd7317f818117d6a23ca556a9",
+          "bytes": 1258705
+        }
+      ],
+      "item_counts": {
+        "UserMessage": 6,
+        "Reasoning": 15,
+        "AgentMessage": 6
+      },
+      "response_types": {
+        "additional_tools": 1,
+        "message": 17,
+        "reasoning": 15
+      },
+      "declared_tools": [
+        "collaboration.followup_task",
+        "collaboration.interrupt_agent",
+        "collaboration.list_agents",
+        "collaboration.send_message",
+        "collaboration.spawn_agent",
+        "collaboration.wait_agent",
+        "functions.exec",
+        "functions.request_user_input",
+        "functions.request_user_input_async",
+        "functions.wait"
+      ],
+      "observed_activity": [],
+      "activity_observation": "none observed in retained channels",
+      "server_request_coverage": "unknown: notification callback excludes server requests; no separately bound complete request stream is claimed"
+    },
+    {
+      "session_id": "01a1dc3a-925a-7053-94a5-18b660f444ac",
+      "metadata": "docs/supporting/claude-reviewer-continuity/reviews/rc2-plan-lap-7/metadata.json",
+      "metadata_sha256": "17f7784b4409fbd3cc8320d4432abb868a8068a1fb238472589d2a8fc2773303",
+      "ledger": {
+        "path": "docs/supporting/claude-reviewer-continuity/reviews/rc2-plan-ledger.json",
+        "sha256": "03d3274029a64062cdedf140e15a3743bd73eaf240481aed79a02ea1a8fab226",
+        "lap": 7
+      },
+      "native_rollout_count": 1,
+      "event_channel_count": 1,
+      "manifests": [
+        {
+          "path": "docs/supporting/codex-usage-feedback/dump/reviewer-fallback/native-product-fixture-1/docs/supporting/temp/amc/review-RC2-plan-lap-7-20261114T224307-e17bbe82ff90/manifest.json",
+          "sha256": "69252f85d124f3f5a042f4f211db779bd4f7d5c2cf29e1febaa794ccd27f2104"
+        }
+      ],
+      "channels": [
+        {
+          "kind": "native-rollout",
+          "sha256": "528a9f011d4d96c94521cd8fef9465476a5a03a30a8f73b0ca501c78a3c13baa",
+          "bytes": 1422743,
+          "path_sha256": "108d2dc25d3d8cc0cc3206dad678115e5fdfff0ec9b032bb657cf10ebe7d598c"
+        },
+        {
+          "kind": "notification-events",
+          "path": "docs/supporting/codex-usage-feedback/dump/reviewer-fallback/native-product-fixture-1/docs/supporting/temp/amc/review-RC2-plan-lap-7-20261114T224307-e17bbe82ff90/codex.events.jsonl",
+          "sha256": "b7ae9e16d90943ecad0887f38a44ede74033e554d39518641afa3d914eec185c",
+          "bytes": 1225492
+        }
+      ],
+      "item_counts": {
+        "UserMessage": 6,
+        "AgentMessage": 6,
+        "Reasoning": 15
+      },
+      "response_types": {
+        "additional_tools": 1,
+        "message": 17,
+        "reasoning": 15
+      },
+      "declared_tools": [
+        "collaboration.followup_task",
+        "collaboration.interrupt_agent",
+        "collaboration.list_agents",
+        "collaboration.send_message",
+        "collaboration.spawn_agent",
+        "collaboration.wait_agent",
+        "functions.exec",
+        "functions.request_user_input",
+        "functions.request_user_input_async",
+        "functions.wait"
+      ],
+      "observed_activity": [],
+      "activity_observation": "none observed in retained channels",
+      "server_request_coverage": "unknown: notification callback excludes server requests; no separately bound complete request stream is claimed"
+    },
+    {
+      "session_id": "01a1dca7-6fce-7952-8879-33905ee252a3",
+      "metadata": "docs/supporting/claude-reviewer-continuity/reviews/rc2-sizing-plan-lap-1/metadata.json",
+      "metadata_sha256": "cf08012fcfa488c04f081a9396af15f5253a2c0bfca5eff8a5b28ad3ad5480cb",
+      "ledger": {
+        "path": "docs/supporting/claude-reviewer-continuity/reviews/rc2-sizing-plan-ledger.json",
+        "sha256": "70f05a3e5d97cea32c0641bcaa46d0ae8674e868b3d7894221709c46bd5c982a",
+        "lap": 1
+      },
+      "native_rollout_count": 1,
+      "event_channel_count": 1,
+      "manifests": [
+        {
+          "path": "docs/supporting/codex-usage-feedback/dump/reviewer-fallback/native-product-fixture-1/docs/supporting/temp/amc/review-RC2-sizing-plan-lap-1-20261115T004202-4c2b47c75cbf/manifest.json",
+          "sha256": "5ef07a0045f8aa172ab9167e715b926ef610ad2134f150399ba5902c1a96f01c"
+        }
+      ],
+      "channels": [
+        {
+          "kind": "native-rollout",
+          "sha256": "7f9dba8eb7c480efd6840636c156376adb7fa4997ffdddb68d70c58fa296271f",
+          "bytes": 1430581,
+          "path_sha256": "723e78e29b3bded7bc18b272d98b6795cd7918d853089357fd4510442ff49fd7"
+        },
+        {
+          "kind": "notification-events",
+          "path": "docs/supporting/codex-usage-feedback/dump/reviewer-fallback/native-product-fixture-1/docs/supporting/temp/amc/review-RC2-sizing-plan-lap-1-20261115T004202-4c2b47c75cbf/codex.events.jsonl",
+          "sha256": "ad654aa719d6108a740f25c1a8920758c50ed27ec339b22fe636306cd00c98f4",
+          "bytes": 1303192
+        }
+      ],
+      "item_counts": {
+        "UserMessage": 5,
+        "Reasoning": 30,
+        "AgentMessage": 5
+      },
+      "response_types": {
+        "additional_tools": 1,
+        "message": 15,
+        "reasoning": 30
+      },
+      "declared_tools": [
+        "collaboration.followup_task",
+        "collaboration.interrupt_agent",
+        "collaboration.list_agents",
+        "collaboration.send_message",
+        "collaboration.spawn_agent",
+        "collaboration.wait_agent",
+        "functions.exec",
+        "functions.request_user_input",
+        "functions.request_user_input_async",
+        "functions.wait"
+      ],
+      "observed_activity": [],
+      "activity_observation": "none observed in retained channels",
+      "server_request_coverage": "unknown: notification callback excludes server requests; no separately bound complete request stream is claimed"
+    },
+    {
+      "session_id": "01a1dce8-07af-7d72-b956-1f52ac27685e",
+      "metadata": "docs/supporting/claude-reviewer-continuity/reviews/rc2-sizing-plan-lap-2/metadata.json",
+      "metadata_sha256": "6da8eaa14f150dd5eb72fabab583a6b2c553d2b888a8f4da0022ebaf090ba22b",
+      "ledger": {
+        "path": "docs/supporting/claude-reviewer-continuity/reviews/rc2-sizing-plan-ledger.json",
+        "sha256": "70f05a3e5d97cea32c0641bcaa46d0ae8674e868b3d7894221709c46bd5c982a",
+        "lap": 2
+      },
+      "native_rollout_count": 1,
+      "event_channel_count": 1,
+      "manifests": [
+        {
+          "path": "docs/supporting/codex-usage-feedback/dump/reviewer-fallback/native-product-fixture-1/docs/supporting/temp/amc/review-RC2-sizing-plan-lap-2-20261115T015235-d655676a2d12/manifest.json",
+          "sha256": "c76ca019771d0ee28d3b534839d5065842985fb5eb803ea53957c6cbaa31ddea"
+        }
+      ],
+      "channels": [
+        {
+          "kind": "native-rollout",
+          "sha256": "0d6e99c1f57996cf7b8ff66c9582807a78d3d20a24c81815fd51a155e74283d5",
+          "bytes": 1556212,
+          "path_sha256": "0a7d00fa28874b326310724cc3c4532df77c4eca57f835774eac25ce2569fc1c"
+        },
+        {
+          "kind": "notification-events",
+          "path": "docs/supporting/codex-usage-feedback/dump/reviewer-fallback/native-product-fixture-1/docs/supporting/temp/amc/review-RC2-sizing-plan-lap-2-20261115T015235-d655676a2d12/codex.events.jsonl",
+          "sha256": "118e3b103d6400d713a4b33b3365371615db5fc16fc8e0238d317edc98bffb95",
+          "bytes": 1469623
+        }
+      ],
+      "item_counts": {
+        "UserMessage": 6,
+        "AgentMessage": 6,
+        "Reasoning": 24
+      },
+      "response_types": {
+        "additional_tools": 1,
+        "message": 17,
+        "reasoning": 24
+      },
+      "declared_tools": [
+        "collaboration.followup_task",
+        "collaboration.interrupt_agent",
+        "collaboration.list_agents",
+        "collaboration.send_message",
+        "collaboration.spawn_agent",
+        "collaboration.wait_agent",
+        "functions.exec",
+        "functions.request_user_input",
+        "functions.request_user_input_async",
+        "functions.wait"
+      ],
+      "observed_activity": [],
+      "activity_observation": "none observed in retained channels",
+      "server_request_coverage": "unknown: notification callback excludes server requests; no separately bound complete request stream is claimed"
+    },
+    {
+      "session_id": "01a1dd13-85ce-7c82-ae65-38c0fdab1560",
+      "metadata": "docs/supporting/claude-reviewer-continuity/reviews/rc2-sizing-plan-lap-3/metadata.json",
+      "metadata_sha256": "baea755b1c629fb1c8e3f8db05736d4d4d0d1829bf2ff63c64d8cb08a20acf4d",
+      "ledger": {
+        "path": "docs/supporting/claude-reviewer-continuity/reviews/rc2-sizing-plan-ledger.json",
+        "sha256": "70f05a3e5d97cea32c0641bcaa46d0ae8674e868b3d7894221709c46bd5c982a",
+        "lap": 3
+      },
+      "native_rollout_count": 1,
+      "event_channel_count": 1,
+      "manifests": [
+        {
+          "path": "docs/supporting/codex-usage-feedback/dump/reviewer-fallback/native-product-fixture-1/docs/supporting/temp/amc/review-RC2-sizing-plan-lap-3-20261115T024005-e6ed1ed8d266/manifest.json",
+          "sha256": "30d46c3b052402e1d6a641e6ad0e6a43932e8972b6f5e991c9a3e127782f9e4e"
+        }
+      ],
+      "channels": [
+        {
+          "kind": "native-rollout",
+          "sha256": "72c84244f38cc9aba724ab76e498c941665a20b61e045684700fb817260dfa35",
+          "bytes": 1650419,
+          "path_sha256": "5f8d173156cc5dfc71d4ae8bb86af85fe882086109cff97b189da2f35d9fe9bc"
+        },
+        {
+          "kind": "notification-events",
+          "path": "docs/supporting/codex-usage-feedback/dump/reviewer-fallback/native-product-fixture-1/docs/supporting/temp/amc/review-RC2-sizing-plan-lap-3-20261115T024005-e6ed1ed8d266/codex.events.jsonl",
+          "sha256": "ac4981f458b7b5acfa85408d29ab761aad830b70eb84bc06fdbe23c75cb496da",
+          "bytes": 1501730
+        }
+      ],
+      "item_counts": {
+        "UserMessage": 6,
+        "Reasoning": 35,
+        "AgentMessage": 6
+      },
+      "response_types": {
+        "additional_tools": 1,
+        "message": 17,
+        "reasoning": 35
+      },
+      "declared_tools": [
+        "collaboration.followup_task",
+        "collaboration.interrupt_agent",
+        "collaboration.list_agents",
+        "collaboration.send_message",
+        "collaboration.spawn_agent",
+        "collaboration.wait_agent",
+        "functions.exec",
+        "functions.request_user_input",
+        "functions.request_user_input_async",
+        "functions.wait"
+      ],
+      "observed_activity": [],
+      "activity_observation": "none observed in retained channels",
+      "server_request_coverage": "unknown: notification callback excludes server requests; no separately bound complete request stream is claimed"
+    },
+    {
+      "session_id": "01a1dd3b-4ce8-7313-b6b5-096ae99e30a8",
+      "metadata": "docs/supporting/claude-reviewer-continuity/reviews/rc2-sizing-plan-lap-4/metadata.json",
+      "metadata_sha256": "6663d4fdb9a75e97cfcfe75021cccf1696b20cdb6254c50499fc65b43588ef61",
+      "ledger": {
+        "path": "docs/supporting/claude-reviewer-continuity/reviews/rc2-sizing-plan-ledger.json",
+        "sha256": "70f05a3e5d97cea32c0641bcaa46d0ae8674e868b3d7894221709c46bd5c982a",
+        "lap": 4
+      },
+      "native_rollout_count": 1,
+      "event_channel_count": 1,
+      "manifests": [
+        {
+          "path": "docs/supporting/codex-usage-feedback/dump/reviewer-fallback/native-product-fixture-1/docs/supporting/temp/amc/review-RC2-sizing-plan-lap-4-20261115T032332-3c162b11fadf/manifest.json",
+          "sha256": "78b21d621925801f82aa50e68c7e910ac596e8cb61f197f1385e9f906cbccc6c"
+        }
+      ],
+      "channels": [
+        {
+          "kind": "native-rollout",
+          "sha256": "8c2e0ff8b6a814d1fe5475dfc9a9ee9e9573891d7e50515b3cb9029f32913e93",
+          "bytes": 1593439,
+          "path_sha256": "f68e5f34401f14486ccad0fdb31548413fab98d139810586069a2067270d35fa"
+        },
+        {
+          "kind": "notification-events",
+          "path": "docs/supporting/codex-usage-feedback/dump/reviewer-fallback/native-product-fixture-1/docs/supporting/temp/amc/review-RC2-sizing-plan-lap-4-20261115T032332-3c162b11fadf/codex.events.jsonl",
+          "sha256": "79a78c90ce36a9320abce171c66267fc383ed137422130b5cc0ef3106d4a8dd8",
+          "bytes": 1538046
+        }
+      ],
+      "item_counts": {
+        "UserMessage": 6,
+        "Reasoning": 29,
+        "AgentMessage": 6
+      },
+      "response_types": {
+        "additional_tools": 1,
+        "message": 17,
+        "reasoning": 29
+      },
+      "declared_tools": [
+        "collaboration.followup_task",
+        "collaboration.interrupt_agent",
+        "collaboration.list_agents",
+        "collaboration.send_message",
+        "collaboration.spawn_agent",
+        "collaboration.wait_agent",
+        "functions.exec",
+        "functions.request_user_input",
+        "functions.request_user_input_async",
+        "functions.wait"
+      ],
+      "observed_activity": [],
+      "activity_observation": "none observed in retained channels",
+      "server_request_coverage": "unknown: notification callback excludes server requests; no separately bound complete request stream is claimed"
+    },
+    {
+      "session_id": "01a1dd55-a576-7410-a9d1-cc65c7be29e7",
+      "metadata": "docs/supporting/claude-reviewer-continuity/reviews/rc2-sizing-plan-lap-5/metadata.json",
+      "metadata_sha256": "868aee66ccca2cace967d2e54774f02e268f5eb47721f25b48e37200be73d6e7",
+      "ledger": {
+        "path": "docs/supporting/claude-reviewer-continuity/reviews/rc2-sizing-plan-ledger.json",
+        "sha256": "70f05a3e5d97cea32c0641bcaa46d0ae8674e868b3d7894221709c46bd5c982a",
+        "lap": 5
+      },
+      "native_rollout_count": 1,
+      "event_channel_count": 1,
+      "manifests": [
+        {
+          "path": "docs/supporting/codex-usage-feedback/dump/reviewer-fallback/native-product-fixture-1/docs/supporting/temp/amc/review-RC2-sizing-plan-lap-5-20261115T035219-e887b7f99af3/manifest.json",
+          "sha256": "01c1f6009aef645d5969f1f4af0a3622dcbd225eed66e4d78a8395733eb5d369"
+        }
+      ],
+      "channels": [
+        {
+          "kind": "native-rollout",
+          "sha256": "f15faf0d6c8a6432ae663e7886db88fdf71ff6285bde10d69a85b4473bd31686",
+          "bytes": 1645302,
+          "path_sha256": "029c3fd6b60ef31b54a732a30aba107f49c7ff5698bd22dcb438c8eda82b7c6a"
+        },
+        {
+          "kind": "notification-events",
+          "path": "docs/supporting/codex-usage-feedback/dump/reviewer-fallback/native-product-fixture-1/docs/supporting/temp/amc/review-RC2-sizing-plan-lap-5-20261115T035219-e887b7f99af3/codex.events.jsonl",
+          "sha256": "4aea194bb9e45512693d908b889cd6c12f190fb78ab8a686cf450f37a75ca570",
+          "bytes": 1657602
+        }
+      ],
+      "item_counts": {
+        "UserMessage": 6,
+        "Reasoning": 32,
+        "AgentMessage": 6
+      },
+      "response_types": {
+        "additional_tools": 1,
+        "message": 17,
+        "reasoning": 32
+      },
+      "declared_tools": [
+        "collaboration.followup_task",
+        "collaboration.interrupt_agent",
+        "collaboration.list_agents",
+        "collaboration.send_message",
+        "collaboration.spawn_agent",
+        "collaboration.wait_agent",
+        "functions.exec",
+        "functions.request_user_input",
+        "functions.request_user_input_async",
+        "functions.wait"
+      ],
+      "observed_activity": [],
+      "activity_observation": "none observed in retained channels",
+      "server_request_coverage": "unknown: notification callback excludes server requests; no separately bound complete request stream is claimed"
+    },
+    {
+      "session_id": "01a1dd85-975f-7242-a411-76659768fa9a",
+      "metadata": "docs/supporting/claude-reviewer-continuity/reviews/rc2-sizing-plan-lap-6/metadata.json",
+      "metadata_sha256": "751c41f2727a1b6fe8a4366c65dfdf5d39d60cd2b65911b8c07b9f6cb551ecc5",
+      "ledger": {
+        "path": "docs/supporting/claude-reviewer-continuity/reviews/rc2-sizing-plan-ledger.json",
+        "sha256": "70f05a3e5d97cea32c0641bcaa46d0ae8674e868b3d7894221709c46bd5c982a",
+        "lap": 6
+      },
+      "native_rollout_count": 1,
+      "event_channel_count": 1,
+      "manifests": [
+        {
+          "path": "docs/supporting/codex-usage-feedback/dump/reviewer-fallback/native-product-fixture-1/docs/supporting/temp/amc/review-RC2-sizing-plan-lap-6-20261115T044441-9df0bbd316d4/manifest.json",
+          "sha256": "444d7a2a0f0cc27873373ae83d37a3ec5418d08d3fe1f70a7835c39cc995b86a"
+        }
+      ],
+      "channels": [
+        {
+          "kind": "native-rollout",
+          "sha256": "53e01751fde19af026e6b49fd5bcbd8bd11c8c51b8af3bb9c0788ae3b2c966ff",
+          "bytes": 1502721,
+          "path_sha256": "9f8efef6b1abb09abd98128bcdd814cfa9e670271ef62681a0de018b0f94ba1c"
+        },
+        {
+          "kind": "notification-events",
+          "path": "docs/supporting/codex-usage-feedback/dump/reviewer-fallback/native-product-fixture-1/docs/supporting/temp/amc/review-RC2-sizing-plan-lap-6-20261115T044441-9df0bbd316d4/codex.events.jsonl",
+          "sha256": "c371a5e837ed0b830e177990a6c10c056acbf3be36d7d68fa5622400bc64f6a5",
+          "bytes": 1457753
+        }
+      ],
+      "item_counts": {
+        "UserMessage": 6,
+        "AgentMessage": 6,
+        "Reasoning": 21
+      },
+      "response_types": {
+        "additional_tools": 1,
+        "message": 17,
+        "reasoning": 21
+      },
+      "declared_tools": [
+        "collaboration.followup_task",
+        "collaboration.interrupt_agent",
+        "collaboration.list_agents",
+        "collaboration.send_message",
+        "collaboration.spawn_agent",
+        "collaboration.wait_agent",
+        "functions.exec",
+        "functions.request_user_input",
+        "functions.request_user_input_async",
+        "functions.wait"
+      ],
+      "observed_activity": [],
+      "activity_observation": "none observed in retained channels",
+      "server_request_coverage": "unknown: notification callback excludes server requests; no separately bound complete request stream is claimed"
+    },
+    {
+      "session_id": "01a1df7c-a714-7640-9cf3-d2f77fff7b50",
+      "metadata": "docs/supporting/claude-reviewer-continuity/reviews/rc2-code-transport-lap-1/metadata.json",
+      "metadata_sha256": "683f29c48a06293a8722907a13d94ff0b71c8d4fe5283fac03f4878339f46b7e",
+      "ledger": {
+        "path": "docs/supporting/claude-reviewer-continuity/reviews/rc2-code-transport-ledger.json",
+        "sha256": "30ad0de9c5a949ae3ab254df2997c9e3a7ca2ca6fad15197e93c4b1510afca0a",
+        "lap": 1
+      },
+      "native_rollout_count": 1,
+      "event_channel_count": 1,
+      "manifests": [
+        {
+          "path": "docs/supporting/codex-usage-feedback/dump/reviewer-fallback/native-product-fixture-1/docs/supporting/temp/amc/review-rc2-code-transport-lap-1-20261115T135409-8fda9c82d1c0/manifest.json",
+          "sha256": "09e31a3e9d6e5d9502e16741743043e75673d2146ee9737cea437fffd1183a90"
+        }
+      ],
+      "channels": [
+        {
+          "kind": "native-rollout",
+          "sha256": "e3ed6f2490c3c0e26ceeb49c493c1a79cec1f5baa9cfb901fe39f893ad677af1",
+          "bytes": 1279207,
+          "path_sha256": "8121811569a1600bb9d36b1d77e02961c9cec56900c1b93dd4530e91a3c9e337"
+        },
+        {
+          "kind": "notification-events",
+          "path": "docs/supporting/codex-usage-feedback/dump/reviewer-fallback/native-product-fixture-1/docs/supporting/temp/amc/review-rc2-code-transport-lap-1-20261115T135409-8fda9c82d1c0/codex.events.jsonl",
+          "sha256": "be2043260bc1bd9021b666fcc862bd4dfd388b39494143e57889736a04a5f503",
+          "bytes": 1141417
+        }
+      ],
+      "item_counts": {
+        "UserMessage": 5,
+        "Reasoning": 20,
+        "AgentMessage": 5
+      },
+      "response_types": {
+        "additional_tools": 1,
+        "message": 15,
+        "reasoning": 20
+      },
+      "declared_tools": [
+        "collaboration.followup_task",
+        "collaboration.interrupt_agent",
+        "collaboration.list_agents",
+        "collaboration.send_message",
+        "collaboration.spawn_agent",
+        "collaboration.wait_agent",
+        "functions.exec",
+        "functions.request_user_input",
+        "functions.request_user_input_async",
+        "functions.wait"
+      ],
+      "observed_activity": [],
+      "activity_observation": "none observed in retained channels",
+      "server_request_coverage": "unknown: notification callback excludes server requests; no separately bound complete request stream is claimed"
+    },
+    {
+      "session_id": "01a1dfb8-7e86-7113-9fe9-62bef2377699",
+      "metadata": "docs/supporting/claude-reviewer-continuity/reviews/rc2-code-transport-lap-2/metadata.json",
+      "metadata_sha256": "50d5b81e2cc257e6f9b22bf443ac2d49de5b38826bff342973af7c122e93048f",
+      "ledger": {
+        "path": "docs/supporting/claude-reviewer-continuity/reviews/rc2-code-transport-ledger.json",
+        "sha256": "30ad0de9c5a949ae3ab254df2997c9e3a7ca2ca6fad15197e93c4b1510afca0a",
+        "lap": 2
+      },
+      "native_rollout_count": 1,
+      "event_channel_count": 1,
+      "manifests": [
+        {
+          "path": "docs/supporting/codex-usage-feedback/dump/reviewer-fallback/native-product-fixture-1/docs/supporting/temp/amc/review-rc2-code-transport-lap-2-20261115T145931-c04fa68d514d/manifest.json",
+          "sha256": "a55714868d75f0403d08b7cfd771f8651126b187b0528ac898ad5906b6e6cd6e"
+        }
+      ],
+      "channels": [
+        {
+          "kind": "native-rollout",
+          "sha256": "da3d7a57d6a0e42abc88c82ef42a13dd304e317b1ba2bdc3de50ae487e6371d2",
+          "bytes": 1440409,
+          "path_sha256": "90e8cb6bdbc63249bb96cdee46d864b401a04f12f067ad6d38a18b57436afbff"
+        },
+        {
+          "kind": "notification-events",
+          "path": "docs/supporting/codex-usage-feedback/dump/reviewer-fallback/native-product-fixture-1/docs/supporting/temp/amc/review-rc2-code-transport-lap-2-20261115T145931-c04fa68d514d/codex.events.jsonl",
+          "sha256": "ba9bd32151584ee16df2daf2d56ce1105c232cabcd55353c912c2cfaaa064f73",
+          "bytes": 1135801
+        }
+      ],
+      "item_counts": {
+        "UserMessage": 5,
+        "AgentMessage": 5,
+        "Reasoning": 30
+      },
+      "response_types": {
+        "additional_tools": 1,
+        "message": 15,
+        "reasoning": 30
+      },
+      "declared_tools": [
+        "collaboration.followup_task",
+        "collaboration.interrupt_agent",
+        "collaboration.list_agents",
+        "collaboration.send_message",
+        "collaboration.spawn_agent",
+        "collaboration.wait_agent",
+        "functions.exec",
+        "functions.request_user_input",
+        "functions.request_user_input_async",
+        "functions.wait"
+      ],
+      "observed_activity": [],
+      "activity_observation": "none observed in retained channels",
+      "server_request_coverage": "unknown: notification callback excludes server requests; no separately bound complete request stream is claimed"
+    },
+    {
+      "session_id": "01a1dfc3-367f-7272-ba5d-5e59a1b1e29c",
+      "metadata": "docs/supporting/claude-reviewer-continuity/reviews/rc2-code-host-lap-1/metadata.json",
+      "metadata_sha256": "55ad73cf0cad4797dde6e15d5cb5ada98cb9568486d49bb4b06aa8b19d1332c4",
+      "ledger": {
+        "path": "docs/supporting/claude-reviewer-continuity/reviews/rc2-code-host-ledger.json",
+        "sha256": "e6767d6ecd1dcc2fd7cd9f0cfdcc551afbbb904566d60b12ec63e0203c72ae7c",
+        "lap": 1
+      },
+      "native_rollout_count": 1,
+      "event_channel_count": 1,
+      "manifests": [
+        {
+          "path": "docs/supporting/codex-usage-feedback/dump/reviewer-fallback/native-product-fixture-1/docs/supporting/temp/amc/review-rc2-code-host-lap-1-20261115T151114-1a49819f3a21/manifest.json",
+          "sha256": "f8b89d0065c7c65bb1cb31b34eba87a1b61f080c0c7d2175102f13ec80ae09e7"
+        }
+      ],
+      "channels": [
+        {
+          "kind": "native-rollout",
+          "sha256": "1dcef35f5ee734bd26003bbdf5fcee077c21baaa38dea0049b03e17c22019d6d",
+          "bytes": 988062,
+          "path_sha256": "2f717d9ab9c00a72c083c2f082a6d2acab7b1c7af08c416e68e4926fe5e4430a"
+        },
+        {
+          "kind": "notification-events",
+          "path": "docs/supporting/codex-usage-feedback/dump/reviewer-fallback/native-product-fixture-1/docs/supporting/temp/amc/review-rc2-code-host-lap-1-20261115T151114-1a49819f3a21/codex.events.jsonl",
+          "sha256": "e9ea1f89405bdd7ba714585b406c1343fce546a1b50cc2c73bec660f83484582",
+          "bytes": 777255
+        }
+      ],
+      "item_counts": {
+        "UserMessage": 4,
+        "Reasoning": 14,
+        "AgentMessage": 4
+      },
+      "response_types": {
+        "additional_tools": 1,
+        "message": 13,
+        "reasoning": 14
+      },
+      "declared_tools": [
+        "collaboration.followup_task",
+        "collaboration.interrupt_agent",
+        "collaboration.list_agents",
+        "collaboration.send_message",
+        "collaboration.spawn_agent",
+        "collaboration.wait_agent",
+        "functions.exec",
+        "functions.request_user_input",
+        "functions.request_user_input_async",
+        "functions.wait"
+      ],
+      "observed_activity": [],
+      "activity_observation": "none observed in retained channels",
+      "server_request_coverage": "unknown: notification callback excludes server requests; no separately bound complete request stream is claimed"
+    },
+    {
+      "session_id": "01a1dfc7-4e16-7da2-a238-88b85bdafaf4",
+      "metadata": "docs/supporting/claude-reviewer-continuity/reviews/rc2-code-docs-lap-1/metadata.json",
+      "metadata_sha256": "9dbd93b16134e7fba262fa85fb906e7b709ba7ba38ed3d17cee8538e4f725551",
+      "ledger": {
+        "path": "docs/supporting/claude-reviewer-continuity/reviews/rc2-code-docs-ledger.json",
+        "sha256": "3fbebc285cc4701872967b29aa7d81d4e1b743d2168e7ab3b062f3ce929d7106",
+        "lap": 1
+      },
+      "native_rollout_count": 1,
+      "event_channel_count": 1,
+      "manifests": [
+        {
+          "path": "docs/supporting/codex-usage-feedback/dump/reviewer-fallback/native-product-fixture-1/docs/supporting/temp/amc/review-rc2-code-docs-lap-1-20261115T151542-b7c46a202beb/manifest.json",
+          "sha256": "802e7451d5290084edfa4f2c98fcf49db689dc3c2b695bcd0eb92166fdf788e3"
+        }
+      ],
+      "channels": [
+        {
+          "kind": "native-rollout",
+          "sha256": "a2e941b61da469ff8ba31f5d6275f8f6bd2ef491510784ed437233d9bea3109b",
+          "bytes": 759125,
+          "path_sha256": "766dbae8279f261d396cbc885e537e21293afdc4af64cceac0c823e94e278f25"
+        },
+        {
+          "kind": "notification-events",
+          "path": "docs/supporting/codex-usage-feedback/dump/reviewer-fallback/native-product-fixture-1/docs/supporting/temp/amc/review-rc2-code-docs-lap-1-20261115T151542-b7c46a202beb/codex.events.jsonl",
+          "sha256": "4b230ddaef56306c909f7e71895570affae1844e9b53759de0ad45a132a86181",
+          "bytes": 630430
+        }
+      ],
+      "item_counts": {
+        "UserMessage": 3,
+        "Reasoning": 8,
+        "AgentMessage": 3
+      },
+      "response_types": {
+        "additional_tools": 1,
+        "message": 11,
+        "reasoning": 8
+      },
+      "declared_tools": [
+        "collaboration.followup_task",
+        "collaboration.interrupt_agent",
+        "collaboration.list_agents",
+        "collaboration.send_message",
+        "collaboration.spawn_agent",
+        "collaboration.wait_agent",
+        "functions.exec",
+        "functions.request_user_input",
+        "functions.request_user_input_async",
+        "functions.wait"
+      ],
+      "observed_activity": [],
+      "activity_observation": "none observed in retained channels",
+      "server_request_coverage": "unknown: notification callback excludes server requests; no separately bound complete request stream is claimed"
+    }
+  ]
+}

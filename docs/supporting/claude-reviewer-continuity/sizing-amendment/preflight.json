@@ -1,0 +1,145 @@
+{
+  "subject": "rc2-sizing-plan",
+  "lap": 1,
+  "limit": 10,
+  "logical_packet_bytes": 486255,
+  "transport_reserve": 12000,
+  "total": 498255,
+  "ceiling": 600000,
+  "packet_sha256": "89a7df828eed2448a57648005d5886f22be42107a1a637d7dc0b4ca72fc5c721",
+  "inputs": [
+    {
+      "path": "docs/supporting/claude-reviewer-continuity/sizing-amendment/authorization.json",
+      "sha256": "910b5f79fe859f7e1bcf99fa3c458e171e71011ce09b8601761c1c0dfe840d72",
+      "raw_bytes": 3359,
+      "section_bytes": 2359
+    },
+    {
+      "path": "docs/supporting/claude-reviewer-continuity/sizing-amendment/review_sizing.py",
+      "sha256": "fb85769dab572d397f8e620885201da609b43c0d8dd42640cddbb61d73ae523a",
+      "raw_bytes": 6269,
+      "section_bytes": 6390
+    },
+    {
+      "path": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/request_bytes.py",
+      "sha256": "2301159847118ede125977bd8eef3c7391b727159c1e71fd8d562ec2a6b31183",
+      "raw_bytes": 2445,
+      "section_bytes": 2572
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/review-allowance-policy.md",
+      "sha256": "a75f21fda4e538540a335ab7399b7a2194c00e5be3a51c580397dfe52440a245",
+      "raw_bytes": 2486,
+      "section_bytes": 2559
+    },
+    {
+      "path": "common/CHARTER.md",
+      "sha256": "bb9fcec12117e57514e0f034552927bfc0dc087433cf4f72f59941a8a96f69b0",
+      "raw_bytes": 21395,
+      "section_bytes": 21606
+    },
+    {
+      "path": "common/scripts/amc_check.py",
+      "sha256": "f291cbfff2e6d0f164abb9d611b5a08f04f6430c6e0002a5f802f2f520d69ace",
+      "raw_bytes": 97146,
+      "section_bytes": 98368
+    },
+    {
+      "path": "claude/scripts/amc_host.py",
+      "sha256": "2d4c0455661b5158c1be5f8378015cecd830738824e25f1ceaa8916985cbe6c6",
+      "raw_bytes": 26435,
+      "section_bytes": 26820
+    },
+    {
+      "path": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/lap-7/candidate.md",
+      "sha256": "b6ee785a30eded42e19deea71cc4096d6a8a89ddc37e005c05e70a71cebb737d",
+      "raw_bytes": 116142,
+      "section_bytes": 116944
+    },
+    {
+      "path": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/adoption.json",
+      "sha256": "80f9032d0dbd5e16ff0a781ea8c7235b5fc1a2a7b363c80609283681b22d8a0a",
+      "raw_bytes": 2082,
+      "section_bytes": 1561
+    },
+    {
+      "path": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/plan-review-validation.json",
+      "sha256": "1b1554d06e6df8438ea343a70ff22571b416cd80f92302ec78a6d51b4bc5e55e",
+      "raw_bytes": 1712,
+      "section_bytes": 1485
+    },
+    {
+      "path": "docs/supporting/claude-reviewer-continuity/rc2-protocol-observation-2.json",
+      "sha256": "b75cd8d3b22fef8ecf672c3356397c144ba8da2c201a150f9a225f41c3f02a41",
+      "raw_bytes": 42230,
+      "section_bytes": 32530
+    },
+    {
+      "path": "docs/supporting/claude-reviewer-continuity/rc2-code-estimate.json",
+      "sha256": "c1bc163c5cd73a4a463ac54115faa88680b7c51a272ff652f16949dc2b7f3e22",
+      "raw_bytes": 29978,
+      "section_bytes": 25167
+    },
+    {
+      "path": "docs/supporting/claude-reviewer-continuity/rc2-code-forecast.json",
+      "sha256": "10f562d2e5183461edcdda2bd0321e32a400ba57739981f404fec3251903e89d",
+      "raw_bytes": 9431,
+      "section_bytes": 7715
+    },
+    {
+      "path": "docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/sizing-decision-proposal.md",
+      "sha256": "1c49e06b8df701bd4bba23e62bc04cd45b0a1e3e0f0ff24449ecdaa6c68c057c",
+      "raw_bytes": 11787,
+      "section_bytes": 12023
+    },
+    {
+      "path": "docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/split-proposal-manifest.json",
+      "sha256": "f28424d248ef68430b3a8bc1ec7b7caf892a7fccee16227b3316395e1639292e",
+      "raw_bytes": 11387,
+      "section_bytes": 5677
+    },
+    {
+      "path": "docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/measure_rc2_code.py",
+      "sha256": "72f5daeaa645ade813a3cc47ecce4260ed40b79df8733023149d8d8f76f41e3b",
+      "raw_bytes": 34540,
+      "section_bytes": 34993
+    },
+    {
+      "path": "docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/build_outputs.py",
+      "sha256": "8bbf819044099019d8d4447c0bb466d702cbc0d17ac9d9d658c614efe03732d9",
+      "raw_bytes": 19068,
+      "section_bytes": 19323
+    },
+    {
+      "path": "docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/rc2-code-lap-1-instructions.draft.txt",
+      "sha256": "c063e058c7b9475569a878ba6f1fb1dbef19714b4289e6e555f862606e89a0a5",
+      "raw_bytes": 2471,
+      "section_bytes": 2602
+    },
+    {
+      "path": "docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/metadata.json",
+      "sha256": "47cfe2120dc4fd2c0c60a5ebbade791a6c1ce55542221590f7b1f3eca4c5d18a",
+      "raw_bytes": 3450,
+      "section_bytes": 3019
+    },
+    {
+      "path": "docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/handoff-validation.json",
+      "sha256": "a8a6cb62a99fb67fc3be4f25e4f2647eab5ed239b0f7750f7d55674625bf04e7",
+      "raw_bytes": 6642,
+      "section_bytes": 4013
+    },
+    {
+      "path": "docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/excerpts/parent-plan-rc2.md",
+      "sha256": "599ea7275a32b07bead813f5a55a9e546b1ac1d04ca8bfa126097d90db780c62",
+      "raw_bytes": 24726,
+      "section_bytes": 25037
+    },
+    {
+      "path": "docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/excerpts/rc1-continuity.json",
+      "sha256": "e48acbca271e523eaccfba1d1af23bd8960032379286ddf3da690b4908464e6e",
+      "raw_bytes": 7206,
+      "section_bytes": 4970
+    }
+  ],
+  "instructions_sha256": "666e0bc63f8d7475e5617e078f267cd37df7dbcd0e6abfc41a3204874cef0a1d"
+}

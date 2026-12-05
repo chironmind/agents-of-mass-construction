@@ -1,0 +1,535 @@
+{
+  "model": "claude-opus-5-5",
+  "effort": "xhigh",
+  "probes": [
+    {
+      "case": "baseline",
+      "visible_bytes": 1764,
+      "usage_admission": "unknown claude_300, claude_10080",
+      "normal_usage_admission": "unknown claude_300, claude_10080",
+      "usage_authority": {
+        "path": "docs/supporting/codex-usage-feedback/p0/usage-authorization.md",
+        "sha256": "4511b5ee0ff23d6ecbc8793d37062923a61d5a457dc1c340d159ad7fffdf9da9",
+        "weekly_max": 100,
+        "weekly_save_reserve_pct": 0,
+        "short_window": "original admission retained"
+      },
+      "prompt_sha256": "2ce313ad2afde7e698c5e44481701429758a1bde382e90cadfda6bf8f3943f3d",
+      "state": "measured",
+      "phase": "input",
+      "cli_version": "2.1.322",
+      "session_id": "f4657c57-5b8c-450d-b1dc-ecc8cb2f2201",
+      "request_input_tokens": [
+        3292
+      ],
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 344,
+        "cache_read_input_tokens": 2946,
+        "output_tokens": 101,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 344,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 101,
+            "cache_read_input_tokens": 2946,
+            "cache_creation_input_tokens": 344,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 344
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "context_window": 1000000,
+      "max_output_tokens": 128000,
+      "stream_sha256": "be7313cf94052842eb2da607cdbb6a78473e8cea14ab166158ebbf7bb3c5536a",
+      "provenance": {
+        "source_commit": "de22b34a",
+        "scripts": [
+          {
+            "path": "docs/supporting/codex-usage-feedback/p0/probe_claude.py",
+            "retained_revision": "de22b34a",
+            "sha256": "a5119d683a91c91951af6ff0bafc2b3090173feaf9a146e81b9b1441afbdc4a8"
+          },
+          {
+            "path": "docs/supporting/codex-usage-feedback/p0/usage_scope.py",
+            "retained_revision": "de22b34a",
+            "sha256": "43dd70fe660966cebf294b6eeb93e38f3a7471abdf411839a82cb5ffdaca4ee0"
+          }
+        ],
+        "binding": "exact at execution: scripts already committed and unchanged",
+        "annotation_generator": {
+          "path": "docs/supporting/codex-usage-feedback/p0/enrich_provenance.py",
+          "sha256_at_execution": "c1825bf7bc3736e80ef7eabfbdc5d9de1d16c7e55c7dafa02535e3b2c2c141d4"
+        },
+        "annotation": "Updated after R0 lap 2; measurements and original private streams unchanged. Binding strength is stated per record, not inferred from a later commit."
+      },
+      "candidate_profile_sha256": "bc8c95ba5adeef87660eb48f2a1ab67e04a22fe7b91e2b58136d25567b5dd675",
+      "counter_method": "post-hoc per-request native usage; no pre-dispatch counter"
+    },
+    {
+      "case": "prose",
+      "visible_bytes": 4524,
+      "usage_admission": "ok",
+      "normal_usage_admission": "stop: claude_10080 92.0% resets 1794639600",
+      "usage_authority": {
+        "path": "docs/supporting/codex-usage-feedback/p0/usage-authorization.md",
+        "sha256": "4511b5ee0ff23d6ecbc8793d37062923a61d5a457dc1c340d159ad7fffdf9da9",
+        "weekly_max": 100,
+        "weekly_save_reserve_pct": 0,
+        "short_window": "original admission retained"
+      },
+      "prompt_sha256": "b24cff97282b2df69b191749631089e0b1abbe4799a53befcfd5424b0edbc007",
+      "state": "measured",
+      "phase": "input",
+      "cli_version": "2.1.322",
+      "session_id": "d7c12311-8c2c-4512-929b-bd967f71e323",
+      "request_input_tokens": [
+        4088
+      ],
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 1494,
+        "cache_read_input_tokens": 2592,
+        "output_tokens": 101,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 1494,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 101,
+            "cache_read_input_tokens": 2592,
+            "cache_creation_input_tokens": 1494,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 1494
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "context_window": 1000000,
+      "max_output_tokens": 128000,
+      "stream_sha256": "1ba68dcdf31e49729ad701f14e157d56bf347949c290ec04a7b04b4b50016701",
+      "provenance": {
+        "source_commit": "de22b34a",
+        "scripts": [
+          {
+            "path": "docs/supporting/codex-usage-feedback/p0/probe_claude.py",
+            "retained_revision": "de22b34a",
+            "sha256": "a5119d683a91c91951af6ff0bafc2b3090173feaf9a146e81b9b1441afbdc4a8"
+          },
+          {
+            "path": "docs/supporting/codex-usage-feedback/p0/usage_scope.py",
+            "retained_revision": "de22b34a",
+            "sha256": "43dd70fe660966cebf294b6eeb93e38f3a7471abdf411839a82cb5ffdaca4ee0"
+          }
+        ],
+        "binding": "exact at execution: scripts already committed and unchanged",
+        "annotation_generator": {
+          "path": "docs/supporting/codex-usage-feedback/p0/enrich_provenance.py",
+          "sha256_at_execution": "c1825bf7bc3736e80ef7eabfbdc5d9de1d16c7e55c7dafa02535e3b2c2c141d4"
+        },
+        "annotation": "Updated after R0 lap 2; measurements and original private streams unchanged. Binding strength is stated per record, not inferred from a later commit."
+      },
+      "candidate_profile_sha256": "bc8c95ba5adeef87660eb48f2a1ab67e04a22fe7b91e2b58136d25567b5dd675",
+      "counter_method": "post-hoc per-request native usage; no pre-dispatch counter"
+    },
+    {
+      "case": "code",
+      "visible_bytes": 3864,
+      "usage_admission": "ok",
+      "normal_usage_admission": "stop: claude_10080 92.0% resets 1794639600",
+      "usage_authority": {
+        "path": "docs/supporting/codex-usage-feedback/p0/usage-authorization.md",
+        "sha256": "4511b5ee0ff23d6ecbc8793d37062923a61d5a457dc1c340d159ad7fffdf9da9",
+        "weekly_max": 100,
+        "weekly_save_reserve_pct": 0,
+        "short_window": "original admission retained"
+      },
+      "prompt_sha256": "554a1f9308ab198df96aafcf260e429cfd6aee2d264b7ef35be55bb15446fa91",
+      "state": "measured",
+      "phase": "input",
+      "cli_version": "2.1.322",
+      "session_id": "28e976ec-75b4-4d8e-be75-c7d074c51bc2",
+      "request_input_tokens": [
+        4289
+      ],
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 1695,
+        "cache_read_input_tokens": 2592,
+        "output_tokens": 101,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 1695,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 101,
+            "cache_read_input_tokens": 2592,
+            "cache_creation_input_tokens": 1695,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 1695
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "context_window": 1000000,
+      "max_output_tokens": 128000,
+      "stream_sha256": "5b6c85d5b730fc4d9299a81d6a1b8dc020e5f1a4f28c45841ca7bd8754659265",
+      "provenance": {
+        "source_commit": "de22b34a",
+        "scripts": [
+          {
+            "path": "docs/supporting/codex-usage-feedback/p0/probe_claude.py",
+            "retained_revision": "de22b34a",
+            "sha256": "a5119d683a91c91951af6ff0bafc2b3090173feaf9a146e81b9b1441afbdc4a8"
+          },
+          {
+            "path": "docs/supporting/codex-usage-feedback/p0/usage_scope.py",
+            "retained_revision": "de22b34a",
+            "sha256": "43dd70fe660966cebf294b6eeb93e38f3a7471abdf411839a82cb5ffdaca4ee0"
+          }
+        ],
+        "binding": "exact at execution: scripts already committed and unchanged",
+        "annotation_generator": {
+          "path": "docs/supporting/codex-usage-feedback/p0/enrich_provenance.py",
+          "sha256_at_execution": "c1825bf7bc3736e80ef7eabfbdc5d9de1d16c7e55c7dafa02535e3b2c2c141d4"
+        },
+        "annotation": "Updated after R0 lap 2; measurements and original private streams unchanged. Binding strength is stated per record, not inferred from a later commit."
+      },
+      "candidate_profile_sha256": "bc8c95ba5adeef87660eb48f2a1ab67e04a22fe7b91e2b58136d25567b5dd675",
+      "counter_method": "post-hoc per-request native usage; no pre-dispatch counter"
+    },
+    {
+      "case": "hex",
+      "visible_bytes": 5663,
+      "usage_admission": "ok",
+      "normal_usage_admission": "stop: claude_10080 92.0% resets 1794639600",
+      "usage_authority": {
+        "path": "docs/supporting/codex-usage-feedback/p0/usage-authorization.md",
+        "sha256": "4511b5ee0ff23d6ecbc8793d37062923a61d5a457dc1c340d159ad7fffdf9da9",
+        "weekly_max": 100,
+        "weekly_save_reserve_pct": 0,
+        "short_window": "original admission retained"
+      },
+      "prompt_sha256": "81b86e24dcb3253a1c0cb29cba9e1f98b91c20be2f9e4c0954afbb1066592bd9",
+      "state": "measured",
+      "phase": "input",
+      "cli_version": "2.1.322",
+      "session_id": "e1432bec-1708-4261-a1a6-34ea09b691c8",
+      "request_input_tokens": [
+        5841
+      ],
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 3247,
+        "cache_read_input_tokens": 2592,
+        "output_tokens": 101,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 3247,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 101,
+            "cache_read_input_tokens": 2592,
+            "cache_creation_input_tokens": 3247,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 3247
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "context_window": 1000000,
+      "max_output_tokens": 128000,
+      "stream_sha256": "0fa7d2274df4e3ed33f0ae4e68c80ecf20738c77011d9989cda99f69f3691813",
+      "provenance": {
+        "source_commit": "de22b34a",
+        "scripts": [
+          {
+            "path": "docs/supporting/codex-usage-feedback/p0/probe_claude.py",
+            "retained_revision": "de22b34a",
+            "sha256": "a5119d683a91c91951af6ff0bafc2b3090173feaf9a146e81b9b1441afbdc4a8"
+          },
+          {
+            "path": "docs/supporting/codex-usage-feedback/p0/usage_scope.py",
+            "retained_revision": "de22b34a",
+            "sha256": "43dd70fe660966cebf294b6eeb93e38f3a7471abdf411839a82cb5ffdaca4ee0"
+          }
+        ],
+        "binding": "exact at execution: scripts already committed and unchanged",
+        "annotation_generator": {
+          "path": "docs/supporting/codex-usage-feedback/p0/enrich_provenance.py",
+          "sha256_at_execution": "c1825bf7bc3736e80ef7eabfbdc5d9de1d16c7e55c7dafa02535e3b2c2c141d4"
+        },
+        "annotation": "Updated after R0 lap 2; measurements and original private streams unchanged. Binding strength is stated per record, not inferred from a later commit."
+      },
+      "candidate_profile_sha256": "bc8c95ba5adeef87660eb48f2a1ab67e04a22fe7b91e2b58136d25567b5dd675",
+      "counter_method": "post-hoc per-request native usage; no pre-dispatch counter"
+    },
+    {
+      "case": "unicode",
+      "visible_bytes": 4354,
+      "usage_admission": "ok",
+      "normal_usage_admission": "stop: claude_10080 92.0% resets 1794639600",
+      "usage_authority": {
+        "path": "docs/supporting/codex-usage-feedback/p0/usage-authorization.md",
+        "sha256": "4511b5ee0ff23d6ecbc8793d37062923a61d5a457dc1c340d159ad7fffdf9da9",
+        "weekly_max": 100,
+        "weekly_save_reserve_pct": 0,
+        "short_window": "original admission retained"
+      },
+      "prompt_sha256": "6631f316613a0d0807bf18c6f50c282a83aeee204b65baba52d07894a7e0672c",
+      "state": "measured",
+      "phase": "input",
+      "cli_version": "2.1.322",
+      "session_id": "7c22b835-fc19-424f-a8aa-af9c10995fa5",
+      "request_input_tokens": [
+        4309
+      ],
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 1715,
+        "cache_read_input_tokens": 2592,
+        "output_tokens": 101,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 1715,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 101,
+            "cache_read_input_tokens": 2592,
+            "cache_creation_input_tokens": 1715,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 1715
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "context_window": 1000000,
+      "max_output_tokens": 128000,
+      "stream_sha256": "5a2c3cc6fe4ed3a67441fa18d21fdeebe2705cd4a0f41e8fa0d4dfe445f1f36c",
+      "provenance": {
+        "source_commit": "de22b34a",
+        "scripts": [
+          {
+            "path": "docs/supporting/codex-usage-feedback/p0/probe_claude.py",
+            "retained_revision": "de22b34a",
+            "sha256": "a5119d683a91c91951af6ff0bafc2b3090173feaf9a146e81b9b1441afbdc4a8"
+          },
+          {
+            "path": "docs/supporting/codex-usage-feedback/p0/usage_scope.py",
+            "retained_revision": "de22b34a",
+            "sha256": "43dd70fe660966cebf294b6eeb93e38f3a7471abdf411839a82cb5ffdaca4ee0"
+          }
+        ],
+        "binding": "exact at execution: scripts already committed and unchanged",
+        "annotation_generator": {
+          "path": "docs/supporting/codex-usage-feedback/p0/enrich_provenance.py",
+          "sha256_at_execution": "c1825bf7bc3736e80ef7eabfbdc5d9de1d16c7e55c7dafa02535e3b2c2c141d4"
+        },
+        "annotation": "Updated after R0 lap 2; measurements and original private streams unchanged. Binding strength is stated per record, not inferred from a later commit."
+      },
+      "candidate_profile_sha256": "bc8c95ba5adeef87660eb48f2a1ab67e04a22fe7b91e2b58136d25567b5dd675",
+      "counter_method": "post-hoc per-request native usage; no pre-dispatch counter"
+    },
+    {
+      "case": "structured",
+      "visible_bytes": 3604,
+      "usage_admission": "ok",
+      "normal_usage_admission": "stop: claude_10080 92.0% resets 1794639600",
+      "usage_authority": {
+        "path": "docs/supporting/codex-usage-feedback/p0/usage-authorization.md",
+        "sha256": "4511b5ee0ff23d6ecbc8793d37062923a61d5a457dc1c340d159ad7fffdf9da9",
+        "weekly_max": 100,
+        "weekly_save_reserve_pct": 0,
+        "short_window": "original admission retained"
+      },
+      "prompt_sha256": "3abfc1492bfca119f042d91dc4d0b18850a27a119b256597d8ac11d0adfcdf66",
+      "state": "measured",
+      "phase": "input",
+      "cli_version": "2.1.322",
+      "session_id": "157aff29-783f-49f6-8f6a-18b2e1c51b20",
+      "request_input_tokens": [
+        4258
+      ],
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 1664,
+        "cache_read_input_tokens": 2592,
+        "output_tokens": 101,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 1664,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 101,
+            "cache_read_input_tokens": 2592,
+            "cache_creation_input_tokens": 1664,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 1664
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "context_window": 1000000,
+      "max_output_tokens": 128000,
+      "stream_sha256": "3024999b146e2d9baa0c17c415275afcf4a685324f3700e754d03e58c3b23d53",
+      "provenance": {
+        "source_commit": "de22b34a",
+        "scripts": [
+          {
+            "path": "docs/supporting/codex-usage-feedback/p0/probe_claude.py",
+            "retained_revision": "de22b34a",
+            "sha256": "a5119d683a91c91951af6ff0bafc2b3090173feaf9a146e81b9b1441afbdc4a8"
+          },
+          {
+            "path": "docs/supporting/codex-usage-feedback/p0/usage_scope.py",
+            "retained_revision": "de22b34a",
+            "sha256": "43dd70fe660966cebf294b6eeb93e38f3a7471abdf411839a82cb5ffdaca4ee0"
+          }
+        ],
+        "binding": "exact at execution: scripts already committed and unchanged",
+        "annotation_generator": {
+          "path": "docs/supporting/codex-usage-feedback/p0/enrich_provenance.py",
+          "sha256_at_execution": "c1825bf7bc3736e80ef7eabfbdc5d9de1d16c7e55c7dafa02535e3b2c2c141d4"
+        },
+        "annotation": "Updated after R0 lap 2; measurements and original private streams unchanged. Binding strength is stated per record, not inferred from a later commit."
+      },
+      "candidate_profile_sha256": "bc8c95ba5adeef87660eb48f2a1ab67e04a22fe7b91e2b58136d25567b5dd675",
+      "counter_method": "post-hoc per-request native usage; no pre-dispatch counter"
+    }
+  ],
+  "usage_exception": true,
+  "qualification": "measurements-complete; routine-packet gate still required",
+  "finite_cases": [
+    "baseline",
+    "prose",
+    "code",
+    "hex",
+    "unicode",
+    "structured"
+  ],
+  "max_request_bytes": 8192,
+  "package_identity": "15931923cab57e0908ac2c122b68317a3b3a2ac6fe33da8b800fdef2d5d55e4b",
+  "schema_sha256": "8d9c7263285738d8adc54716ee408d0ad892132116f22b7482afe0b61f5a8d9f",
+  "candidate_profile": {
+    "context_window": 1000000,
+    "output_reserve": 128000,
+    "host_reserve": 100000,
+    "safety_margin": 100000,
+    "visible_byte_estimate_budget": 672000
+  },
+  "provenance": {
+    "source_commit": "de22b34a",
+    "scripts": [
+      {
+        "path": "docs/supporting/codex-usage-feedback/p0/probe_claude.py",
+        "retained_revision": "de22b34a",
+        "sha256": "a5119d683a91c91951af6ff0bafc2b3090173feaf9a146e81b9b1441afbdc4a8"
+      },
+      {
+        "path": "docs/supporting/codex-usage-feedback/p0/usage_scope.py",
+        "retained_revision": "de22b34a",
+        "sha256": "43dd70fe660966cebf294b6eeb93e38f3a7471abdf411839a82cb5ffdaca4ee0"
+      }
+    ],
+    "binding": "exact at execution: scripts already committed and unchanged",
+    "annotation_generator": {
+      "path": "docs/supporting/codex-usage-feedback/p0/enrich_provenance.py",
+      "sha256_at_execution": "c1825bf7bc3736e80ef7eabfbdc5d9de1d16c7e55c7dafa02535e3b2c2c141d4"
+    },
+    "annotation": "Updated after R0 lap 2; measurements and original private streams unchanged. Binding strength is stated per record, not inferred from a later commit."
+  },
+  "candidate_profile_sha256": "bc8c95ba5adeef87660eb48f2a1ab67e04a22fe7b91e2b58136d25567b5dd675",
+  "counter_method": "post-hoc per-request native usage; no pre-dispatch counter"
+}

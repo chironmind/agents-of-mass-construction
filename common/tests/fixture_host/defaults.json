@@ -1,0 +1,13 @@
+{
+  "models": ["sonnet", "opus", "haiku", "fable"],
+  "efforts": ["low", "medium", "high", "xhigh", "max"],
+  "design": "ask",
+  "usage": {"claude_five_hour_max": 90, "claude_weekly_max": 95, "codex_weekly_max": 95,
+            "default_spawn_pct": 0.75, "default_lap_pct": 1, "save_reserve_pct": 3},
+  "roles": {
+    "design_writer": {"model": "opus", "effort": "high"},
+    "writer": {"model": "sonnet", "effort": "medium"},
+    "checker": {"model": "sonnet", "effort": "medium"},
+    "scout": {"model": "sonnet", "effort": "medium"}
+  }
+}

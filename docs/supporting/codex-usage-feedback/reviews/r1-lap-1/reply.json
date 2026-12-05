@@ -1,0 +1,41 @@
+{
+  "verdict": "not ready",
+  "resolved": [],
+  "findings": [
+    {
+      "severity": "BLOCKING",
+      "file": "codex/scripts/amc_questions.py",
+      "line": 76,
+      "problem": "Scope construction hashes only fixed legacy paths and phase-document globs; it cannot bind other subjects referenced by a question, such as design documents or supporting review records. Changing one of those subjects while an approval waits still produces scope_valid:true and an authorizing selection.",
+      "fix": "Pass the actual subject and relevant input paths into scope construction and hash them both before asking and before consuming the answer."
+    },
+    {
+      "severity": "BLOCKING",
+      "file": "codex/scripts/amc_run.py",
+      "line": 217,
+      "problem": "The native adapter returns raw text whenever selected_option_id is null, losing the normalizer's no-authority classification. For example, raw 'Approve' accompanied by a conflicting Stop ID becomes a null selection, but this branch returns 'Approve' as an ordinary native answer.",
+      "fix": "Retain conflicting responses without returning a selectable native label, and require a fresh correlated answer before completing that request."
+    },
+    {
+      "severity": "BLOCKING",
+      "file": "codex/scripts/amc_run.py",
+      "line": 391,
+      "problem": "Scope invalidation marks the wave gate complete despite having no valid continuation answer; the project-drift branches do the same. On the next invocation, wave_gate's complete fast path returns continue, allowing the next wave without the refreshed question required by C2.",
+      "fix": "Keep invalidated gates unresolved, preserve their responses, and require a fresh scoped wave decision before returning continue."
+    },
+    {
+      "severity": "BLOCKING",
+      "file": "codex/scripts/amc_run.py",
+      "line": 325,
+      "problem": "Recovery clears pending setup and wave questions even when they are unchanged version-2 questions. Besides replacing their saved IDs, this can discard a real answer persisted in pending.received before the setup or wave consumer checkpoints it.",
+      "fix": "Preserve scoped non-permission pending questions and their received envelopes through recovery, then resume them through their owning setup, wave or recovery flow."
+    },
+    {
+      "severity": "MINOR",
+      "file": "codex/scripts/amc_manage.py",
+      "line": 197,
+      "problem": "Execution setup rebuilds provenance from its separate pending object and overwrites the controller's retained question_reference with null. Consequently, the committed setup decision loses the actual native reference binding even though the controller captured it.",
+      "fix": "Preserve the validated controller presentation and legacy provenance when adding execution setup's final scope and selection checks."
+    }
+  ]
+}

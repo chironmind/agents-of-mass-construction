@@ -1,0 +1,11 @@
+{
+  "state": "stopped-before-native-review",
+  "cause": "Native CLI changed from 2.1.322 to 2.1.325; current binding had no qualified receipt",
+  "candidate": "eefc6ba2",
+  "measured_packet_bytes_including_reserve": 517656,
+  "native_review_dispatched": false,
+  "completed_laps_added": 0,
+  "stderr_path": "docs/supporting/codex-usage-feedback/dump/reviewer-continuity/lap-3-review.stderr.log",
+  "stderr_sha256": "d4c50a23ed2ea85fd8dd2ec2f4713b8b5af06da8572c5e6be7346e5f3879dd2e",
+  "recovery": "Qualify the exact new native binding using existing finite synthetic checks, preserve actual receipt, update complete packet measurement, then dispatch the still-unconsumed RC-plan lap 3. No CLI downgrade, cap change or bypass."
+}

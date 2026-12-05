@@ -1,0 +1,11 @@
+{
+  "verdict": "ready",
+  "resolved": [
+    {
+      "finding": 1,
+      "status": "RESOLVED",
+      "evidence": "codex/scripts/amc_run.py:521 now opens the wave gate only when current_wave(after) is not None or pbbm or continuing, so a direct final-wave done skips the question and stops at line 536, while codex/tests/test_iteration.py:380-388 expects exactly one 'Continue to wave 2' question and the merge stage."
+    }
+  ],
+  "findings": []
+}

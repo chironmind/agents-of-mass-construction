@@ -1,0 +1,196 @@
+{
+  "session_id": "0dc1f663-c69d-4911-ab69-bcc4fed04225",
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 136724,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 64248,
+    "output_tokens_details": {
+      "thinking_tokens": 60000
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 136724,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 64248,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 136724,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 136724
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 64248,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 136724,
+      "webSearchRequests": 0,
+      "costUSD": 2.3787599999999998,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 60000,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 136724,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "duration_ms": 613583,
+  "num_turns": 2,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "rate_limits": [
+    {
+      "status": "allowed_warning",
+      "resetsAt": 1794639600,
+      "rateLimitType": "seven_day",
+      "utilization": 0.92,
+      "overageStatus": "rejected",
+      "overageDisabledReason": "org_level_disabled",
+      "isUsingOverage": false,
+      "surpassedThreshold": 0.75,
+      "unifiedWindows": {
+        "five_hour": {
+          "utilization": 0,
+          "resetsAt": 1794525000,
+          "status": "allowed"
+        },
+        "seven_day": {
+          "utilization": 0.92,
+          "resetsAt": 1794639600,
+          "status": "allowed_warning",
+          "surpassedThreshold": 0.75
+        }
+      },
+      "overageEnabled": false
+    }
+  ],
+  "effort": "xhigh",
+  "effort_status": "Current effort level: xhigh (Deeper reasoning than high, just below maximum (on supported models))",
+  "inputs": [
+    {
+      "path": "docs/supporting/codex-usage-feedback/interview.md",
+      "sha256": "c52029cc463d56bb5a9460ce4056ede5fef4a7a81f2d75b2c7054eacb583c70d"
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/proposal.md",
+      "sha256": "aec919da052736fe1b37d1672341314bde24b754ac0a59a0b65d7cc27cb3d7d4"
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/plan.md",
+      "sha256": "eb0f48543f9b93e9daca1c646aeb15855d44dc01f3912a4429be46b6cd6529a0"
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/contracts.md",
+      "sha256": "2ace45aa46c56c412d73eb42174d45e98c283b942da17fa79c03ac368c384b91"
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/charter-proposal.md",
+      "sha256": "5edfd294d9a70483be002a66c77964afca9cf82b17dfda530ea5cea812db3d9e"
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/risks-and-validation.md",
+      "sha256": "18ad586fd132d8f53a4feecbae3928d762a0cc66c66f89ccbf0ab9df4df08d43"
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/claude-handoff.md",
+      "sha256": "164944652132e8000c506125234434dce73e83ceb6e3256eeb145fbde5afb701"
+    },
+    {
+      "path": "AGENTS.md",
+      "sha256": "7590cfde8ee8a3772ae04913542ad4afe2e5acf5f6709aef9ba1b135d8abb118"
+    },
+    {
+      "path": "codex/AGENTS.md",
+      "sha256": "db4969cdb6f456e26ac7558a10462403112fbcf860f0e52c8a46ebe23f789d03"
+    },
+    {
+      "path": "common/CHARTER.md",
+      "sha256": "6c7876a8b579274d4b9a2536865e528734b418e3d70aff66717a01b3604c1e05"
+    },
+    {
+      "path": "common/GLOSSARY.md",
+      "sha256": "044e5f2c25eeda426785051a4d6ac38d59e8b610bc470b5bf9922d8ed09e8701"
+    },
+    {
+      "path": "codex/CHARTER.md",
+      "sha256": "698eef65d45183ecef24d3f1de0b0eed73a5fa24f1a4ffb4364143fd529c6ce3"
+    },
+    {
+      "path": "claude/CHARTER.md",
+      "sha256": "bf6e3c728b76d68e17c47c203fe1c6d5557db352e4ff1eb31e44b03fd8f222d1"
+    },
+    {
+      "path": "common/scripts/amc_check.py",
+      "sha256": "fee28ba16bd12116e429fb2a9e8888c7c2c5501df156d62ac466ed4a08479726"
+    },
+    {
+      "path": "codex/scripts/amc_manage.py",
+      "sha256": "93afe740b9ed2e58a732779ffdf71a179f7801cd20832e609edcb687442aaf5e"
+    },
+    {
+      "path": "codex/scripts/amc_state.py",
+      "sha256": "8dcccbfe03ccf6e13e72f851872e36494494ed8c694d747fc1fb096b6cf0069c"
+    },
+    {
+      "path": "codex/scripts/amc_run.py",
+      "sha256": "dab0db745a8411c12005eabd34ec72443cef0d05c21dda3807cb5978bffdffba"
+    },
+    {
+      "path": "codex/scripts/amc_pbbm.py",
+      "sha256": "89246de24d801fd1390da982ad115f6b10623aebd15988f65f17ba7ee317711b"
+    },
+    {
+      "path": "codex/scripts/amc_review.py",
+      "sha256": "0acb258d7d205536f5342a6330d867832054d29fda8d2c30f24739d7d99356ab"
+    },
+    {
+      "path": "codex/scripts/amc_evidence.py",
+      "sha256": "c7c02f27cadddf46cef789ba4625de2a45bd208b61cf8371dec37be8ca5a3b47"
+    },
+    {
+      "path": "common/reference/session.md",
+      "sha256": "1452c2937f619717b740501b566d13b1f6dee2de1a5f8db75f511876076d6545"
+    },
+    {
+      "path": "common/reference/stages/intake.md",
+      "sha256": "7787e8b9537c77a24e261f9baa41c025ab002570227bba2942db5e54b737e6c1"
+    },
+    {
+      "path": "common/reference/stages/spec.md",
+      "sha256": "39cd69b6f69afbbdfacff16643607cbdae565e522e50b9da777f91a3e3764e34"
+    },
+    {
+      "path": "codex/reference/host-codex.md",
+      "sha256": "ada13b47712330408758db4ef8c51c71e2b57cb853a66ead2e03758e670de91e"
+    },
+    {
+      "path": "codex/codex-defaults.json",
+      "sha256": "45c94009234f3105787423bbe89d0788b2c563dd9c3d63373756ec0cf91930fa"
+    },
+    {
+      "path": "claude/reference/host-claude.md",
+      "sha256": "be9301dcfe111cec554502169bb777da07391bf245ea12b36fdd77a86399867a"
+    }
+  ],
+  "native_claude_version": "2.1.322",
+  "prompt_sha256": "673740a711e6349590b558c564e02ba400e28e59ca60528b0b373b1b49e8e4ac",
+  "visible_bytes": 361671
+}

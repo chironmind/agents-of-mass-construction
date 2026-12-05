@@ -1,0 +1,133 @@
+{
+  "session_id": "a8ab9986-1215-4aad-895a-bb908fe1fba8",
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 61318,
+    "cache_read_input_tokens": 2470,
+    "output_tokens": 13148,
+    "output_tokens_details": {
+      "thinking_tokens": 11596
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 61318,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 13148,
+        "cache_read_input_tokens": 2470,
+        "cache_creation_input_tokens": 61318,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 61318
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 13148,
+      "cacheReadInputTokens": 2470,
+      "cacheCreationInputTokens": 61318,
+      "webSearchRequests": 0,
+      "costUSD": 0.754006,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 11596,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 61318,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "duration_ms": 128537,
+  "num_turns": 2,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "rate_limits": [
+    {
+      "status": "allowed_warning",
+      "resetsAt": 1794034800,
+      "rateLimitType": "seven_day",
+      "utilization": 0.87,
+      "overageStatus": "rejected",
+      "overageDisabledReason": "org_level_disabled",
+      "isUsingOverage": false,
+      "surpassedThreshold": 0.75,
+      "unifiedWindows": {
+        "five_hour": {
+          "utilization": 0.21,
+          "resetsAt": 1793932200,
+          "status": "allowed"
+        },
+        "seven_day": {
+          "utilization": 0.87,
+          "resetsAt": 1794034800,
+          "status": "allowed_warning",
+          "surpassedThreshold": 0.75
+        }
+      },
+      "overageEnabled": false
+    }
+  ],
+  "effort": "xhigh",
+  "effort_status": "Current effort level: xhigh (Deeper reasoning than high, just below maximum (on supported models))",
+  "inputs": [
+    {
+      "path": "docs/supporting/codex-plugin/pbbm-continuation/reviews/implementation-lap-1/reply.json",
+      "sha256": "629a0f6a02ba3c02e417cc5c0967b662318baf083aaf9f8f426a5f1ad4a6abc5"
+    },
+    {
+      "path": "docs/supporting/codex-plugin/pbbm-continuation/review-resolutions.md",
+      "sha256": "dd830f58c006eec35a164c4a51d2e7ad0087548b0f781e69b6389f987552d12c"
+    },
+    {
+      "path": "docs/supporting/codex-plugin/pbbm-continuation/validation.md",
+      "sha256": "ecc85a498203f34985bca6d96d1cd7a6ff5750efcc15a8e144f09ec180a33e8d"
+    },
+    {
+      "path": "codex/scripts/amc_run.py",
+      "sha256": "464025b3d9852aee4ff5183e21741601e8a83ddad6c53c10b8628b5658a24ca9"
+    },
+    {
+      "path": "codex/scripts/amc_pbbm.py",
+      "sha256": "e6dcea7de987ebad9fec1a38cdfc4401bb8364f7df57f43606400703d1d38b59"
+    },
+    {
+      "path": "codex/scripts/amc_manage.py",
+      "sha256": "6b247d0c88ba9f03cb89e45761981fe45f7011fb792f8e6b3544ce14dfa7ebcb"
+    },
+    {
+      "path": "codex/scripts/amc_state.py",
+      "sha256": "a87267211cc5bda99bd85acdf7c1f243e1f18272d34bc11e7558addebb86c383"
+    },
+    {
+      "path": "codex/tests/test_pbbm.py",
+      "sha256": "e1906c80d5b1e8d48aeb78dfeef101ab63edb6437f213b9f7c32b5144d5ad64b"
+    },
+    {
+      "path": "codex/skills/pbbm/SKILL.md",
+      "sha256": "4e7d5e41b08156ce925cc50ebb02842017136c7bcf6d911dafaf51626a12dc3e"
+    },
+    {
+      "path": "codex/reference/host-codex.md",
+      "sha256": "c6550043e27d17e7378dbedc24445f64115b8aa0e3db1614339002ceec96b446"
+    },
+    {
+      "path": "docs/supporting/codex-plugin/pbbm-continuation/preservation.json",
+      "sha256": "c37afeb07c01e8662daf1edcf2cd3169ade5cb112ef92133bb0c9d9280258ebc"
+    }
+  ]
+}

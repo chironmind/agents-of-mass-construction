@@ -1,0 +1,41 @@
+{
+  "verdict": "ready with edits",
+  "resolved": [],
+  "findings": [
+    {
+      "severity": "BLOCKING",
+      "file": "docs/supporting/codex-usage-feedback/resumption-2026-11-16/final-handoff.md",
+      "line": 79,
+      "problem": "Requirement: R7 must cover all review dispositions, and raw not-ready/BLOCKING history must stay visible next to the orchestrator's MINOR deferrals. Evidence: the R4 row says only 'Raw/effective ready; ... four findings deferred'. But r4-lap-2/closeout.json lists L1-1 in raw_blocking_effectively_deferred: a reviewer BLOCKING that r4-lap-1/triage.md downgraded to MINOR. The r4-lap-1 and r6-lap-1 replies were raw 'not ready' (rows 79/81 omit this). The RC2 row (77) says only 'effective settlement', although rc2-review-validation keeps transport raw 'not ready' and its L1-3 raw BLOCKING was triaged to MINOR. Lines 84 and 93 disclose the same pattern for RC-integration/codex lap 1 and RI/Codex L1-1, so the omission is inconsistent. Impact: an owner using this handoff for acceptance sees no reviewer blocker overridden in R4 or RC2 and could ratify downgrades they never saw. Severity: BLOCKING, because this breaks the essential rule against retrospective approval and hidden raw history at the next stage (maintainer acceptance). Origin: an omission in this new document, not a regression; the linked closeouts and triages are intact.",
+      "fix": "In rows R4, R6 and RC2 (or the paragraph at lines 88-95), state that R4 L1-1 keeps raw BLOCKING with an orchestrator-attributed MINOR deferral, that R4/R6 lap 1 and RC2 transport were raw not ready, and that RC2 transport L1-3 is a raw BLOCKING deferred as MINOR."
+    },
+    {
+      "severity": "MINOR",
+      "file": "docs/supporting/codex-usage-feedback/resumption-2026-11-16/final-handoff.md",
+      "line": 164,
+      "problem": "Requirement: the handoff must state limits and constraints that affect adoption. The L2-3 text accurately describes the new filesystem side-effect risk introduced by the repair. It omits the triage's safeguard: use only full-hex commit IDs in foreign sidecars and dispatch heads, and inspect suspect metadata, preserve it and stop before packet preparation. The RC/Codex L1-2 lap-1/2 evidence shows this tombstone git-show path runs on the current unqualified preferred-baseline and fallback routes whenever a foreign input has been deleted in a commit. L2-1/L2-2, by contrast, sit behind unverified continuity. MINOR: the trigger needs malformed or hostile committed metadata, and installation and live trials are unauthorized. Whether the path is reachable is inferred from the reviewers' code-path evidence; no probe was run.",
+      "fix": "Add the L2-3 triage safeguard to the limitation: before a Codex-host review that follows a foreign lap, verify that foreign sidecar revisions and dispatch heads are full hex commit IDs, and preserve and stop on suspect metadata instead of preparing the packet."
+    },
+    {
+      "severity": "MINOR",
+      "file": "docs/supporting/codex-usage-feedback/resumption-2026-11-16/final-handoff.md",
+      "line": 85,
+      "problem": "Line 11 says both RC code-review dispositions are complete, and lines 94-95 and 116-118 give exact bindings for RI, R3, R4, R6 and RC/codex. The RC-integration/claude row gives none. Its verdict reviewed product 17ccc3aa (source 386f12d5), not the bfcac2d7 repair bytes. Those bytes include the shared validate_review_session change in common/scripts/amc_check.py, which Claude-edition recording also reaches through common cmd_review. paired-review-disposition.json records exactly this attribution limit. MINOR: the linked closeout preserves the binding, and RC/codex lap 2 reviewed the repair delta. A reader could still infer that both paired verdicts certify bfcac2d7.",
+      "fix": "Add to the RC-integration/claude row its reviewed product 17ccc3aa / source 386f12d5, and the paired disposition's statement that the later Codex/shared repair bytes are covered by RC-integration/codex lap 2, not retroactively by this verdict."
+    },
+    {
+      "severity": "MINOR",
+      "file": "docs/supporting/codex-usage-feedback/resumption-2026-11-16/final-handoff.md",
+      "line": 189,
+      "problem": "review-subjects.md makes the adopted RC1\u2013RC3 settlement (both verdicts, qualification, all suites) a gate before P3\u2013P7. It also says a later deferral needs an explicit recorded maintainer decision and cannot be inferred from a declined or stalled campaign. The handoff truthfully says RC3 aggregate settlement is incomplete and forbids a new campaign. It does not cite the authority under which P3\u2013P7 went ahead. Nor does it name RC3 settlement, or its explicit deferral, as an open decision before release; the 'remaining' list in paired-review-disposition.json also omits it. MINOR, with uncertainty: plan.md cites resumption-2026-11-15/codex-first-decision.md for execution ordering. That file was not supplied and may already be this authority. The disclosure is accurate, but the owner isn't told which decision closes the gap.",
+      "fix": "In the next-action section, cite the recorded ordering authority (codex-first-decision.md or its equivalent) and list RC3 aggregate settlement, or an explicit recorded maintainer deferral of that gate, as an open decision before any release."
+    },
+    {
+      "severity": "MINOR",
+      "file": "docs/supporting/codex-usage-feedback/resumption-2026-11-16/final-handoff.md",
+      "line": 142,
+      "problem": "The original A12 requires that disabled, absent or failing Sites all let the workflow continue. Line 123 says that only 'Partial' marks a criterion as not fully established. A12 is nonetheless marked 'Automated local behavior passed', although R6 L1-5 (deferred, NOT RESOLVED at lap 2) records that no test covers an input without presentation() or the relay presentation_result framing. P6 also explicitly required tests for absent tools. MINOR: because sites settings are rejected, the absent-tools path is probably equivalent to the disabled path. That is an untested inference, so this is an overstated label, not a demonstrated failure.",
+      "fix": "Mark A12 as Partial, or state that the absent-tools and relay-framing branches have no focused tests, per deferred R6 L1-5."
+    }
+  ]
+}

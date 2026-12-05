@@ -1,0 +1,138 @@
+{
+  "state": "PASS",
+  "meaning": "Completed scoped sizing output verified; NOT a passing implementation-entry gate or an independent plan review.",
+  "implementation_entry": "FAIL: complete packet exceeds ceiling",
+  "author_session": "460e0361-d4ff-402b-a90e-a761ff4491d1",
+  "author_output_sha256": "e2dbc7327c7c52c84d40b41d224981c2b4237f5ec437d25fafebe44c9403d58f",
+  "source_revision": "ef7094d7e19096a617dedae0861316272d0d2713",
+  "verification_revision": "deb7c432d880e2367746567c44ee90aa3c4b444a",
+  "checks": [
+    "native result/identity/output hash and explicit payload approval",
+    "all original input and foreign-note hashes unchanged",
+    "full reproduction yields byte-identical estimate, forecast, manifest and excerpts",
+    "all measured input sizes and digests match current pinned sources",
+    "serialized component sums and request projection sums match",
+    "Python syntax valid; no product source changes"
+  ],
+  "totals": {
+    "current_plan_logical_with_reserve": 853165,
+    "current_plan_request_projection": 857915,
+    "proposed_transport_request_projection": 510117,
+    "proposed_host_request_projection": 482767,
+    "ceiling": 600000,
+    "reserve": 12000
+  },
+  "limits": [
+    "Figures include allowances for unwritten code; they are estimates, not actual production dispatch admission.",
+    "Request projections use maximal chunks/P=0 and are lower bounds; native context counters control actual dispatch.",
+    "Context and quota calculations are forecasts, not native qualification or current admission.",
+    "The proposed split changes evidence and review scope; it remains unreviewed and unapproved."
+  ],
+  "files": [
+    {
+      "path": "docs/supporting/claude-reviewer-continuity/rc2-code-estimate.json",
+      "bytes": 29978,
+      "sha256": "c1bc163c5cd73a4a463ac54115faa88680b7c51a272ff652f16949dc2b7f3e22"
+    },
+    {
+      "path": "docs/supporting/claude-reviewer-continuity/rc2-code-forecast.json",
+      "bytes": 9431,
+      "sha256": "10f562d2e5183461edcdda2bd0321e32a400ba57739981f404fec3251903e89d"
+    },
+    {
+      "path": "docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/build_outputs.py",
+      "bytes": 19068,
+      "sha256": "8bbf819044099019d8d4447c0bb466d702cbc0d17ac9d9d658c614efe03732d9"
+    },
+    {
+      "path": "docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/engineering-handoff.md",
+      "bytes": 6386,
+      "sha256": "160a9fac9575eb30ca8d7994f92edc52b8061aaf19b6038d7de9afd1170b6811"
+    },
+    {
+      "path": "docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/excerpts/amc-check-advisory-interfaces.md",
+      "bytes": 8909,
+      "sha256": "7f25e4a9d066fc50d32813779b25a55d8f7c016c41de69a99353ba98482bb21d"
+    },
+    {
+      "path": "docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/excerpts/amc-check-interfaces.md",
+      "bytes": 18227,
+      "sha256": "5d257f36fbf005acd6d872b92a108d06c3f8b67dff417dc558225eea13f923e1"
+    },
+    {
+      "path": "docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/excerpts/parent-plan-rc2.md",
+      "bytes": 24726,
+      "sha256": "599ea7275a32b07bead813f5a55a9e546b1ac1d04ca8bfa126097d90db780c62"
+    },
+    {
+      "path": "docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/excerpts/rc1-continuity.json",
+      "bytes": 7206,
+      "sha256": "e48acbca271e523eaccfba1d1af23bd8960032379286ddf3da690b4908464e6e"
+    },
+    {
+      "path": "docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/excerpts/rc2-protocol-observation.substituted.json",
+      "bytes": 167073,
+      "sha256": "db8ad42f4e9758f0cc4c04e3f7d283d41f16e23a800659b75a37658311731650"
+    },
+    {
+      "path": "docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/excerpts/split/host-amc-check-interfaces.md",
+      "bytes": 9690,
+      "sha256": "0e73e08d7e761e29f6d46107861d23e7d5c7d9c56b1a2c74c17deca187861f19"
+    },
+    {
+      "path": "docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/excerpts/split/host-o1-excerpt.json",
+      "bytes": 26024,
+      "sha256": "332a574f8be52d46f7a186a9a923de69c2a0350b8fc4274000b8ef7a78524a6f"
+    },
+    {
+      "path": "docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/excerpts/split/host-parent-plan.md",
+      "bytes": 16068,
+      "sha256": "4453f14fb8aa88f11c9870211b00ef3b55c9adc83d95cf1088c0a471a7a81a5d"
+    },
+    {
+      "path": "docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/excerpts/split/transport-o1.json",
+      "bytes": 155987,
+      "sha256": "5653550e0a619f34d5a94fc3ab1afa7ee97089cc337540b90b441cbb279c2efb"
+    },
+    {
+      "path": "docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/excerpts/split/transport-parent-plan.md",
+      "bytes": 10170,
+      "sha256": "509a830383061d7b98e2d6d92aada281ffca4e16c47d61966cb9610c813d4384"
+    },
+    {
+      "path": "docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/excerpts/split/transport-plan.md",
+      "bytes": 87746,
+      "sha256": "de6facd04afa4380c995b3121d34f5c3af6f640038839a1260c831a9933bbed4"
+    },
+    {
+      "path": "docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/measure_rc2_code.py",
+      "bytes": 34540,
+      "sha256": "72f5daeaa645ade813a3cc47ecce4260ed40b79df8733023149d8d8f76f41e3b"
+    },
+    {
+      "path": "docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/metadata.json",
+      "bytes": 3450,
+      "sha256": "47cfe2120dc4fd2c0c60a5ebbade791a6c1ce55542221590f7b1f3eca4c5d18a"
+    },
+    {
+      "path": "docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/rc2-code-lap-1-instructions.draft.txt",
+      "bytes": 2471,
+      "sha256": "c063e058c7b9475569a878ba6f1fb1dbef19714b4289e6e555f862606e89a0a5"
+    },
+    {
+      "path": "docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/result.json",
+      "bytes": 6829,
+      "sha256": "0a0f6239f7b504c9de3e79b66423ed5d34f3ec75780bc87abe9bb98ac143634c"
+    },
+    {
+      "path": "docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/sizing-decision-proposal.md",
+      "bytes": 11787,
+      "sha256": "1c49e06b8df701bd4bba23e62bc04cd45b0a1e3e0f0ff24449ecdaa6c68c057c"
+    },
+    {
+      "path": "docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/split-proposal-manifest.json",
+      "bytes": 11387,
+      "sha256": "f28424d248ef68430b3a8bc1ec7b7caf892a7fccee16227b3316395e1639292e"
+    }
+  ]
+}

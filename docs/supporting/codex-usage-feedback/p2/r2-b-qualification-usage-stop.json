@@ -1,0 +1,73 @@
+{
+  "result": "USAGE_STOP",
+  "source_revision": "53db250df9c2326f19c3f741921a1953333c3d2c",
+  "qualification_state": "unqualified",
+  "completed_synthetic_cases": 0,
+  "native_model_turns": 0,
+  "native_session_started": "01a1d4df-031f-78d1-bcb2-9fff93c38f60",
+  "normal_usage_policy": {
+    "claude_five_hour_max": 90,
+    "claude_weekly_max": 95,
+    "codex_weekly_max": 95,
+    "default_spawn_pct": 2,
+    "default_lap_pct": 1,
+    "save_reserve_pct": 3
+  },
+  "codex": {
+    "usage_reads": [
+      {
+        "verified": true,
+        "checked_at": 1794572747.5906417,
+        "admission": "stop: codex_10080 91% resets 1794801535"
+      }
+    ],
+    "weekly_used_pct": 91,
+    "weekly_reset_utc": "2026-11-16T03:58:55Z",
+    "admission_arithmetic": "91 + 2 estimated + 3 saved = 96 > 95"
+  },
+  "claude": {
+    "source": "Native Claude /usage command; no product content or formal review",
+    "native_output_sha256": "d654a75fba24941b2840da5e95c9986a68db9ef16052b40928137dcff68f74a3",
+    "observed_at": 1794572725.8628151,
+    "observed_lines": [
+      "Current session: 0% used",
+      "Current week (all models): 94% used \u00b7 resets Nov 14, 7am (Europe/London)"
+    ],
+    "readings": [
+      [
+        10080,
+        94,
+        1794639600.0
+      ]
+    ],
+    "normal_admission": "stop: claude_10080 94% resets 1794639600.0",
+    "usage_extension": false,
+    "raw_evidence": "docs/supporting/codex-usage-feedback/dump/reviewer-fallback/claude-usage-refresh-1794572724241963300",
+    "unreported_reset_windows": [
+      300
+    ]
+  },
+  "evidence": {
+    "docs/supporting/codex-usage-feedback/dump/p2-b/qualification-response-1794572748416731157.json": "b6c5e333c2d0ce99e2051869b566f6e518c4b00d1698dcf10de525467afd4c6a",
+    "docs/supporting/codex-usage-feedback/dump/reviewer-fallback/native-product-fixture-1/docs/supporting/temp/amc/review-probe-budget-codex-20261113T122547-b35bd7842ae4/manifest.json": "a928a811223d43a627432a858468a3e5cb51e9ad563a3425842388fcad0a9b97",
+    "docs/supporting/codex-usage-feedback/dump/reviewer-fallback/native-product-fixture-1/docs/supporting/temp/amc/review-probe-codex-qualification-20261113T122547-a688cc6f83e0/manifest.json": "80acfef06eb267c96bf142e305b8235f8e4ac9fcfce0322ee075ca7ec17fd98f",
+    "docs/supporting/codex-usage-feedback/dump/p2-b/native-qualification-attempt-1.stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/supporting/codex-usage-feedback/dump/p2-b/native-qualification-attempt-1.stderr.log": "f9f2cc7b821e7a8cebc9833d9d906ee2f5b3f8e87ab8488d1b00edf257664e0e"
+  },
+  "source_binding": {
+    "amc_review_codex.py": "e4bba5e9fc9a61554a26e00913305de0c5492fd5c9f5b415ee0e6bfd2057ad8a",
+    "amc_rpc.py": "b51cbb026674c70cadb997cbf7addf19c010458ef2881982647e40c8d3c352f9",
+    "amc_review.py": "4e5e113c55568e614dcbe3ba71e2c44b5e9f6a944570d1f8dbf5c55f9bd3d9a6"
+  },
+  "suite_validation": "docs/supporting/codex-usage-feedback/p2/r2-b-implementation-validation.json",
+  "suite_validation_sha256": "d127131e49ffa6ec8c6388752592b4f109172bf8c5043798ad84fe9d9a6430d4",
+  "formal_review_laps_consumed": 0,
+  "remaining": {
+    "R2-B": 3,
+    "R2-I": 3,
+    "R2_parent_used": 3,
+    "R2_parent_limit": 9
+  },
+  "diagnosis": "Actual native account gate stopped bootstrap before the first model turn. This is not a packet overflow or observed qualification counter failure.",
+  "next_action": "Fresh normal usage that admits the selected route, or an explicit scoped owner allowance, is required before retry. Preserve this failed attempt; no unchanged blind retry."
+}

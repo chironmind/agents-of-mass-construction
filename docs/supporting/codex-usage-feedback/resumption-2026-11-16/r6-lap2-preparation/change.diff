@@ -1,0 +1,1017 @@
+diff --git a/codex/GLOSSARY.md b/codex/GLOSSARY.md
+index 7938d31e..6124eb61 100644
+--- a/codex/GLOSSARY.md
++++ b/codex/GLOSSARY.md
+@@ -12,0 +13,8 @@ Shared terms are in `common/GLOSSARY.md` (RULE-14, RULE-37).
++
++## Deliverable context
++
++A deliverable is one separately interviewed, specified and completed unit of work in a
++continuing project. The shared resolver supplies its stable ID, index hash, fixed paths
++and branch names. A legacy project without an index is implicitly d0001 and is read
++without migration. A new deliverable has a fresh intake/spec and independent phase
++numbering; prior approvals and execution grants never authorize its scope (RULE-5, RULE-22).
+diff --git a/codex/README.md b/codex/README.md
+index d74b499f..b9029675 100644
+--- a/codex/README.md
++++ b/codex/README.md
+@@ -146,0 +147,3 @@ projects with partial amc.json retain the actual Claude defaults. Override the f
++For a Codex source, `--source-root` selects the installation whose manifest and boundary
++are checked; omitting it uses the installation running this command. An invalid selected
++source or pending intent on either host refuses before project records or bindings change.
+@@ -222,0 +226,36 @@ mode reuses existing authority but does not invent acceptance of new limitations
++
++## Repeated deliverables (implementation awaiting Claude integration)
++
++A project can continue after its first usable delivery. Each explicit new intake gets
++its own spec, design, reviews and phase records. `context` resolves stable IDs and fixed
++paths; `status --compact` shows the current delivery and a separate next-intake action
++when complete. Legacy projects keep their original files. Reading status never migrates
++anything; starting the next delivery registers the old scope without rewriting it.
++
++Use `$amc:intake <new idea>` after completion, or the terminal controller's `--intake`
++entry. Missing input asks for an idea. Different input during unfinished work offers
++Resume, Revise current scope, or Stop. A PBBM revision does not reopen completed work.
++Starts run on clean main, preserve exact rough input and index in one signed transaction,
++and retain recovery journals and reserved IDs after interruptions. Pending intent must
++be answered or explicitly withdrawn. Old grants cannot authorize a new deliverable.
++
++Boundary commands use the usual shared checker with `--host <plugin-root>`:
++`context [--boundary]`, `deliverables`, `deliverable-start --title ... --slug ...
++--idea-file ...`, `deliverable-recover --transaction ... [--decision ...]`, and
++`deliverable-resolve --decision ...`, each with `--root <project>`. Recovery decisions
++live under `docs/supporting/project-decisions`; do not erase journals or allocate a new
++ID to bypass an interrupted start. See the shared session/intake procedures.
++
++Host transfer now requires both hosts' read-only pending-intent hooks. The Claude
++adapter still needs that adoption, so current cross-edition transfer is intentionally
++blocked before edits. Existing integration tests remain required and unchanged in
++purpose; this preparatory branch is not ready for integration or installation.
++
++## Optional progress page and portable design
++
++`amc_sites.py --root <project> export` writes an immutable local progress page from
++committed records. Native progress remains the default. Design can save an inspected,
++self-contained static snapshot with source/asset hashes and the actual selection decision.
++See [Sites and local export](reference/sites.md). Hosted `sites` settings are rejected
++until the separate owner-authorized private-Site trial qualifies the native surface.
++Nothing here creates a Site, changes access, uploads the project or publishes a release.
+diff --git a/codex/codex-defaults.json b/codex/codex-defaults.json
+index 768cda9a..a8445824 100644
+--- a/codex/codex-defaults.json
++++ b/codex/codex-defaults.json
+@@ -27,0 +28,2 @@
++  "presentation": {"progress": "native", "design": "local"},
++  "site_bindings": {"progress": null, "designs": {}},
+diff --git a/codex/reference/host-codex.md b/codex/reference/host-codex.md
+index 7712d90e..90e9d366 100644
+--- a/codex/reference/host-codex.md
++++ b/codex/reference/host-codex.md
+@@ -100 +100 @@ For the shared intake procedure's record writes, use one writer task to save eac
+-and update `docs/supporting/handoff.md` together. Give the exact sanitized question,
++and update `<deliverable-root>/supporting/handoff.md` together. Give the exact sanitized question,
+@@ -372,0 +373,8 @@ policy remains unchanged; a warning is not evidence that a budget was successful
++## Cross-host review history (RULE-3, RULE-12)
++
++Cross-host review history retains its original provider and format. A foreign or
++legacy previous lap requires a fresh complete baseline; it never resets the subject's
++lap allowance or invents missing metadata. Include all prior context inputs. Explicit
++Claude-edition inputs use `--input claude-plugin:/absolute/plugin/file`; its AMC manifest
++identifies the edition. A same-named Codex file does not satisfy that foreign boundary.
++
+@@ -377 +385,3 @@ at stage/wave/review boundaries and questions. `status --activity ...` supplies
+-facts. This action means visible progress; there is no artifact or page URL.
++facts. Native progress is the default. `reference/sites.md` defines the optional static
++export and Site relay contract; this release keeps hosting disabled pending its separate
++private-Site qualification. No Site or upload is created by a controller.
+@@ -381,0 +392,4 @@ facts. This action means visible progress; there is no artifact or page URL.
++For an explicitly requested local page run `python3 <plugin-root>/scripts/amc_sites.py
++--root <project root> export`. This exports only committed allowlisted facts; its usage
++section directs the reader to native counters. A failed refresh leaves native progress
++available. Treat every presentation result as non-authoritative.
+@@ -500,3 +514,5 @@ Spec/plan writers read supplied designs and their evidence; brief writers declar
+-visual directory prefixes and product asset destinations. Add only the assigned worker's
+-visual files to its allowed stray-check paths, as "Builder file scope" says. Designers
+-are native design_writer roles; no Claude artifact equivalent is invented.
++resolved `<deliverable-root>/design/assets/`, `<deliverable-root>/supporting/visuals/`
++and project-wide `docs/supporting/executions/` prefixes, plus product asset destinations.
++Add only the assigned worker's visual files to its allowed stray-check paths, as "Builder file scope" says. Designers
++are native design_writer roles. For a portable local design use `reference/sites.md`;
++the user can iterate, select/save, or skip. A hosted URL alone cannot be a selected design.
+diff --git a/codex/reference/offerings.md b/codex/reference/offerings.md
+index 04e67240..3b83d39e 100644
+--- a/codex/reference/offerings.md
++++ b/codex/reference/offerings.md
+@@ -21,0 +22 @@ with the package development record; runtime projects keep `docs/supporting/capa
++| Optional Sites presentation | Committed progress HTML export and portable local design snapshots | Hosted settings disabled until a separately authorized private trial; see `sites.md` |
+@@ -25 +26 @@ Follow `reference/visuals.md`. Do not recreate Claude artifacts or silently make
+-feature calls. Common-core extraction remains a later maintainer decision.
++feature calls. Shared lifecycle paths come from the common resolver.
+diff --git a/codex/reference/sites.md b/codex/reference/sites.md
+new file mode 100644
+index 00000000..853e0150
+--- /dev/null
++++ b/codex/reference/sites.md
+@@ -0,0 +1,76 @@
++# Optional presentation (RULE-17, RULE-28, RULE-34)
++
++Native progress and local design are the release defaults. `amc-codex.json` has closed
++`presentation: {"progress":"native","design":"local"}` settings. `sites` is a reserved
++choice for each, rejected until a separately authorized private-Site trial qualifies the
++native tools and installed Sites skill. Discovery and unit mocks do not qualify hosting.
++There is no hosting authority in this implementation, no HTTP client and no credential
++setting. Keep project `design: off|ask`; presentation never turns design on.
++
++## Local progress export
++
++Run `python3 <plugin-root>/scripts/amc_sites.py --root <project root> export` on an
++initialized project. It creates an immutable `index.html` and `snapshot.json` under
++ignored `docs/supporting/temp/amc-sites/progress/<hash>/`. It reads committed HEAD/main
++records, labels their revisions and time, and shows the active delivery, completed
++history, stages, phases/waves, review verdicts, risk counts and proposal/issue counts.
++Usage remains explicitly unavailable in this committed projection; use native status
++for the live counters. It never copies a transcript, review packet or arbitrary file.
++
++Only host-classified, validated stage/approval/wave questions with unchanged committed
++inputs can show redacted question/options. Permission, recovery, unknown or stale scope
++shows only `host decision pending`. Redact secrets before calling the presentation layer;
++its additional conservative text filter cannot identify every possible secret. Answers
++are always collected through the normal correlated question transport in the owning chat.
++
++## Native relay contract and future qualification
++
++At committed stage/wave/question boundaries the controller can emit version 1
++`presentation` events: ID, sequence, source revision/hash, bounded projection, boundary,
++mode and `authority: none`. With native/local settings it emits no hosted requests.
++The relay retains one unresolved request under the Git common directory. The owning
++chat may report `presentation_result` with the exact ID/revision/hash, status and optional
++native binding. A result is never an answer, grant or completion. Failed/unavailable
++updates retain the last successful snapshot; an uncertain result stays pending for
++reconciliation, preventing duplicate creation. Stale results cannot update a new request.
++
++Before any future upload: obtain the project's actual opt-in and exact source allowlist;
++discover native Sites tools and read the installed Sites skill in the owning chat; use
++an isolated ignored Site-source checkout, never push the product repo. New Sites are
++owner-private; preserve an existing Site's audience and ID. Keep returned/uncertain
++creation and version receipts. Do not retry uncertain creation as a new Site.
++Children and terminal controllers emit facts/requests; only the owning chat calls tools.
++
++`site_bindings` is separate from transition `bindings`: `progress` is null or one project
++binding, `designs` maps deliverable IDs to bindings. Each binding has only `site_id`,
++`version_id`, `url`, `source_hash`, `source_revision`, `updated_at`. No secrets. Host
++transitions preserve it unchanged. This release can retain/validate bindings but does
++not publish, enable sites settings or record a published result.
++
++The later trial must verify actual access restrictions, complete source export, update
++and resume, and bind the tool and skill versions. It requires separate owner authority.
++Hosted enablement and a qualified receipt must then be reviewed as release work. A
++changed surface falls back until requalified. Native/local/export remain usable.
++
++## Select a portable design
++
++Offer Iterate, Select/save, or Skip only when project design is `ask`. First export a
++self-contained static entry (`.html`, `.htm` or `.svg`) and all its assets. Preserve the
++actual visual inspection separately. List the relative source files explicitly; do not
++copy a whole checkout. Network dependencies or missing referenced assets block selection,
++with skip still available. Dynamic applications require a portable static export first.
++
++Hash each file with SHA-256. Hash the canonical sorted compact JSON map of relative paths
++to file hashes for `source_hash` (UTF-8, non-ASCII preserved). Record the actual question
++and exact answer in a scoped committed decision with one `amc-design-selection` JSON block:
++`{"deliverable":"d0002","source_hash":"<sha256>","action":"select"}`. When exported from
++a Site, also bind `site: {"site_id":"...","version_id":"..."}` in that block and retain
++its binding receipt; a remote URL alone is insufficient.
++
++Run `python3 <plugin-root>/scripts/amc_assets.py --root <project root> save-design
++--source <export directory> --file index.html --file <each asset> --decision <record>
++--inspection <inspection.md> [--site <binding.json>]`. It saves source/assets, hashes,
++decision provenance and inspection under the resolved `design/snapshots/<source_hash>/`.
++Commit those files with the intake design selection. Changed source needs a fresh
++decision and snapshot; later Site edits cannot modify the accepted local bytes. Supply
++bounded textual choices to the reviewer and state what binary inspection did not occur.
+diff --git a/codex/reference/visuals.md b/codex/reference/visuals.md
+index 695c66aa..332eb38f 100644
+--- a/codex/reference/visuals.md
++++ b/codex/reference/visuals.md
+@@ -69 +69 @@ usage remains unknown unless the host exposes image-specific counters.
+-   (not the rejected binary). Do not import it into docs/design. Never copy a known
++   (not the rejected binary). Do not import it into <deliverable-root>/design. Never copy a known
+@@ -74,2 +74,2 @@ usage remains unknown unless the host exposes image-specific counters.
+-   This copies a uniquely named asset under `docs/design/assets/` and writes a linked
+-   record under `docs/supporting/visuals/`. It cannot overwrite an existing image.
++   This copies a uniquely named asset under `<deliverable-root>/design/assets/` and writes a linked
++   record under `<deliverable-root>/supporting/visuals/`. It cannot overwrite an existing image.
+@@ -130 +130 @@ source's existence does not authorize exporting project contents to it.
+-A visual brief declares directory entries `docs/design/assets/`, `docs/supporting/visuals/`
++A visual brief declares directory entries `<deliverable-root>/design/assets/`, `<deliverable-root>/supporting/visuals/`
+@@ -136,0 +137,8 @@ cannot destroy them; that narrow evidence exception permits no product/main-doc
++
++## Portable design selection (RULE-34)
++
++For Iterate, Select/save or Skip, read `reference/sites.md`. Save an accepted static
++design with its explicit source/asset allowlist, hashes, committed user selection and
++actual inspection through `amc_assets.py save-design`. Use the resolved deliverable
++design root. A remote Site link alone cannot replace the portable snapshot. Hosting
++remains disabled pending the separately authorized qualification trial.
+diff --git a/codex/scripts/amc_assets.py b/codex/scripts/amc_assets.py
+index fd219c73..fb9a9f1b 100644
+--- a/codex/scripts/amc_assets.py
++++ b/codex/scripts/amc_assets.py
+@@ -12,0 +13 @@ from amc_evidence import Execution, inside, require_layout
++from amc_state import context
+@@ -18,0 +20,2 @@ def begin(root, label, request, prompt, tool, surface, role, references=()):
++    from amc_core import check
++    check.require_current_context(root)
+@@ -38,0 +42,2 @@ def reopen(root, attempt):
++    from amc_core import check
++    check.require_current_context(root)
+@@ -48,0 +54,2 @@ def reopen(root, attempt):
++    if context(root).index_hash and data.get('deliverable') != context(root).id:
++        raise ValueError('Visual attempt belongs to another or unscoped deliverable')
+@@ -100 +107 @@ def finish(root, attempt, asset, inspection, response=None):
+-    relative = f'docs/design/assets/{run.id}{extension}'
++    relative = f'{context(root).paths["design"]}/assets/{run.id}{extension}'
+@@ -119 +126 @@ def finish(root, attempt, asset, inspection, response=None):
+-    record = inside(Path(root),f'docs/supporting/visuals/{run.id}.md')
++    record = inside(Path(root),f'{context(root).base}/supporting/visuals/{run.id}.md')
+@@ -162,0 +170,3 @@ def main():
++    d=sub.add_parser('save-design')
++    for name in ('source','decision','inspection'): d.add_argument('--'+name,required=True)
++    d.add_argument('--file',action='append',required=True);d.add_argument('--site',help='native Site binding JSON, when applicable')
+@@ -166,0 +177,4 @@ def main():
++    elif args.command=='save-design':
++        from amc_sites import save_design
++        result=save_design(args.root,args.source,args.file,args.decision,args.inspection,
++                           json.loads(Path(args.site).read_text()) if args.site else None)
+diff --git a/codex/scripts/amc_pbbm.py b/codex/scripts/amc_pbbm.py
+index c5d3305d..eb6f54bd 100644
+--- a/codex/scripts/amc_pbbm.py
++++ b/codex/scripts/amc_pbbm.py
+@@ -81,0 +82,3 @@ class Relay:
++    def presentation(self, event):
++        self.emit('presentation', **{k:v for k,v in event.items() if k != 'type'})
++
+@@ -109,0 +113,8 @@ class Relay:
++            if isinstance(answer, dict) and set(answer) == {'presentation_result'}:
++                from amc_sites import RelayState
++                try:
++                    result = RelayState(self.execution.owner).result(answer['presentation_result'])
++                    self.emit('presentation_result', **result)
++                except ValueError:
++                    self.emit('presentation_result', authority='none', status='rejected')
++                continue
+diff --git a/codex/scripts/amc_run.py b/codex/scripts/amc_run.py
+index 375c9803..4e14b722 100644
+--- a/codex/scripts/amc_run.py
++++ b/codex/scripts/amc_run.py
+@@ -17 +17,2 @@ from amc_state import (PLUGIN_ROOT, approved_spec, atomic_json, common_dir, git,
+-                       require_transition_finished, revoke, scope_complete, settings, spec_hash)
++                       require_transition_finished, revoke, scope_complete, settings, spec_hash,
++                       context as deliverable_context, scoped, decision_roots)
+@@ -56 +57 @@ def validate_renewal(root, before, after, checkpoint, original_spec):
+-            or before['branch'] != after['branch'] or after['branch'] != f'amc/phase-{before["active_phase"]}'
++            or before['branch'] != after['branch'] or after['branch'] != deliverable_context(root).branch(before['active_phase'])
+@@ -64,2 +65,2 @@ def validate_renewal(root, before, after, checkpoint, original_spec):
+-    git(root,'cat-file','-e','HEAD:docs/supporting/handoff.md')
+-    if not git(root,'diff','--name-only',checkpoint,'HEAD','--','docs/supporting/handoff.md'):
++    git(root,'cat-file','-e','HEAD:' + scoped(root, 'docs/supporting/handoff.md'))
++    if not git(root,'diff','--name-only',checkpoint,'HEAD','--',scoped(root, 'docs/supporting/handoff.md')):
+@@ -67 +68 @@ def validate_renewal(root, before, after, checkpoint, original_spec):
+-    if any(line.startswith(f'branch refs/heads/amc/brief/phase-{before["active_phase"]}/')
++    if any(line.startswith('branch refs/heads/' + deliverable_context(root).branch(before['active_phase'], 'placeholder').rsplit('/', 1)[0] + '/' )
+@@ -85,0 +87,14 @@ class Controller:
++    def present(self, boundary, pending=None):
++        # Optional presentation cannot alter a question receipt or workflow result.
++        try:
++            if settings(self.root)['presentation']['progress'] != 'sites': return
++            if not hasattr(self.input_fn, 'presentation'): return
++            from amc_sites import RelayState
++            event = RelayState(self.root).request(boundary, pending)
++            if event: self.input_fn.presentation(event)
++        except Exception:
++            if not self.state.get('presentation_unavailable'):
++                self.output('Optional progress refresh unavailable; continue with native progress.')
++                self.state['presentation_unavailable'] = True
++                self.save()
++
+@@ -98,0 +114,4 @@ class Controller:
++        if same and old and old.get('version') != 2 and current_scope.get('index_hash') is not None:
++            self.state.setdefault('expired_questions', []).append(old)
++            self.state.update(pending=None, state='saved'); self.save()
++            raise Pending('Legacy question has no deliverable binding; ask a fresh scoped question')
+@@ -115 +134,3 @@ class Controller:
+-            pending.setdefault('record', f'docs/supporting/decisions/{prefix}-{pending["id"]}.md')
++            folder = ('docs/supporting/project-decisions' if kind in ('setup','recovery','intake-idea','intake-change')
++                      else deliverable_context(self.root).paths['decisions'])
++            pending.setdefault('record', f'{folder}/{prefix}-{pending["id"]}.md')
+@@ -117,0 +139 @@ class Controller:
++        self.present('question', pending)
+@@ -124 +146 @@ class Controller:
+-                if (not receipt['record'].startswith('docs/supporting/decisions/') or not path.is_file()
++                if (not any(receipt['record'].startswith(p) for p in decision_roots(self.root)) or not path.is_file()
+@@ -265 +287,2 @@ class Controller:
+-        return self.state['stage'] + (f" phase {self.state['phase']}" if self.state.get('phase') else '')
++        ctx = deliverable_context(self.root)
++        return self.state['stage'] + (f' deliverable {ctx.id}' if ctx.index_hash else '') + (f" phase {self.state['phase']}" if self.state.get('phase') else '')
+@@ -412 +435 @@ class Controller:
+-        if not response or git(self.root,'branch','--show-current') != f'amc/phase-{gate["phase"]}':
++        if not response or git(self.root,'branch','--show-current') != deliverable_context(self.root).branch(gate['phase']):
+@@ -433 +456 @@ class Controller:
+-                    or git(self.root,'branch','--show-current') != f'amc/phase-{gate["phase"]}'):
++                    or git(self.root,'branch','--show-current') != deliverable_context(self.root).branch(gate['phase'])):
+@@ -480 +503 @@ class Controller:
+-                    if changed_paths and all(p.startswith('docs/supporting/decisions/') and p.endswith('.md') for p in changed_paths):
++                    if changed_paths and all(any(p.startswith(prefix) for prefix in decision_roots(self.root)) and p.endswith('.md') for p in changed_paths):
+@@ -487 +510 @@ class Controller:
+-            changed=(head!=gate['expected_head'] or git(self.root,'branch','--show-current')!=f'amc/phase-{gate["phase"]}'
++            changed=(head!=gate['expected_head'] or git(self.root,'branch','--show-current')!=deliverable_context(self.root).branch(gate['phase'])
+@@ -587,0 +611,2 @@ class Controller:
++                f'Pinned deliverable and paths: {json.dumps(deliverable_context(self.root).as_dict())}. '
++                'Use these resolved paths for all intake/spec/phase/review/decision/design/handoff records and branch names. '
+@@ -614 +639,83 @@ class Controller:
+-    def run(self, argument='', max_stages=100, pbbm=False):
++    def pin_context(self):
++        from amc_core import check
++        current = check.require_current_context(self.root)
++        old = self.state.get('deliverable')
++        if old != current.pin and self.state:
++            pending = check.HOST_MODULE.deliverable_boundary(self.root, current.as_dict())['pending']
++            if pending and (old is not None or current.index_hash):
++                raise ValueError('Saved controller belongs to an earlier or unscoped deliverable; resolve its intent first')
++            if old is not None or current.index_hash:
++                self.state = {'previous_controller':self.state}
++        self.state.update(deliverable=current.pin, pid=os.getpid())
++        self.save()
++        return current
++
++    def unapplied(self, text, reason):
++        """Keep refused/unapplied text as a record, never as a pending revision."""
++        name = f'docs/supporting/project-decisions/unapplied-{uuid.uuid4().hex}.md'
++        path = self.root/name; path.parent.mkdir(parents=True, exist_ok=True)
++        path.write_text('---\ntype: log\nsummary: Preserved unapplied input.\nstate: recorded\n---\n\n'
++                        f'Reason: {reason}\nDeliverable: {deliverable_context(self.root).id}\n\n' + text + '\n')
++        save_commit(self.root, [name], 'intake: preserve unapplied input')
++        return name
++
++    def route_input(self, argument, pbbm, explicit_intake=False):
++        from amc_core import check
++        if argument and not pbbm:
++            candidate = Path(argument).expanduser()
++            if not candidate.is_absolute(): candidate = self.root/candidate
++            try:
++                if candidate.is_file(): argument = candidate.read_text()
++            except OSError:
++                pass  # Ordinary long prose is not a filename.
++        status = project_status(self.root)
++        ctx = deliverable_context(self.root)
++        has_intake = (self.root/ctx.paths['intake']).exists()
++        has_spec = (self.root/ctx.paths['spec']).exists()
++        if pbbm and argument and (status['stage'] in ('intake', 'done') or not has_intake):
++            if status['stage'] == 'intake' and has_intake:
++                record = ctx.paths['intake']
++                with (self.root/record).open('a') as handle:
++                    handle.write('\n## Intake change\n\n' + argument + '\n')
++                save_commit(self.root, [record], 'intake: preserve requested change before spec')
++            else:
++                record = self.unapplied(argument, 'Finish intake first' if status['stage'] != 'done' else 'Completed deliverable cannot be reopened')
++            self.output(f'Request preserved in {record}. Continue with $amc:intake for the appropriate deliverable.')
++            return 'paused', ''
++        if pbbm or not (argument or explicit_intake):
++            return None, argument
++        if not argument:
++            answer = self.question('What would you like this deliverable to achieve?', [], kind='intake-idea')
++            save_commit(self.root, [answer['record']], 'intake: record next deliverable request')
++            argument = answer['answer']
++        if status['stage'] == 'done' or not (has_intake or has_spec):
++            title, slug = 'Delivery', 'delivery'
++            check.amc_context.Lifecycle(check._Core(), self.root).start(title, slug, argument, controller=True)
++            self.state.update(deliverable=deliverable_context(self.root).pin, chain=None)
++            revoke(self.root); self.save()
++            return None, argument  # Intake sees the supplied idea; later stages use saved records.
++        fields = check.parse_frontmatter(self.root/ctx.paths['intake']) if has_intake else {}
++        if fields.get('rough_idea_hash') == hashlib.sha256(argument.encode()).hexdigest():
++            return None, ''
++        choices = [{'id':ident, 'label':label, 'description':description, 'aliases':[]} for ident,label,description in (
++            ('resume','Resume','Continue the current scope and retain this new idea unapplied.'),
++            ('revise','Revise current scope','Apply this request to the unfinished deliverable through intake or spec revision.'),
++            ('stop','Stop','Preserve the request and stop at this checkpoint.'))]
++        response = self.question('This deliverable is unfinished. How should this new input be handled?\n\n' + argument,
++                                 choices, kind='intake-change')
++        save_commit(self.root, [response['record']], 'intake: record scope routing decision')
++        if not response.get('scope_valid') or response['choice'] not in ('resume', 'revise', 'stop'):
++            self.unapplied(argument, 'No unambiguous scope decision'); return 'paused', ''
++        if response['choice'] != 'revise':
++            self.unapplied(argument, 'Owner chose ' + response['choice'])
++            return ('paused' if response['choice'] == 'stop' else None), ''
++        if fields.get('status') != 'done':
++            with (self.root/ctx.paths['intake']).open('a') as handle: handle.write('\n## Intake change\n\n' + argument + '\n')
++            save_commit(self.root, [ctx.paths['intake']], 'intake: record requested scope change')
++        else:
++            self.state['revision'] = {'request':argument, 'record':response['record'], 'complete':False,
++                                     'before_spec_hash':spec_hash(self.root), 'request_commit':git(self.root, 'rev-parse', 'HEAD')}
++            revoke(self.root); self.save()
++        return None, ''
++
++    def run(self, argument='', max_stages=100, pbbm=False, intake=False):
+@@ -625,0 +733 @@ class Controller:
++        self.pin_context()
+@@ -626,0 +735,2 @@ class Controller:
++        routed, argument = self.route_input(argument, pbbm, intake)
++        if routed: return routed
+@@ -643,0 +754,2 @@ class Controller:
++            from amc_core import check
++            check.require_current_context(self.root, self.state['deliverable'])
+@@ -645 +757 @@ class Controller:
+-            revision = self.state.get('revision') if pbbm else None
++            revision = self.state.get('revision')
+@@ -651 +763 @@ class Controller:
+-                self.state.update(state='complete',workers={},pending=None);self.save();return 'done'
++                self.state.update(state='complete',workers={},pending=None,chain=None);self.save();return 'done'
+@@ -658 +770 @@ class Controller:
+-            if not pbbm and config['mode']=='one-shot' and not continuing:
++            if not pbbm and status['stage'] not in ('intake','spec') and config['mode']=='one-shot' and not continuing:
+@@ -727,0 +840 @@ class Controller:
++                self.present('wave' if status['stage'] == 'build' else 'stage')
+@@ -754,0 +868 @@ def main():
++    p.add_argument('--intake', action='store_true', help='explicit intake, including the next deliverable after completion')
+@@ -758 +872 @@ def main():
+-            result=Controller(args.root).run(args.argument)
++            result=Controller(args.root).run(args.argument, intake=args.intake)
+diff --git a/codex/scripts/amc_sites.py b/codex/scripts/amc_sites.py
+new file mode 100644
+index 00000000..d1eaaf72
+--- /dev/null
++++ b/codex/scripts/amc_sites.py
+@@ -0,0 +1,309 @@
++#!/usr/bin/env python3
++"""Local presentation snapshots and native relay receipts; no network client (RULE-17, RULE-28, RULE-34)."""
++import argparse
++import contextlib
++import fcntl
++import hashlib
++import html
++import json
++from pathlib import Path
++import re
++import uuid
++
++from amc_core import check
++from amc_paths import PLUGIN_ROOT
++from amc_state import atomic_json, common_dir, context, git, settings
++
++MAX_PROJECTION = 64000
++HASH = re.compile(r'[0-9a-f]{64}')
++# This release has no owner-authorized private Sites trial. Tool discovery or a
++# synthetic unit fixture cannot enable publication. Qualification is a release gate.
++HOSTED_QUALIFIED = False
++
++
++def validate(config):
++    presentation = config['presentation']
++    if (not isinstance(presentation, dict) or set(presentation) != {'progress','design'}
++            or presentation['progress'] not in ('native','sites') or presentation['design'] not in ('local','sites')):
++        raise ValueError('presentation needs progress native|sites and design local|sites')
++    bindings = config['site_bindings']
++    if (not isinstance(bindings, dict) or set(bindings) != {'progress','designs'}
++            or not isinstance(bindings['designs'], dict)):
++        raise ValueError('site_bindings needs progress and deliverable-keyed designs')
++    for ident, binding in [('progress', bindings['progress']), *bindings['designs'].items()]:
++        if ident != 'progress' and not check.amc_context.ID.fullmatch(ident):
++            raise ValueError('Design Site binding needs a deliverable ID')
++        if binding is not None: validate_binding(binding)
++    if 'sites' in presentation.values() and not HOSTED_QUALIFIED:
++        raise ValueError('Sites hosting is unqualified in this release; use native progress and local design/export')
++
++
++def validate_binding(value):
++    keys = {'site_id','version_id','url','source_hash','source_revision','updated_at'}
++    if (not isinstance(value, dict) or set(value) != keys
++            or any(not isinstance(v, str) or not v for v in value.values())
++            or not HASH.fullmatch(value['source_hash'])
++            or not re.fullmatch(r'[0-9a-f]{40,64}', value['source_revision'])
++            or not re.fullmatch(r'https://[^\s/@:]+(?:/[^\s?#]*)?', value['url'])
++            or not re.fullmatch(r'[0-9T:.+Z-]+', value['updated_at'])):
++        raise ValueError('Invalid Site binding; retain only IDs, public URL, hashes, revision and time')
++
++
++def encoded(value):
++    return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(',', ':')).encode()
++
++
++def safe_text(value):
++    """Conservative display redaction, after the caller's RULE-17 secret removal."""
++    text = str(value)
++    text = re.sub(r'(?i)\b(?:password|token|secret|api[_-]?key)\s*[:=]\s*\S+', '[REDACTED]', text)
++    text = re.sub(r'\b(?:sk-|ghp_|gho_)[A-Za-z0-9_-]+', '[REDACTED]', text)
++    text = re.sub(r'(?:https?://|~/|/home/|/Users/|/tmp/|[A-Za-z]:[\\/])\S+|\b(?:docs|archive|dump)/\S+', '[PATH]', text)
++    return text[:1000]
++
++
++def question_projection(root, source, pending):
++    if not pending: return None
++    generic = {'status':'host decision pending'}
++    import amc_questions as questions
++    try:
++        questions.validate_pending(pending)
++        if pending.get('version') != 2 or pending.get('kind') not in ('stage','approval','wave'):
++            return generic
++        scope = pending['scope']
++        if (scope != questions.scope(root, pending['kind'], pending['question'], pending.get('context'), pending.get('inputs'))
++                or scope['requested_action']['kind'] != pending['kind']):
++            return generic
++        # A saved pending object is insufficient: its inputs must be committed.
++        for name, digest in scope['documents'].items():
++            actual = hashlib.sha256(source.read_bytes(name)).hexdigest() if source.exists(name) else None
++            if actual != digest: return generic
++        return {'status':'decision pending', 'kind':pending['kind'], 'question':safe_text(pending['question']),
++                'options':[{'label':safe_text(c['label']), 'description':safe_text(c['description'])}
++                           for c in pending['choices']]}
++    except (ValueError, KeyError, TypeError, check.CheckError):
++        return generic
++
++
++def projection(root, pending=None):
++    """Only committed documents; no status dict, model payload or arbitrary file passthrough."""
++    revision = git(root, 'rev-parse', 'HEAD')
++    src = check.Source(root, revision)
++    main_revision = git(root,'rev-parse','main')
++    main = check.Source(root,main_revision)
++    ctx = src.context
++    spec = src.frontmatter(ctx.paths['spec']) or {}
++    intake = src.frontmatter(ctx.paths['intake']) or {}
++    phases = []
++    names = spec.get('phases', [])
++    for number, _ in enumerate(names if isinstance(names, list) else [], 1):
++        base = ctx.phase(number)
++        plan = src.frontmatter(base + '/plan.md') or {}
++        waves = {}
++        for name in src.list(base):
++            match = re.fullmatch(re.escape(base) + r'/wave-([0-9]+)/[^/]+\.md', name)
++            if match:
++                fields = src.frontmatter(name) or {}
++                wave = waves.setdefault(int(match[1]), {'total':0,'merged':0})
++                wave['total'] += 1; wave['merged'] += fields.get('status') == 'merged'
++        phases.append({'phase':number, 'complete':main.exists(base + '/closeout.md'),
++                       'planned':plan.get('status') == 'approved',
++                       'waves':[dict(wave=k, **v) for k, v in sorted(waves.items())]})
++    reviews = []
++    for subject, item in check._reviews(src, ctx.paths['reviews']).items():
++        reviews.append({'subject':safe_text(subject), 'laps':item.get('laps',0),
++                        'verdict':item.get('verdict'), 'effective_verdict':item.get('effective_verdict')})
++    risk = src.frontmatter(ctx.paths['risks']) or {}
++    def count(name):
++        return len(re.findall(r'^[-*] ', src.read(name), re.M)) if src.exists(name) else 0
++    stage = ('intake' if intake.get('status') != 'done' else 'spec' if spec.get('status') != 'approved'
++             else 'done' if phases and all(p['complete'] for p in phases) else 'plan')
++    for phase in phases:
++        if phase['complete']: continue
++        if stage == 'plan' and phase['planned']:
++            stage = ('briefs' if not phase['waves'] else 'merge' if all(w['merged'] == w['total'] for w in phase['waves']) else 'build')
++        break
++    history = []
++    for prior in check.amc_context.contexts(src):
++        prior_spec = main.frontmatter(prior.paths['spec']) or {}
++        previous = prior_spec.get('phases', [])
++        complete = (prior_spec.get('status') == 'approved' and isinstance(previous, list) and bool(previous)
++                    and all(main.exists(prior.phase(n) + '/closeout.md') for n in range(1,len(previous)+1)))
++        history.append({'id':prior.id, 'active':prior.id == ctx.id, 'complete':bool(complete)})
++    value = {'version':1, 'source_revision':revision, 'main_revision':main_revision,
++             'snapshot_time':git(root,'show','-s','--format=%cI',revision),
++             'deliverable':ctx.id, 'history':history, 'stage':stage, 'phases':phases, 'reviews':reviews,
++             'risks':{k:int(risk[k]) if str(risk.get(k,'')).isdigit() else None for k in ('high','medium','low')},
++             'usage':{'status':'not included in committed snapshot'},
++             'proposals':{'count':count('docs/PROPOSALS.md')},
++             'known_issues':{'count':count('docs/KNOWN-ISSUES.md')},
++             'pending':question_projection(root, src, pending)}
++    if len(encoded(value)) > MAX_PROJECTION:
++        raise ValueError('Presentation snapshot exceeds the bounded projection limit; keep native progress')
++    return value
++
++
++def render(data):
++    esc = lambda value: html.escape(str(value))
++    output = f'<p class="eyebrow">{esc(data["deliverable"])} · {esc(data["stage"].capitalize())}</p>'
++    output += '<section><h2>Phases</h2><ol>'
++    for phase in data['phases']:
++        state = 'Complete' if phase['complete'] else 'Planned' if phase['planned'] else 'Awaiting plan'
++        output += f'<li><strong>Phase {phase["phase"]}</strong> — {state}'
++        for wave in phase['waves']:
++            output += f'<p>Wave {wave["wave"]}: {wave["merged"]} of {wave["total"]} briefs complete</p>'
++        output += '</li>'
++    output += '</ol></section><section><h2>Reviews and open work</h2>'
++    if not data['reviews']: output += '<p>No committed reviews for this deliverable.</p>'
++    for review in data['reviews']:
++        output += f'<p>{esc(review["subject"])}: {esc(review["effective_verdict"] or review["verdict"])} ({review["laps"]} laps)</p>'
++    output += '<p>Risks: ' + ', '.join(esc(k) + ' ' + esc(v if v is not None else 'unreported') for k,v in data['risks'].items()) + '</p>'
++    output += f'<p>{data["proposals"]["count"]} proposal entries · {data["known_issues"]["count"]} known issue entries</p></section>'
++    if data['pending']:
++        pending = data['pending']
++        output += '<section><h2>Decision pending</h2><p>' + esc(pending.get('question',pending['status'])) + '</p>'
++        for choice in pending.get('options',[]): output += '<p><strong>' + esc(choice['label']) + '</strong> ' + esc(choice['description']) + '</p>'
++        output += '<p>Reply in the owning chat.</p></section>'
++    output += '<section><h2>Delivery history</h2><ul>'
++    for row in data['history']:
++        output += '<li>' + esc(row['id']) + (' · active' if row['active'] else '') + (' · complete' if row['complete'] else '') + '</li>'
++    return output + '</ul></section><footer>Snapshot ' + esc(data['snapshot_time']) + ' · revision ' + esc(data['source_revision'][:12]) + '</footer>'
++
++
++def export(root, pending=None):
++    """Deterministic static package in ignored scratch, suitable for inspection/export."""
++    from amc_evidence import require_layout, inside
++    home = require_layout(root)
++    data = projection(root, pending)
++    digest = hashlib.sha256(encoded(data)).hexdigest()
++    destination = inside(home, 'docs/supporting/temp/amc-sites/progress/' + digest)
++    destination.mkdir(parents=True, exist_ok=True)
++    from amc_assets import publish
++    template = (PLUGIN_ROOT/'templates/progress.html').read_text()
++    publish(destination/'index.html', template.replace('<!-- AMC_SNAPSHOT -->', render(data)).encode())
++    publish(destination/'snapshot.json', encoded(data) + b'\n')
++    return {'path':str(destination), 'source_revision':data['source_revision'], 'source_hash':digest, 'projection':data}
++
++
++class RelayState:
++    """One local owner, ordered requests and durable uncertain receipts; never calls Sites."""
++    def __init__(self, root):
++        self.root = Path(root)
++        self.directory = common_dir(root)
++        self.path = self.directory/'amc-sites-relay.json'
++
++    @contextlib.contextmanager
++    def locked(self):
++        with (self.directory/'amc-sites-relay.lock').open('a') as mutex:
++            try: fcntl.flock(mutex, fcntl.LOCK_EX | fcntl.LOCK_NB)
++            except BlockingIOError: raise ValueError('Another presentation relay owns the update') from None
++            yield
++
++    def read(self):
++        return json.loads(self.path.read_text()) if self.path.exists() else {'version':1,'sequence':0,'pending':None,'last':None}
++
++    def request(self, boundary, pending=None):
++        if boundary not in ('stage','wave','question'): raise ValueError('Not a committed presentation boundary')
++        with self.locked():
++            data = self.read()
++            if data['pending']: return data['pending']  # Resume, never duplicate uncertain creation.
++            saved = export(self.root, pending)
++            if data['last'] and data['last']['source_hash'] == saved['source_hash']: return None
++            event = {'type':'presentation', 'version':1, 'id':uuid.uuid4().hex, 'sequence':data['sequence'] + 1,
++                     'boundary':boundary, 'source_revision':saved['source_revision'], 'source_hash':saved['source_hash'],
++                     'projection':saved['projection'], 'mode':'local-export', 'authority':'none'}
++            data.update(sequence=event['sequence'], pending=event)
++            atomic_json(self.path,data)
++            return event
++
++    def result(self, result):
++        with self.locked():
++            data = self.read(); event = data['pending']
++            if (not isinstance(result, dict) or set(result) != {'id','source_revision','source_hash','status','binding'}
++                    or not event or any(result[k] != event[k] for k in ('id','source_revision','source_hash'))
++                    or result['status'] not in ('exported','failed','unavailable','uncertain','published')):
++                raise ValueError('Unmatched presentation result; no workflow decision inferred')
++            if result['binding'] is not None: validate_binding(result['binding'])
++            if result['status'] == 'published':
++                raise ValueError('Hosted publication is not qualified in this release')
++            data.setdefault('receipts', []).append(result)
++            if result['status'] != 'uncertain':
++                data['pending'] = None
++            if result['status'] == 'exported': data['last'] = event
++            atomic_json(self.path,data)
++            return {'authority':'none','status':result['status']}
++
++
++def save_design(root, source, files, decision, inspection, site=None):
++    """An immutable portable selection; remote source retrieval belongs to the owning chat."""
++    from amc_assets import publish
++    from amc_evidence import inside
++    ctx = check.require_current_context(root)
++    if check.load_settings(root)['design'] != 'ask':
++        raise ValueError('Design is off in project settings; keep the option to skip')
++    src = check.Source(root,'HEAD')
++    if (not any(decision.startswith(p) for p in (ctx.paths['decisions']+'/', 'docs/supporting/project-decisions/'))
++            or not src.exists(decision) or src.read_bytes(decision) != inside(Path(root),decision).read_bytes()):
++        raise ValueError('Design selection requires a committed scoped decision')
++    text = src.read(decision)
++    blocks = re.findall(r'```amc-design-selection\n(.*?)\n```', text, re.S)
++    if len(blocks) != 1 or not re.search(r'^\*\*Asked:\*\* \S',text,re.M) or not re.search(r'^\*\*Answer:\*\* \S',text,re.M):
++        raise ValueError('Design selection needs the actual question/answer and selection block')
++    inspection_text = Path(inspection).read_text()
++    if not inspection_text.strip(): raise ValueError('Save an actual inspection record before selection')
++    if site is not None: validate_binding(site)
++    source = Path(source).resolve()
++    if not isinstance(files,list) or not files or len(set(files)) != len(files):
++        raise ValueError('Design needs an explicit portable source and asset allowlist')
++    payload = {}
++    for name in files:
++        path = inside(source,name)
++        if not path.is_file(): raise ValueError('Design source is not exportable: ' + name)
++        payload[name] = path.read_bytes()
++    if not any(Path(name).suffix in ('.html','.htm','.svg') for name in payload):
++        raise ValueError('Portable design needs a local entry document, not just a hosted URL')
++    import posixpath
++    for name, raw in payload.items():
++        if Path(name).suffix.lower() not in ('.html','.htm','.svg','.css','.js','.mjs'): continue
++        text = raw.decode()
++        network_text = text
++        if Path(name).suffix.lower() in ('.html','.htm','.svg'):
++            # The standard SVG namespace identifies markup; it is not fetched.
++            # Exempt only this exact declaration, retaining all other URL/call scans
++            # and the unchanged portable-asset reference validation below.
++            network_text = re.sub(r'(\sxmlns\s*=\s*)([\"\'])http://www\.w3\.org/2000/svg\2',
++                                  r'\1\2\2', text)
++        if re.search(r'https?://|\b(?:fetch|WebSocket)\s*\(', network_text):
++            raise ValueError('Portable design cannot depend on a network resource: ' + name)
++        for quoted, url in re.findall(r'(?:src|href)\s*=\s*["\']([^"\']+)["\']|url\(\s*["\']?([^\s)"\']+)', text):
++            reference = (quoted or url).split('#')[0].split('?')[0]
++            if not reference or reference.startswith('data:'): continue
++            resolved = posixpath.normpath(posixpath.join(posixpath.dirname(name),reference))
++            if resolved not in payload: raise ValueError('Missing portable design asset: ' + reference)
++    hashes = {name:hashlib.sha256(raw).hexdigest() for name,raw in sorted(payload.items())}
++    digest = hashlib.sha256(encoded(hashes)).hexdigest()
++    expected = {'deliverable':ctx.id,'source_hash':digest,'action':'select'}
++    if site is not None:
++        if site['source_hash'] != digest: raise ValueError('Site receipt does not match the exported source')
++        expected['site'] = {k:site[k] for k in ('site_id','version_id')}
++    if json.loads(blocks[0]) != expected: raise ValueError('Design decision does not bind this exact exported source')
++    destination = ctx.paths['design'] + '/snapshots/' + digest
++    metadata = {'version':1,'deliverable':ctx.id,'source_hash':digest,'files':hashes,'site':site,
++                'decision':decision,'decision_hash':hashlib.sha256(src.read_bytes(decision)).hexdigest(),
++                'inspection_hash':hashlib.sha256(inspection_text.encode()).hexdigest()}
++    for name,raw in payload.items(): publish(inside(Path(root),destination+'/source/'+name),raw)
++    publish(inside(Path(root),destination+'/inspection.md'),inspection_text.encode())
++    publish(inside(Path(root),destination+'/snapshot.json'),encoded(metadata)+b'\n')
++    return {'path':destination,'source_hash':digest,'state':'selected','hosting':'not qualified'}
++
++
++def main():
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument('--root',default='.')
++    parser.add_argument('command',choices=['export','relay-status'])
++    args = parser.parse_args()
++    result = export(args.root) if args.command == 'export' else RelayState(args.root).read()
++    print(json.dumps(result,indent=2))
++
++
++if __name__ == '__main__': main()
+diff --git a/codex/scripts/amc_state.py b/codex/scripts/amc_state.py
+index f4c6a6a7..3f585a2c 100644
+--- a/codex/scripts/amc_state.py
++++ b/codex/scripts/amc_state.py
+@@ -120,0 +121,2 @@ def settings(root):
++    from amc_sites import validate as validate_presentation
++    validate_presentation(defaults)
+@@ -123,0 +126,24 @@ def settings(root):
++def context(root, ref=None):
++    from amc_core import check
++    try:
++        return check.deliverable_context(root, ref)
++    except check.CheckError as error:
++        raise ValueError(str(error)) from error
++
++
++def scoped(root, name, ref=None):
++    """Map legacy scope spelling through the shared resolver; keep project data global."""
++    ctx = context(root, ref)
++    scopes = ('docs/spec.md', 'docs/risks.md', 'docs/design', 'docs/phase-',
++              'docs/supporting/intake.md', 'docs/supporting/decisions', 'docs/supporting/gates',
++              'docs/supporting/reviews', 'docs/supporting/issue-candidates.md', 'docs/supporting/handoff.md')
++    return ctx.base + name[4:] if any(name == p or name.startswith(p + '/') or
++                                    (p.endswith('-') and name.startswith(p)) for p in scopes) else name
++
++
++def decision_roots(root):
++    from amc_core import check
++    return {'docs/supporting/decisions/', 'docs/supporting/project-decisions/',
++            *(c.paths['decisions'] + '/' for c in check.amc_context.contexts(check.Source(root)))}
++
++
+@@ -125 +151 @@ def spec_hash(root):
+-    path = Path(root) / 'docs/spec.md'
++    path = Path(root) / context(root).paths['spec']
+@@ -130 +156 @@ def approval_record(root, record):
+-    if not isinstance(record, str) or not record.startswith('docs/supporting/decisions/'):
++    if not isinstance(record, str) or not any(record.startswith(prefix) for prefix in decision_roots(root)):
+@@ -146,3 +172,4 @@ def approved_spec(root):
+-    path = Path(root) / 'docs/spec.md'
+-    git(root, 'cat-file', '-e', 'HEAD:docs/spec.md')
+-    if git(root, 'status', '--porcelain', '--', 'docs/spec.md'):
++    name = context(root).paths['spec']
++    path = Path(root) / name
++    git(root, 'cat-file', '-e', 'HEAD:' + name)
++    if git(root, 'status', '--porcelain', '--', name):
+@@ -157 +184 @@ def main_spec_hash(root):
+-    result = subprocess.run(['git','-C',str(root),'show','main:docs/spec.md'], capture_output=True)
++    result = git_process(root, ['show', 'main:' + context(root, 'main').paths['spec']])
+@@ -168 +195 @@ def scope_complete(root, config):
+-        ['git','-C',str(root),'cat-file','-e',f'main:docs/phase-{n}/closeout.md'],capture_output=True).returncode == 0 for n in phases)
++        ['git','-C',str(root),'cat-file','-e',f'main:{context(root).phase(n)}/closeout.md'],capture_output=True).returncode == 0 for n in phases)
+@@ -186 +213,8 @@ def grant_valid(root, config, phase=None):
+-    if set(grant) != {'spec_hash', 'phases', 'merge', 'stops', 'approval_record'}:
++    ctx = context(root)
++    if ctx.pin != context(root, 'main').pin:
++        return False
++    keys = {'spec_hash', 'phases', 'merge', 'stops', 'approval_record'}
++    if ctx.index_hash:
++        keys |= {'deliverable', 'host'}
++        if grant.get('deliverable') != ctx.id or grant.get('host') != 'codex': return False
++    if set(grant) != keys:
+@@ -200,0 +235 @@ def grant_valid(root, config, phase=None):
++    if ctx.index_hash: expected.update(deliverable=ctx.id, host='codex')
+@@ -213 +248 @@ def grant_valid(root, config, phase=None):
+-                                         f'main:docs/phase-{n}/closeout.md'],capture_output=True).returncode), None)
++                                         f'main:{ctx.phase(n)}/closeout.md'],capture_output=True).returncode), None)
+diff --git a/codex/skills/visuals/SKILL.md b/codex/skills/visuals/SKILL.md
+index 283982be..fe04e1ba 100644
+--- a/codex/skills/visuals/SKILL.md
++++ b/codex/skills/visuals/SKILL.md
+@@ -33,0 +34,10 @@ stage, use its existing owner and scoped worker task; never start a nested contr
++
++Deliverable scope (RULE-5, RULE-33): use the shared `context` result supplied by the
++controller/session. Resolve `<deliverable-root>`, `<branch-root>` and `<worktree-root>`
++as `<common-root>/reference/session.md` defines them. Carry the ID and index hash in the
++hand-in; reject a mismatch against main before writing. Never select an older spec
++merely because its status is approved. Prior delivery records are read-only context.
++
++For portable design selection or local progress export also read
++`<plugin-root>/reference/sites.md`. Native/local remains the default; neither this skill
++nor an execution grant authorizes hosting. No qualified hosted release exists yet.
+diff --git a/codex/templates/progress.html b/codex/templates/progress.html
+new file mode 100644
+index 00000000..e18d0af8
+--- /dev/null
++++ b/codex/templates/progress.html
+@@ -0,0 +1,11 @@
++<!doctype html>
++<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
++<title>AMC progress snapshot</title>
++<style>
++body{font:16px/1.6 system-ui,sans-serif;margin:0;background:#f5f4ef;color:#142a2a}
++main{max-width:64rem;margin:3rem auto;padding:2rem}h1{font-size:2.5rem;margin-bottom:.2rem}
++.note,footer{color:#455b5b}.eyebrow{font-size:1.3rem;color:#076955}section{background:white;padding:1.5rem;margin:1.5rem 0;border:1px solid #cdd8d6;border-radius:.5rem}h2{margin-top:0}li{margin-bottom:.7rem}li p{margin:.2rem 0}footer{font-size:.85rem;overflow-wrap:anywhere}
++</style>
++<main><h1>AMC progress</h1><p class="note">Committed snapshot. Decisions and approvals happen in the owning chat.</p>
++<!-- AMC_SNAPSHOT -->
++<p class="note">Usage counters remain in native AMC status. This export makes no network requests.</p></main></html>
+diff --git a/codex/tests/test_iteration.py b/codex/tests/test_iteration.py
+index 7262eaf9..3ea89332 100644
+--- a/codex/tests/test_iteration.py
++++ b/codex/tests/test_iteration.py
+@@ -8,0 +9 @@ from pathlib import Path
++import re
+@@ -540,0 +542,19 @@ class Assets(Repo):
++    def test_nested_visual_brief_declared_prefixes_cover_real_finish_outputs(self):
++        self.commit()
++        check.amc_context.Lifecycle(check._Core(),self.root).start('Visual','visual','Nested visual fixture')
++        ctx=state.context(self.root)
++        self.assertEqual(ctx.layout,'nested')
++        target=self.root/'.git/amc-worktrees/visual'
++        self.git('worktree','add','-b','visual',str(target),'HEAD')
++        attempt=assets.begin(target,'worker',target/'request.md',target/'prompt.md','fixture-tool','fixture','builder')
++        result=assets.finish(target,attempt,target/'fixture.png',target/'inspection.md')
++        self.assertTrue(result['record'].startswith(ctx.base+'/supporting/visuals/'))
++        procedure=(PACKAGE/'reference/visuals.md').read_text().split('## Builder file scope',1)[1].split('\n## ',1)[0]
++        declared=[path.replace('<deliverable-root>',ctx.base) for path in re.findall(r'`([^`]+/)`',procedure)]
++        self.assertEqual(len(declared),3)
++        brief=self.root/'nested-visual-brief.md'
++        brief.write_text(BRIEF.replace('files: [hello.py]','files: ['+', '.join(declared)+']'))
++        state.git(target,'add',result['asset'],result['record'],'docs/supporting/executions')
++        state.git(target,'commit','-qm','fixture nested visual import')
++        self.assertEqual(check.cmd_diff(types.SimpleNamespace(brief=brief,repo=target,base='main',head='HEAD')),[])
++
+diff --git a/codex/tests/test_sites.py b/codex/tests/test_sites.py
+new file mode 100644
+index 00000000..5e9ee657
+--- /dev/null
++++ b/codex/tests/test_sites.py
+@@ -0,0 +1,132 @@
++"""Local-only presentation, faithful question boundaries and immutable exports."""
++import hashlib
++import io
++import json
++from pathlib import Path
++import tempfile
++from unittest.mock import patch
++
++from test_runtime import Repo, manage, run, state
++import amc_sites as sites
++import amc_questions as questions
++
++
++class Sites(Repo):
++    def setUp(self):
++        super().setUp(); self.spec(); manage.initialize(self.root)
++
++    def test_settings_are_closed_and_unqualified_hosting_is_rejected(self):
++        config = state.settings(self.root)
++        self.assertEqual(config['presentation'], {'progress':'native','design':'local'})
++        config['presentation']['progress'] = 'sites'
++        state.atomic_json(self.root/'amc-codex.json',config)
++        with self.assertRaisesRegex(ValueError,'unqualified'): state.settings(self.root)
++        config['presentation']['progress'] = 'native'; config['site_bindings']['credential'] = 'not allowed'
++        state.atomic_json(self.root/'amc-codex.json',config)
++        with self.assertRaisesRegex(ValueError,'site_bindings'): state.settings(self.root)
++
++    def test_projection_uses_committed_allowlist_and_export_has_no_raw_documents(self):
++        first = sites.projection(self.root)
++        self.write('docs/spec.md', 'secret draft token=example-secret')
++        self.write('credentials.json', '{"password":"do-not-project"}')
++        self.write('docs/supporting/private.md','Sensitive transcript')
++        self.assertEqual(first,sites.projection(self.root))
++        exported = sites.export(self.root)
++        rendered = (Path(exported['path'])/'index.html').read_text()
++        self.assertIn('Delivery history',rendered)
++        for secret in ('example-secret','do-not-project','Sensitive transcript',str(self.root)):
++            self.assertNotIn(secret,rendered)
++        self.assertEqual(exported['path'],sites.export(self.root)['path'])
++        self.assertNotIn('credentials',json.dumps(exported['projection']))
++
++    def test_permission_recovery_unknown_and_uncommitted_questions_are_generic(self):
++        for kind in ('permission','recovery','unknown'):
++            pending = questions.pending('Run /home/private/command? token=example', ['secret-option'],
++                       questions.scope(self.root,kind,'Run /home/private/command? token=example'),kind)
++            self.assertEqual(sites.projection(self.root,pending)['pending'],{'status':'host decision pending'})
++        text = 'Approve current spec?'
++        pending = questions.pending(text,['Approve','Stop'],questions.scope(self.root,'stage',text),'stage')
++        self.assertEqual(sites.projection(self.root,pending)['pending']['question'],text)
++        self.write('docs/spec.md',(self.root/'docs/spec.md').read_text()+'Changed draft')
++        self.assertEqual(sites.projection(self.root,pending)['pending'],{'status':'host decision pending'})
++
++    def test_resume_uncertain_update_and_stale_results_never_replace_snapshot(self):
++        relay = sites.RelayState(self.root)
++        event = relay.request('stage')
++        result = {k:event[k] for k in ('id','source_revision','source_hash')}
++        result.update(status='uncertain',binding=None)
++        self.assertEqual(relay.result(result)['authority'],'none')
++        self.write('README.md','New revision');self.commit()
++        self.assertEqual(relay.request('wave'),event)
++        result['status']='failed';relay.result(result)
++        newer=relay.request('wave')
++        self.assertNotEqual(newer['source_revision'],event['source_revision'])
++        with self.assertRaisesRegex(ValueError,'Unmatched'):relay.result(dict(result,status='exported'))
++        done={k:newer[k] for k in ('id','source_revision','source_hash')};done.update(status='exported',binding=None)
++        relay.result(done)
++        self.assertIsNone(relay.request('stage'))
++        self.assertEqual(relay.read()['last'],newer)
++
++    def test_optional_presentation_failure_never_answers_or_stops_controller(self):
++        class Relay:
++            def presentation(self,event):raise RuntimeError('Unavailable native tools')
++        controller=run.Controller(self.root,input_fn=Relay(),output=lambda *a:None)
++        config=state.settings(self.root);config['presentation']['progress']='sites'
++        with patch.object(run,'settings',return_value=config):
++            controller.present('stage')
++        self.assertTrue(controller.state['presentation_unavailable'])
++        self.assertNotIn('pending',controller.state)
++        self.assertNotIn('answers',controller.state)
++
++    def test_standard_svg_namespace_is_portable_as_asset_and_entry(self):
++        config=json.loads((self.root/'amc.json').read_text());config['design']='ask'
++        state.atomic_json(self.root/'amc.json',config);self.commit()
++        for entry in ('index.html','drawing.svg'):
++            with self.subTest(entry=entry), tempfile.TemporaryDirectory() as directory:
++                source=Path(directory)
++                svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><rect width="10" height="10"/></svg>'
++                (source/'drawing.svg').write_text(svg)
++                files=['drawing.svg']
++                if entry=='index.html':
++                    (source/entry).write_text('<img src="drawing.svg">');files.append(entry)
++                hashes={name:hashlib.sha256((source/name).read_bytes()).hexdigest() for name in files}
++                digest=hashlib.sha256(sites.encoded(hashes)).hexdigest()
++                decision='docs/supporting/decisions/select-svg.md'
++                self.write(decision,'---\ntype: log\nsummary: Selected portable SVG\n---\n\n**Asked:** Select this design?\n\n**Answer:** Select\n\n'
++                           '```amc-design-selection\n'+json.dumps({'deliverable':'d0001','source_hash':digest,'action':'select'})+'\n```\n')
++                self.commit()
++                inspection=source/'inspection.md';inspection.write_text('Inspected static SVG fixture; no native visual claim.')
++                saved=sites.save_design(self.root,source,files,decision,inspection)
++                self.assertEqual((self.root/saved['path']/'source/drawing.svg').read_text(),svg)
++                for rejected in ('<svg xmlns="https://remote.invalid/svg"/>',
++                                 '<svg xmlns="http://www.w3.org/2000/svg"><image href="http://www.w3.org/2000/svg"/></svg>',
++                                 '<svg xmlns="http://www.w3.org/2000/svg"><script>fetch("local")</script></svg>'):
++                    (source/'drawing.svg').write_text(rejected)
++                    with self.assertRaisesRegex(ValueError,'network resource'):
++                        sites.save_design(self.root,source,files,decision,inspection)
++
++    def test_design_selection_is_hashed_portable_and_never_overwritten(self):
++        config=json.loads((self.root/'amc.json').read_text());config['design']='ask'
++        state.atomic_json(self.root/'amc.json',config);self.commit()
++        with tempfile.TemporaryDirectory() as directory:
++            source=Path(directory)
++            (source/'index.html').write_text('<h1>Design</h1><img src="asset.svg">')
++            (source/'asset.svg').write_text('<svg></svg>')
++            files=['index.html','asset.svg']
++            hashes={name:hashlib.sha256((source/name).read_bytes()).hexdigest() for name in files}
++            digest=hashlib.sha256(sites.encoded(hashes)).hexdigest()
++            decision='docs/supporting/decisions/select.md'
++            self.write(decision,'---\ntype: log\nsummary: Selected local design\n---\n\n**Asked:** Select this design?\n\n**Answer:** Select\n\n'
++                       '```amc-design-selection\n'+json.dumps({'deliverable':'d0001','source_hash':digest,'action':'select'})+'\n```\n')
++            self.commit()
++            inspection=source/'inspection.md';inspection.write_text('Owner inspected the supplied static fixture.')
++            saved=sites.save_design(self.root,source,files,decision,inspection)
++            self.assertEqual(saved,sites.save_design(self.root,source,files,decision,inspection))
++            original=(self.root/saved['path']/'source/index.html').read_bytes()
++            (source/'index.html').write_text('<h1>Changed later</h1>')
++            with self.assertRaisesRegex(ValueError,'exact exported source'):
++                sites.save_design(self.root,source,files,decision,inspection)
++            self.assertEqual((self.root/saved['path']/'source/index.html').read_bytes(),original)
++            (source/'index.html').write_text('<img src="https://remote.invalid/image.png">')
++            with self.assertRaisesRegex(ValueError,'network resource'):
++                sites.save_design(self.root,source,files,decision,inspection)

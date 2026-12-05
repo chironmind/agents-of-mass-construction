@@ -1,0 +1,46 @@
+{
+  "verdict": "ready with edits",
+  "resolved": [
+    {
+      "finding": 1,
+      "status": "RESOLVED",
+      "evidence": "plan.md:206-213 now sets one serial order (P2 settlement, then RC1\u2013RC3 settlement, then P3\u2013P7), pins P3 to the settled RC source, has later subjects review all new/rebased bytes and RC interactions, forbids parallel lineages, and requires a revised reviewed plan before RC restarts after a deferral."
+    },
+    {
+      "finding": 2,
+      "status": "RESOLVED",
+      "evidence": "plan.md:89-96 places product private bodies, runtime streams and absolute cwd/runtime/native-history paths in a private record under ignored docs/supporting/temp/amc/, excluded from committed checkpoints like attempt_dir/execution_record and bound only by opaque ID and hash, and limits dump/ to work fixtures."
+    },
+    {
+      "finding": 3,
+      "status": "RESOLVED",
+      "evidence": "plan.md:273-276 names the canonical subjects RC-integration/codex and RC-integration/claude and states their ledgers are unrelated to the original P3\u2013P5 RI subject or its provider budgets."
+    },
+    {
+      "finding": 4,
+      "status": "RESOLVED",
+      "evidence": "r2-i-focused-inventory.json now marks preferred-usage-refresh.json archived with no self-replacement and drops it from proposed_existing_inputs; line 533 requires a new immutable p2/r2-i-lap-2-usage-and-route.json and a distinct path for any further attempt."
+    },
+    {
+      "finding": 5,
+      "status": "RESOLVED",
+      "evidence": "plan.md:200-202 and 300-302, the map's approval_independence field and r2-i-inventory-amendment.md:9-10 permit a separate digest-bound maintainer decision on the map and amendment, independent of RC-plan readiness or feature adoption, granting no lap or scope."
+    }
+  ],
+  "findings": [
+    {
+      "severity": "MINOR",
+      "file": "docs/supporting/codex-usage-feedback/reviewer-continuity/plan.md",
+      "line": 207,
+      "problem": "The new RC-before-P3 gate exists only in this plan: review-subjects.md still gates R3/P3 only on the R2 aggregate, and no exact schedule patch is proposed, unlike the R2 partition's bound schedule diff. A later fresh-context stage that follows the committed schedule could start P3 once R2 settles, bringing back the interleaving that L2-1 removed.",
+      "fix": "Add an exact review-subjects.md patch, bound to the RC approval and active only if continuity is adopted, that gates R3/P3 on RC1\u2013RC3 settlement and records the deferral path."
+    },
+    {
+      "severity": "MINOR",
+      "file": "docs/supporting/codex-usage-feedback/reviewer-continuity/r2-i-focused-inventory.json",
+      "line": 533,
+      "problem": "The L2-4 fix moves this work to normal policy after the Nov-14 expiry, but the I map still retains usage-through-exhaustion.json/.md under the 'current authority' reason without resume-2026-11-14.json, and plan.md's closing paragraph still says the current-run quota instruction 'remains valid'. An I lap-2 driver or reviewer could therefore treat the expired 100% override as current.",
+      "fix": "Label the 100% allowance as expired history in the map and in plan.md's closing paragraph, add resume-2026-11-14.json to the I inputs, and state that I lap-2 admission and routing use normal policy only, with no scoped override."
+    }
+  ]
+}

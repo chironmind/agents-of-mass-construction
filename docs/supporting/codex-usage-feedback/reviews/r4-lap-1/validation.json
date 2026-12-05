@@ -1,0 +1,82 @@
+{
+  "product_candidate": "17ccc3aab2843079b5e21b30562746b77a804284",
+  "result": "pass",
+  "source_files": {
+    "codex/scripts/amc_host.py": "cd9559c4e4714a9ceee237f0c9927b526508e4e8f48af5ef050d97d1eb573321",
+    "codex/tests/test_deliverables.py": "7d5064a96ed42451cd2b555f6227a3379b07bedd1aeb43b269a0e94e2610fdaa"
+  },
+  "suites": [
+    {
+      "suite": "common",
+      "command": "python3 -m unittest discover -s common/tests",
+      "exit_code": 0,
+      "tests": 148,
+      "seconds": 21.584,
+      "log": "docs/supporting/codex-usage-feedback/dump/r4-fixes/common-suite.log",
+      "sha256": "c95b269e7b86d03a17f245622ebc8a464e0a5587bce8286f7d22c8de41c1e5c8"
+    },
+    {
+      "suite": "claude",
+      "command": "python3 -m unittest discover -s claude/tests",
+      "exit_code": 0,
+      "tests": 137,
+      "seconds": 122.806,
+      "log": "docs/supporting/codex-usage-feedback/dump/r4-fixes/claude-suite.log",
+      "sha256": "7e7e373088fae04976f55081882007f881c4bd8fd5e30bc99eb10ef760de112a"
+    },
+    {
+      "suite": "codex",
+      "command": "python3 -m unittest discover -s codex/tests",
+      "exit_code": 0,
+      "tests": 282,
+      "seconds": 196.63,
+      "log": "docs/supporting/codex-usage-feedback/dump/r4-fixes/codex-suite.log",
+      "sha256": "c23d9ae7183b2dbad0d3ec2ad047dbf0f22adec97c6fdefa6dc75960d0c3dc35"
+    }
+  ],
+  "total_tests": 567,
+  "focused": {
+    "command": "PYTHONDONTWRITEBYTECODE=1 TMPDIR=~/Projects/amc-probes PYTHONPATH=codex/tests python3 -B -m unittest test_deliverables",
+    "tests": 12,
+    "exit": 0,
+    "seconds": 9.425
+  },
+  "before": {
+    "command": "PYTHONDONTWRITEBYTECODE=1 TMPDIR=~/Projects/amc-probes PYTHONPATH=codex/tests python3 -B -m unittest test_deliverables.DeliverableRuntime.test_complete_guided_chain_does_not_block_the_next_delivery test_deliverables.DeliverableRuntime.test_closed_origin_phase_settles_unmarked_chain_after_next_start test_deliverables.DeliverableRuntime.test_unfinished_origin_chain_stays_pending_and_unknown_origins_refuse",
+    "tests": 3,
+    "failures": 5,
+    "exit": 1,
+    "seconds": 1.624
+  },
+  "focused_logs": {
+    "docs/supporting/codex-usage-feedback/dump/r4-fixes/before.log": "3743978f6f6904726150c5999eea585c05675857d317a4300cf7e17173b7ca18",
+    "docs/supporting/codex-usage-feedback/dump/r4-fixes/focused.log": "1bd886fda2f5f49a4acc0e02e5fce75e2a2ddeaffae47f649b2464d4191c25d5"
+  },
+  "behavior": [
+    "complete is True is settled without inventing new authority",
+    "incomplete pinned chain uses main context selected by saved origin ID and validates ID/layout/base",
+    "index hash may change when the new deliverable is appended",
+    "unknown or malformed origin refuses without changing private saved state",
+    "unfinished valid-origin chain stays pending",
+    "unscoped legacy chain can only settle using a nonindexed scope",
+    "normal repeated-delivery controller pause preserves old pin/chain and committed source records"
+  ],
+  "limits": [
+    "No R4-L1-1 interruption fix; its safe manual reconciliation and window-specific results remain in dump/r4-investigation.",
+    "No L1-3/L1-4 implementation; L1-5 already corrected under R6.",
+    "No AMC checkout Git mutation, native model calls, subagents or extra product files. Parent owns full suites, commit and independent follow-up."
+  ],
+  "package": {
+    "files": 96,
+    "hash": "4af0f94f1180f2f2213a391305835bc55dc81ea5c873c9ed3cecc2f257c67e3a",
+    "copied_file_hashes_verified": true,
+    "native_qualification": "not run; remains declined"
+  },
+  "carried_R6_visual_correction": {
+    "commit": "068d66b7da4c974198de261a55d45622ab34e7ab",
+    "validation": "docs/supporting/codex-usage-feedback/reviews/r6-lap-1/validation.json",
+    "independent_ready": "docs/supporting/codex-usage-feedback/reviews/r6-lap-2/closeout.json"
+  },
+  "common_and_claude_changed": false,
+  "installation_merge_publication": false
+}

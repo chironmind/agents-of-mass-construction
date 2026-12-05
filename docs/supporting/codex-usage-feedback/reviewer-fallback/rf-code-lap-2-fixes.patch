@@ -1,0 +1,270 @@
+diff --git a/codex/reference/host-codex.md b/codex/reference/host-codex.md
+index a8de7385..313fc535 100644
+--- a/codex/reference/host-codex.md
++++ b/codex/reference/host-codex.md
+@@ -181,8 +181,12 @@ reviewer/model/effort/session, base/head and bundle hash into the lap automatica
+ also writes the committed metadata sibling with labelled relative inputs and content hashes.
+ New routed laps also retain the policy/configuration hashes, actual selection reason, usage
+ snapshot, native binding, subject/lap and known author/orchestrator session exclusions.
+-Historical Claude metadata remains readable. New records bind instructions, the complete
+-submitted packet and structured reply to their saved native attempt before rendering.
++Historical Claude lap/metadata pairs remain readable and count in the same subject ledger.
++New recording always requires a scoped routed native attempt; missing route fields cannot
++turn a new result into a legacy import. Synthetic preflight results cannot become laps.
++New records bind instructions, the complete submitted packet and structured reply to
++their saved native attempt before rendering. Pass the original instruction file as
++`--prompt`; the helper separately verifies its retained assembled packet's hash.
+ The immutable review record is hash-bound and tied to its canonical subject/lap path;
+ normal appended Outcome or User decision sections remain permitted. Appendices cannot
+ redefine review sections, and carried findings come from the immutable review bytes.
+diff --git a/codex/scripts/amc_review.py b/codex/scripts/amc_review.py
+index 8f7946ce..7b99626e 100644
+--- a/codex/scripts/amc_review.py
++++ b/codex/scripts/amc_review.py
+@@ -105,6 +105,9 @@ class ReviewFailure(ValueError):
+ 
+ def validate_bundle_meta(meta, core):
+     core.validate_meta(meta)
++    routed = ('selection','requested_binding','policy_config','submission','native','record_sha256')
++    if any(key in meta for key in routed) and not all(meta.get(key) for key in ('selection','review_scope','submission')):
++        raise core.CheckError('Routed lap metadata requires selection, subject scope and native submission binding')
+     if meta['provider'] not in ('claude', 'codex') or not isinstance(meta.get('bundle_hash'), str) or not meta['bundle_hash']:
+         raise core.CheckError('New Codex-host laps require native bundle metadata')
+     if meta['provider'] == 'codex':
+@@ -156,8 +159,8 @@ def verify_submission(args, meta, core):
+     if (meta != saved or manifest.get('state') != 'validated' or binding != manifest.get('submission')
+             or not isinstance(binding, dict) or binding.get('attempt_id') != manifest['id']
+             or any(manifest.get(k) != meta[k] for k in ('session_id','model'))
+-            or binding.get('packet_sha256') != hashlib.sha256(Path(args.prompt).read_bytes()).hexdigest()
+-            or binding['packet_sha256'] != hashlib.sha256((directory/'prompt.txt').read_bytes()).hexdigest()
++            or binding.get('instructions_sha256') != hashlib.sha256(Path(args.prompt).read_bytes()).hexdigest()
++            or binding.get('packet_sha256') != hashlib.sha256((directory/'prompt.txt').read_bytes()).hexdigest()
+             or binding.get('instructions_sha256') != hashlib.sha256((directory/'instructions.md').read_bytes()).hexdigest()
+             or binding.get('reply_sha256') != review_policy.policy_hash(reply)
+             or reply != json.loads((directory/'reply.json').read_text())):
+@@ -184,8 +187,9 @@ def record_lap(args, core):
+     try:
+         meta = json.loads(Path(args.meta).read_text())
+         validate_bundle_meta(meta, core)
+-        if meta.get('selection'):
+-            verify_submission(args, meta, core)
++        if not all(meta.get(key) for key in ('selection','review_scope','submission')):
++            raise core.CheckError('New laps require routed native provenance; legacy compatibility reads existing lap/metadata pairs only')
++        verify_submission(args, meta, core)
+         if args.previous:
+             verify_lap(args.previous, core)
+         if args.reviewed and args.reviewed != (meta.get('revisions') or {}).get('head'):
+@@ -522,6 +526,8 @@ def _review_selected(root, prompt, paths, model=None, effort=None, base=None, he
+     """Re-evaluate usage for every attempt; both routes keep the same pending subject/lap."""
+     from amc_usage import budget, read_ledger
+     from amc_core import validate_meta
++    if subject is None and stage != 'preflight':
++        raise ValueError('A formal review requires an explicit canonical subject')
+     common=load_settings(root); config=settings(root)
+     policy_config={'review_fallback':common['review_fallback'],'review_laps':common['review_laps'],
+                    'reviewer':config['reviewer'],'reviewer_fallback':config['reviewer_fallback'],'usage':common['usage']}
+diff --git a/codex/tests/test_review_policy.py b/codex/tests/test_review_policy.py
+index ba7b580c..328380e0 100644
+--- a/codex/tests/test_review_policy.py
++++ b/codex/tests/test_review_policy.py
+@@ -139,18 +139,24 @@ class NativeBoundary(Repo):
+         self.assertTrue(all(m['usage_reads'][0]['verified'] is False for m in manifests))
+ 
+ 
++def routed_fixture(root,subject='spec',revisions=None):
++    def gate(root,provider,*args):return 'stop: claude_weekly quota' if provider=='claude' else 'ok'
++    directory=root.parent/'synthetic-native-cwd';directory.mkdir(exist_ok=True)
++    profile={'native_cli':'amc/0.167.2','state':'qualified','source_binding':native.source_binding(),
++             'binding':{'model':'gpt-6.1-sol','effort':'xhigh'},'context_window':475000,'ceiling':600000}
++    bundle,_,inputs=review.evidence(root,['README.md'])
++    with patch.object(review,'evidence',return_value=(bundle,revisions,inputs)),patch.object(usage,'budget',side_effect=gate),patch.object(native,'budget',return_value='ok'),\
++         patch.object(native,'AppServer',FakeServer),patch.object(native,'profile_for',return_value=profile),\
++         patch.object(review,'reviewer_cwd',return_value=(directory,{'TMPDIR':str(directory)})):
++        reply,meta,_=review.review_selected(root,'Review source',['README.md'],subject=subject)
++        return reply,meta,'Review source'
++
++
+ class RoutedReview(Repo):
+     def setUp(self):
+         super().setUp();manage.initialize(self.root)
+     def fallback(self,subject='spec'):
+-        def gate(root,provider,*args):return 'stop: claude_weekly quota' if provider=='claude' else 'ok'
+-        directory=self.root.parent/'synthetic-native-cwd';directory.mkdir(exist_ok=True)
+-        profile={'native_cli':'amc/0.167.2','state':'qualified','source_binding':native.source_binding(),
+-                 'binding':{'model':'gpt-6.1-sol','effort':'xhigh'},'context_window':475000,'ceiling':600000}
+-        with patch.object(usage,'budget',side_effect=gate),patch.object(native,'budget',return_value='ok'),\
+-             patch.object(native,'AppServer',FakeServer),patch.object(native,'profile_for',return_value=profile),\
+-             patch.object(review,'reviewer_cwd',return_value=(directory,{'TMPDIR':str(directory)})):
+-            return review.review_selected(self.root,'Review source',['README.md'],subject=subject)
++        return routed_fixture(self.root,subject)
+     def save_lap(self,reply,meta,prompt,lap):
+         scratch=Execution(self.root,'scratch','lap',public=False).path
+         state.atomic_json(scratch/'reply.json',reply);state.atomic_json(scratch/'meta.json',meta)
+@@ -164,7 +170,11 @@ class RoutedReview(Repo):
+     def test_fallback_and_mixed_vendor_ledger_cannot_reset_or_repeat_unrecorded_lap(self):
+         old={'provider':'claude','model':'claude-opus-5-5','effort':'xhigh','session_id':'old-claude',
+              'bundle_hash':'legacy','inputs':[{'path':'README.md','source':'project','hash':'legacy'}]}
+-        self.save_lap(READY,old,'Prior canonical Claude review',1)
++        prior=self.root/'docs/supporting/reviews/spec/lap-1.md'
++        prior.parent.mkdir(parents=True)
++        prior.write_text(check.render_lap(READY,'Prior canonical Claude review','Legacy import',1,None,[],old))
++        state.atomic_json(prior.with_suffix('.meta.json'),old)
++        self.commit()  # Existing canonical Claude pair, not a newly manufactured native result.
+         reply,meta,prompt=self.fallback()
+         self.assertEqual(meta['provider'],'codex');self.assertEqual(meta['review_scope']['lap'],2)
+         with self.assertRaisesRegex(ValueError,'awaits recording'):review.subject_scope(self.root,'spec')
+@@ -188,7 +198,8 @@ class RoutedReview(Repo):
+         def fake_cwd(run):
+             directory=run.path/'empty';directory.mkdir();return directory,os.environ.copy()
+         with patch.object(usage,'budget',return_value='ok'),patch.object(review,'reviewer_cwd',fake_cwd):
+-            preferred=review.review_selected(self.root,'Review',['README.md'],executable=str(fake),subject='spec')
++            reply,meta,_=review.review_selected(self.root,'Review',['README.md'],executable=str(fake),subject='spec')
++            preferred=(reply,meta,'Review')
+         fallback=self.fallback(subject='alternative')
+         for reply,meta,prompt in (preferred,fallback):
+             with self.assertRaisesRegex(check.CheckError,'Submitted prompt/reply'):
+@@ -196,6 +207,11 @@ class RoutedReview(Repo):
+             changed={**reply,'verdict':'not ready'}
+             with self.assertRaisesRegex(check.CheckError,'Submitted prompt/reply'):
+                 self.save_lap(changed,meta,prompt,1)
++            for keys in [('selection',),tuple(k for k in meta if k not in
++                         ('provider','model','effort','session_id','bundle_hash','inputs','revisions'))]:
++                forged=copy.deepcopy(meta)
++                for key in keys:forged.pop(key,None)
++                with self.assertRaises(check.CheckError):self.save_lap(changed,forged,prompt,1)
+ 
+     def test_copied_lap_and_injected_findings_cannot_advance_ledger(self):
+         reply,meta,prompt=self.fallback()
+@@ -211,6 +227,22 @@ class RoutedReview(Repo):
+         with self.assertRaisesRegex(check.CheckError,'redefines'):check.read_open_findings(out)
+         with self.assertRaises(check.CheckError):review.verify_lap(out,check)
+ 
++    def test_new_review_cannot_downgrade_to_legacy_or_drop_its_subject(self):
++        reply,meta,prompt=self.fallback()
++        for keys in [('selection',),('review_scope',),('selection','review_scope','submission',
++                     'policy_config','policy_config_hash','requested_binding','native','context_profile')]:
++            changed=copy.deepcopy(meta)
++            # A Claude-looking legacy object must not bypass new-record native provenance.
++            changed['provider']='claude'
++            for key in keys:changed.pop(key,None)
++            with self.assertRaises(check.CheckError):self.save_lap({**reply,'verdict':'not ready'},changed,prompt,1)
++        with self.assertRaisesRegex(ValueError,'explicit canonical subject'):
++            review.review_selected(self.root,'Review',['README.md'])
++        out=self.save_lap(reply,meta,prompt,1)
++        saved=json.loads(out.with_suffix('.meta.json').read_text());saved.pop('review_scope')
++        state.atomic_json(out.with_suffix('.meta.json'),saved)
++        with self.assertRaises(check.CheckError):review.verify_lap(out,check)
++
+     def test_owner_extra_lap_is_subject_bound_and_cannot_reset_count(self):
+         config=json.loads((self.root/'amc.json').read_text());config['review_laps']=1
+         state.atomic_json(self.root/'amc.json',config)
+@@ -253,7 +285,7 @@ class RoutedReview(Repo):
+         reply={'verdict':'not ready','resolved':[],'findings':[]}
+         with patch.object(usage,'budget',return_value='ok'),patch.object(review,'review',return_value=(reply,{},'')) as preferred,\
+              patch.object(native,'run',side_effect=AssertionError('Must not shop verdicts')):
+-            self.assertEqual(review.review_selected(self.root,'Review',[])[0],reply)
++            self.assertEqual(review.review_selected(self.root,'Review',[],subject='spec')[0],reply)
+         self.assertEqual(preferred.call_count,1)
+     def test_usage_stop_preserves_an_attempt_without_model_call(self):
+         with patch.object(usage,'budget',return_value='stop: quota'),patch.object(native,'run',side_effect=AssertionError('Must stop')):
+diff --git a/codex/tests/test_runtime.py b/codex/tests/test_runtime.py
+index 320e5c36..b3000c05 100644
+--- a/codex/tests/test_runtime.py
++++ b/codex/tests/test_runtime.py
+@@ -248,16 +248,19 @@ class ReviewFixes(Repo):
+         self.assertIn('committed main gate',bundle)
+         with self.assertRaises(ValueError):review.evidence(work,[],base)
+     def test_metadata_is_required_and_recorded_automatically(self):
+-        reply=self.root/'reply.json';reply.write_text(json.dumps({'verdict':'ready','resolved':[],'findings':[]}))
+-        prompt=self.root/'prompt.txt';prompt.write_text('Bounded review instructions; no embedded source bundle.')
+-        meta=self.root/'meta.json';meta.write_text(json.dumps({'provider':'claude','model':'claude-opus-5-5','effort':'xhigh',
+-            'session_id':'synthetic','bundle_hash':'abc','inputs':[{'path':'code.py','source':'project','hash':'def'}], 'revisions':{'base':'a','head':'b'}}))
+-        out=self.root/'lap-1.md'
++        from test_review_policy import routed_fixture
++        manage.initialize(self.root)
++        result,metadata,instructions=routed_fixture(self.root,revisions={'base':'a','head':'b'})
++        reply=self.root/'reply.json';reply.write_text(json.dumps(result))
++        prompt=self.root/'prompt.txt';prompt.write_text(instructions)
++        meta=self.root/'meta.json';meta.write_text(json.dumps(metadata))
++        out=self.root/'docs/supporting/reviews/spec/lap-1.md'
+         argv=['review',str(reply),'--prompt',str(prompt),'--out',str(out),'--summary','test','--lap','1']
+         with self.assertRaises(SystemExit):check.main(argv)
+         self.assertEqual(check.main(argv+['--meta',str(meta),'--reviewed','b']),0)
+         text=out.read_text()
+-        for field in ['reviewer_model: claude-opus-5-5','reviewer_effort: xhigh','claude_session: synthetic','reviewed_head: b','bundle_hash: abc']:
++        for field in ['reviewer_model: gpt-6.1-sol','reviewer_effort: xhigh',
++                      'codex_session: '+metadata['session_id'],'reviewed_head: b','bundle_hash: '+metadata['bundle_hash']]:
+             self.assertIn(field,text)
+         self.assertTrue(out.with_suffix('.meta.json').exists())
+     def test_foreign_spec_on_main_invalidates_phase_grant(self):
+diff --git a/codex/tests/test_shared_runtime.py b/codex/tests/test_shared_runtime.py
+index a6e77546..92c9c626 100644
+--- a/codex/tests/test_shared_runtime.py
++++ b/codex/tests/test_shared_runtime.py
+@@ -70,28 +70,29 @@ class SharedHost(Repo):
+             check._git_run(self.root,['add','--','archive/old'])
+ 
+     def lap(self):
+-        self.write('reply.json',json.dumps({'verdict':'ready','resolved':[],'findings':[]}))
+-        self.write('prompt.md','Synthetic bounded review')
+-        meta={'provider':'claude','model':'claude-opus-5-5','effort':'xhigh','session_id':'fixture',
+-              'bundle_hash':'abc','inputs':[{'source':'project','path':'README.md','hash':'123'}],
+-              'revisions':{'base':'base-commit','head':'head-commit'}}
+-        self.write('reply.meta.json',json.dumps(meta))
++        from test_review_policy import routed_fixture
++        if not (self.root/'reply.meta.original.json').exists():
++            manage.initialize(self.root)
++            reply,meta,prompt=routed_fixture(self.root,revisions={'base':'base-commit','head':'head-commit'})
++            self.write('reply.json',json.dumps(reply));self.write('prompt.md',prompt)
++            self.write('reply.meta.original.json',json.dumps(meta))
++        self.write('reply.meta.json',(self.root/'reply.meta.original.json').read_text())
+         return ['review','reply.json','--prompt','prompt.md','--meta','reply.meta.json',
+-                '--out','lap-1.md','--summary','fixture','--lap','1']
++                '--out','docs/supporting/reviews/spec/lap-1.md','--summary','fixture','--lap','1']
+ 
+     def test_common_cli_cannot_bypass_strict_metadata_and_pair(self):
+         args=self.lap(); meta=json.loads((self.root/'reply.meta.json').read_text())
+         del meta['inputs']; self.write('reply.meta.json',json.dumps(meta))
+         r=self.cli(*args); self.assertNotEqual(r.returncode,0); self.assertIn('nonempty inputs',r.stdout)
+-        self.assertFalse((self.root/'lap-1.md').exists())
++        self.assertFalse((self.root/'docs/supporting/reviews/spec/lap-1.md').exists())
+         args=self.lap(); r=self.cli(*args); self.assertEqual(r.returncode,0,r.stdout+r.stderr)
+-        self.assertEqual(self.cli('verify-lap','lap-1.md').returncode,0)
+-        saved=(self.root/'lap-1.md').read_text()
+-        self.write('lap-1.md',saved.replace('reviewed_head: head-commit','reviewed_head: different'))
+-        self.assertNotEqual(self.cli('verify-lap','lap-1.md').returncode,0)
+-        self.write('lap-1.md',saved)
+-        (self.root/'lap-1.meta.json').unlink()
+-        self.assertNotEqual(self.cli('verify-lap','lap-1.md').returncode,0)
++        self.assertEqual(self.cli('verify-lap','docs/supporting/reviews/spec/lap-1.md').returncode,0)
++        saved=(self.root/'docs/supporting/reviews/spec/lap-1.md').read_text()
++        self.write('docs/supporting/reviews/spec/lap-1.md',saved.replace('reviewed_head: head-commit','reviewed_head: different'))
++        self.assertNotEqual(self.cli('verify-lap','docs/supporting/reviews/spec/lap-1.md').returncode,0)
++        self.write('docs/supporting/reviews/spec/lap-1.md',saved)
++        (self.root/'docs/supporting/reviews/spec/lap-1.meta.json').unlink()
++        self.assertNotEqual(self.cli('verify-lap','docs/supporting/reviews/spec/lap-1.md').returncode,0)
+ 
+     def test_bad_metadata_uses_common_failure_diagnostic(self):
+         args=self.lap()
+@@ -102,8 +103,8 @@ class SharedHost(Repo):
+             self.assertEqual(result.returncode,1)
+             self.assertIn('FAIL Unable to record Claude lap',result.stdout)
+             self.assertNotIn('Traceback',result.stderr)
+-            self.assertFalse((self.root/'lap-1.md').exists())
+-            self.assertFalse((self.root/'lap-1.meta.json').exists())
++            self.assertFalse((self.root/'docs/supporting/reviews/spec/lap-1.md').exists())
++            self.assertFalse((self.root/'docs/supporting/reviews/spec/lap-1.meta.json').exists())
+ 
+     def test_failed_shared_writer_rolls_back_both_new_outputs(self):
+         args=self.lap()
+@@ -113,8 +114,8 @@ class SharedHost(Repo):
+             try:
+                 os.chdir(self.root); self.assertEqual(check.main(args),1)
+             finally:os.chdir(cwd)
+-        self.assertFalse((self.root/'lap-1.md').exists())
+-        self.assertFalse((self.root/'lap-1.meta.json').exists())
++        self.assertFalse((self.root/'docs/supporting/reviews/spec/lap-1.md').exists())
++        self.assertFalse((self.root/'docs/supporting/reviews/spec/lap-1.meta.json').exists())
+ 
+ 
+ class Bundle(Repo):

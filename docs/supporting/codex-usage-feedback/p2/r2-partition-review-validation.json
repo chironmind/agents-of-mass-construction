@@ -1,0 +1,25 @@
+{
+  "result": "PASS",
+  "reviewed_revision": "0fb305b8a396fbe3c7d3c42aaa5e020def3d4759",
+  "session_id": "01a1d45c-4905-7d40-8bf4-bd929b593a4c",
+  "verdict": "ready",
+  "open_findings": 0,
+  "completed_R0_laps": 10,
+  "unused_R0_laps": 1,
+  "follow_up_due": false,
+  "reply_sha256": "e16cf6f9f4ce25071df87d47c3d4ad1d995df253bf2fd44454a462d75822b0b1",
+  "metadata_sha256": "ac36c3cac526ec7c8d4bc29310d5fb833fed5f698874b8ca778b759666ddf3b6",
+  "conditional_plan_bindings_unchanged": true,
+  "logical_bytes": 416300,
+  "projected_bytes": 428300,
+  "actual_aggregate_bytes": 418748,
+  "final_native_context_tokens": 125429,
+  "checks": [
+    "Strict reply and native metadata validation",
+    "All ten canonical ledger entries and immutable evidence hashes",
+    "Every packet input matches reviewed signed source revision",
+    "No open findings and no follow-up due",
+    "Exact conditional proposal/declaration/schedule patch hashes unchanged",
+    "Qualified native binding, byte and context limits passed"
+  ]
+}

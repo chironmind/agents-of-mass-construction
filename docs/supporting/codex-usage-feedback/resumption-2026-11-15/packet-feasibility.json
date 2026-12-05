@@ -1,0 +1,102 @@
+{
+  "status": "PASS: local WIP feasibility only",
+  "snapshot": "WIP:84b98fbb0311b37041b33162575bcd980167",
+  "files": {
+    "claude/AGENTS.md": {
+      "bytes": 17509,
+      "sha256": "ceed540613c6b41958b6b031ab9b8a0839869d475bc809145552d2b92ac2e076"
+    },
+    "claude/CHARTER.md": {
+      "bytes": 3248,
+      "sha256": "e2d168e3d75112e355c837da9e2112f942b55086fd4df91bf03279167e4989b1"
+    },
+    "claude/GLOSSARY.md": {
+      "bytes": 2625,
+      "sha256": "763eae998f5a777fdd63c82f348420b6e58f06d40473f2d100ad0e1439fcd9f2"
+    },
+    "claude/reference/host-claude.md": {
+      "bytes": 24097,
+      "sha256": "952e9d200c0a70dd00045f5cfe160c7a4986bcd1102cff4388615b90caeb964d"
+    },
+    "claude/scripts/amc_codex_review.py": {
+      "bytes": 70566,
+      "sha256": "692e90cd02b7d36b9f427df9f793a82724153259652a4bef7c75253bc747fbaa"
+    },
+    "claude/scripts/amc_codex_rpc.py": {
+      "bytes": 7824,
+      "sha256": "d9e0e25273a78aec41aa33ec76e1c2908bcc297896c95a8d29933734863fb644"
+    },
+    "claude/scripts/amc_host.py": {
+      "bytes": 28691,
+      "sha256": "05097fd23d8ce772da5887878217c03a1e3ec22d3fdc2698777c14d6182d3045"
+    },
+    "claude/tests/test_codex_review.py": {
+      "bytes": 58353,
+      "sha256": "b845d103a732500735471529f125e6d028f35ea872e308367a76b77f5085c6fd"
+    },
+    "claude/tests/test_host_layer.py": {
+      "bytes": 11396,
+      "sha256": "0018d680c155ce129565881f47140cfdcbe28330d6f56431fbaee87cd6707444"
+    },
+    "claude/tests/test_usage.py": {
+      "bytes": 24782,
+      "sha256": "bc466e62a7063537c8353d7242584f73076a942fbe0c6462890b9294906ed1c7"
+    }
+  },
+  "transport_aggregate_bytes": 136743,
+  "original_surface_allowance": 20000,
+  "actual_selected_bytes": 15360,
+  "results": {
+    "adopted_selection": {
+      "host-L1": {
+        "request_bytes": 386265,
+        "complete_bytes": 398265,
+        "headroom": 201735,
+        "risk": "LOW"
+      },
+      "host-L1-docs-growth": {
+        "request_bytes": 400728,
+        "complete_bytes": 412728,
+        "headroom": 187272,
+        "risk": "LOW"
+      },
+      "host-L2-conservative": {
+        "request_bytes": 491895,
+        "complete_bytes": 503895,
+        "headroom": 96105,
+        "risk": "LOW"
+      }
+    },
+    "full_module_bound": {
+      "host-L1": {
+        "request_bytes": 454718,
+        "complete_bytes": 466718,
+        "headroom": 133282,
+        "risk": "LOW"
+      },
+      "host-L1-docs-growth": {
+        "request_bytes": 469181,
+        "complete_bytes": 481181,
+        "headroom": 118819,
+        "risk": "LOW"
+      },
+      "host-L2-conservative": {
+        "request_bytes": 560756,
+        "complete_bytes": 572756,
+        "headroom": 27244,
+        "risk": "MEDIUM"
+      }
+    }
+  },
+  "source_records": {
+    "adopted_selection": {
+      "path": "docs/supporting/codex-usage-feedback/dump/rc2-resumption-2026-11-15/feasibility/measurement.json",
+      "sha256": "d564821e318a2f9793a7abffdeee86a6257d16a3a79686dbaf2b04ab51212fd9"
+    },
+    "full_module_bound": {
+      "path": "docs/supporting/codex-usage-feedback/dump/rc2-resumption-2026-11-15/feasibility/full-transport/measurement.json",
+      "sha256": "e895732e7c3892b7ac7f98f0a0271ecacaaf36a9275131f093a7177dda6b3d0d"
+    }
+  },
+  "limits": "WIP snapshots and retained full allowances for missing receipt/check/second-lap records; not a signed-candidate review admission. No source, selection, limit or allocation changed; no model call or review."
+}

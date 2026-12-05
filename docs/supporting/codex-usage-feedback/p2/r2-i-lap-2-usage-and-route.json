@@ -1,0 +1,54 @@
+{
+  "normal": "ok",
+  "admission": "ok",
+  "normal_policy": {
+    "claude_five_hour_max": 90,
+    "claude_weekly_max": 95,
+    "codex_weekly_max": 95,
+    "default_spawn_pct": 2,
+    "default_lap_pct": 1,
+    "save_reserve_pct": 3
+  },
+  "override": false,
+  "fresh_native_reading": {
+    "source": "Native Claude /usage command; no product content or formal review",
+    "native_output_sha256": "fed62a9418f88527dcae077d0a140c0a3986e183d23d015b471389f9733e42d7",
+    "observed_at": 1794654971.417346,
+    "observed_lines": [
+      "Current session: 7% used \u00b7 resets Nov 14, 3:10pm (Europe/London)",
+      "Current week (all models): 1% used \u00b7 resets Nov 21, 7am (Europe/London)"
+    ],
+    "readings": [
+      [
+        300,
+        7,
+        1794669000.0
+      ],
+      [
+        10080,
+        1,
+        1795244400.0
+      ]
+    ],
+    "normal_admission": "ok",
+    "usage_extension": false,
+    "raw_evidence": "docs/supporting/codex-usage-feedback/dump/reviewer-fallback/claude-usage-refresh-1794654969797031596",
+    "unreported_reset_windows": []
+  },
+  "reading_path": "docs/supporting/codex-usage-feedback/reviewer-continuity/usage/r2-i-lap-2-review/reading.json",
+  "reading_sha256": "f1ef79a42b60e26f4d9b5acfa3f58c0a5a45011ef1caac97bff8a70ae6f729ce",
+  "authority_sha256": "151e3d675787368007fa8f05eb1982ce79909a4df12931d4300c5788262cfc8c",
+  "route": {
+    "provider": "claude",
+    "route": "preferred",
+    "reason": "ok",
+    "basis": {
+      "preferred": "claude",
+      "policy": "usage-only",
+      "preferred_usage": "ok",
+      "fallback_usage": "unknown codex_10080",
+      "quota_refusal": false
+    },
+    "policy_hash": "e2c7a88878ea0216d672297713839823ba195fb6130554eb30c604454729a947"
+  }
+}

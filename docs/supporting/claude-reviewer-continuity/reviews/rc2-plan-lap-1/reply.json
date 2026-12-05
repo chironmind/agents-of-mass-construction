@@ -1,0 +1,48 @@
+{
+  "verdict": "not ready",
+  "resolved": [],
+  "findings": [
+    {
+      "severity": "BLOCKING",
+      "file": "docs/supporting/claude-reviewer-continuity/plan.md",
+      "line": 598,
+      "problem": "Freezing the existing exec flags and tool surface contradicts the approved parent's required Codex start controls. Read-only execution in the project directory does not establish disabled MCP/features, empty capability and dynamic-tool selections, disabled model fallback, or the claimed isolation from author context.",
+      "fix": "Plan a bounded Claude-owned fresh transport that enforces and natively verifies the approved start controls and isolated working directory before receiving evidence."
+    },
+    {
+      "severity": "BLOCKING",
+      "file": "docs/supporting/claude-reviewer-continuity/plan.md",
+      "line": 227,
+      "problem": "The raw-prompt byte check provides no qualified context admission, and \u00a76.3 supplies neither a context threshold nor reserve checks after dispatch. A dense packet can pass 588,000 bytes while exceeding the native context budget, and schema/framing and multiple native requests are not accounted for.",
+      "fix": "Define and qualify admission for the exact fresh transport, counting complete serialization and enforcing context, output, host and safety reserves before every native request."
+    },
+    {
+      "severity": "BLOCKING",
+      "file": "docs/supporting/claude-reviewer-continuity/plan.md",
+      "line": 231,
+      "problem": "The new codex-meta interface receives no expected prompt or dispatch manifest, and its checks never compare the native user message with the prompt subsequently recorded by common review. Matching the events stream to the reply therefore cannot establish that the recorded evidence was what the reviewer actually reviewed.",
+      "fix": "Pass an immutable dispatch manifest containing the prompt and subject/source binding, verify it against the matching native request/result, and recheck that binding when recording the lap."
+    },
+    {
+      "severity": "BLOCKING",
+      "file": "docs/supporting/claude-reviewer-continuity/plan.md",
+      "line": 273,
+      "problem": "Declaring fresh redispatch safe bypasses the approved recovery contract: an interrupted process can still be running or already have produced a valid unrecorded reply. The plan provides no durable attempt inspection or import gate before starting another reviewer.",
+      "fix": "Persist dispatch intent and native identity, then require recovery to wait for running work, import a matching completed result once, or prove the previous attempt cannot run or supply a usable result before replacement."
+    },
+    {
+      "severity": "BLOCKING",
+      "file": "docs/supporting/claude-reviewer-continuity/plan.md",
+      "line": 420,
+      "problem": "Qualification passes on N1\u2013N4 without requiring an exact transport/model/effort/profile/schema binding, and product dispatch never validates a qualification receipt. Changed CLI versions, defaults or adapter code can consequently run under an obsolete qualification claim.",
+      "fix": "Bind the receipt to the exact adapter, CLI, model, effort, schema, controls and counter method, and validate that binding before dispatch with fresh-route requalification required after changes."
+    },
+    {
+      "severity": "BLOCKING",
+      "file": "docs/supporting/claude-reviewer-continuity/plan.md",
+      "line": 482,
+      "problem": "Step 1 and \u00a712 require the first-code-review estimate but omit the approved parent's separate pre-code full-cycle risk forecast. Later repair measurements and overrun rules do not supply that entry requirement.",
+      "fix": "Require step 1 to record a full-cycle growth and risk forecast alongside the first-packet estimate, while retaining exact measurement before each repair and dispatch as the admission gates."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "result": "PASS",
+  "component": "R2-A",
+  "base_revision": "d88d8688",
+  "checks": [
+    {
+      "command": "python3 -m unittest discover -s common/tests",
+      "tests": 89,
+      "exit_code": 0,
+      "log": "docs/supporting/codex-usage-feedback/dump/p2-a/common.log",
+      "log_sha256": "01752e21910494b10fa2c6c0d89a67f802d6e09f5360b27e6ecfd99b3ea3560e"
+    },
+    {
+      "command": "python3 -m unittest discover -s claude/tests",
+      "tests": 69,
+      "exit_code": 0,
+      "log": "docs/supporting/codex-usage-feedback/dump/p2-a/claude.log",
+      "log_sha256": "ada53713909e2ad31c93a8e275d249e6907e1cb9a8835bb602be662db7fb0b2b"
+    },
+    {
+      "command": "python3 -m unittest discover -s codex/tests",
+      "tests": 197,
+      "exit_code": 0,
+      "log": "docs/supporting/codex-usage-feedback/dump/p2-a/codex.log",
+      "log_sha256": "738f26826beff87638422552a1de92a27d437a5927391cc330291d22391d1853"
+    }
+  ],
+  "files": {
+    "common/scripts/amc_check.py": "2642e64e87905a93fb035193082eebfa68dcdb7cad32846166c500a119174ff6",
+    "common/reference/stage-common.md": "2a52c558b39862ecad8958b8f350270df55a75ed7aeb7511d02686f85353fba9",
+    "common/tests/test_amc_check.py": "8beecbc145a77e5c535c88dc8b04fcad5fc032643bf0806791900c933a4d83cf",
+    "common/tests/test_common_layer.py": "be4d2d15498eb27e871eee0f51513a6006a27c285a765237d9dbba79ca4e4f92"
+  },
+  "ownership": "Only common source/procedure/tests changed; Claude-owned suite uses ignored TMPDIR/bytecode paths.",
+  "coverage": [
+    "split a brief-set after two parent laps without restarting effective numbering",
+    "single carried-finding ownership, invalid allocations and missing cross-part refusal",
+    "both provider metadata accepted through common recording checks",
+    "direct parent dispatch and recording refused; child/shared budgets retained",
+    "required integration gate controls aggregate and stage",
+    "checked minor fixes require follow-up while budget remains; exhaustion disclosed; added laps restore due state",
+    "blocking exhausted fix requires recorded apply-fix choice and passing current checks",
+    "acceptances survive NOT RESOLVED and cannot waive required cross-part review",
+    "valid historic split scope survives later extension; all historical declarations prevent hidden resets",
+    "legacy unsplit status remains unchanged"
+  ],
+  "limits": [
+    "Synthetic unit evidence; no live project migration or owner acceptance claimed.",
+    "R2-B Codex admission integration and R2-I cross-part qualification remain required.",
+    "No shared landing before Claude-owned adaptation and every remaining gate."
+  ]
+}

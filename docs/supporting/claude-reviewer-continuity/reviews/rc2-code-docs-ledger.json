@@ -1,0 +1,30 @@
+{
+  "subject": "rc2-code-docs",
+  "limit": 1,
+  "completed": [
+    {
+      "lap": 1,
+      "provider": "codex",
+      "session_id": "01a1dfc7-4e16-7da2-a238-88b85bdafaf4",
+      "verdict": "ready",
+      "evidence": {
+        "reply": {
+          "path": "reviews/rc2-code-docs-lap-1/reply.json",
+          "sha256": "9b9c968b35c59582f7908f9e94b3cc73c6945ac97ca8ca39b2db861589491bf0"
+        },
+        "metadata": {
+          "path": "reviews/rc2-code-docs-lap-1/metadata.json",
+          "sha256": "9dbd93b16134e7fba262fa85fb906e7b709ba7ba38ed3d17cee8538e4f725551"
+        },
+        "prompt": {
+          "path": "reviews/rc2-code-docs-lap-1/prompt.md",
+          "sha256": "026a5e5514e5925e9e2152a1661c637f2db6d3041ebae58d49ea574b9f3be4b2"
+        },
+        "record": {
+          "path": "reviews/rc2-code-docs-lap-1/review.md",
+          "sha256": "bc07e0de72cffd3db91feb56cca8e5a8e238e96a77cf7b159dc1f333dc26e15a"
+        }
+      }
+    }
+  ]
+}

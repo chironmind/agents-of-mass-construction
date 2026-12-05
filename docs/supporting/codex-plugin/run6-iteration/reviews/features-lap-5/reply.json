@@ -1,0 +1,24 @@
+{
+  "verdict": "ready with edits",
+  "resolved": [
+    {
+      "finding": 1,
+      "status": "RESOLVED",
+      "evidence": "codex/skills/visuals/SKILL.md:15-19, codex/reference/visuals.md:21-27, codex/README.md:63-67 and plan.md:133-138 now consistently state that automatic selection supplies guidance only, outside-stage writes require an explicit visual-work request (ordinary language or $amc:visuals), and in-stage work is limited to the scoped assigned worker, consistent with the governing Skill Creator default quoted at skill-selection-policy.md:11."
+    },
+    {
+      "finding": 2,
+      "status": "RESOLVED",
+      "evidence": "validation.md:84-88 records the 51-file Claude-root hash comparison against ../run5-fixes/claude-baseline-hashes.json with zero mismatches in claude-preservation.json:1-5, and explains why baseline.json is the Codex snapshot rather than a Claude baseline."
+    }
+  ],
+  "findings": [
+    {
+      "severity": "MINOR",
+      "file": "docs/supporting/codex-plugin/run6-iteration/validation.md",
+      "line": 88,
+      "problem": "validation.md:88 (and review-resolutions.md:111) claim all 74 installed 0.1.1 cache files were compared with zero mismatches, but the cited cache-preservation.json:4 records \"files\": 73 and only a changed list, so the record contradicts its evidence and cannot show whether a reference-package file is missing from the cache.",
+      "fix": "Re-run the cache comparison so cache-preservation.json records the baseline path, baseline entry count, missing and added lists alongside changed, then correct validation.md:88 and review-resolutions.md:111 to the actual count and result."
+    }
+  ]
+}

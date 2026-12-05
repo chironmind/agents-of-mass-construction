@@ -1,0 +1,70 @@
+{
+  "state": "PASS",
+  "verdict": "ready",
+  "subject": "RC2-plan",
+  "completed_laps": 5,
+  "lap_limit": 5,
+  "current_findings_resolved": 6,
+  "new_findings": 0,
+  "reviewed_source": "43a4eb1ea27aacadd08f401371b808cb5ade37fc",
+  "reviewer": {
+    "provider": "codex",
+    "model": "gpt-6.1-sol",
+    "effort": "xhigh",
+    "session_id": "01a1dbe0-9d9f-7c51-8318-bb9ba8164017"
+  },
+  "bindings": {
+    "docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md": "650e96548900be819c9b58cf21b2a5ded71ada5075bd9812512ae72adba726ac",
+    "docs/supporting/claude-reviewer-continuity/native-entry-amendment/proposal.md": "a8dafa9e3d517fcd498239a58f7d1481a68ac64a3eaade50177d7e3b216d5e2d",
+    "docs/supporting/claude-reviewer-continuity/native-entry-amendment/adoption.diff": "8b9a13a6f928dedbf9e9779ede4c018613b759698b6a40f6d061fa2fa0b61267",
+    "docs/supporting/claude-reviewer-continuity/native-entry-amendment/review_amendment.py": "2723615078f28523fc725ecf7d3f5f08fd9c1a0efb0f2409f81c1880fd1bba44",
+    "docs/supporting/claude-reviewer-continuity/native-entry-amendment/request_bytes.py": "2301159847118ede125977bd8eef3c7391b727159c1e71fd8d562ec2a6b31183",
+    "docs/supporting/claude-reviewer-continuity/native-entry-amendment/test_request_bytes.py": "5946fe5fe0ba54f6ba6218e844117afda341a0ac3dc0dcf2128a7b17fdda35b2",
+    "docs/supporting/claude-reviewer-continuity/native-entry-amendment/request-bytes-validation.json": "dde2b0d87c591acd9a70dc96d237fc9ec7534ed82f96162a7e1ae79f4f5d8932",
+    "docs/supporting/claude-reviewer-continuity/native-entry-amendment/lap-5-context-selection.json": "921c1cb9f3dd69de05a994a35e8b3fa47af54adb5bb33dfaa656312b29ccacd3",
+    "docs/supporting/claude-reviewer-continuity/native-entry-amendment/lap-5-preflight.json": "32094b3dc2acd06bec2f6d41c399704ecb8fd0ca70c90bae66b81f74743ff4b6",
+    "docs/supporting/claude-reviewer-continuity/native-entry-amendment/lap-5-validation.json": "edadce727c6982a255f671aa640510b0cc6aa5821d9eb215b14bb60e733717da",
+    "docs/supporting/claude-reviewer-continuity/native-entry-amendment/authoring/attempt-2/metadata.json": "4ccc971904bab1f0be2d06a9d4a417894af8985a9d61cd91e7e0444cae52a667",
+    "docs/supporting/claude-reviewer-continuity/native-entry-amendment/authoring/attempt-2/import-validation.json": "bd33cfca072851ce8506710fb47bb3dd695d0758e3d6a17b6f44b3ef112b6707"
+  },
+  "review": {
+    "reply": {
+      "path": "docs/supporting/claude-reviewer-continuity/reviews/rc2-plan-lap-5/reply.json",
+      "sha256": "c6a83f86b891a4edaca7b1d5fcbe93f0e9660a16b6d8f51d6d6c6184d53b2acc"
+    },
+    "metadata": {
+      "path": "docs/supporting/claude-reviewer-continuity/reviews/rc2-plan-lap-5/metadata.json",
+      "sha256": "549c798d7abb67726d61c33e3a5f34bf4e1487ed8be7a9c6d75a9ee8fbcf6f62"
+    },
+    "prompt": {
+      "path": "docs/supporting/claude-reviewer-continuity/reviews/rc2-plan-lap-5/prompt.md",
+      "sha256": "6db0cb62cb7e1ecb560738680ec8ccb222293676ab46e8e9047f031b4614a260"
+    },
+    "record": {
+      "path": "docs/supporting/claude-reviewer-continuity/reviews/rc2-plan-lap-5/review.md",
+      "sha256": "3c15b28aea1628948ee795c57259bd6eefa051e897910357c27c4c8cbca1083e"
+    }
+  },
+  "actual_request_bytes": 586442,
+  "transport_reserve": 12000,
+  "actual_total_with_reserve": 598442,
+  "ceiling": 600000,
+  "final_native_context_tokens": 166691,
+  "observed_tool_items": [],
+  "original_approved_plan_sha256": "cb678794ccc8cefe92b6cb60c42cf19f66e3f4af62426330f476fc440d97f758",
+  "candidate_plan_sha256": "650e96548900be819c9b58cf21b2a5ded71ada5075bd9812512ae72adba726ac",
+  "proposal_sha256": "a8dafa9e3d517fcd498239a58f7d1481a68ac64a3eaade50177d7e3b216d5e2d",
+  "approval_status": "pending exact amended-plan decision",
+  "implementation_authorized_by_this_gate": false,
+  "new_native_qualification_run": false,
+  "product_source_unchanged_since": "753c5ef9",
+  "entry_baseline_tests": {
+    "common": 107,
+    "claude": 69,
+    "codex": 254,
+    "total": 430
+  },
+  "work_driver_checks": 5,
+  "code_review_laps_completed": 0,
+  "limits": "Ready is the reviewed amended plan only. The native no-tool environment gate remains unproved. No installation, push, merge or publication."
+}

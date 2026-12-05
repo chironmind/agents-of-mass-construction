@@ -1,0 +1,54 @@
+{
+  "subject": "RC2-plan",
+  "component": "RC2 Claude adapter plan",
+  "independent_review_complete": true,
+  "maintainer_approval": "pending",
+  "implementation_authorized": false,
+  "verdict": "ready",
+  "completed_laps": 3,
+  "limit": 5,
+  "unused_laps": 2,
+  "open_findings": [],
+  "resolved_findings": {
+    "lap_1": 6,
+    "lap_2": 4
+  },
+  "reviewed_source": "97289be9e55f2643bf391299281dcd9388727f41",
+  "plan_sha256": "cb678794ccc8cefe92b6cb60c42cf19f66e3f4af62426330f476fc440d97f758",
+  "review": {
+    "reply": {
+      "path": "reviews/rc2-plan-lap-3/reply.json",
+      "sha256": "4ef73c610ba9e52fcee656c013a52e79da042308a6cba932d426589a4f271609"
+    },
+    "metadata": {
+      "path": "reviews/rc2-plan-lap-3/metadata.json",
+      "sha256": "41d7c2110721464e924a144ba343c9a4aef2e161eb0cb38df3d5ac6f7fec7efd"
+    },
+    "prompt": {
+      "path": "reviews/rc2-plan-lap-3/prompt.md",
+      "sha256": "fe0d13611da609f90df27c9c32f1ee23c292344cfbeddc95dd1d5c55fe41fc88"
+    },
+    "record": {
+      "path": "reviews/rc2-plan-lap-3/review.md",
+      "sha256": "849aa29b295cac7763245a3b5fbe35e847418a39b5ca5a8ad220fdab1faebb4e"
+    }
+  },
+  "bindings": {
+    "docs/supporting/claude-reviewer-continuity/plan.md": "cb678794ccc8cefe92b6cb60c42cf19f66e3f4af62426330f476fc440d97f758",
+    "docs/supporting/claude-reviewer-continuity/review_plan.py": "b648d1c53c5feab936f60a5c57d089fede43ae025fe1b22a142362d171132199",
+    "docs/supporting/claude-reviewer-continuity/authoring/current.json": "b985d1cc57393f052444282e2df70f04b4b3ea6e356141ea460146deabbfb61f",
+    "docs/supporting/claude-reviewer-continuity/authoring/attempt-3/metadata.json": "35bb183a9822878fce4c746562075aef61436ef7c3890a0f3e26f468640313fb",
+    "docs/supporting/claude-reviewer-continuity/lap-3-preflight.json": "141bb2f7f2aab6e15959f26d5807c5f7fe06ef36d43905d006db86ecf005942e",
+    "docs/supporting/codex-usage-feedback/reviewer-continuity/approval.json": "151e3d675787368007fa8f05eb1982ce79909a4df12931d4300c5788262cfc8c",
+    "docs/supporting/codex-usage-feedback/reviewer-continuity/rc1-review-validation.json": "72c8b093745bef53fc9d6263446dbe49021aa20bfa809268affab4f3fce9eeb0"
+  },
+  "measurement": {
+    "logical_plus_reserve": 589767,
+    "actual_requests_plus_reserve": 593703,
+    "ceiling": 600000,
+    "reserve": 12000,
+    "final_native_context_tokens": 160240
+  },
+  "validation": "Common review validated actual native Codex verdict. Ledger hashes and source/author bindings rechecked. No product changes since independently ready RC1; its430-test evidence remains current. Documentation-only corrections require no repeated product suite.",
+  "limits": "Plan review only. Parent RC2 explicitly requires separate approval of this exact plan before implementation. No installation, push, merge, publication or owner acceptance. RC2-code0/5 and RC3 remain; P3-P7 stay gated."
+}

@@ -1,0 +1,16 @@
+{
+  "verdict": "ready",
+  "resolved": [
+    {
+      "finding": 1,
+      "status": "RESOLVED",
+      "evidence": "docs/supporting/codex-usage-feedback/review_ledger.py:40 enforces shared admission, both drivers register completed laps, and lap-1-validation.json:3 reports three passing tests covering mixed-provider accounting, replay/tampering and unregistered results."
+    },
+    {
+      "finding": 2,
+      "status": "RESOLVED",
+      "evidence": "docs/supporting/codex-usage-feedback/reviewer-fallback/charter-amendment.md:46 explicitly preserves tool-free bundles and durable evidence for failed attempts, while qualification/report.md:47 records requalification without overstating the observed controls."
+    }
+  ],
+  "findings": []
+}

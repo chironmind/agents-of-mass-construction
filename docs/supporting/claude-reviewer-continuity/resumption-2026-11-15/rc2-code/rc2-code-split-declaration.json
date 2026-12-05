@@ -1,0 +1,78 @@
+{
+ "type": "rc2-code work split declaration, three children (lap 4b, rebased; takes effect only through a decision and adoption record)",
+ "parent": "RC2-code",
+ "parent_limit": 5,
+ "admission": "work ReviewLedger under RULE-25 pre-v1 maintenance; not common review_admission, which requires a canonical phase/wave/brief parent",
+ "base_plan": {
+  "path": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/lap-7/candidate.md",
+  "sha256": "b6ee785a30eded42e19deea71cc4096d6a8a89ddc37e005c05e70a71cebb737d"
+ },
+ "pinned_base": {
+  "commit": "d10bf7bd79ff368f124f06242e336012120a8f74",
+  "trees": {
+   "common": "97dcadb6be736916a12dc248611f4272b3b5ccb4",
+   "codex": "0da4ea15652c9e6c50c1fe1fd82bc1aab886d26b"
+  }
+ },
+ "records": "docs/supporting/claude-reviewer-continuity/reviews/<subject>-lap-<n>/",
+ "children": [
+  {
+   "id": "transport",
+   "subject": "rc2-code-transport",
+   "allocation": 2,
+   "starting_lap": 1,
+   "cross_part": false,
+   "owned_paths": [
+    "claude/scripts/amc_codex_rpc.py",
+    "claude/scripts/amc_codex_review.py",
+    "claude/tests/test_codex_review.py"
+   ],
+   "owned_findings": "every finding on its owned paths and on plan 3, 6.2-6.9, 7 (product) and tests 1-15, except integration findings"
+  },
+  {
+   "id": "host",
+   "subject": "rc2-code-host",
+   "allocation": 2,
+   "starting_lap": 1,
+   "cross_part": true,
+   "owned_paths": [
+    "claude/scripts/amc_host.py",
+    "claude/tests/test_usage.py"
+   ],
+   "owned_records": [
+    "docs/supporting/claude-reviewer-continuity/rc2-native-qualification.json"
+   ],
+   "owned_findings": "every finding on its owned paths and on plan 6.10, 6.11 and test 16, the receipt N1-N7, and every integration finding",
+   "integration_scope": [
+    "register and the codex-review, codex-qualify and review wrapper handlers",
+    "the attempt manifest, sidecar and receipt fields the usage reader consumes",
+    "the reviewer base and AMC_CLAUDE_REVIEWER_CWD",
+    "the result-line contract and the host file's Review lap",
+    "test 19 over the transport modules",
+    "glossary terms against transport behaviour",
+    "the receipt N1-N7 at the exact candidate binding",
+    "every other agreement between the two parts",
+    "the documentation child's host file, glossary and test 19 against both code children"
+   ]
+  },
+  {
+   "id": "docs",
+   "subject": "rc2-code-docs",
+   "allocation": 1,
+   "starting_lap": 1,
+   "cross_part": false,
+   "owned_paths": [
+    "claude/CHARTER.md",
+    "claude/reference/host-claude.md",
+    "claude/GLOSSARY.md",
+    "claude/AGENTS.md",
+    "claude/tests/test_host_layer.py"
+   ],
+   "owned_findings": "every finding on its owned paths and on plan 6.1, the addendum diff, the glossary, AGENTS.md and tests 17-20, except integration findings",
+   "review_point": "its single lap reviews the frozen final candidate after both code children are ready there"
+  }
+ ],
+ "candidate_identity": "git tree of claude/ at the lap's source commit; common/ and codex/ trees must equal pinned_base",
+ "ready_carry": "a ready lap carries only while its candidate tree and every evidence sha256 it reviewed are unchanged",
+ "schedule": "transport and host review first; docs reviews once at the frozen final candidate; any later product change stales every earlier ready lap"
+}

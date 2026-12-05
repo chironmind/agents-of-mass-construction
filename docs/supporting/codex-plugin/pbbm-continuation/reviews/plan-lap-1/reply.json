@@ -1,0 +1,55 @@
+{
+  "verdict": "not ready",
+  "resolved": [],
+  "findings": [
+    {
+      "severity": "BLOCKING",
+      "file": "docs/supporting/codex-plugin/pbbm-continuation/plan.md",
+      "line": 36,
+      "problem": "The relay chat is itself an agent that writes to the adapter's stdin, so nothing tells a user's answer apart from one the relay writes itself. The reused grant path (amc_manage.py:107-115) also records any answer that is not an exact match as keep-guided, which pushes the relay to rewrite the user's words into the option token and breaks RULE-1 word-for-word recording for the grant that removes merge stops.",
+      "fix": "Require the skill relay to forward only the user's next chat reply, word for word, with its question ID; have the setup callback ask again (never default to guided) when an answer does not clearly match an offered option; and write the relay session ID, question ID and verbatim reply into the decision record and grant receipt."
+    },
+    {
+      "severity": "BLOCKING",
+      "file": "docs/supporting/codex-plugin/pbbm-continuation/plan.md",
+      "line": 32,
+      "problem": "A PTY merges stdout and stderr, echoes typed input and limits canonical-mode line length. The existing code writes raw deltas (amc_run.py:131), plain-text prints (amc_run.py:222, 232, 283) and a stderr notice on every git status (amc_state.py:42), and it falls into the untagged ask()/input() path whenever stdin is a TTY (amc_run.py:53), so JSON events with question IDs will be mixed with unframed text and echoed answers.",
+      "fix": "Specify that the adapter turns off echo and canonical mode on its PTY, sends all controller and child-process output through one framed JSON-lines writer, always supplies input_fn so the isatty branch can't be reached, and is tested to show every emitted line parses as an event."
+    },
+    {
+      "severity": "BLOCKING",
+      "file": "docs/supporting/codex-plugin/pbbm-continuation/plan.md",
+      "line": 79,
+      "problem": "Validation covers a local PTY and an isolated app-server, but not the actual Codex chat tool route the plan depends on. It never checks that the PTY session survives the relay ending its turn to ask the user, long stages, and relay compaction, or which launch permission lets the adapter write the Git common directory, commit and run a nested app-server that needs the network.",
+      "fix": "Add a synthetic-fixture test through the real Codex chat tool route that covers question, relay turn end, user reply, and the same adapter process continuing into the next fresh stage thread; record the launch permission it needs; and document in the skill how the relay reattaches using the session recorded in the manifest."
+    },
+    {
+      "severity": "BLOCKING",
+      "file": "codex/scripts/amc_run.py",
+      "line": 210,
+      "problem": "recover() keeps dirty work when the user picks 'keep and resume' (amc_run.py:177-180), but the existing grant path starts with clean() (amc_manage.py:80), so the planned setup choice 'before stage work' fails in exactly the recovery case and ends the chain. Recovery and setup also run outside the stage try-block (240-273), and recover() reads only `pending` (168-171) while control questions are stored in `control_pending`, so question IDs that don't belong to a stage are never cleared or marked interrupted on EOF.",
+      "fix": "Specify the order recover, then setup at a clean boundary (postponing setup until the recovered stage's clean checkpoint when dirty work is kept), and save every controller question as a typed pending record with an ID (stage, setup, permission or recovery) that recover() asks again or discards by type and boundary() treats as unresolved."
+    },
+    {
+      "severity": "BLOCKING",
+      "file": "docs/supporting/codex-plugin/pbbm-continuation/plan.md",
+      "line": 62,
+      "problem": "The full adapter event log includes host permission payloads and free-text answers, yet docs/supporting/ is the committed-records area where RULE-17 forbids secrets, and the charter layout keeps private run data under .git/amc-*. Nothing supplied shows this path is ignored; if it isn't, the porcelain checks at amc_run.py:177 and 262 and clean() fail during the chain.",
+      "fix": "Store adapter events, answers and the manifest under the Git common directory (for example <common>/amc-pbbm/<run-id>/) next to amc-controller.json, and keep only committed decision records in docs/supporting."
+    },
+    {
+      "severity": "BLOCKING",
+      "file": "codex/scripts/amc_run.py",
+      "line": 218,
+      "problem": "When the mode is 'one-shot' and the grant is invalid or its scope is complete, run() returns 'paused' before offering any choice and tells the user to run `amc_manage.py ... guided` (219-233). revoke() leaves the sidecar mode unchanged, so every later pbbm call stops the same way, which contradicts plan item 3 and the owner's no-terminal-command requirement; terminal and single-stage wording also remains at amc_run.py:57, 283, amc_manage.py:132 and SKILL.md:17-18.",
+      "fix": "When the recorded grant is stale or its scope is complete, record the reason and offer the in-chat setup choice in the same invocation (authorize again against the current spec, configured approvals, or stop), committing the chosen mode under the controller lock; replace the listed terminal-command and single-stage strings with wording about invoking from chat."
+    },
+    {
+      "severity": "MINOR",
+      "file": "docs/supporting/codex-plugin/pbbm-continuation/plan.md",
+      "line": 53,
+      "problem": "run() executes whatever stage project_status reports, including intake and spec, for up to 100 stages (amc_run.py:211-256), and the plan limits guided scope only by phase. The pbbm path could therefore run an intake/spec chain using the pbbm argument, at a point where active_phase may not limit anything.",
+      "fix": "Restrict the pbbm controller path to plan, briefs, build and merge with a committed approved spec; otherwise return a saved outcome naming the stage command needed, and do the same whenever the next stage falls outside that set or the starting phase."
+    }
+  ]
+}

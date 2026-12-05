@@ -1,0 +1,102 @@
+{
+  "status": "PASS: tested code unchanged; native qualification and final documentation checks passed",
+  "product_files": {
+    "claude/CHARTER.md": "e2d168e3d75112e355c837da9e2112f942b55086fd4df91bf03279167e4989b1",
+    "claude/scripts/amc_codex_rpc.py": "d9e0e25273a78aec41aa33ec76e1c2908bcc297896c95a8d29933734863fb644",
+    "claude/scripts/amc_codex_review.py": "c9a0b4eec85351400f2260b3b826bda78d6241f7a734ec33745cb7cd89fd1ff0",
+    "claude/scripts/amc_host.py": "05097fd23d8ce772da5887878217c03a1e3ec22d3fdc2698777c14d6182d3045",
+    "claude/tests/test_codex_review.py": "47c1fef7bbd4b2123c5f4a4fdceb4b304650495b665dab46e8044ee52c4e4b37",
+    "claude/tests/test_usage.py": "bc466e62a7063537c8353d7242584f73076a942fbe0c6462890b9294906ed1c7",
+    "claude/tests/test_host_layer.py": "0018d680c155ce129565881f47140cfdcbe28330d6f56431fbaee87cd6707444",
+    "claude/reference/host-claude.md": "952e9d200c0a70dd00045f5cfe160c7a4986bcd1102cff4388615b90caeb964d",
+    "claude/GLOSSARY.md": "763eae998f5a777fdd63c82f348420b6e58f06d40473f2d100ad0e1439fcd9f2",
+    "claude/AGENTS.md": "b5cbb3c19ba0fbbfd963c0bc9f5631bcc146b4ba73a45a3d04aa8b1db46d07ad"
+  },
+  "commands": [
+    {
+      "command": "python3 -m unittest discover -s common/tests",
+      "exit_code": 0,
+      "tests": 128,
+      "result": "OK",
+      "log": "docs/supporting/codex-usage-feedback/dump/rc2-transport-repair/author/suite-common.log",
+      "log_sha256": "cd464b5a83056bfd1a600a7dcb877ef678583a4d8c4580fbf5875b0195830ec4",
+      "reused_from": {
+        "path": "docs/supporting/claude-reviewer-continuity/resumption-2026-11-15/transport-repair/implementation-validation.json",
+        "sha256": "a76c60bf6a5569891fbdce3d013966a9d58c12d7ba4582364ee539f30a55b1c2"
+      }
+    },
+    {
+      "command": "python3 -m unittest discover -s claude/tests",
+      "exit_code": 0,
+      "tests": 105,
+      "result": "OK",
+      "note": "102 earlier tests plus the 3 new ones",
+      "log": "docs/supporting/codex-usage-feedback/dump/rc2-transport-repair/author/suite-claude.log",
+      "log_sha256": "0bd9178741391d540048d08c0277fde827b9ce80535ec27314499c73321e52b4",
+      "reused_from": {
+        "path": "docs/supporting/claude-reviewer-continuity/resumption-2026-11-15/transport-repair/implementation-validation.json",
+        "sha256": "a76c60bf6a5569891fbdce3d013966a9d58c12d7ba4582364ee539f30a55b1c2"
+      }
+    },
+    {
+      "command": "python3 -m unittest discover -s codex/tests",
+      "exit_code": 0,
+      "tests": 255,
+      "result": "OK",
+      "note": "'Ran 255 tests' and 'OK' at log lines 52-54; the last line 'FAIL synthetic failure' is a Codex test's own stdout after the summary, as in earlier validations",
+      "log": "docs/supporting/codex-usage-feedback/dump/rc2-transport-repair/author/suite-codex.log",
+      "log_sha256": "1261bfe397942ec95796c80297bfb4dbdf28a67613630e4c2bc3273bc6fd017e",
+      "reused_from": {
+        "path": "docs/supporting/claude-reviewer-continuity/resumption-2026-11-15/transport-repair/implementation-validation.json",
+        "sha256": "a76c60bf6a5569891fbdce3d013966a9d58c12d7ba4582364ee539f30a55b1c2"
+      }
+    },
+    {
+      "command": "claude plugin validate claude",
+      "exit": 0,
+      "result": "Validation passed with warnings (known distribution items)",
+      "log_sha256": "983113da16f6c9a32cded2e50f839c31e0e70b8c7275df3a108062933e8b7f46",
+      "equals_earlier_log": true,
+      "exit_code": 0
+    },
+    {
+      "command": "claude --plugin-dir claude plugin details amc",
+      "exit": 0,
+      "skills": 8,
+      "agents": 5,
+      "log_sha256": "9e4a6b82d838e6837336ba61754f2ca7d359a06fc52d861a8de7ec243f28fa4b",
+      "equals_earlier_log": true,
+      "exit_code": 0
+    },
+    {
+      "command": "python3 -B common/scripts/amc_check.py --host claude frontmatter claude/AGENTS.md --root .",
+      "exit": 0,
+      "output": "ok",
+      "exit_code": 0
+    },
+    {
+      "command": "python3 -I -B docs/supporting/codex-usage-feedback/dump/rc2-product-continue-1/inventory_check.py",
+      "exit": 0,
+      "result": "outside_inventory [], common_or_codex_changed [], host-file sections outside the two []",
+      "exit_code": 0
+    },
+    {
+      "command": "python3 -I -B docs/supporting/codex-usage-feedback/dump/rc2-product-continue-1/inventory_check.py",
+      "exit_code": 0,
+      "log": "docs/supporting/codex-usage-feedback/dump/rc2-native-qualification-after-transport-repair/work/root-inventory-check.json",
+      "log_sha256": "ce627df1da8dfb2eba96c3be43add56dea4658d59dca5fbbca5345876728540f"
+    }
+  ],
+  "tests": 488,
+  "test_source": "f08d6db7ffdd60313b9187d0f88699ca6fa1be52",
+  "reuse_reason": "All nine non-AGENTS product files equal the exact 488-test source; only the permitted verified-facts entry changed afterwards. Plugin checks and inventory run on final documentation. No tests are relabelled as rerun.",
+  "native_qualification": {
+    "path": "docs/supporting/claude-reviewer-continuity/rc2-native-qualification.json",
+    "sha256": "23764b07019abed955e98bbd1f5cc7479f58d03e82b6154b654ac966232c3f7b"
+  },
+  "author_validation": {
+    "path": "docs/supporting/claude-reviewer-continuity/resumption-2026-11-15/qualification-after-transport-repair/validation.json",
+    "sha256": "b1a0a7b425a874580346e30f81246625c239dfb6cb83fa445593226fdc269ff1"
+  },
+  "root_disposition": "The two AGENTS fact updates are within the authorized qualification-facts scope: 12 observed threads and measured hex/code ratios. The case-driver open_findings parsing quirk remains disclosed in the author record; the canonical builder reads the actual last lap section, so no native result is relabelled."
+}

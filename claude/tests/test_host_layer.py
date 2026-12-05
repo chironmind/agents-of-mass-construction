@@ -1,0 +1,304 @@
+"""The Claude host layer (v1.4 step 1, vendor split step 1): the common procedures name host
+actions, this edition's host file says how.
+
+Every cross-file section reference in the Claude edition and in common/ resolves, the `<host>`
+actions the common procedures name included; every entry point names its plugin root, the
+common root and its host file, and the commands that take an argument keep `$ARGUMENTS` in the
+entry point, the only place it is substituted. The common files' own host-neutral rules are
+tested in common/tests/test_common_layer.py.
+"""
+
+import re
+import unittest
+from pathlib import Path
+
+CLAUDE = Path(__file__).resolve().parent.parent
+COMMON = CLAUDE.parent / "common"
+HOST = CLAUDE / "reference" / "host-claude.md"
+HOST_STOPS = CLAUDE / "reference" / "host-claude-stops.md"
+HOST_INTAKE = CLAUDE / "reference" / "host-claude-intake.md"
+REFERENCE = re.compile(r"`([^`\s]+\.md|<host>)`\s*→\s*\"([^\"]+)\"")
+PREFIXES = ("${CLAUDE_PLUGIN_ROOT}/../common/", "${CLAUDE_PLUGIN_ROOT}/", "<plugin-root>/", "<common-root>/")
+
+
+def shared_files():
+    return sorted((COMMON / "reference").rglob("*.md"))
+
+
+def headings(path):
+    return {re.sub(r"\s*\(RULE[^)]*\)\s*$", "", line.lstrip("#").strip())
+            for line in path.read_text().splitlines() if re.match(r"#{1,6} ", line)}
+
+
+def resolve(name):
+    if name == "<host>":
+        return HOST
+    for prefix in PREFIXES:
+        if name.startswith(prefix):
+            name = name[len(prefix):]
+            break
+    for candidate in (CLAUDE / name, CLAUDE / "reference" / name, COMMON / name, COMMON / "reference" / name):
+        if candidate.exists():
+            return candidate
+    return None
+
+
+class HostFile(unittest.TestCase):
+    def test_the_host_file_has_every_action(self):
+        names = headings(HOST)
+        for action in ["Plugin root", "Ask", "Approval", "Subagent", "Continue a subagent", "Review lap",
+                       "Versions", "Progress page", "Usage", "Clear", "Design",
+                       "Project files", "Models"]:
+            self.assertIn(action, names)
+
+
+class References(unittest.TestCase):
+    def test_every_section_reference_resolves(self):
+        seen = 0
+        folders = [(CLAUDE, f) for f in ["reference", "skills", "agents", "templates"]] + \
+                  [(COMMON, f) for f in ["reference", "templates"]]
+        for base, folder in folders:
+            for path in sorted((base / folder).rglob("*.md")):
+                text = re.sub(r"\s+", " ", path.read_text())
+                for name, section in REFERENCE.findall(text):
+                    if section.startswith("<"):
+                        continue  # the placeholder in a definition, `<host>` → "<action>"
+                    target = resolve(name)
+                    where = f"{path.relative_to(CLAUDE.parent)}: `{name}` → \"{section}\""
+                    self.assertIsNotNone(target, f"{where}: no such file")
+                    self.assertIn(section, headings(target), f"{where}: no such heading")
+                    seen += 1
+        self.assertGreater(seen, 40)
+
+    def test_resolution_catches_a_missing_heading(self):
+        self.assertNotIn("No such action", headings(HOST))
+        self.assertIsNone(resolve("stages/no-such-stage.md"))
+
+
+class EntryPoints(unittest.TestCase):
+    def test_every_entry_point_names_its_roots_and_host_file(self):
+        skills = sorted((CLAUDE / "skills").glob("*/SKILL.md"))
+        self.assertEqual(len(skills), 8)
+        for path in skills:
+            text = path.read_text()
+            self.assertIn("Plugin root: ${CLAUDE_PLUGIN_ROOT}\n", text, path)
+            self.assertIn("Common root: ${CLAUDE_PLUGIN_ROOT}/../common\n", text, path)
+            self.assertIn("Host file: ${CLAUDE_PLUGIN_ROOT}/reference/host-claude.md\n", text, path)
+
+    def test_arguments_stay_in_the_entry_point(self):
+        for name in ["intake", "spec"]:
+            self.assertIn("$ARGUMENTS", (CLAUDE / "skills" / name / "SKILL.md").read_text(), name)
+        for path in shared_files():
+            self.assertNotIn("$ARGUMENTS", path.read_text(), path)
+
+
+class Deliverables(unittest.TestCase):
+    """Repeated deliverables (docs/supporting/deliverables-claude/plan.md, step 3): this edition's
+    instructions take record paths from the shared context, and both clear forms pin the scope."""
+
+    def test_the_host_file_has_no_boundary_hook(self):
+        self.assertNotIn("def deliverable_boundary", (CLAUDE / "scripts" / "amc_host.py").read_text())
+
+    def test_both_clear_forms_pin_the_deliverable(self):
+        text = HOST.read_text()
+        stops = HOST_STOPS.read_text()
+        clear = text[text.index("## Clear"):text.index("\n## ", text.index("## Clear"))] + \
+            stops[stops.index("## Approve form"):stops.index("\n## ", stops.index("## Approve form"))]
+        self.assertEqual(clear.count("   Deliverable: <id, or none>\n"), 2)
+        self.assertEqual(clear.count("check the Deliverable line"), 2)
+        self.assertIn("`Deliverable:`, `Plugin root:`", clear)  # a change request keeps the pin
+        self.assertIn("changes nothing and stops", clear)
+
+    def test_record_paths_come_from_the_shared_context(self):
+        fixed = re.compile(r"docs/(spec\.md|risks\.md|phase-<N>|design/|supporting/(intake|reviews|gates|decisions|handoff))")
+        files = [HOST, HOST_STOPS, HOST_INTAKE, *sorted((CLAUDE / "skills").glob("*/SKILL.md")), *sorted((CLAUDE / "agents").glob("*.md")),
+                 *sorted((CLAUDE / "templates").glob("*.md"))]
+        for path in files:
+            for n, line in enumerate(path.read_text().splitlines(), 1):
+                if fixed.search(line):
+                    self.fail(f"{path.relative_to(CLAUDE)}:{n}: a fixed record path")
+        template = (CLAUDE / "templates" / "project-agents.md").read_text()
+        for needed in ("`<deliverable-root>/spec.md`", "`<deliverable-root>/phase-<N>/closeout.md`", "`deliverable`",
+                       "`/amc:intake <idea>` starts the next deliverable"):
+            self.assertIn(needed, template)
+
+    def test_the_intake_host_file_hands_the_designer_repo_relative_paths(self):
+        text = " ".join(HOST_INTAKE.read_text().split())
+        self.assertNotIn("absolute", text)
+        self.assertIn("path from the project root, as its hand-in", text)
+        self.assertIn("the URL and the output folder `<deliverable-root>/design/`", text)
+        self.assertNotIn("<project root>/<deliverable-root>", text)
+
+    def test_the_progress_page_reads_the_deliverable_fields(self):
+        """Static: the page's script was also run by hand against real status output for a project without an
+        index, one with a second deliverable, and a state with every field absent (the plan, step 5)."""
+        page = (CLAUDE / "templates" / "progress.html").read_text()
+        for needed in ('id="scope" hidden', 'id="next-more" hidden', 'id="deliverables-panel"', "[hidden] { display: none !important; }",
+                       "s.deliverable", "s.deliverables", "s.next_deliverable", "s.revision",
+                       "renderDeliverables, renderAwaiting", 'db.doc("state/current")'):
+            self.assertIn(needed, page)
+        for gone in ("u.tokens", "renderClaude", "renderCodex", "Token use"):
+            self.assertNotIn(gone, page)
+        for meters in ('id="meters"', "Claude 5-hour", "Claude weekly", "Codex weekly", "Usage windows"):
+            self.assertIn(meters, page)
+        self.assertNotIn("start_blockers", page)
+        self.assertNotIn(".indexed", page)
+        self.assertIn("names the active deliverable", HOST.read_text())
+
+    def test_the_progress_page_shows_the_raw_verdict_only(self):
+        page = (CLAUDE / "templates" / "progress.html").read_text()
+        for gone in ("effective_verdict", "deferred_findings", "accepted_findings", "r.unsettled"):
+            self.assertNotIn(gone, page)
+        self.assertIn("VERDICT[r.verdict]", page)
+        self.assertIn("An issue the user decided to leave open goes in docs/KNOWN-ISSUES.md", page)
+
+    def test_entry_points_route_a_finished_deliverable(self):
+        intake = (CLAUDE / "skills" / "intake" / "SKILL.md").read_text()
+        spec = (CLAUDE / "skills" / "spec" / "SKILL.md").read_text()
+        self.assertIn("starts the next\ndeliverable", intake)
+        self.assertIn("is never reopened", intake)
+        self.assertIn("while `stage` is `done`: the deliverable is complete and is not reopened", spec)
+
+
+class AgentReplies(unittest.TestCase):
+    """The agents' replies carry the evidence, in the shape the shared procedures and checks
+    read."""
+
+    def agent(self, name):
+        return re.sub(r"\s+", " ", (CLAUDE / "agents" / name).read_text())
+
+    def test_the_builder_report_has_every_line_the_build_stage_reads(self):
+        build = re.sub(r"\s+", " ", (COMMON / "reference" / "stages" / "build.md").read_text())
+        report = re.search(r"\*\*Report\.\*\*(.*?)Without them", build)
+        self.assertIsNotNone(report, "build.md → Report no longer names the builder's lines")
+        required = re.findall(r"`([a-z ]+:)`", report.group(1))
+        self.assertGreaterEqual(len(required), 4, required)
+        block = re.search(r"```\n(commits:.*?)```", (CLAUDE / "agents" / "amc-builder.md").read_text(), re.S)
+        lines = [line.split(":")[0] + ":" for line in block.group(1).splitlines() if line]
+        self.assertEqual([line for line in lines if line in required], required)
+        self.assertIn("candidate issue:", lines)
+
+    def test_candidate_issues_keep_their_four_parts_and_carry_the_evidence(self):
+        origins_written_out = {"confirmed regression", "incomplete earlier fix", "existing limitation",
+                               "new functionality", "unknown"}
+        for name in ["amc-builder.md", "amc-writer.md"]:
+            text = self.agent(name)
+            self.assertIn("candidate issue: <issue> — <where> — <why not now> — <worth fixing when>", text, name)
+            for part in ["the trigger", "the impact", "the evidence", "the recovery"]:
+                self.assertIn(part, text, name)
+            origins = re.search(r"the origin \(([^)]*)\)", text)
+            self.assertIsNotNone(origins, name)
+            self.assertEqual(set(re.findall(r"`([^`]+)`", origins.group(1))), origins_written_out, name)
+
+    def test_the_agents_give_repo_relative_paths(self):
+        removed = ["gives absolute paths", "absolute paths under it", "worktree's absolute path",
+                   "absolute output folder"]
+        for name in ["amc-builder.md", "amc-checker.md", "amc-designer.md", "amc-scout.md", "amc-writer.md"]:
+            text = self.agent(name)
+            self.assertIn("the output of `pwd`", text, name)
+            for phrase in removed:
+                self.assertNotIn(phrase, text, name)
+        checker = self.agent("amc-checker.md")
+        self.assertIn("read: <every path you read, as your task gave it, comma-separated; diff for the diff>",
+                      checker)
+        self.assertNotIn("every path you read, comma-separated", checker)
+
+    def test_the_checker_tags_each_note_by_severity(self):
+        text = self.agent("amc-checker.md")
+        self.assertIn("G<r>-<n> [blocking|minor] <path:line> — <problem> — <what to change>", text)
+        self.assertIn("Tag each note by its severity:", text)
+        self.assertIn("breaks behaviour that worked", text)
+        self.assertNotIn("release-readiness-v1", text)
+        self.assertNotIn("legacy", text)
+
+
+ADDENDUM = """- **RULE-3, RULE-12 The reviewer.** It is Codex. Each lap is a fresh read-only Codex session in
+  the project's checkout, or in the brief's worktree for a change, started with the model, effort
+  and context window the host file names; the lap records the session and the model and effort it
+  ran with. This edition has no fallback reviewer and continues no reviewer session: when Codex
+  cannot review, the run saves its work and stops.
+"""
+
+
+class ReviewLap(unittest.TestCase):
+    """Review lap (docs/supporting/reviewer-route-removal/plan.md): a review lap is one `codex exec`
+    command with the reviewer's model, effort and window as flags, then `codex-meta`; the app-server route is gone."""
+
+    def section(self, name):
+        text = HOST.read_text()
+        start = text.index(f"\n## {name}\n")
+        return re.sub(r"\s+", " ", text[start:text.find("\n## ", start + 1)])
+
+    def test_the_review_lap_is_one_command_with_the_reviewer_set_by_flags(self):
+        lap = self.section("Review lap")
+        for phrase in ["codex exec --json -s read-only -C <dir>", "-m gpt-6-astra", "-c model_reasoning_effort=xhigh",
+                       "-c model_context_window=500000", "--output-schema <common-root>/schemas/review.schema.json",
+                       '-o "$P.json" - < "$P" > "$P.events"', '<check> codex-meta --session <id> --out "$P.meta.json"',
+                       "<check> budget --codex-laps 1", "Every lap is a fresh session", "No fallback reviewer"]:
+            self.assertIn(phrase, lap)
+
+    def test_the_removed_route_is_named_nowhere(self):
+        for name in ["amc_codex_review.py", "amc_codex_rpc.py"]:
+            self.assertFalse((CLAUDE / "scripts" / name).exists(), name)
+        paths = [CLAUDE / name for name in ("AGENTS.md", "GLOSSARY.md", "CHARTER.md")]
+        for folder in ["scripts", "reference", "skills", "agents", "templates"]:
+            paths += [p for p in (CLAUDE / folder).rglob("*") if p.suffix in (".py", ".md", ".json", ".html")]
+        for path in paths:
+            text = path.read_text()
+            for word in ["codex-review", "codex-qualify", "amc_codex_review", "amc_codex_rpc", "claude-app-server-v1",
+                         "reviewer_cwd"]:
+                self.assertNotIn(word, text, path)
+
+    def test_the_addendum_carries_the_approved_wording(self):
+        text = (CLAUDE / "CHARTER.md").read_text()
+        self.assertIn(ADDENDUM, text)
+        self.assertNotIn("**RULE-3 The reviewer** is Codex, run read-only", text)
+
+    def test_no_script_imports_or_names_the_codex_edition(self):
+        names = re.compile(r"\b(amc_rpc|amc_review_codex|amc_review_budget|amc_review_session|amc_evidence|amc_core|"
+                           r"amc_state|amc_usage|amc_paths|amc_package|amc_review)\b|(?<![\w.~-])codex/")
+        for path in sorted((CLAUDE / "scripts").glob("*.py")):
+            self.assertIsNone(names.search(path.read_text()), path)
+
+    def test_the_layout_names_the_host_script_and_its_commands(self):
+        text = (CLAUDE / "AGENTS.md").read_text()
+        start = text.index("\n## Layout")
+        files = text[start:text.find("\n## ", start + 1)]
+        for name in ["scripts/amc_host.py", "`codex-meta`"]:
+            self.assertIn(name, files)
+
+
+class SmallItems(unittest.TestCase):
+    """Small Claude-edition items (docs/supporting/small-claude-items/plan.md): C5, each phase line shows its plan's
+    summary; C6, the session and every agent write nothing under /tmp, the scratchpad included, except the
+    designer's Artifact files; C7, a new project's AGENTS.md asks for brevity."""
+
+    def test_each_phase_line_shows_its_plan_summary(self):
+        """Static: the page's script was also run under Node against project-a's real status (the plan, step 1)."""
+        page = (CLAUDE / "templates" / "progress.html").read_text()
+        lines = page[page.index("function renderLines("):page.index("function focusPhase(")]
+        board = page[page.index("function renderBoard("):page.index("function renderReviews(")]
+        self.assertIn('if (p.plan && p.plan.summary) row.append(el("p", "psum", p.plan.summary));', lines)
+        self.assertIn(".line .psum { grid-column: 1 / -1;", page)
+        self.assertNotIn("summary", board)
+
+    def test_the_session_and_every_agent_keep_scratch_out_of_tmp(self):
+        self.assertIn("\n## Scratch\n", HOST.read_text())
+        agents = sorted((CLAUDE / "agents").glob("*.md"))
+        # every agent, an added one included, must carry the line; these five at least exist
+        self.assertLessEqual({"amc-builder", "amc-checker", "amc-designer", "amc-scout", "amc-writer"},
+                             {p.stem for p in agents})
+        for path in [HOST, *agents]:
+            text = re.sub(r"\s+", " ", path.read_text())
+            self.assertIn("`/tmp`", text, path)
+            self.assertIn("the scratchpad directory Claude Code names", text, path)
+
+    def test_the_project_template_asks_for_brevity_before_the_reviewer_line(self):
+        text = (CLAUDE / "templates" / "project-agents.md").read_text()
+        self.assertIn('"lap 2 prompt ready" is not worth saying', text)
+        self.assertLess(text.index("lap 2 prompt ready"), text.index("A reviewer's prompt is its authority"))
+        self.assertLess(text.index("lap 2 prompt ready"), text.index("<!-- AMC:END -->"))
+
+
+if __name__ == "__main__":
+    unittest.main()

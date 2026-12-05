@@ -1,0 +1,122 @@
+{
+  "review_revision": "5a26b3f49e019661cec40cb909608818b4fc110c",
+  "settled_commit": "308f95562dbe223951770870ddc9c268358b1c37",
+  "raw_verdict": "not ready",
+  "effective_readiness": {
+    "policy": "release-readiness-v1",
+    "verdict": "not ready",
+    "effective_verdict": "ready",
+    "gate_complete": true,
+    "open_findings": [],
+    "deferred_findings": [
+      {
+        "id": "L1-3",
+        "original_severity": "BLOCKING",
+        "severity": "MINOR",
+        "disposition": "deferred",
+        "origin": "new functionality",
+        "issue": "RC2 transport L1-3 (lap 2): Oversized MCP-name inventory can exceed initialization envelope limit",
+        "location": "claude/scripts/amc_codex_review.py:716",
+        "requirement": "Complete-request sizing and the essential prevention of oversized model review turns.",
+        "trigger": "Configured MCP names alone make the local thread/start envelope roughly 600,000 bytes; ordinary packet content cannot trigger this particular gap.",
+        "impact": "The initialization-only JSON-RPC envelope can cross the stated transport ceiling. The subsequent preflight admission still stops before any model turn or review evidence is sent.",
+        "evidence": "Lap 2 confirms L1-1, L1-2 and L1-4 RESOLVED and reports no new findings. Its L1-3 reply restates the same initialization request and unconditional ceiling concern; it supplies no new trigger, model-turn bypass, accepted oversized review or regression. Current source still sets C to the actual thread/start length and rejects C+B+R+12000 over 600000 in turn(preflight) before sending turn/start.",
+        "reason": "Root retains the signed lap-1 MINOR disposition under the adopted release-readiness policy. The unconditional initialization-envelope requirement is not fully met, and that limitation remains explicit; this is not a claim of compliance or an owner waiver of arbitrary future limits. The evidenced impact is an extreme local configuration sending an oversized initialization-only JSON-RPC envelope, with no model review turn or evidence sent and no accepted review. That does not prevent this deliverable or the next integration stage. The reviewer calling the same requirement essential supplies no new impact evidence sufficient to change the recorded release-blocking judgment.",
+        "recovery": "Reduce the oversized local MCP-name inventory before retrying. A pre-send guard for this initialization case remains owner-scheduled work.",
+        "provenance": "docs/supporting/claude-reviewer-continuity/reviews/rc2-code-transport-lap-2/triage.md"
+      }
+    ],
+    "accepted_findings": [],
+    "resolved_findings": [],
+    "not_re_reviewed": [],
+    "required_checks": "separate mandatory gate"
+  },
+  "command": "python3 -B common/scripts/amc_check.py readiness --root . --review docs/supporting/claude-reviewer-continuity/reviews/rc2-code-transport-lap-2/review.md",
+  "exit_code": 0,
+  "reviewer_session": "01a1dfb8-7e86-7113-9fe9-62bef2377699",
+  "actual_request_bytes": {
+    "format": "actual-json-rpc-request-bytes-v1",
+    "counted_methods": [
+      "thread/start",
+      "turn/start"
+    ],
+    "serialization": "json.dumps defaults, UTF-8 bytes, trailing newline",
+    "limit": 588000,
+    "total_bytes": 503163,
+    "requests": [
+      {
+        "method": "thread/start",
+        "id": 4,
+        "bytes": 977,
+        "sha256": "98443c64914c40b4087a7f16154e22d8838ec926524dd75aa1a8d7c17a1db8fe",
+        "cumulative_bytes": 977,
+        "path": "codex.actual-request-1.json",
+        "state": "written"
+      },
+      {
+        "method": "turn/start",
+        "id": 7,
+        "bytes": 159784,
+        "sha256": "5b93e7072a3c2fc51dd3c390afef3959ec9a7dfaefd70a8eace0b7af300962c5",
+        "cumulative_bytes": 160761,
+        "path": "codex.actual-request-2.json",
+        "state": "written"
+      },
+      {
+        "method": "turn/start",
+        "id": 9,
+        "bytes": 159727,
+        "sha256": "c545eb1916a5e24d6a6038589ac589a1728b16466c0c0381787f1d679774a579",
+        "cumulative_bytes": 320488,
+        "path": "codex.actual-request-3.json",
+        "state": "written"
+      },
+      {
+        "method": "turn/start",
+        "id": 11,
+        "bytes": 130338,
+        "sha256": "8d3bd8a1daee6512cab69731c10b58dadcfe52da753ec39d3e1073422a0e4a47",
+        "cumulative_bytes": 450826,
+        "path": "codex.actual-request-4.json",
+        "state": "written"
+      },
+      {
+        "method": "turn/start",
+        "id": 13,
+        "bytes": 50693,
+        "sha256": "1afc5342a47bf34bedbdf9ff0c95aee36b56ba20f66935cd30aa5ff4cf71c3d0",
+        "cumulative_bytes": 501519,
+        "path": "codex.actual-request-5.json",
+        "state": "written"
+      },
+      {
+        "method": "turn/start",
+        "id": 15,
+        "bytes": 1644,
+        "sha256": "45eded86cf7df76e24a7da1770528372311ed914e7c4f7650e835bf6f2cf635e",
+        "cumulative_bytes": 503163,
+        "path": "codex.actual-request-6.json",
+        "state": "written"
+      }
+    ],
+    "refusals": []
+  },
+  "resolved": [
+    "L1-1",
+    "L1-2",
+    "L1-4"
+  ],
+  "new_findings": 0,
+  "source_binding": {
+    "docs/supporting/claude-reviewer-continuity/reviews/rc2-code-transport-lap-2/review.md": "54b3660407850e74d8363048b31cee6b99c8b2382676cc658c2c2a3032d250b6",
+    "docs/supporting/claude-reviewer-continuity/reviews/rc2-code-transport-lap-2/triage.md": "0ab4bdbdd4a455de104a26befafe810da129a34794a5af3a7398b0882b156d6e",
+    "docs/supporting/claude-reviewer-continuity/reviews/rc2-code-transport-lap-2/reply.json": "f68c0b2298902263632c30504970eb4769d6fe68e3bfad1ef517187471d128d3",
+    "docs/supporting/claude-reviewer-continuity/reviews/rc2-code-transport-lap-2/metadata.json": "50d5b81e2cc257e6f9b22bf443ac2d49de5b38826bff342973af7c122e93048f"
+  },
+  "remaining_allocations": {
+    "transport": 0,
+    "host": 2,
+    "docs": 1
+  },
+  "scope": "Transport child effectively settled under owner-adopted policy; host and docs gates remain. No new implementation or review allowance."
+}

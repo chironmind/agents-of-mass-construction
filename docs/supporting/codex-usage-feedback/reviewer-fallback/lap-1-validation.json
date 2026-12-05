@@ -1,0 +1,18 @@
+{
+  "state": "local-repairs-pass-awaiting-native-requalification-and-lap-2",
+  "tests": {
+    "command": "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s docs/supporting/codex-usage-feedback/reviewer-fallback -p test_review_ledger.py",
+    "passed": 3,
+    "log": "dump/reviewer-fallback/ledger-tests.log"
+  },
+  "rf_plan_completed_laps": 1,
+  "rf_plan_remaining_laps": 4,
+  "source_sha256": {
+    "docs/supporting/codex-usage-feedback/review_ledger.py": "846be0829dd431b3dfd66501e66c684d33b12caaf354d2b7c248cad0869113f5",
+    "docs/supporting/codex-usage-feedback/review_plan.py": "dade9f12dfc99b54e44e63504aebb137ea85252263444714de449258452467a7",
+    "docs/supporting/codex-usage-feedback/reviewer-fallback/native_bridge.py": "4d238b9fc454e104227fc72aaf13349520e45dda64e82e250c2dd6d83196af89",
+    "docs/supporting/codex-usage-feedback/reviewer-fallback/test_review_ledger.py": "e32de3cd3e1d480a84ca6f62bd35a8ea082d4dd1daab66a9d505e0448f808255",
+    "docs/supporting/codex-usage-feedback/reviewer-fallback/plan.md": "34f166babc459426fba5b211ec0d2d371003fb61c343852ea73d509ce1505ca5",
+    "docs/supporting/codex-usage-feedback/reviewer-fallback/charter-amendment.md": "8f9d46b4a0fd9ba7382a54bfe7e788982b31237c9190d6e78cdaaafee7b27d62"
+  }
+}

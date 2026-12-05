@@ -1,0 +1,23 @@
+{
+  "state": "PASS",
+  "command": "python3 -m unittest discover -s docs/supporting/claude-reviewer-continuity/native-entry-amendment -p test_request_bytes.py -v",
+  "tests": 5,
+  "failures": 0,
+  "errors": 0,
+  "native_calls": 0,
+  "checked_at": "2026-11-14T20:42:58.232844+00:00",
+  "checks": [
+    "Exact thread/start and turn/start envelopes, ASCII Unicode escaping and newline match bytes written",
+    "One byte over cumulative bound refuses before writing",
+    "Default588000 boundary accepts exact total and refuses a following request",
+    "Actual AppServer send hook uses binary gate; non-review control methods preserve serialization",
+    "Partial write remains prepared and stops without claiming success"
+  ],
+  "bindings": {
+    "request_bytes.py": "2301159847118ede125977bd8eef3c7391b727159c1e71fd8d562ec2a6b31183",
+    "test_request_bytes.py": "5946fe5fe0ba54f6ba6218e844117afda341a0ac3dc0dcf2128a7b17fdda35b2"
+  },
+  "limits": "Work-only gate. No product change, native qualification, amended-plan approval or retroactive actual-byte proof for earlier laps.",
+  "driver_at_test_sha256": "4eb4d68598e0004e68efa1cec8d06c7a6231bbc66b8475eaa87a9b7ec1950ed1",
+  "driver_scope_note": "The five checks exercise request_bytes.py, whose binding is unchanged. Later review-driver edits validate author import and focused packet selection; exact current driver is supplied for independent review."
+}

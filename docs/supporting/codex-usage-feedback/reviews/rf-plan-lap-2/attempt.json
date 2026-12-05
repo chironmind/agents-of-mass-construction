@@ -1,0 +1,104 @@
+{
+  "state": "validated",
+  "subject": "rf-plan-lap-2",
+  "synthetic_probe": false,
+  "source_revision": "13e802259c71a8bd6c78868c351099a7d7056eae",
+  "visible_bytes": 177856,
+  "hard_ceiling": 180000,
+  "reserves": {
+    "output": 128000,
+    "host": 64000,
+    "safety": 64000
+  },
+  "complete_packet_sha256": "1447644ee8e1d3066f2bb970662a42b0177c9e5f91f9715877fb86f78be46413",
+  "driver_sha256": "4d238b9fc454e104227fc72aaf13349520e45dda64e82e250c2dd6d83196af89",
+  "authority": {
+    "path": "docs/supporting/codex-usage-feedback/reviewer-fallback/bridge-question.md",
+    "sha256": "9b9b32014b1be1e87a4ff1efec2640c997a14b1a127998823707b465e26ce6dc"
+  },
+  "started": 1794536403.3205614,
+  "messages": [
+    "{\n  \"verdict\": \"ready\",\n  \"resolved\": [\n    {\n      \"finding\": 1,\n      \"status\": \"RESOLVED\",\n      \"evidence\": \"docs/supporting/codex-usage-feedback/review_ledger.py:40 enforces shared admission, both drivers register completed laps, and lap-1-validation.json:3 reports three passing tests covering mixed-provider accounting, replay/tampering and unregistered results.\"\n    },\n    {\n      \"finding\": 2,\n      \"status\": \"RESOLVED\",\n      \"evidence\": \"docs/supporting/codex-usage-feedback/reviewer-fallback/charter-amendment.md:46 explicitly preserves tool-free bundles and durable evidence for failed attempts, while qualification/report.md:47 records requalification without overstating the observed controls.\"\n    }\n  ],\n  \"findings\": []\n}"
+  ],
+  "tool_items": [],
+  "configured_controls": {
+    "features.apps": false,
+    "features.plugins": false,
+    "features.memories": false,
+    "features.shell_tool": false,
+    "features.multi_agent": false,
+    "features.hooks": false,
+    "features.browser_use": false,
+    "features.in_app_browser": false,
+    "features.computer_use": false,
+    "features.image_generation": false,
+    "features.view_image": false,
+    "features.goals": false,
+    "features.sleep_tool": false,
+    "features.code_mode": false,
+    "features.code_mode_host": false,
+    "web_search": "disabled",
+    "memories.use_memories": false,
+    "memories.generate_memories": false,
+    "project_doc_max_bytes": 0
+  },
+  "metadata": {},
+  "initialize": {
+    "userAgent": "amc/0.167.2 (Pop!_OS 24.4.0; x86_64) xterm-256color (amc; 0.2.0)",
+    "platformFamily": "unix",
+    "platformOs": "linux"
+  },
+  "cli_binding": "amc/0.167.2",
+  "effective_controls_verified": true,
+  "usage_admission": "ok",
+  "catalog_model": {
+    "id": "gpt-6.1-sol",
+    "model": "gpt-6.1-sol",
+    "supportedReasoningEfforts": [
+      {
+        "reasoningEffort": "low",
+        "description": "Fast responses with lighter reasoning"
+      },
+      {
+        "reasoningEffort": "medium",
+        "description": "Balances speed and reasoning depth for everyday tasks"
+      },
+      {
+        "reasoningEffort": "high",
+        "description": "Greater reasoning depth for complex problems"
+      },
+      {
+        "reasoningEffort": "xhigh",
+        "description": "Extra high reasoning depth for complex problems"
+      },
+      {
+        "reasoningEffort": "max",
+        "description": "Maximum reasoning depth for the hardest problems"
+      },
+      {
+        "reasoningEffort": "ultra",
+        "description": "Maximum reasoning with automatic task delegation"
+      }
+    ]
+  },
+  "session_id": "01a1d2b4-73dd-7f23-85b9-128a7a315878",
+  "model": "gpt-6.1-sol",
+  "effort": "xhigh",
+  "sandbox": {
+    "type": "readOnly",
+    "networkAccess": false
+  },
+  "fresh_thread": true,
+  "mcp_tools_empty": true,
+  "context_window": 475000,
+  "native_tokens": {
+    "totalTokens": 57046,
+    "inputTokens": 53770,
+    "cachedInputTokens": 0,
+    "cacheWriteInputTokens": 0,
+    "outputTokens": 3276,
+    "reasoningOutputTokens": 3086
+  },
+  "verdict": "ready",
+  "finished": 1794536473.267908
+}

@@ -1,0 +1,11 @@
+{
+  "unchanged_implementation_archived": [
+    {
+      "path": "codex/scripts/amc_rpc.py",
+      "revision": "6a38c2fc97406484efbdfb29d0235b3f18168fea",
+      "sha256": "b51cbb026674c70cadb997cbf7addf19c010458ef2881982647e40c8d3c352f9",
+      "basis": "RC1 adds no RPC calls or changed RPC parameters. Codex continuation is unavailable. The full current native caller is supplied, and both current fresh native routes are qualified. Unchanged generic RPC internals are not part of this implementation change."
+    }
+  ],
+  "invariants": "Every changed file body and complete implementation diff remains supplied. Added-line aliases refer to exact lines of full current source bodies in this same packet; all removed lines and diff headers remain literal."
+}

@@ -1,0 +1,82 @@
+{
+  "generator": "p0/analyze_probes.py",
+  "generator_sha256": "c7e6487628571bebb0ba1472ad27c860f09bbb5b4eac44621466af973d89dd86",
+  "input_sha256": "5df53bf2d8c6dc8ee2f64bb816ad5e25d715818432a91159d353e84c4c9e8874",
+  "counter_method": "per-request input_tokens + cache_read_input_tokens + cache_creation_input_tokens, each once; maximum across requests",
+  "predicates": {
+    "total_check": "actual_peak_input <= visible_bytes + host_reserve",
+    "marginal_check": "actual_peak_input - baseline_peak <= visible_bytes - baseline_visible_bytes"
+  },
+  "observations": [
+    {
+      "case": "baseline",
+      "visible_bytes": 1764,
+      "actual_peak_input": 3292,
+      "added_bytes": 0,
+      "added_tokens": 0,
+      "total_check": true,
+      "marginal_check": true,
+      "context_window": 1000000,
+      "max_output_tokens": 128000
+    },
+    {
+      "case": "prose",
+      "visible_bytes": 4524,
+      "actual_peak_input": 4088,
+      "added_bytes": 2760,
+      "added_tokens": 796,
+      "total_check": true,
+      "marginal_check": true,
+      "context_window": 1000000,
+      "max_output_tokens": 128000
+    },
+    {
+      "case": "code",
+      "visible_bytes": 3864,
+      "actual_peak_input": 4289,
+      "added_bytes": 2100,
+      "added_tokens": 997,
+      "total_check": true,
+      "marginal_check": true,
+      "context_window": 1000000,
+      "max_output_tokens": 128000
+    },
+    {
+      "case": "hex",
+      "visible_bytes": 5663,
+      "actual_peak_input": 5841,
+      "added_bytes": 3899,
+      "added_tokens": 2549,
+      "total_check": true,
+      "marginal_check": true,
+      "context_window": 1000000,
+      "max_output_tokens": 128000
+    },
+    {
+      "case": "unicode",
+      "visible_bytes": 4354,
+      "actual_peak_input": 4309,
+      "added_bytes": 2590,
+      "added_tokens": 1017,
+      "total_check": true,
+      "marginal_check": true,
+      "context_window": 1000000,
+      "max_output_tokens": 128000
+    },
+    {
+      "case": "structured",
+      "visible_bytes": 3604,
+      "actual_peak_input": 4258,
+      "added_bytes": 1840,
+      "added_tokens": 966,
+      "total_check": true,
+      "marginal_check": true,
+      "context_window": 1000000,
+      "max_output_tokens": 128000
+    }
+  ],
+  "synthetic_estimate_checks": "PASS for finite samples only",
+  "compatibility_gate": "FAIL: historical successful retry",
+  "profile_qualified": false,
+  "limitations": "Hidden host context is reserved separately; marginal checks are empirical, not a tokenizer theorem"
+}

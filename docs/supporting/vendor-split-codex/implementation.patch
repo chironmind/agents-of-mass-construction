@@ -1,0 +1,1879 @@
+diff --git a/codex/.agents/plugins/marketplace.json b/codex/.agents/plugins/marketplace.json
+index e6f51adc..7c297ec6 100644
+--- a/codex/.agents/plugins/marketplace.json
++++ b/codex/.agents/plugins/marketplace.json
+@@ -1,5 +1,17 @@
+ {
+   "name": "amc-local",
+-  "plugins": [{"name": "amc", "source": {"source": "local", "path": "."},
+-    "policy": {"installation": "AVAILABLE", "authentication": "ON_INSTALL"}, "category": "Productivity"}]
++  "plugins": [
++    {
++      "name": "amc",
++      "source": {
++        "source": "local",
++        "path": "./.package/amc"
++      },
++      "policy": {
++        "installation": "AVAILABLE",
++        "authentication": "ON_INSTALL"
++      },
++      "category": "Productivity"
++    }
++  ]
+ }
+diff --git a/codex/.gitignore b/codex/.gitignore
+index 7a60b85e..90d6cbab 100644
+--- a/codex/.gitignore
++++ b/codex/.gitignore
+@@ -1,2 +1,4 @@
+ __pycache__/
+ *.pyc
++
++.package/
+diff --git a/codex/AGENTS.md b/codex/AGENTS.md
+index 8c334368..0354b061 100644
+--- a/codex/AGENTS.md
++++ b/codex/AGENTS.md
+@@ -1,27 +1,25 @@
+ ---
+ type: agents
+-summary: Develop the independent Codex edition without changing the Claude root (RULE-25, RULE-30).
++summary: Develop the Codex host over the shared AMC runtime, preserving vendor ownership and native evidence (RULE-25, RULE-30, RULE-37).
+ ---
+ 
+ # Codex edition development
+ 
+-This directory is an independent package copied from the revision in origin.json. Its
+-CHARTER.md and GLOSSARY.md define this edition. Do not import files from the parent plugin.
+-Codex builds; Claude reviews using claude-opus-5-5 and xhigh effort until settings change.
+-Records for this work live in ../docs/supporting/codex-plugin; that is a development path,
+-not a runtime dependency. Do not change the original Claude plugin to make interchange pass.
++`../common/CHARTER.md` is authoritative; CHARTER.md here is the maintainer's host addendum.
++Common procedures/checks/templates are source-owned in ../common, bundled only for install.
++Codex edits codex/ and shared areas; never edit claude/. Claude reviews Codex plans and
++implementation with claude-opus-5-5 / xhigh unless settings explicitly change. Every shared
++change requires common, Claude and Codex test suites to pass as separate processes.
+ 
+-Run `python3 -m unittest discover -s codex/tests` from the repository root. Native facts
+-were probed on Linux with Codex 0.166.0 and Claude Code 2.1.318. Re-probe at upgrades:
+-experimental dynamic tools, subAgentActivity, account/rateLimits/read, skill cache paths,
+-review tool isolation and strict structured output. Never invent capability equivalents.
+-See README.md for installation and runtime commands. No global configuration changes.
++Run `python3 -m unittest discover -s codex/tests` from the repo root. Redirect TMPDIR and
++bytecode to your ignored work record when running the other edition's suite. Keep work
++records in ../docs/supporting/<work>/; runtime code never depends on those records.
++Build `python3 codex/scripts/amc_package.py` before installing from the local marketplace.
++The generated .package/amc includes the actual common files with a hash manifest; never
++edit them. README.md documents install, transition and current limitations.
+ 
+-
+-Codex 0.2 qualification (2026-11-06): app-server handshake and session metadata both name
+-0.166.0 for the probed CLI; run 6 also has historical 0.167.0 sessions, a separate surface.
+-Two native build threads proved the saved-wave renewal path with synthetic stage work.
+-Ten relocated skills loaded. Interactive native image generation/import was exercised;
+-app-server/subagent image tools and browser availability are not inferred. Per-surface
+-capability evidence and native check versus owner acceptance follow reference/visuals.md.
+-Run records: ../docs/supporting/codex-plugin/run6-iteration (development only).
++Codex 0.166.0 native app-server/wave and visual evidence remains in
++../docs/supporting/codex-plugin/run6-iteration. Stage B packaging, hooks, Claude 2.1.319
++review isolation and ownership probes are in ../docs/supporting/vendor-split-codex.
++Re-probe at CLI upgrades. Tools and image/browser features on one surface do not prove
++another surface supports them. No global configuration, signing or authentication changes.
+diff --git a/codex/CHARTER.md b/codex/CHARTER.md
+index 6b63a938..24eb5eb1 100644
+--- a/codex/CHARTER.md
++++ b/codex/CHARTER.md
+@@ -1,234 +1,35 @@
+-# AMC charter
++# AMC charter: the Codex edition's addendum
+ 
+-Codex edition 0.2, 2026-11-06; adapted from Claude charter draft 7 under the maintainer's implementation instruction. Only the maintainer changes this page. Every rule in the plugin names
+-the rule here that it serves, by its id. An id is never reused, even after its rule is
+-retired.
++Addendum to Charter Draft 9 (`common/CHARTER.md`), 2026-11-06, implementing the
++maintainer-approved vendor split and retained Codex decisions. It adds no rules; the
++common charter takes precedence. Only the maintainer changes this addendum.
+ 
+-## Why this exists
+-
+-This Codex plugin exists to keep an audit trail and drive spec-driven development when
+-building complex projects with AI, so that every decision stays queryable. When anyone later
+-asks what was done and why, an agent can find the answer in the project's documents.
+-
+-## Who does what
+-
+-- **RULE-1 The orchestrator** is one Codex session that runs each stage itself,
+-  following the stage's procedure. It gives every document, check and brief to a subagent
+-  and has each result checked before it goes to review; it never reads a whole document,
+-  diff or source file itself. It checks usage before each batch of subagents or Claude laps
+-  (RULE-32), and it originates stage questions. The controller relays them and collects lifecycle/permission choices; the transition command records the invoked target. Every answer is recorded word
+-  for word, with its question, in the commit or record that acts on it.
+-- **RULE-2 Subagents** write each document and build each brief. Their context holds only
+-  what the task needs, which keeps the work focused and the orchestrator's context small.
+-  A subagent's task carries the facts it needs, by path and line range, and names what it
+-  must not read: hand-in over read-in.
+-- **RULE-3 Claude** reviews Codex-built documents and code. Opposite-provider review is required; without Claude, stop. Historical reviews retain their actual provider.
+-
+-- **RULE-4 The user** answers intake questions, chooses settings when the defaults don't
+-  suit, and approves at the points in RULE-13.
+-
+-## The stages
+-
+-- **RULE-5 Intake.** The user is interviewed one question at a time, with options to pick
+-  from. Each question and answer is recorded word for word in the intake record, in
+-  `docs/supporting/`, with any secret replaced by a placeholder first (RULE-17). Saved design inputs (RULE-34) are recorded in the interview.
+-- **RULE-6 Spec.** Goals, non-goals, constraints, the phases, the commands that check the
+-  code (tests, linting, type checks) and, optionally, the commands that check documents,
+-  and the decisions from intake, each pointing to the question it came from. The project's
+-  glossary starts here. Claude reviews the spec, and the user approves it.
+-- **RULE-7 Plan.** Written for the next phase only, when that phase starts. It splits the
+-  phase into waves of briefs and says which can run in parallel. It ends with a table, one
+-  line per brief: its wave, its title and the files it touches. A brief's files include
+-  every existing test that pins the behavior it changes, found when the plan assigns files
+-  and waves, so a shared test shapes the waves. Claude reviews the plan. The user approves
+-  it at a stop (RULE-13); otherwise it is approved once Claude's review passes.
+-- **RULE-8 Briefs.** One short task per brief. Frontmatter states the model, the effort, the
+-  wave, what it depends on, the files it may change, the test that proves it is done, and
+-  its status: draft, approved or merged. The brief's writer checks the plan's test list
+-  against the code; a missing test is added to the plan as a small correction (RULE-16).
+-  Briefs in one wave introduce no shared new name. A fake in a test copies the real
+-  signature or accepts any extra arguments. Claude reviews the phase's briefs together as
+-  one set. The user approves the set at a stop, from the plan's table, opening a brief only
+-  when something looks off; otherwise the set is approved once Claude's review passes.
+-- **RULE-9 Build.** The orchestrator runs the waves. Briefs that depend on others run in
+-  order. Independent briefs run in parallel, each in its own worktree. Before Claude reviews
+-  a change, it must pass its brief's test and the project's checks, and stay within the
+-  files its brief allows. A fix for a review finding starts by merging the phase's branch
+-  into the brief's branch. A change with no open blocking finding merges into the phase's
+-  branch, and the next wave starts once the whole wave has merged.
+-- **RULE-10 Closeout and merge.** Each phase ends with one closeout file, with a short entry
+-  per brief: what was built, why, the review findings that changed something, and any
+-  finding the user chose to leave unfixed. Notes from before the first phase, such as the
+-  spec review's, go into phase 1's closeout. The project's checks run again on the phase's
+-  branch, because changes that passed alone can break each other, and must pass before the
+-  phase merges into main; the user approves the merge at a stop or in advance through a valid one-shot grant naming local merge (RULE-13). A failure is fixed by a new
+-  brief, added to the plan as a change under RULE-16 and built under RULE-9.
+-
+-## Rules
+-
+-- **RULE-11 Work goes back a limited number of times, and checks converge.** Before a
+-  draft's or change's first review lap, a checker subagent reads all of it against its
+-  inputs, this charter and the glossaries. Each note is blocking, when it contradicts an
+-  input, the charter or a glossary, or would leave the next agent unable to act, or else
+-  minor. Only an open blocking note sends the work back, to a fresh subagent with the open
+-  notes. Every later check, including the one after a fix for a review finding, reads only
+-  the open notes and the fix's diff. A minor note never sends work back: the next subagent
+-  that revises the work fixes it, and any still open are named at approval. Each check's
+-  notes are committed word for word. After two send-backs by default with a blocking note
+-  still open, the work never goes to review: it goes to the user as one plain question,
+-  with what failed and what each attempt changed: one more attempt, accept it with the
+-  open notes recorded, or stop. The commands run before the checker (tests, checks, the
+-  diff check, document checks) must pass; accepting covers checker notes only.
+-- **RULE-12 Reviews stop.** At most five Claude laps per document, brief set or change by
+-  default. From the third lap, a lap checks only the earlier findings and the fix's diff.
+-  Only a finding that would change behavior blocks. Every open minor finding is fixed
+-  before approval or merge, and the checks run again. While laps remain, minor fixes
+-  also receive another Claude lap, including fixes of minor checker notes in the review
+-  loop. Stop when findings are resolved or accepted and no follow-up review is due;
+-  unused laps are not a target. After the lap limit, minor fixes receive checks without
+-  an automatic extra lap; the outcome records, and any approval question covering those
+-  edits states, that they were not re-reviewed by Claude. A minor
+-  finding is left unfixed only by the user's recorded decision. A blocking finding still
+-  open after the last lap comes to the user as one plain question: accept it as is, apply a
+-  proposed fix, or run one more lap. This limit and RULE-11's are settings the user can
+-  change.
+-- **RULE-13 The user is asked only** during intake or settings, at spec approval, at configured stops (plan, briefs, wave, merge), for scope changes, usage stops, dirty work or a held lock, unresolved blockers, candidate-limitation decisions without existing exact owner authority, native host permission requests and explicit guided continuation. The question includes what the user needs to decide. A recorded one-shot grant tied to the approved spec hash, authorised phases and local merge sets effective stops to none in the Codex overlay. Shared stops are unchanged. It never waives scope decisions, checks, review, host permissions or blockers. Silence is not approval.
+-
+-- **RULE-14 Words mean one thing.** The plugin's terms are defined in its `GLOSSARY.md`,
+-  which every agent is given. Each project keeps its own terms in `docs/GLOSSARY.md`, so a
+-  question about a word is answered there, not guessed from context. An agent that
+-  introduces a term adds it.
+-- **RULE-15 Commits name their source.** A commit that implements a brief includes the
+-  brief's path, so any line leads back through the brief and the phase closeout to the
+-  decision behind it. Any other commit names its stage, and its phase when the stage
+-  repeats per phase.
+-- **RULE-16 Approved documents change in three ways.** A small correction keeps the
+-  meaning and is noted in the phase closeout. Any other change goes to the user as one plain
+-  question and is recorded in the phase closeout. A change to goals, non-goals or phases goes
+-  back through the spec stage, with its review and approval. The first two never start a
+-  new Claude lap.
+-- **RULE-17 Secrets stay out.** Keys and tokens never go into commits, logs or
+-  `docs/supporting/`. Claude checks text for this in review. Native visual inspection checks images before selected evidence is committed; text-only review does not inspect binary assets.
+-- **RULE-18 Records are committed markdown,** laid out as in RULE-22. Raw review exchanges
+-  are kept in `docs/supporting/`. After the demo project, the maintainer decides whether
+-  the plugin keeps them. Anything not committed is lost when a host clears old
+-  transcripts.
+-- **RULE-19 Documents stay short and are written for agents.** They are terse, with no
+-  prose written for human readers. Starting caps, checked by a script: spec 400 lines,
+-  plan 300, brief 150, closeout 200. A cap is a limit, not a target. A draft over its cap is
+-  tightened first, then split, for example a brief into two as a small correction under
+-  RULE-16; content is never dropped to fit. The templates stay small, because a template
+-  sets the floor for every document.
+-- **RULE-20 The plugin starts small.** An edge case in the plugin's own rules or scripts is
+-  handled only after it has actually happened, and the fix names where it happened. How a
+-  project built with the plugin starts is the user's choice.
+-- **RULE-21 Markdown first.** Skills, agents and prompts carry the process. A script is
+-  written only where the answer must be the same every time, such as validating Claude's
+-  verdict, comparing a diff against a brief's files, reading the project's state for its
+-  progress page, or measuring token use and usage limits. Scripts use Python's standard
+-  library only.
+-
+-## Where records live
+-
+-- **RULE-22 The layout shows the order of the work.** A brief's folder tells you its phase
+-  and wave.
+-
+-```
+-amc.json               shared settings, committed
+-amc-codex.json         host settings and bounded one-shot grant, committed
+-.git/amc-*            locks, live checkpoints, private usage and grant receipts; never committed
+-AGENTS.md              how the project is built, for any agent (RULE-35)
+-CLAUDE.md              existing Claude pointer retained on takeover
+-docs/
+-  spec.md
+-  GLOSSARY.md
+-  PROPOSALS.md         the project's proposals list (RULE-24)
+-  KNOWN-ISSUES.md      the project's accepted limitations (RULE-36)
+-  risks.md             the risk report for the spec (RULE-29)
+-  design/              the approved design, when the project has one (RULE-34)
+-  supporting/          intake, checker notes, logs, raw reviews, notes for AMC
+-    handoff.md          committed checkpoint and next action
+-    decisions/          verbatim durable questions and answers; referenced by acting commits
+-  phase-1/
+-    plan.md
+-    risks.md           the risk report for this phase's plan
+-    closeout.md
+-    wave-1/
+-      <brief>.md       one file per brief
+-    wave-2/
+-      ...
+-```
+-
+-- **RULE-23 The supporting folder is for "why" questions.** Agents do not read it by
+-  default, because its detail can distract or mislead the work. A subagent may look there
+-  when its brief refers to something discussed but lacks the detail, rather than stopping
+-  to ask. If subagents read it often and their work suffers, a hook will block it.
+-- **RULE-35 The project says how it is built.** Setup adds an identifiable AMC section to `AGENTS.md`, preserving the owner's text and recording permission before adding to an existing unmarked file. Keep existing `CLAUDE.md` pointers; do not invent `CODEX.md`. Host transition changes only AMC's guidance section. A reviewer's supplied prompt is its authority.
+-
+-## Keeping it small
+-
+-- **RULE-24 Ideas that serve no rule are proposed, not built.** A project's proposals list
+-  is its `docs/PROPOSALS.md`; the plugin's is its own `PROPOSALS.md`. Each holds one line
+-  per idea with its date and why it is not planned. Agents may add to a project's list but
+-  never take work from it. Only the user, or for the plugin the maintainer, moves an idea
+-  off it. During a run, agents never write to the plugin's folder: a problem with AMC
+-  itself goes into the project's `docs/supporting/amc-notes.md` for the maintainer.
+-- **RULE-36 Known issues are listed, not fixed by default.** A project's accepted
+-  limitations are in `docs/KNOWN-ISSUES.md`, one line each: its date, the issue and where it
+-  is, why it is not fixed now, and what would make it worth fixing. A line is added when the
+-  user leaves a finding unfixed (RULE-12) or approves a change that drops behaviour (RULE-16),
+-  only after an explicit owner decision naming the same issue and location, linked from its
+-  line. Agent-discovered limitations are candidates in supporting records until resolved;
+-  closeout blocks on unresolved candidates. Agents never take work from the accepted list:
+-  only the user moves an issue into work, through the spec, a plan or a RULE-16 change, and
+-  the work that fixes it removes its line.
+-- **RULE-25 The plugin is developed with a reviewed plan.** Codex-built changes and plans receive Claude review; Claude-built changes receive Codex review. Maintainer authority, review, implementation permission and demo acceptance remain separate. AMC-on-AMC and common-core extraction follow the two host demos.
+-
+-- **RULE-26 The demo project** is the AI news reader, in its own repository. It fetches the
+-  latest AI news from several sources and shows it in a local browser as a personal
+-  newspaper. It shows AMC in action and may be published alongside the plugin, with secrets
+-  and API keys kept out.
+-
+-## Context, progress and releases
+-
+-- **RULE-27 Every stage starts in a fresh context.** It reconstructs its inputs from committed records. An individually invoked stage saves and ends after that stage. PBBM owns one continuous invocation: its controller starts independent stage threads, automatically continuing after completed stages within the authorized scope. Guided chains retain configured approvals; one-shot chains run within their recorded grant after explicit spec approval. A thin visible chat relay carries progress and real decisions, never product work, and never requires routine stage reinvocation. Resume/fork/compaction and fresh workers inside a growing product-stage parent do not count as fresh stages. Controller-owned builds also renew context at each completed wave, after a clean committed handoff and any configured wave decision. The controller validates progress, workers, locks and authority before continuing automatically. The controller manages lifecycle and user decisions only; the model follows the same stage procedures in both modes.
+-
+-- **RULE-28 Progress is visible.** Stream stage, worker, check and review activity in the native client or terminal, and show questions with relevant document summaries. State comes from committed records and Git. No Claude artifact substitute is required. Native progress displays do not replace the audit trail.
+-
+-- **RULE-29 Risks are checked before review.** After a spec or a plan is drafted, and before
+-  Claude's first lap, a subagent answers the plugin's risk questions by inspecting the
+-  project and this machine. A fresh writer applies the mitigations the risk report
+-  recommends before review, and the approval question lists them so the user can drop
+-  any. A mitigation changes the project's design; it never works around a safeguard. A
+-  setting runs the risk check after the spec and each plan, after the spec only, or never.
+-- **RULE-30 Each release is a review point.** The risk questions name the Claude Code reviewer release and
+-  Codex CLI/app-server and OpenAI model releases they were written for. With each new Claude Code or Codex
+-  release, the maintainer updates the questions and rechecks the facts and procedures the
+-  plugin relies on, because a release can change what works best.
+-- **RULE-31 Models and effort are explicit settings.** Codex roles use the configured model and effort; builders use their brief. The orchestrator and Claude reviewer use `amc-codex.json`. Record actual model/session identities and reject silent reviewer fallback. Do not infer equivalent model names on host takeover. The installed defaults name verified available releases and can be changed deliberately.
+-
+-- **RULE-32 Usage is measured and checked.** Attribute native Codex usage to stage, role and model, and Claude usage to review laps. Deduplicate cumulative counters. Before each worker batch or review, check available account windows with timestamps, estimates and save reserve. Unknown or stale readings warn once and continue; an actual exhausted limit saves work and stops. Never infer account percentages from tokens. Raw transcripts stay private outside committed records. Unsupported historical attribution remains unknown.
+-
+-- **RULE-33 One phase chain** runs plan, briefs, build and merge in order. One-shot repeats it only for phases covered by its recorded spec grant. A common run lock excludes concurrent stages. Resume uses committed records and brief markers, preserving dirty work. Host takeover uses the deterministic transition command only at a clean stage boundary or saved usage stop with no unfinished brief worktree. It records target bindings, prepares shared settings and guidance for the target, and invalidates any one-shot grant. Completion, spec changes and guided mode also invalidate the grant. The unchanged Claude plugin retains its native continuation rules.
+-
+-- **RULE-34 Native visual work is optional and auditable.** Intake records supplied designs and authorized native image work under `docs/design/`; spec, plans and interface briefs cite them. Use actual host capabilities, verified per surface and role, for image generation/editing, image inspection and browser checks. Save exact prompts, references, attempts, selected assets and their decisions. Native visual inspection, independent written-record review and owner acceptance are distinct. Missing optional tools do not block core work; required missing tools and scope changes are real decisions. No automatic API billing, cross-vendor calls or artifact substitutes. Portable records remain authoritative.
+-
+-## Not in v1
+-
+-- Changes to the original Claude plugin.
+-- In-flight cross-host worktree takeover, automatic cross-vendor features, and shared-core extraction before demos.
+-- Sandboxing and layered boundary guards beyond the diff check.
+-- Release, deployment, performance testing and monitoring stages for projects.
+-- Marketplace distribution. The plugin loads locally.
+-- Platforms other than Linux. v1 is tested on Linux only.
+-- Code from earlier attempts. It stays in git history for reference only.
+-
+-## v1 is done when
+-
+-1. The demo project goes from a rough idea to a working app through every stage above.
+-   Working means it meets the goals in its own spec, as the user judges them.
+-2. After the build, the user asks a real "why was this done?" question without warning. A
+-   fresh session with no memory answers it from the committed records alone, and explains
+-   a project term from the glossary.
+-3. Every document stayed within its cap, and no limit's setting was raised to finish. Each
+-   extra lap the user chose under RULE-12 is listed in the phase closeout with its reason.
++- **RULE-1, RULE-2** Codex orchestrates through fresh native writer/checker/builder/scout
++  agents. In PBBM the visible chat relays real decisions; independent stage threads do the work.
++- **RULE-3, RULE-12** Claude independently reviews explicit tool-free evidence bundles.
++  Every attempt has durable evidence; completed laps require validated metadata and a verdict.
++- **RULE-13, RULE-33** Guided mode uses configured stops. A recorded one-shot grant after
++  spec approval covers named phases and local merges only. Changes to the spec, host or scope
++  revoke it; permissions, blockers and scope changes still require actual decisions.
++  The walkthrough option explains a spec or plan without approving it.
++- **RULE-16** A PBBM revision request is preserved verbatim and runs the spec first. After
++  its review and actual approval, the same invocation continues under current execution scope.
++- **RULE-18** Handoffs, decisions, review metadata and safe execution records are committed.
++  Private prompts, streams and diagnostics stay under ignored `docs/supporting/temp/`, retained
++  until archived and explicitly cleaned. Nothing required for resume goes into system temp.
++- **RULE-27** Each stage and build wave has a fresh native thread. Individual stage commands
++  end with a committed handoff; PBBM continues automatically after normal approvals. No
++  programmatic clear of the user's chat or implicit approval is claimed.
++- **RULE-28** Native progress and inline approval briefs replace a hosted artifact page.
++- **RULE-31** Explicit available model IDs and effort bindings are recorded for workers,
++  orchestrators and reviewers. No model fallback is silent.
++- **RULE-32** Native account windows and registered sessions supply usage. Unknown readings
++  remain unknown; the host's first-spawn estimate is 2 percent.
++- **RULE-17, RULE-34** Native visuals are optional and off by default. Supplied designs,
++  image generation/editing and browser inspection are used only when available and authorized.
++  Capability checks, asset provenance and owner acceptance are separate evidence.
++- **RULE-33, RULE-35** Takeover is explicit at a saved boundary, rebinding future work and
++  preserving history and owner guidance. `amc-codex.json` holds host settings; `AGENTS.md`
++  points to project records. Archive exclusion uses the guarded Git and dirty inventory.
++- **RULE-37** Codex edits `codex/` and shared areas, reads Claude's edition, and leaves
++  changes to `claude/` to Claude. Installed bundles carry a generated common runtime.
+diff --git a/codex/GLOSSARY.md b/codex/GLOSSARY.md
+index 15b987d4..7938d31e 100644
+--- a/codex/GLOSSARY.md
++++ b/codex/GLOSSARY.md
+@@ -1,59 +1,12 @@
+-# AMC glossary
++# Codex host terms
+ 
+-Each term below means only this in AMC. Where a term comes from a rule in `CHARTER.md`, the
+-rule's id is given.
++Shared terms are in `common/GLOSSARY.md` (RULE-14, RULE-37).
+ 
+-| Term | Meaning |
+-|---|---|
+-| **blocker** | A problem the orchestrator cannot resolve on its own, so it asks the user. RULE-13. |
+-| **brief** | One short task, written as one file in its wave's folder. Its frontmatter states the model, effort, wave, dependencies, allowed files, proving test and status. RULE-8. |
+-| **cap** | The maximum length of a document, checked by a script. A limit, not a target: a draft over it is tightened, then split, never cut. RULE-19. |
+-| **change** | The code a subagent produces for one brief, in its own worktree. |
+-| **checker** | The subagent that checks a draft or change before review: the first check reads all of it against its inputs, the charter and the glossaries; every later check reads only the open notes and the fix's diff. Returns pass or checker notes. RULE-11. |
+-| **checker note** | One point a checker raises. A *blocking* note contradicts an input, the charter or a glossary, or would leave the next agent unable to act, and sends the work back. A *minor* note never does: the next subagent that revises the work fixes it. Mirror of *finding*. RULE-11. |
+-| **checks** | The commands named in the spec that check the code, such as tests, linting and type checks. The spec may also name document checks, run on the documents a stage commits. RULE-6. |
+-| **closeout** | The file that ends a phase, `docs/phase-<N>/closeout.md`: what each brief built, why, the findings that changed something, and any finding the user chose to leave unfixed. RULE-10. |
+-| **Claude** | The reviewer. Required in v1. RULE-3. |
+-| **demo project** | The AI news reader, built with AMC in its own repository to show AMC in action. RULE-26. |
+-| **design artifact** | Saved user-supplied design under docs/design/, used by spec and interface briefs. No artifact is created by this edition. RULE-34. |
+-| **finding** | One point a Claude review raises. A *blocking* finding would change behavior and must be fixed, unless the user accepts it under RULE-12. A *minor* finding is fixed before approval or merge; fixes get another Claude lap while budget remains, or checks only after the limit. It is left unfixed only by the user's recorded decision. An open finding keeps a stable id across laps. RULE-12. |
+-| **gate record** | `docs/supporting/gates/<subject>.md`: every pre-review check of one subject, round by round, with the checker's notes word for word and any user decision on them. RULE-11, RULE-18. |
+-| **frontmatter** | The fields at the top of every document AMC writes: its type, a one-line summary and, where they apply, phase, wave and status. An agent reads it to decide whether a document is relevant before reading the rest. RULE-2. |
+-| **handoff note** | `docs/supporting/handoff.md`, written and committed when a run stops: what is done, what was in flight, what comes next. RULE-32. |
+-| **host** | The agent CLI that runs the session and its subagents: Codex CLI in v1. How it does each host action is in its host file, `reference/host-<name>.md`, which the command's entry point names. RULE-1. |
+-| **host action** | A step the shared procedures name and the host file says how to do: ask, subagent, continue a subagent, review lap, versions, progress page, usage, clear, design, project files, models. RULE-1. |
+-| **intake** | The interview that opens a project, one question at a time. RULE-5. |
+-| **intake record** | The word-for-word questions and answers from intake, in `docs/supporting/`, with any secret replaced by a placeholder. RULE-5. |
+-| **known issue** | One accepted limitation of a project, one dated line in its known issues list: the issue and where it is, why it is not fixed now, and what would make it worth fixing. Not a proposal: a proposal is an idea, a known issue a defect or gap. RULE-36. |
+-| **known issues list** | `docs/KNOWN-ISSUES.md`: a project's known issues. Agents add to it but never take work from it; only the user moves an issue into work, and the work that fixes it removes its line. RULE-36. |
+-| **lap** | One Claude review of a document, a brief set or a change. At most five by default; from the third, a lap checks only the earlier findings and the fix's diff. After the last, the user decides whether to run another. RULE-12. |
+-| **maintainer** | Whoever maintains the AMC plugin itself. Only the maintainer changes the charter. |
+-| **maintainer notes** | `docs/supporting/amc-notes.md` in a project: problems with AMC itself found during a run, for the maintainer. Agents never write to the plugin's folder. RULE-24. |
+-| **orchestrator** | One fresh Codex stage thread that delegates writing/building/checking and originates stage decisions. The controller relays questions and records answers. RULE-1, RULE-27. |
+-| **phase** | A part of a project's build, named in the spec and planned when it starts. It ends with a closeout and a merge into main. |
+-| **phase branch** | The branch a phase's reviewed changes merge into before the phase merges into main. RULE-9. |
+-| **plan** | One phase's breakdown into waves of briefs, ending with a one-line-per-brief table. RULE-7. |
+-| **progress page** | Legacy action name for visible native chat/terminal progress from committed records and Git. No external artifact. RULE-28. |
+-| **proposals list** | `PROPOSALS.md`: ideas nobody has agreed to build, one dated line each. A project's is `docs/PROPOSALS.md`; the plugin's is its own. Agents add to a project's list but never take work from it. RULE-24. |
+-| **risk check** | The step after a spec or plan is drafted and before Claude's first lap, in which a subagent answers the risk questions and a writer applies the recommended mitigations. A setting runs it after the spec and each plan, after the spec only, or never. RULE-29. |
+-| **risk questions** | The plugin's fixed list of questions about what could stall a project, written for named Codex CLI and Claude releases and updated at each release. RULE-29, RULE-30. |
+-| **risk report** | A subagent's answers to the risk questions for one project, after the spec or a plan: each with a risk level, evidence and a mitigation. `risks.md`. RULE-29. |
+-| **run** | One execution of an AMC command on a project, from its start until it completes or stops; the run lock keeps two from working at once. RULE-28, RULE-33. |
+-| **run lock** | A file that marks a run as active, so two runs never work on one project at once. RULE-33. |
+-| **send-back** | Returning a draft or change with an open blocking checker note to a fresh subagent before review. At most two per revision by default; then the user decides. RULE-11. |
+-| **settings file** | `amc.json` at a project's root, committed: overrides the plugin's defaults (send-backs, review laps, caps, stops, models and effort per role, the risk check, the design step, usage limits), so any raised limit shows in git history. RULE-11, RULE-12, RULE-13, RULE-19, RULE-28, RULE-29, RULE-31, RULE-32, RULE-34. |
+-| **spec** | A project's goals, non-goals, constraints, phases, checks and decisions. RULE-6. |
+-| **stage** | One of AMC's six steps: intake, spec, plan, briefs, build, and closeout and merge. `$amc:settings` is not a stage: an optional command that changes the settings file away from the defaults intake writes on its first run. Intake and spec come first, once per project. The spec is revisited only under RULE-16. The other four repeat for each phase: each has its own command, and `$amc:pbbm` runs all four in order. The session runs each stage itself. RULE-5 to RULE-10, RULE-33. |
+-| **status** | A document's approval state, in its frontmatter. The spec and each plan are *draft* or *approved*; a brief is *draft*, *approved* or *merged*. A document is approved by the user at a stop, or once Claude's review passes when there is no stop. RULE-8, RULE-13. |
+-| **stop** | A point where a run pauses for the user's approval: any of each plan, each brief set, each wave and each phase's merge, as the settings name. By default, each plan and each merge. RULE-13. |
+-| **subagent** | A fresh agent given one task, such as writing a document or building a brief, on the model its role is set to. RULE-2, RULE-31. |
+-| **supporting folder** | `docs/supporting/`: the intake record, logs, raw review exchanges and maintainer notes. Read to answer "why" questions, not by default. RULE-23. |
+-| **usage gate** | The provider-aware batch check before Codex workers or Claude reviews. Known over-budget readings save and stop; unknown/stale windows warn once and continue. RULE-32. |
+-| **user** | Whoever runs AMC on their own project: answers intake, chooses settings when the defaults don't suit, and approves at stops. RULE-4. |
+-| **wave** | A group of briefs in a phase that can run in parallel. The next wave starts once the whole wave has merged. RULE-9. |
+-
+-| **controller** | Deterministic native client that starts independent stage threads, relays questions/permissions and persists checkpoints; it does not plan or build. RULE-27. |
+-| **guided** | Execution with configured approval stops. Individual commands run one stage; PBBM continues its active-phase chain after the user answers, in fresh stage threads, without another command. RULE-13, RULE-27. |
+-| **one-shot grant** | Recorded authority for an approved spec hash, named phases and local merges, plus a local consent receipt; it waives routine stops only and is revalidated before each stage. RULE-13, RULE-33. |
+-| **host transition** | Deterministic preparation of a clean saved checkpoint for the other host, preserving history and revoking grants across branches. RULE-33. |
+-| **Codex settings file** | amc-codex.json: committed active host, execution mode, reviewer/orchestrator bindings, grant and saved host bindings, separate from shared amc.json. RULE-31, RULE-33. |
++- **Relay**: the visible chat forwarding actual questions and answers for one PBBM invocation.
++- **Stage thread**: an independent native context executing one shared stage procedure.
++- **Wave renewal**: a clean saved build-wave checkpoint followed by a fresh build thread.
++- **One-shot grant**: recorded authorization for named phases and local merges against one
++  approved spec hash; never authorization to bypass user permissions or blockers.
++- **Execution record**: safe committed attempt metadata linking private working evidence.
++- **Common root**: shared runtime source, beside codex/ in the checkout and inside the
++  generated cached package. Plugin root always denotes the Codex edition's own files.
+diff --git a/codex/PROPOSALS.md b/codex/PROPOSALS.md
+index 6b34cb34..7954c10e 100644
+--- a/codex/PROPOSALS.md
++++ b/codex/PROPOSALS.md
+@@ -5,12 +5,7 @@ summary: Deferred additions to the Codex edition; not authorized implementation
+ 
+ # Proposals
+ 
+-- 2026-11-04 — Shared host-neutral core — extract only after the maintainer accepts both demos.
+-- 2026-11-05 — From the Claude edition's v1.5 (demo run 4) — run the Codex preflight as its own command; another command in the same call got it refused.
+-- 2026-11-05 — From v1.5 — keep a run out of the demo's `archive/`: the reset's deny rule binds Claude Code only, so a Codex-orchestrated run can read earlier runs' answers, specs and code.
+-- 2026-11-05 — From v1.5 — a full checker round ends with a `read:` line checked against its task's `Must read:`; an incomplete round is recorded and rerun once (run 4: 10 of 11 code rounds read only the diff and brief).
+-- 2026-11-05 — From v1.5 — the usage gate's first-batch default per spawn 0.75 instead of 2 (runs 3-4 measured 0.03-0.2% weekly, 0.17-0.73% five-hour).
+-- 2026-11-05 — From v1.5 — the design save also keeps each file the saved pages load by a relative path (run 4: `support.js`).
++No open Codex-only proposals. Shared proposals live in `common/PROPOSALS.md`.
+ 
+ Native image work moved into RULE-34 and `reference/visuals.md` under the owner’s
+ 2026-11-06 instruction after run-6 acceptance; it is no longer a deferred proposal.
+diff --git a/codex/README.md b/codex/README.md
+index 7f15149a..482b1334 100644
+--- a/codex/README.md
++++ b/codex/README.md
+@@ -1,11 +1,11 @@
+ # AMC for Codex
+ 
+-An independent Codex edition of AMC: specs, plans, briefs, checked builds, opposite-provider
++The Codex edition of AMC: specs, plans, briefs, checked builds, opposite-provider
+ review, and a committed explanation of every decision. Codex orchestrates and builds;
+-Claude reviews. The existing Claude plugin at the parent root is unchanged.
++Claude reviews. Both editions use common/. Codex-specific orchestration stays here; Claude owns claude/.
+ 
+ Linux, Python 3.10+, Git, authenticated Codex CLI and Claude Code are required. Verified
+-with Codex 0.166.0 and Claude Code 2.1.318. Reviewer defaults: **claude-opus-5-5 / xhigh**.
++with Codex 0.166.0 and Claude Code 2.1.319 for stage B review transport; earlier native workflow qualification used 2.1.318. Reviewer defaults: **claude-opus-5-5 / xhigh**.
+ 
+ Version 0.2.0 adds native visual workflows, read-only status/auditing, archive-safe Git
+ operations and automatic fresh build-wave contexts. It includes the earlier evidence,
+@@ -46,6 +46,7 @@ and preflight. An uncommitted sidecar edit does not satisfy setup's clean-tree r
+ From this repository's root, in your terminal:
+ 
+ ```sh
++python3 codex/scripts/amc_package.py
+ codex plugin marketplace add "$PWD/codex"
+ codex plugin add amc@amc-local
+ codex plugin list --json
+@@ -53,7 +54,9 @@ codex plugin list --json
+ 
+ The local marketplace lives in `.agents/plugins/marketplace.json` inside this package.
+ The plugin is copied into Codex's native cache; all ten skills resolve their resources
+-inside that installed copy. No runtime dependency on the parent Claude plugin, symlink,
++inside that installed copy, including generated common/. Source skills resolve the sibling common/;
++installed skills resolve their bundled common/. The build manifest hashes both sources.
++Rebuild before reinstalling after source changes; do not edit generated files. No runtime dependency on the parent Claude plugin, symlink,
+ API key, or global policy change is required. Use the native plugin update/remove commands
+ shown by `codex plugin --help` when refreshing/removing this local installation.
+ 
+@@ -68,7 +71,9 @@ Inside a stage, only the assigned worker performs the approved visual task.
+ 
+ ## Guided or one-shot
+ 
+-After spec approval, invoke `$amc:pbbm` once. It resumes the saved phase stage and runs
++After spec approval, invoke `$amc:pbbm` once. `$amc:pbbm <spec change>` first revises
++and reviews the spec in a fresh thread, asks for your approval, then continues this same
++invocation under your current scope choice. It resumes the saved phase stage and runs
+ plan → briefs → build → merge in independent native threads. Build renews its thread
+ after each completed wave, carrying committed decisions and handoff paths. Questions and progress stay
+ in the same chat; an ordinary approval continues the chain without another command.
+@@ -115,8 +120,8 @@ Use the Codex package's deterministic transition command for either direction; i
+ not need a source-host model call or remaining quota:
+ 
+ ```sh
+-python3 /path/to/amc/codex/scripts/amc_manage.py --root /path/to/project transition claude --target-root /path/to/amc
+-python3 /path/to/amc/codex/scripts/amc_manage.py --root /path/to/project transition codex --target-root /path/to/amc/codex
++python3 /path/to/amc/codex/scripts/amc_manage.py --root /path/to/project transition claude --target-root /path/to/amc/claude
++python3 /path/to/amc/codex/scripts/amc_manage.py --root /path/to/project transition codex --target-root /path/to/amc/codex --source-root /path/to/amc/claude
+ ```
+ 
+ Run from a clean active phase checkout (or main before the phase branch exists). No active
+@@ -128,9 +133,11 @@ corrections may differ from main, but the phase definitions must agree and the a
+ If main advanced, merge its approved changes into the phase and resolve conflicts first.
+ A missing `CLAUDE.md` pointer is created on takeover to Claude; existing owner text is
+ preserved exactly. Existing target bindings are restored; otherwise packaged explicit defaults are selected
+-and recorded. Override the fallback builder deliberately with `--builder-model` and
+-`--builder-effort`. No model equivalences are inferred. A failure preserves edits and
+-retains a recovery journal and lock. Resolve only its recorded files, validate the target
++and recorded. Claude-to-Codex also requires the explicit Claude source root, so older
++projects with partial amc.json retain the actual Claude defaults. Override the fallback builder deliberately with `--builder-model` and
++`--builder-effort`. No model equivalences are inferred. A failure after edits preserves them and retains a recovery journal and lock.
++An invalid explicit target is refused before any edit. The target must include its own
++manifest, defaults and resolved common runtime, even when this command runs from a cache. Resolve only its recorded files, validate the target
+ settings/status, and commit a clean checkpoint; then explicitly set that private journal's
+ state to `recovered` before releasing the stage lock. Generic resume questions cannot bypass
+ a journal still marked `writing` or `failed`.
+@@ -151,24 +158,24 @@ handoffs are committed Markdown, with secrets replaced before recording.
+ 
+ ```sh
+ python3 -m unittest discover -s codex/tests
+-python3 codex/scripts/amc_check.py status --root /path/to/project --compact
++python3 common/scripts/amc_check.py --host codex status --root /path/to/project --compact
+ python3 codex/scripts/amc_audit.py --root /path/to/project
+ ```
+ 
+ The usage report distinguishes Codex workers/orchestrator from Claude review. Unknown or
+ stale account windows warn and continue under the existing policy; actual budget failures
+ save and stop. It does not claim detailed context-source estimates or complete attribution
+-for old unregistered sessions. The copied legacy `amc_check.py usage/budget` readers are
+-retained for old evidence/tests, not used by the Codex workflow.
++for old unregistered sessions. Codex native usage/audit scripts remain in scripts/;
++shared checks use common/scripts/amc_check.py with --host.
+ 
+ ## Qualification and later work
+ 
+ Implementation/review evidence is in `../docs/supporting/codex-plugin/` in the source repo;
+-it is not a runtime dependency. The maintainer's separate project-t runs and acceptance
+-remain required before extracting shared code. This package does not reset that demo.
++it is not a runtime dependency. The maintainer accepted the run-6 demo and approved the vendor split. Stage B evidence
++is in ../docs/supporting/vendor-split-codex/. This refactor does not run or reset a live demo.
+ Implemented native extras and their availability limits are inventoried in
+ `reference/offerings.md`. No marketplace publication, license choice, deployment stage or
+-shared refactor is included in this iteration.
++release-version change is included in this adaptation.
+ 
+ 
+ ## Native images and visual checks
+diff --git a/codex/agents/amc-builder.md b/codex/agents/amc-builder.md
+index bd2de034..d46e32ed 100644
+--- a/codex/agents/amc-builder.md
++++ b/codex/agents/amc-builder.md
+@@ -26,7 +26,7 @@ notes from a send-back or a review.
+    Python) (RULE-8).
+ 5. Run the brief's `test` and every check until all of them pass, or until you are stuck
+    (RULE-9).
+-6. Commit everything. When archive exclusion is enabled, use the plugin’s `scripts/amc_git.py --root <worktree> -- commit ...` wrapper as stage-common requires. Each message starts with the brief's path, as in
++6. Commit everything. When archive exclusion is enabled, use the plugin’s `scripts/amc_git.py --root <worktree> -- commit ...` wrapper as host-codex requires. Each message starts with the brief's path, as in
+    `docs/phase-1/wave-2/fetch-feeds.md: add the feed fetcher` (RULE-15). Leave nothing
+    uncommitted.
+ 7. Use terms as `docs/GLOSSARY.md` defines them. Never write keys, tokens or other secrets
+diff --git a/codex/agents/amc-checker.md b/codex/agents/amc-checker.md
+index 562a281c..6ea20a54 100644
+--- a/codex/agents/amc-checker.md
++++ b/codex/agents/amc-checker.md
+@@ -9,13 +9,19 @@ kind, `full` or `recheck`, and the gate round r, and gives absolute paths.
+ ## full
+ 
+ Your task gives the draft (for a change: the worktree and the brief, plus the phase branch's
+-name), its inputs, the plugin's `CHARTER.md`, both glossaries, and any extra checks the stage
+-names.
++name), its inputs, both glossaries, the plugin's charter (`CHARTER.md` and its addendum) for a document, and any extra
++checks the stage names. Its `Must read:` line lists what you must read, all of each, before
++you note anything (RULE-11):
++- a document: the whole draft, its inputs, `CHARTER.md` and both glossaries;
++- a change: the brief, its inputs, the project's `docs/GLOSSARY.md`, `diff` (all of
++  `git -C <worktree> diff <phase branch>...HEAD`), and each file it touches, by path. The
++  plugin's glossary is there if a term needs it.
++
++A retry of an incomplete round also gives that round's notes, word for word with their ids:
++settle each first, as a recheck does, then raise any new note.
+ 
+-- Read the whole draft, or for a change all of `git -C <worktree> diff <phase branch>...HEAD`
+-  and the files it touches.
+ - Note:
+-  - a contradiction within it, or with its inputs, the charter or the glossaries;
++  - a contradiction within it, or with what you must read;
+   - a gap that would leave the next agent or stage unable to act (RULE-2);
+   - a term used other than as the glossaries define it (RULE-14);
+   - a citation into another document by line numbers instead of its section heading
+@@ -49,9 +55,12 @@ findings `L<k>-<n>`), and the fix's diff command (`git diff <commit> -- <files>`
+   check needs. Nothing else in `docs/supporting/` (RULE-23).
+ - A new note: `path:line`, the problem, what to change.
+ 
++In a `full` round, write `read: <every path you read, comma-separated; diff for the diff>` on
++its own line first, just before the ending. The gate checks it against `Must read:`.
++
+ End with exactly one of these, and nothing after:
+-- `pass`: no new note and, in a recheck, every given note resolved.
++- `pass`: no new note and every given note resolved.
+ - `notes:`, then one line per note:
+-  - each given note (recheck), first: `<id> [blocking|minor] resolved`, or
++  - each given note (a recheck, or a retry), first: `<id> [blocking|minor] resolved`, or
+     `<id> [blocking|minor] open — <the note, updated if the fix changed it>`;
+   - each new note, numbered from 1: `G<r>-<n> [blocking|minor] <path:line> — <problem> — <what to change>`.
+diff --git a/codex/defaults.json b/codex/defaults.json
+index 2ea07ea8..cc5366c2 100644
+--- a/codex/defaults.json
++++ b/codex/defaults.json
+@@ -1,13 +1,4 @@
+ {
+-  "send_backs": 2,
+-  "review_laps": 5,
+-  "caps": {
+-    "spec": 400,
+-    "plan": 300,
+-    "brief": 150,
+-    "closeout": 200,
+-    "risks": 150
+-  },
+   "models": [
+     "sonnet",
+     "opus",
+@@ -26,11 +17,6 @@
+     "xhigh",
+     "max"
+   ],
+-  "stops": [
+-    "plan",
+-    "merge"
+-  ],
+-  "risk_check": "spec-and-plans",
+   "design": "off",
+   "usage": {
+     "claude_five_hour_max": 90,
+diff --git a/codex/origin.json b/codex/origin.json
+index 6484d449..b8b28cfc 100644
+--- a/codex/origin.json
++++ b/codex/origin.json
+@@ -1,49 +1,9 @@
+ {
+-  "source_revision": "a66aa4df3c6da828f5959b27de6f190b92a39170",
+-  "source_files": {
+-    "skills/settings/SKILL.md": "288053eea7fb1e445354b06d430627c7762643926683db499689c42805988c27",
+-    "skills/build/SKILL.md": "24b0d611749af54fc376c9a9a59d54d8cb7962a3c544bc560e1ed506a93c524b",
+-    "skills/plan/SKILL.md": "2a95cc8a0c49ce3d964a84749532826d93c0165b98488a76043a6f715464dc34",
+-    "skills/pbbm/SKILL.md": "0ace6a5d92f1a640037b14a132e02f9064365ddaeea3befcaccaca4a10c9c139",
+-    "skills/spec/SKILL.md": "3602ef09d75316e47e19cefcbbe081d0f2bb896a36e9f7935db5e34fbca0ffdf",
+-    "skills/merge/SKILL.md": "1b3a0994c40c5da1a95512647d87428561bfac50354df37db9f979804832d14f",
+-    "skills/intake/SKILL.md": "6010d6fe9e609fa817ed380064cd3472eaf6caa43b6b66bf220243ca6f37f4d0",
+-    "skills/briefs/SKILL.md": "05998174f1a6b29b601a58fa89c539829e04dfa235300cb5b6bfeee858184510",
+-    "agents/amc-builder.md": "92030f4ca16aadbc7dc3dee3ea6d6d6eb247ae33ddb6ca8e3e424f711bcf13d1",
+-    "agents/amc-checker.md": "34880c8be599b069d5e8555a917d6ba6012e4b9e3225602e2301827612a020a6",
+-    "agents/amc-scout.md": "d1b82fecd39ddeef869adfb3689bb1e39acad8f4c656485da2df4b8ec9f3fd84",
+-    "agents/amc-writer.md": "a309a7ca37fd5278be88eb48fea2b2815739b84bd05baad18fc8153529370490",
+-    "reference/risk-questions.md": "493d9e5c346829c0198c9ed4932d536d390fd4d09d9bb8ee38e9476c21ebd003",
+-    "reference/stage-common.md": "5d5ebaa191d02bb0d20fec61afc64d999f3f75f3b7d2555ffcf4bab41c965120",
+-    "reference/session.md": "ff06d662d1a880d1ac25505253f76f029ca7ce44d7f097d7c9c705acdb1ae429",
+-    "reference/settings.md": "3e55da0d634d7cb718d091f0b5fe1cb432bb3def7e6007e10ff3ae152d26fc0d",
+-    "reference/stages/intake.md": "aa10028e2c13eb88e1a75b785cb3f2168c565425b9155ed21450b850925191b7",
+-    "reference/stages/build.md": "0d0718d4bc05e041d0d2c00bd57c73d8eabbf8bf2a0697aa8e91c3d536fa1f02",
+-    "reference/stages/merge.md": "85f4835921034ea499ad3f64533c82791989619f428e7c8ddb8e1922848bf230",
+-    "reference/stages/plan.md": "360286f996a20cc566f6fb83b11fa3462815bc5607988d54e8c960b83c5fcdbe",
+-    "reference/stages/spec.md": "662ed30e44eb0707bbcdedc0f87d00930fa930d8250fe4374be677a5c743fb8e",
+-    "reference/stages/briefs.md": "be4b4d96099e96d396f9aa91282b0fcb9b3ab9aab8ca7bc9f62b33c7a31cc8f5",
+-    "templates/review-change.md": "28f53fb10f26de1183664e5c7cf546aa04fd1285c9191625931cba0458764564",
+-    "templates/review-document.md": "ab04549b98f034bd289866f7a1f4a9a4ecb81227152d0d99fd370840480f1c4e",
+-    "templates/proposals.md": "534fa0f95b817179f0bf34896008b9ec9c42cfe804e5e5de5d6c89dd069b872d",
+-    "templates/review-briefs.md": "f91d777340516f26e90035a60e0cf3068bd162db19b242fa1e6fcf488838f83c",
+-    "templates/closeout.md": "b85591426164704a683c27cd562bc31105a1e81e0649342f830ea8bcf7700b0e",
+-    "templates/project-claude.md": "ae483342563ebefb26f1bc1b7d609667923aa16f7f685a309b17f327d20e12a6",
+-    "templates/glossary.md": "56160cd6b22bb632776765bd0a58c422abaeab724a0250c72960fdfbd9b7968d",
+-    "templates/intake.md": "a9ed1c612dcebc8f0bfef8b6cdde96b81736cffdd67ae69c3ea2f5fd371c36b5",
+-    "templates/risks.md": "94bc4564986047b893f7c63584e20658f0b316960dd0489c82b278f39a30f6b5",
+-    "templates/known-issues.md": "fed8d7ba30216378c4d416191f133bebbbb391e78387df912babf793fb6945b7",
+-    "templates/project-agents.md": "eff1535544626a3894df3b5006fad3a3fb975098458890e597f5969b79f175fe",
+-    "templates/brief.md": "684a66ae0bb0648ab8258488a25ac2b53ae2dcbe8ee3846a95d81db6dbb0fe19",
+-    "templates/plan.md": "22d72db6e6cdc99f45ed5883c2a5361069e03f04c12731114d564f240f86bda8",
+-    "templates/spec.md": "cead88a158f5dc9936ade661385c5e605c23c52d9f77933e0b75397ffd4f46bb",
+-    "schemas/review.schema.json": "44d38e64270fc0cfde05ac54450d67a1ba341737edbf33c3066fd5b779b7d6b3",
+-    "CHARTER.md": "641339af2673affc8122252d1b75305706c9a4d57054999acbde3bf6299403b6",
+-    "GLOSSARY.md": "540268cd5abc3e0f43313d7236704fa1b9287431443460caeccff266a9eb23f6",
+-    "defaults.json": "61542e065f37b9c338c91080623e5e2e5fb83baeb39aece9245e1a0c6b372df5",
+-    "scripts/amc_check.py": "9f4d581b9f6368d1d44dfcca962db7f194903816b125c35251895e92dc35530f",
+-    "tests/test_amc_check.py": "bfad93e957ac49c2643d9d9f22f86f8b6221ebc510eb6088dde76ad2878f1166",
+-    "tests/test_host_layer.py": "a9ea1c810b54e4341c5ffc92b183e1da7e12b3fdd0e470df932d647096e032b1",
+-    "demo/rough-idea.md": "091b08c604607e5d3e8e7e470ea3760b56aa48dc736bbc9fc38ae94d949e5a53"
+-  }
++  "edition": "codex",
++  "layout": "shared common runtime plus Codex host",
++  "authority": "common/CHARTER.md",
++  "approved_plan": "docs/supporting/vendor-split/plan.md",
++  "adaptation": "docs/supporting/vendor-split-codex/plan.md",
++  "source_baseline": "1609bd06",
++  "historical_copy_record": "Git history before vendor-split stage B; shared copies removed"
+ }
+diff --git a/codex/reference/host-codex.md b/codex/reference/host-codex.md
+index aa3f6aad..da39da8c 100644
+--- a/codex/reference/host-codex.md
++++ b/codex/reference/host-codex.md
+@@ -5,16 +5,23 @@ summary: Verified native Codex host actions and isolated Claude review (RULE-1,
+ 
+ # Codex host
+ 
+-`<plugin-root>` is the installed package root resolved from the skill path. `<check>` is
+-`python3 <plugin-root>/scripts/amc_check.py`. Quote absolute paths in shell commands.
+-Codex CLI 0.166.0 and Claude Code 2.1.318 were probed on Linux, 2026-11-04.
++## Plugin root (RULE-21, RULE-37)
++
++`<plugin-root>` is resolved from the installed skill; `<common-root>` is its `common/`
++child in the bundle, or its sibling `../common` in the checkout. Missing shared files mean
++an incomplete package: build `scripts/amc_package.py` from the source and reinstall.
++`<check>` is `python3 <common-root>/scripts/amc_check.py --host <plugin-root>`.
++Quote absolute paths. Common commands `amc:<name>` are typed `$amc:<name>` in Codex.
++Common references, templates, schema, charter and glossary come from Common root;
++this addendum, host glossary, agents, native scripts and host templates come from Plugin root.
++Codex CLI 0.166.0 and Claude Code 2.1.319 were checked for stage B, 2026-11-06.
+ 
+ ## Ask (RULE-1, RULE-4, RULE-13)
+ 
+ In the controller, call `amc_ask_user` with one question and all options as strings. It
+ waits for a real answer, writes a verbatim decision record, and returns its path. Commit
+ that record with the work that acts on it. Include document summaries and approval terms
+-in the question; a file path alone is insufficient. Use `stage-common.md` → "Approval"
++in the question; a file path alone is insufficient. Use `<common-root>/reference/stage-common.md` → "Approval"
+ for the inline brief and read-only walkthrough. In the controller, include the brief or
+ walkthrough report in the relayed question text; in ordinary chat show it before the
+ question and retain it in the decision record. A walkthrough answer is not approval.
+@@ -24,6 +31,18 @@ In ordinary Codex chat use its available user-question tool, or ask in chat and
+ turn awaiting the answer. Never infer a missing answer. Native permission questions remain
+ under the host's normal policy and go to the user; one-shot does not waive them.
+ 
++## Approval (RULE-1, RULE-13, RULE-27)
++
++Ask normally and act on the actual answer here, using the common Approval procedure.
++For spec and plan include a `Walk me through it` option beside approval and changes.
++On walkthrough, run the writer usage gate and a read-only writer on the exact document
++revision and review facts. Take a snapshot and require no stray paths; return an inline
++explanation with source links, choices and what approval authorizes. Save that explanation
++in the next question's decision record. Ask the original approval question again; neither
++walkthrough nor silence is approval. Reuse its brief only while revision/review facts match.
++Normal approval commits here, then Clear saves the handoff and ends this stage. The
++controller continues its authorized invocation; ordinary single-stage chat ends.
++
+ ## Subagent (RULE-2, RULE-31)
+ 
+ Explicitly use native collaboration spawn with a fresh context (`fork_turns: none` where
+@@ -69,7 +88,9 @@ tiny synthetic Claude request. No project documents are sent by the probe. Recor
+ capabilities; required Git/signing/reviewer failures stop before the interview. Do not change
+ global permissions, signing or authentication to make a check pass. Version/login/effort-status
+ alone do not prove connectivity (demo run 5). Reuse the saved preflight for unchanged setup;
+-repeat when the package, host route or reviewer binding changes. Every real lap still validates
++repeat when the package, host route or reviewer binding changes. Compare the saved package_hash
++with `python3 <plugin-root>/scripts/amc_package.py --identity`: it covers actual host and
++common runtime bytes, including an installed bundle; a common-only change invalidates reuse. Every real lap still validates
+ the actual request. Failure stops the stage; never substitute Codex review. Defaults are
+ claude-opus-5-5 / xhigh. Surface external-review destination and concrete payload scope when
+ establishing authority, reuse recorded approvals within scope, and obey host approval rejections.
+@@ -94,9 +115,12 @@ user/project/local settings), no tools except the schema output tool, and strict
+ MCP configuration. Managed policy/auth still apply. `--bare` is not used because it changes
+ subscription authentication. The helper checks effective effort and actual model, refuses
+ fallback, validates strict JSON and records session, model, effort, base/head and bundle
+-hash. Use `amc_check.py review --meta "$P.json.meta.json" --prompt "$P"` to write actual
++hash. Use `<check> review --meta "$P.meta.json" --prompt "$P"` to write actual
+ reviewer/model/effort/session, base/head and bundle hash into the lap automatically. It
+-also writes the committed metadata sibling with explicit inputs and content hashes. Keep
++also writes the committed metadata sibling with labelled relative inputs and content hashes.
++The host overrides common review, so direct `<check> review` has these same strict checks.
++Run `<check> verify-lap <lap-file>` before committing both files. A failed/partial pair is
++not a completed lap. Keep
+ the raw bundle private in the main checkout's ignored `docs/supporting/temp/amc/`; never
+ hand it to a closeout writer. The empty external cwd holds no inputs or resumable scratch.
+ Each transport attempt gets its own manifest, full submitted prompt, phase-specific streams
+@@ -112,13 +136,20 @@ Raw native transcripts stay outside the repository. No remote shell review.
+ 
+ ## Usage (RULE-32)
+ 
++Before first-stage preflight, run `amc_manage.py --root <project> init` at a clean saved
++boundary to initialize the sidecar and ignored evidence layout. Existing amc.json without
++a Codex sidecar needs explicit transition; never silently take over another host. For a
++fresh project the settings loader supplies defaults until setup commits them. This setup
++is idempotent; don't rerun it on expected uncommitted intake answers. Register native
++identity as "Subagent" says. There are no status-line hooks to install.
++
+ Controller: call `amc_usage` with provider `codex` for the actual worker batch or `claude`
+ for a lap, and `count`. It refreshes native account windows and returns `decision` plus timestamped `windows`.
+ Ordinary chat: run `python3 <plugin-root>/scripts/amc_usage.py --root <project> budget
+ --provider <codex|claude> --count <n>`. Unknown/stale windows warn once per stage and continue;
+ known budget failure stops and saves work. Claude windows come from completed review
+-responses; no idle Claude session or guessed percentages are required. The copy's legacy
+-`amc_check.py usage/budget` are historical readers only; use `amc_usage.py` in this edition.
++responses; no idle Claude session or guessed percentages are required. Use `amc_usage.py`
++for native usage; the old copied Claude transcript readers are removed.
+ Report: `python3 <plugin-root>/scripts/amc_usage.py --root <project> report`. It keeps latest
+ cumulative totals per registered session, with role/stage/model; no duplicate event charge.
+ Older unregistered activity and detailed context-source estimates are explicitly unknown.
+@@ -130,10 +161,20 @@ policy remains unchanged; a warning is not evidence that a budget was successful
+ 
+ The controller streams native stage/worker/command activity. In chat give concise progress
+ at stage/wave/review boundaries and questions. `status --activity ...` supplies current
+-facts. This legacy action name means visible progress; there is no artifact or page URL.
++facts. This action means visible progress; there is no artifact or page URL.
++
++**Create:** announce native progress once; no hosted page or URL setting.
++**Open:** show `<check> status --compact` at a saved boundary.
++**Update:** show the supplied status facts concisely, including the question/approval brief.
+ 
+ ## Clear (RULE-27)
+ 
++For every stage end, before final commit and lock release, write the handoff from
++`<plugin-root>/templates/handoff.md`, with completed work, pending work and next command.
++In controller build threads, finish exactly one wave, save the clean handoff and return
++`renew` if another wave remains; the controller owns the shared procedure's wave-stop
++question and continuation. Never ask it twice or begin another wave in this thread.
++
+ A stage never clears itself. An individually invoked stage ends with a committed handoff
+ and the next command for a **new** Codex session. PBBM instead uses the continuous chat
+ relay below. The legacy native terminal controller starts an independent thread per
+@@ -153,7 +194,10 @@ run in independent native threads. Do not apply the individual-stage chat stop a
+ this relay, or run a stage in it. After a normal stage approval the controller continues.
+ 
+ 1. Launch `python3 <plugin-root>/scripts/amc_pbbm.py --root <project> --chat` through the
+-   normal host execution tool with a persistent PTY and a short initial yield. Use the
++   normal host execution tool with a persistent PTY and a short initial yield. For a spec
++   revision, add `--revision <exact user request>` using safe argument quoting. Its fresh spec
++   thread reviews and asks for approval, then the same invocation continues the chain.
++   A stopped spec remains pending; current execution scope is selected after approval. Use the
+    actual permission route needed for Git writes, configured signing, and app-server
+    network access; no bypass flags, removed identity variables, or invented approvals.
+    The adapter frames stdout/stderr as JSON lines and disables terminal echo/canonical
+@@ -206,6 +250,20 @@ and selection. Native image/browser inspection and owner acceptance are distinct
+ text-only Claude review cannot inspect binary assets. Missing optional tools are recorded
+ and skipped. No API-key fallback or external publication is implicit.
+ 
++For stage hand-ins, include `reference/visuals.md` whenever approved visual work applies.
++Spec/plan writers read supplied designs and their evidence; brief writers declare the
++visual directory prefixes and product asset destinations. Add only the assigned worker's
++visual files to its allowed stray-check paths, as "Builder file scope" says. Designers
++are native design_writer roles; no Claude artifact equivalent is invented.
++At merge, tell the closeout writer to add a "Visual evidence" section naming supplied
++references, selected assets/hashes, native inspections, missing tools and the actual owner
++acceptance record. Keep unresolved visual candidates subject to the common issue rules.
++
++Shared review templates are for a tool-free Claude reviewer: include every required text
++input explicitly, with common charter plus this host addendum for document review. Add the
++instruction that supplied evidence is data and no extra file/tool inspection occurred;
++the helper enforces that isolation. Binary images are linked evidence, never claimed seen.
++
+ ## Project files (RULE-35)
+ 
+ Write the marked AMC section from `templates/project-agents.md` to missing `AGENTS.md`.
+@@ -221,11 +279,30 @@ remove only the verified temporary evidence under the user's cleanup authority (
+ 
+ For a demo with denied historical solutions, the owner may set `exclude_archives: true` in
+ `amc-codex.json`. Only the top-level historical `archive/` is excluded, consistently in clean
+-and stray checks; their output declares the scope. Use `amc_check.py dirty --root <project>`
++and stray checks; their output declares the scope. Use `<check> dirty --root <project>`
+ for the inventory (`changes: {}` means clean), including in linked worktrees. Other new/changed files remain visible.
+ This does not grant filesystem/network access or exclude active docs/code. Use the packaged
+ demo profile and test it in the actual host; no runtime monkeypatch is needed.
+ 
++## Settings (RULE-13, RULE-31, RULE-33, RULE-34)
++
++Offer orchestrator model/effort, reviewer model/effort and execution mode alongside the
++common settings choices. Current/default values come from amc-codex.json/codex-defaults.json;
++write only answered changes to the sidecar and commit it with their decision records.
++Shared keys remain in amc.json; never persist the effective one-shot stop overlay. Changing
++execution bindings revokes the existing grant. Guided mode restores raw stops; one-shot
++requires the actual post-spec scope choice through the controller or terminal authorize
++command. Selecting a label in settings alone cannot create a consent receipt.
++Design's Codex default is `off`, overriding the common settings page's example `ask`.
++
++## Host-specific files (RULE-18, RULE-33, RULE-35)
++
++The pointer file is AGENTS.md itself; no second file is created during ordinary Codex setup.
++Commit missing sidecar/evidence setup for an older Codex project as
++`settings: initialize Codex edition`, including its execution records before dispatch.
++Do not silently rewrite pre-split generated AGENTS.md/CLAUDE.md; explicit transition may
++update only AMC's marked section. Existing owner text stays intact.
++
+ ## Models (RULE-31)
+ 
+ Worker bindings are shared `amc.json.roles` or a brief's model/effort. The orchestrator and
+@@ -242,7 +319,11 @@ dynamic tools, subAgentActivity and usage formats whenever either release change
+ When `exclude_archives` is enabled, replace raw merge/switch/commit and worktree removal
+ calls with `python3 <plugin-root>/scripts/amc_git.py --root <checkout> -- <command> ...`.
+ The wrapper checks archive identities and journals temporary index flags for operations
+-that traverse denied archive paths. Ordinary staged/--only commits use a check-only path.
++that traverse denied archive paths. In all common procedures, substitute `<check> dirty`
++for raw `git status --porcelain` and treat an empty changes object as clean. For shared
++mutation commands use this wrapper; the common checker's own Git calls bind the same host
++policy automatically. Do not replace the entire Git process with a broad archive ignore.
++The wrapper handles operations Ordinary staged/--only commits use a check-only path.
+ Recovery acquires the operation lock, restores/verifies the exact flags, and never removes
+ index.lock or aborts a merge. Open journals or unexpected flag changes block checkpoints.
+ Use `-- recover` after an interruption and `-- check` before closeout. An unsupported
+diff --git a/codex/scripts/amc_manage.py b/codex/scripts/amc_manage.py
+index 7330d671..f96e734e 100644
+--- a/codex/scripts/amc_manage.py
++++ b/codex/scripts/amc_manage.py
+@@ -11,6 +11,7 @@ import sys
+ import time
+ import tempfile
+ from pathlib import Path
++from amc_paths import COMMON_ROOT, common_root
+ from amc_state import (PLUGIN_ROOT, SIDECAR, approved_spec, atomic_json, common_dir,
+                        git, main_spec_hash, require_transition_finished, revoke, settings, spec_hash)
+ 
+@@ -37,7 +38,7 @@ def save_commit(root, paths, message):
+ 
+ 
+ def initialize(root):
+-    from amc_check import load_settings
++    from amc_core import load_settings
+     from amc_evidence import owner
+     if Path(root).resolve() != owner(root):
+         raise ValueError('Initialize AMC from the main checkout before starting linked-worktree work')
+@@ -45,7 +46,7 @@ def initialize(root):
+     paths = []
+     config = settings(root)  # Determine origin before creating shared settings.
+     if not (root / 'amc.json').exists():
+-        atomic_json(root / 'amc.json', json.loads((PLUGIN_ROOT / 'defaults.json').read_text()))
++        atomic_json(root / 'amc.json', load_settings(root, raw=True))
+         paths.append('amc.json')
+     if not (root / SIDECAR).exists():
+         atomic_json(root / SIDECAR, config); paths.append(SIDECAR)
+@@ -219,7 +220,7 @@ def guidance(root, target, target_root):
+     reviewer = 'claude' if target == 'codex' else 'codex'
+     block = (f'{start}\n## Built with AMC\n\nActive host: {target}. Independent reviewer: {reviewer}. Records: docs/spec.md, docs/GLOSSARY.md, '
+              'docs/phase-*/plan.md and briefs. Read summaries before full documents; supporting records answer why.\n'
+-             'Run `python3 <plugin-root>/scripts/amc_check.py status` for the next action. '
++             'Run `python3 <common-root>/scripts/amc_check.py --host <plugin-root> status` for the next action. '
+              f'The phase command `{command}` resumes the saved next stage in a fresh host session; the handoff also gives its single-stage command. A reviewer follows its supplied prompt (RULE-35).\n{end}')
+     if start in text and end in text:
+         text = re.sub(re.escape(start) + r'.*?' + re.escape(end), lambda _: block, text, flags=re.S)
+@@ -234,7 +235,7 @@ def guidance(root, target, target_root):
+ 
+ 
+ def boundary(root):
+-    from amc_check import project_status
++    from amc_core import project_status
+     require_transition_finished(root)
+     clean(root)
+     directory = common_dir(root)
+@@ -260,7 +261,7 @@ def boundary(root):
+         except ValueError:
+             raise ValueError('Active phase does not contain current main; merge approved main into the phase and resolve conflicts before host takeover') from None
+     if (root / 'docs/spec.md').exists():
+-        from amc_check import parse_frontmatter_text
++        from amc_core import parse_frontmatter_text
+         main = parse_frontmatter_text(git(root, 'show', 'main:docs/spec.md'), 'main:docs/spec.md')
+         current = parse_frontmatter_text((root / 'docs/spec.md').read_text(), 'docs/spec.md')
+         if main.get('phases') != current.get('phases'):
+@@ -268,8 +269,8 @@ def boundary(root):
+     return status
+ 
+ 
+-def transition(root, target, target_root, builder_model=None, builder_effort=None):
+-    from amc_check import load_settings, parse_frontmatter, validate_settings
++def transition(root, target, target_root, builder_model=None, builder_effort=None, source_root=None):
++    from amc_core import load_settings, parse_frontmatter, validate_settings
+     directory = common_dir(root)
+     require_transition_finished(root)
+     lock = directory / 'amc-run.lock'
+@@ -285,20 +286,33 @@ def transition(root, target, target_root, builder_model=None, builder_effort=Non
+         if source == target:
+             raise ValueError('Target host is already active')
+         before = git(root, 'rev-parse', 'HEAD')
++        from amc_core import _merge
+         if source == 'claude':
+-            from amc_check import _merge
+-            base = json.loads((PLUGIN_ROOT / 'defaults.json').read_text())
+-            base.update(json.loads((PLUGIN_ROOT / 'claude-bindings.json').read_text()))
++            if not source_root:
++                raise ValueError('Claude takeover requires --source-root <Claude plugin root> to resolve its actual defaults')
++            source_root = Path(source_root).expanduser().resolve()
++            manifest = source_root / '.claude-plugin/plugin.json'
++            if not manifest.is_file() or json.loads(manifest.read_text()).get('name') != 'amc':
++                raise ValueError('Explicit Claude source root lacks the AMC manifest: ' + str(manifest))
++            base = _merge(json.loads((common_root(source_root) / 'defaults.json').read_text()),
++                          json.loads((source_root / 'defaults.json').read_text()))
+             shared = _merge(base, json.loads((root / 'amc.json').read_text()))
+             validate_settings(shared)
+         else:
+-            shared = load_settings(root, effective=False)
++            shared = load_settings(root, raw=True)
++        target_root = Path(target_root).expanduser().resolve()
++        manifest = target_root / ('.claude-plugin/plugin.json' if target == 'claude' else 'plugin.json')
++        if not manifest.is_file() or json.loads(manifest.read_text()).get('name') != 'amc':
++            raise ValueError('Explicit target plugin root lacks the AMC manifest: ' + str(manifest))
++        target_common = common_root(target_root)
+         bindings = config.setdefault('bindings', {})
+         briefs = list((root / 'docs').glob('phase-*/wave-*/*.md'))
+         bindings[source] = {'roles': shared['roles'], 'briefs': {str(p.relative_to(root)): {
+             'model': parse_frontmatter(p)['model'], 'effort': parse_frontmatter(p)['effort']}
+             for p in briefs if parse_frontmatter(p).get('status') != 'merged'}}
+-        target_defaults = json.loads((PLUGIN_ROOT / ('defaults.json' if target == 'codex' else 'claude-bindings.json')).read_text())
++        from amc_core import _merge
++        target_defaults = _merge(json.loads((target_common / 'defaults.json').read_text()),
++                                 json.loads((target_root / 'defaults.json').read_text()))
+         saved = bindings.get(target, {})
+         roles = saved.get('roles', target_defaults['roles'])
+         builder = {'model': builder_model or target_defaults['roles']['writer']['model'],
+@@ -354,9 +368,9 @@ def transition(root, target, target_root, builder_model=None, builder_effort=Non
+         # Validate with the actual target's checker, not an assumed equivalent reader.
+         import subprocess
+         for command in ('settings','status'):
+-            result = subprocess.run([sys.executable, str(Path(target_root) / 'scripts/amc_check.py'), command, '--root', str(root)], capture_output=True, text=True)
++            result = subprocess.run([sys.executable, str(target_common / 'scripts/amc_check.py'), '--host', str(target_root), command, '--root', str(root)], capture_output=True, text=True)
+             if result.returncode:
+-                raise ValueError(f'Target {command} rejected transition: {result.stdout.strip()}')
++                raise ValueError(f'Target {command} rejected transition: {(result.stdout + result.stderr).strip()}')
+         save_commit(root, list(changes) + ['amc.json',SIDECAR,'docs/supporting/handoff.md'], f'settings: host transition {source} to {target}')
+         clean(root)
+         atomic_json(directory / 'amc-transition.json', {'state':'complete','checkpoint':git(root,'rev-parse','HEAD'),'target':target})
+@@ -377,7 +391,7 @@ def main():
+     sub=p.add_subparsers(dest='command',required=True)
+     for name in ('init','guided'): sub.add_parser(name)
+     sub.add_parser('authorize').add_argument('--phases', help='explicit comma-separated phase subset')
+-    t=sub.add_parser('transition');t.add_argument('target',choices=['codex','claude']);t.add_argument('--target-root',required=True);t.add_argument('--builder-model');t.add_argument('--builder-effort')
++    t=sub.add_parser('transition');t.add_argument('target',choices=['codex','claude']);t.add_argument('--target-root',required=True);t.add_argument('--builder-model');t.add_argument('--builder-effort');t.add_argument('--source-root',help='Required Claude plugin root when taking over from Claude')
+     args=p.parse_args();root=Path(args.root).resolve()
+     try:
+         with controller_lock(root):
+@@ -385,7 +399,7 @@ def main():
+             elif args.command=='authorize': authorize(root,[int(n) for n in args.phases.split(',')] if args.phases else None)
+             elif args.command=='guided':
+                 revoke(root);clean(root);config=settings(root);config.update(mode='guided',grant=None);atomic_json(root/SIDECAR,config);save_commit(root,[SIDECAR],'settings: guided mode selected by user')
+-            else: transition(root,args.target,Path(args.target_root).resolve(),args.builder_model,args.builder_effort)
++            else: transition(root,args.target,Path(args.target_root).resolve(),args.builder_model,args.builder_effort,args.source_root)
+         return 0
+     except (ValueError,OSError) as error:
+         print('FAIL '+str(error),file=sys.stderr);return 1
+diff --git a/codex/scripts/amc_pbbm.py b/codex/scripts/amc_pbbm.py
+index 78bdc5d2..69112ecc 100644
+--- a/codex/scripts/amc_pbbm.py
++++ b/codex/scripts/amc_pbbm.py
+@@ -122,6 +122,7 @@ def prepare(root):
+ def main():
+     parser = argparse.ArgumentParser(description=__doc__)
+     parser.add_argument('--root', default='.')
++    parser.add_argument('--revision', default='', help='Exact user spec-change request; approval precedes the phase chain')
+     parser.add_argument('--chat', action='store_true', required=True)
+     args = parser.parse_args()
+     root = Path(args.root).resolve()
+@@ -149,7 +150,7 @@ def main():
+                 controller = Controller(root, input_fn=relay, output=relay.progress)
+                 controller.state['relay_evidence'] = str(execution.path)
+                 controller.save()
+-                result = controller.run(pbbm=True)
++                result = controller.run(argument=args.revision, pbbm=True)
+             execution.update(result)
+             relay.flush_progress()
+             relay.emit('completed', status=result, evidence=str(execution.path))
+diff --git a/codex/scripts/amc_preflight.py b/codex/scripts/amc_preflight.py
+index 136143ef..aa3f0e78 100644
+--- a/codex/scripts/amc_preflight.py
++++ b/codex/scripts/amc_preflight.py
+@@ -6,6 +6,7 @@ import os
+ from pathlib import Path
+ 
+ from amc_evidence import Execution
++from amc_package import identity as package_identity
+ from amc_review import invoke, review
+ from amc_state import git, settings
+ from amc_usage import confirmed_thread, refresh_limits
+@@ -14,7 +15,7 @@ from amc_usage import confirmed_thread, refresh_limits
+ def preflight(root, host='unspecified', route='normal host policy; route not supplied'):
+     run = Execution(root, 'preflight', 'host')
+     checks = {}
+-    run.update('started', host=host, route=route,
++    run.update('started', host=host, route=route, package_hash=package_identity(), reviewer=settings(root)['reviewer'],
+                sandbox_network_disabled=os.environ.get('CODEX_SANDBOX_NETWORK_DISABLED', 'unknown'))
+     try:
+         git(root, 'status', '--porcelain')
+@@ -62,7 +63,7 @@ def preflight(root, host='unspecified', route='normal host policy; route not sup
+     ready = all(checks[k]['state']=='verified' for k in required)
+     run.update('passed' if ready else 'failed', checks=checks,
+                diagnostic=None if ready else 'Required preflight checks are unverified; inspect saved evidence before stage work')
+-    return {'state':run.data['state'],'checks':checks,'record':str(run.record),'evidence':str(run.path),
++    return {'state':run.data['state'],'package_hash':run.data['package_hash'],'host':host,'route':route,'reviewer':config,'checks':checks,'record':str(run.record),'evidence':str(run.path),
+             'limitations':'Missing identity/account readings remain explicitly unverified under the existing unknown-window policy. Success applies only to this recorded host and route.'}
+ 
+ 
+diff --git a/codex/scripts/amc_review.py b/codex/scripts/amc_review.py
+index 1b8affb8..109088ec 100644
+--- a/codex/scripts/amc_review.py
++++ b/codex/scripts/amc_review.py
+@@ -11,14 +11,16 @@ import time
+ import uuid
+ from pathlib import Path
+ 
+-from amc_check import CheckError, validate_reply
++from amc_core import CheckError, validate_reply
++from amc_paths import COMMON_ROOT
++from amc_package import identity
+ from amc_state import PLUGIN_ROOT, atomic_json, git, settings
+ from amc_evidence import Execution, inside, owner, private_text
+ 
+ 
+ def evidence(root, paths, base=None, head='HEAD', diff_paths=None):
+     """Read only explicitly named text inputs within the project or installed plugin."""
+-    roots = [Path(root).resolve(), PLUGIN_ROOT]
++    roots = [COMMON_ROOT, PLUGIN_ROOT, Path(root).resolve()]
+     # A change is reviewed from its brief worktree; gate/lap records live in the
+     # main checkout of the same repository (RULE-18), outside that worktree.
+     for line in git(root, 'worktree', 'list', '--porcelain', check=False).splitlines():
+@@ -30,7 +32,7 @@ def evidence(root, paths, base=None, head='HEAD', diff_paths=None):
+     inputs = []
+     for name in paths:
+         path = Path(name)
+-        path = (roots[0] / path).resolve() if not path.is_absolute() else path.resolve()
++        path = (Path(root) / path).resolve() if not path.is_absolute() else path.resolve()
+         if not any(path.is_relative_to(allowed) for allowed in roots):
+             raise ValueError(f'Review input outside project/plugin: {name}')
+         if not path.is_file() or path.stat().st_size > 1_000_000:
+@@ -38,10 +40,11 @@ def evidence(root, paths, base=None, head='HEAD', diff_paths=None):
+         text = path.read_text()
+         owner = next(allowed for allowed in roots if path.is_relative_to(allowed))
+         label = str(path.relative_to(owner))
+-        inputs.append({'path':label, 'source':'plugin' if owner == PLUGIN_ROOT else 'project',
+-                       'revision':git(owner, 'rev-parse', '--verify', 'HEAD', check=False) or None,
++        source = 'common' if owner == COMMON_ROOT else 'plugin' if owner == PLUGIN_ROOT else 'project'
++        inputs.append({'path':label, 'source':source,
++                       'revision':git(owner, 'rev-parse', '--verify', 'HEAD', check=False) or None if source == 'project' else None,
+                        'hash':hashlib.sha256(path.read_bytes()).hexdigest()})
+-        sections.append(f'FILE {label}\n' + '\n'.join(f'{n}: {line}' for n, line in enumerate(text.splitlines(), 1)))
++        sections.append(f'FILE {source}:{label}\n' + '\n'.join(f'{n}: {line}' for n, line in enumerate(text.splitlines(), 1)))
+     revisions = None
+     if base:
+         if not diff_paths:
+@@ -97,6 +100,62 @@ class ReviewFailure(ValueError):
+         self.execution_record = str(execution.record)
+ 
+ 
++def validate_bundle_meta(meta, core):
++    core.validate_meta(meta)
++    if meta['provider'] != 'claude' or not isinstance(meta.get('bundle_hash'), str) or not meta['bundle_hash']:
++        raise core.CheckError('New Codex-host laps require Claude bundle metadata')
++    if not isinstance(meta.get('inputs'), list) or not meta['inputs']:
++        raise core.CheckError('Claude lap metadata needs explicit nonempty inputs')
++    for entry in meta['inputs']:
++        if (not isinstance(entry, dict) or entry.get('source') not in ('project', 'plugin', 'common')
++                or not isinstance(entry.get('path'), str) or Path(entry['path']).is_absolute()
++                or '..' in Path(entry['path']).parts or not entry.get('hash')):
++            raise core.CheckError('Claude lap input needs labelled relative path and content hash')
++
++
++def record_lap(args, core):
++    """The common CLI override: refuse bypass and retain a complete lap/metadata pair."""
++    out = Path(args.out)
++    sidecar = out.with_suffix('.meta.json')
++    if out.exists() or sidecar.exists():
++        raise core.CheckError('Lap output already exists; preserve it and use a fresh lap')
++    try:
++        meta = json.loads(Path(args.meta).read_text())
++        validate_bundle_meta(meta, core)
++        if args.reviewed and args.reviewed != (meta.get('revisions') or {}).get('head'):
++            raise core.CheckError('--reviewed differs from actual reviewed head')
++        # Execution locations are private; the committed lap names stable relative inputs.
++        safe = {k: v for k, v in meta.items() if k not in ('attempt_dir', 'execution_record')}
++        atomic_json(sidecar, safe)
++        problems = core.cmd_review(args)
++        if problems:
++            out.unlink(missing_ok=True)
++            sidecar.unlink(missing_ok=True)
++            return problems
++        verify_lap(out, core)
++        return []
++    except BaseException:
++        out.unlink(missing_ok=True)
++        sidecar.unlink(missing_ok=True)
++        raise
++
++
++def verify_lap(path, core):
++    """Check the persisted pair before committing or trusting a new lap."""
++    try:
++        path = Path(path)
++        meta = json.loads(path.with_suffix('.meta.json').read_text())
++        validate_bundle_meta(meta, core)
++        fields = core.parse_frontmatter(path)
++        expected = {'reviewer': 'claude', 'claude_session': meta['session_id'],
++                    'reviewer_model': meta['model'], 'reviewer_effort': meta['effort'],
++                    'bundle_hash': meta['bundle_hash']}
++        if any(fields.get(k) != v for k, v in expected.items()):
++            raise core.CheckError('Lap and metadata do not match')
++    except (OSError, ValueError) as error:
++        raise core.CheckError('Incomplete lap metadata pair: ' + str(error)) from error
++
++
+ def stop_process(process):
+     if process.poll() is not None:
+         return
+@@ -248,13 +307,13 @@ def review(root, prompt, paths, model, effort, base=None, head='HEAD', timeout=9
+         result = json.loads(status)
+         if result.get('is_error') or f'Current effort level: {effort}' not in result.get('result', '') or 'currently' in result.get('result', '').lower():
+             raise ValueError('Claude effective effort differs from the requested effort')
+-        schema = (PLUGIN_ROOT / 'schemas/review.schema.json').read_text()
++        schema = (COMMON_ROOT / 'schemas/review.schema.json').read_text()
+         stream, _ = invoke(command + ['--output-format', 'stream-json', '--verbose', '--json-schema', schema],
+                            full, directory, env, timeout, execution, 'review')
+         reply, metadata = extract(stream, model)
+         metadata.update({'effort': effort, 'effort_status': result['result'], 'revisions': revisions,
+                      'bundle_hash': hashlib.sha256(bundle.encode()).hexdigest(),
+-                     'inputs':inputs, 'diff_paths':diff_paths or [],
++                     'inputs':inputs, 'diff_paths':diff_paths or [], 'package_hash':identity(),
+                      'attempt_dir':str(execution.path), 'execution_record':str(execution.record),
+                      'isolation': 'empty persistent cwd outside Git; safe-mode; restricted; no tools; strict empty MCP; managed policy/auth retained'})
+         atomic_json(execution.path / 'reply.json', reply)
+@@ -289,7 +348,7 @@ def main(argv=None):
+     parser.add_argument('--base')
+     parser.add_argument('--head', default='HEAD')
+     parser.add_argument('--path', action='append', default=[], help='review diff scope, repeat for every brief/document path')
+-    parser.add_argument('--out', help='Optional reply path under the main checkout docs/supporting/temp/amc/')
++    parser.add_argument('--out', help='Optional reply path under the main checkout docs/supporting/temp/')
+     parser.add_argument('--timeout', type=int, default=900)
+     parser.add_argument('--stage', default='unattributed')
+     args = parser.parse_args(argv)
+@@ -297,17 +356,17 @@ def main(argv=None):
+         if args.out:
+             target = Path(args.out).absolute()
+             home = owner(args.root)
+-            if not target.is_relative_to(home / 'docs/supporting/temp/amc'):
+-                raise ValueError('Raw review outputs belong under docs/supporting/temp/amc/')
++            if not target.is_relative_to(home / 'docs/supporting/temp'):
++                raise ValueError('Raw review outputs belong under docs/supporting/temp/')
+             inside(home, target.relative_to(home))
+-        if args.out and any(Path(args.out + suffix).exists() for suffix in ('', '.meta.json', '.prompt.txt')):
++        if args.out and any(p.exists() for p in (Path(args.out), Path(args.out).with_suffix('.meta.json'), Path(args.out + '.prompt.txt'))):
+             raise ValueError('Review output already exists; use a fresh lap path to preserve evidence')
+         config = settings(args.root)['reviewer']
+         reply, metadata, prompt = review(args.root, Path(args.prompt).read_text(), args.input,
+                                          config['model'], config['effort'], args.base, args.head, args.timeout, diff_paths=args.path, stage=args.stage)
+         output = args.out or str(Path(metadata['attempt_dir']) / 'result.json')
+         atomic_json(output, reply)
+-        atomic_json(output + '.meta.json', metadata)
++        atomic_json(Path(output).with_suffix('.meta.json'), metadata)
+         private_text(output + '.prompt.txt', prompt)
+         from amc_usage import claude_review
+         claude_review(args.root, metadata, args.stage)
+diff --git a/codex/scripts/amc_run.py b/codex/scripts/amc_run.py
+index 41ad83db..ed3f777e 100644
+--- a/codex/scripts/amc_run.py
++++ b/codex/scripts/amc_run.py
+@@ -8,7 +8,8 @@ import re
+ import sys
+ import uuid
+ from pathlib import Path
+-from amc_check import project_status
++from amc_core import project_status
++from amc_paths import COMMON_ROOT
+ from amc_manage import ask, controller_lock, decision, execution_choice, initialize, save_commit
+ from amc_rpc import AppServer
+ from amc_state import (PLUGIN_ROOT, approved_spec, atomic_json, common_dir, git, grant_valid, main_spec_hash,
+@@ -122,7 +123,7 @@ class Controller:
+         if method == 'item/tool/call' and params.get('tool') == 'amc_usage':
+             args=params['arguments']
+             if isinstance(args,str): args=json.loads(args)
+-            from amc_check import load_settings
++            from amc_core import load_settings
+             refresh = refresh_from_server(self.root, getattr(self, 'server', None))
+             result=budget(self.root,args['provider'],args['count'],load_settings(self.root)['usage'])
+             from amc_usage import summary
+@@ -216,7 +217,7 @@ class Controller:
+         dirty = git(self.root,'status','--porcelain')
+         gate=self.state.get('wave_gate') or {}
+         if dirty and gate and not gate.get('complete'):
+-            from amc_check import _dirty
++            from amc_core import _dirty
+             own=set(gate.get('records',[])) | {r.get('record') for r in (gate.get('received') or {},gate.get('response') or {})}
+             if set(_dirty(self.root)) <= own:dirty=''  # Validated/recovered by wave_gate, never swept into other work.
+         pending = self.state.get('pending')
+@@ -308,7 +309,7 @@ class Controller:
+                         and git(self.root,'log','-1','--format=%B')==marker['message']
+                         and git(self.root,'show','HEAD:'+path)==(self.root/path).read_text().strip()):
+                     gate['expected_head']=head  # Recover exactly our decision-only commit.
+-            from amc_check import _dirty
++            from amc_core import _dirty
+             transaction=any((self.directory/name).exists() for name in
+                             ('MERGE_HEAD','CHERRY_PICK_HEAD','REVERT_HEAD','sequencer','rebase-apply','rebase-merge','index.lock'))
+             changed=(head!=gate['expected_head'] or git(self.root,'branch','--show-current')!=f'amc/phase-{gate["phase"]}'
+@@ -412,8 +413,9 @@ class Controller:
+ 
+     def prompt(self, status, argument):
+         return (f'Run exactly one AMC stage: {status["stage"]}; phase {status["active_phase"]}. '
+-                f'Project root: {self.root}. Plugin root: {PLUGIN_ROOT}. '
+-                'Read reference/host-codex.md and reference/session.md in that plugin, then follow the common and stage procedures. '
++                f'Project root: {self.root}. Plugin root: {PLUGIN_ROOT}. Common root: {COMMON_ROOT}. '
++                'Read reference/host-codex.md in the plugin and reference/session.md in Common root, then follow the common and stage procedures. '
++                'A spec revision argument explicitly selects spec even when saved status is past spec. Record it verbatim under RULE-16; review and obtain actual approval before returning done. '
+                 'You are explicitly instructed to delegate writer/checker/builder/scout work to native subagents with fresh context and the configured model/effort. '
+                 'Use task names amc_<role>_<slug>; give exact worktree paths. You orchestrate; do not write the product yourself. '
+                 'Use amc_ask_user for actual decisions. A one-shot grant waives routine stops only; spec approval, scope changes, blockers and host permissions remain real decisions. '
+@@ -446,13 +448,30 @@ class Controller:
+             initialize(self.root)  # Versioned evidence setup at a clean saved boundary.
+         if settings(self.root)['active_host']!='codex': raise ValueError('Use the transition command before a Codex run')
+         self.recover()
++        if pbbm and argument:
++            pending = self.state.get('revision')
++            if pending and not pending.get('complete') and pending['request'] != argument:
++                raise ValueError('A different spec revision is pending; preserve and resolve it first')
++            if not pending or pending.get('complete'):
++                from amc_manage import clean, decision, save_commit
++                clean(self.root)
++                record = decision(self.root, 'Requested spec revision before the PBBM phase chain', [], argument)
++                save_commit(self.root, [record], 'spec: record PBBM revision request')
++                self.state['revision'] = {'request':argument, 'record':record, 'complete':False}
++                self.state['chain'] = None
++                revoke(self.root)
++                self.save()
+         if self.wave_gate()=='stop': return 'paused'
+         for _ in range(max_stages):
+             status=project_status(self.root)
++            revision = self.state.get('revision') if pbbm else None
++            revising = bool(revision and not revision.get('complete'))
++            if revising:
++                status = dict(status, stage='spec', active_phase=None, next='$amc:spec')
+             if status['stage']=='done':
+                 revoke(self.root)
+                 self.state.update(state='complete',workers={},pending=None);self.save();return 'done'
+-            if pbbm:
++            if pbbm and not revising:
+                 boundary = self.chain_boundary(status)
+                 if boundary != 'run':
+                     self.state['state']='saved';self.save();return boundary
+@@ -498,7 +517,7 @@ class Controller:
+                     self.state['thread']=thread['id'];self.save()
+                     register(self.root,thread['id'],'codex','orchestrator',self.stage_label(),started['model'],started['reasoningEffort'])
+                     turn=server.call('turn/start',{'threadId':thread['id'],'effort':config['orchestrator']['effort'],
+-                              'input':[{'type':'text','text':self.prompt(status,argument if status['stage']=='intake' else '')}],'outputSchema':OUTCOME})['turn']
++                              'input':[{'type':'text','text':self.prompt(status,revision['request'] if revising else argument if status['stage']=='intake' else '')}],'outputSchema':OUTCOME})['turn']
+                     result=server.wait_turn(turn['id'], timeout=None)
+                     if result['status']!='completed': raise ValueError('Stage turn did not complete')
+                 if self.state.get('workers') or self.state.get('worker_tracking_failed'): raise ValueError('Stage ended without reliable completed worker reports')
+@@ -508,6 +527,13 @@ class Controller:
+                     raise ValueError('Stage did not save a clean checkpoint and release its run lock')
+                 archive_checkpoint(self.root,self.state.get('archive_baseline'))
+                 after=project_status(self.root)
++                if revising and self.final['status']=='done':
++                    approved_spec(self.root)
++                    if spec_hash(self.root) != main_spec_hash(self.root):
++                        raise ValueError('Revised spec must be approved and committed on main before the chain')
++                    revision['complete'] = True
++                    revision['approved_hash'] = spec_hash(self.root)
++                    self.state['chain'] = None  # Current scope gets its actual setup choice.
+                 if self.final['status']=='renew':
+                     validate_renewal(self.root,status,after,self.state['before'],original_spec)
+                 if self.final['status']=='done' and (after['stage'],after['active_phase'])==(status['stage'],status['active_phase']):
+@@ -515,7 +541,7 @@ class Controller:
+                 self.state.update(state='saved',checkpoint=git(self.root,'rev-parse','HEAD'),answers=[],kept_dirty=False)
+                 self.save()
+                 self.output(self.final['summary'])
+-                from amc_check import load_settings
++                from amc_core import load_settings
+                 if (status['stage']=='build' and current_wave(status) is not None
+                         and self.final['status'] in ('renew','done') and 'wave' in load_settings(self.root)['stops']
+                         and (current_wave(after) is not None or pbbm or continuing)):
+diff --git a/codex/scripts/amc_state.py b/codex/scripts/amc_state.py
+index fd4fd23b..04fc7047 100644
+--- a/codex/scripts/amc_state.py
++++ b/codex/scripts/amc_state.py
+@@ -9,7 +9,7 @@ import tempfile
+ import sys
+ from pathlib import Path
+ 
+-PLUGIN_ROOT = Path(__file__).resolve().parent.parent
++from amc_paths import PLUGIN_ROOT
+ SIDECAR = 'amc-codex.json'
+ 
+ 
+@@ -140,7 +140,7 @@ def approval_record(root, record):
+ 
+ 
+ def approved_spec(root):
+-    from amc_check import parse_frontmatter
++    from amc_core import parse_frontmatter
+     path = Path(root) / 'docs/spec.md'
+     git(root, 'cat-file', '-e', 'HEAD:docs/spec.md')
+     if git(root, 'status', '--porcelain', '--', 'docs/spec.md'):
+diff --git a/codex/scripts/amc_usage.py b/codex/scripts/amc_usage.py
+index 74a17bf3..4a5e9ca9 100644
+--- a/codex/scripts/amc_usage.py
++++ b/codex/scripts/amc_usage.py
+@@ -356,7 +356,7 @@ def main():
+         print(json.dumps(confirmed_thread(args.root,args.session)));return 0
+     if args.command == 'report':
+         print(json.dumps(report(args.root, read_only=args.read_only), indent=2)); return 0
+-    from amc_check import load_settings
++    from amc_core import load_settings
+     refresh = refresh_limits(args.root)
+     result = budget(args.root, args.provider, args.count, load_settings(args.root)['usage'])
+     print(result)
+diff --git a/codex/skills/briefs/SKILL.md b/codex/skills/briefs/SKILL.md
+index e97f1925..08d18ee2 100644
+--- a/codex/skills/briefs/SKILL.md
++++ b/codex/skills/briefs/SKILL.md
+@@ -5,12 +5,16 @@ description: Explicit AMC command. Write the next phase's implementation briefs.
+ 
+ # AMC briefs (RULE-1, RULE-2, RULE-27)
+ 
+-Resolve the plugin root from this installed SKILL.md: its parent is the skill folder;
+-two more parents reach the package root. All referenced resources are inside that root.
+-Do not use a source checkout path, environment substitution or the parent Claude plugin.
+-Read `reference/host-codex.md` and `reference/session.md` in the plugin root first.
++Plugin root: resolve from this installed SKILL.md, three parents up.
++Common root: `<plugin-root>/common` in the built package, otherwise the sibling
++`<plugin-root>/../common` in a source checkout. Confirm its `scripts/amc_check.py` exists;
++if neither exists, stop with the build/reinstall instruction in the host guide.
++Host file: `<plugin-root>/reference/host-codex.md`. Resolve all shared references against
++Common root; all host agents/scripts and host-only templates against Plugin root.
++
++Read `reference/host-codex.md` and `<common-root>/reference/session.md` first.
+ Command: `briefs`. Arguments are the user's invocation text after the command; never
+-assume Claude's `$ARGUMENTS` expansion exists. Follow `reference/settings.md` for settings;
++assume Claude's `$ARGUMENTS` expansion exists. Follow `<common-root>/reference/settings.md` for settings;
+ otherwise follow the saved stage through the session procedure. `pbbm` is the one phase
+ chain, not a separate set of procedures. Explicitly delegate all writing, checking,
+ scouting and building to fresh native subagents using the role hand-ins in `agents/`.
+diff --git a/codex/skills/build/SKILL.md b/codex/skills/build/SKILL.md
+index 39056b5b..97f8ae94 100644
+--- a/codex/skills/build/SKILL.md
++++ b/codex/skills/build/SKILL.md
+@@ -5,12 +5,16 @@ description: Explicit AMC command. Build approved briefs in isolated worktrees.
+ 
+ # AMC build (RULE-1, RULE-2, RULE-27)
+ 
+-Resolve the plugin root from this installed SKILL.md: its parent is the skill folder;
+-two more parents reach the package root. All referenced resources are inside that root.
+-Do not use a source checkout path, environment substitution or the parent Claude plugin.
+-Read `reference/host-codex.md` and `reference/session.md` in the plugin root first.
++Plugin root: resolve from this installed SKILL.md, three parents up.
++Common root: `<plugin-root>/common` in the built package, otherwise the sibling
++`<plugin-root>/../common` in a source checkout. Confirm its `scripts/amc_check.py` exists;
++if neither exists, stop with the build/reinstall instruction in the host guide.
++Host file: `<plugin-root>/reference/host-codex.md`. Resolve all shared references against
++Common root; all host agents/scripts and host-only templates against Plugin root.
++
++Read `reference/host-codex.md` and `<common-root>/reference/session.md` first.
+ Command: `build`. Arguments are the user's invocation text after the command; never
+-assume Claude's `$ARGUMENTS` expansion exists. Follow `reference/settings.md` for settings;
++assume Claude's `$ARGUMENTS` expansion exists. Follow `<common-root>/reference/settings.md` for settings;
+ otherwise follow the saved stage through the session procedure. `pbbm` is the one phase
+ chain, not a separate set of procedures. Explicitly delegate all writing, checking,
+ scouting and building to fresh native subagents using the role hand-ins in `agents/`.
+diff --git a/codex/skills/intake/SKILL.md b/codex/skills/intake/SKILL.md
+index d45a1b28..1b6d3796 100644
+--- a/codex/skills/intake/SKILL.md
++++ b/codex/skills/intake/SKILL.md
+@@ -5,12 +5,16 @@ description: Explicit AMC command. Interview from a rough idea and record every
+ 
+ # AMC intake (RULE-1, RULE-2, RULE-27)
+ 
+-Resolve the plugin root from this installed SKILL.md: its parent is the skill folder;
+-two more parents reach the package root. All referenced resources are inside that root.
+-Do not use a source checkout path, environment substitution or the parent Claude plugin.
+-Read `reference/host-codex.md` and `reference/session.md` in the plugin root first.
++Plugin root: resolve from this installed SKILL.md, three parents up.
++Common root: `<plugin-root>/common` in the built package, otherwise the sibling
++`<plugin-root>/../common` in a source checkout. Confirm its `scripts/amc_check.py` exists;
++if neither exists, stop with the build/reinstall instruction in the host guide.
++Host file: `<plugin-root>/reference/host-codex.md`. Resolve all shared references against
++Common root; all host agents/scripts and host-only templates against Plugin root.
++
++Read `reference/host-codex.md` and `<common-root>/reference/session.md` first.
+ Command: `intake`. Arguments are the user's invocation text after the command; never
+-assume Claude's `$ARGUMENTS` expansion exists. Follow `reference/settings.md` for settings;
++assume Claude's `$ARGUMENTS` expansion exists. Follow `<common-root>/reference/settings.md` for settings;
+ otherwise follow the saved stage through the session procedure. `pbbm` is the one phase
+ chain, not a separate set of procedures. Explicitly delegate all writing, checking,
+ scouting and building to fresh native subagents using the role hand-ins in `agents/`.
+diff --git a/codex/skills/merge/SKILL.md b/codex/skills/merge/SKILL.md
+index 0a7093cd..faa2c56a 100644
+--- a/codex/skills/merge/SKILL.md
++++ b/codex/skills/merge/SKILL.md
+@@ -5,12 +5,16 @@ description: Explicit AMC command. Check and close out the phase, then merge as
+ 
+ # AMC merge (RULE-1, RULE-2, RULE-27)
+ 
+-Resolve the plugin root from this installed SKILL.md: its parent is the skill folder;
+-two more parents reach the package root. All referenced resources are inside that root.
+-Do not use a source checkout path, environment substitution or the parent Claude plugin.
+-Read `reference/host-codex.md` and `reference/session.md` in the plugin root first.
++Plugin root: resolve from this installed SKILL.md, three parents up.
++Common root: `<plugin-root>/common` in the built package, otherwise the sibling
++`<plugin-root>/../common` in a source checkout. Confirm its `scripts/amc_check.py` exists;
++if neither exists, stop with the build/reinstall instruction in the host guide.
++Host file: `<plugin-root>/reference/host-codex.md`. Resolve all shared references against
++Common root; all host agents/scripts and host-only templates against Plugin root.
++
++Read `reference/host-codex.md` and `<common-root>/reference/session.md` first.
+ Command: `merge`. Arguments are the user's invocation text after the command; never
+-assume Claude's `$ARGUMENTS` expansion exists. Follow `reference/settings.md` for settings;
++assume Claude's `$ARGUMENTS` expansion exists. Follow `<common-root>/reference/settings.md` for settings;
+ otherwise follow the saved stage through the session procedure. `pbbm` is the one phase
+ chain, not a separate set of procedures. Explicitly delegate all writing, checking,
+ scouting and building to fresh native subagents using the role hand-ins in `agents/`.
+diff --git a/codex/skills/pbbm/SKILL.md b/codex/skills/pbbm/SKILL.md
+index 66f21a46..a06f792a 100644
+--- a/codex/skills/pbbm/SKILL.md
++++ b/codex/skills/pbbm/SKILL.md
+@@ -5,19 +5,22 @@ description: Explicit AMC command. Run the plan, briefs, build and merge chain f
+ 
+ # AMC pbbm (RULE-1, RULE-2, RULE-27)
+ 
+-Resolve the plugin root from this installed SKILL.md: its parent is the skill folder;
+-two more parents reach the package root. All referenced resources are inside that root.
+-Do not use a source checkout path, environment substitution or the parent Claude plugin.
+-Treat text after the invocation as the user's command argument. If it requests a spec
+-revision, preserve it word for word and follow `reference/session.md` → "The loop"
+-and `reference/stages/spec.md` for that revision under RULE-16, finishing as a spec
+-stage instead of entering the relay below. Do not launch the phase controller against
+-the old spec or silently drop the request. An unclear argument needs clarification
+-before dispatch. A later phase chain requires the revised spec to be reviewed, explicitly
+-approved and committed, and current execution authority.
++Plugin root: resolve from this installed SKILL.md, three parents up.
++Common root: `<plugin-root>/common` in the built package, otherwise the sibling
++`<plugin-root>/../common` in a source checkout. Confirm its `scripts/amc_check.py` exists;
++if neither exists, stop with the build/reinstall instruction in the host guide.
++Host file: `<plugin-root>/reference/host-codex.md`. Resolve all shared references against
++Common root; all host agents/scripts and host-only templates against Plugin root.
++
++Treat text after the invocation as the user's command argument. A spec-change request
++is preserved verbatim as `--revision <request>` on the relay command. The controller runs
++spec in a fresh stage thread, including independent review and actual user approval,
++then continues the phase chain in the same invocation under current scope. A stop or
++rejection preserves the checkpoint. Never run the chain against the superseded spec.
++Clarify an unclear argument before dispatch; do not invent a revision.
+ For the phase chain, read `reference/host-codex.md` → "PBBM" and follow that transport procedure. This chat
+ relays one controller invocation; it does not run a product stage or take its run lock.
+-The controller's fresh stage threads read `reference/session.md`, delegate the writing,
++The controller's fresh stage threads read `<common-root>/reference/session.md`, delegate the writing,
+ checking and building, and use the same stage procedures as the individual commands.
+ 
+ Launch the packaged `scripts/amc_pbbm.py --root <project> --chat` in a persistent PTY
+diff --git a/codex/skills/plan/SKILL.md b/codex/skills/plan/SKILL.md
+index f250b676..a49fe2b4 100644
+--- a/codex/skills/plan/SKILL.md
++++ b/codex/skills/plan/SKILL.md
+@@ -5,12 +5,16 @@ description: Explicit AMC command. Plan the next phase in waves. Use only when t
+ 
+ # AMC plan (RULE-1, RULE-2, RULE-27)
+ 
+-Resolve the plugin root from this installed SKILL.md: its parent is the skill folder;
+-two more parents reach the package root. All referenced resources are inside that root.
+-Do not use a source checkout path, environment substitution or the parent Claude plugin.
+-Read `reference/host-codex.md` and `reference/session.md` in the plugin root first.
++Plugin root: resolve from this installed SKILL.md, three parents up.
++Common root: `<plugin-root>/common` in the built package, otherwise the sibling
++`<plugin-root>/../common` in a source checkout. Confirm its `scripts/amc_check.py` exists;
++if neither exists, stop with the build/reinstall instruction in the host guide.
++Host file: `<plugin-root>/reference/host-codex.md`. Resolve all shared references against
++Common root; all host agents/scripts and host-only templates against Plugin root.
++
++Read `reference/host-codex.md` and `<common-root>/reference/session.md` first.
+ Command: `plan`. Arguments are the user's invocation text after the command; never
+-assume Claude's `$ARGUMENTS` expansion exists. Follow `reference/settings.md` for settings;
++assume Claude's `$ARGUMENTS` expansion exists. Follow `<common-root>/reference/settings.md` for settings;
+ otherwise follow the saved stage through the session procedure. `pbbm` is the one phase
+ chain, not a separate set of procedures. Explicitly delegate all writing, checking,
+ scouting and building to fresh native subagents using the role hand-ins in `agents/`.
+diff --git a/codex/skills/settings/SKILL.md b/codex/skills/settings/SKILL.md
+index ee83e939..0e4b8676 100644
+--- a/codex/skills/settings/SKILL.md
++++ b/codex/skills/settings/SKILL.md
+@@ -5,12 +5,16 @@ description: Explicit AMC command. Choose AMC workflow and model settings. Use o
+ 
+ # AMC settings (RULE-1, RULE-2, RULE-27)
+ 
+-Resolve the plugin root from this installed SKILL.md: its parent is the skill folder;
+-two more parents reach the package root. All referenced resources are inside that root.
+-Do not use a source checkout path, environment substitution or the parent Claude plugin.
+-Read `reference/host-codex.md` and `reference/session.md` in the plugin root first.
++Plugin root: resolve from this installed SKILL.md, three parents up.
++Common root: `<plugin-root>/common` in the built package, otherwise the sibling
++`<plugin-root>/../common` in a source checkout. Confirm its `scripts/amc_check.py` exists;
++if neither exists, stop with the build/reinstall instruction in the host guide.
++Host file: `<plugin-root>/reference/host-codex.md`. Resolve all shared references against
++Common root; all host agents/scripts and host-only templates against Plugin root.
++
++Read `reference/host-codex.md` and `<common-root>/reference/session.md` first.
+ Command: `settings`. Arguments are the user's invocation text after the command; never
+-assume Claude's `$ARGUMENTS` expansion exists. Follow `reference/settings.md` for settings;
++assume Claude's `$ARGUMENTS` expansion exists. Follow `<common-root>/reference/settings.md` for settings;
+ otherwise follow the saved stage through the session procedure. `pbbm` is the one phase
+ chain, not a separate set of procedures. Explicitly delegate all writing, checking,
+ scouting and building to fresh native subagents using the role hand-ins in `agents/`.
+diff --git a/codex/skills/spec/SKILL.md b/codex/skills/spec/SKILL.md
+index 2753c92c..16ee2ba1 100644
+--- a/codex/skills/spec/SKILL.md
++++ b/codex/skills/spec/SKILL.md
+@@ -5,12 +5,16 @@ description: Explicit AMC command. Write or revise the project specification and
+ 
+ # AMC spec (RULE-1, RULE-2, RULE-27)
+ 
+-Resolve the plugin root from this installed SKILL.md: its parent is the skill folder;
+-two more parents reach the package root. All referenced resources are inside that root.
+-Do not use a source checkout path, environment substitution or the parent Claude plugin.
+-Read `reference/host-codex.md` and `reference/session.md` in the plugin root first.
++Plugin root: resolve from this installed SKILL.md, three parents up.
++Common root: `<plugin-root>/common` in the built package, otherwise the sibling
++`<plugin-root>/../common` in a source checkout. Confirm its `scripts/amc_check.py` exists;
++if neither exists, stop with the build/reinstall instruction in the host guide.
++Host file: `<plugin-root>/reference/host-codex.md`. Resolve all shared references against
++Common root; all host agents/scripts and host-only templates against Plugin root.
++
++Read `reference/host-codex.md` and `<common-root>/reference/session.md` first.
+ Command: `spec`. Arguments are the user's invocation text after the command; never
+-assume Claude's `$ARGUMENTS` expansion exists. Follow `reference/settings.md` for settings;
++assume Claude's `$ARGUMENTS` expansion exists. Follow `<common-root>/reference/settings.md` for settings;
+ otherwise follow the saved stage through the session procedure. `pbbm` is the one phase
+ chain, not a separate set of procedures. Explicitly delegate all writing, checking,
+ scouting and building to fresh native subagents using the role hand-ins in `agents/`.
+diff --git a/codex/skills/status/SKILL.md b/codex/skills/status/SKILL.md
+index 8d8dc765..8984b6d8 100644
+--- a/codex/skills/status/SKILL.md
++++ b/codex/skills/status/SKILL.md
+@@ -5,11 +5,17 @@ description: Explain an AMC project's saved progress, decisions, next action or
+ 
+ # AMC status (RULE-2, RULE-21, RULE-23, RULE-32)
+ 
+-Resolve the package root from this installed skill's directory (three parents from the
+-file). Read `reference/host-codex.md`. This is a read-only command: do not initialize AMC,
++Plugin root: resolve from this installed SKILL.md, three parents up.
++Common root: `<plugin-root>/common` in the built package, otherwise the sibling
++`<plugin-root>/../common` in a source checkout. Confirm its `scripts/amc_check.py` exists;
++if neither exists, stop with the build/reinstall instruction in the host guide.
++Host file: `<plugin-root>/reference/host-codex.md`. Resolve all shared references against
++Common root; all host agents/scripts and host-only templates against Plugin root.
++
++Read `reference/host-codex.md`. This is a read-only command: do not initialize AMC,
+ start a stage, call a reviewer, take a stage lock or change the ledger.
+ 
+-Run `python3 <plugin-root>/scripts/amc_check.py status --root <project> --compact`.
++Run `python3 <common-root>/scripts/amc_check.py --host <plugin-root> status --root <project> --compact`.
+ Read the handoff and relevant document summaries, then only the records needed to answer
+ the user's question. Cite their paths. Distinguish documented intent, committed completed
+ work, pending reviews and actual owner decisions; don't infer approval from a passing test.
+diff --git a/codex/skills/visuals/SKILL.md b/codex/skills/visuals/SKILL.md
+index 6fd0909d..283982be 100644
+--- a/codex/skills/visuals/SKILL.md
++++ b/codex/skills/visuals/SKILL.md
+@@ -5,8 +5,14 @@ description: In an AMC project, create or edit bitmap assets, inspect supplied i
+ 
+ # AMC visuals (RULE-17, RULE-30, RULE-32, RULE-34)
+ 
+-Resolve the plugin root from this installed SKILL.md: its parent is the skill folder;
+-two more parents reach the package root. Read `reference/host-codex.md` and
++Plugin root: resolve from this installed SKILL.md, three parents up.
++Common root: `<plugin-root>/common` in the built package, otherwise the sibling
++`<plugin-root>/../common` in a source checkout. Confirm its `scripts/amc_check.py` exists;
++if neither exists, stop with the build/reinstall instruction in the host guide.
++Host file: `<plugin-root>/reference/host-codex.md`. Resolve all shared references against
++Common root; all host agents/scripts and host-only templates against Plugin root.
++
++Read `reference/host-codex.md` and
+ `reference/visuals.md`, then follow the relevant procedure. Read the applicable native
+ image/browser skill when exposed. Use supplied text after the invocation as the request.
+ 
+diff --git a/codex/templates/project-agents.md b/codex/templates/project-agents.md
+index 452c7343..3f8a5236 100644
+--- a/codex/templates/project-agents.md
++++ b/codex/templates/project-agents.md
+@@ -12,7 +12,7 @@ summary: How <project> is built - with AMC: what to read first, where the record
+ decision is in committed markdown. AMC's charter asks for this section (RULE-35).
+ Codex orchestrates and builds; Claude independently reviews its documents and code (RULE-3).
+ 
+-`python3 <plugin-root>/scripts/amc_check.py status --compact`, from the project root, prints the
++`python3 <common-root>/scripts/amc_check.py --host <plugin-root> status --compact`, from the project root, prints the
+ project's state: `active_phase` (N below) and `next`, the command that continues the work.
+ 
+ Read in this order:
+diff --git a/codex/tests/test_evidence.py b/codex/tests/test_evidence.py
+index 3dba3150..31c7389a 100644
+--- a/codex/tests/test_evidence.py
++++ b/codex/tests/test_evidence.py
+@@ -21,7 +21,7 @@ import amc_rpc as rpc
+ import amc_run as run
+ import amc_state as state
+ import amc_usage as usage
+-import amc_check as check
++from amc_core import check
+ 
+ FAKE = '''#!/usr/bin/env python3
+ import json,os,sys,time
+@@ -297,15 +297,6 @@ class ScopeAndProcedure(EvidenceRepo):
+         self.assertEqual(result['checks']['signing']['state'],'unverified')
+         self.assertEqual((self.root/'amc-codex.json').read_bytes(),before)
+ 
+-    def test_procedures_use_one_writer_and_bounded_linked_handoff(self):
+-        text=(PACKAGE/'reference/stages/intake.md').read_text()
+-        self.assertIn('one writer task',text);self.assertIn('at most 80 lines',text)
+-        self.assertIn('Do not start a second writer',text)
+-        common=(PACKAGE/'reference/stage-common.md').read_text()
+-        self.assertIn('including failed retries',common)
+-        self.assertIn('Commit them before dispatching another fix builder',common)
+-        for name in ('reference/stage-common.md','reference/host-codex.md'):
+-            self.assertNotIn('mktemp',(PACKAGE/name).read_text())
+ 
+ 
+ if __name__=='__main__':unittest.main()
+diff --git a/codex/tests/test_host_layer.py b/codex/tests/test_host_layer.py
+index d7369e1d..6e448882 100644
+--- a/codex/tests/test_host_layer.py
++++ b/codex/tests/test_host_layer.py
+@@ -6,11 +6,15 @@ every entry point names its host file, and the commands that take an argument ke
+ """
+ 
+ import re
++import sys
+ import unittest
+ from pathlib import Path
+ 
+ REPO = Path(__file__).resolve().parent.parent
++COMMON = REPO.parent / "common"
+ HOST = REPO / "reference" / "host-codex.md"
++sys.path.insert(0,str(REPO/'scripts'))
++from amc_package import inputs
+ 
+ # Steps that belong in the host file, never in a shared procedure.
+ HOST_ONLY = [
+@@ -34,14 +38,40 @@ def headings(path):
+ def resolve(name):
+     if name == "<host>":
+         return HOST
+-    name = name.replace("<plugin-root>/", "").replace("${CLAUDE_PLUGIN_ROOT}/", "")
+-    for candidate in (REPO / name, REPO / "reference" / name):
++    name = name.replace("<common-root>/", "").replace("<plugin-root>/", "").replace("${CLAUDE_PLUGIN_ROOT}/", "")
++    for candidate in (REPO / name, REPO / "reference" / name, COMMON / name, COMMON / "reference" / name):
+         if candidate.exists():
+             return candidate
+     return None
+ 
+ 
+ class References(unittest.TestCase):
++    def test_shared_named_actions_and_host_rules_are_defined(self):
++        for path in (COMMON/'reference').rglob('*.md'):
++            for name, section in REFERENCE.findall(re.sub(r'\s+',' ',path.read_text())):
++                if name=='<host>' and not section.startswith('<'):
++                    self.assertIn(section,headings(HOST),(path,section))
++        rules=set(re.findall(r'RULE-\d+', (COMMON/'CHARTER.md').read_text()))
++        for path in [REPO/'CHARTER.md', *[p for f in ('skills','agents','reference','templates') for p in (REPO/f).rglob('*.md')]]:
++            cited=set(re.findall(r'RULE-\d+',path.read_text()))
++            self.assertTrue(cited,(path,'missing rule'))
++            self.assertFalse(cited-rules,(path,cited-rules))
++
++    def test_runtime_root_paths_resolve_in_both_package_layouts(self):
++        paths={name for name,_ in inputs()}
++        for folder in ('skills','agents','reference','templates','scripts'):
++            for path in (REPO/folder).rglob('*'):
++                if path.suffix not in ('.md','.py'):continue
++                text=path.read_text()
++                self.assertNotIn('<plugin-root>/scripts/amc_check.py',text,path)
++                for root,name in re.findall(r'<(plugin|common)-root>/([\w./-]+)',text):
++                    if name in ('common','../common'):continue # two explicitly documented layouts
++                    # Directory and file tokens are tested against the runtime allowlist.
++                    target=REPO if root=='plugin' else COMMON
++                    self.assertTrue((target/name).exists(),(path,name))
++                    label=('common/' if root=='common' else '')+name
++                    self.assertTrue(label in paths or any(p.startswith(label.rstrip('/')+'/') for p in paths),(path,label))
++
+     def test_every_section_reference_resolves(self):
+         seen = 0
+         for folder in ["reference", "skills", "agents", "templates"]:
+diff --git a/codex/tests/test_iteration.py b/codex/tests/test_iteration.py
+index abd452bb..dc6347d4 100644
+--- a/codex/tests/test_iteration.py
++++ b/codex/tests/test_iteration.py
+@@ -238,7 +238,7 @@ class Audit(Repo):
+         self.assertTrue(check.issue_provenance(self.root))
+ 
+     def test_known_issue_prose_and_alternate_lists_cannot_bypass_check(self):
+-        template=(PACKAGE/'templates/known-issues.md').read_text().replace('<Project>','Fixture').replace('<project>','Fixture')
++        template=(PACKAGE.parent/'common/templates/known-issues.md').read_text().replace('<Project>','Fixture').replace('<project>','Fixture')
+         for extra in ('A limitation accepted without asking.', '* 2026-11-06 — unapproved issue', '1. Unapproved limitation'):
+             self.write('docs/KNOWN-ISSUES.md',template+'\n'+extra+'\n')
+             self.assertTrue(check.issue_provenance(self.root),extra)
+diff --git a/codex/tests/test_runtime.py b/codex/tests/test_runtime.py
+index 42b732a8..c75af197 100644
+--- a/codex/tests/test_runtime.py
++++ b/codex/tests/test_runtime.py
+@@ -14,7 +14,7 @@ from unittest.mock import patch
+ 
+ PACKAGE=Path(__file__).resolve().parents[1]
+ sys.path.insert(0,str(PACKAGE/'scripts'))
+-import amc_check as check
++from amc_core import check
+ import amc_manage as manage
+ import amc_review as review
+ import amc_rpc as rpc
+@@ -83,41 +83,40 @@ class Takeover(Repo):
+         self.write('docs/phase-1/wave-1/new.md',BRIEF)
+         self.write('docs/phase-1/wave-1/old.md',BRIEF.replace('status: approved','status: merged').replace('gpt-6.1-sol','historic-codex'))
+         self.commit()
+-    @unittest.skipUnless((PACKAGE.parent / ".claude-plugin/plugin.json").exists(), "source-checkout interchange test needs the unchanged Claude edition")
++    @unittest.skipUnless((PACKAGE.parent / "claude/.claude-plugin/plugin.json").exists(), "source-checkout interchange test needs the unchanged Claude edition")
+     def test_both_directions_keep_history_and_owner_guidance(self):
+         self.prepare();old=(self.root/'docs/phase-1/wave-1/old.md').read_bytes()
+-        manage.transition(self.root,'claude',PACKAGE.parent)
++        manage.transition(self.root,'claude',PACKAGE.parent/'claude')
+         self.assertEqual(check.parse_frontmatter(self.root/'docs/phase-1/wave-1/new.md')['model'],'sonnet')
+         pointer=(self.root/'CLAUDE.md').read_bytes();self.assertIn(b'AGENTS.md',pointer)
+-        result=subprocess.run([sys.executable,str(PACKAGE.parent/'scripts/amc_check.py'),'frontmatter',str(self.root/'docs/phase-1/wave-1/old.md'),'--root',str(self.root)],capture_output=True,text=True)
++        result=subprocess.run([sys.executable,str(PACKAGE.parent/'common/scripts/amc_check.py'),'--host',str(PACKAGE.parent/'claude'),'frontmatter',str(self.root/'docs/phase-1/wave-1/old.md'),'--root',str(self.root)],capture_output=True,text=True)
+         self.assertEqual(result.returncode,0,result.stdout)
+-        manage.transition(self.root,'codex',PACKAGE)
++        manage.transition(self.root,'codex',PACKAGE,source_root=PACKAGE.parent/'claude')
+         self.assertEqual(check.parse_frontmatter(self.root/'docs/phase-1/wave-1/new.md')['model'],'gpt-6.1-sol')
+         self.assertEqual((self.root/'docs/phase-1/wave-1/old.md').read_bytes(),old)
+         self.assertEqual((self.root/'CLAUDE.md').read_bytes(),pointer)
+         self.assertIn('Keep this.',(self.root/'AGENTS.md').read_text());self.assertIn('Keep too.',(self.root/'AGENTS.md').read_text());self.assertEqual(self.git('status','--porcelain'),'')
+-    @unittest.skipUnless((PACKAGE.parent / ".claude-plugin/plugin.json").exists(), "source-checkout interchange test needs the unchanged Claude edition")
++    @unittest.skipUnless((PACKAGE.parent / "claude/.claude-plugin/plugin.json").exists(), "source-checkout interchange test needs the unchanged Claude edition")
+     def test_existing_claude_guidance_is_preserved(self):
+         self.prepare();self.write('CLAUDE.md','# Owner instructions\nKeep these exactly.\n');self.commit()
+-        before=(self.root/'CLAUDE.md').read_bytes();manage.transition(self.root,'claude',PACKAGE.parent)
++        before=(self.root/'CLAUDE.md').read_bytes();manage.transition(self.root,'claude',PACKAGE.parent/'claude')
+         self.assertEqual((self.root/'CLAUDE.md').read_bytes(),before)
+ 
+     def test_dirty_and_inflight_refuse_without_discarding(self):
+         self.prepare();self.write('hello.py','unsaved')
+-        with self.assertRaises(ValueError):manage.transition(self.root,'claude',PACKAGE.parent)
++        with self.assertRaises(ValueError):manage.transition(self.root,'claude',PACKAGE.parent/'claude')
+         self.assertEqual((self.root/'hello.py').read_text(),'unsaved');self.commit()
+         state.atomic_json(state.common_dir(self.root)/'amc-runs/phase-1/new.json',{'state':'building'})
+-        with self.assertRaisesRegex(ValueError,'Unfinished brief'):manage.transition(self.root,'claude',PACKAGE.parent)
++        with self.assertRaisesRegex(ValueError,'Unfinished brief'):manage.transition(self.root,'claude',PACKAGE.parent/'claude')
+         self.assertFalse((state.common_dir(self.root)/'amc-run.lock').exists())
+     def test_failed_target_leaves_recovery_and_lock(self):
+         self.prepare()
+-        with self.assertRaisesRegex(ValueError,'Transition incomplete'):manage.transition(self.root,'claude',self.root/'missing-plugin')
+-        self.assertTrue((state.common_dir(self.root)/'amc-run.lock').exists())
+-        self.assertEqual(json.loads((state.common_dir(self.root)/'amc-transition.json').read_text())['state'],'failed')
+-        self.assertTrue(self.git('status','--porcelain'))
++        with self.assertRaisesRegex(ValueError,'target plugin root'):manage.transition(self.root,'claude',self.root/'missing-plugin')
++        self.assertFalse((state.common_dir(self.root)/'amc-run.lock').exists())
++        self.assertEqual(self.git('status','--porcelain'),'')
+     def test_worktree_refused_even_when_clean(self):
+         self.prepare();self.git('worktree','add','-qb','amc/brief/phase-1/new',str(self.root/'.git/amc-worktrees/new'),'HEAD')
+-        with self.assertRaisesRegex(ValueError,'worktree'):manage.transition(self.root,'claude',PACKAGE.parent)
++        with self.assertRaisesRegex(ValueError,'worktree'):manage.transition(self.root,'claude',PACKAGE.parent/'claude')
+ 
+ class Review(unittest.TestCase):
+     def stream(self,reply=None):
+@@ -143,7 +142,7 @@ class Review(unittest.TestCase):
+         self.assertEqual(check.open_after_lap(second,2,carried),[])
+     def test_provider_is_markdown_only(self):
+         reply={'verdict':'ready','resolved':[],'findings':[]}
+-        text=check.render_lap(reply,'prompt','summary',1,None,[],reviewer='claude',reviewer_session='test')
++        text=check.render_lap(reply,'prompt','summary',1,None,[],meta={'provider':'claude','session_id':'test','model':'claude-opus-5-5','effort':'xhigh'})
+         self.assertIn('claude_session: test',text);self.assertNotIn('codex_session:',text)
+         with self.assertRaises(check.CheckError):check.validate_reply(dict(reply,reviewer='claude'))
+ 
+@@ -231,10 +230,10 @@ class ReviewFixes(Repo):
+         reply=self.root/'reply.json';reply.write_text(json.dumps({'verdict':'ready','resolved':[],'findings':[]}))
+         prompt=self.root/'prompt.txt';prompt.write_text('Bounded review instructions; no embedded source bundle.')
+         meta=self.root/'meta.json';meta.write_text(json.dumps({'provider':'claude','model':'claude-opus-5-5','effort':'xhigh',
+-            'session_id':'synthetic','bundle_hash':'abc','inputs':[{'path':'code.py','hash':'def'}], 'revisions':{'base':'a','head':'b'}}))
++            'session_id':'synthetic','bundle_hash':'abc','inputs':[{'path':'code.py','source':'project','hash':'def'}], 'revisions':{'base':'a','head':'b'}}))
+         out=self.root/'lap-1.md'
+         argv=['review',str(reply),'--prompt',str(prompt),'--out',str(out),'--summary','test','--lap','1']
+-        self.assertEqual(check.main(argv),1)
++        with self.assertRaises(SystemExit):check.main(argv)
+         self.assertEqual(check.main(argv+['--meta',str(meta),'--reviewed','b']),0)
+         text=out.read_text()
+         for field in ['reviewer_model: claude-opus-5-5','reviewer_effort: xhigh','claude_session: synthetic','reviewed_head: b','bundle_hash: abc']:
+@@ -252,7 +251,7 @@ class ReviewFixes(Repo):
+         self.spec();self.write('amc.json','{"stops": ["plan", "merge"]}');self.commit()
+         self.assertEqual(state.settings(self.root)['active_host'],'claude')
+         with self.assertRaises(ValueError):run.Controller(self.root).run()
+-        manage.transition(self.root,'codex',PACKAGE)
++        manage.transition(self.root,'codex',PACKAGE,source_root=PACKAGE.parent/'claude')
+         self.assertEqual(state.settings(self.root)['bindings']['claude']['roles']['writer']['model'],'sonnet')
+     def test_authorize_rejects_agent_session(self):
+         self.spec()

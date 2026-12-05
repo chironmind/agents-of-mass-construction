@@ -1,0 +1,1663 @@
+{
+  "format": "complete-git-diff-with-current-line-aliases-v3",
+  "instructions": "Read segments in order. literal retains exact diff bytes including every removed line. A source entry adds the exact specified current-source lines, prefixed with +. All source_inputs files are supplied IN FULL in this packet. This reconstructs every original diff byte; no changes are omitted.",
+  "source_inputs": {
+    "AGENTS.md": {
+      "sha256": "5209cc93e06bba16f091894bb5cee1b8e895362df3736df4535c1b2157a4fa53",
+      "bytes": 4947,
+      "lines": 80
+    },
+    "common/CHARTER.md": {
+      "sha256": "158d6bd137b50565e3050f180804db000aabe46351262160ba0519a538373770",
+      "bytes": 27411,
+      "lines": 377
+    },
+    "common/GLOSSARY.md": {
+      "sha256": "90d8b75583bb5ecafd2f6c808475c7472473cb28173f3c861ba5b0f33a3db2ff",
+      "bytes": 13209,
+      "lines": 73
+    },
+    "common/reference/session.md": {
+      "sha256": "93ebfcdd74df53aeca061ab3cbf1ff4319eb5068625fa600eebfd21c26da07da",
+      "bytes": 12819,
+      "lines": 199
+    },
+    "common/reference/settings.md": {
+      "sha256": "562ccf194c978fcce3796f5a3758f18b9b24f38d69be3604ca64387502fcea87",
+      "bytes": 5390,
+      "lines": 82
+    },
+    "common/reference/stage-common.md": {
+      "sha256": "ab2fc82709aefdaea574335262159eb8455f33f6f002131f8a3b33a63a434a39",
+      "bytes": 49469,
+      "lines": 669
+    },
+    "common/reference/stages/briefs.md": {
+      "sha256": "3aa6ed7274961bdde8b60e7b49736c25ed1c262b889f026e2e777eda904217c1",
+      "bytes": 4041,
+      "lines": 65
+    },
+    "common/reference/stages/build.md": {
+      "sha256": "59e18332cdf614547aa341e3a99f5a09cd0393ce4f7258bc33969a01020456a6",
+      "bytes": 5926,
+      "lines": 91
+    },
+    "common/reference/stages/intake.md": {
+      "sha256": "153be2b8a56bd75bea4159d55cd787a33410d7cc954d5bc6d7605707a477ef16",
+      "bytes": 7085,
+      "lines": 103
+    },
+    "common/reference/stages/merge.md": {
+      "sha256": "6787a1775a6d0b32dc7ce82295bcddc283599d397ab9b7a0be6d80dd17f8b055",
+      "bytes": 7136,
+      "lines": 109
+    },
+    "common/reference/stages/plan.md": {
+      "sha256": "7de5431a3eef76480eeaf0499c60b9068e5edf1fadd1023184e90391d07a8b74",
+      "bytes": 5435,
+      "lines": 76
+    },
+    "common/reference/stages/spec.md": {
+      "sha256": "82432e39532d6243057d1ebc1e87cb4ad9c972d69c770c43d1ccd7797589b3d8",
+      "bytes": 4403,
+      "lines": 65
+    },
+    "common/scripts/amc_check.py": {
+      "sha256": "c930e648be04de7c68a2575944497cda996d037804bf0701a55bd88d30f6e8bd",
+      "bytes": 111429,
+      "lines": 2130
+    },
+    "common/scripts/amc_context.py": {
+      "sha256": "d6975f9395d56b65660a0ddc6279b7f47e0313a7e9737605b19e0b8bcf3f5cab",
+      "bytes": 27901,
+      "lines": 510
+    },
+    "common/scripts/amc_readiness.py": {
+      "sha256": "b2d1a00c963a8edde42825b979e62a80831779a8ec50a243a0f0e47d0d5146f1",
+      "bytes": 17131,
+      "lines": 284
+    },
+    "common/templates/plan.md": {
+      "sha256": "1292e7edf865285c356081648bb86f7918cc6e6d2c98337f64103e3d26af1589",
+      "bytes": 835,
+      "lines": 30
+    },
+    "common/templates/review-briefs.md": {
+      "sha256": "4d96625cd310a27081069bb4891b95acbe60ed4f1b928ae51ca4242d814fd1ee",
+      "bytes": 4469,
+      "lines": 63
+    },
+    "common/templates/review-document.md": {
+      "sha256": "cf9b6d7f55207cb9d6bebb5b23e6f433f5d1fbbd21d4cc7d30a71bf9dba7b611",
+      "bytes": 4347,
+      "lines": 62
+    },
+    "common/tests/fixture_host/scripts/amc_host.py": {
+      "sha256": "6259f82e1d28c5810a1dc344de0adb6857b2f6ac652f867d834979a43904e6d7",
+      "bytes": 284,
+      "lines": 8
+    },
+    "common/tests/test_amc_check.py": {
+      "sha256": "79e3deb5921672d33368cedb0ad23c510abfbbe1e704ac31de464aa910ec60ce",
+      "bytes": 83705,
+      "lines": 1499
+    },
+    "common/tests/test_deliverables.py": {
+      "sha256": "f85c1c5e5b97fbeffe5fb6fe5ce7bd99a18f4962f3e80f75ac6dd725254dc1cc",
+      "bytes": 13183,
+      "lines": 230
+    }
+  },
+  "segments": [
+    {
+      "literal": "diff --git a/AGENTS.md b/AGENTS.md\nindex ba11a1a7..2547ad1a 100644\n--- a/AGENTS.md\n+++ b/AGENTS.md\n@@ -66,0 +67,14 @@ Each edition's own commands (validate, load, demo tools) are in its guide.\n"
+    },
+    {
+      "source": "AGENTS.md",
+      "start": 67,
+      "count": 14,
+      "prefix": "+"
+    },
+    {
+      "literal": "diff --git a/common/CHARTER.md b/common/CHARTER.md\nindex e7fd84e5..40bb3d95 100644\n--- a/common/CHARTER.md\n+++ b/common/CHARTER.md\n@@ -52,9 +52,13 @@ when the preferred provider cannot admit the review's usage.\n-- **RULE-5 Intake.** The user is interviewed one question at a time, with options to pick\n-  from. Each question and answer is recorded word for word in the intake record, in\n-  `docs/supporting/`, with any secret replaced by a placeholder first (RULE-17). A design\n-  step (RULE-34), where the host has one, closes the interview, and its exchanges are\n-  recorded the same way.\n-- **RULE-6 Spec.** Goals, non-goals, constraints, the phases, the commands that check the\n-  code (tests, linting, type checks) and, optionally, the commands that check documents,\n-  and the decisions from intake, each pointing to the question it came from. The project's\n-  glossary starts here. The reviewer reviews the spec, and the user approves it.\n"
+    },
+    {
+      "source": "common/CHARTER.md",
+      "start": 52,
+      "count": 13,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -88,0 +93,4 @@ when the preferred provider cannot admit the review's usage.\n"
+    },
+    {
+      "source": "common/CHARTER.md",
+      "start": 93,
+      "count": 4,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -149,6 +157,9 @@ when the preferred provider cannot admit the review's usage.\n-  repeats per phase.\n-- **RULE-16 Approved documents change in three ways.** A small correction keeps the\n-  meaning and is noted in the phase closeout. Any other change goes to the user as one plain\n-  question and is recorded in the phase closeout. A change to goals, non-goals or phases goes\n-  back through the spec stage, with its review and approval. The first two never start a\n-  new review lap.\n"
+    },
+    {
+      "source": "common/CHARTER.md",
+      "start": 157,
+      "count": 9,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -158,4 +169,5 @@ when the preferred provider cannot admit the review's usage.\n-  and a decision record of every question, its options and the answer, are kept in\n-  `docs/supporting/`. After the demo project, the maintainer decides whether the plugin\n-  keeps the raw exchanges. Anything not committed is lost when the host clears old\n-  transcripts.\n"
+    },
+    {
+      "source": "common/CHARTER.md",
+      "start": 169,
+      "count": 5,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -179,2 +191,5 @@ when the preferred provider cannot admit the review's usage.\n-- **RULE-22 The layout shows the order of the work.** A brief's folder tells you its phase\n-  and wave. Each edition adds its own host files (its addendum).\n"
+    },
+    {
+      "source": "common/CHARTER.md",
+      "start": 191,
+      "count": 5,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -189 +204 @@ docs/\n-  KNOWN-ISSUES.md      the project's accepted limitations (RULE-36)\n"
+    },
+    {
+      "source": "common/CHARTER.md",
+      "start": 204,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -192 +207 @@ docs/\n-  supporting/          the intake record, checker notes, logs, raw review exchanges, notes for AMC\n"
+    },
+    {
+      "source": "common/CHARTER.md",
+      "start": 207,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -194 +209 @@ docs/\n-    issue-candidates.md  limitations agents found, until the user decides each (RULE-36)\n"
+    },
+    {
+      "source": "common/CHARTER.md",
+      "start": 209,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -205,0 +221,37 @@ docs/\n"
+    },
+    {
+      "source": "common/CHARTER.md",
+      "start": 221,
+      "count": 37,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -264 +316,2 @@ docs/\n-  next stage gets its fresh context is the host's (its addendum).\n"
+    },
+    {
+      "source": "common/CHARTER.md",
+      "start": 316,
+      "count": 2,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -269 +322,2 @@ docs/\n-  its addendum says.\n"
+    },
+    {
+      "source": "common/CHARTER.md",
+      "start": 322,
+      "count": 2,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -292,5 +346,7 @@ docs/\n-- **RULE-33 One command runs a phase.** Plan, briefs, build and merge run in order from one\n-  command, pausing only where RULE-13 says and for each stage's fresh context (RULE-27). A\n-  run lock keeps two runs from working at once.\n-  An interrupted run resumes where it stopped, from the committed records and per-brief\n-  markers; uncommitted work found at resume goes to the user, never discarded.\n"
+    },
+    {
+      "source": "common/CHARTER.md",
+      "start": 346,
+      "count": 7,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -298,2 +354,3 @@ docs/\n-  interface and the settings allow one, is saved in `docs/design/` with every file it needs;\n-  the spec records its choices as decisions, and the briefs that touch the interface use\n"
+    },
+    {
+      "source": "common/CHARTER.md",
+      "start": 354,
+      "count": 3,
+      "prefix": "+"
+    },
+    {
+      "literal": "diff --git a/common/GLOSSARY.md b/common/GLOSSARY.md\nindex 9f01ce5a..9fcac054 100644\n--- a/common/GLOSSARY.md\n+++ b/common/GLOSSARY.md\n@@ -65,0 +66,8 @@ Each term below means only this in AMC, in both editions. Where a term comes fro\n"
+    },
+    {
+      "source": "common/GLOSSARY.md",
+      "start": 66,
+      "count": 8,
+      "prefix": "+"
+    },
+    {
+      "literal": "diff --git a/common/reference/session.md b/common/reference/session.md\nindex b02e8bed..2d7bff19 100644\n--- a/common/reference/session.md\n+++ b/common/reference/session.md\n@@ -19,0 +20,18 @@ source files, and never drafts a document or writes code: subagents do (RULE-2,\n"
+    },
+    {
+      "source": "common/reference/session.md",
+      "start": 20,
+      "count": 18,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -120 +138 @@ Before the run's first stage:\n-   `.git/amc-worktrees/phase-<N>-<slug>` (slug: the brief's file name without `.md`), when\n"
+    },
+    {
+      "source": "common/reference/session.md",
+      "start": 138,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -145,0 +164,3 @@ Before the run's first stage:\n"
+    },
+    {
+      "source": "common/reference/session.md",
+      "start": 164,
+      "count": 3,
+      "prefix": "+"
+    },
+    {
+      "literal": "diff --git a/common/reference/settings.md b/common/reference/settings.md\nindex e6321a65..49fab374 100644\n--- a/common/reference/settings.md\n+++ b/common/reference/settings.md\n@@ -75,0 +76,7 @@ progress as its \"Update\" says, with the next command as the activity (RULE-28).\n"
+    },
+    {
+      "source": "common/reference/settings.md",
+      "start": 76,
+      "count": 7,
+      "prefix": "+"
+    },
+    {
+      "literal": "diff --git a/common/reference/stage-common.md b/common/reference/stage-common.md\nindex 6ebac162..1ea4dcc9 100644\n--- a/common/reference/stage-common.md\n+++ b/common/reference/stage-common.md\n@@ -27 +27 @@ never silently reinterpret old reviews. Give the selected policy to every worker\n-   `docs/supporting/handoff.md` exists and its `summary` names this stage (and phase), read\n"
+    },
+    {
+      "source": "common/reference/stage-common.md",
+      "start": 27,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -66 +66 @@ never silently reinterpret old reviews. Give the selected policy to every worker\n-  docs/supporting/amc-notes.md docs/supporting/issue-candidates.md`, adding\n"
+    },
+    {
+      "source": "common/reference/stage-common.md",
+      "start": 66,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -75 +75 @@ never silently reinterpret old reviews. Give the selected policy to every worker\n-  (RULE-34). Stages read the saved design in `docs/design/` when it exists.\n"
+    },
+    {
+      "source": "common/reference/stage-common.md",
+      "start": 75,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -115 +115 @@ rounds, each committed in the subject's gate record.\n-**Gate records.** `docs/supporting/gates/<subject>.md`, always in the project's main\n"
+    },
+    {
+      "source": "common/reference/stage-common.md",
+      "start": 115,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -129 +129 @@ for, a resume edit. `send_backs` counts per revision.\n-     `doc_checks` from the frontmatter of `docs/spec.md` (in the spec stage, the draft's),\n"
+    },
+    {
+      "source": "common/reference/stage-common.md",
+      "start": 129,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -230,2 +230,2 @@ only; `off`, never.\n-   `<common-root>/templates/risks.md`, the output path (`docs/risks.md` for the spec,\n-   `docs/phase-<N>/risks.md` for a plan), the spec and any plan, both glossaries,\n"
+    },
+    {
+      "source": "common/reference/stage-common.md",
+      "start": 230,
+      "count": 2,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -291 +291 @@ Before either host dispatches any review, run `<check> review-admit --root <proj\n-3. Run `<check> review \"$P.json\" --prompt \"$P\" --meta \"$P.meta.json\" --out <project root>/docs/supporting/reviews/<subject>/lap-<k>.md --summary \"<one line>\" --lap <k> [--phase <N>] [--previous <previous lap file>] [--reviewed <sha>]`.\n"
+    },
+    {
+      "source": "common/reference/stage-common.md",
+      "start": 291,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -348 +348 @@ limited to earlier findings and fix differences.\n-Commit `docs/supporting/reviews/splits/<parent>.json` with exactly: `version: 1`, `parent`,\n"
+    },
+    {
+      "source": "common/reference/stage-common.md",
+      "start": 348,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -568 +568 @@ Ask where a step says to ask the user; a blocker is a problem you cannot resolve\n-  diff being the change's: subject `spec` for `docs/spec.md` and `docs/GLOSSARY.md`,\n"
+    },
+    {
+      "source": "common/reference/stage-common.md",
+      "start": 568,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -577 +577 @@ Ask where a step says to ask the user; a blocker is a problem you cannot resolve\n-  plan needs a change to the approved `docs/spec.md` or to an existing entry of\n"
+    },
+    {
+      "source": "common/reference/stage-common.md",
+      "start": 577,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -579 +579 @@ Ask where a step says to ask the user; a blocker is a problem you cannot resolve\n-  the change to `docs/supporting/phase-<N>-spec-change.md`: frontmatter `type: log` and\n"
+    },
+    {
+      "source": "common/reference/stage-common.md",
+      "start": 579,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -585 +585 @@ Ask where a step says to ask the user; a blocker is a problem you cannot resolve\n-     `phase-<N>/spec-change`), with the plan, `docs/spec.md` and `docs/GLOSSARY.md` as the\n"
+    },
+    {
+      "source": "common/reference/stage-common.md",
+      "start": 585,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -609 +609 @@ scheduling and resolution; preserve stable ID, trigger, impact, evidence and rec\n-  committed `docs/supporting/issue-candidates.md`, with source and attributed disposition.\n"
+    },
+    {
+      "source": "common/reference/stage-common.md",
+      "start": 609,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -661 +661 @@ On a usage gate `stop:`, or when the user's answer is to stop:\n-2. Write `docs/supporting/handoff.md`: frontmatter `type: log` and a one-line `summary`\n"
+    },
+    {
+      "source": "common/reference/stage-common.md",
+      "start": 661,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "diff --git a/common/reference/stages/briefs.md b/common/reference/stages/briefs.md\nindex 24b586f7..219d866a 100644\n--- a/common/reference/stages/briefs.md\n+++ b/common/reference/stages/briefs.md\n@@ -7 +7 @@ Follow `<common-root>/reference/stage-common.md` throughout. N is the active pha\n-1. Switch to `amc/phase-<N>`. If that branch does not exist or its plan is not approved,\n"
+    },
+    {
+      "source": "common/reference/stages/briefs.md",
+      "start": 7,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -16,2 +16,2 @@ all in parallel, at once. Each writes\n-`docs/phase-<N>/wave-<M>/<kebab-case title>.md` from `<common-root>/templates/brief.md`.\n-Inputs: the plan, `docs/spec.md`, `docs/GLOSSARY.md`. Tell each writer:\n"
+    },
+    {
+      "source": "common/reference/stages/briefs.md",
+      "start": 16,
+      "count": 2,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -30,2 +30,2 @@ Inputs: the plan, `docs/spec.md`, `docs/GLOSSARY.md`. Tell each writer:\n-- if `docs/design/` exists and `files` include a file the plan's User interface section\n-  says renders the interface, `## Context` lists `docs/design/` as an input (RULE-34);\n"
+    },
+    {
+      "source": "common/reference/stages/briefs.md",
+      "start": 30,
+      "count": 2,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -47 +47 @@ from its row:\n-   `docs/spec.md`, `docs/GLOSSARY.md` and every other brief of its wave. Extra checks:\n"
+    },
+    {
+      "source": "common/reference/stages/briefs.md",
+      "start": 47,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -52,2 +52,2 @@ from its row:\n-   - if `docs/design/` exists and its `files` include a file that renders the user\n-     interface, its Context names `docs/design/` (RULE-34).\n"
+    },
+    {
+      "source": "common/reference/stages/briefs.md",
+      "start": 52,
+      "count": 2,
+      "prefix": "+"
+    },
+    {
+      "literal": "diff --git a/common/reference/stages/build.md b/common/reference/stages/build.md\nindex 5982224e..c0e00bde 100644\n--- a/common/reference/stages/build.md\n+++ b/common/reference/stages/build.md\n@@ -7 +7 @@ Follow `<common-root>/reference/stage-common.md` throughout. N is the active pha\n-1. Switch to `amc/phase-<N>`. If that branch does not exist or its plan is not approved,\n"
+    },
+    {
+      "source": "common/reference/stages/build.md",
+      "start": 7,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -12 +12 @@ Follow `<common-root>/reference/stage-common.md` throughout. N is the active pha\n-3. Take `checks` from the frontmatter of `docs/spec.md`.\n"
+    },
+    {
+      "source": "common/reference/stages/build.md",
+      "start": 12,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -42 +42 @@ path B and file name S (without `.md`):\n-   `git worktree add .git/amc-worktrees/phase-<N>-<S> -b amc/brief/phase-<N>/<S> amc/phase-<N>`.\n"
+    },
+    {
+      "source": "common/reference/stages/build.md",
+      "start": 42,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -47 +47 @@ path B and file name S (without `.md`):\n-   `amc/phase-<N>` and the checks. Spawn every ready brief's builder in parallel, at once.\n"
+    },
+    {
+      "source": "common/reference/stages/build.md",
+      "start": 47,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -63 +63 @@ When a builder returns:\n-   gate record in the main checkout), using `diff B --base amc/phase-<N> --repo <worktree>`.\n"
+    },
+    {
+      "source": "common/reference/stages/build.md",
+      "start": 63,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -74 +74 @@ When a builder returns:\n-   `git merge --no-ff amc/brief/phase-<N>/<S> -m \"<B>: merge into phase <N>\"`. On a\n"
+    },
+    {
+      "source": "common/reference/stages/build.md",
+      "start": 74,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -89,2 +89,2 @@ Before spawning any builder into an existing worktree (reused at step 1, a send-\n-selected blocker fix), run `git merge-base --is-ancestor amc/phase-<N> HEAD` in it. If that\n-fails, run `git merge --no-ff amc/phase-<N> -m \"<B>: merge phase <N> before fix\"` there.\n"
+    },
+    {
+      "source": "common/reference/stages/build.md",
+      "start": 89,
+      "count": 2,
+      "prefix": "+"
+    },
+    {
+      "literal": "diff --git a/common/reference/stages/intake.md b/common/reference/stages/intake.md\nindex 7a598cd1..5e9195f9 100644\n--- a/common/reference/stages/intake.md\n+++ b/common/reference/stages/intake.md\n@@ -16,6 +16,20 @@ same Bash call as your first command: it marks intake in the transcript for toke\n-3. If `docs/supporting/intake.md` already has entries, intake has started before. Ask the\n-   user whether to continue it from the next question number or to stop, unless\n-   `session.md` \u2192 \"Resume\" already got that decision: then act on it. Never overwrite it.\n-4. Otherwise copy `<common-root>/templates/intake.md` to `docs/supporting/intake.md`\n-   and replace `<project>` with the repository's name.\n-5. The argument is the command's argument, as its entry point gives it.\n"
+    },
+    {
+      "source": "common/reference/stages/intake.md",
+      "start": 16,
+      "count": 20,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -28 +42,2 @@ same Bash call as your first command: it marks intake in the transcript for toke\n-   - Append it word for word as the first entry, under the heading `## Rough idea` (RULE-5).\n"
+    },
+    {
+      "source": "common/reference/stages/intake.md",
+      "start": 42,
+      "count": 2,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -77 +92 @@ host's design step as `<host>` \u2192 \"Design\" says; otherwise, or when the host ha\n-interview's are. An approved design is saved in `docs/design/` with every file it needs and\n"
+    },
+    {
+      "source": "common/reference/stages/intake.md",
+      "start": 92,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -84 +99 @@ Set the intake record's frontmatter `status: open` to `status: done`, then commi\n-`docs/supporting/intake.md` together with every decision record and allowed side note this\n"
+    },
+    {
+      "source": "common/reference/stages/intake.md",
+      "start": 99,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "diff --git a/common/reference/stages/merge.md b/common/reference/stages/merge.md\nindex a4bd6805..590a3370 100644\n--- a/common/reference/stages/merge.md\n+++ b/common/reference/stages/merge.md\n@@ -7 +7 @@ Follow `<common-root>/reference/stage-common.md` throughout. N is the active pha\n-1. Switch to `amc/phase-<N>`. If that branch does not exist or its plan is not approved,\n"
+    },
+    {
+      "source": "common/reference/stages/merge.md",
+      "start": 7,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -12,2 +12,2 @@ Follow `<common-root>/reference/stage-common.md` throughout. N is the active pha\n-3. Take `checks` and `merge` from the frontmatter of `docs/spec.md`.\n-4. Read `docs/supporting/issue-candidates.md` and `docs/KNOWN-ISSUES.md` when present, and\n"
+    },
+    {
+      "source": "common/reference/stages/merge.md",
+      "start": 12,
+      "count": 2,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -18 +18 @@ Follow `<common-root>/reference/stage-common.md` throughout. N is the active pha\n-Spawn the writer on `roles.writer` to write `docs/phase-<N>/closeout.md` from\n"
+    },
+    {
+      "source": "common/reference/stages/merge.md",
+      "start": 18,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -22,5 +22,5 @@ it is redrafted so it covers every brief. Inputs:\n-- the phase's lap files under `docs/supporting/reviews/phase-<N>/` and gate records under\n-  `docs/supporting/gates/phase-<N>/`; for phase 1 also the notes from before the first\n-  phase: `docs/supporting/reviews/spec/` and the spec's gate records,\n-  `docs/supporting/gates/spec.md` and `docs/supporting/gates/spec/`;\n-- `docs/supporting/issue-candidates.md` and `docs/KNOWN-ISSUES.md` when present, and every\n"
+    },
+    {
+      "source": "common/reference/stages/merge.md",
+      "start": 22,
+      "count": 5,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -28 +28 @@ it is redrafted so it covers every brief. Inputs:\n-- `git log --format='%h %s%n%b' main..amc/phase-<N>`, which holds the RULE-16 corrections\n"
+    },
+    {
+      "source": "common/reference/stages/merge.md",
+      "start": 28,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -30 +30 @@ it is redrafted so it covers every brief. Inputs:\n-  `git log --format='%h %s%n%b' main -- docs/spec.md docs/GLOSSARY.md docs/risks.md`. It runs\n"
+    },
+    {
+      "source": "common/reference/stages/merge.md",
+      "start": 30,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -40 +40 @@ records. `## Known issues` lists the lines the phase added to `docs/KNOWN-ISSUES\n-(`git log -p main..amc/phase-<N> -- docs/KNOWN-ISSUES.md`), each with its provenance record,\n"
+    },
+    {
+      "source": "common/reference/stages/merge.md",
+      "start": 40,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -58 +58 @@ RULE-16. Preserve all rejected-line and triage history in supporting records (RU\n-Run every command in `checks` in the main checkout, on `amc/phase-<N>`. Changes that passed\n"
+    },
+    {
+      "source": "common/reference/stages/merge.md",
+      "start": 58,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -62 +62 @@ alone can break each other.\n-  Awaiting: `docs/phase-<N>/plan.md`. On \"add\", append a row to the plan's table in a new\n"
+    },
+    {
+      "source": "common/reference/stages/merge.md",
+      "start": 62,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -79 +79 @@ closeout and phase changes, distinguishing policy deferral from individual accep\n-progress page. Awaiting: `docs/phase-<N>/closeout.md`. If `merge` is `pr`, say that\n"
+    },
+    {
+      "source": "common/reference/stages/merge.md",
+      "start": 79,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -83 +83 @@ after the stage's last commit: the commits on `main` not yet pushed\n-(`git rev-list --count main..amc/phase-<N>`). The approval ends the stage: prepare the\n"
+    },
+    {
+      "source": "common/reference/stages/merge.md",
+      "start": 83,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -98 +98 @@ same Bash call (`stage-common.md` \u2192 \"Commits\", RULE-1).\n-  `git merge --no-ff amc/phase-<N> -m \"merge phase <N>: <how>\"`, adding\n"
+    },
+    {
+      "source": "common/reference/stages/merge.md",
+      "start": 98,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -100,3 +100,3 @@ same Bash call (`stage-common.md` \u2192 \"Commits\", RULE-1).\n-- `pr`: `git push -u origin amc/phase-<N>`, then\n-  `gh pr create --base main --head amc/phase-<N> --title \"Phase <N>: <name>\" --body-file docs/phase-<N>/closeout.md`,\n-  then `gh pr merge --merge amc/phase-<N>`, adding `--body-file \"$B\"` at the stop, then\n"
+    },
+    {
+      "source": "common/reference/stages/merge.md",
+      "start": 100,
+      "count": 3,
+      "prefix": "+"
+    },
+    {
+      "literal": "diff --git a/common/reference/stages/plan.md b/common/reference/stages/plan.md\nindex 16103a0d..3c2bef02 100644\n--- a/common/reference/stages/plan.md\n+++ b/common/reference/stages/plan.md\n@@ -7 +7 @@ Follow `<common-root>/reference/stage-common.md` throughout. N is the active pha\n-If branch `amc/phase-<N>` exists, switch to it and continue from its committed records: with\n"
+    },
+    {
+      "source": "common/reference/stages/plan.md",
+      "start": 7,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -9 +9 @@ a draft plan, from the review below. Otherwise, with a clean working tree (if it\n-clean, ask the user: a blocker), run `git switch -c amc/phase-<N> main`.\n"
+    },
+    {
+      "source": "common/reference/stages/plan.md",
+      "start": 9,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -13,3 +13,3 @@ clean, ask the user: a blocker), run `git switch -c amc/phase-<N> main`.\n-Spawn the writer on `roles.design_writer` to write `docs/phase-<N>/plan.md` from\n-`<common-root>/templates/plan.md`. Inputs: `docs/spec.md`, `docs/GLOSSARY.md`,\n-`docs/design/` when it exists, and for N > 1 the previous phase's `closeout.md`. Tell it,\n"
+    },
+    {
+      "source": "common/reference/stages/plan.md",
+      "start": 13,
+      "count": 3,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -32 +32 @@ and every later writer of the plan (a send-back or selected blocker fix):\n-  `## User interface` names the screens of `docs/design/` this phase builds and the files\n"
+    },
+    {
+      "source": "common/reference/stages/plan.md",
+      "start": 32,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -34 +34 @@ and every later writer of the plan (a send-back or selected blocker fix):\n-  never invents. Without `docs/design/`, the section gives the screens, their content,\n"
+    },
+    {
+      "source": "common/reference/stages/plan.md",
+      "start": 34,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -38 +38 @@ and every later writer of the plan (a send-back or selected blocker fix):\n-  message. It never edits `docs/spec.md` or an existing glossary entry: a change the plan\n"
+    },
+    {
+      "source": "common/reference/stages/plan.md",
+      "start": 38,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -56,2 +56,2 @@ and every later writer of the plan (a send-back or selected blocker fix):\n-   `docs/phase-<N>/risks.md`.\n-3. Run review laps with `review-document`. Document: `docs/phase-<N>/plan.md`, and\n"
+    },
+    {
+      "source": "common/reference/stages/plan.md",
+      "start": 56,
+      "count": 2,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -59,2 +59,2 @@ and every later writer of the plan (a send-back or selected blocker fix):\n-   says `<document path>`. Inputs: `docs/spec.md`, `docs/GLOSSARY.md`, `docs/design/` when\n-   it exists, `docs/phase-<N>/risks.md` when it exists (the plan may cite it), and the\n"
+    },
+    {
+      "source": "common/reference/stages/plan.md",
+      "start": 59,
+      "count": 2,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -65 +65 @@ and every later writer of the plan (a send-back or selected blocker fix):\n-   `docs/design/` this phase builds, and any it lacks as a gap (without `docs/design/`: the\n"
+    },
+    {
+      "source": "common/reference/stages/plan.md",
+      "start": 65,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -70 +70 @@ and every later writer of the plan (a send-back or selected blocker fix):\n-4. Approve `docs/phase-<N>/plan.md` on `amc/phase-<N>` as `stage-common.md` \u2192 \"Approval\"\n"
+    },
+    {
+      "source": "common/reference/stages/plan.md",
+      "start": 70,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -74 +74 @@ and every later writer of the plan (a send-back or selected blocker fix):\n-   Awaiting: `docs/phase-<N>/plan.md`, and the proposal when it exists. On approval, the\n"
+    },
+    {
+      "source": "common/reference/stages/plan.md",
+      "start": 74,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "diff --git a/common/reference/stages/spec.md b/common/reference/stages/spec.md\nindex ccff104e..228bdaa1 100644\n--- a/common/reference/stages/spec.md\n+++ b/common/reference/stages/spec.md\n@@ -2,0 +3,5 @@\n"
+    },
+    {
+      "source": "common/reference/stages/spec.md",
+      "start": 3,
+      "count": 5,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -12 +17 @@ Follow `<common-root>/reference/stage-common.md` throughout. The spec has no pha\n-- `docs/supporting/intake.md` must be committed. If it is not, ask the user (a blocker):\n"
+    },
+    {
+      "source": "common/reference/stages/spec.md",
+      "start": 17,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -14 +19 @@ Follow `<common-root>/reference/stage-common.md` throughout. The spec has no pha\n-- If the run has a revision request (`amc:spec <request>`) and `docs/spec.md` has\n"
+    },
+    {
+      "source": "common/reference/stages/spec.md",
+      "start": 19,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -27,2 +32,2 @@ Follow `<common-root>/reference/stage-common.md` throughout. The spec has no pha\n-2. Spawn the writer on `roles.design_writer` to write `docs/spec.md` from\n-   `<common-root>/templates/spec.md`. Inputs: the intake record, `docs/design/` when it\n"
+    },
+    {
+      "source": "common/reference/stages/spec.md",
+      "start": 32,
+      "count": 2,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -32 +37 @@ Follow `<common-root>/reference/stage-common.md` throughout. The spec has no pha\n-   - each design choice in `docs/design/` the spec relies on is a decision, citing the\n"
+    },
+    {
+      "source": "common/reference/stages/spec.md",
+      "start": 37,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -42 +47 @@ Follow `<common-root>/reference/stage-common.md` throughout. The spec has no pha\n-1. Run the pre-review gate on `docs/spec.md` and `docs/GLOSSARY.md` (subject `spec`), with\n"
+    },
+    {
+      "source": "common/reference/stages/spec.md",
+      "start": 47,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -45,4 +50,4 @@ Follow `<common-root>/reference/stage-common.md` throughout. The spec has no pha\n-   writing `docs/risks.md`.\n-3. Run review laps with `review-document`. Document: `docs/spec.md`. Inputs: the intake\n-   record, `docs/GLOSSARY.md`, `docs/design/`, `docs/risks.md` and the gate record\n-   `docs/supporting/gates/spec.md`, each when it exists: the spec may cite the risk report\n"
+    },
+    {
+      "source": "common/reference/stages/spec.md",
+      "start": 50,
+      "count": 4,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -52 +57 @@ Follow `<common-root>/reference/stage-common.md` throughout. The spec has no pha\n-   intake question it came from (RULE-6); with `docs/design/`, its choices as decisions\n"
+    },
+    {
+      "source": "common/reference/stages/spec.md",
+      "start": 57,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -55 +60 @@ Follow `<common-root>/reference/stage-common.md` throughout. The spec has no pha\n-   documents are `docs/spec.md docs/GLOSSARY.md docs/PROPOSALS.md`, and\n"
+    },
+    {
+      "source": "common/reference/stages/spec.md",
+      "start": 60,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -58,2 +63,2 @@ Follow `<common-root>/reference/stage-common.md` throughout. The spec has no pha\n-   known issues list unchanged in the same commit, `spec: approved by user`. The question: approve `docs/spec.md`, or request\n-   changes, with what \"Approval\" lists. Awaiting: `docs/spec.md`.\n"
+    },
+    {
+      "source": "common/reference/stages/spec.md",
+      "start": 63,
+      "count": 2,
+      "prefix": "+"
+    },
+    {
+      "literal": "diff --git a/common/scripts/amc_check.py b/common/scripts/amc_check.py\nindex 18f9290b..35fa4d13 100644\n--- a/common/scripts/amc_check.py\n+++ b/common/scripts/amc_check.py\n@@ -66,0 +67 @@ import amc_readiness as readiness_policy\n"
+    },
+    {
+      "source": "common/scripts/amc_check.py",
+      "start": 67,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -74,0 +76 @@ REQUIRED = {\n"
+    },
+    {
+      "source": "common/scripts/amc_check.py",
+      "start": 76,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -427 +429,3 @@ def cmd_decision(args):\n-    folder = Path(args.root).resolve() / DECISIONS\n"
+    },
+    {
+      "source": "common/scripts/amc_check.py",
+      "start": 429,
+      "count": 3,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -482 +486 @@ def issue_provenance(root, base=\"main\"):\n-        if not record.startswith(\"docs/supporting/\") or not target.is_relative_to(root) or not target.is_file():\n"
+    },
+    {
+      "source": "common/scripts/amc_check.py",
+      "start": 486,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -496,0 +501,5 @@ def issue_provenance(root, base=\"main\"):\n"
+    },
+    {
+      "source": "common/scripts/amc_check.py",
+      "start": 501,
+      "count": 5,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -606 +615 @@ def review_limit(folder, base, through=None):\n-    subject = folder.as_posix().split('/docs/supporting/reviews/', 1)[-1]\n"
+    },
+    {
+      "source": "common/scripts/amc_check.py",
+      "start": 615,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -638 +647 @@ def validate_review_scope(meta, path, lap):\n-            or set(scope) - {'subject','lap','limit','authorizations','split','source_revision'}\n"
+    },
+    {
+      "source": "common/scripts/amc_check.py",
+      "start": 647,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -644 +653,2 @@ def validate_review_scope(meta, path, lap):\n-    suffix = Path('docs/supporting/reviews') / scope['subject'] / f'lap-{lap}.md'\n"
+    },
+    {
+      "source": "common/scripts/amc_check.py",
+      "start": 653,
+      "count": 2,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -646,0 +657,2 @@ def validate_review_scope(meta, path, lap):\n"
+    },
+    {
+      "source": "common/scripts/amc_check.py",
+      "start": 657,
+      "count": 2,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -649 +661 @@ def validate_review_scope(meta, path, lap):\n-        _, members = _split_declarations(Source(root))\n"
+    },
+    {
+      "source": "common/scripts/amc_check.py",
+      "start": 661,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -657 +669 @@ def validate_review_scope(meta, path, lap):\n-        declaration = SPLIT_ROOT + member['parent'] + '.json'\n"
+    },
+    {
+      "source": "common/scripts/amc_check.py",
+      "start": 669,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -663 +675,2 @@ def validate_review_scope(meta, path, lap):\n-                    'split':{'parent':member['parent'], 'sha256':sha}, 'source_revision':source_revision}\n"
+    },
+    {
+      "source": "common/scripts/amc_check.py",
+      "start": 675,
+      "count": 2,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -841,3 +854,5 @@ def cmd_review(args):\n-    if '/docs/supporting/reviews/' in output:\n-        root, tail = output.rsplit('/docs/supporting/reviews/', 1)\n-        subject = str(Path(tail).parent)\n"
+    },
+    {
+      "source": "common/scripts/amc_check.py",
+      "start": 854,
+      "count": 5,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -919 +934 @@ class Source:\n-    def __init__(self, root, ref=None):\n"
+    },
+    {
+      "source": "common/scripts/amc_check.py",
+      "start": 934,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -920,0 +936,21 @@ class Source:\n"
+    },
+    {
+      "source": "common/scripts/amc_check.py",
+      "start": 936,
+      "count": 21,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -922,0 +959 @@ class Source:\n"
+    },
+    {
+      "source": "common/scripts/amc_check.py",
+      "start": 959,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -924 +961 @@ class Source:\n-            return (self.root / path).is_file()\n"
+    },
+    {
+      "source": "common/scripts/amc_check.py",
+      "start": 961,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -927 +964,2 @@ class Source:\n-    def read(self, path):\n"
+    },
+    {
+      "source": "common/scripts/amc_check.py",
+      "start": 964,
+      "count": 2,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -929,2 +967,8 @@ class Source:\n-            return (self.root / path).read_text()\n-        return \"\\n\".join(_git(self.root, \"show\", f\"{self.ref}:{path}\")) + \"\\n\"\n"
+    },
+    {
+      "source": "common/scripts/amc_check.py",
+      "start": 967,
+      "count": 8,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -932,0 +977 @@ class Source:\n"
+    },
+    {
+      "source": "common/scripts/amc_check.py",
+      "start": 977,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -951,0 +997,92 @@ def _git_ok(root, *argv):\n"
+    },
+    {
+      "source": "common/scripts/amc_check.py",
+      "start": 997,
+      "count": 92,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -956,0 +1094,27 @@ SUBJECT_NAME = re.compile(r'[A-Za-z0-9_-]+(?:/[A-Za-z0-9_-]+)*')\n"
+    },
+    {
+      "source": "common/scripts/amc_check.py",
+      "start": 1094,
+      "count": 27,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -958 +1122 @@ def _review_bytes(src, path):\n-    if not isinstance(path, str) or not path.startswith('docs/supporting/'):\n"
+    },
+    {
+      "source": "common/scripts/amc_check.py",
+      "start": 1122,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -1006 +1170 @@ def _split_child_laps(src, subject):\n-    rows = _subject_laps(src, subject);prefix = REVIEW_ROOT + subject + '/'\n"
+    },
+    {
+      "source": "common/scripts/amc_check.py",
+      "start": 1170,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -1047,2 +1211,2 @@ def _subject_laps(src, subject):\n-    for path in src.list(REVIEW_ROOT + subject):\n-        match = re.fullmatch(re.escape(REVIEW_ROOT + subject) + r'/lap-([1-9][0-9]*)\\.md', path)\n"
+    },
+    {
+      "source": "common/scripts/amc_check.py",
+      "start": 1211,
+      "count": 2,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -1061 +1225 @@ def _split_declarations(src):\n-    paths = set(src.list(SPLIT_ROOT, '.json'))\n"
+    },
+    {
+      "source": "common/scripts/amc_check.py",
+      "start": 1225,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -1063,2 +1227,2 @@ def _split_declarations(src):\n-        history = {p for p in _git(src.root, 'log', '--format=', '--name-only', src.ref or 'HEAD', '--', SPLIT_ROOT)\n-                   if p.startswith(SPLIT_ROOT) and p.endswith('.json')}\n"
+    },
+    {
+      "source": "common/scripts/amc_check.py",
+      "start": 1227,
+      "count": 2,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -1073 +1237 @@ def _split_declarations(src):\n-                or d['parent'].split('/')[0] == 'splits' or path != SPLIT_ROOT + d['parent'] + '.json'\n"
+    },
+    {
+      "source": "common/scripts/amc_check.py",
+      "start": 1237,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -1098 +1262 @@ def _split_declarations(src):\n-        old_outcomes = REVIEW_ROOT + d['parent'] + '/settlements.json'\n"
+    },
+    {
+      "source": "common/scripts/amc_check.py",
+      "start": 1262,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -1148,3 +1312,4 @@ def _split_requirements(src, declaration, extra_ref=None):\n-    scope = declaration['scope'];current = Source(src.root, scope['source_ref']) if scope['source_ref'] else src\n-    sources = [Source(src.root, scope['base']), current]\n-    if extra_ref:sources.append(Source(src.root, extra_ref))\n"
+    },
+    {
+      "source": "common/scripts/amc_check.py",
+      "start": 1312,
+      "count": 4,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -1153 +1318 @@ def _split_requirements(src, declaration, extra_ref=None):\n-    commands, paths, patterns, documents = set(), {'docs/spec.md'}, set(), set()\n"
+    },
+    {
+      "source": "common/scripts/amc_check.py",
+      "start": 1318,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -1155 +1320 @@ def _split_requirements(src, declaration, extra_ref=None):\n-        if not source.exists('docs/spec.md'):\n"
+    },
+    {
+      "source": "common/scripts/amc_check.py",
+      "start": 1320,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -1158 +1323 @@ def _split_requirements(src, declaration, extra_ref=None):\n-            spec = parse_frontmatter_text(source.read('docs/spec.md'), 'docs/spec.md')\n"
+    },
+    {
+      "source": "common/scripts/amc_check.py",
+      "start": 1323,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -1161 +1326 @@ def _split_requirements(src, declaration, extra_ref=None):\n-        if spec.get('type') != 'spec' or check_fields('docs/spec.md', spec, {}):\n"
+    },
+    {
+      "source": "common/scripts/amc_check.py",
+      "start": 1326,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -1171 +1336 @@ def _split_requirements(src, declaration, extra_ref=None):\n-            brief = 'docs/' + parent + '.md';fields = source.frontmatter(brief) or {}\n"
+    },
+    {
+      "source": "common/scripts/amc_check.py",
+      "start": 1336,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -1181,2 +1346,2 @@ def _split_requirements(src, declaration, extra_ref=None):\n-                documents.update(n for n in source.list('docs/phase-' + phase[1])\n-                                 if re.fullmatch(r'docs/phase-' + phase[1] + r'/wave-[1-9][0-9]*/[^/]+\\.md', n))\n"
+    },
+    {
+      "source": "common/scripts/amc_check.py",
+      "start": 1346,
+      "count": 2,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -1184 +1349 @@ def _split_requirements(src, declaration, extra_ref=None):\n-                documents.add('docs/spec.md' if parent == 'spec' else 'docs/risks.md')\n"
+    },
+    {
+      "source": "common/scripts/amc_check.py",
+      "start": 1349,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -1186,2 +1351,2 @@ def _split_requirements(src, declaration, extra_ref=None):\n-                documents.add('docs/supporting/phase-' + phase[1] + '-spec-change.md'\n-                              if phase[2] == 'spec-change' else 'docs/' + parent + '.md')\n"
+    },
+    {
+      "source": "common/scripts/amc_check.py",
+      "start": 1351,
+      "count": 2,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -1193 +1358 @@ def _split_requirements(src, declaration, extra_ref=None):\n-                proposal = 'docs/supporting/phase-' + phase[1] + '-spec-change.md'\n"
+    },
+    {
+      "source": "common/scripts/amc_check.py",
+      "start": 1358,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -1197 +1362 @@ def _split_requirements(src, declaration, extra_ref=None):\n-    if phase:paths.add('docs/phase-' + phase[1] + '/plan.md')\n"
+    },
+    {
+      "source": "common/scripts/amc_check.py",
+      "start": 1362,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -1217 +1382 @@ def _split_requirements(src, declaration, extra_ref=None):\n-    optional = {'docs/phase-' + phase[1] + '/plan.md'} if phase else set()\n"
+    },
+    {
+      "source": "common/scripts/amc_check.py",
+      "start": 1382,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -1262 +1427 @@ def _split_settlements(src, declaration, child, last, findings, exhausted):\n-    path = REVIEW_ROOT + subject + '/settlements.json'\n"
+    },
+    {
+      "source": "common/scripts/amc_check.py",
+      "start": 1427,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -1294,2 +1459,2 @@ def _split_settlements(src, declaration, child, last, findings, exhausted):\n-        own = REVIEW_ROOT + subject + '/triage.md'\n-        parent = REVIEW_ROOT + declaration['parent']\n"
+    },
+    {
+      "source": "common/scripts/amc_check.py",
+      "start": 1459,
+      "count": 2,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -1380 +1545 @@ def review_admission(root, subject, lap):\n-        return {'subject':subject, 'lap':lap}\n"
+    },
+    {
+      "source": "common/scripts/amc_check.py",
+      "start": 1545,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -1386 +1551 @@ def review_admission(root, subject, lap):\n-    previous = str((Path(root)/REVIEW_ROOT/previous_subject/f'lap-{lap-1}.md').resolve()) if lap > 1 else None\n"
+    },
+    {
+      "source": "common/scripts/amc_check.py",
+      "start": 1551,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -1391 +1556,2 @@ def review_admission(root, subject, lap):\n-                            'source_revision':source_revision}}\n"
+    },
+    {
+      "source": "common/scripts/amc_check.py",
+      "start": 1556,
+      "count": 2,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -1403 +1569 @@ def _reviews(src, prefix):\n-        m = re.fullmatch(r\"docs/supporting/reviews/(.+)/lap-(\\d+)\\.md\", path)\n"
+    },
+    {
+      "source": "common/scripts/amc_check.py",
+      "start": 1569,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -1417 +1583 @@ def _reviews(src, prefix):\n-        if (REVIEW_ROOT + parent).startswith(prefix):\n"
+    },
+    {
+      "source": "common/scripts/amc_check.py",
+      "start": 1583,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -1439 +1605 @@ def _common_dir(root):\n-def _run_state(common, n, slug):\n"
+    },
+    {
+      "source": "common/scripts/amc_check.py",
+      "start": 1605,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -1443 +1609 @@ def _run_state(common, n, slug):\n-        data = json.loads((common / \"amc-runs\" / f\"phase-{n}\" / f\"{slug}.json\").read_text())\n"
+    },
+    {
+      "source": "common/scripts/amc_check.py",
+      "start": 1609,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -1450,3 +1616,4 @@ def _run_state(common, n, slug):\n-def _phase(root, n, name, current):\n-    branch = f\"amc/phase-{n}\"\n-    complete = _git_ok(root, \"cat-file\", \"-e\", f\"main:docs/phase-{n}/closeout.md\")\n"
+    },
+    {
+      "source": "common/scripts/amc_check.py",
+      "start": 1616,
+      "count": 4,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -1457 +1624 @@ def _phase(root, n, name, current):\n-        src = Source(root)\n"
+    },
+    {
+      "source": "common/scripts/amc_check.py",
+      "start": 1624,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -1459 +1626 @@ def _phase(root, n, name, current):\n-        src = Source(root, branch)\n"
+    },
+    {
+      "source": "common/scripts/amc_check.py",
+      "start": 1626,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -1461 +1628 @@ def _phase(root, n, name, current):\n-        src = Source(root, \"main\")\n"
+    },
+    {
+      "source": "common/scripts/amc_check.py",
+      "start": 1628,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -1464 +1631 @@ def _phase(root, n, name, current):\n-    base = f\"docs/phase-{n}\"\n"
+    },
+    {
+      "source": "common/scripts/amc_check.py",
+      "start": 1631,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -1469 +1636 @@ def _phase(root, n, name, current):\n-    reviews = _reviews(src, f\"docs/supporting/reviews/phase-{n}\")\n"
+    },
+    {
+      "source": "common/scripts/amc_check.py",
+      "start": 1636,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -1487 +1654 @@ def _phase(root, n, name, current):\n-            \"run\": _run_state(common, n, m.group(2))})\n"
+    },
+    {
+      "source": "common/scripts/amc_check.py",
+      "start": 1654,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -1603,0 +1771,8 @@ def project_status(root, activity=\"\"):\n"
+    },
+    {
+      "source": "common/scripts/amc_check.py",
+      "start": 1771,
+      "count": 8,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -1605 +1780,2 @@ def project_status(root, activity=\"\"):\n-    intake_path = \"docs/supporting/intake.md\"\n"
+    },
+    {
+      "source": "common/scripts/amc_check.py",
+      "start": 1780,
+      "count": 2,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -1607 +1783 @@ def project_status(root, activity=\"\"):\n-    spec = work.frontmatter(\"docs/spec.md\")\n"
+    },
+    {
+      "source": "common/scripts/amc_check.py",
+      "start": 1783,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -1615,0 +1792 @@ def project_status(root, activity=\"\"):\n"
+    },
+    {
+      "source": "common/scripts/amc_check.py",
+      "start": 1792,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -1619,3 +1796,5 @@ def project_status(root, activity=\"\"):\n-        \"risks\": _risks(work.frontmatter(\"docs/risks.md\")),\n-        \"reviews\": _reviews(work, \"docs/supporting/reviews/spec\"),\n-        \"phases\": [_phase(root, n, name, current) for n, name in enumerate(names, 1)],\n"
+    },
+    {
+      "source": "common/scripts/amc_check.py",
+      "start": 1796,
+      "count": 5,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -1623,0 +1803,2 @@ def project_status(root, activity=\"\"):\n"
+    },
+    {
+      "source": "common/scripts/amc_check.py",
+      "start": 1803,
+      "count": 2,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -1644,0 +1826 @@ def compact_status(status, root):\n"
+    },
+    {
+      "source": "common/scripts/amc_check.py",
+      "start": 1826,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -1648,2 +1830,3 @@ def compact_status(status, root):\n-    if (Path(root) / \"docs\" / \"supporting\" / \"handoff.md\").is_file():\n-        out[\"handoff\"] = \"docs/supporting/handoff.md\"\n"
+    },
+    {
+      "source": "common/scripts/amc_check.py",
+      "start": 1830,
+      "count": 3,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -1677,0 +1861 @@ def cmd_approve(args):\n"
+    },
+    {
+      "source": "common/scripts/amc_check.py",
+      "start": 1861,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -1678,0 +1863,4 @@ def cmd_approve(args):\n"
+    },
+    {
+      "source": "common/scripts/amc_check.py",
+      "start": 1863,
+      "count": 4,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -1742 +1930,2 @@ def cmd_mark(args):\n-    folder = _require_common(args.root) / \"amc-runs\" / f\"phase-{args.phase}\"\n"
+    },
+    {
+      "source": "common/scripts/amc_check.py",
+      "start": 1930,
+      "count": 2,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -1744,0 +1934,2 @@ def cmd_mark(args):\n"
+    },
+    {
+      "source": "common/scripts/amc_check.py",
+      "start": 1934,
+      "count": 2,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -1770 +1961,3 @@ def cmd_stage(args):\n-    print(f\"stage {args.name}\" + (f\" phase {args.phase}\" if needs_phase else \"\"))\n"
+    },
+    {
+      "source": "common/scripts/amc_check.py",
+      "start": 1961,
+      "count": 3,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -1778,0 +1972 @@ def cmd_lock(args):\n"
+    },
+    {
+      "source": "common/scripts/amc_check.py",
+      "start": 1972,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -1785 +1979,2 @@ def cmd_lock(args):\n-            f.write(json.dumps({\"time\": _now(), \"what\": args.what}) + \"\\n\")\n"
+    },
+    {
+      "source": "common/scripts/amc_check.py",
+      "start": 1979,
+      "count": 2,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -1807,0 +2003,18 @@ def main(argv=None):\n"
+    },
+    {
+      "source": "common/scripts/amc_check.py",
+      "start": 2003,
+      "count": 18,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -1868,0 +2082 @@ def main(argv=None):\n"
+    },
+    {
+      "source": "common/scripts/amc_check.py",
+      "start": 2082,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -1879,0 +2094 @@ def main(argv=None):\n"
+    },
+    {
+      "source": "common/scripts/amc_check.py",
+      "start": 2094,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -1897 +2112,4 @@ def main(argv=None):\n-                \"decision\": cmd_decision, \"issues\": cmd_issues, **host_commands}\n"
+    },
+    {
+      "source": "common/scripts/amc_check.py",
+      "start": 2112,
+      "count": 4,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -1900 +2118 @@ def main(argv=None):\n-    except CheckError as e:\n"
+    },
+    {
+      "source": "common/scripts/amc_check.py",
+      "start": 2118,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "diff --git a/common/scripts/amc_context.py b/common/scripts/amc_context.py\nnew file mode 100644\nindex 00000000..2ae80d96\n--- /dev/null\n+++ b/common/scripts/amc_context.py\n@@ -0,0 +1,510 @@\n"
+    },
+    {
+      "source": "common/scripts/amc_context.py",
+      "start": 1,
+      "count": 510,
+      "prefix": "+"
+    },
+    {
+      "literal": "diff --git a/common/scripts/amc_readiness.py b/common/scripts/amc_readiness.py\nindex 5d2b9891..57586255 100644\n--- a/common/scripts/amc_readiness.py\n+++ b/common/scripts/amc_readiness.py\n@@ -80 +80,4 @@ def _checked_resolution(core, src, item, source, action):\n-    fixed = core.Source(src.root, commit)\n"
+    },
+    {
+      "source": "common/scripts/amc_readiness.py",
+      "start": 80,
+      "count": 4,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -83 +86 @@ def _checked_resolution(core, src, item, source, action):\n-        if fixed.exists('docs/spec.md'):\n"
+    },
+    {
+      "source": "common/scripts/amc_readiness.py",
+      "start": 86,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -245 +248,2 @@ def effective(core, src, review_path, triage_path=None, allowed_parent=None):\n-        subject = str(Path(review_path).parent).removeprefix(core.REVIEW_ROOT)\n"
+    },
+    {
+      "source": "common/scripts/amc_readiness.py",
+      "start": 248,
+      "count": 2,
+      "prefix": "+"
+    },
+    {
+      "literal": "diff --git a/common/templates/plan.md b/common/templates/plan.md\nindex 4b5d4ff9..5480f5c6 100644\n--- a/common/templates/plan.md\n+++ b/common/templates/plan.md\n@@ -15 +15 @@ ui: <yes if this phase builds or changes a user interface, else no>\n-<with ui: yes, the screens of docs/design/ this phase builds and the files that render them;\n"
+    },
+    {
+      "source": "common/templates/plan.md",
+      "start": 15,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -17 +17 @@ each screen the phase needs that the design lacks: `Gap: <screen>` (RULE-34). Wi\n-docs/design/: the screens, their content, layout and interactions, and the files that render\n"
+    },
+    {
+      "source": "common/templates/plan.md",
+      "start": 17,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "diff --git a/common/templates/review-briefs.md b/common/templates/review-briefs.md\nindex b9ce6be3..eac7d8c7 100644\n--- a/common/templates/review-briefs.md\n+++ b/common/templates/review-briefs.md\n@@ -2,2 +2,2 @@ You are the adversarial reviewer (RULE-3) of the brief set for phase <N> of the\n-this repository. Read only: docs/phase-<N>/plan.md, every brief under docs/phase-<N>/wave-*/,\n-the frontmatter of docs/spec.md, and docs/GLOSSARY.md. Do not look anywhere else. Review the\n"
+    },
+    {
+      "source": "common/templates/review-briefs.md",
+      "start": 2,
+      "count": 2,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -57 +57 @@ that names a document by its role means its path in the first paragraph's list)\n-fix's diff, `git diff <previous lap's commit> -- docs/phase-<N>/wave-*`, and the named affected-boundary evidence. In\n"
+    },
+    {
+      "source": "common/templates/review-briefs.md",
+      "start": 57,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "diff --git a/common/templates/review-document.md b/common/templates/review-document.md\nindex 22692354..a72b651c 100644\n--- a/common/templates/review-document.md\n+++ b/common/templates/review-document.md\n@@ -3 +3 @@ repository. Read only: <document path>, docs/GLOSSARY.md, <its inputs, e.g.\n-docs/supporting/intake.md or docs/spec.md>. Do not look anywhere else.\n"
+    },
+    {
+      "source": "common/templates/review-document.md",
+      "start": 3,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "diff --git a/common/tests/fixture_host/scripts/amc_host.py b/common/tests/fixture_host/scripts/amc_host.py\nnew file mode 100644\nindex 00000000..e22ec106\n--- /dev/null\n+++ b/common/tests/fixture_host/scripts/amc_host.py\n@@ -0,0 +1,8 @@\n"
+    },
+    {
+      "source": "common/tests/fixture_host/scripts/amc_host.py",
+      "start": 1,
+      "count": 8,
+      "prefix": "+"
+    },
+    {
+      "literal": "diff --git a/common/tests/test_amc_check.py b/common/tests/test_amc_check.py\nindex 02fd60a4..64b3ff21 100644\n--- a/common/tests/test_amc_check.py\n+++ b/common/tests/test_amc_check.py\n@@ -512,0 +513,17 @@ class StatusCommand(TempDir):\n"
+    },
+    {
+      "source": "common/tests/test_amc_check.py",
+      "start": 513,
+      "count": 17,
+      "prefix": "+"
+    },
+    {
+      "literal": "diff --git a/common/tests/test_deliverables.py b/common/tests/test_deliverables.py\nnew file mode 100644\nindex 00000000..ef8be129\n--- /dev/null\n+++ b/common/tests/test_deliverables.py\n@@ -0,0 +1,230 @@\n"
+    },
+    {
+      "source": "common/tests/test_deliverables.py",
+      "start": 1,
+      "count": 230,
+      "prefix": "+"
+    }
+  ],
+  "complete_original_diff_sha256": "6ff9816d45f1376eb9232668917830677c19e474818cdbadcf029a6bce9e5028",
+  "complete_original_diff_bytes": 112494
+}

@@ -1,0 +1,11 @@
+{
+  "verdict": "ready",
+  "resolved": [
+    {
+      "finding": 1,
+      "status": "RESOLVED",
+      "evidence": "cache-preservation.json:4-13 records baseline path/hash, baseline_entry_count 74, actual_entry_count 74 and empty missing/added/changed lists, its expected (lines 15-88) and actual (lines 91-164) maps each hold the same 74 keys with identical hashes, validation.md:89-90 now matches that result, and the prior 73-file result is preserved in cache-preservation-before-erratum.json:4 and described at validation.md:98-101 and review-resolutions.md:115-121."
+    }
+  ],
+  "findings": []
+}

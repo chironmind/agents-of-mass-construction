@@ -1,0 +1,93 @@
+{
+ "type": "lap-7 to readiness-baseline resumption map",
+ "predecessor": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-7/",
+ "lap7": {
+  "candidate-proposal.md": {
+   "sha256": "15bdc230bbc830a68df7741843b83478d05dc933efc606b78af321e194bb97a6",
+   "fate": "rebased: rc2-code/candidate-proposal.md (pinned base, frozen producers, effective readiness, commands)"
+  },
+  "estimate.json": {
+   "sha256": "de1c3c9f20f9939435828e4501b42dcdc6286b6e4f64d0b117bca0c75a0385ca",
+   "fate": "regenerated"
+  },
+  "fix-map.json": {
+   "sha256": "de5cab06cf0638fe1fe349e96baa132dd6bac3e6e38a39cddff8e145b43cc543",
+   "fate": "regenerated"
+  },
+  "forecast.json": {
+   "sha256": "9c0454257de14003f0d919667eedc7797474cf24edc5cbb66bdbfdb523fc811d",
+   "fate": "regenerated"
+  },
+  "instructions-docs.draft.txt": {
+   "sha256": "882af23f34cfd20bade5c1f9c065aadc9736dc52499be8ac8071e10d6284b412",
+   "fate": "rebased: rc2-code/instructions-docs.draft.txt (adopted severity rule)"
+  },
+  "instructions-host.draft.txt": {
+   "sha256": "512fcd0a294a7e84de7ea886a82157b0e05f54b227e026136f03f6bfb90d93c9",
+   "fate": "rebased: rc2-code/instructions-host.draft.txt (adopted severity rule)"
+  },
+  "instructions-transport.draft.txt": {
+   "sha256": "93d51422a00116a18758026c0f637d8105e1e458dae993b36165bcbab705b7dd",
+   "fate": "rebased: rc2-code/instructions-transport.draft.txt (adopted severity rule)"
+  },
+  "manifest.json": {
+   "sha256": "66d1f0b14db32ff0736a81d8baeea4757c4a9a9da06f0e5c66133468c4a8d7fc",
+   "fate": "regenerated"
+  },
+  "measure_lap7.py": {
+   "sha256": "79d56b2084638e282a725ba72e803e8ef051804f219cf4bef421e9af6cf609ae",
+   "fate": "rebased: rc2-code/measure_rc2.py (paths, schedule and usage wording)"
+  },
+  "mechanism.json": {
+   "sha256": "2c40aef4ff0fb5f95652f55a1cb8b29d9afe4c8ec76a4b82fcb5ebbb40861d6c",
+   "fate": "regenerated: rc2-code/mechanism.json (work files, reader, frozen producers)"
+  },
+  "rc2_code_dispatch.py": {
+   "sha256": "7bdb7fdf79e577846b12884eefcf85d7d8adf53391e4ab350d033975d53b1654",
+   "fate": "rebased: rc2-code/rc2_code_dispatch.py (work, reader and frozen producer bindings; effective-readiness settlement)"
+  },
+  "rc2_code_review.py": {
+   "sha256": "ff11fee60e3dfd9daa3bd36760de8783c803df90bbd877a18739ee710d4801e2",
+   "fate": "rebased: rc2-code/rc2_code_review.py (default adoption path; settle report mode; L6-1 recovery unchanged)"
+  },
+  "rc2_code_split.py": {
+   "sha256": "516c632f835e9fe5739a2810cf1f318fa2a205bf94847991a91d5440cb7b7ccb",
+   "fate": "rebased: rc2-code/rc2_code_split.py (location, rebased declaration, producers from the frozen package)"
+  },
+  "responses.md": {
+   "sha256": "e27bc582b3a50388263e739c7497e12a79db1af53e1f2e42c23ac86d4d736bf9",
+   "fate": "history only"
+  },
+  "selection.json": {
+   "sha256": "936e5743d3326111db8165816a9764f204b366314bc3f72dd508e11db4413451",
+   "fate": "rebased: rc2-code/selection.json (pinned revision, product trees, successor paths)"
+  },
+  "test_lap7.py": {
+   "sha256": "a9e79b7326e8fbbd7cd17c43010b3f13b3fb3aff99f9523df20e7ecac66640cf",
+   "fate": "rebased: rc2-code/test_rc2.py (frozen producers, effective-readiness settlement cases)"
+  }
+ },
+ "successor": {
+  "candidate-proposal.md": "63a69d9c930b52f172001a6e5e373d8b91ac3c33fbeeae96806dfbac4803d5d5",
+  "instructions-docs.draft.txt": "ecaa19af1276aa8cd07a87af2922c3a5c5fdec17967b050ca369eae0554e46a8",
+  "instructions-host.draft.txt": "0f823a14da70f14ddf7a8a52d5e2dfad74287b04a0ce5e9e1680e3d737b664f9",
+  "instructions-transport.draft.txt": "8b686cb180e09e1b94a767bff72fd6aa3d4a8b42ec2ffa3a7067434e81592916",
+  "measure_rc2.py": "3c0d08dfeb82f02e039cfaa19b78e3e128c2b0d637cd5c43035a14d82b2b4f56",
+  "mechanism.json": "2c148308e8a17bcde036f79397d0631a32964ab2b92344c0e057f92eee33f3ed",
+  "rc2-code-split-declaration.json": "9ab0c80f60ac3ce29099e9a4d4375383665db0a4bedddf5e8621b0f19aa8f084",
+  "rc2_code_dispatch.py": "38b28c87b66e063941cefbabee0332b2efb7dfe6f9ac832e1e4c24c2ada0c7e0",
+  "rc2_code_review.py": "ec13b53b25a66d404144a7e5d408a85bd99ec21efb702573afc4cb5e70da5064",
+  "rc2_code_split.py": "bb4ba5b641b62441c426773d846bcafbe2a72596fc1720c4d9bc2fdc4dddbe41",
+  "selection.json": "536fa7d77f29b9a5013a557836b678cdaa02c74a57165f3a9a1e17707d66b562",
+  "test_rc2.py": "ea4cf1894676f127cd139beb36aeec46207b0dc0c179a21f4d260e0432c76f02"
+ },
+ "declaration": {
+  "from": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/rc2-code-split-declaration.json",
+  "to": "docs/supporting/claude-reviewer-continuity/resumption-2026-11-15/rc2-code/rc2-code-split-declaration.json",
+  "changed": ["type", "pinned_base"]
+ },
+ "findings": {
+  "L6-1": "locally corrected in lap 7, not independently re-reviewed (owner stop); recovery code carried unchanged",
+  "resolved at lap 6, unchanged": ["L2-1", "L2-3", "L3-2", "L4-2", "L5-1", "L5-2", "L5-3", "L5-4", "L5-5", "L5-6"]
+ }
+}

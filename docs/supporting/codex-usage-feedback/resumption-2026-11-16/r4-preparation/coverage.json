@@ -1,0 +1,2729 @@
+{
+  "source": "9ff7fe2a50043d8be078f63ab3652463de98768c",
+  "current_added_line_coverage": [
+    {
+      "path": "codex/scripts/amc_assets.py",
+      "current_changed_lines": 16,
+      "line_numbers": [
+        13,
+        20,
+        21,
+        42,
+        43,
+        54,
+        55,
+        107,
+        126,
+        170,
+        171,
+        172,
+        177,
+        178,
+        179,
+        180
+      ],
+      "covered": true,
+      "supplied_ranges": [
+        [
+          1,
+          185
+        ]
+      ]
+    },
+    {
+      "path": "codex/scripts/amc_audit.py",
+      "current_changed_lines": 1,
+      "line_numbers": [
+        80
+      ],
+      "covered": true,
+      "supplied_ranges": [
+        [
+          1,
+          98
+        ],
+        [
+          110,
+          110
+        ]
+      ]
+    },
+    {
+      "path": "codex/scripts/amc_evidence.py",
+      "current_changed_lines": 3,
+      "line_numbers": [
+        12,
+        115,
+        130
+      ],
+      "covered": true,
+      "supplied_ranges": [
+        [
+          1,
+          64
+        ],
+        [
+          84,
+          90
+        ],
+        [
+          100,
+          142
+        ],
+        [
+          155,
+          156
+        ]
+      ]
+    },
+    {
+      "path": "codex/scripts/amc_host.py",
+      "current_changed_lines": 81,
+      "line_numbers": [
+        26,
+        37,
+        38,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        134,
+        135,
+        136,
+        137,
+        138,
+        139,
+        140,
+        141,
+        142,
+        143,
+        144,
+        145,
+        146,
+        147,
+        148,
+        149,
+        150,
+        151,
+        152,
+        153,
+        154,
+        155,
+        156
+      ],
+      "covered": true,
+      "supplied_ranges": [
+        [
+          1,
+          8
+        ],
+        [
+          19,
+          48
+        ],
+        [
+          79,
+          79
+        ],
+        [
+          80,
+          80
+        ],
+        [
+          81,
+          156
+        ]
+      ]
+    },
+    {
+      "path": "codex/scripts/amc_manage.py",
+      "current_changed_lines": 63,
+      "line_numbers": [
+        17,
+        18,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        73,
+        74,
+        75,
+        126,
+        136,
+        183,
+        231,
+        261,
+        262,
+        263,
+        264,
+        289,
+        293,
+        297,
+        305,
+        307,
+        308,
+        314,
+        315,
+        316,
+        317,
+        318,
+        319,
+        320,
+        321,
+        322,
+        323,
+        324,
+        325,
+        326,
+        327,
+        328,
+        329,
+        330,
+        331,
+        332,
+        363,
+        364,
+        365,
+        366,
+        367,
+        374,
+        375,
+        376,
+        377,
+        378,
+        379,
+        381,
+        432,
+        439,
+        446,
+        467
+      ],
+      "covered": true,
+      "supplied_ranges": [
+        [
+          1,
+          487
+        ]
+      ]
+    },
+    {
+      "path": "codex/scripts/amc_pbbm.py",
+      "current_changed_lines": 11,
+      "line_numbers": [
+        82,
+        83,
+        84,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120
+      ],
+      "covered": true,
+      "supplied_ranges": [
+        [
+          1,
+          18
+        ],
+        [
+          33,
+          170
+        ],
+        [
+          239,
+          240
+        ]
+      ]
+    },
+    {
+      "path": "codex/scripts/amc_questions.py",
+      "current_changed_lines": 17,
+      "line_numbers": [
+        75,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        87,
+        119,
+        120,
+        121,
+        122,
+        136,
+        137,
+        139,
+        148,
+        149
+      ],
+      "covered": true,
+      "supplied_ranges": [
+        [
+          1,
+          56
+        ],
+        [
+          74,
+          169
+        ]
+      ]
+    },
+    {
+      "path": "codex/scripts/amc_review.py",
+      "current_changed_lines": 150,
+      "line_numbers": [
+        21,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        58,
+        60,
+        164,
+        184,
+        235,
+        236,
+        237,
+        238,
+        239,
+        240,
+        241,
+        242,
+        243,
+        244,
+        245,
+        246,
+        247,
+        248,
+        262,
+        294,
+        295,
+        296,
+        297,
+        298,
+        299,
+        300,
+        301,
+        302,
+        303,
+        304,
+        305,
+        306,
+        307,
+        308,
+        309,
+        310,
+        311,
+        312,
+        313,
+        314,
+        315,
+        316,
+        317,
+        318,
+        319,
+        320,
+        321,
+        322,
+        323,
+        324,
+        325,
+        326,
+        327,
+        328,
+        329,
+        330,
+        331,
+        332,
+        333,
+        334,
+        335,
+        336,
+        337,
+        338,
+        339,
+        340,
+        341,
+        342,
+        343,
+        344,
+        345,
+        346,
+        347,
+        348,
+        349,
+        350,
+        351,
+        352,
+        353,
+        354,
+        355,
+        356,
+        357,
+        358,
+        359,
+        360,
+        361,
+        362,
+        363,
+        364,
+        365,
+        366,
+        367,
+        368,
+        369,
+        370,
+        371,
+        372,
+        373,
+        374,
+        375,
+        376,
+        377,
+        378,
+        385,
+        389,
+        542,
+        548,
+        549,
+        671,
+        673,
+        683,
+        697,
+        712,
+        780,
+        781,
+        782,
+        783,
+        784,
+        785,
+        786,
+        787,
+        788,
+        792,
+        803,
+        811,
+        812,
+        813,
+        814,
+        815,
+        819,
+        820,
+        830
+      ],
+      "covered": true,
+      "supplied_ranges": [
+        [
+          1,
+          755
+        ],
+        [
+          769,
+          882
+        ],
+        [
+          927,
+          931
+        ]
+      ]
+    },
+    {
+      "path": "codex/scripts/amc_review_session.py",
+      "current_changed_lines": 30,
+      "line_numbers": [
+        15,
+        195,
+        196,
+        220,
+        221,
+        236,
+        237,
+        238,
+        239,
+        240,
+        241,
+        242,
+        243,
+        244,
+        245,
+        246,
+        247,
+        248,
+        249,
+        261,
+        262,
+        294,
+        296,
+        381,
+        385,
+        397,
+        398,
+        419,
+        432,
+        531
+      ],
+      "covered": true,
+      "supplied_ranges": [
+        [
+          1,
+          23
+        ],
+        [
+          45,
+          543
+        ]
+      ]
+    },
+    {
+      "path": "codex/scripts/amc_run.py",
+      "current_changed_lines": 131,
+      "line_numbers": [
+        17,
+        18,
+        57,
+        65,
+        66,
+        68,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        114,
+        115,
+        116,
+        117,
+        134,
+        135,
+        136,
+        139,
+        146,
+        287,
+        288,
+        435,
+        456,
+        503,
+        510,
+        611,
+        612,
+        639,
+        640,
+        641,
+        642,
+        643,
+        644,
+        645,
+        646,
+        647,
+        648,
+        649,
+        650,
+        651,
+        652,
+        653,
+        654,
+        655,
+        656,
+        657,
+        658,
+        659,
+        660,
+        661,
+        662,
+        663,
+        664,
+        665,
+        666,
+        667,
+        668,
+        669,
+        670,
+        671,
+        672,
+        673,
+        674,
+        675,
+        676,
+        677,
+        678,
+        679,
+        680,
+        681,
+        682,
+        683,
+        684,
+        685,
+        686,
+        687,
+        688,
+        689,
+        690,
+        691,
+        692,
+        693,
+        694,
+        695,
+        696,
+        697,
+        698,
+        699,
+        700,
+        701,
+        702,
+        703,
+        704,
+        705,
+        706,
+        707,
+        708,
+        709,
+        710,
+        711,
+        712,
+        713,
+        714,
+        715,
+        716,
+        717,
+        718,
+        719,
+        720,
+        721,
+        733,
+        735,
+        736,
+        754,
+        755,
+        757,
+        763,
+        770,
+        840,
+        868,
+        872
+      ],
+      "covered": true,
+      "supplied_ranges": [
+        [
+          1,
+          877
+        ]
+      ]
+    },
+    {
+      "path": "codex/scripts/amc_state.py",
+      "current_changed_lines": 44,
+      "line_numbers": [
+        121,
+        122,
+        126,
+        127,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        134,
+        135,
+        136,
+        137,
+        138,
+        139,
+        140,
+        141,
+        142,
+        143,
+        144,
+        145,
+        146,
+        147,
+        148,
+        149,
+        151,
+        156,
+        172,
+        173,
+        174,
+        175,
+        184,
+        195,
+        213,
+        214,
+        215,
+        216,
+        217,
+        218,
+        219,
+        220,
+        235,
+        248
+      ],
+      "covered": true,
+      "supplied_ranges": [
+        [
+          1,
+          69
+        ],
+        [
+          91,
+          185
+        ],
+        [
+          192,
+          195
+        ],
+        [
+          209,
+          254
+        ]
+      ]
+    },
+    {
+      "path": "codex/scripts/amc_usage.py",
+      "current_changed_lines": 5,
+      "line_numbers": [
+        14,
+        69,
+        70,
+        75,
+        241
+      ],
+      "covered": true,
+      "supplied_ranges": [
+        [
+          1,
+          37
+        ],
+        [
+          58,
+          79
+        ],
+        [
+          88,
+          95
+        ],
+        [
+          190,
+          283
+        ],
+        [
+          394,
+          395
+        ]
+      ]
+    },
+    {
+      "path": "codex/tests/test_deliverables.py",
+      "current_changed_lines": 205,
+      "line_numbers": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        134,
+        135,
+        136,
+        137,
+        138,
+        139,
+        140,
+        141,
+        142,
+        143,
+        144,
+        145,
+        146,
+        147,
+        148,
+        149,
+        150,
+        151,
+        152,
+        153,
+        154,
+        155,
+        156,
+        157,
+        158,
+        159,
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167,
+        168,
+        169,
+        170,
+        171,
+        172,
+        173,
+        174,
+        175,
+        176,
+        177,
+        178,
+        179,
+        180,
+        181,
+        182,
+        183,
+        184,
+        185,
+        186,
+        187,
+        188,
+        189,
+        190,
+        191,
+        192,
+        193,
+        194,
+        195,
+        196,
+        197,
+        198,
+        199,
+        200,
+        201,
+        202,
+        203,
+        204,
+        205
+      ],
+      "covered": true,
+      "supplied_ranges": [
+        [
+          1,
+          205
+        ]
+      ]
+    },
+    {
+      "path": "codex/tests/test_review_sessions.py",
+      "current_changed_lines": 130,
+      "line_numbers": [
+        3,
+        171,
+        172,
+        173,
+        174,
+        175,
+        176,
+        177,
+        178,
+        179,
+        180,
+        181,
+        182,
+        183,
+        184,
+        185,
+        186,
+        187,
+        421,
+        422,
+        423,
+        424,
+        425,
+        426,
+        427,
+        428,
+        429,
+        430,
+        431,
+        432,
+        433,
+        434,
+        435,
+        436,
+        437,
+        438,
+        439,
+        440,
+        441,
+        442,
+        443,
+        444,
+        445,
+        446,
+        447,
+        448,
+        449,
+        450,
+        451,
+        452,
+        453,
+        454,
+        455,
+        456,
+        457,
+        458,
+        459,
+        460,
+        461,
+        462,
+        463,
+        464,
+        465,
+        466,
+        467,
+        468,
+        469,
+        470,
+        471,
+        472,
+        473,
+        474,
+        475,
+        476,
+        477,
+        478,
+        479,
+        480,
+        481,
+        482,
+        483,
+        484,
+        485,
+        486,
+        487,
+        488,
+        489,
+        490,
+        491,
+        492,
+        493,
+        494,
+        495,
+        496,
+        497,
+        498,
+        499,
+        500,
+        501,
+        502,
+        503,
+        504,
+        505,
+        506,
+        507,
+        508,
+        509,
+        510,
+        511,
+        512,
+        513,
+        514,
+        515,
+        516,
+        517,
+        518,
+        519,
+        520,
+        521,
+        522,
+        523,
+        524,
+        525,
+        526,
+        527,
+        528,
+        529,
+        530,
+        531,
+        532
+      ],
+      "covered": true,
+      "supplied_ranges": [
+        [
+          1,
+          52
+        ],
+        [
+          117,
+          186
+        ],
+        [
+          187,
+          187
+        ],
+        [
+          421,
+          534
+        ]
+      ]
+    },
+    {
+      "path": "codex/tests/test_runtime.py",
+      "current_changed_lines": 42,
+      "line_numbers": [
+        125,
+        126,
+        127,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        134,
+        135,
+        136,
+        137,
+        138,
+        139,
+        140,
+        141,
+        142,
+        143,
+        144,
+        145,
+        146,
+        147,
+        148,
+        149,
+        150,
+        151,
+        152,
+        153,
+        154,
+        155,
+        156,
+        157,
+        158,
+        159,
+        171,
+        172,
+        265,
+        266,
+        267,
+        268,
+        269
+      ],
+      "covered": true,
+      "supplied_ranges": [
+        [
+          1,
+          51
+        ],
+        [
+          85,
+          93
+        ],
+        [
+          125,
+          125
+        ],
+        [
+          126,
+          158
+        ],
+        [
+          159,
+          159
+        ],
+        [
+          164,
+          181
+        ],
+        [
+          238,
+          238
+        ],
+        [
+          252,
+          278
+        ],
+        [
+          408,
+          408
+        ]
+      ]
+    }
+  ],
+  "historical_lines_replaced_later": [
+    {
+      "revision": "ea4325b60579e1750f238939cab0da35eed8e7b7",
+      "path": "codex/scripts/amc_manage.py",
+      "line": 325
+    },
+    {
+      "revision": "ea4325b60579e1750f238939cab0da35eed8e7b7",
+      "path": "codex/scripts/amc_manage.py",
+      "line": 329
+    },
+    {
+      "revision": "ea4325b60579e1750f238939cab0da35eed8e7b7",
+      "path": "codex/scripts/amc_manage.py",
+      "line": 322
+    },
+    {
+      "revision": "ea4325b60579e1750f238939cab0da35eed8e7b7",
+      "path": "codex/scripts/amc_manage.py",
+      "line": 371
+    },
+    {
+      "revision": "ea4325b60579e1750f238939cab0da35eed8e7b7",
+      "path": "codex/scripts/amc_manage.py",
+      "line": 372
+    }
+  ],
+  "complete_selected_definitions": [
+    {
+      "path": "codex/scripts/amc_assets.py",
+      "name": "digest",
+      "start": 16,
+      "end": 16,
+      "complete": true
+    },
+    {
+      "path": "codex/scripts/amc_assets.py",
+      "name": "begin",
+      "start": 19,
+      "end": 38,
+      "complete": true
+    },
+    {
+      "path": "codex/scripts/amc_assets.py",
+      "name": "reopen",
+      "start": 41,
+      "end": 59,
+      "complete": true
+    },
+    {
+      "path": "codex/scripts/amc_assets.py",
+      "name": "image_format",
+      "start": 62,
+      "end": 66,
+      "complete": true
+    },
+    {
+      "path": "codex/scripts/amc_assets.py",
+      "name": "publish",
+      "start": 69,
+      "end": 88,
+      "complete": true
+    },
+    {
+      "path": "codex/scripts/amc_assets.py",
+      "name": "verbatim",
+      "start": 91,
+      "end": 93,
+      "complete": true
+    },
+    {
+      "path": "codex/scripts/amc_assets.py",
+      "name": "capture",
+      "start": 96,
+      "end": 98,
+      "complete": true
+    },
+    {
+      "path": "codex/scripts/amc_assets.py",
+      "name": "finish",
+      "start": 101,
+      "end": 147,
+      "complete": true
+    },
+    {
+      "path": "codex/scripts/amc_assets.py",
+      "name": "fail",
+      "start": 150,
+      "end": 157,
+      "complete": true
+    },
+    {
+      "path": "codex/scripts/amc_assets.py",
+      "name": "main",
+      "start": 160,
+      "end": 182,
+      "complete": true
+    },
+    {
+      "path": "codex/scripts/amc_audit.py",
+      "name": "aggregate",
+      "start": 12,
+      "end": 21,
+      "complete": true
+    },
+    {
+      "path": "codex/scripts/amc_audit.py",
+      "name": "stamp",
+      "start": 24,
+      "end": 28,
+      "complete": true
+    },
+    {
+      "path": "codex/scripts/amc_audit.py",
+      "name": "nearby",
+      "start": 31,
+      "end": 67,
+      "complete": true
+    },
+    {
+      "path": "codex/scripts/amc_audit.py",
+      "name": "audit",
+      "start": 70,
+      "end": 98,
+      "complete": true
+    },
+    {
+      "path": "codex/scripts/amc_evidence.py",
+      "name": "owner",
+      "start": 39,
+      "end": 49,
+      "complete": true
+    },
+    {
+      "path": "codex/scripts/amc_evidence.py",
+      "name": "inside",
+      "start": 52,
+      "end": 64,
+      "complete": true
+    },
+    {
+      "path": "codex/scripts/amc_evidence.py",
+      "name": "require_layout",
+      "start": 84,
+      "end": 90,
+      "complete": true
+    },
+    {
+      "path": "codex/scripts/amc_evidence.py",
+      "name": "Execution",
+      "start": 100,
+      "end": 142,
+      "complete": true
+    },
+    {
+      "path": "codex/scripts/amc_host.py",
+      "name": "git",
+      "start": 19,
+      "end": 48,
+      "complete": true
+    },
+    {
+      "path": "codex/scripts/amc_host.py",
+      "name": "_boundary_items",
+      "start": 81,
+      "end": 128,
+      "complete": true
+    },
+    {
+      "path": "codex/scripts/amc_host.py",
+      "name": "deliverable_boundary",
+      "start": 131,
+      "end": 133,
+      "complete": true
+    },
+    {
+      "path": "codex/scripts/amc_host.py",
+      "name": "resolve_deliverable_boundary",
+      "start": 136,
+      "end": 156,
+      "complete": true
+    },
+    {
+      "path": "codex/scripts/amc_manage.py",
+      "name": "controller_lock",
+      "start": 21,
+      "end": 28,
+      "complete": true
+    },
+    {
+      "path": "codex/scripts/amc_manage.py",
+      "name": "clean",
+      "start": 31,
+      "end": 33,
+      "complete": true
+    },
+    {
+      "path": "codex/scripts/amc_manage.py",
+      "name": "save_commit",
+      "start": 36,
+      "end": 39,
+      "complete": true
+    },
+    {
+      "path": "codex/scripts/amc_manage.py",
+      "name": "initialize",
+      "start": 42,
+      "end": 58,
+      "complete": true
+    },
+    {
+      "path": "codex/scripts/amc_manage.py",
+      "name": "decision",
+      "start": 61,
+      "end": 98,
+      "complete": true
+    },
+    {
+      "path": "codex/scripts/amc_manage.py",
+      "name": "ask",
+      "start": 101,
+      "end": 109,
+      "complete": true
+    },
+    {
+      "path": "codex/scripts/amc_manage.py",
+      "name": "authorize",
+      "start": 112,
+      "end": 162,
+      "complete": true
+    },
+    {
+      "path": "codex/scripts/amc_manage.py",
+      "name": "execution_choice",
+      "start": 165,
+      "end": 252,
+      "complete": true
+    },
+    {
+      "path": "codex/scripts/amc_manage.py",
+      "name": "guidance",
+      "start": 255,
+      "end": 276,
+      "complete": true
+    },
+    {
+      "path": "codex/scripts/amc_manage.py",
+      "name": "boundary",
+      "start": 279,
+      "end": 311,
+      "complete": true
+    },
+    {
+      "path": "codex/scripts/amc_manage.py",
+      "name": "host_boundary",
+      "start": 314,
+      "end": 330,
+      "complete": true
+    },
+    {
+      "path": "codex/scripts/amc_manage.py",
+      "name": "transition",
+      "start": 333,
+      "end": 458,
+      "complete": true
+    },
+    {
+      "path": "codex/scripts/amc_manage.py",
+      "name": "main",
+      "start": 461,
+      "end": 485,
+      "complete": true
+    },
+    {
+      "path": "codex/scripts/amc_pbbm.py",
+      "name": "Relay",
+      "start": 33,
+      "end": 170,
+      "complete": true
+    },
+    {
+      "path": "codex/scripts/amc_questions.py",
+      "name": "normalized",
+      "start": 21,
+      "end": 24,
+      "complete": true
+    },
+    {
+      "path": "codex/scripts/amc_questions.py",
+      "name": "choices",
+      "start": 27,
+      "end": 56,
+      "complete": true
+    },
+    {
+      "path": "codex/scripts/amc_questions.py",
+      "name": "scope",
+      "start": 74,
+      "end": 140,
+      "complete": true
+    },
+    {
+      "path": "codex/scripts/amc_questions.py",
+      "name": "pending",
+      "start": 143,
+      "end": 155,
+      "complete": true
+    },
+    {
+      "path": "codex/scripts/amc_questions.py",
+      "name": "validate_pending",
+      "start": 158,
+      "end": 169,
+      "complete": true
+    },
+    {
+      "path": "codex/scripts/amc_review.py",
+      "name": "input_path",
+      "start": 25,
+      "end": 29,
+      "complete": true
+    },
+    {
+      "path": "codex/scripts/amc_review.py",
+      "name": "evidence",
+      "start": 32,
+      "end": 88,
+      "complete": true
+    },
+    {
+      "path": "codex/scripts/amc_review.py",
+      "name": "admission_sections",
+      "start": 91,
+      "end": 96,
+      "complete": true
+    },
+    {
+      "path": "codex/scripts/amc_review.py",
+      "name": "diagnostic",
+      "start": 99,
+      "end": 109,
+      "complete": true
+    },
+    {
+      "path": "codex/scripts/amc_review.py",
+      "name": "transport_error",
+      "start": 112,
+      "end": 128,
+      "complete": true
+    },
+    {
+      "path": "codex/scripts/amc_review.py",
+      "name": "ReviewFailure",
+      "start": 131,
+      "end": 136,
+      "complete": true
+    },
+    {
+      "path": "codex/scripts/amc_review.py",
+      "name": "validate_bundle_meta",
+      "start": 139,
+      "end": 167,
+      "complete": true
+    },
+    {
+      "path": "codex/scripts/amc_review.py",
+      "name": "bind_submission",
+      "start": 170,
+      "end": 177,
+      "complete": true
+    },
+    {
+      "path": "codex/scripts/amc_review.py",
+      "name": "save_resume",
+      "start": 180,
+      "end": 188,
+      "complete": true
+    },
+    {
+      "path": "codex/scripts/amc_review.py",
+      "name": "verify_submission",
+      "start": 191,
+      "end": 231,
+      "complete": true
+    },
+    {
+      "path": "codex/scripts/amc_review.py",
+      "name": "record_lap",
+      "start": 234,
+      "end": 245,
+      "complete": true
+    },
+    {
+      "path": "codex/scripts/amc_review.py",
+      "name": "_record_lap",
+      "start": 248,
+      "end": 291,
+      "complete": true
+    },
+    {
+      "path": "codex/scripts/amc_review.py",
+      "name": "prior_lap",
+      "start": 294,
+      "end": 360,
+      "complete": true
+    },
+    {
+      "path": "codex/scripts/amc_review.py",
+      "name": "_verify_lap_fields",
+      "start": 363,
+      "end": 376,
+      "complete": true
+    },
+    {
+      "path": "codex/scripts/amc_review.py",
+      "name": "verify_lap",
+      "start": 379,
+      "end": 391,
+      "complete": true
+    },
+    {
+      "path": "codex/scripts/amc_review.py",
+      "name": "stop_process",
+      "start": 394,
+      "end": 404,
+      "complete": true
+    },
+    {
+      "path": "codex/scripts/amc_review.py",
+      "name": "invoke",
+      "start": 407,
+      "end": 464,
+      "complete": true
+    },
+    {
+      "path": "codex/scripts/amc_review.py",
+      "name": "reviewer_cwd",
+      "start": 467,
+      "end": 486,
+      "complete": true
+    },
+    {
+      "path": "codex/scripts/amc_review.py",
+      "name": "observed_attempt",
+      "start": 489,
+      "end": 511,
+      "complete": true
+    },
+    {
+      "path": "codex/scripts/amc_review.py",
+      "name": "extract",
+      "start": 514,
+      "end": 539,
+      "complete": true
+    },
+    {
+      "path": "codex/scripts/amc_review.py",
+      "name": "review",
+      "start": 542,
+      "end": 663,
+      "complete": true
+    },
+    {
+      "path": "codex/scripts/amc_review.py",
+      "name": "subject_scope",
+      "start": 666,
+      "end": 714,
+      "complete": true
+    },
+    {
+      "path": "codex/scripts/amc_review.py",
+      "name": "forbidden_review_sessions",
+      "start": 717,
+      "end": 722,
+      "complete": true
+    },
+    {
+      "path": "codex/scripts/amc_review.py",
+      "name": "native_quota_refusal",
+      "start": 725,
+      "end": 736,
+      "complete": true
+    },
+    {
+      "path": "codex/scripts/amc_review.py",
+      "name": "native_packet_refusal",
+      "start": 739,
+      "end": 755,
+      "complete": true
+    },
+    {
+      "path": "codex/scripts/amc_review.py",
+      "name": "_review_selected",
+      "start": 769,
+      "end": 882,
+      "complete": true
+    },
+    {
+      "path": "codex/scripts/amc_review_session.py",
+      "name": "sha",
+      "start": 18,
+      "end": 19,
+      "complete": true
+    },
+    {
+      "path": "codex/scripts/amc_review_session.py",
+      "name": "hashed",
+      "start": 22,
+      "end": 23,
+      "complete": true
+    },
+    {
+      "path": "codex/scripts/amc_review_session.py",
+      "name": "context_admission",
+      "start": 51,
+      "end": 61,
+      "complete": true
+    },
+    {
+      "path": "codex/scripts/amc_review_session.py",
+      "name": "claude_history",
+      "start": 64,
+      "end": 68,
+      "complete": true
+    },
+    {
+      "path": "codex/scripts/amc_review_session.py",
+      "name": "claude_turn",
+      "start": 71,
+      "end": 179,
+      "complete": true
+    },
+    {
+      "path": "codex/scripts/amc_review_session.py",
+      "name": "Session",
+      "start": 182,
+      "end": 367,
+      "complete": true
+    },
+    {
+      "path": "codex/scripts/amc_review_session.py",
+      "name": "recorded",
+      "start": 370,
+      "end": 406,
+      "complete": true
+    },
+    {
+      "path": "codex/scripts/amc_review_session.py",
+      "name": "recover_pending",
+      "start": 409,
+      "end": 523,
+      "complete": true
+    },
+    {
+      "path": "codex/scripts/amc_review_session.py",
+      "name": "status",
+      "start": 526,
+      "end": 543,
+      "complete": true
+    },
+    {
+      "path": "codex/scripts/amc_run.py",
+      "name": "Pending",
+      "start": 38,
+      "end": 39,
+      "complete": true
+    },
+    {
+      "path": "codex/scripts/amc_run.py",
+      "name": "build_waves",
+      "start": 42,
+      "end": 44,
+      "complete": true
+    },
+    {
+      "path": "codex/scripts/amc_run.py",
+      "name": "current_wave",
+      "start": 47,
+      "end": 48,
+      "complete": true
+    },
+    {
+      "path": "codex/scripts/amc_run.py",
+      "name": "validate_renewal",
+      "start": 51,
+      "end": 70,
+      "complete": true
+    },
+    {
+      "path": "codex/scripts/amc_run.py",
+      "name": "Controller",
+      "start": 73,
+      "end": 863,
+      "complete": true
+    },
+    {
+      "path": "codex/scripts/amc_run.py",
+      "name": "main",
+      "start": 866,
+      "end": 875,
+      "complete": true
+    },
+    {
+      "path": "codex/scripts/amc_state.py",
+      "name": "git",
+      "start": 16,
+      "end": 20,
+      "complete": true
+    },
+    {
+      "path": "codex/scripts/amc_state.py",
+      "name": "git_process",
+      "start": 23,
+      "end": 64,
+      "complete": true
+    },
+    {
+      "path": "codex/scripts/amc_state.py",
+      "name": "common_dir",
+      "start": 67,
+      "end": 69,
+      "complete": true
+    },
+    {
+      "path": "codex/scripts/amc_state.py",
+      "name": "settings",
+      "start": 91,
+      "end": 123,
+      "complete": true
+    },
+    {
+      "path": "codex/scripts/amc_state.py",
+      "name": "context",
+      "start": 126,
+      "end": 131,
+      "complete": true
+    },
+    {
+      "path": "codex/scripts/amc_state.py",
+      "name": "scoped",
+      "start": 134,
+      "end": 141,
+      "complete": true
+    },
+    {
+      "path": "codex/scripts/amc_state.py",
+      "name": "decision_roots",
+      "start": 144,
+      "end": 147,
+      "complete": true
+    },
+    {
+      "path": "codex/scripts/amc_state.py",
+      "name": "spec_hash",
+      "start": 150,
+      "end": 152,
+      "complete": true
+    },
+    {
+      "path": "codex/scripts/amc_state.py",
+      "name": "approval_record",
+      "start": 155,
+      "end": 167,
+      "complete": true
+    },
+    {
+      "path": "codex/scripts/amc_state.py",
+      "name": "approved_spec",
+      "start": 170,
+      "end": 180,
+      "complete": true
+    },
+    {
+      "path": "codex/scripts/amc_state.py",
+      "name": "main_spec_hash",
+      "start": 183,
+      "end": 185,
+      "complete": true
+    },
+    {
+      "path": "codex/scripts/amc_state.py",
+      "name": "scope_complete",
+      "start": 192,
+      "end": 195,
+      "complete": true
+    },
+    {
+      "path": "codex/scripts/amc_state.py",
+      "name": "grant_valid",
+      "start": 209,
+      "end": 254,
+      "complete": true
+    },
+    {
+      "path": "codex/scripts/amc_usage.py",
+      "name": "ledger",
+      "start": 17,
+      "end": 26,
+      "complete": true
+    },
+    {
+      "path": "codex/scripts/amc_usage.py",
+      "name": "native_id",
+      "start": 29,
+      "end": 33,
+      "complete": true
+    },
+    {
+      "path": "codex/scripts/amc_usage.py",
+      "name": "session_home",
+      "start": 36,
+      "end": 37,
+      "complete": true
+    },
+    {
+      "path": "codex/scripts/amc_usage.py",
+      "name": "register",
+      "start": 58,
+      "end": 79,
+      "complete": true
+    },
+    {
+      "path": "codex/scripts/amc_usage.py",
+      "name": "update_tokens",
+      "start": 88,
+      "end": 95,
+      "complete": true
+    },
+    {
+      "path": "codex/scripts/amc_usage.py",
+      "name": "refresh_sessions",
+      "start": 190,
+      "end": 283,
+      "complete": true
+    },
+    {
+      "path": "codex/tests/test_review_sessions.py",
+      "name": "native_turn",
+      "start": 23,
+      "end": 52,
+      "complete": true
+    },
+    {
+      "path": "codex/tests/test_review_sessions.py",
+      "name": "ProductionSession.setUp",
+      "start": 118,
+      "end": 137,
+      "complete": true
+    },
+    {
+      "path": "codex/tests/test_review_sessions.py",
+      "name": "ProductionSession.directory",
+      "start": 139,
+      "end": 141,
+      "complete": true
+    },
+    {
+      "path": "codex/tests/test_review_sessions.py",
+      "name": "ProductionSession.invoke",
+      "start": 143,
+      "end": 149,
+      "complete": true
+    },
+    {
+      "path": "codex/tests/test_review_sessions.py",
+      "name": "ProductionSession.dispatch",
+      "start": 151,
+      "end": 156,
+      "complete": true
+    },
+    {
+      "path": "codex/tests/test_review_sessions.py",
+      "name": "ProductionSession.record",
+      "start": 158,
+      "end": 169,
+      "complete": true
+    },
+    {
+      "path": "codex/tests/test_review_sessions.py",
+      "name": "ProductionSession.test_recording_lock_refuses_then_retries_without_native_resend",
+      "start": 171,
+      "end": 186,
+      "complete": true
+    },
+    {
+      "path": "codex/tests/test_review_sessions.py",
+      "name": "ProductionSession.foreign_lap",
+      "start": 421,
+      "end": 441,
+      "complete": true
+    },
+    {
+      "path": "codex/tests/test_review_sessions.py",
+      "name": "ProductionSession.test_foreign_host_context_and_findings_survive_fresh_baseline",
+      "start": 443,
+      "end": 456,
+      "complete": true
+    },
+    {
+      "path": "codex/tests/test_review_sessions.py",
+      "name": "ProductionSession.test_foreign_plugin_is_explicit_and_new_host_can_record_followup",
+      "start": 458,
+      "end": 490,
+      "complete": true
+    },
+    {
+      "path": "codex/tests/test_review_sessions.py",
+      "name": "ProductionSession.test_foreign_lap_breaks_existing_chain_without_resetting_laps",
+      "start": 492,
+      "end": 501,
+      "complete": true
+    },
+    {
+      "path": "codex/tests/test_review_sessions.py",
+      "name": "ProductionSession.test_legacy_lap_without_sidecar_is_readable_but_never_verified",
+      "start": 503,
+      "end": 517,
+      "complete": true
+    },
+    {
+      "path": "codex/tests/test_review_sessions.py",
+      "name": "ProductionSession.test_foreign_metadata_tampering_and_native_missing_sidecar_refuse",
+      "start": 519,
+      "end": 531,
+      "complete": true
+    },
+    {
+      "path": "codex/tests/test_runtime.py",
+      "name": "Repo",
+      "start": 28,
+      "end": 51,
+      "complete": true
+    },
+    {
+      "path": "codex/tests/test_runtime.py",
+      "name": "Takeover.prepare",
+      "start": 86,
+      "end": 93,
+      "complete": true
+    },
+    {
+      "path": "codex/tests/test_runtime.py",
+      "name": "Takeover.test_explicit_codex_source_checks_its_identity_and_pending_intent",
+      "start": 126,
+      "end": 158,
+      "complete": true
+    },
+    {
+      "path": "codex/tests/test_runtime.py",
+      "name": "Takeover.test_target_rejection_after_edits_retains_journal_lock_and_edits",
+      "start": 164,
+      "end": 181,
+      "complete": true
+    },
+    {
+      "path": "codex/tests/test_runtime.py",
+      "name": "Controller.test_guided_continuations_start_independent_threads",
+      "start": 252,
+      "end": 278,
+      "complete": true
+    },
+    {
+      "path": "common/scripts/amc_context.py",
+      "name": "ContextError",
+      "start": 18,
+      "end": 19,
+      "complete": true
+    },
+    {
+      "path": "common/scripts/amc_context.py",
+      "name": "safe_path",
+      "start": 22,
+      "end": 29,
+      "complete": true
+    },
+    {
+      "path": "common/scripts/amc_context.py",
+      "name": "_unique",
+      "start": 32,
+      "end": 38,
+      "complete": true
+    },
+    {
+      "path": "common/scripts/amc_context.py",
+      "name": "parse_index",
+      "start": 41,
+      "end": 78,
+      "complete": true
+    },
+    {
+      "path": "common/scripts/amc_context.py",
+      "name": "render_index",
+      "start": 81,
+      "end": 85,
+      "complete": true
+    },
+    {
+      "path": "common/scripts/amc_context.py",
+      "name": "Context",
+      "start": 88,
+      "end": 132,
+      "complete": true
+    },
+    {
+      "path": "common/scripts/amc_context.py",
+      "name": "index",
+      "start": 135,
+      "end": 139,
+      "complete": true
+    },
+    {
+      "path": "common/scripts/amc_context.py",
+      "name": "contexts",
+      "start": 142,
+      "end": 150,
+      "complete": true
+    },
+    {
+      "path": "common/scripts/amc_context.py",
+      "name": "resolve",
+      "start": 153,
+      "end": 160,
+      "complete": true
+    },
+    {
+      "path": "common/scripts/amc_context.py",
+      "name": "context_for_path",
+      "start": 163,
+      "end": 168,
+      "complete": true
+    },
+    {
+      "path": "common/scripts/amc_context.py",
+      "name": "Lifecycle.__init__",
+      "start": 177,
+      "end": 180,
+      "complete": true
+    },
+    {
+      "path": "common/scripts/amc_context.py",
+      "name": "Lifecycle.git",
+      "start": 182,
+      "end": 186,
+      "complete": true
+    },
+    {
+      "path": "common/scripts/amc_context.py",
+      "name": "Lifecycle._write",
+      "start": 188,
+      "end": 202,
+      "complete": true
+    },
+    {
+      "path": "common/scripts/amc_context.py",
+      "name": "Lifecycle.save",
+      "start": 204,
+      "end": 206,
+      "complete": true
+    },
+    {
+      "path": "common/scripts/amc_context.py",
+      "name": "Lifecycle.records",
+      "start": 208,
+      "end": 220,
+      "complete": true
+    },
+    {
+      "path": "common/scripts/amc_context.py",
+      "name": "Lifecycle.pending",
+      "start": 222,
+      "end": 225,
+      "complete": true
+    },
+    {
+      "path": "common/scripts/amc_context.py",
+      "name": "Lifecycle.locked",
+      "start": 227,
+      "end": 248,
+      "complete": true
+    },
+    {
+      "path": "common/scripts/amc_context.py",
+      "name": "Lifecycle.boundary",
+      "start": 250,
+      "end": 267,
+      "complete": true
+    },
+    {
+      "path": "common/scripts/amc_context.py",
+      "name": "Lifecycle._clean_main",
+      "start": 269,
+      "end": 277,
+      "complete": true
+    },
+    {
+      "path": "common/scripts/amc_context.py",
+      "name": "Lifecycle._next_id",
+      "start": 279,
+      "end": 290,
+      "complete": true
+    },
+    {
+      "path": "common/scripts/amc_context.py",
+      "name": "Lifecycle.start",
+      "start": 292,
+      "end": 373,
+      "complete": true
+    },
+    {
+      "path": "common/scripts/amc_context.py",
+      "name": "Lifecycle._committed",
+      "start": 375,
+      "end": 389,
+      "complete": true
+    },
+    {
+      "path": "common/scripts/amc_context.py",
+      "name": "Lifecycle._resume",
+      "start": 391,
+      "end": 414,
+      "complete": true
+    },
+    {
+      "path": "common/scripts/amc_context.py",
+      "name": "Lifecycle.decision",
+      "start": 416,
+      "end": 431,
+      "complete": true
+    },
+    {
+      "path": "common/scripts/amc_context.py",
+      "name": "Lifecycle.resolve_boundary",
+      "start": 512,
+      "end": 518,
+      "complete": true
+    },
+    {
+      "path": "common/scripts/amc_check.py",
+      "name": "CheckError",
+      "start": 96,
+      "end": 97,
+      "complete": true
+    },
+    {
+      "path": "common/scripts/amc_check.py",
+      "name": "_Core",
+      "start": 100,
+      "end": 107,
+      "complete": true
+    },
+    {
+      "path": "common/scripts/amc_check.py",
+      "name": "set_host",
+      "start": 110,
+      "end": 127,
+      "complete": true
+    },
+    {
+      "path": "common/scripts/amc_check.py",
+      "name": "_hook",
+      "start": 130,
+      "end": 131,
+      "complete": true
+    },
+    {
+      "path": "common/scripts/amc_check.py",
+      "name": "_git_run",
+      "start": 134,
+      "end": 139,
+      "complete": true
+    },
+    {
+      "path": "common/scripts/amc_check.py",
+      "name": "_git",
+      "start": 346,
+      "end": 350,
+      "complete": true
+    },
+    {
+      "path": "common/scripts/amc_check.py",
+      "name": "review_readiness",
+      "start": 516,
+      "end": 518,
+      "complete": true
+    },
+    {
+      "path": "common/scripts/amc_check.py",
+      "name": "Source",
+      "start": 931,
+      "end": 990,
+      "complete": true
+    },
+    {
+      "path": "common/scripts/amc_check.py",
+      "name": "_git_ok",
+      "start": 993,
+      "end": 994,
+      "complete": true
+    },
+    {
+      "path": "common/scripts/amc_check.py",
+      "name": "deliverable_context",
+      "start": 997,
+      "end": 998,
+      "complete": true
+    },
+    {
+      "path": "common/scripts/amc_check.py",
+      "name": "require_current_context",
+      "start": 1001,
+      "end": 1010,
+      "complete": true
+    },
+    {
+      "path": "common/scripts/amc_check.py",
+      "name": "validate_deliverable_history",
+      "start": 1013,
+      "end": 1025,
+      "complete": true
+    },
+    {
+      "path": "common/scripts/amc_check.py",
+      "name": "deliverable_complete",
+      "start": 1028,
+      "end": 1034,
+      "complete": true
+    },
+    {
+      "path": "common/scripts/amc_check.py",
+      "name": "deliverable_states",
+      "start": 1037,
+      "end": 1045,
+      "complete": true
+    },
+    {
+      "path": "common/scripts/amc_check.py",
+      "name": "cmd_context",
+      "start": 1048,
+      "end": 1053,
+      "complete": true
+    },
+    {
+      "path": "common/scripts/amc_check.py",
+      "name": "cmd_deliverables",
+      "start": 1056,
+      "end": 1058,
+      "complete": true
+    },
+    {
+      "path": "common/scripts/amc_check.py",
+      "name": "cmd_deliverable_start",
+      "start": 1061,
+      "end": 1068,
+      "complete": true
+    },
+    {
+      "path": "common/scripts/amc_check.py",
+      "name": "cmd_deliverable_recover",
+      "start": 1071,
+      "end": 1077,
+      "complete": true
+    },
+    {
+      "path": "common/scripts/amc_check.py",
+      "name": "cmd_deliverable_resolve",
+      "start": 1080,
+      "end": 1086,
+      "complete": true
+    },
+    {
+      "path": "common/scripts/amc_check.py",
+      "name": "_common_dir",
+      "start": 1596,
+      "end": 1602,
+      "complete": true
+    },
+    {
+      "path": "common/scripts/amc_check.py",
+      "name": "project_status",
+      "start": 1768,
+      "end": 1814,
+      "complete": true
+    },
+    {
+      "path": "common/scripts/amc_readiness.py",
+      "name": "_saved",
+      "start": 14,
+      "end": 18,
+      "complete": true
+    },
+    {
+      "path": "common/scripts/amc_readiness.py",
+      "name": "_block",
+      "start": 21,
+      "end": 31,
+      "complete": true
+    },
+    {
+      "path": "common/scripts/amc_readiness.py",
+      "name": "policy",
+      "start": 34,
+      "end": 44,
+      "complete": true
+    },
+    {
+      "path": "common/scripts/amc_readiness.py",
+      "name": "effective",
+      "start": 213,
+      "end": 284,
+      "complete": true
+    },
+    {
+      "path": "claude/scripts/amc_host.py",
+      "name": "_usage_paths",
+      "start": 60,
+      "end": 68,
+      "complete": true
+    },
+    {
+      "path": "claude/scripts/amc_host.py",
+      "name": "_boundary",
+      "start": 640,
+      "end": 696,
+      "complete": true
+    },
+    {
+      "path": "claude/scripts/amc_host.py",
+      "name": "deliverable_boundary",
+      "start": 699,
+      "end": 701,
+      "complete": true
+    },
+    {
+      "path": "claude/scripts/amc_host.py",
+      "name": "resolve_deliverable_boundary",
+      "start": 704,
+      "end": 728,
+      "complete": true
+    },
+    {
+      "path": "codex/tests/test_shared_runtime.py",
+      "name": "Bundle",
+      "start": 121,
+      "end": 161,
+      "complete": true
+    },
+    {
+      "path": "claude/tests/test_takeover.py",
+      "name": "Takeover.setUpClass",
+      "start": 30,
+      "end": 33,
+      "complete": true
+    },
+    {
+      "path": "claude/tests/test_takeover.py",
+      "name": "Takeover.setUp",
+      "start": 35,
+      "end": 53,
+      "complete": true
+    },
+    {
+      "path": "claude/tests/test_takeover.py",
+      "name": "Takeover.git",
+      "start": 57,
+      "end": 58,
+      "complete": true
+    },
+    {
+      "path": "claude/tests/test_takeover.py",
+      "name": "Takeover.write",
+      "start": 60,
+      "end": 64,
+      "complete": true
+    },
+    {
+      "path": "claude/tests/test_takeover.py",
+      "name": "Takeover.commit",
+      "start": 66,
+      "end": 68,
+      "complete": true
+    },
+    {
+      "path": "claude/tests/test_takeover.py",
+      "name": "Takeover.run_",
+      "start": 70,
+      "end": 72,
+      "complete": true
+    },
+    {
+      "path": "claude/tests/test_takeover.py",
+      "name": "Takeover.check",
+      "start": 74,
+      "end": 75,
+      "complete": true
+    },
+    {
+      "path": "claude/tests/test_takeover.py",
+      "name": "Takeover.transition",
+      "start": 77,
+      "end": 80,
+      "complete": true
+    },
+    {
+      "path": "claude/tests/test_takeover.py",
+      "name": "Takeover.to_codex",
+      "start": 82,
+      "end": 85,
+      "complete": true
+    },
+    {
+      "path": "claude/tests/test_takeover.py",
+      "name": "Takeover.to_claude",
+      "start": 87,
+      "end": 90,
+      "complete": true
+    },
+    {
+      "path": "claude/tests/test_takeover.py",
+      "name": "Takeover.active",
+      "start": 92,
+      "end": 94,
+      "complete": true
+    },
+    {
+      "path": "claude/tests/test_takeover.py",
+      "name": "Takeover.context",
+      "start": 96,
+      "end": 99,
+      "complete": true
+    },
+    {
+      "path": "claude/tests/test_takeover.py",
+      "name": "Takeover.pending",
+      "start": 101,
+      "end": 104,
+      "complete": true
+    },
+    {
+      "path": "claude/tests/test_takeover.py",
+      "name": "Takeover.attempt",
+      "start": 106,
+      "end": 114,
+      "complete": true
+    },
+    {
+      "path": "claude/tests/test_takeover.py",
+      "name": "Takeover.withdraw",
+      "start": 116,
+      "end": 126,
+      "complete": true
+    },
+    {
+      "path": "claude/tests/test_takeover.py",
+      "name": "Takeover.snapshot",
+      "start": 128,
+      "end": 135,
+      "complete": true
+    },
+    {
+      "path": "claude/tests/test_takeover.py",
+      "name": "Takeover.refused",
+      "start": 137,
+      "end": 145,
+      "complete": true
+    },
+    {
+      "path": "claude/tests/test_takeover.py",
+      "name": "Takeover.old_install",
+      "start": 147,
+      "end": 157,
+      "complete": true
+    },
+    {
+      "path": "claude/tests/test_takeover.py",
+      "name": "Takeover.codex_revision",
+      "start": 159,
+      "end": 165,
+      "complete": true
+    },
+    {
+      "path": "claude/tests/test_takeover.py",
+      "name": "Takeover.nest",
+      "start": 167,
+      "end": 174,
+      "complete": true
+    },
+    {
+      "path": "claude/tests/test_takeover.py",
+      "name": "Takeover.test_both_directions_when_both_hosts_are_clear",
+      "start": 178,
+      "end": 185,
+      "complete": true
+    },
+    {
+      "path": "claude/tests/test_takeover.py",
+      "name": "Takeover.test_pending_intent_on_the_source_refuses_until_it_is_withdrawn",
+      "start": 187,
+      "end": 198,
+      "complete": true
+    },
+    {
+      "path": "claude/tests/test_takeover.py",
+      "name": "Takeover.test_pending_intent_on_the_inactive_target_refuses_until_it_is_withdrawn",
+      "start": 200,
+      "end": 208,
+      "complete": true
+    },
+    {
+      "path": "claude/tests/test_takeover.py",
+      "name": "Takeover.test_a_review_result_blocks_takeover_and_is_never_withdrawn",
+      "start": 210,
+      "end": 218,
+      "complete": true
+    },
+    {
+      "path": "claude/tests/test_takeover.py",
+      "name": "Takeover.test_an_unfinished_brief_refuses_in_either_direction",
+      "start": 220,
+      "end": 235,
+      "complete": true
+    },
+    {
+      "path": "claude/tests/test_takeover.py",
+      "name": "Takeover.test_a_missing_or_wrong_source_adapter_refuses_and_the_right_root_recovers",
+      "start": 237,
+      "end": 244,
+      "complete": true
+    },
+    {
+      "path": "claude/tests/test_takeover.py",
+      "name": "Takeover.codex_source_cases",
+      "start": 246,
+      "end": 257,
+      "complete": true
+    },
+    {
+      "path": "claude/tests/test_takeover.py",
+      "name": "Takeover.test_a_missing_or_wrong_codex_source_refuses_and_the_right_root_recovers",
+      "start": 259,
+      "end": 261,
+      "complete": true
+    },
+    {
+      "path": "claude/tests/test_takeover.py",
+      "name": "Takeover.test_codex_pending_intent_refuses_as_the_source_and_as_the_inactive_target",
+      "start": 263,
+      "end": 276,
+      "complete": true
+    },
+    {
+      "path": "claude/tests/test_takeover.py",
+      "name": "Takeover.test_a_nested_deliverable_keeps_its_identity_in_both_directions",
+      "start": 280,
+      "end": 289,
+      "complete": true
+    },
+    {
+      "path": "claude/tests/test_takeover.py",
+      "name": "Takeover.test_a_nested_deliverables_pending_attempt_refuses_until_it_is_withdrawn",
+      "start": 291,
+      "end": 303,
+      "complete": true
+    },
+    {
+      "path": "claude/tests/test_takeover.py",
+      "name": "Takeover.test_a_nested_deliverables_missing_or_wrong_source_refuses_in_either_direction",
+      "start": 305,
+      "end": 313,
+      "complete": true
+    }
+  ],
+  "all_module_state_supplied": true
+}

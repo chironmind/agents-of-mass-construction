@@ -1,0 +1,715 @@
+Existing-file fix diff: 63f0bba3..33559a4d, zero context. Complete changed/new files are supplied for context. Every line of the following new files is an addition:
+docs/supporting/codex-usage-feedback/p0/capture_question_resumption.py
+docs/supporting/codex-usage-feedback/p0/measure_p1_packet.py
+docs/supporting/codex-usage-feedback/p0/p1-authority-context.md
+docs/supporting/codex-usage-feedback/p0/p1-entry-decision.md
+docs/supporting/codex-usage-feedback/p0/p1-packet-estimate.json
+docs/supporting/codex-usage-feedback/p0/r1-review-instructions.txt
+
+Historical personal home locators in removed lines are replaced with <local-home>; original diff retained in ignored scratch. Original diff SHA-256: aa647f2930300acb41cb0da572cf5c0cba34d8f05bbee19553b04e84ff3d7d01
+
+diff --git a/docs/supporting/codex-usage-feedback/p0/baseline-records.md b/docs/supporting/codex-usage-feedback/p0/baseline-records.md
+index 33bf0ee5..d701f200 100644
+--- a/docs/supporting/codex-usage-feedback/p0/baseline-records.md
++++ b/docs/supporting/codex-usage-feedback/p0/baseline-records.md
+@@ -3 +3 @@ type: supporting
+-summary: Complete synthetic records produced or consumed by unchanged baseline question writers.
++summary: Complete independent baseline question examples and explicit EOF/resumption lineage.
+@@ -8,2 +8,10 @@ summary: Complete synthetic records produced or consumed by unchanged baseline q
+-All answers below are fixtures, not owner authorization. Retained bytes are identified
+-by the source path and SHA-256 from `fixtures-and-packets.json`.
++All answers below are fixtures, not owner authorization. Source paths and SHA-256s
++identify unchanged retained bytes. The first controller pending ID was superseded
++unanswered in the original capture; answered and joined records are independent
++examples, not its resolution chain. The joined decision drops native question ID
++`synthetic-joined` and stores only joined label/description, not separate fields.
++
++The added Relay EOF capture preserves that original pending ID. The separate clone
++runs actual baseline `Controller.recover`: it re-asks the same text with a new UUID;
++the original ID is not in the resulting decision. Same-ID controller resume is thus
++not supported by this baseline path; the retained files show that limitation.
+@@ -128,0 +137,77 @@ Producer: baseline Controller after both answered decisions
++
++
++## relay-eof-pending.json
++
++Source: `docs/supporting/codex-usage-feedback/dump/p0/question-resumption/relay-eof-pending.json`  
++SHA-256: `4a5deeb682a5d37d1bcfba5e40ba83aea5d15765482018b14de041e4b56bb591`  
++Producer: unchanged baseline Relay.question after EOF
++
++````text
++{
++  "id": "ddb7d43e-462f-43da-b357-18d9b7cf72f4",
++  "kind": "stage",
++  "question": "Synthetic baseline choice; no authority",
++  "options": [
++    "approve",
++    "stop"
++  ],
++  "durable": true,
++  "context": null
++}
++````
++
++
++## relay-eof-events.jsonl
++
++Source: `docs/supporting/codex-usage-feedback/dump/p0/question-resumption/relay-eof-events.jsonl`  
++SHA-256: `8ec02d7f1af418e0647aace0df005907ab8e85e3a3dba78b78366f6723762fca`  
++Producer: unchanged baseline Relay.question after EOF
++
++````text
++{"type": "question", "id": "ddb7d43e-462f-43da-b357-18d9b7cf72f4", "kind": "stage", "question": "Synthetic baseline choice; no authority", "options": ["approve", "stop"], "durable": true, "context": null}
++````
++
++
++## controller-recovered-state.json
++
++Source: `docs/supporting/codex-usage-feedback/dump/p0/question-resumption/controller-recovered-state.json`  
++SHA-256: `16003b1362be932b1aebcce2fa725fd10f8c60f4047f7658ebb3b36fada118b9`  
++Producer: unchanged baseline Controller.recover
++
++````text
++{
++  "state": "running",
++  "pending": null,
++  "archive_baseline": {},
++  "answers": [
++    "docs/supporting/decisions/1794517443234330689.md"
++  ]
++}
++````
++
++
++## controller-recovered-decision.md
++
++Source: `docs/supporting/codex-usage-feedback/dump/p0/question-resumption/controller-recovered-decision.md`  
++SHA-256: `693828121481d272b5b1688d2e74c0a7a5484d03721bae707ae50b7cd8306c59`  
++Producer: unchanged baseline Controller.recover re-asks with a new UUID
++
++````text
++---
++type: log
++summary: Recorded user decision for AMC execution (RULE-13).
++---
++
++**Asked:** Synthetic baseline choice; no authority
++
++**Options:** ["approve", "stop"]
++
++**Answer:** stop
++
++```amc-provenance
++{
++  "question_id": "ddd7df8f-fe59-48de-a9e1-390d2739d61a",
++  "kind": "stage"
++}
++```
++````
+diff --git a/docs/supporting/codex-usage-feedback/p0/capability-inventory.json b/docs/supporting/codex-usage-feedback/p0/capability-inventory.json
+index bad6ef1e..ef9d9843 100644
+--- a/docs/supporting/codex-usage-feedback/p0/capability-inventory.json
++++ b/docs/supporting/codex-usage-feedback/p0/capability-inventory.json
+@@ -16 +16 @@
+-    "reply_delivery": "asynchronous user message",
++    "reply_delivery": "Observed ordinary asynchronous user message and send_user_message_question_reply wrapper; availability is response-specific",
+@@ -33 +33 @@
+-    "answer_correlation": "No question ID or option ID accompanies ordinary user messages; a production relay must keep exactly one outstanding pending question and bind the actual response to it, not infer correlation by answer content.",
++    "answer_correlation": "Ordinary text messages may have no question/option ID. A later structured reply provided a questionItemId referencing the tool call and item index. Bind an actual supplied reference to the saved pending question; retain one outstanding question for plain-text delivery. Do not infer correlation from answer contents or truncated question echoes.",
+@@ -43,0 +44,11 @@
++    },
++    "p1_reply_observation": {
++      "source": "p1-entry-decision.md",
++      "wrapper": "send_user_message_question_reply",
++      "question_reference_field": "questionItemId",
++      "reference": "[\"request_user_input_async\",\"call_a98c362b6a484e8d9f9155c6867f7a62\",0]",
++      "question_echo": "truncated; not a correlation key",
++      "answer": "Accept bounded P1 review basis",
++      "equals_displayed_option_label": true,
++      "option_id_returned": false,
++      "selection_provenance": "label-match, not authenticated option ID or physical UI click proof"
+diff --git a/docs/supporting/codex-usage-feedback/p0/claude-probes-attempt-2.json b/docs/supporting/codex-usage-feedback/p0/claude-probes-attempt-2.json
+index cfc1ddcd..33c14a45 100644
+--- a/docs/supporting/codex-usage-feedback/p0/claude-probes-attempt-2.json
++++ b/docs/supporting/codex-usage-feedback/p0/claude-probes-attempt-2.json
+@@ -76 +76,6 @@
+-        "annotation": "Added after R0 lap 1 from Git-retained script bytes and the execution sequence; measurements and original raw streams unchanged. A script retained in a later commit was present uncommitted at execution."
++        "binding": "exact at execution: scripts already committed and unchanged",
++        "annotation_generator": {
++          "path": "docs/supporting/codex-usage-feedback/p0/enrich_provenance.py",
++          "sha256_at_execution": "c1825bf7bc3736e80ef7eabfbdc5d9de1d16c7e55c7dafa02535e3b2c2c141d4"
++        },
++        "annotation": "Updated after R0 lap 2; measurements and original private streams unchanged. Binding strength is stated per record, not inferred from a later commit."
+@@ -152 +157,6 @@
+-        "annotation": "Added after R0 lap 1 from Git-retained script bytes and the execution sequence; measurements and original raw streams unchanged. A script retained in a later commit was present uncommitted at execution."
++        "binding": "exact at execution: scripts already committed and unchanged",
++        "annotation_generator": {
++          "path": "docs/supporting/codex-usage-feedback/p0/enrich_provenance.py",
++          "sha256_at_execution": "c1825bf7bc3736e80ef7eabfbdc5d9de1d16c7e55c7dafa02535e3b2c2c141d4"
++        },
++        "annotation": "Updated after R0 lap 2; measurements and original private streams unchanged. Binding strength is stated per record, not inferred from a later commit."
+@@ -228 +238,6 @@
+-        "annotation": "Added after R0 lap 1 from Git-retained script bytes and the execution sequence; measurements and original raw streams unchanged. A script retained in a later commit was present uncommitted at execution."
++        "binding": "exact at execution: scripts already committed and unchanged",
++        "annotation_generator": {
++          "path": "docs/supporting/codex-usage-feedback/p0/enrich_provenance.py",
++          "sha256_at_execution": "c1825bf7bc3736e80ef7eabfbdc5d9de1d16c7e55c7dafa02535e3b2c2c141d4"
++        },
++        "annotation": "Updated after R0 lap 2; measurements and original private streams unchanged. Binding strength is stated per record, not inferred from a later commit."
+@@ -304 +319,6 @@
+-        "annotation": "Added after R0 lap 1 from Git-retained script bytes and the execution sequence; measurements and original raw streams unchanged. A script retained in a later commit was present uncommitted at execution."
++        "binding": "exact at execution: scripts already committed and unchanged",
++        "annotation_generator": {
++          "path": "docs/supporting/codex-usage-feedback/p0/enrich_provenance.py",
++          "sha256_at_execution": "c1825bf7bc3736e80ef7eabfbdc5d9de1d16c7e55c7dafa02535e3b2c2c141d4"
++        },
++        "annotation": "Updated after R0 lap 2; measurements and original private streams unchanged. Binding strength is stated per record, not inferred from a later commit."
+@@ -380 +400,6 @@
+-        "annotation": "Added after R0 lap 1 from Git-retained script bytes and the execution sequence; measurements and original raw streams unchanged. A script retained in a later commit was present uncommitted at execution."
++        "binding": "exact at execution: scripts already committed and unchanged",
++        "annotation_generator": {
++          "path": "docs/supporting/codex-usage-feedback/p0/enrich_provenance.py",
++          "sha256_at_execution": "c1825bf7bc3736e80ef7eabfbdc5d9de1d16c7e55c7dafa02535e3b2c2c141d4"
++        },
++        "annotation": "Updated after R0 lap 2; measurements and original private streams unchanged. Binding strength is stated per record, not inferred from a later commit."
+@@ -456 +481,6 @@
+-        "annotation": "Added after R0 lap 1 from Git-retained script bytes and the execution sequence; measurements and original raw streams unchanged. A script retained in a later commit was present uncommitted at execution."
++        "binding": "exact at execution: scripts already committed and unchanged",
++        "annotation_generator": {
++          "path": "docs/supporting/codex-usage-feedback/p0/enrich_provenance.py",
++          "sha256_at_execution": "c1825bf7bc3736e80ef7eabfbdc5d9de1d16c7e55c7dafa02535e3b2c2c141d4"
++        },
++        "annotation": "Updated after R0 lap 2; measurements and original private streams unchanged. Binding strength is stated per record, not inferred from a later commit."
+@@ -496 +526,6 @@
+-    "annotation": "Added after R0 lap 1 from Git-retained script bytes and the execution sequence; measurements and original raw streams unchanged. A script retained in a later commit was present uncommitted at execution."
++    "binding": "exact at execution: scripts already committed and unchanged",
++    "annotation_generator": {
++      "path": "docs/supporting/codex-usage-feedback/p0/enrich_provenance.py",
++      "sha256_at_execution": "c1825bf7bc3736e80ef7eabfbdc5d9de1d16c7e55c7dafa02535e3b2c2c141d4"
++    },
++    "annotation": "Updated after R0 lap 2; measurements and original private streams unchanged. Binding strength is stated per record, not inferred from a later commit."
+diff --git a/docs/supporting/codex-usage-feedback/p0/claude-probes.json b/docs/supporting/codex-usage-feedback/p0/claude-probes.json
+index 95134d15..3a803749 100644
+--- a/docs/supporting/codex-usage-feedback/p0/claude-probes.json
++++ b/docs/supporting/codex-usage-feedback/p0/claude-probes.json
+@@ -57 +57,6 @@
+-        "annotation": "Added after R0 lap 1 from Git-retained script bytes and the execution sequence; measurements and original raw streams unchanged. A script retained in a later commit was present uncommitted at execution."
++        "binding": "bytes missing: exact initial execution script not retained",
++        "annotation_generator": {
++          "path": "docs/supporting/codex-usage-feedback/p0/enrich_provenance.py",
++          "sha256_at_execution": "c1825bf7bc3736e80ef7eabfbdc5d9de1d16c7e55c7dafa02535e3b2c2c141d4"
++        },
++        "annotation": "Updated after R0 lap 2; measurements and original private streams unchanged. Binding strength is stated per record, not inferred from a later commit."
+@@ -69 +74,6 @@
+-        "annotation": "Added after R0 lap 1 from Git-retained script bytes and the execution sequence; measurements and original raw streams unchanged. A script retained in a later commit was present uncommitted at execution."
++        "binding": "bytes missing: exact initial execution script not retained",
++        "annotation_generator": {
++          "path": "docs/supporting/codex-usage-feedback/p0/enrich_provenance.py",
++          "sha256_at_execution": "c1825bf7bc3736e80ef7eabfbdc5d9de1d16c7e55c7dafa02535e3b2c2c141d4"
++        },
++        "annotation": "Updated after R0 lap 2; measurements and original private streams unchanged. Binding strength is stated per record, not inferred from a later commit."
+@@ -87 +97,6 @@
+-    "annotation": "Added after R0 lap 1 from Git-retained script bytes and the execution sequence; measurements and original raw streams unchanged. A script retained in a later commit was present uncommitted at execution.",
++    "binding": "bytes missing: exact initial execution script not retained",
++    "annotation_generator": {
++      "path": "docs/supporting/codex-usage-feedback/p0/enrich_provenance.py",
++      "sha256_at_execution": "c1825bf7bc3736e80ef7eabfbdc5d9de1d16c7e55c7dafa02535e3b2c2c141d4"
++    },
++    "annotation": "Updated after R0 lap 2; measurements and original private streams unchanged. Binding strength is stated per record, not inferred from a later commit.",
+diff --git a/docs/supporting/codex-usage-feedback/p0/compatibility-failure.json b/docs/supporting/codex-usage-feedback/p0/compatibility-failure.json
+index 00502893..b7ed5cad 100644
+--- a/docs/supporting/codex-usage-feedback/p0/compatibility-failure.json
++++ b/docs/supporting/codex-usage-feedback/p0/compatibility-failure.json
+@@ -2 +2 @@
+-  "source": "<local-home>/Projects/project-p/docs/supporting/reviews/phase-1/wave-2/coverage-source-link-audit/lap-1.meta.json",
++  "source": "docs/supporting/reviews/phase-1/wave-2/coverage-source-link-audit/lap-1.meta.json",
+@@ -199,0 +200,26 @@
++    {
++      "subject": "r0-lap-2",
++      "state": "validated",
++      "visible_bytes": 389765,
++      "metadata_sha256": "fe431e7527f82a60b53419a94bd48745c26236c7b2423227fdfe8121f1f40878",
++      "native_counters": {
++        "input_tokens": 2,
++        "cache_read_input_tokens": 2592,
++        "cache_creation_input_tokens": 153291,
++        "output_tokens": 53534,
++        "input_total_including_cache": 155885,
++        "iterations": [
++          {
++            "input_tokens": 2,
++            "output_tokens": 53534,
++            "cache_read_input_tokens": 2592,
++            "cache_creation_input_tokens": 153291,
++            "cache_creation": {
++              "ephemeral_5m_input_tokens": 0,
++              "ephemeral_1h_input_tokens": 153291
++            },
++            "type": "message"
++          }
++        ]
++      }
++    },
+@@ -203 +229,2 @@
+-      "source_manifest": "<local-home>/Projects/project-p/docs/supporting/temp/amc/review-build-phase-1-20261110T124613-f504cbd37086/manifest.json",
++      "source_project": "project-p",
++      "source_manifest": "docs/supporting/temp/amc/review-build-phase-1-20261110T124613-f504cbd37086/manifest.json",
+@@ -222 +249,2 @@
+-      "source_manifest": "<local-home>/Projects/project-p/docs/supporting/temp/amc/review-build-phase-1-20261111T005007-aab0a1bdbeed/manifest.json",
++      "source_project": "project-p",
++      "source_manifest": "docs/supporting/temp/amc/review-build-phase-1-20261111T005007-aab0a1bdbeed/manifest.json",
+@@ -250 +278,2 @@
+-      "source_manifest": "<local-home>/Projects/project-p/docs/supporting/temp/amc/review-build-phase-1-20261111T011556-2904e3b0fbc9/manifest.json",
++      "source_project": "project-p",
++      "source_manifest": "docs/supporting/temp/amc/review-build-phase-1-20261111T011556-2904e3b0fbc9/manifest.json",
+@@ -278 +307,2 @@
+-      "source_manifest": "<local-home>/Projects/project-p/docs/supporting/temp/amc/review-build-phase-1-20261111T012729-09dfb270b415/manifest.json",
++      "source_project": "project-p",
++      "source_manifest": "docs/supporting/temp/amc/review-build-phase-1-20261111T012729-09dfb270b415/manifest.json",
+@@ -310 +340,13 @@
+-    "conclusion": "An exact counter alone cannot admit this request with the candidate reserves"
++    "conclusion": "An exact counter alone cannot admit this request with the candidate reserves",
++    "retry_lap_2": {
++      "input_total": 956411,
++      "remaining_for_output_host_and_safety": 43589,
++      "actual_output": 25059,
++      "recorded_review_output_max": 64248,
++      "required_decision": "The reviewed P2 revision must classify this packet class explicitly as routine to admit within 43589 total remaining tokens, or unsafe work requiring reviewed partitioning; no decision inferred here"
++    }
++  },
++  "source_project": "project-p",
++  "annotation_generator": {
++    "path": "docs/supporting/codex-usage-feedback/p0/enrich_provenance.py",
++    "sha256_at_execution": "c1825bf7bc3736e80ef7eabfbdc5d9de1d16c7e55c7dafa02535e3b2c2c141d4"
+diff --git a/docs/supporting/codex-usage-feedback/p0/enrich_provenance.py b/docs/supporting/codex-usage-feedback/p0/enrich_provenance.py
+index 67c74ec7..48c6843c 100644
+--- a/docs/supporting/codex-usage-feedback/p0/enrich_provenance.py
++++ b/docs/supporting/codex-usage-feedback/p0/enrich_provenance.py
+@@ -2,0 +3 @@
++import argparse
+@@ -10,0 +12,7 @@ WORK = HERE.parent
++parser = argparse.ArgumentParser()
++parser.add_argument('--external-project-root', type=Path, required=True,
++                    help='Local project-p checkout; absolute locator stays in ignored scratch')
++args = parser.parse_args()
++external_root = args.external_project_root.resolve()
++generator = {'path': str(Path(__file__).relative_to(ROOT)),
++             'sha256_at_execution': hashlib.sha256(Path(__file__).read_bytes()).hexdigest()}
+@@ -16 +24 @@ def old_script(revision, name):
+-def annotate(name, source_commit, scripts):
++def annotate(name, source_commit, scripts, binding):
+@@ -19 +27,2 @@ def annotate(name, source_commit, scripts):
+-                  'annotation': 'Added after R0 lap 1 from Git-retained script bytes and the execution sequence; measurements and original raw streams unchanged. A script retained in a later commit was present uncommitted at execution.'}
++                  'binding': binding, 'annotation_generator': generator,
++                  'annotation': 'Updated after R0 lap 2; measurements and original private streams unchanged. Binding strength is stated per record, not inferred from a later commit.'}
+@@ -32,2 +41,2 @@ annotate('claude-probes-attempt-2.json', 'de22b34a',
+-         [old_script('de22b34a', n) for n in ['probe_claude.py', 'usage_scope.py']])
+-annotate('claude-probes.json', 'eced6859', [])
++         [old_script('de22b34a', n) for n in ['probe_claude.py', 'usage_scope.py']], 'exact at execution: scripts already committed and unchanged')
++annotate('claude-probes.json', 'eced6859', [], 'bytes missing: exact initial execution script not retained')
+@@ -40,2 +49,2 @@ initial_path.write_text(json.dumps(initial, indent=2) + '\n')
+-annotate('native-question.json', 'de22b34a', [old_script('925202da', 'probe_native_question.py')])
+-annotate('question-probes.json', 'eced6859', [old_script('c1705b69', 'probe_questions.py')])
++annotate('native-question.json', 'de22b34a', [old_script('925202da', 'probe_native_question.py')], 'committed later with identity assumed: uncommitted at execution; no execution-time script hash')
++annotate('question-probes.json', 'eced6859', [old_script('c1705b69', 'probe_questions.py')], 'committed later with identity assumed: uncommitted at execution; no execution-time script hash')
+@@ -75 +84 @@ for directory in sorted((WORK / 'reviews').iterdir()):
+-sky = Path('<local-home>/Projects/project-p/docs/supporting/temp/amc')
++sky = external_root / 'docs/supporting/temp/amc'
+@@ -90 +99,2 @@ for label, ident in [('failed-original', '20261110T124613-f504cbd37086'),
+-           'source_manifest': str(directory / 'manifest.json'),
++           'source_project': 'project-p',
++           'source_manifest': str((directory / 'manifest.json').relative_to(external_root)),
+@@ -101,0 +112,3 @@ compat['comparison_packets'] = rows
++compat['source_project'] = 'project-p'
++if Path(compat['source']).is_absolute():
++    compat['source'] = str(Path(compat['source']).relative_to(external_root))
+@@ -105,0 +119,5 @@ compat['arithmetic'] = {'context_window': 1000000, 'successful_retry_input_total
++compat['arithmetic']['retry_lap_2'] = {
++    'input_total': 956411, 'remaining_for_output_host_and_safety': 43589,
++    'actual_output': 25059, 'recorded_review_output_max': 64248,
++    'required_decision': 'The reviewed P2 revision must classify this packet class explicitly as routine to admit within 43589 total remaining tokens, or unsafe work requiring reviewed partitioning; no decision inferred here'}
++compat['annotation_generator'] = generator
+@@ -106,0 +125,5 @@ compat_path.write_text(json.dumps(compat, indent=2) + '\n')
++path = HERE / 'native-question.json'; native_question = json.loads(path.read_text())
++native_question['initialize']['codexHome'] = '<codex-home>'
++native_question['safe_record_redactions'] = {'initialize.codexHome': 'Absolute local locator replaced; original initialization response remains in ignored native-probe scratch'}
++path.write_text(json.dumps(native_question, indent=2) + '\n')
++(WORK / 'dump/p0/external-project-locator.json').write_text(json.dumps({'project-p': str(external_root)}, indent=2) + '\n')
+diff --git a/docs/supporting/codex-usage-feedback/p0/fixtures-and-packets.json b/docs/supporting/codex-usage-feedback/p0/fixtures-and-packets.json
+index dc9f6274..332f8075 100644
+--- a/docs/supporting/codex-usage-feedback/p0/fixtures-and-packets.json
++++ b/docs/supporting/codex-usage-feedback/p0/fixtures-and-packets.json
+@@ -225,0 +226,20 @@
++    },
++    {
++      "path": "docs/supporting/codex-usage-feedback/dump/p0/question-resumption/relay-eof-pending.json",
++      "sha256": "4a5deeb682a5d37d1bcfba5e40ba83aea5d15765482018b14de041e4b56bb591",
++      "producer": "unchanged baseline Relay.question after EOF"
++    },
++    {
++      "path": "docs/supporting/codex-usage-feedback/dump/p0/question-resumption/relay-eof-events.jsonl",
++      "sha256": "8ec02d7f1af418e0647aace0df005907ab8e85e3a3dba78b78366f6723762fca",
++      "producer": "unchanged baseline Relay.question after EOF"
++    },
++    {
++      "path": "docs/supporting/codex-usage-feedback/dump/p0/question-resumption/controller-recovered-state.json",
++      "sha256": "16003b1362be932b1aebcce2fa725fd10f8c60f4047f7658ebb3b36fada118b9",
++      "producer": "unchanged baseline Controller.recover"
++    },
++    {
++      "path": "docs/supporting/codex-usage-feedback/dump/p0/question-resumption/controller-recovered-decision.md",
++      "sha256": "693828121481d272b5b1688d2e74c0a7a5484d03721bae707ae50b7cd8306c59",
++      "producer": "unchanged baseline Controller.recover re-asks with a new UUID"
+@@ -232 +252 @@
+-      "bytes": 361671,
++      "visible_bytes": 361671,
+@@ -237 +257,2 @@
+-      "bytes": 2329382,
++      "visible_bytes": 2334478,
++      "bundle_bytes": 2329382,
+@@ -241,2 +262,9 @@
+-      "label": "successful project-p retry",
+-      "bundle_bytes_at_least": 1858019,
++      "label": "successful project-p retry lap 1",
++      "visible_bytes": 1864149,
++      "bundle_bytes": 1858019,
++      "admitted": false
++    },
++    {
++      "label": "successful project-p retry lap 2",
++      "visible_bytes": 2195857,
++      "input_tokens_including_cache": 956411,
+@@ -246 +274,18 @@
+-  "compatibility_gate": "FAIL: candidate rejects previously successful retry; no qualified exact counter"
++  "compatibility_gate": "FAIL: candidate rejects previously successful retry; no qualified exact counter",
++  "resumption_capture": {
++    "source_revision": "2dba475839f973ef04f1fbe0ef34ee0d0e87334c",
++    "script_path": "docs/supporting/codex-usage-feedback/p0/capture_question_resumption.py",
++    "script_sha256_at_execution": "78c4d8c413291f08d6d4d0b61b0c9518ed84de11b51477fce1c65070fd4bc323",
++    "binding": "exact execution bytes hashed by the running script; uncommitted at execution",
++    "relay": "EOF preserves original pending ID unchanged",
++    "controller": "recover re-asks the text with a new UUID; original pending ID is not preserved in the written decision",
++    "original_capture": "controller-pending-v1 was superseded unanswered; original answered/joined examples are independent, not its resolution chain",
++    "native_joined_limit": "baseline joined decision drops the native question ID and separate label/description"
++  },
++  "capture_script_binding": {
++    "status": "exact execution hash; script uncommitted at execution",
++    "retained_revision": "999d3835",
++    "recorded_execution_sha256": "afc65ed4df23ee0310631345126e2a8c2c94585c22488ae243538f594aa819b9",
++    "retained_script_sha256": "afc65ed4df23ee0310631345126e2a8c2c94585c22488ae243538f594aa819b9",
++    "identity_verified": true
++  }
+diff --git a/docs/supporting/codex-usage-feedback/p0/native-question.json b/docs/supporting/codex-usage-feedback/p0/native-question.json
+index 93e8d8ff..6941732e 100644
+--- a/docs/supporting/codex-usage-feedback/p0/native-question.json
++++ b/docs/supporting/codex-usage-feedback/p0/native-question.json
+@@ -50 +50 @@
+-    "codexHome": "<local-home>/.codex",
++    "codexHome": "<codex-home>",
+@@ -70 +70,9 @@
+-    "annotation": "Added after R0 lap 1 from Git-retained script bytes and the execution sequence; measurements and original raw streams unchanged. A script retained in a later commit was present uncommitted at execution."
++    "binding": "committed later with identity assumed: uncommitted at execution; no execution-time script hash",
++    "annotation_generator": {
++      "path": "docs/supporting/codex-usage-feedback/p0/enrich_provenance.py",
++      "sha256_at_execution": "c1825bf7bc3736e80ef7eabfbdc5d9de1d16c7e55c7dafa02535e3b2c2c141d4"
++    },
++    "annotation": "Updated after R0 lap 2; measurements and original private streams unchanged. Binding strength is stated per record, not inferred from a later commit."
++  },
++  "safe_record_redactions": {
++    "initialize.codexHome": "Absolute local locator replaced; original initialization response remains in ignored native-probe scratch"
+diff --git a/docs/supporting/codex-usage-feedback/p0/p1-entry-proposal.md b/docs/supporting/codex-usage-feedback/p0/p1-entry-proposal.md
+index 43604871..4d13ae6d 100644
+--- a/docs/supporting/codex-usage-feedback/p0/p1-entry-proposal.md
++++ b/docs/supporting/codex-usage-feedback/p0/p1-entry-proposal.md
+@@ -6 +6 @@ summary: Proposed maintainer decision for bounded P1 development review only; no
+-# P1 entry proposal — awaiting maintainer decision
++# P1 entry proposal — ceiling accepted, estimate corrected for review
+@@ -11 +11 @@ compatibility requirement. This proposal requests a narrow substitute for **P1/R
+-the implementation plan is already approved, but this sizing exception is not.
++the implementation plan and this P1-only ceiling are now approved, subject to R0 passing.
+@@ -21,3 +21,5 @@ context/transport failures remain failures with retained evidence and no complet
+-All seven existing P1 files are included in full, alongside both new files, the complete
+-diff, required source context and validation. Counts below are an estimate, not a promise
+-to omit evidence or constrain correct code solely to fit a packet.
++Maintainer acceptance of the original ceiling and stop rule is recorded in
++[p1-entry-decision.md](p1-entry-decision.md). The table below corrects the estimate's
++numbering and lap-2 accounting without changing that accepted 350,000-byte limit.
++The historical question/answer retain the original figures verbatim; no larger ceiling
++or additional scope is inferred from the correction.
+@@ -25 +27,8 @@ to omit evidence or constrain correct code solely to fit a packet.
+-| Evidence | Planned bytes |
++[measure_p1_packet.py](measure_p1_packet.py) invokes the actual baseline
++`amc_review.evidence` assembler. [p1-packet-estimate.json](p1-packet-estimate.json) records
++raw bytes, line counts, full numbered bytes and hashes for each of seven existing P1
++files and six authority/dependency/schema inputs. The seven files total 2,775 lines,
++179,472 raw bytes and **192,832 numbered bytes**. Context is **32,530 numbered bytes**;
++exact authority extracts identify original paths, revision and line ranges.
++
++| Complete serialized evidence | Bytes |
+@@ -27,4 +36,5 @@ to omit evidence or constrain correct code solely to fit a packet.
+-| Existing `amc_manage.py`, `amc_run.py`, `amc_pbbm.py`, `host-codex.md`, `test_runtime.py`, `test_pbbm.py`, `test_iteration.py` (measured unchanged baseline) | 179,472 |
+-| Growth allowance across those files | 10,000 |
+-| New `amc_questions.py` | 16,000 |
+-| New `test_questions.py` | 24,000 |
++| Seven existing full P1 files, measured including numbering/labels/separators | 192,832 |
++| Authority, two complete dependency files, native schemas and actual P1 decision, measured | 32,530 |
++| Existing-file growth, already allowing for numbering | 11,000 |
++| New helper, already allowing for numbering | 18,000 |
++| New tests, already allowing for numbering | 27,000 |
+@@ -32,3 +42,6 @@ to omit evidence or constrain correct code solely to fit a packet.
+-| Approved P1/C2 authority, needed dependency source, R0 outcome, validation and review findings | 50,000 |
+-| Numbering, labels, review instructions and complete JSON schema | 15,000 |
+-| **Estimated complete visible packet** | **344,472** |
++| R0 outcome and validation receipts | 5,000 |
++| Actual proposed R1 instructions + full schema + separator allowance | 2,414 |
++| **Lap 1 estimated complete visible packet** | **338,776** |
++| Lap 2 prior findings, dispositions and fix diff, in addition to the fixed complete change above | 10,000 |
++| **Lap 2 estimated complete visible packet** | **348,776** |
++| **Lap 2 headroom under the accepted ceiling** | **1,224** |
+@@ -36,6 +49,4 @@ to omit evidence or constrain correct code solely to fit a packet.
+-This estimate is 327,528 bytes below the provisional 672,000-byte bound and 17,199 bytes
+-below the already successful 361,671-byte plan request. The proposed ceiling is also
+-below that successful request. Six tiny native probes showed no marginal underestimate
+-with the explicitly separate host reserve; neither observation proves all future inputs
+-fit. The 1 token/UTF-8-byte estimate plus the existing 128k output, 100k host and 100k
+-safety reserves would total at most 678,000 against the observed 1M window at this ceiling.
++The initial numbered estimate with a generic 4,000-byte wrapper allowance was 350,362
++and failed the limit. Measuring the actual proposed instructions/schema (2,286 bytes)
++plus 128 separator bytes yields the table above; no source or required evidence was
++removed to fit. That failed intermediate estimate remains in ignored scratch.
+@@ -43,5 +54,14 @@ safety reserves would total at most 678,000 against the observed 1M window at th
+-Re-estimate as implementation develops and assemble the actual complete R1 packet before
+-dispatch. If it exceeds 350,000 bytes, preserve work and bring a concrete reviewed
+-partition/revised sizing proposal for maintainer approval. Never truncate required
+-evidence, silently raise the ceiling or reset review laps. R1 retains one subject and its
+-existing five-lap budget unless a separately approved split applies C3's shared accounting.
++The ceiling applies to **every dispatched R1 lap**, not just lap 1. Each attempt must
++retain measured complete visible bytes and packet SHA-256 before dispatch. Lap 2 is
++budgeted explicitly as the full fixed change plus prior findings and fix diff; laps 3+
++retain RULE-12's findings/fix scope and the same ceiling. The estimates are below the
++361,671-byte demonstrated success and 672,000-byte provisional bound. This is conservative
++sizing, not routine-profile qualification. At the ceiling, the candidate byte estimate
++plus 128k output + 100k host + 100k safety totals 678,000 against the observed 1M window.
++
++Headroom is small. Re-estimate while coding; every real packet must include all evidence
++needed to assess the change, even if it exceeds these allowances. If the complete packet
++exceeds 350,000 bytes, preserve work and bring a concrete reviewed partition/revised
++sizing proposal for maintainer approval before dispatch. Never truncate evidence, raise
++the ceiling or reset laps. R1 keeps one subject and its five-lap budget unless a separately
++approved split applies C3's shared accounting.
+diff --git a/docs/supporting/codex-usage-feedback/p0/p1-entry-question.md b/docs/supporting/codex-usage-feedback/p0/p1-entry-question.md
+index 9091f489..49cbed6e 100644
+--- a/docs/supporting/codex-usage-feedback/p0/p1-entry-question.md
++++ b/docs/supporting/codex-usage-feedback/p0/p1-entry-question.md
+@@ -21,0 +22,4 @@ Only this decision is outstanding. No answer or preselection counts as approval.
++
++The owner subsequently answered **Accept bounded P1 review basis**; see
++[p1-entry-decision.md](p1-entry-decision.md) for the exact response wrapper and accepted
++scope. This supersedes the pending checkpoint above without rewriting it.
+diff --git a/docs/supporting/codex-usage-feedback/p0/probe-analysis.json b/docs/supporting/codex-usage-feedback/p0/probe-analysis.json
+index 09ace8f9..3f38a9ff 100644
+--- a/docs/supporting/codex-usage-feedback/p0/probe-analysis.json
++++ b/docs/supporting/codex-usage-feedback/p0/probe-analysis.json
+@@ -4 +4 @@
+-  "input_sha256": "2160030a81610b28aedf62f972d90912b2cf6ba8037827302050ab68ccd9b4d0",
++  "input_sha256": "5df53bf2d8c6dc8ee2f64bb816ad5e25d715818432a91159d353e84c4c9e8874",
+diff --git a/docs/supporting/codex-usage-feedback/p0/question-probes.json b/docs/supporting/codex-usage-feedback/p0/question-probes.json
+index 76a8c9ec..c062c15b 100644
+--- a/docs/supporting/codex-usage-feedback/p0/question-probes.json
++++ b/docs/supporting/codex-usage-feedback/p0/question-probes.json
+@@ -16 +16 @@
+-  "native_chat_ui_response": "pending owning-conversation user answer",
++  "native_chat_ui_response": "Colour question closed unanswered; measurements unchanged. Later actual P0/P1 owner decisions are recorded separately.",
+@@ -27 +27,6 @@
+-    "annotation": "Added after R0 lap 1 from Git-retained script bytes and the execution sequence; measurements and original raw streams unchanged. A script retained in a later commit was present uncommitted at execution."
++    "binding": "committed later with identity assumed: uncommitted at execution; no execution-time script hash",
++    "annotation_generator": {
++      "path": "docs/supporting/codex-usage-feedback/p0/enrich_provenance.py",
++      "sha256_at_execution": "c1825bf7bc3736e80ef7eabfbdc5d9de1d16c7e55c7dafa02535e3b2c2c141d4"
++    },
++    "annotation": "Updated after R0 lap 2; measurements and original private streams unchanged. Binding strength is stated per record, not inferred from a later commit."
+diff --git a/docs/supporting/codex-usage-feedback/p0/repair-validation.md b/docs/supporting/codex-usage-feedback/p0/repair-validation.md
+index 6e6a0862..ed0ec81b 100644
+--- a/docs/supporting/codex-usage-feedback/p0/repair-validation.md
++++ b/docs/supporting/codex-usage-feedback/p0/repair-validation.md
+@@ -22,0 +23,12 @@ At source HEAD `85850728`, before committing P0 documentation/fixture repairs:
++
++## R0 lap 2 repair validation
++
++All 128 runtime hashes still match; separate baseline suites remain applicable. Python/JSON parsing, all ten retained baseline artifact hashes, Sites declaration hashes, measured packet input hashes and exact current annotation-generator hashes pass. Original native measurements are unchanged.
++
++Committed `capture_fixtures.py` at `999d3835`: `afc65ed4df23ee0310631345126e2a8c2c94585c22488ae243538f594aa819b9`; equals recorded execution hash. It was uncommitted when captured.
++
++Original `enrich_provenance.py` at `999d3835`: `2f2d5bab779a4a11e4ebb906dcbf6ee5749bc1834ac00dbac194710101b67264`; that first annotation run had no execution-time generator hash and is not claimed otherwise. The revised generator was rerun and now records its exact running bytes: `c1825bf7bc3736e80ef7eabfbdc5d9de1d16c7e55c7dafa02535e3b2c2c141d4`. Verify this against the committed file in the repair commit before review.
++
++`capture_question_resumption.py` exact execution hash: `78c4d8c413291f08d6d4d0b61b0c9518ed84de11b51477fce1c65070fd4bc323`. It ran uncommitted; its own execution-time hash matches the retained script. Older native/local probe scripts committed later are labelled identity assumed; the missing initial script remains bytes missing.
++
++Measured source/context totals: 192,832 / 32,530 numbered bytes. Actual proposed instructions/schema plus separators: 2,414. Lap-2 estimate: 348,776, leaving 1,224 under the unchanged approved 350,000 ceiling; every real attempt must measure/hash its complete packet before dispatch.
+diff --git a/docs/supporting/codex-usage-feedback/p0/report.md b/docs/supporting/codex-usage-feedback/p0/report.md
+index 745d0d7d..ea61f666 100644
+--- a/docs/supporting/codex-usage-feedback/p0/report.md
++++ b/docs/supporting/codex-usage-feedback/p0/report.md
+@@ -42,0 +43,7 @@ all tracked file hashes. Earlier scratch and committed fixture inventories remai
++The original pending controller ID was superseded unanswered: the other original decisions
++are independent examples, not a resolution chain. The joined record drops the native
++question ID and separate label/description. A further baseline EOF capture retains
++Relay `pending.json` unchanged; actual `Controller.recover` on an isolated clone re-asks
++the text using a new UUID. It does not preserve the old ID in its decision.
++[capture_question_resumption.py](capture_question_resumption.py) and the inventory bind
++those observations; the old controller behavior is a compatibility limit to test explicitly.
+@@ -68,2 +75,12 @@ instead keep one outstanding pending question per relay and bind the response to
+-record; ordinary incoming text cannot establish question correlation on its own. The recorded P0 usage decision interprets
+-that actual owner instruction; no synthetic response grants project authority.
++record; ordinary incoming text cannot establish question correlation on its own. The
++recorded P0 usage decision interprets that actual owner instruction; no synthetic
++response grants project authority.
++
++After R0 lap 2 dispatched, the owner answered the P1 sizing question with the exact
++label `Accept bounded P1 review basis`. This time the actual delivery wrapper supplied
++`questionItemId`, referencing the owning tool call and item index; its echoed question
++was truncated. [p1-entry-decision.md](p1-entry-decision.md) retains the complete observed
++wrapper and original question. This proves question correlation for that response, not
++an option ID or physical UI click. Bind a supplied reference to the saved pending
++question; do not use a truncated question echo as identity. Both delivery shapes are
++observed, so the earlier plain-text limitations still apply when no reference arrives.
+@@ -141,2 +158,3 @@ The candidate profile remains 1 token per visible UTF-8 byte, 128k output reserv
+-It admits the successful 361,671-byte AMC plan and rejects the 2,329,382-byte historical
+-overflow. **It also rejects project-p's successful 1,858,019-byte retry.** Historical
++It admits the successful 361,671-byte AMC plan and rejects the historical overflow at
++2,334,478 complete visible bytes (2,329,382 bundle bytes). **It also rejects project-p's
++successful lap-1 retry at 1,864,149 complete visible bytes** (1,858,019 bundle bytes). Historical
+@@ -162,0 +181,8 @@ reviewed partitioning as well as counting.
++The successful project-p retry lap 2 is tighter: **2,195,857 complete visible bytes**,
++956,411 input tokens including cache, and 25,059 output tokens. Only **43,589** tokens
++remain for output, host and safety combined, even with exact input counting. The 128k
++output reserve alone cannot fit; other recorded xhigh reviews reached 64,248 output
++tokens. The reviewed P2 revision must explicitly decide whether this packet class is
++routine work to admit within that residual budget or unsafe work requiring reviewed
++partitioning. P0 makes neither decision and does not waive the compatibility gate.
++
+@@ -180,0 +207,7 @@ containing actual credentials was requested for this inspection.
++No tool/service or plugin version is advertised by these declarations; only the installed
++skill version is known. Both retained declaration files now bind each exact declaration
++with SHA-256 using the documented canonical serialization. C4 receipts must bind those
++hashes and the skill hash, not an invented tool version. On `site_not_owner_only` or an
++audience mismatch, AMC stops and reports; the advertised general `deploy_site_version`
++fallback must not run without a recorded audience decision.
++
+@@ -191,5 +224,8 @@ basis because no qualified routine-packet profile exists. [p1-entry-proposal.md]
+-inventories the complete planned R1 evidence: 344,472 estimated visible bytes with a
+-proposed 350,000-byte ceiling. Both are below the historical 361,671-byte success and
+-the provisional 672,000-byte estimate bound, without claiming qualification. Maintainer
+-acceptance of this substitute basis is still pending; **P1 remains blocked**. R0 must
+-confirm the repairs and any actual decision before implementation starts. No profile is
++inventories the complete planned R1 evidence with actual numbered source/context:
++338,776 estimated visible bytes for lap 1 and 348,776 for lap 2, under the accepted
++350,000-byte ceiling for every lap. These remain below the historical 361,671-byte
++success and provisional 672,000-byte estimate bound, without claiming qualification.
++Every actual R1 attempt must record measured visible bytes and packet hash before dispatch. The maintainer
++accepted this substitute basis in [p1-entry-decision.md](p1-entry-decision.md), after
++the second R0 packet was dispatched. **P1 still awaits R0 passing**. A follow-up must
++confirm the remaining repairs and that actual decision before implementation starts. No profile is
+diff --git a/docs/supporting/codex-usage-feedback/p0/review-dispositions.md b/docs/supporting/codex-usage-feedback/p0/review-dispositions.md
+index 33737858..520c8dbd 100644
+--- a/docs/supporting/codex-usage-feedback/p0/review-dispositions.md
++++ b/docs/supporting/codex-usage-feedback/p0/review-dispositions.md
+@@ -3 +3 @@ type: log
+-summary: R0 lap 1 finding dispositions; technical corrections prepared, P1 sizing decision pending, no findings yet independently closed.
++summary: R0 lap 2 resolved eleven original findings; actual P1 acceptance and eight minor repairs prepared for bounded lap 3.
+@@ -29,0 +30,30 @@ laps. It does not extend to R1, change persistent settings or waive provider lim
++
++## Lap 2 and repairs for lap 3
++
++Lap 2 completed on Claude Opus 5.5 with requested/separately confirmed xhigh. Exact
++389,765-byte packet and reply: `../reviews/r0-lap-2/`. Verdict **not ready**. Original
++findings 2–12 are explicitly resolved. Original finding 1 stayed open because the packet
++predated the actual owner answer. Two of five completed laps used; no accepted findings.
++
++The owner subsequently answered **Accept bounded P1 review basis**, recorded verbatim
++in `p1-entry-decision.md`, signed `2dba4758`. That acceptance covers the unchanged
++350,000-byte complete-packet ceiling and stop rule. Correcting the estimated packet from
++344,472 to 348,776 bytes changes neither ceiling nor scope and does not require repeating
++that already received approval. The original question/answer remain verbatim.
++
++| Lap-2 finding | Repair supplied for verification |
++|---|---|
++| 1 — actual maintainer acceptance | Actual signed decision linked from the proposal/report. No inferred answer; P1 still requires R0 passing and P2 remains blocked. |
++| 2 — numbering overhead | `measure_p1_packet.py` uses the actual baseline assembler; per-file sizes, lines and hashes in `p1-packet-estimate.json`. Existing numbered source 192,832; numbered context 32,530. Exact wrapper measurement replaces its generic allowance. Lap 2 total 348,776 <350,000. |
++| 3 — every lap / lap 2 | Proposal explicitly applies the ceiling to every R1 dispatch, budgets prior findings/dispositions/fix diff in lap 2 and requires measured visible bytes + packet hash per actual attempt. |
++| 4 — retry-lap-2 residual / byte units | Report, fixture comparison and compatibility arithmetic use complete visible bytes consistently, retain separate bundle sizes, and state the 43,589 residual and required explicit P2 routine-versus-partition decision. No P2 waiver. |
++| 5 — stale pending labels | Local colour probe annotated closed unanswered; usage-question summary says answered/superseded. Native measurements unchanged. |
++| 6 — provenance strength | Per-record exact/later-assumed/missing binding labels; capture's execution hash matches committed `999d3835` bytes. Revised annotation generator records its own execution hash; repair validation distinguishes the original unbound annotation run. |
++| 7 — EOF and resume lineage | Added actual baseline Relay EOF pending/events and Controller recovery on an isolated clone. Relay preserves ID; controller re-asks with a new UUID. Full synthetic records/report explicitly disclose original unanswered supersession and loss of native ID/separate descriptions. |
++| 8 — Sites hashes/audience | Each exact retained declaration has a reproducible hash. No advertised tool/plugin version is claimed. Report requires declaration+skill hashes and stops on audience mismatch instead of automatic general deployment. |
++| 9 — absolute locators | Current safe compatibility/native records use project-relative or placeholder locators. Annotation generator accepts the external root as an argument; absolute lookup is kept only in ignored scratch. Historical dispatched review exchanges remain unchanged. |
++
++The actual P1 response additionally supplied a `questionItemId` reference; report and
++capability inventory now distinguish that wrapper from ordinary text without a reference.
++This is a correction to the earlier correlation finding, not a new review subject. The
++raw answer is an exact label match, not an option ID or UI-click claim.
+diff --git a/docs/supporting/codex-usage-feedback/p0/sites-dependencies.json b/docs/supporting/codex-usage-feedback/p0/sites-dependencies.json
+index 40e33814..5310a1d4 100644
+--- a/docs/supporting/codex-usage-feedback/p0/sites-dependencies.json
++++ b/docs/supporting/codex-usage-feedback/p0/sites-dependencies.json
+@@ -10 +10,2 @@
+-      }
++      },
++      "declaration_sha256": "428a657e7595027719acce0258a9fcbce3d711fdb0dfdbaa49c7c0440d7f1a38"
+@@ -18 +19,2 @@
+-      }
++      },
++      "declaration_sha256": "0a6113217117d2d763ba76de790742f51329fb75b549c255914280c87731e7fc"
+@@ -26 +28,2 @@
+-      }
++      },
++      "declaration_sha256": "50cb3ba5cba7257737c4ef0e133581963ac155dc0646a0d5dcf671516579ae4f"
+@@ -34 +37,2 @@
+-      }
++      },
++      "declaration_sha256": "7476ffd53531c54828632ee65e8da9d7a625c0c80215754a00e9bde18dbf4f0d"
+@@ -41 +45,4 @@
+-  ]
++  ],
++  "declaration_hash_method": "SHA-256 of UTF-8 JSON {name,description}, sorted keys, ensure_ascii=False, separators=(comma,colon)",
++  "advertised_tool_or_plugin_version": null,
++  "version_limit": "Only installed skill version/hash known; future C4 receipt binds exact declaration hashes and skill hash, no invented service version"
+diff --git a/docs/supporting/codex-usage-feedback/p0/sites-tools.json b/docs/supporting/codex-usage-feedback/p0/sites-tools.json
+index a35aac57..dd9e64a8 100644
+--- a/docs/supporting/codex-usage-feedback/p0/sites-tools.json
++++ b/docs/supporting/codex-usage-feedback/p0/sites-tools.json
+@@ -6,0 +7 @@
++      "declaration_sha256": "1d0f561c8449b588a19109039fdd290c6b687a57e6bdc838ffb6dd3b8dc315e2",
+@@ -10,0 +12 @@
++      "declaration_sha256": "3e1e57b83a99dec309396590af9b719bb7daca6fcdd2bf55d2ec64bd22bb14fa",
+@@ -14,0 +17 @@
++      "declaration_sha256": "5f32d12ca85f3872926be92c7bfe1353a88466cae14ca26b125670068b85d838",
+@@ -18,0 +22 @@
++      "declaration_sha256": "c7db27e06630f5bf8bcbfda86be1c6ffbfeb5de35f62bc2a51bf220815ec6def",
+@@ -22,0 +27 @@
++      "declaration_sha256": "8135c7bc175e7c451f68440ead279621f9fe26b967d5badea9bfb969e97ac0e8",
+@@ -26,0 +32 @@
++      "declaration_sha256": "4867d1d822e2d591534389bacc8d78c59441e29186a7ecdcf43943e9a84a5b78",
+@@ -30,0 +37 @@
++      "declaration_sha256": "ffbeb58169376da3e9fc4af51a97343623f1c0a700e2f9b1eb7361d60ebda4bb",
+@@ -34,0 +42 @@
++      "declaration_sha256": "9e6b90d5eca074b598ce393b77cc91f4150e8bf6b225aa473e01cd24b7c734f8",
+@@ -37 +45,4 @@
+-  ]
++  ],
++  "declaration_hash_method": "SHA-256 of UTF-8 JSON {name,description}, sorted keys, ensure_ascii=False, separators=(comma,colon)",
++  "advertised_tool_or_plugin_version": null,
++  "version_limit": "Only installed skill version/hash known; future C4 receipt binds exact declaration hashes and skill hash, no invented service version"
+diff --git a/docs/supporting/codex-usage-feedback/p0/source-provenance.json b/docs/supporting/codex-usage-feedback/p0/source-provenance.json
+index 35678d04..43525eff 100644
+--- a/docs/supporting/codex-usage-feedback/p0/source-provenance.json
++++ b/docs/supporting/codex-usage-feedback/p0/source-provenance.json
+@@ -3 +3 @@
+-  "comparison_head": "85850728ab236efab10d735fa0e3113599850325",
++  "comparison_head": "2dba475839f973ef04f1fbe0ef34ee0d0e87334c",
+diff --git a/docs/supporting/codex-usage-feedback/p0/usage-question.md b/docs/supporting/codex-usage-feedback/p0/usage-question.md
+index 7e1da263..f17a2085 100644
+--- a/docs/supporting/codex-usage-feedback/p0/usage-question.md
++++ b/docs/supporting/codex-usage-feedback/p0/usage-question.md
+@@ -3 +3 @@ type: log
+-summary: Pending scoped P0 Claude-usage question; no answer or permission inferred.
++summary: P0 usage question answered; usage-authorization.md supersedes the original pending checkpoint.

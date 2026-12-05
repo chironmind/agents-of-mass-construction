@@ -1,0 +1,42 @@
+{
+  "source_product": "068d66b7da4c974198de261a55d45622ab34e7ab",
+  "reviewed_product": "9ff7fe2a50043d8be078f63ab3652463de98768c",
+  "raw_result_sha256": "62d83afce63feb9a8194a3c02b1aaa8ee202f2e4a9153813a1b2cae8e6dd440c",
+  "recommendation_sha256": "d408bc90d8248fca7a734b57be74431ebc6bfac581f8fac4833f43df77b3e828",
+  "L1-2": {
+    "normal_flow": true,
+    "complete_marker": true,
+    "start_boundary_clear": true,
+    "new_boundary_kinds": [
+      "execution-chain"
+    ],
+    "first_controller_run": {
+      "error_type": "ValueError",
+      "error": "Saved controller belongs to an earlier or unscoped deliverable; resolve its intent first"
+    },
+    "history_preserved": true
+  },
+  "L1-1": {
+    "post_commit_retry": {
+      "error_type": "ValueError",
+      "error": "Saved controller belongs to an earlier or unscoped deliverable; resolve its intent first"
+    },
+    "manual_recovery": "Verified stopped/empty intent, backed up private controller bytes, changed only state to saved, ran no-native PBBM pause. Not a documented recovery CLI.",
+    "after_manual_reconciliation": {
+      "result": "paused"
+    },
+    "committed_files_identical": true,
+    "open_journal_recovery": {
+      "result": {
+        "state": "complete",
+        "deliverable": "d0001"
+      }
+    },
+    "controller_after_journal_recovery": {
+      "result": "paused"
+    },
+    "partial_write_windows": "not exercised"
+  },
+  "native_model_calls": 0,
+  "product_edits_for_investigation": false
+}

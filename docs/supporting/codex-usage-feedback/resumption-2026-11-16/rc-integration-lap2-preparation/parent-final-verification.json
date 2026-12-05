@@ -1,0 +1,37 @@
+{
+  "checked_by": "parent orchestrator",
+  "method": "Read verify-final.py and reran its exact source/range/AST/diff/alias verification after the tested repair commit. Actual dispatch serialization is separately bound by preflight.",
+  "verification_sha256": "a226318026085805862d6e9127c26d09f4a52b103b0b6d27196cc05088d92519",
+  "result": {
+    "candidate": "bfcac2d762d6afd8187abe6e2d75c15505a0a9b2",
+    "wire_bytes": 585572,
+    "reserve": 12000,
+    "actual_total": 597572,
+    "entry_planned_fix_growth": 30000,
+    "total": 597572,
+    "headroom": 2428,
+    "composed_diff_bytes": 78941,
+    "original_diff_bytes": 56202,
+    "repair_diff_bytes": 22548,
+    "all_five_repair_paths": [
+      "codex/scripts/amc_review.py",
+      "codex/scripts/amc_review_session.py",
+      "common/scripts/amc_check.py",
+      "codex/tests/test_review_sessions.py",
+      "common/tests/test_common_layer.py"
+    ],
+    "owned_diff_bytes": 78941,
+    "owned_diff_sha256": "d327896287a0c4677b4be95a57645c6a7b86571236df58841bab8f170cc15407",
+    "complete_git_diff_verified": true,
+    "aliases_reconstructed_from_actually_supplied_ranges": true,
+    "alias_segments": 146,
+    "alias_lines": 917,
+    "changed_lines_covered": 654,
+    "complete_definitions": 292,
+    "module_imports_state_verified": true,
+    "input_hashes_verified": 34
+  },
+  "entry": "a84faec2:595598 projected including30000newgrowth",
+  "actual_minus_forecast": 1974,
+  "limit_unchanged": 600000
+}

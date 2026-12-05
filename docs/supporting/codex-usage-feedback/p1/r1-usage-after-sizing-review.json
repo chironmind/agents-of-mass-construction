@@ -1,0 +1,19 @@
+{
+  "scope": "R1 normal admission after R0 lap 6; no exception applied",
+  "checked_at": 1794531820.3417687,
+  "admission": "stop: claude_10080 93.0% resets 1794639600",
+  "claude_windows": {
+    "claude_300": {
+      "used": 0,
+      "resets": 1794549000,
+      "measured_at": 1794531725.913405,
+      "reset_utc": "2026-11-13T05:50:00+00:00"
+    },
+    "claude_10080": {
+      "used": 93.0,
+      "resets": 1794639600,
+      "measured_at": 1794531725.913405,
+      "reset_utc": "2026-11-14T07:00:00+00:00"
+    }
+  }
+}

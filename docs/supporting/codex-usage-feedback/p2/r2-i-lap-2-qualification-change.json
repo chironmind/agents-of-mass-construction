@@ -1,0 +1,405 @@
+{
+  "format": "complete-json-before-and-after",
+  "source": "docs/supporting/codex-usage-feedback/p2/r2-i-native-qualification.json",
+  "before_revision": "3b4b3956d85b4ada7fc2087ecb42bb8e668770e2",
+  "before_raw_sha256": "65d6daeb97a7703af82bd52903566b7104964cd86488d941875d364f56419bbd",
+  "after_raw_sha256": "c99f7391811811c9699fb39f8d0beb26be2634aa2ee6c2f22d2c0c00d0c87bf1",
+  "before": {
+    "result": "PASS",
+    "provider": "claude",
+    "source_revision": "7365c4e7af3066684208e614ab16c928647be2fd",
+    "scope": "Current native qualification receipt: reuse an unchanged binding or run the finite six synthetic cases; no implementation-review lap consumed",
+    "authority": {
+      "subject": "R2-I",
+      "parent": "R2",
+      "parent_completed": 6,
+      "parent_limit": 9,
+      "child_limit": 3,
+      "scoped_instruction": "docs/supporting/codex-usage-feedback/usage-through-exhaustion.json",
+      "sha256": "2b0a43d100d2f07da1be11c2df2805979340b06d8f92c95aea2d8c89ff859b9b",
+      "bounds": {
+        "claude_five_hour_max": 100,
+        "claude_weekly_max": 100,
+        "codex_weekly_max": 100,
+        "default_spawn_pct": 0,
+        "default_lap_pct": 0,
+        "save_reserve_pct": 0
+      },
+      "B_settlement_sha256": "b151044cf9efb252b1fdba46678cc8f619f885dc6d214906707136341bc720c1",
+      "entry_sha256": "d16f8c73015df75a5c6ab092cd9b8bac8770eb623957da8ac0e88da7f7a0c31b"
+    },
+    "usage": {
+      "normal": "stop: claude_10080 95% resets 1794639600.0",
+      "scoped": "ok",
+      "normal_policy": {
+        "claude_five_hour_max": 90,
+        "claude_weekly_max": 95,
+        "codex_weekly_max": 95,
+        "default_spawn_pct": 2,
+        "default_lap_pct": 1,
+        "save_reserve_pct": 3
+      },
+      "scoped_policy": {
+        "claude_five_hour_max": 100,
+        "claude_weekly_max": 100,
+        "codex_weekly_max": 100,
+        "default_spawn_pct": 0,
+        "default_lap_pct": 0,
+        "save_reserve_pct": 0
+      },
+      "fresh_native_reading": {
+        "source": "Native Claude /usage command; no product content or formal review",
+        "native_output_sha256": "58a8de5ed295e23e11638f34997f08904b936930f2b7cad95f54dfedc70798a5",
+        "observed_at": 1794602304.6664906,
+        "observed_lines": [
+          "Current session: 6% used \u00b7 resets Nov 14, 12:40am (Europe/London)",
+          "Current week (all models): 95% used \u00b7 resets Nov 14, 7am (Europe/London)"
+        ],
+        "readings": [
+          [
+            300,
+            6,
+            1794616800.0
+          ],
+          [
+            10080,
+            95,
+            1794639600.0
+          ]
+        ],
+        "normal_admission": "stop: claude_10080 95% resets 1794639600.0",
+        "usage_extension": false,
+        "raw_evidence": "docs/supporting/codex-usage-feedback/dump/reviewer-fallback/claude-usage-refresh-1794602302947025583",
+        "unreported_reset_windows": []
+      },
+      "authority_sha256": "2b0a43d100d2f07da1be11c2df2805979340b06d8f92c95aea2d8c89ff859b9b"
+    },
+    "fixture": "docs/supporting/codex-usage-feedback/dump/reviewer-fallback/native-product-fixture-1",
+    "fixture_receipt_commit": "f22a33193328ef51a61be40291081e8d550989d5",
+    "receipt": {
+      "state": "qualified",
+      "binding": {
+        "provider": "claude",
+        "binding": {
+          "model": "claude-opus-5-5",
+          "effort": "xhigh"
+        },
+        "profile": {
+          "version": 1,
+          "model": "claude-opus-5-5",
+          "context_window": 1000000,
+          "visible_input_budget": 672000,
+          "output_reserve": 128000,
+          "host_reserve": 100000,
+          "safety_margin": 100000,
+          "count_mode": "utf8-bytes-v1"
+        },
+        "cli_version": "2.1.322 (Claude Code)",
+        "package_hash": "6f87b0915a1e38b9f11536b474fe081ab4883251a464064adc923bca60bcce1b",
+        "counter_method_version": 2,
+        "schema_sha256": "8d9c7263285738d8adc54716ee408d0ad892132116f22b7482afe0b61f5a8d9f"
+      },
+      "baseline_host_schema_tokens": 3386,
+      "baseline_visible_bytes": 1799,
+      "probes": [
+        {
+          "case": "baseline",
+          "visible_bytes": 1799,
+          "window": 1000000,
+          "first_input_tokens": 3386,
+          "peak_input_tokens": 3386,
+          "added_tokens": 0,
+          "session_id": "37326d29-73e7-4210-a3e4-7ff2326b2aff",
+          "execution_record": "docs/supporting/executions/review-review-budget-qualification-20261113T202119-ab196dcbc2ca.md",
+          "evidence": {
+            "docs/supporting/temp/amc/review-review-budget-qualification-20261113T202119-ab196dcbc2ca/review.stdout.jsonl": "fef50c17a4f5a1e165550accf201063b6d39f2a954ac8a6bb4d58c2a46191d6f",
+            "docs/supporting/temp/amc/review-review-budget-qualification-20261113T202119-ab196dcbc2ca/prompt.txt": "9dcc3d9988d075440ad7f606bf3b193bea0d7ec3c7c75e477803564fd9860bd3",
+            "docs/supporting/temp/amc/review-review-budget-qualification-20261113T202119-ab196dcbc2ca/manifest.json": "7dc2c90a177cf30bae77851f8bca68edf79462f5cbd90e580c22a9214666947d"
+          }
+        },
+        {
+          "case": "prose",
+          "visible_bytes": 4599,
+          "window": 1000000,
+          "first_input_tokens": 4183,
+          "peak_input_tokens": 4183,
+          "added_tokens": 797,
+          "session_id": "8ec4b4fb-7710-4439-bad3-17341d99ee69",
+          "execution_record": "docs/supporting/executions/review-review-budget-qualification-20261113T202123-0049afb9ccdc.md",
+          "evidence": {
+            "docs/supporting/temp/amc/review-review-budget-qualification-20261113T202123-0049afb9ccdc/review.stdout.jsonl": "d075977c11e5c47d358cb7107d2fd98f69a6b167502e01a7d32af1c4b8276ed3",
+            "docs/supporting/temp/amc/review-review-budget-qualification-20261113T202123-0049afb9ccdc/prompt.txt": "e79d0b6c6ff7458b01533eeeb67b4c6f0e5cca448e3a7ffd61d091ac1e1c9bee",
+            "docs/supporting/temp/amc/review-review-budget-qualification-20261113T202123-0049afb9ccdc/manifest.json": "df497049cc8b0bf0842c09f1edbc3c2eeb370cef41eb6c4c29ab4d2695036d54"
+          }
+        },
+        {
+          "case": "code",
+          "visible_bytes": 3999,
+          "window": 1000000,
+          "first_input_tokens": 4387,
+          "peak_input_tokens": 4387,
+          "added_tokens": 1001,
+          "session_id": "9359aab1-8383-462b-aefa-7f938d7d4405",
+          "execution_record": "docs/supporting/executions/review-review-budget-qualification-20261113T202128-cdbc20c542fa.md",
+          "evidence": {
+            "docs/supporting/temp/amc/review-review-budget-qualification-20261113T202128-cdbc20c542fa/review.stdout.jsonl": "e0e10964becb72f072319655c7f6328d1a8d86062bedb791f320d792f37bc226",
+            "docs/supporting/temp/amc/review-review-budget-qualification-20261113T202128-cdbc20c542fa/prompt.txt": "5156f2da0b255e5dbfb9ee22efe3f8c521d8d1ae357b4c4ab8dbd3830fc32fa8",
+            "docs/supporting/temp/amc/review-review-budget-qualification-20261113T202128-cdbc20c542fa/manifest.json": "8bea9306a85e92ce017d76da3b0b34f86a59cb7f51f0adcc432cbc8d5f655f45"
+          }
+        },
+        {
+          "case": "hex",
+          "visible_bytes": 5757,
+          "window": 1000000,
+          "first_input_tokens": 5931,
+          "peak_input_tokens": 5931,
+          "added_tokens": 2545,
+          "session_id": "d4233eba-0180-4577-a599-1bec5e00a0d5",
+          "execution_record": "docs/supporting/executions/review-review-budget-qualification-20261113T202133-d496a59826a0.md",
+          "evidence": {
+            "docs/supporting/temp/amc/review-review-budget-qualification-20261113T202133-d496a59826a0/review.stdout.jsonl": "a34dd73824e27fa08463ce561a54f0a7064cc525cb61edc46c2961905b291f44",
+            "docs/supporting/temp/amc/review-review-budget-qualification-20261113T202133-d496a59826a0/prompt.txt": "3a634acbd197b9f84094ea5687e6e393e76b78f9e3212c88ebae56114e64e426",
+            "docs/supporting/temp/amc/review-review-budget-qualification-20261113T202133-d496a59826a0/manifest.json": "83ed70a7de185f1b29b0074f7381077a8dd26641fde7ff24d34838989da84194"
+          }
+        },
+        {
+          "case": "unicode",
+          "visible_bytes": 4424,
+          "window": 1000000,
+          "first_input_tokens": 4399,
+          "peak_input_tokens": 4399,
+          "added_tokens": 1013,
+          "session_id": "1e498aad-bf06-4c99-8a9b-c1e45d4c4742",
+          "execution_record": "docs/supporting/executions/review-review-budget-qualification-20261113T202138-40e488edb1a1.md",
+          "evidence": {
+            "docs/supporting/temp/amc/review-review-budget-qualification-20261113T202138-40e488edb1a1/review.stdout.jsonl": "440af2793a39aa148d39b9739ee870b80248d5f8eec7f5c87e1ec4b8f33de32c",
+            "docs/supporting/temp/amc/review-review-budget-qualification-20261113T202138-40e488edb1a1/prompt.txt": "f230601f5f26ae504b46d6f0ec873131827ccce721a664366214c6ce4b0c6ef1",
+            "docs/supporting/temp/amc/review-review-budget-qualification-20261113T202138-40e488edb1a1/manifest.json": "96067e9c280e4e042bb7e21c335fef77972ae3dc8caef048a011b41deb7a4cfd"
+          }
+        },
+        {
+          "case": "structured",
+          "visible_bytes": 3961,
+          "window": 1000000,
+          "first_input_tokens": 4353,
+          "peak_input_tokens": 4353,
+          "added_tokens": 967,
+          "session_id": "d6b6ee9d-57c5-4a1c-be18-626bf3177222",
+          "execution_record": "docs/supporting/executions/review-review-budget-qualification-20261113T202142-1cf6fda7a457.md",
+          "evidence": {
+            "docs/supporting/temp/amc/review-review-budget-qualification-20261113T202142-1cf6fda7a457/review.stdout.jsonl": "9b8d8d4f42db7a70f7a391e6344ad9216c4f4061e521dba19e97ced580079aa5",
+            "docs/supporting/temp/amc/review-review-budget-qualification-20261113T202142-1cf6fda7a457/prompt.txt": "3445acfe56ade51df5518d474c21ec54ed9ffddfdd01d948c6f81db5d7da4f1d",
+            "docs/supporting/temp/amc/review-review-budget-qualification-20261113T202142-1cf6fda7a457/manifest.json": "8b9a6a4b1da069febe16810b2ab6d65752129c255e5e7f8a57005712710b8fde"
+          }
+        }
+      ],
+      "execution": "docs/supporting/temp/amc/review-probe-budget-claude-20261113T202119-34d3279e6edd",
+      "receipt": "docs/supporting/review-profiles/claude-2b7dd253f32e86d7f250f428845680167df367a85a18a9dc0c6d08dcace2c518.json",
+      "receipt_sha256": "6db2bb0587e35bf49e2100453f603e3a2122aa1417c11dd1dccc98fa242a9976"
+    },
+    "response": "docs/supporting/codex-usage-feedback/dump/p2-b/I-claude-lap-1-qualification-response-1794602321517818813.json",
+    "response_sha256": "ae00b0d122950a8d9412558f6821125909ac27dd1ace2c9fc587f7ae6962c2db",
+    "previous_attempt": "Codex qualification stopped by normal weekly usage before model turns; preserved in r2-i-qualification-usage-stop.json",
+    "limits": "Claude current package/profile qualified. Codex changed-source qualification remains stopped; no claim that Claude probes qualify Codex."
+  },
+  "after": {
+    "result": "PASS",
+    "provider": "claude",
+    "source_revision": "d6c950cb63769446903e028e77e2dd39f0dad29f",
+    "scope": "Current native qualification receipt: reuse an unchanged binding or run the finite six synthetic cases; no implementation-review lap consumed",
+    "authority": {
+      "subject": "R2-I",
+      "parent": "R2",
+      "parent_completed": 7,
+      "parent_limit": 9,
+      "child_limit": 3,
+      "approved_inventory": "docs/supporting/codex-usage-feedback/reviewer-continuity/approval.json",
+      "sha256": "151e3d675787368007fa8f05eb1982ce79909a4df12931d4300c5788262cfc8c",
+      "usage_policy": "normal only; expired override is historical",
+      "B_settlement_sha256": "b151044cf9efb252b1fdba46678cc8f619f885dc6d214906707136341bc720c1",
+      "entry_sha256": "f42062875e64bc006819933fbe96e1444676e01335b91d3693ca7876c87ac87c"
+    },
+    "usage": {
+      "normal": "ok",
+      "admission": "ok",
+      "normal_policy": {
+        "claude_five_hour_max": 90,
+        "claude_weekly_max": 95,
+        "codex_weekly_max": 95,
+        "default_spawn_pct": 2,
+        "default_lap_pct": 1,
+        "save_reserve_pct": 3
+      },
+      "override": false,
+      "fresh_native_reading": {
+        "source": "Native Claude /usage command; no product content or formal review",
+        "native_output_sha256": "be3767bbaeccb4001d87523a947f8dfdf3c421a60d9d9fa0a6873fee9738a597",
+        "observed_at": 1794654902.5821602,
+        "observed_lines": [
+          "Current session: 7% used \u00b7 resets Nov 14, 3:10pm (Europe/London)",
+          "Current week (all models): 1% used \u00b7 resets Nov 21, 7am (Europe/London)"
+        ],
+        "readings": [
+          [
+            300,
+            7,
+            1794669000.0
+          ],
+          [
+            10080,
+            1,
+            1795244400.0
+          ]
+        ],
+        "normal_admission": "ok",
+        "usage_extension": false,
+        "raw_evidence": "docs/supporting/codex-usage-feedback/dump/reviewer-fallback/claude-usage-refresh-1794654900710857818",
+        "unreported_reset_windows": []
+      },
+      "reading_path": "docs/supporting/codex-usage-feedback/reviewer-continuity/usage/r2-i-lap-2-qualification/reading.json",
+      "reading_sha256": "e99eef379d632b858ea2ed60350e337010526477f0f853b83c5f0faa75931646",
+      "authority_sha256": "151e3d675787368007fa8f05eb1982ce79909a4df12931d4300c5788262cfc8c",
+      "route": {
+        "provider": "claude",
+        "route": "preferred",
+        "reason": "ok",
+        "basis": {
+          "preferred": "claude",
+          "policy": "usage-only",
+          "preferred_usage": "ok",
+          "fallback_usage": "unknown codex_10080",
+          "quota_refusal": false
+        },
+        "policy_hash": "e2c7a88878ea0216d672297713839823ba195fb6130554eb30c604454729a947"
+      }
+    },
+    "fixture": "docs/supporting/codex-usage-feedback/dump/reviewer-fallback/native-product-fixture-1",
+    "fixture_receipt_commit": "aaef0a508a5f905d7a23dd4e548f630a5407b332",
+    "receipt": {
+      "state": "qualified",
+      "binding": {
+        "provider": "claude",
+        "binding": {
+          "model": "claude-opus-5-5",
+          "effort": "xhigh"
+        },
+        "profile": {
+          "version": 1,
+          "model": "claude-opus-5-5",
+          "context_window": 1000000,
+          "visible_input_budget": 672000,
+          "output_reserve": 128000,
+          "host_reserve": 100000,
+          "safety_margin": 100000,
+          "count_mode": "utf8-bytes-v1"
+        },
+        "cli_version": "2.1.325 (Claude Code)",
+        "package_hash": "ab3c270396654433b3e7640b6550e43cb26fa5b1f5631bf721470be0c5a069e4",
+        "counter_method_version": 2,
+        "schema_sha256": "8d9c7263285738d8adc54716ee408d0ad892132116f22b7482afe0b61f5a8d9f"
+      },
+      "baseline_host_schema_tokens": 3385,
+      "baseline_visible_bytes": 1799,
+      "probes": [
+        {
+          "case": "baseline",
+          "visible_bytes": 1799,
+          "window": 1000000,
+          "first_input_tokens": 3385,
+          "peak_input_tokens": 3385,
+          "added_tokens": 0,
+          "session_id": "60bd7995-7888-48da-a000-d5f7bb884dc2",
+          "execution_record": "docs/supporting/executions/review-review-budget-qualification-20261114T111505-c5d3253ecf15.md",
+          "evidence": {
+            "docs/supporting/temp/amc/review-review-budget-qualification-20261114T111505-c5d3253ecf15/review.stdout.jsonl": "00fda26762ef48d723ea62ff3a5c15f872c0bd9abb544a0ff49c840a5c999b72",
+            "docs/supporting/temp/amc/review-review-budget-qualification-20261114T111505-c5d3253ecf15/prompt.txt": "9dcc3d9988d075440ad7f606bf3b193bea0d7ec3c7c75e477803564fd9860bd3",
+            "docs/supporting/temp/amc/review-review-budget-qualification-20261114T111505-c5d3253ecf15/manifest.json": "a798c5306e12dcdc7b8c62b87ac9e22b4d5f771b3b75d6a150884e7edf52762d"
+          }
+        },
+        {
+          "case": "prose",
+          "visible_bytes": 4599,
+          "window": 1000000,
+          "first_input_tokens": 4185,
+          "peak_input_tokens": 4185,
+          "added_tokens": 800,
+          "session_id": "bb5d942a-f1e9-4c85-96d1-1cb1794cbec8",
+          "execution_record": "docs/supporting/executions/review-review-budget-qualification-20261114T111509-57e1ad3dc063.md",
+          "evidence": {
+            "docs/supporting/temp/amc/review-review-budget-qualification-20261114T111509-57e1ad3dc063/review.stdout.jsonl": "38e3362ec718bdca4340ebffe151171d0d1e82c53edacc6271a7122977bb09fb",
+            "docs/supporting/temp/amc/review-review-budget-qualification-20261114T111509-57e1ad3dc063/prompt.txt": "e79d0b6c6ff7458b01533eeeb67b4c6f0e5cca448e3a7ffd61d091ac1e1c9bee",
+            "docs/supporting/temp/amc/review-review-budget-qualification-20261114T111509-57e1ad3dc063/manifest.json": "160f11a8a240fe6c0191f3afda40a56a55b12a52bffc3e55ef8876eec04f81ab"
+          }
+        },
+        {
+          "case": "code",
+          "visible_bytes": 3999,
+          "window": 1000000,
+          "first_input_tokens": 4384,
+          "peak_input_tokens": 4384,
+          "added_tokens": 999,
+          "session_id": "aefba6a7-54e6-402e-ab57-8f79cb6327b7",
+          "execution_record": "docs/supporting/executions/review-review-budget-qualification-20261114T111513-733f451de9ef.md",
+          "evidence": {
+            "docs/supporting/temp/amc/review-review-budget-qualification-20261114T111513-733f451de9ef/review.stdout.jsonl": "768e9511cb17f9d7c23faaa3bb5929695853b0fed2668b44bace89dc68e60e8d",
+            "docs/supporting/temp/amc/review-review-budget-qualification-20261114T111513-733f451de9ef/prompt.txt": "5156f2da0b255e5dbfb9ee22efe3f8c521d8d1ae357b4c4ab8dbd3830fc32fa8",
+            "docs/supporting/temp/amc/review-review-budget-qualification-20261114T111513-733f451de9ef/manifest.json": "a4e26f00315443b673e61611da16823575e86d90f32cdea03b6aca25f3bbc284"
+          }
+        },
+        {
+          "case": "hex",
+          "visible_bytes": 5757,
+          "window": 1000000,
+          "first_input_tokens": 5934,
+          "peak_input_tokens": 5934,
+          "added_tokens": 2549,
+          "session_id": "6ecde60f-7c75-4624-b3a3-cf85d199c742",
+          "execution_record": "docs/supporting/executions/review-review-budget-qualification-20261114T111517-b5d9917a4f46.md",
+          "evidence": {
+            "docs/supporting/temp/amc/review-review-budget-qualification-20261114T111517-b5d9917a4f46/review.stdout.jsonl": "f07b1e9480beb446a2845543a71c204fca4450e7dda2a0ceaae40a9574b65dae",
+            "docs/supporting/temp/amc/review-review-budget-qualification-20261114T111517-b5d9917a4f46/prompt.txt": "3a634acbd197b9f84094ea5687e6e393e76b78f9e3212c88ebae56114e64e426",
+            "docs/supporting/temp/amc/review-review-budget-qualification-20261114T111517-b5d9917a4f46/manifest.json": "38d4341be87cf67379f9c2e8827fcf364c8c5a60ac46830de05370cf5994f438"
+          }
+        },
+        {
+          "case": "unicode",
+          "visible_bytes": 4424,
+          "window": 1000000,
+          "first_input_tokens": 4400,
+          "peak_input_tokens": 4400,
+          "added_tokens": 1015,
+          "session_id": "64bff777-b50f-4966-9f9b-4b0b1ae05b1d",
+          "execution_record": "docs/supporting/executions/review-review-budget-qualification-20261114T111522-8c2694fdcebc.md",
+          "evidence": {
+            "docs/supporting/temp/amc/review-review-budget-qualification-20261114T111522-8c2694fdcebc/review.stdout.jsonl": "95b95bdc1a03e95ee48ff5ee3d62ea0bdb3ae501e8eb10ceee776f526ad1aca1",
+            "docs/supporting/temp/amc/review-review-budget-qualification-20261114T111522-8c2694fdcebc/prompt.txt": "f230601f5f26ae504b46d6f0ec873131827ccce721a664366214c6ce4b0c6ef1",
+            "docs/supporting/temp/amc/review-review-budget-qualification-20261114T111522-8c2694fdcebc/manifest.json": "740b971f36f6954422eff76b298345b3d6d61ae1d5d9332e0430a3d0b3fdb3b9"
+          }
+        },
+        {
+          "case": "structured",
+          "visible_bytes": 3961,
+          "window": 1000000,
+          "first_input_tokens": 4350,
+          "peak_input_tokens": 4350,
+          "added_tokens": 965,
+          "session_id": "dee783e5-0553-41ff-a514-5812a0179696",
+          "execution_record": "docs/supporting/executions/review-review-budget-qualification-20261114T111526-a432403c4329.md",
+          "evidence": {
+            "docs/supporting/temp/amc/review-review-budget-qualification-20261114T111526-a432403c4329/review.stdout.jsonl": "ddb45ce12057b9f402c4182198649c53cd073c44d11bfb9e14ec3bcb16f352c7",
+            "docs/supporting/temp/amc/review-review-budget-qualification-20261114T111526-a432403c4329/prompt.txt": "3445acfe56ade51df5518d474c21ec54ed9ffddfdd01d948c6f81db5d7da4f1d",
+            "docs/supporting/temp/amc/review-review-budget-qualification-20261114T111526-a432403c4329/manifest.json": "211d87b87867feb65f9be6361ac00d71d21709b8c292c090d6308510a5f4d9d3"
+          }
+        }
+      ],
+      "execution": "docs/supporting/temp/amc/review-probe-budget-claude-20261114T111505-4fd887aa36e1",
+      "receipt": "docs/supporting/review-profiles/claude-9fcab1faececc21307de0e874dd4fb0ad0d132002abd1dadf779103d070c0836.json",
+      "receipt_sha256": "3a7fbe32e8058ae4dd198774ebe0a48cb01ab76ed456f828cb2b72aebdfb7b01"
+    },
+    "response": "docs/supporting/codex-usage-feedback/dump/p2-b/I-claude-lap-2-qualification-response-1794654931132066030.json",
+    "response_sha256": "fe2e518abadc93d28e7b5123be04b56cf4601d0788f34fa1b52886637ba13e06",
+    "previous_attempt": "No I Codex qualification was attempted. Historical B usage stops are not I attempts.",
+    "limits": "Claude current package/profile qualified. I Codex qualification has not been attempted; no claim that Claude probes qualify Codex."
+  },
+  "meaning": "Complete JSON change with every original value and type. Existing packet JSON value sharing removes repeated objects only; no value is summarized or omitted. Whitespace/key order are normalized as for every other JSON record. Code changes remain in the complete unified fix.diff."
+}

@@ -1,0 +1,5 @@
+# R6 lap2 evidence
+
+Product candidate `068d66b7da4c974198de261a55d45622ab34e7ab`; original complete P6 selected-path baseline25622dc5. The full updated diff is losslessly encoded in change.json, with complete current source for every alias. The retained change.diff reconstructs exactly; fix.diff separately identifies the narrow correction since reviewed product9ff7fe2a. Every original P6 path and relevant source body remains supplied. Unchanged common boundary excerpts retain their exact9ff source/ranges. Full raw prior findings and attributed triage remain supplied.
+
+applicable-plan.md retains exact P6/P7 and owner requirements plus C1,C2,C4. Unrelated P0-P2/C3 implementation mechanics are archived in the original records; review-subjects/approval/current policy remain full inputs. This changes no scope, budget or mandatory context. The three minor findings remain deferred. R4/RC3/RI/current-source native qualification and release remain separate; no native self-test or hosted trial was run.

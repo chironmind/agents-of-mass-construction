@@ -1,0 +1,41 @@
+{
+  "subject": "R3",
+  "state": "ready under release-readiness-v1",
+  "raw_verdict": "ready",
+  "reviewed_source": "afb9e9f24c548421df9a4b8061547a7a20c39260",
+  "product_candidate": "9ff7fe2a50043d8be078f63ab3652463de98768c",
+  "reviewer": {
+    "provider": "claude",
+    "model": "claude-opus-5-5",
+    "effort": "xhigh",
+    "session_id": "963fa0aa-f30d-41d2-8bd6-d1752898ef72"
+  },
+  "resolved": [
+    "L1-1",
+    "L1-2",
+    "L1-4"
+  ],
+  "policy_deferred": [
+    "L1-3",
+    "L1-5",
+    "L2-1",
+    "L2-2",
+    "L2-3"
+  ],
+  "laps_used": 2,
+  "lap_limit": 5,
+  "validation": {
+    "path": "docs/supporting/codex-usage-feedback/reviews/r3-lap-1/validation.json",
+    "sha256": "e45a567367a1ae983607d83f42fd3ab2462dd7349e6f7e928aa2b13bc04a6dee"
+  },
+  "triage_sha256": "32afa7f426bd2280746a959bfc934f25959c15ee8d339fd9719be1157001707a",
+  "product_changed_since_validation": false,
+  "remaining_gates": [
+    "R4",
+    "R6",
+    "current-source native qualification",
+    "RC3 integration",
+    "RI",
+    "R7 and owner acceptance"
+  ]
+}

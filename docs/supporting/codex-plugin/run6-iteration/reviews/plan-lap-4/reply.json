@@ -1,0 +1,16 @@
+{
+  "verdict": "ready",
+  "resolved": [
+    {
+      "finding": 16,
+      "status": "RESOLVED",
+      "evidence": "plan.md:193-195 says the controller asks nothing when no wave stop is configured, continues under the existing stage/scope authority, saves a config/grant/checkpoint receipt with no answer field, and applies the committed continue-answer requirement only when a wave stop is configured."
+    },
+    {
+      "finding": 17,
+      "status": "RESOLVED",
+      "evidence": "plan.md:196-200 keeps the checked HEAD/spec/settings while the question waits, commits only the decision under the stage lock through the Git wrapper, rejects any other HEAD/config/spec/working-tree change by pausing with the real decision saved, and re-runs the renewal, worker/worktree, archive and authority checks after the answer and before the next thread starts."
+    }
+  ],
+  "findings": []
+}

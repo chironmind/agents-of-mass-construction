@@ -1,0 +1,54 @@
+{
+  "subject": "rf-plan",
+  "limit": 5,
+  "completed": [
+    {
+      "lap": 1,
+      "provider": "codex",
+      "session_id": "01a1d29f-a61c-7101-96ae-b4317ea168fe",
+      "verdict": "not ready",
+      "evidence": {
+        "reply": {
+          "path": "reviews/rf-plan-lap-1/reply.json",
+          "sha256": "50145385953c65466de85f17a4635cc2b3432681ad98b40176ee2f6b0bce4574"
+        },
+        "metadata": {
+          "path": "reviews/rf-plan-lap-1/metadata.json",
+          "sha256": "354dc355ec11f876033af7492d9a1426714603fbd430baaf79afaec305e63d6f"
+        },
+        "prompt": {
+          "path": "reviews/rf-plan-lap-1/prompt.md",
+          "sha256": "4492ac27cf1c67d0f5e60b6f3ab642abab3a963ea0b4aba91b8be6a7ed0d4811"
+        },
+        "record": {
+          "path": "reviews/rf-plan-lap-1/review.md",
+          "sha256": "5ddf08731b5d6954f8aefce92dec796af1a28cd99970e8be3d28907cac9610b4"
+        }
+      }
+    },
+    {
+      "lap": 2,
+      "provider": "codex",
+      "session_id": "01a1d2b4-73dd-7f23-85b9-128a7a315878",
+      "verdict": "ready",
+      "evidence": {
+        "reply": {
+          "path": "reviews/rf-plan-lap-2/reply.json",
+          "sha256": "b992e3c86c4315fdfe58103db0bb29a418bb13bcc30fd67465b90cf975561b00"
+        },
+        "metadata": {
+          "path": "reviews/rf-plan-lap-2/metadata.json",
+          "sha256": "fd3f242fbb401a30e0ec3e78d7c75c5b1dffa8427b27f6620573f7ca9f30da75"
+        },
+        "prompt": {
+          "path": "reviews/rf-plan-lap-2/prompt.md",
+          "sha256": "3a9f771f67d0878ec69f01ed58b85d9621b12c39c2297f73d6986fdb8d00245f"
+        },
+        "record": {
+          "path": "reviews/rf-plan-lap-2/review.md",
+          "sha256": "06808a72e3e278ea6b9122ee4ca8661107f58e65f977fc77521036f51c81d0cc"
+        }
+      }
+    }
+  ]
+}

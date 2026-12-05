@@ -1,0 +1,53 @@
+{
+  "state": "authorized-for-review-only",
+  "subject": "RC2-plan/sizing-amendment",
+  "ledger_subject": "rc2-sizing-plan",
+  "allowance": 10,
+  "completed": 0,
+  "prior_cycle": {
+    "subject": "RC2-plan/astra-model-amendment",
+    "completed": 2,
+    "allowance": 10,
+    "unused": 8,
+    "lifetime_completed": 7,
+    "gate": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/plan-review-validation.json"
+  },
+  "basis": "Standing owner instruction resets the current ten-lap RC2 plan allowance for a substantive amendment; this changes review scope, evidence inventory and integration acceptance, so it is a new amendment rather than an ordinary fix or an unchanged-subject split. The CODE split still shares five laps. Prior plan cycles and findings are retained unchanged.",
+  "owner_instruction_verbatim": "Let's double the allowance and keep going. Also the allowance should be reset every time we make an actual amendment to the plan as we're reviewing something fresh.",
+  "bindings": {
+    "docs/supporting/codex-usage-feedback/review-allowance-policy.md": "a75f21fda4e538540a335ab7399b7a2194c00e5be3a51c580397dfe52440a245",
+    "docs/supporting/claude-reviewer-continuity/astra-model-amendment/lap-7/candidate.md": "b6ee785a30eded42e19deea71cc4096d6a8a89ddc37e005c05e70a71cebb737d",
+    "docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/sizing-decision-proposal.md": "1c49e06b8df701bd4bba23e62bc04cd45b0a1e3e0f0ff24449ecdaa6c68c057c",
+    "docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/split-proposal-manifest.json": "f28424d248ef68430b3a8bc1ec7b7caf892a7fccee16227b3316395e1639292e",
+    "docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/metadata.json": "47cfe2120dc4fd2c0c60a5ebbade791a6c1ce55542221590f7b1f3eca4c5d18a",
+    "docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/handoff-validation.json": "a8a6cb62a99fb67fc3be4f25e4f2647eab5ed239b0f7750f7d55674625bf04e7",
+    "docs/supporting/claude-reviewer-continuity/astra-model-amendment/plan-review-validation.json": "1b1554d06e6df8438ea343a70ff22571b416cd80f92302ec78a6d51b4bc5e55e"
+  },
+  "proposed_composite_identity": {
+    "base": {
+      "path": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/lap-7/candidate.md",
+      "sha256": "b6ee785a30eded42e19deea71cc4096d6a8a89ddc37e005c05e70a71cebb737d"
+    },
+    "amendment": {
+      "path": "docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/sizing-decision-proposal.md",
+      "sha256": "1c49e06b8df701bd4bba23e62bc04cd45b0a1e3e0f0ff24449ecdaa6c68c057c"
+    },
+    "inventory": {
+      "path": "docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/split-proposal-manifest.json",
+      "sha256": "f28424d248ef68430b3a8bc1ec7b7caf892a7fccee16227b3316395e1639292e"
+    }
+  },
+  "proposed_composite_sha256": "8f892c3e856bf0de340dc4f7d6ca2d677323094ac8e3a5370572cc0e44a0dbcb",
+  "unchanged_limits": {
+    "packet_bytes": 600000,
+    "reserve_bytes": 12000,
+    "code_laps": 5,
+    "usage": "normal"
+  },
+  "review_binding": {
+    "model": "gpt-6.1-sol",
+    "effort": "xhigh"
+  },
+  "no_implementation_approval": true,
+  "next": "Independent review of this exact proposed amendment; owner decision only after readiness. No active-plan or product change."
+}

@@ -1,0 +1,211 @@
+{
+  "source_checkpoint": "bb064387",
+  "scope": "Read-only import of eight completed R0 laps; no re-review or rewritten historical records",
+  "completed_laps": [
+    {
+      "lap": 1,
+      "provider": "claude",
+      "session_id": "7f17552a-a0cb-4c2d-8441-6ea00c00a2f0",
+      "verdict": "not ready",
+      "evidence": {
+        "reply": {
+          "path": "reviews/r0-lap-1/reply.json",
+          "sha256": "2086ff933a33c61ec23f037436afef2e1261fede1971cf964f7f798c4e8df908"
+        },
+        "metadata": {
+          "path": "reviews/r0-lap-1/metadata.json",
+          "sha256": "ea4a42d47ae440b92ebe0362102ec2d405495574b6172d26892586e984043c19"
+        },
+        "prompt": {
+          "path": "reviews/r0-lap-1/prompt.md",
+          "sha256": "0de6ff40abce151ebf5a161aa242c07c44b8a96bf8dcbcacf2c98adf12543d11"
+        },
+        "attempt": {
+          "path": "reviews/r0-lap-1/attempt.json",
+          "sha256": "594233871a5e885c74388fd356fe1868a24de257bfe209b87073ff6c64a8633c"
+        }
+      }
+    },
+    {
+      "lap": 2,
+      "provider": "claude",
+      "session_id": "c47e9c92-049e-478b-9adb-8826c9185979",
+      "verdict": "not ready",
+      "evidence": {
+        "reply": {
+          "path": "reviews/r0-lap-2/reply.json",
+          "sha256": "fc7374183f1dfedfcbf9ce65bdb612fda41679c16e062f760913d21bfb0a2f42"
+        },
+        "metadata": {
+          "path": "reviews/r0-lap-2/metadata.json",
+          "sha256": "fe431e7527f82a60b53419a94bd48745c26236c7b2423227fdfe8121f1f40878"
+        },
+        "prompt": {
+          "path": "reviews/r0-lap-2/prompt.md",
+          "sha256": "10bc77c08cf5b181018b7c6d515d6178ba26fd48559540d76d4bb4687bbac08e"
+        },
+        "attempt": {
+          "path": "reviews/r0-lap-2/attempt.json",
+          "sha256": "03ccd3acaff32dd320212d71e35988002972f260882ca08f6b31195358efc6f2"
+        }
+      }
+    },
+    {
+      "lap": 3,
+      "provider": "claude",
+      "session_id": "204ad488-9627-478e-a580-18ea43f200a6",
+      "verdict": "ready with edits",
+      "evidence": {
+        "reply": {
+          "path": "reviews/r0-lap-3/reply.json",
+          "sha256": "8557f0d7b01f12e476d6189ce8ce979894be46a9744662f401bc0a837e4593a0"
+        },
+        "metadata": {
+          "path": "reviews/r0-lap-3/metadata.json",
+          "sha256": "83b17d9d2c29bb7824a668fd5f6ef60661aef08718a67f56055f48961ea6a709"
+        },
+        "prompt": {
+          "path": "reviews/r0-lap-3/prompt.md",
+          "sha256": "e3c5fe1c724bfe35cf0bee50c83236ebb684f9eb6b1acd1b4fca3daa50c18cb4"
+        },
+        "attempt": {
+          "path": "reviews/r0-lap-3/attempt.json",
+          "sha256": "189f582af17900e8340d358bf539ceb4dcd07ba3955f872d4b47839ffcf3b131"
+        }
+      }
+    },
+    {
+      "lap": 4,
+      "provider": "claude",
+      "session_id": "f92dfb4c-8a71-465e-aa22-c0acef38ef6f",
+      "verdict": "ready with edits",
+      "evidence": {
+        "reply": {
+          "path": "reviews/r0-lap-4/reply.json",
+          "sha256": "bb655c1ddd00c33aa2bb6619dc7e03b3716084a312400a4b39051bd414ba65b3"
+        },
+        "metadata": {
+          "path": "reviews/r0-lap-4/metadata.json",
+          "sha256": "91d35a4f622a8e2954f43857d7c85ca383fa9c746806384b09e8c2521d652bf8"
+        },
+        "prompt": {
+          "path": "reviews/r0-lap-4/prompt.md",
+          "sha256": "576e3a21be49984194a7ebd2b75e503046a574190454dcaa091e8c04bf4663dc"
+        },
+        "attempt": {
+          "path": "reviews/r0-lap-4/attempt.json",
+          "sha256": "405db72ccc2b9325110c7ab8c283452d723312c72c00263e39c9d10bf48b4239"
+        }
+      }
+    },
+    {
+      "lap": 5,
+      "provider": "claude",
+      "session_id": "bec69fb6-e9bb-4eee-8b33-3b33a94d86f5",
+      "verdict": "ready",
+      "evidence": {
+        "reply": {
+          "path": "reviews/r0-lap-5/reply.json",
+          "sha256": "53f8352a57f106f09f68fa5021651499cde102c702ef152e78c096ba5f03a611"
+        },
+        "metadata": {
+          "path": "reviews/r0-lap-5/metadata.json",
+          "sha256": "60fce16a5e7fa19ab8cc7e00573cdb782f093374198e9e4c199f77c5f0a577c0"
+        },
+        "prompt": {
+          "path": "reviews/r0-lap-5/prompt.md",
+          "sha256": "5e2a2c4a987fa3ee4d38271d6a86221652139604bff894093297713b3eb27d7d"
+        },
+        "attempt": {
+          "path": "reviews/r0-lap-5/attempt.json",
+          "sha256": "255166f4490da6821e5b6869f5d9b73421b59cb74cefb30930a16e8c1629f246"
+        }
+      }
+    },
+    {
+      "lap": 6,
+      "provider": "claude",
+      "session_id": "e2fdd50d-591a-4f38-b4f2-33908ad6e7ba",
+      "verdict": "not ready",
+      "evidence": {
+        "reply": {
+          "path": "reviews/r0-lap-6/reply.json",
+          "sha256": "cdce24c986816d8d18d730388791fcad8d79c70e6ce22439da4889141acd3e96"
+        },
+        "metadata": {
+          "path": "reviews/r0-lap-6/metadata.json",
+          "sha256": "67b6bbf6b91c05036e15961d423fa2c662a4f529c64950baf26e1a3a063de6e1"
+        },
+        "prompt": {
+          "path": "reviews/r0-lap-6/prompt.md",
+          "sha256": "f7d7b3af431bbdaa150c05af26b13b482df4cac5e85cc553db351bee4f7368b7"
+        },
+        "attempt": {
+          "path": "reviews/r0-lap-6/attempt.json",
+          "sha256": "da3e2602e707cdf79cc80dd680db47fcfb4ba819991f93ea12347323047bb57a"
+        },
+        "record": {
+          "path": "reviews/r0-lap-6/review.md",
+          "sha256": "4a998215dbc23e72b8eafe2928ec515cdc9bc827d28f6e38dc894f9968ad93b5"
+        }
+      }
+    },
+    {
+      "lap": 7,
+      "provider": "claude",
+      "session_id": "e3d6ea97-9925-40e2-906a-2eddad1ffeb2",
+      "verdict": "not ready",
+      "evidence": {
+        "reply": {
+          "path": "reviews/r0-lap-7/reply.json",
+          "sha256": "4ea04825cd774a85f71cfcc62ec3f895c9e316c628a32d0041934bea288a7ba3"
+        },
+        "metadata": {
+          "path": "reviews/r0-lap-7/metadata.json",
+          "sha256": "8fd6b468b0cc457783df02bed5f0f5b22884597c04199ad614175ee66539612c"
+        },
+        "prompt": {
+          "path": "reviews/r0-lap-7/prompt.md",
+          "sha256": "c9f7ee840a1b62d73a27091a8f1809651cd0ef314e1bf9d37281e7f865b22478"
+        },
+        "attempt": {
+          "path": "reviews/r0-lap-7/attempt.json",
+          "sha256": "eed9c5b764220f53d69b04164fb3fe1619e212a7b585efb9a3a625bcd49ea279"
+        },
+        "record": {
+          "path": "reviews/r0-lap-7/review.md",
+          "sha256": "7cc289ef5be6789ff5344a0ecb431576bd07dc926d1ba46daf7129728d60e9ea"
+        }
+      }
+    },
+    {
+      "lap": 8,
+      "provider": "codex",
+      "session_id": "01a1d2a7-3b1d-7f03-bcab-8bb6232487ca",
+      "verdict": "ready",
+      "evidence": {
+        "reply": {
+          "path": "reviews/r0-lap-8/reply.json",
+          "sha256": "7d01f9888e82f4a4736b57211a13282cfcee42d043f50c5a6d1d1fb7864ff1e5"
+        },
+        "metadata": {
+          "path": "reviews/r0-lap-8/metadata.json",
+          "sha256": "fad00cab00fb4e485be93f9cadd201fadbe93b76746a53849cfb3cc00bf636f9"
+        },
+        "prompt": {
+          "path": "reviews/r0-lap-8/prompt.md",
+          "sha256": "c4e62ab64534fee8fb5a445c6d207fd6088219a22e1a4837e463b57b42faa22b"
+        },
+        "attempt": {
+          "path": "reviews/r0-lap-8/attempt.json",
+          "sha256": "5a5ffbe1d8cfe577a077a3e57aafa66fb82c915ee78ece40658b8d0b809453b2"
+        },
+        "record": {
+          "path": "reviews/r0-lap-8/review.md",
+          "sha256": "bde51bbbb71d703fac136701c4f9ac8ed921bdb7b97a9080d7613e398116ed2f"
+        }
+      }
+    }
+  ],
+  "note": "Laps 1\u20138 are unchanged existing completed reviews. Laps 1\u20135 have no retained canonical review.md; their exact prompts/replies/metadata/attempts are bound without inventing records. Existing lap-8 canonical record carries into lap 9."
+}

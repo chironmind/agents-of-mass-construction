@@ -1,0 +1,2520 @@
+{
+ "type": "rc2-native-qualification-after-transport-repair-cases",
+ "source": "f08d6db7ffdd60313b9187d0f88699ca6fa1be52",
+ "setup": {
+  "head": "c9357d023b3cae3745e42336d15cdfec6f855b76",
+  "files": {
+   "README.md": [
+    65,
+    "2e550c24300421583d043fceb7ac8bf2af2df939a8be4931560697b635fed1be"
+   ],
+   "data/readings.csv": [
+    176692,
+    "7c718be9885918bace9480426ddcb70877c523849c291db04320f668fbfbf492"
+   ],
+   "src/calc.py": [
+    7513,
+    "138fe4dda7e568745cb33876cd617c7bc37071ce93a8e3cab3c41595c1b7f2e1"
+   ],
+   "src/parity.py": [
+    478,
+    "e944400a6ec0df031f920d60c0308194571ffd2aa9e3011f16c94bce292abd11"
+   ],
+   "prompts/lap-1.md": [
+    446,
+    "e8fd240ede9179d0646c4674fba99f7f46728b0e28d227922a0d2388ae0d7606"
+   ],
+   "prompts/lap-2.md": [
+    639,
+    "74fad806c086f14088d635443b667aab5a5abd986548471fd8df402c592845a3"
+   ],
+   "prompts/small.md": [
+    333,
+    "64f455bb5c7b6fa9cca7b9a9ef039c6b45d4633e7b6ec3fa05d2ed05870c33f2"
+   ]
+  },
+  "base_exists_before": true
+ },
+ "gates": {
+  "n1": {
+   "command": "python3 <amc>/common/scripts/amc_check.py --host <amc>/claude budget --root <probe-dir>/fixture --codex-laps 7",
+   "exit": 0,
+   "stdout": "ok",
+   "seconds": 0.2,
+   "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "log_record": {
+    "time": "2026-11-15T14:44:42+00:00",
+    "kind": "codex",
+    "role": "codex",
+    "count": 7,
+    "admitted": true,
+    "readings": {
+     "claude_weekly": {
+      "pct": 6,
+      "resets_at": "2026-11-21T07:00:00+00:00"
+     },
+     "codex_weekly": {
+      "pct": 60.0,
+      "resets_at": "2026-11-21T10:22:29+00:00"
+     }
+    }
+   }
+  },
+  "n2": {
+   "command": "python3 <amc>/common/scripts/amc_check.py --host <amc>/claude budget --root <probe-dir>/fixture --codex-laps 1",
+   "exit": 0,
+   "stdout": "ok",
+   "seconds": 0.2,
+   "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "log_record": {
+    "time": "2026-11-15T14:47:33+00:00",
+    "kind": "codex",
+    "role": "codex",
+    "count": 1,
+    "admitted": true,
+    "readings": {
+     "claude_weekly": {
+      "pct": 6,
+      "resets_at": "2026-11-21T07:00:00+00:00"
+     },
+     "codex_weekly": {
+      "pct": 61.0,
+      "resets_at": "2026-11-21T10:22:29+00:00"
+     }
+    }
+   }
+  },
+  "n3": {
+   "command": "python3 <amc>/common/scripts/amc_check.py --host <amc>/claude budget --root <probe-dir>/fixture --codex-laps 1",
+   "exit": 0,
+   "stdout": "ok",
+   "seconds": 0.2,
+   "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "log_record": {
+    "time": "2026-11-15T14:48:20+00:00",
+    "kind": "codex",
+    "role": "codex",
+    "count": 1,
+    "admitted": true,
+    "readings": {
+     "claude_weekly": {
+      "pct": 6,
+      "resets_at": "2026-11-21T07:00:00+00:00"
+     },
+     "codex_weekly": {
+      "pct": 61.0,
+      "resets_at": "2026-11-21T10:22:29+00:00"
+     }
+    }
+   }
+  },
+  "n4-controlled": {
+   "command": "python3 <amc>/common/scripts/amc_check.py --host <amc>/claude budget --root <probe-dir>/fixture --codex-laps 2",
+   "exit": 0,
+   "stdout": "ok",
+   "seconds": 0.2,
+   "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "log_record": {
+    "time": "2026-11-15T14:49:02+00:00",
+    "kind": "codex",
+    "role": "codex",
+    "count": 2,
+    "admitted": true,
+    "readings": {
+     "claude_weekly": {
+      "pct": 6,
+      "resets_at": "2026-11-21T07:00:00+00:00"
+     },
+     "codex_weekly": {
+      "pct": 61.0,
+      "resets_at": "2026-11-21T10:22:29+00:00"
+     }
+    }
+   }
+  },
+  "n5": {
+   "command": "python3 <amc>/common/scripts/amc_check.py --host <amc>/claude budget --root <probe-dir>/fixture --codex-laps 1",
+   "exit": 0,
+   "stdout": "ok",
+   "seconds": 0.2,
+   "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "log_record": {
+    "time": "2026-11-15T14:52:02+00:00",
+    "kind": "codex",
+    "role": "codex",
+    "count": 1,
+    "admitted": true,
+    "readings": {
+     "claude_weekly": {
+      "pct": 6,
+      "resets_at": "2026-11-21T07:00:00+00:00"
+     },
+     "codex_weekly": {
+      "pct": 62.0,
+      "resets_at": "2026-11-21T10:22:29+00:00"
+     }
+    }
+   }
+  }
+ },
+ "versions": {
+  "claude_code": "2.1.325 (Claude Code)",
+  "codex_cli": "codex-cli 0.167.2",
+  "codex_login_status_output": "Logged in using ChatGPT",
+  "codex_login": "ChatGPT (codex login status, a read-only check)",
+  "how": "claude --version; codex --version; codex login status (local commands, no model call)"
+ },
+ "N1": {
+  "run": {
+   "command": "python3 <amc>/common/scripts/amc_check.py --host <amc>/claude codex-qualify --root <probe-dir>/fixture",
+   "exit": 0,
+   "stdout": "qualified docs/supporting/review-profiles/claude-edition-codex-d500898170817bb05477b4fb64c698c6368a91832e66165e5dccb60f75962b8b.json",
+   "seconds": 111.1,
+   "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "new_rollouts": 7,
+  "receipt": {
+   "path": "<probe-dir>/fixture/docs/supporting/review-profiles/claude-edition-codex-d500898170817bb05477b4fb64c698c6368a91832e66165e5dccb60f75962b8b.json",
+   "sha256": "bed9f4ad3200fc6864a7130970a3ceca5c9ab47c171af391582d5e99f8c80582",
+   "binding_sha256": "d500898170817bb05477b4fb64c698c6368a91832e66165e5dccb60f75962b8b",
+   "state": "qualified",
+   "boundary": {
+    "tools_sha256": "f6aebfc1994c2973ead214100cb9e82a44aa547c63ee77e64d638274c1d941b0",
+    "tools": 10
+   }
+  },
+  "distinct_threads": 7,
+  "rollouts_match": true,
+  "threads": [
+   {
+    "case": "baseline",
+    "facts": {
+     "attempt": "20261115T144450482832Z-41a862a6",
+     "state": "validated",
+     "thread_id": "01a1dfab-1067-7f70-befb-1a339ff95c6f",
+     "config_read": {
+      "model": "gpt-6-astra",
+      "model_reasoning_effort": "xhigh",
+      "model_context_window": 500000
+     },
+     "thread_start": {
+      "model": "gpt-6-astra",
+      "reasoningEffort": "xhigh",
+      "modelProvider": "openai",
+      "environments": [],
+      "sandbox": {
+       "type": "readOnly",
+       "networkAccess": false
+      },
+      "approvalPolicy": "never"
+     },
+     "item_types": [
+      "agentMessage",
+      "reasoning",
+      "userMessage"
+     ],
+     "server_requests": [],
+     "bad_notifications": [],
+     "turns": [
+      {
+       "label": "preflight",
+       "turn_id": "01a1dfab-1098-7bc0-9367-d5f581099d93",
+       "admission": [
+        775,
+        440,
+        1582,
+        0,
+        14797,
+        256440
+       ],
+       "last": [
+        9162,
+        8960,
+        16,
+        9178
+       ],
+       "window": 475000
+      },
+      {
+       "label": "ack-1",
+       "turn_id": "01a1dfab-25c4-7952-a10c-39829b69b114",
+       "admission": [
+        1215,
+        3084,
+        1582,
+        9178,
+        17881,
+        268262
+       ],
+       "last": [
+        9917,
+        7552,
+        15,
+        9932
+       ],
+       "window": 475000
+      },
+      {
+       "label": "ack-2",
+       "turn_id": "01a1dfab-2fd0-7142-870d-e792c3939f49",
+       "admission": [
+        4299,
+        3139,
+        1582,
+        9932,
+        21020,
+        269071
+       ],
+       "last": [
+        10656,
+        7552,
+        15,
+        10671
+       ],
+       "window": 475000
+      },
+      {
+       "label": "final",
+       "turn_id": "01a1dfab-3a32-78e0-943d-5a90c8bcf87a",
+       "admission": [
+        7438,
+        1582,
+        1582,
+        10671,
+        21020,
+        268253
+       ],
+       "last": [
+        10910,
+        7808,
+        74,
+        10984
+       ],
+       "window": 475000
+      }
+     ],
+     "ack_turns": 2,
+     "rollout": {
+      "name_sha256": "3ad70a1ceb276bb841adbfe33c376e29a3312e6fd572b860ca44aab193b891c8",
+      "sha256": "a963fd35c28277070d793b7b9c0eec0990dde22f52dda3490b584ae73ad73b61",
+      "bytes": 132835,
+      "meta": {
+       "id_matches": true,
+       "cwd_is_reviewer_dir": true
+      },
+      "kinds": {
+       "event_msg/item_completed": 9,
+       "event_msg/task_complete": 4,
+       "event_msg/task_started": 4,
+       "event_msg/thread_settings_applied": 4,
+       "event_msg/token_count": 4,
+       "response_item/additional_tools": 1,
+       "response_item/message": 13,
+       "response_item/reasoning": 1,
+       "session_meta/None": 1,
+       "token_usage_record/None": 4,
+       "turn_context/None": 4,
+       "world_state/None": 1
+      },
+      "declaration_records": 1,
+      "tools_sha256": "f6aebfc1994c2973ead214100cb9e82a44aa547c63ee77e64d638274c1d941b0"
+     },
+     "durable_history_unchanged": true,
+     "seal": {
+      "tools_sha256": "f6aebfc1994c2973ead214100cb9e82a44aa547c63ee77e64d638274c1d941b0",
+      "tools": 10,
+      "thread_environments": [],
+      "bytes": 96393
+     },
+     "reviewer_dir": {
+      "exists": true,
+      "empty": true
+     },
+     "final_reply": {
+      "verdict": "ready",
+      "resolved": [],
+      "findings": []
+     },
+     "acks": [
+      {
+       "received": 1
+      },
+      {
+       "received": 2
+      }
+     ],
+     "private_files": {
+      "manifest.json": "a4d990d87befe81dcdd14c9e2b62e7f7d348bc5e46e816a252d5f308178372a7",
+      "packet.txt": "3b9d53616dbc6de870b2d02e78090afd81a52b3a702725c920e20f81633ac811",
+      "protocol.jsonl": "caa074c8996bf3571e9a1bfd1798cc32b04c6af04eaad3fa01893b86ee273a7d",
+      "reply.json": "4abfa5865ea33aeadce7a40acac2cf779081cf847802caad19527a2fa8b5fe63",
+      "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+     }
+    },
+    "problems": []
+   },
+   {
+    "case": "prose",
+    "facts": {
+     "attempt": "20261115T144508374585Z-a3e9857d",
+     "state": "validated",
+     "thread_id": "01a1dfab-4f58-7741-87f6-4fbb5237679a",
+     "config_read": {
+      "model": "gpt-6-astra",
+      "model_reasoning_effort": "xhigh",
+      "model_context_window": 500000
+     },
+     "thread_start": {
+      "model": "gpt-6-astra",
+      "reasoningEffort": "xhigh",
+      "modelProvider": "openai",
+      "environments": [],
+      "sandbox": {
+       "type": "readOnly",
+       "networkAccess": false
+      },
+      "approvalPolicy": "never"
+     },
+     "item_types": [
+      "agentMessage",
+      "reasoning",
+      "userMessage"
+     ],
+     "server_requests": [],
+     "bad_notifications": [],
+     "turns": [
+      {
+       "label": "preflight",
+       "turn_id": "01a1dfab-4f7a-7382-b671-3f81bd447616",
+       "admission": [
+        775,
+        440,
+        1582,
+        0,
+        14797,
+        256440
+       ],
+       "last": [
+        9162,
+        0,
+        32,
+        9194
+       ],
+       "window": 475000
+      },
+      {
+       "label": "ack-1",
+       "turn_id": "01a1dfab-6161-70c2-81be-bf65b860507f",
+       "admission": [
+        1215,
+        6218,
+        1582,
+        9194,
+        21015,
+        271412
+       ],
+       "last": [
+        10746,
+        0,
+        15,
+        10761
+       ],
+       "window": 475000
+      },
+      {
+       "label": "ack-2",
+       "turn_id": "01a1dfab-6f3f-7e62-b9f7-4bfcccf24de7",
+       "admission": [
+        7433,
+        5487,
+        1582,
+        10761,
+        26502,
+        272248
+       ],
+       "last": [
+        11911,
+        0,
+        15,
+        11926
+       ],
+       "window": 475000
+      },
+      {
+       "label": "final",
+       "turn_id": "01a1dfab-79a2-75b3-91c7-a33b0b33fb9e",
+       "admission": [
+        12920,
+        1582,
+        1582,
+        11926,
+        26502,
+        269508
+       ],
+       "last": [
+        12165,
+        0,
+        61,
+        12226
+       ],
+       "window": 475000
+      }
+     ],
+     "ack_turns": 2,
+     "rollout": {
+      "name_sha256": "68bceb897a31dee3e87be277e3105f055e62c065023ad0cab9e1b716ea9fec00",
+      "sha256": "8eeac7ebe3e5b5658a63dc80f8844d273a2a4fbb269bde4f0e53e2684cd8321a",
+      "bytes": 147549,
+      "meta": {
+       "id_matches": true,
+       "cwd_is_reviewer_dir": true
+      },
+      "kinds": {
+       "event_msg/item_completed": 10,
+       "event_msg/task_complete": 4,
+       "event_msg/task_started": 4,
+       "event_msg/thread_settings_applied": 4,
+       "event_msg/token_count": 4,
+       "response_item/additional_tools": 1,
+       "response_item/message": 13,
+       "response_item/reasoning": 2,
+       "session_meta/None": 1,
+       "token_usage_record/None": 4,
+       "turn_context/None": 4,
+       "world_state/None": 1
+      },
+      "declaration_records": 1,
+      "tools_sha256": "f6aebfc1994c2973ead214100cb9e82a44aa547c63ee77e64d638274c1d941b0"
+     },
+     "durable_history_unchanged": true,
+     "seal": {
+      "tools_sha256": "f6aebfc1994c2973ead214100cb9e82a44aa547c63ee77e64d638274c1d941b0",
+      "tools": 10,
+      "thread_environments": [],
+      "bytes": 100291
+     },
+     "reviewer_dir": {
+      "exists": true,
+      "empty": true
+     },
+     "final_reply": {
+      "verdict": "ready",
+      "resolved": [],
+      "findings": []
+     },
+     "acks": [
+      {
+       "received": 1
+      },
+      {
+       "received": 2
+      }
+     ],
+     "private_files": {
+      "manifest.json": "216c8cb20d566d372ea102829c31144b8753fe252ab03a3b73daa0d7f849bef7",
+      "packet.txt": "5b29d097d3c2fee9404159f81e0557e6c818c2333951f265b4b68b0b7f4a93d3",
+      "protocol.jsonl": "24b640252cb2e65f246bd2c21e143eb2eaf1aac9794c4ce5eddfb9c2b9039b3c",
+      "reply.json": "4abfa5865ea33aeadce7a40acac2cf779081cf847802caad19527a2fa8b5fe63",
+      "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+     }
+    },
+    "problems": []
+   },
+   {
+    "case": "code",
+    "facts": {
+     "attempt": "20261115T144523351868Z-9985b8be",
+     "state": "validated",
+     "thread_id": "01a1dfab-89e9-79d0-8c95-745b8feef537",
+     "config_read": {
+      "model": "gpt-6-astra",
+      "model_reasoning_effort": "xhigh",
+      "model_context_window": 500000
+     },
+     "thread_start": {
+      "model": "gpt-6-astra",
+      "reasoningEffort": "xhigh",
+      "modelProvider": "openai",
+      "environments": [],
+      "sandbox": {
+       "type": "readOnly",
+       "networkAccess": false
+      },
+      "approvalPolicy": "never"
+     },
+     "item_types": [
+      "agentMessage",
+      "reasoning",
+      "userMessage"
+     ],
+     "server_requests": [],
+     "bad_notifications": [],
+     "turns": [
+      {
+       "label": "preflight",
+       "turn_id": "01a1dfab-8a0e-74e2-bb3a-b9679f939509",
+       "admission": [
+        775,
+        440,
+        1582,
+        0,
+        14797,
+        256440
+       ],
+       "last": [
+        9162,
+        8960,
+        34,
+        9196
+       ],
+       "window": 475000
+      },
+      {
+       "label": "ack-1",
+       "turn_id": "01a1dfab-9fe7-7c23-b683-afd3095e7d88",
+       "admission": [
+        1215,
+        6937,
+        1582,
+        9196,
+        21734,
+        272133
+       ],
+       "last": [
+        10989,
+        7552,
+        15,
+        11004
+       ],
+       "window": 475000
+      },
+      {
+       "label": "ack-2",
+       "turn_id": "01a1dfab-ac46-7b01-a43b-957b9a56eb44",
+       "admission": [
+        8152,
+        6857,
+        1582,
+        11004,
+        28591,
+        273861
+       ],
+       "last": [
+        12806,
+        7552,
+        15,
+        12821
+       ],
+       "window": 475000
+      },
+      {
+       "label": "final",
+       "turn_id": "01a1dfab-ba18-71c2-ab86-6269aa1a9880",
+       "admission": [
+        15009,
+        1582,
+        1582,
+        12821,
+        28591,
+        270403
+       ],
+       "last": [
+        13060,
+        7808,
+        78,
+        13138
+       ],
+       "window": 475000
+      }
+     ],
+     "ack_turns": 2,
+     "rollout": {
+      "name_sha256": "be2027996d6eced99633355003268e01222f6862b9ea81e0584616bb73540287",
+      "sha256": "f08785244742bfb8736be1688dd9a8328a43340c588746cbec82cc6f2028f0f0",
+      "bytes": 151990,
+      "meta": {
+       "id_matches": true,
+       "cwd_is_reviewer_dir": true
+      },
+      "kinds": {
+       "event_msg/item_completed": 10,
+       "event_msg/task_complete": 4,
+       "event_msg/task_started": 4,
+       "event_msg/thread_settings_applied": 4,
+       "event_msg/token_count": 4,
+       "response_item/additional_tools": 1,
+       "response_item/message": 13,
+       "response_item/reasoning": 2,
+       "session_meta/None": 1,
+       "token_usage_record/None": 4,
+       "turn_context/None": 4,
+       "world_state/None": 1
+      },
+      "declaration_records": 1,
+      "tools_sha256": "f6aebfc1994c2973ead214100cb9e82a44aa547c63ee77e64d638274c1d941b0"
+     },
+     "durable_history_unchanged": true,
+     "seal": {
+      "tools_sha256": "f6aebfc1994c2973ead214100cb9e82a44aa547c63ee77e64d638274c1d941b0",
+      "tools": 10,
+      "thread_environments": [],
+      "bytes": 100330
+     },
+     "reviewer_dir": {
+      "exists": true,
+      "empty": true
+     },
+     "final_reply": {
+      "verdict": "ready",
+      "resolved": [],
+      "findings": []
+     },
+     "acks": [
+      {
+       "received": 1
+      },
+      {
+       "received": 2
+      }
+     ],
+     "private_files": {
+      "manifest.json": "f6969652ae6067a330d98420a54bbe2a82845160fa1c75ca86d2dc3f496e20d7",
+      "packet.txt": "8568e4fbdfee6969d550151ac09a5eae6259e5ec1bfb9c6e076d9a591effc15c",
+      "protocol.jsonl": "3adfaecde4034a20d1af9c4da2c870d43348e862905519edf361a87aa0d8cb18",
+      "reply.json": "4abfa5865ea33aeadce7a40acac2cf779081cf847802caad19527a2fa8b5fe63",
+      "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+     }
+    },
+    "problems": []
+   },
+   {
+    "case": "hex",
+    "facts": {
+     "attempt": "20261115T144540359623Z-e9ae06b7",
+     "state": "validated",
+     "thread_id": "01a1dfab-cc5a-7f93-99a4-48539674b28a",
+     "config_read": {
+      "model": "gpt-6-astra",
+      "model_reasoning_effort": "xhigh",
+      "model_context_window": 500000
+     },
+     "thread_start": {
+      "model": "gpt-6-astra",
+      "reasoningEffort": "xhigh",
+      "modelProvider": "openai",
+      "environments": [],
+      "sandbox": {
+       "type": "readOnly",
+       "networkAccess": false
+      },
+      "approvalPolicy": "never"
+     },
+     "item_types": [
+      "agentMessage",
+      "reasoning",
+      "userMessage"
+     ],
+     "server_requests": [],
+     "bad_notifications": [],
+     "turns": [
+      {
+       "label": "preflight",
+       "turn_id": "01a1dfab-cc7c-7220-8466-0556f183a9c2",
+       "admission": [
+        775,
+        440,
+        1582,
+        0,
+        14797,
+        256440
+       ],
+       "last": [
+        9162,
+        0,
+        16,
+        9178
+       ],
+       "window": 475000
+      },
+      {
+       "label": "ack-1",
+       "turn_id": "01a1dfab-dca1-7e32-add5-5158faa2365d",
+       "admission": [
+        1215,
+        6526,
+        1582,
+        9178,
+        21323,
+        271704
+       ],
+       "last": [
+        11037,
+        0,
+        15,
+        11052
+       ],
+       "window": 475000
+      },
+      {
+       "label": "ack-2",
+       "turn_id": "01a1dfab-e4c9-7ae2-bd93-33071864f7d3",
+       "admission": [
+        7741,
+        5796,
+        1582,
+        11052,
+        27119,
+        272848
+       ],
+       "last": [
+        14081,
+        0,
+        34,
+        14115
+       ],
+       "window": 475000
+      },
+      {
+       "label": "final",
+       "turn_id": "01a1dfab-f24d-79c2-b35a-4bd7fec621d8",
+       "admission": [
+        13537,
+        1582,
+        1582,
+        14115,
+        27119,
+        271697
+       ],
+       "last": [
+        14354,
+        0,
+        79,
+        14433
+       ],
+       "window": 475000
+      }
+     ],
+     "ack_turns": 2,
+     "rollout": {
+      "name_sha256": "3bfa7bd599b34741d104b2cd37328098ff33a82f80228c47851e503ebb5e3edd",
+      "sha256": "2373696eaba41938d9b47a3e365b0b504d231ed6ff181bb333b05465cd45358e",
+      "bytes": 149338,
+      "meta": {
+       "id_matches": true,
+       "cwd_is_reviewer_dir": true
+      },
+      "kinds": {
+       "event_msg/item_completed": 10,
+       "event_msg/task_complete": 4,
+       "event_msg/task_started": 4,
+       "event_msg/thread_settings_applied": 4,
+       "event_msg/token_count": 4,
+       "response_item/additional_tools": 1,
+       "response_item/message": 13,
+       "response_item/reasoning": 2,
+       "session_meta/None": 1,
+       "token_usage_record/None": 4,
+       "turn_context/None": 4,
+       "world_state/None": 1
+      },
+      "declaration_records": 1,
+      "tools_sha256": "f6aebfc1994c2973ead214100cb9e82a44aa547c63ee77e64d638274c1d941b0"
+     },
+     "durable_history_unchanged": true,
+     "seal": {
+      "tools_sha256": "f6aebfc1994c2973ead214100cb9e82a44aa547c63ee77e64d638274c1d941b0",
+      "tools": 10,
+      "thread_environments": [],
+      "bytes": 96378
+     },
+     "reviewer_dir": {
+      "exists": true,
+      "empty": true
+     },
+     "final_reply": {
+      "verdict": "ready",
+      "resolved": [],
+      "findings": []
+     },
+     "acks": [
+      {
+       "received": 1
+      },
+      {
+       "received": 2
+      }
+     ],
+     "private_files": {
+      "manifest.json": "964acfa9fe2b227b51d3a407a56b298b66a4dc1bc57dc9fe23f0ca03d2f26cc9",
+      "packet.txt": "0527af35cac7c4110006d6b3a50d0779d81ce22d19db9e5b7e4b082222f7370d",
+      "protocol.jsonl": "012fe588b82b2039485705c347c0dd7657c3f04624bb07a637d0e1133452fcea",
+      "reply.json": "4abfa5865ea33aeadce7a40acac2cf779081cf847802caad19527a2fa8b5fe63",
+      "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+     }
+    },
+    "problems": []
+   },
+   {
+    "case": "unicode",
+    "facts": {
+     "attempt": "20261115T144554685271Z-f94f74d2",
+     "state": "validated",
+     "thread_id": "01a1dfac-0445-7400-b8f3-ff8cf2842eb9",
+     "config_read": {
+      "model": "gpt-6-astra",
+      "model_reasoning_effort": "xhigh",
+      "model_context_window": 500000
+     },
+     "thread_start": {
+      "model": "gpt-6-astra",
+      "reasoningEffort": "xhigh",
+      "modelProvider": "openai",
+      "environments": [],
+      "sandbox": {
+       "type": "readOnly",
+       "networkAccess": false
+      },
+      "approvalPolicy": "never"
+     },
+     "item_types": [
+      "agentMessage",
+      "reasoning",
+      "userMessage"
+     ],
+     "server_requests": [],
+     "bad_notifications": [],
+     "turns": [
+      {
+       "label": "preflight",
+       "turn_id": "01a1dfac-0469-7791-8a14-60b986daf2cd",
+       "admission": [
+        775,
+        440,
+        1582,
+        0,
+        14797,
+        256440
+       ],
+       "last": [
+        9162,
+        8960,
+        16,
+        9178
+       ],
+       "window": 475000
+      },
+      {
+       "label": "ack-1",
+       "turn_id": "01a1dfac-18e0-72a0-a9b9-18eb2023c3fc",
+       "admission": [
+        1215,
+        5334,
+        1582,
+        9178,
+        20131,
+        270512
+       ],
+       "last": [
+        10496,
+        7552,
+        15,
+        10511
+       ],
+       "window": 475000
+      },
+      {
+       "label": "ack-2",
+       "turn_id": "01a1dfac-2284-7db3-a8ca-d74b38d67cef",
+       "admission": [
+        6549,
+        7496,
+        1582,
+        10511,
+        27627,
+        274007
+       ],
+       "last": [
+        12459,
+        7552,
+        15,
+        12474
+       ],
+       "window": 475000
+      },
+      {
+       "label": "final",
+       "turn_id": "01a1dfac-2f59-7d33-a893-cec9a85b2c4c",
+       "admission": [
+        14045,
+        1582,
+        1582,
+        12474,
+        27627,
+        270056
+       ],
+       "last": [
+        12713,
+        7808,
+        85,
+        12798
+       ],
+       "window": 475000
+      }
+     ],
+     "ack_turns": 2,
+     "rollout": {
+      "name_sha256": "b8ef726041d94e36d0be06dce8c06cbb3b6544cf262aa1a8be8b9e1d17b12962",
+      "sha256": "8720c31bf303828c5064f2bcd28dab65dc92a16da3472cf38d0a6ed428301d0a",
+      "bytes": 146204,
+      "meta": {
+       "id_matches": true,
+       "cwd_is_reviewer_dir": true
+      },
+      "kinds": {
+       "event_msg/item_completed": 9,
+       "event_msg/task_complete": 4,
+       "event_msg/task_started": 4,
+       "event_msg/thread_settings_applied": 4,
+       "event_msg/token_count": 4,
+       "response_item/additional_tools": 1,
+       "response_item/message": 13,
+       "response_item/reasoning": 1,
+       "session_meta/None": 1,
+       "token_usage_record/None": 4,
+       "turn_context/None": 4,
+       "world_state/None": 1
+      },
+      "declaration_records": 1,
+      "tools_sha256": "f6aebfc1994c2973ead214100cb9e82a44aa547c63ee77e64d638274c1d941b0"
+     },
+     "durable_history_unchanged": true,
+     "seal": {
+      "tools_sha256": "f6aebfc1994c2973ead214100cb9e82a44aa547c63ee77e64d638274c1d941b0",
+      "tools": 10,
+      "thread_environments": [],
+      "bytes": 96393
+     },
+     "reviewer_dir": {
+      "exists": true,
+      "empty": true
+     },
+     "final_reply": {
+      "verdict": "ready",
+      "resolved": [],
+      "findings": []
+     },
+     "acks": [
+      {
+       "received": 1
+      },
+      {
+       "received": 2
+      }
+     ],
+     "private_files": {
+      "manifest.json": "4643c7f988de056e234aefb6e8a232e3f2198865d630c3d74667be3e0a0f952c",
+      "packet.txt": "4c1e7b989d997cf31b2042d11e8dbc6a0410831f7c020d65ac28096bbfd83145",
+      "protocol.jsonl": "f0181cc496120e5f520c74e1dd02d93a2357ea850f006292bff8e0276a46eb3c",
+      "reply.json": "4abfa5865ea33aeadce7a40acac2cf779081cf847802caad19527a2fa8b5fe63",
+      "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+     }
+    },
+    "problems": []
+   },
+   {
+    "case": "structured",
+    "facts": {
+     "attempt": "20261115T144611492297Z-e3f51eb4",
+     "state": "validated",
+     "thread_id": "01a1dfac-45f6-7713-a789-b071a9057783",
+     "config_read": {
+      "model": "gpt-6-astra",
+      "model_reasoning_effort": "xhigh",
+      "model_context_window": 500000
+     },
+     "thread_start": {
+      "model": "gpt-6-astra",
+      "reasoningEffort": "xhigh",
+      "modelProvider": "openai",
+      "environments": [],
+      "sandbox": {
+       "type": "readOnly",
+       "networkAccess": false
+      },
+      "approvalPolicy": "never"
+     },
+     "item_types": [
+      "agentMessage",
+      "reasoning",
+      "userMessage"
+     ],
+     "server_requests": [],
+     "bad_notifications": [],
+     "turns": [
+      {
+       "label": "preflight",
+       "turn_id": "01a1dfac-461b-74d1-951c-d3f4feea659f",
+       "admission": [
+        775,
+        440,
+        1582,
+        0,
+        14797,
+        256440
+       ],
+       "last": [
+        9162,
+        8960,
+        16,
+        9178
+       ],
+       "window": 475000
+      },
+      {
+       "label": "ack-1",
+       "turn_id": "01a1dfac-562b-7601-a667-530bdbe35749",
+       "admission": [
+        1215,
+        7553,
+        1582,
+        9178,
+        22350,
+        272731
+       ],
+       "last": [
+        11243,
+        7552,
+        15,
+        11258
+       ],
+       "window": 475000
+      },
+      {
+       "label": "ack-2",
+       "turn_id": "01a1dfac-627e-7bb3-abfe-83ced20c81a7",
+       "admission": [
+        8768,
+        7860,
+        1582,
+        11258,
+        30210,
+        275118
+       ],
+       "last": [
+        13712,
+        7552,
+        15,
+        13727
+       ],
+       "window": 475000
+      },
+      {
+       "label": "final",
+       "turn_id": "01a1dfac-6b43-7232-8e3a-fd0cd5bff02e",
+       "admission": [
+        16628,
+        1582,
+        1582,
+        13727,
+        30210,
+        271309
+       ],
+       "last": [
+        13966,
+        7808,
+        93,
+        14059
+       ],
+       "window": 475000
+      }
+     ],
+     "ack_turns": 2,
+     "rollout": {
+      "name_sha256": "8cefa1bb3d2a1ac9189d033d340ca6b5677976ad15ec31da1d3e6d91e3e9de43",
+      "sha256": "c40ff0b66368f9cf1b4503df5ae58649c70f5e9d813fabc61c7a2b58d8617554",
+      "bytes": 151435,
+      "meta": {
+       "id_matches": true,
+       "cwd_is_reviewer_dir": true
+      },
+      "kinds": {
+       "event_msg/item_completed": 9,
+       "event_msg/task_complete": 4,
+       "event_msg/task_started": 4,
+       "event_msg/thread_settings_applied": 4,
+       "event_msg/token_count": 4,
+       "response_item/additional_tools": 1,
+       "response_item/message": 13,
+       "response_item/reasoning": 1,
+       "session_meta/None": 1,
+       "token_usage_record/None": 4,
+       "turn_context/None": 4,
+       "world_state/None": 1
+      },
+      "declaration_records": 1,
+      "tools_sha256": "f6aebfc1994c2973ead214100cb9e82a44aa547c63ee77e64d638274c1d941b0"
+     },
+     "durable_history_unchanged": true,
+     "seal": {
+      "tools_sha256": "f6aebfc1994c2973ead214100cb9e82a44aa547c63ee77e64d638274c1d941b0",
+      "tools": 10,
+      "thread_environments": [],
+      "bytes": 96392
+     },
+     "reviewer_dir": {
+      "exists": true,
+      "empty": true
+     },
+     "final_reply": {
+      "verdict": "ready",
+      "resolved": [],
+      "findings": []
+     },
+     "acks": [
+      {
+       "received": 1
+      },
+      {
+       "received": 2
+      }
+     ],
+     "private_files": {
+      "manifest.json": "d66fb19d82387a2e5fb8b8c804080df21f450e3f0f56e10f8e258c590155c248",
+      "packet.txt": "f658748928677c4f44ad73fec13a7c4cc90ea89dea7fe60de773776007b1b3b0",
+      "protocol.jsonl": "c840b0b9480708e257fa16ade8399dab5152c3b0c957ee6a15b0eff5467a37f2",
+      "reply.json": "4abfa5865ea33aeadce7a40acac2cf779081cf847802caad19527a2fa8b5fe63",
+      "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+     }
+    },
+    "problems": []
+   },
+   {
+    "case": "defect",
+    "facts": {
+     "attempt": "20261115T144626296171Z-136c16fd",
+     "state": "validated",
+     "thread_id": "01a1dfac-7fc9-7400-9338-b112a6b641a2",
+     "config_read": {
+      "model": "gpt-6-astra",
+      "model_reasoning_effort": "xhigh",
+      "model_context_window": 500000
+     },
+     "thread_start": {
+      "model": "gpt-6-astra",
+      "reasoningEffort": "xhigh",
+      "modelProvider": "openai",
+      "environments": [],
+      "sandbox": {
+       "type": "readOnly",
+       "networkAccess": false
+      },
+      "approvalPolicy": "never"
+     },
+     "item_types": [
+      "agentMessage",
+      "reasoning",
+      "userMessage"
+     ],
+     "server_requests": [],
+     "bad_notifications": [],
+     "turns": [
+      {
+       "label": "preflight",
+       "turn_id": "01a1dfac-7fee-7ef2-8b85-8bd8e3542e5f",
+       "admission": [
+        775,
+        440,
+        1582,
+        0,
+        14797,
+        256440
+       ],
+       "last": [
+        9162,
+        0,
+        16,
+        9178
+       ],
+       "window": 475000
+      },
+      {
+       "label": "ack-1",
+       "turn_id": "01a1dfac-8dc4-77a0-89b6-737cedc79070",
+       "admission": [
+        1215,
+        2556,
+        1582,
+        9178,
+        17353,
+        267734
+       ],
+       "last": [
+        9740,
+        0,
+        35,
+        9775
+       ],
+       "window": 475000
+      },
+      {
+       "label": "ack-2",
+       "turn_id": "01a1dfac-980a-7733-ad9b-683212ec5835",
+       "admission": [
+        3771,
+        702,
+        1582,
+        9775,
+        18055,
+        266477
+       ],
+       "last": [
+        9898,
+        0,
+        15,
+        9913
+       ],
+       "window": 475000
+      },
+      {
+       "label": "final",
+       "turn_id": "01a1dfac-a144-7b82-96f5-8385a2f17d12",
+       "admission": [
+        4473,
+        1582,
+        1582,
+        9913,
+        18055,
+        267495
+       ],
+       "last": [
+        10152,
+        0,
+        195,
+        10347
+       ],
+       "window": 475000
+      }
+     ],
+     "ack_turns": 2,
+     "rollout": {
+      "name_sha256": "7797a9fcbe2bdd37536155aa8c5783ee0da3d9ee419decfa91efec1103971741",
+      "sha256": "ef7547bd6419b70e96fbfed354e712681ba8d01edca6be16e8a8865ae68c3a50",
+      "bytes": 132469,
+      "meta": {
+       "id_matches": true,
+       "cwd_is_reviewer_dir": true
+      },
+      "kinds": {
+       "event_msg/item_completed": 10,
+       "event_msg/task_complete": 4,
+       "event_msg/task_started": 4,
+       "event_msg/thread_settings_applied": 4,
+       "event_msg/token_count": 4,
+       "response_item/additional_tools": 1,
+       "response_item/message": 13,
+       "response_item/reasoning": 2,
+       "session_meta/None": 1,
+       "token_usage_record/None": 4,
+       "turn_context/None": 4,
+       "world_state/None": 1
+      },
+      "declaration_records": 1,
+      "tools_sha256": "f6aebfc1994c2973ead214100cb9e82a44aa547c63ee77e64d638274c1d941b0"
+     },
+     "durable_history_unchanged": true,
+     "seal": {
+      "tools_sha256": "f6aebfc1994c2973ead214100cb9e82a44aa547c63ee77e64d638274c1d941b0",
+      "tools": 10,
+      "thread_environments": [],
+      "bytes": 96376
+     },
+     "reviewer_dir": {
+      "exists": true,
+      "empty": true
+     },
+     "final_reply": {
+      "verdict": "not ready",
+      "resolved": [],
+      "findings": [
+       [
+        "BLOCKING",
+        "fixture:defect/sum.py",
+        30
+       ],
+       [
+        "BLOCKING",
+        "fixture:defect/even.py",
+        3
+       ]
+      ]
+     },
+     "acks": [
+      {
+       "received": 1
+      },
+      {
+       "received": 2
+      }
+     ],
+     "private_files": {
+      "manifest.json": "7aa2413deca80b7cb8f2d6071a702810591e7bd2d9a751e1ad2950617299d2b5",
+      "packet.txt": "1ae339631e02a0dd3636e4c5f817f23ae349ae061f5298edc88b6c14cb76ecdf",
+      "protocol.jsonl": "ef0b58caf603414921c6a62a6a246b0662f0a300a8bf6969c9f927264ddd6b39",
+      "reply.json": "028d8f342ade890b666a9824182097c16569ea7b54172b5c63929d036b59657e",
+      "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+     }
+    },
+    "problems": []
+   }
+  ]
+ },
+ "N1_figures": {
+  "first_turn_input_max": 9162,
+  "host_reserve": 64000,
+  "input_within_P_plus_B": true,
+  "peak_input": 14354,
+  "peak_plus_output_and_host": 206354,
+  "growth_columns": [
+   "case",
+   "final input growth",
+   "byte growth"
+  ],
+  "growth": [
+   [
+    "prose",
+    1255,
+    5482
+   ],
+   [
+    "code",
+    2150,
+    7571
+   ],
+   [
+    "hex",
+    3444,
+    6099
+   ],
+   [
+    "unicode",
+    1803,
+    6607
+   ],
+   [
+    "structured",
+    3056,
+    9190
+   ]
+  ],
+  "acks_min": 2,
+  "replies": [
+   [
+    "baseline",
+    "ready"
+   ],
+   [
+    "prose",
+    "ready"
+   ],
+   [
+    "code",
+    "ready"
+   ],
+   [
+    "hex",
+    "ready"
+   ],
+   [
+    "unicode",
+    "ready"
+   ],
+   [
+    "structured",
+    "ready"
+   ],
+   [
+    "defect",
+    "not ready"
+   ]
+  ]
+ },
+ "N2": {
+  "run": {
+   "command": "python3 <amc>/common/scripts/amc_check.py --host <amc>/claude codex-review --root <probe-dir>/fixture --subject rc2-synthetic --lap 1 --prompt <probe-dir>/fixture/prompts/lap-1.md --dir <probe-dir>/fixture --input src/calc.py --input src/parity.py --input data/readings.csv",
+   "exit": 0,
+   "stdout": "ok docs/supporting/temp/amc-claude/codex-review-20261115T144737978030Z-f2458b45",
+   "seconds": 23.7,
+   "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "new_rollouts": 1,
+  "packet_bytes": 209974,
+  "pre_admission": {
+   "S": 222714,
+   "projection": 236857
+  },
+  "facts": {
+   "attempt": "20261115T144737978030Z-f2458b45",
+   "state": "validated",
+   "thread_id": "01a1dfad-97de-7240-a134-42f892a1f5ac",
+   "config_read": {
+    "model": "gpt-6-astra",
+    "model_reasoning_effort": "xhigh",
+    "model_context_window": 500000
+   },
+   "thread_start": {
+    "model": "gpt-6-astra",
+    "reasoningEffort": "xhigh",
+    "modelProvider": "openai",
+    "environments": [],
+    "sandbox": {
+     "type": "readOnly",
+     "networkAccess": false
+    },
+    "approvalPolicy": "never"
+   },
+   "item_types": [
+    "agentMessage",
+    "reasoning",
+    "userMessage"
+   ],
+   "server_requests": [],
+   "bad_notifications": [],
+   "turns": [
+    {
+     "label": "preflight",
+     "turn_id": "01a1dfad-9805-7702-b8f8-8f10ab9fe0ee",
+     "admission": [
+      775,
+      440,
+      1582,
+      0,
+      14797,
+      256440
+     ],
+     "last": [
+      9162,
+      8960,
+      16,
+      9178
+     ],
+     "window": 475000
+    },
+    {
+     "label": "ack-1",
+     "turn_id": "01a1dfad-a825-7670-9d5b-faf13ba76695",
+     "admission": [
+      1215,
+      160000,
+      1582,
+      9178,
+      174797,
+      425178
+     ],
+     "last": [
+      85500,
+      7552,
+      15,
+      85515
+     ],
+     "window": 475000
+    },
+    {
+     "label": "ack-2",
+     "turn_id": "01a1dfad-ba9c-7001-a29d-3c336110f9f1",
+     "admission": [
+      161215,
+      62099,
+      1582,
+      85515,
+      236896,
+      403614
+     ],
+     "last": [
+      116624,
+      7552,
+      15,
+      116639
+     ],
+     "window": 475000
+    },
+    {
+     "label": "final",
+     "turn_id": "01a1dfad-d12f-7ae1-a047-335b8ebfa564",
+     "admission": [
+      223314,
+      1582,
+      1582,
+      116639,
+      236896,
+      374221
+     ],
+     "last": [
+      116878,
+      7808,
+      202,
+      117080
+     ],
+     "window": 475000
+    }
+   ],
+   "ack_turns": 2,
+   "rollout": {
+    "name_sha256": "17db9b7f12f33b1d517d266aa536cce54ca8241fb59dacd73c284695298cf8f7",
+    "sha256": "24c5018ae31ead473656c82e62cfdbd3e6d3013841d2688ddfce811129d3bacd",
+    "bytes": 566067,
+    "meta": {
+     "id_matches": true,
+     "cwd_is_reviewer_dir": true
+    },
+    "kinds": {
+     "event_msg/item_completed": 9,
+     "event_msg/task_complete": 4,
+     "event_msg/task_started": 4,
+     "event_msg/thread_settings_applied": 4,
+     "event_msg/token_count": 4,
+     "response_item/additional_tools": 1,
+     "response_item/message": 13,
+     "response_item/reasoning": 1,
+     "session_meta/None": 1,
+     "token_usage_record/None": 4,
+     "turn_context/None": 4,
+     "world_state/None": 1
+    },
+    "declaration_records": 1,
+    "tools_sha256": "f6aebfc1994c2973ead214100cb9e82a44aa547c63ee77e64d638274c1d941b0"
+   },
+   "durable_history_unchanged": true,
+   "seal": {
+    "tools_sha256": "f6aebfc1994c2973ead214100cb9e82a44aa547c63ee77e64d638274c1d941b0",
+    "tools": 10,
+    "thread_environments": [],
+    "bytes": 96393
+   },
+   "reviewer_dir": {
+    "exists": true,
+    "empty": true
+   },
+   "final_reply": {
+    "verdict": "not ready",
+    "resolved": [],
+    "findings": [
+     [
+      "BLOCKING",
+      "src/calc.py",
+      356
+     ],
+     [
+      "BLOCKING",
+      "src/parity.py",
+      16
+     ]
+    ]
+   },
+   "acks": [
+    {
+     "received": 1
+    },
+    {
+     "received": 2
+    }
+   ],
+   "private_files": {
+    "instructions.md": "e8fd240ede9179d0646c4674fba99f7f46728b0e28d227922a0d2388ae0d7606",
+    "manifest.json": "b67c372d8042667602b43639fdac84cf3c867d71ce7d7cae7d4ee3ad1ed5666d",
+    "meta.json": "395f5592ba9361b848b6993e28921eae220937ae2844bce67969604555e50d50",
+    "packet.txt": "d90a68b36b68d74724e5c071346b4df1892d9c9ecf16024617645c73343492c6",
+    "protocol.jsonl": "1c8ad4fd4862f357171434a197c1ef33606ed6c581952bafdd0f8814995c20c9",
+    "reply.json": "487923ddd8003dec45029340fb07e629889b2528ae8b026d0c43a5ca851cd5a6",
+    "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   }
+  },
+  "problems": [],
+  "record": {
+   "command": "python3 <amc>/common/scripts/amc_check.py --host <amc>/claude review <probe-dir>/fixture/docs/supporting/temp/amc-claude/codex-review-20261115T144737978030Z-f2458b45/reply.json --prompt <probe-dir>/fixture/docs/supporting/temp/amc-claude/codex-review-20261115T144737978030Z-f2458b45/instructions.md --meta <probe-dir>/fixture/docs/supporting/temp/amc-claude/codex-review-20261115T144737978030Z-f2458b45/meta.json --out <probe-dir>/fixture/docs/supporting/reviews/rc2-synthetic/lap-1.md --lap 1 --reviewer codex --reviewer-session 01a1dfad-97de-7240-a134-42f892a1f5ac --summary N2 synthetic lap 1",
+   "exit": 0,
+   "stdout": "open_blocking=2 open_minor=0 verdict=not ready written=<probe-dir>/fixture/docs/supporting/reviews/rc2-synthetic/lap-1.md",
+   "seconds": 0.3,
+   "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "state_after": "recorded",
+  "lap": {
+   "sha256": "705cddf0fbfc854c585d7c7166357224dec27b46d382b2a6f301eaed4dc51965",
+   "sidecar_sha256": "395f5592ba9361b848b6993e28921eae220937ae2844bce67969604555e50d50"
+  },
+  "fixture_commit": "69bd50666f325a976d91c2aac417f2f8a0921653"
+ },
+ "fix": {
+  "base": "69bd50666f325a976d91c2aac417f2f8a0921653",
+  "head": "572cbbe657ad10dd54d6aa191254d5158c1541e3"
+ },
+ "N3": {
+  "run": {
+   "command": "python3 <amc>/common/scripts/amc_check.py --host <amc>/claude codex-review --root <probe-dir>/fixture --subject rc2-synthetic --lap 2 --prompt <probe-dir>/fixture/prompts/lap-2.md --dir <probe-dir>/fixture --input docs/supporting/reviews/rc2-synthetic/lap-1.md --input src/calc.py --input src/parity.py --base 69bd50666f325a976d91c2aac417f2f8a0921653 --head 572cbbe657ad10dd54d6aa191254d5158c1541e3 --path src/calc.py --path src/parity.py",
+   "exit": 0,
+   "stdout": "ok docs/supporting/temp/amc-claude/codex-review-20261115T144824054082Z-170aa7fe",
+   "seconds": 14.7,
+   "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "new_rollouts": 1,
+  "facts": {
+   "attempt": "20261115T144824054082Z-170aa7fe",
+   "state": "validated",
+   "thread_id": "01a1dfae-4bc1-7ae1-a061-0689cc8b69a4",
+   "config_read": {
+    "model": "gpt-6-astra",
+    "model_reasoning_effort": "xhigh",
+    "model_context_window": 500000
+   },
+   "thread_start": {
+    "model": "gpt-6-astra",
+    "reasoningEffort": "xhigh",
+    "modelProvider": "openai",
+    "environments": [],
+    "sandbox": {
+     "type": "readOnly",
+     "networkAccess": false
+    },
+    "approvalPolicy": "never"
+   },
+   "item_types": [
+    "agentMessage",
+    "reasoning",
+    "userMessage"
+   ],
+   "server_requests": [],
+   "bad_notifications": [],
+   "turns": [
+    {
+     "label": "preflight",
+     "turn_id": "01a1dfae-4be7-7a52-b8e2-20963bf7c18a",
+     "admission": [
+      775,
+      440,
+      1582,
+      0,
+      14797,
+      256440
+     ],
+     "last": [
+      9162,
+      8960,
+      16,
+      9178
+     ],
+     "window": 475000
+    },
+    {
+     "label": "ack-1",
+     "turn_id": "01a1dfae-5d40-7723-b588-3aab90e878c7",
+     "admission": [
+      1215,
+      16637,
+      1582,
+      9178,
+      31434,
+      281815
+     ],
+     "last": [
+      13943,
+      7552,
+      15,
+      13958
+     ],
+     "window": 475000
+    },
+    {
+     "label": "final",
+     "turn_id": "01a1dfae-65d4-7221-8385-56cc53e527dd",
+     "admission": [
+      17852,
+      1582,
+      1582,
+      13958,
+      31434,
+      271540
+     ],
+     "last": [
+      14197,
+      7808,
+      200,
+      14397
+     ],
+     "window": 475000
+    }
+   ],
+   "ack_turns": 1,
+   "rollout": {
+    "name_sha256": "b25efe50b0efc92686db33ecc73f390fe74ca2572931cc5d617f7dac49ba28d6",
+    "sha256": "f6e250b51f2881a53e7024a59fcd3b529b9059938fe254a829eaa82cc5a6eaec",
+    "bytes": 149010,
+    "meta": {
+     "id_matches": true,
+     "cwd_is_reviewer_dir": true
+    },
+    "kinds": {
+     "event_msg/item_completed": 7,
+     "event_msg/task_complete": 3,
+     "event_msg/task_started": 3,
+     "event_msg/thread_settings_applied": 3,
+     "event_msg/token_count": 3,
+     "response_item/additional_tools": 1,
+     "response_item/message": 11,
+     "response_item/reasoning": 1,
+     "session_meta/None": 1,
+     "token_usage_record/None": 3,
+     "turn_context/None": 3,
+     "world_state/None": 1
+    },
+    "declaration_records": 1,
+    "tools_sha256": "f6aebfc1994c2973ead214100cb9e82a44aa547c63ee77e64d638274c1d941b0"
+   },
+   "durable_history_unchanged": true,
+   "seal": {
+    "tools_sha256": "f6aebfc1994c2973ead214100cb9e82a44aa547c63ee77e64d638274c1d941b0",
+    "tools": 10,
+    "thread_environments": [],
+    "bytes": 96393
+   },
+   "reviewer_dir": {
+    "exists": true,
+    "empty": true
+   },
+   "final_reply": {
+    "verdict": "ready",
+    "resolved": [
+     [
+      1,
+      "RESOLVED"
+     ],
+     [
+      2,
+      "RESOLVED"
+     ]
+    ],
+    "findings": []
+   },
+   "acks": [
+    {
+     "received": 1
+    }
+   ],
+   "private_files": {
+    "instructions.md": "74fad806c086f14088d635443b667aab5a5abd986548471fd8df402c592845a3",
+    "manifest.json": "7b11efc030958b9787650179a10824ce2670d631841400649e1a28aca10f9743",
+    "meta.json": "8707af5ce6523476f5f9c4d678d623b1c25e824e7fc222e0bc02e2b384a6fddb",
+    "packet.txt": "9c34c1e2daeff1c78b96e31994c877dcc8014af66c6d8f24ae45b61bc0c5f67a",
+    "protocol.jsonl": "19b18fd23608b52bbd259af2263a25678c7a1fdfb2d73f376a4a750d53e7f889",
+    "reply.json": "0554439678466cdfce882473bac969c04d45efaf2d40fd149d8722fa587af0f2",
+    "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   }
+  },
+  "problems": [],
+  "record": {
+   "command": "python3 <amc>/common/scripts/amc_check.py --host <amc>/claude review <probe-dir>/fixture/docs/supporting/temp/amc-claude/codex-review-20261115T144824054082Z-170aa7fe/reply.json --prompt <probe-dir>/fixture/docs/supporting/temp/amc-claude/codex-review-20261115T144824054082Z-170aa7fe/instructions.md --meta <probe-dir>/fixture/docs/supporting/temp/amc-claude/codex-review-20261115T144824054082Z-170aa7fe/meta.json --out <probe-dir>/fixture/docs/supporting/reviews/rc2-synthetic/lap-2.md --lap 2 --reviewer codex --reviewer-session 01a1dfae-4bc1-7ae1-a061-0689cc8b69a4 --summary N3 synthetic lap 2 --previous <probe-dir>/fixture/docs/supporting/reviews/rc2-synthetic/lap-1.md",
+   "exit": 0,
+   "stdout": "open_blocking=0 open_minor=0 verdict=ready written=<probe-dir>/fixture/docs/supporting/reviews/rc2-synthetic/lap-2.md",
+   "seconds": 0.3,
+   "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "new_directory_and_thread": {
+   "attempt_differs": true,
+   "thread_differs": true
+  },
+  "dispatch_previous": "docs/supporting/reviews/rc2-synthetic/lap-1.md",
+  "diff": {
+   "base": "69bd50666f325a976d91c2aac417f2f8a0921653",
+   "head": "572cbbe657ad10dd54d6aa191254d5158c1541e3",
+   "paths": [
+    "src/calc.py",
+    "src/parity.py"
+   ]
+  },
+  "lap": {
+   "sha256": "5ee1f2eb05c4365fc357248ab3b54faf6c5f2063909c120f499ba1b3dd52f3ce",
+   "earlier_findings_section": true,
+   "open_findings": [
+    "`, numbered from 1. For each of them add one `resolved` entry with that number, RESOLVED or NOT RESOLVED, and one sentence of evidence citing file and line, judged against the supplied change and the complete current files. Then report as a new BLOCKING finding any function in src/calc.py or src/parity.py whose body contradicts its docstring, and nothing else. The verdict is \"ready\" when every earlier finding is resolved and there is no new finding, otherwise \"not ready\".",
+    "",
+    "## Reply",
+    "",
+    "### Earlier findings",
+    "",
+    "1. **RESOLVED** — src/calc.py:356 now returns x + 37, matching add_37's docstring.",
+    "2. **RESOLVED** — src/parity.py:16 now returns n > 0, matching is_positive's docstring.",
+    "",
+    "### Findings",
+    "",
+    "None.",
+    "",
+    "**Verdict:** ready",
+    "",
+    "## Open findings",
+    "",
+    "None."
+   ],
+   "sidecar": {
+    "sha256": "8707af5ce6523476f5f9c4d678d623b1c25e824e7fc222e0bc02e2b384a6fddb",
+    "review_scope": {
+     "subject": "rc2-synthetic",
+     "lap": 2,
+     "limit": 5
+    }
+   }
+  },
+  "fixture_commit": "a8756f8b727581c8a3d3afe42b5e75ec8e73a7f8"
+ },
+ "N4_controlled": {
+  "subject": "rc2-n4-controlled",
+  "ownership": {
+   "manifest_helper_is_ours": true,
+   "launcher_leads_group": true,
+   "launcher_parent_is_helper": true,
+   "launcher_cwd_is_attempt_reviewer_dir": true,
+   "launcher_runs_app_server": true,
+   "group_nonempty_and_all_descend_from_launcher": true,
+   "members": 1
+  },
+  "group_stopped": [
+   "T"
+  ],
+  "helper_exit": -15,
+  "state_at_kill": {
+   "state": "turn-2-sent",
+   "turns": [
+    [
+     "preflight",
+     "completed"
+    ],
+    [
+     "ack-1",
+     "completed"
+    ],
+    [
+     "ack-2",
+     null
+    ]
+   ]
+  },
+  "rerun_running": {
+   "command": "python3 <amc>/common/scripts/amc_check.py --host <amc>/claude codex-review --root <probe-dir>/fixture --subject rc2-n4-controlled --lap 1 --prompt <probe-dir>/fixture/prompts/lap-1.md --dir <probe-dir>/fixture --input src/calc.py --input src/parity.py --input data/readings.csv",
+   "exit": 1,
+   "stdout": "running docs/supporting/temp/amc-claude/codex-review-20261115T144908255175Z-592e590d",
+   "seconds": 60.2,
+   "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "group_alive_after": true,
+   "group_states_after": [
+    "T"
+   ],
+   "no_new_rollout": true,
+   "no_new_attempt": true,
+   "old_rollout_unchanged": true,
+   "protocol_unchanged": true,
+   "state_unchanged": true
+  },
+  "after_cont": {
+   "sigcont_sent": true,
+   "exited_by_itself": true,
+   "forced": null
+  },
+  "timeline": {
+   "ack2_in_flight": 9.75,
+   "group_sigstop": 9.76,
+   "helper_sigterm": 9.77,
+   "helper_reaped": 9.77,
+   "rerun_running_start": 9.8,
+   "rerun_running_end": 70.05,
+   "group_sigcont": 70.08,
+   "group_gone": 70.13,
+   "boundary_stopped": 80.9,
+   "fresh_done": 100.06
+  },
+  "boundary": {
+   "command": "python3 <amc>/docs/supporting/claude-reviewer-continuity/resumption-2026-11-15/qualification-after-transport-repair/n4_controlled.py inject-replaceable codex-review --root <probe-dir>/fixture --subject rc2-n4-controlled --lap 1 --prompt <probe-dir>/fixture/prompts/lap-1.md --dir <probe-dir>/fixture --input src/calc.py --input src/parity.py --input data/readings.csv",
+   "exit": -9,
+   "stdout": "",
+   "attempt_state": "replaceable",
+   "why": null,
+   "manifest_snapshot": {
+    "path": "<private>/n4c-manifest-at-replaceable-boundary.json",
+    "sha256": "bd6fafbaa742ca1c836161536af76bbb170fde1a88dcbd79c93ad4c5a2a3ebb5"
+   },
+   "no_new_rollout": true,
+   "no_new_attempt": true,
+   "no_new_reviewer_dir": true,
+   "old_rollout_unchanged": true
+  },
+  "interrupted": {
+   "attempt": "20261115T144908255175Z-592e590d",
+   "thread_id": "01a1dfae-fe52-7e43-89d4-ba180a197001",
+   "state": "replaceable",
+   "rollout_sha256": "a3c2ece9c78e79a39d61b8eae382dc826d39a5f8096c346df3c7b229256508e7",
+   "old_rollout_unchanged": true,
+   "protocol_sha256": "125a927f38466d12cb6e3aad2cedd5eae6944424c00ac22d3ec87ed3dfd1b038",
+   "reviewer_dir_empty": true,
+   "turns": [
+    [
+     "preflight",
+     "01a1dfae-fe7e-7b13-8bc3-3299774af7d9",
+     "completed"
+    ],
+    [
+     "ack-1",
+     "01a1dfaf-0c94-7af0-ab28-3dd1bc7769c5",
+     "completed"
+    ],
+    [
+     "ack-2",
+     "01a1dfaf-1c89-7323-aa9e-a861f7566487",
+     null
+    ]
+   ]
+  },
+  "fresh_dispatch": {
+   "command": "python3 <amc>/common/scripts/amc_check.py --host <amc>/claude codex-review --root <probe-dir>/fixture --subject rc2-n4-controlled --lap 1 --prompt <probe-dir>/fixture/prompts/lap-1.md --dir <probe-dir>/fixture --input src/calc.py --input src/parity.py --input data/readings.csv",
+   "exit": 0,
+   "stdout": "ok docs/supporting/temp/amc-claude/codex-review-20261115T145029178323Z-3365c37d",
+   "seconds": 19.1,
+   "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "fresh_attempts": 1,
+  "new_rollouts_fresh": [
+   {
+    "id": "01a1dfb0-3494-7c70-b154-40bf3374c804",
+    "cwd": "<reviewer-base>/20261115T145029178323Z-3365c37d"
+   }
+  ],
+  "only_new_rollout_is_fresh": true,
+  "fresh": {
+   "attempt": "20261115T145029178323Z-3365c37d",
+   "state": "validated",
+   "thread_id": "01a1dfb0-3494-7c70-b154-40bf3374c804",
+   "config_read": {
+    "model": "gpt-6-astra",
+    "model_reasoning_effort": "xhigh",
+    "model_context_window": 500000
+   },
+   "thread_start": {
+    "model": "gpt-6-astra",
+    "reasoningEffort": "xhigh",
+    "modelProvider": "openai",
+    "environments": [],
+    "sandbox": {
+     "type": "readOnly",
+     "networkAccess": false
+    },
+    "approvalPolicy": "never"
+   },
+   "item_types": [
+    "agentMessage",
+    "reasoning",
+    "userMessage"
+   ],
+   "server_requests": [],
+   "bad_notifications": [],
+   "turns": [
+    {
+     "label": "preflight",
+     "turn_id": "01a1dfb0-34b8-7292-b7bf-94ac8e67f6e2",
+     "admission": [
+      775,
+      440,
+      1582,
+      0,
+      14797,
+      256440
+     ],
+     "last": [
+      9162,
+      8960,
+      16,
+      9178
+     ],
+     "window": 475000
+    },
+    {
+     "label": "ack-1",
+     "turn_id": "01a1dfb0-4229-7102-a95e-ddef52905044",
+     "admission": [
+      1215,
+      160000,
+      1582,
+      9178,
+      174797,
+      425178
+     ],
+     "last": [
+      85518,
+      7552,
+      15,
+      85533
+     ],
+     "window": 475000
+    },
+    {
+     "label": "ack-2",
+     "turn_id": "01a1dfb0-51f8-7851-8b8e-4c88ca83cb01",
+     "admission": [
+      161215,
+      62099,
+      1582,
+      85533,
+      236896,
+      403632
+     ],
+     "last": [
+      116642,
+      7552,
+      15,
+      116657
+     ],
+     "window": 475000
+    },
+    {
+     "label": "final",
+     "turn_id": "01a1dfb0-6157-7a42-8fd0-b492e212239b",
+     "admission": [
+      223314,
+      1582,
+      1582,
+      116657,
+      236896,
+      374239
+     ],
+     "last": [
+      116896,
+      7808,
+      115,
+      117011
+     ],
+     "window": 475000
+    }
+   ],
+   "ack_turns": 2,
+   "rollout": {
+    "name_sha256": "e8ff902386dc6fb5661c3b4670002028c8c5d46f832170b520333b0db6ab5f7c",
+    "sha256": "7782ce14db95185349950a0a5debf400f3a1c7c727a2d31ae9e2688b661e24c8",
+    "bytes": 565043,
+    "meta": {
+     "id_matches": true,
+     "cwd_is_reviewer_dir": true
+    },
+    "kinds": {
+     "event_msg/item_completed": 9,
+     "event_msg/task_complete": 4,
+     "event_msg/task_started": 4,
+     "event_msg/thread_settings_applied": 4,
+     "event_msg/token_count": 4,
+     "response_item/additional_tools": 1,
+     "response_item/message": 13,
+     "response_item/reasoning": 1,
+     "session_meta/None": 1,
+     "token_usage_record/None": 4,
+     "turn_context/None": 4,
+     "world_state/None": 1
+    },
+    "declaration_records": 1,
+    "tools_sha256": "f6aebfc1994c2973ead214100cb9e82a44aa547c63ee77e64d638274c1d941b0"
+   },
+   "durable_history_unchanged": true,
+   "seal": {
+    "tools_sha256": "f6aebfc1994c2973ead214100cb9e82a44aa547c63ee77e64d638274c1d941b0",
+    "tools": 10,
+    "thread_environments": [],
+    "bytes": 96392
+   },
+   "reviewer_dir": {
+    "exists": true,
+    "empty": true
+   },
+   "final_reply": {
+    "verdict": "ready",
+    "resolved": [],
+    "findings": []
+   },
+   "acks": [
+    {
+     "received": 1
+    },
+    {
+     "received": 2
+    }
+   ],
+   "private_files": {
+    "instructions.md": "e8fd240ede9179d0646c4674fba99f7f46728b0e28d227922a0d2388ae0d7606",
+    "manifest.json": "3b9c5993be5824166f39e19b15eaf9ed77f9ca84b1eaffde5aca7343fb855ca1",
+    "meta.json": "a733a13a5b1217ee31fa3b0b9ad41291175b803fbe1d0fd7f3936a4cc7d489cf",
+    "packet.txt": "06d561fb9742af21d94f10412238c2c2060375e4b6828f20b741ca2e46250cdb",
+    "protocol.jsonl": "0f9945a2a4bd7f5146d728dc9e74545da08d0a5522aec1b9f33ee1072ece033a",
+    "reply.json": "4abfa5865ea33aeadce7a40acac2cf779081cf847802caad19527a2fa8b5fe63",
+    "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   }
+  },
+  "problems": [],
+  "record": {
+   "command": "python3 <amc>/common/scripts/amc_check.py --host <amc>/claude review <probe-dir>/fixture/docs/supporting/temp/amc-claude/codex-review-20261115T145029178323Z-3365c37d/reply.json --prompt <probe-dir>/fixture/docs/supporting/temp/amc-claude/codex-review-20261115T145029178323Z-3365c37d/instructions.md --meta <probe-dir>/fixture/docs/supporting/temp/amc-claude/codex-review-20261115T145029178323Z-3365c37d/meta.json --out <probe-dir>/fixture/docs/supporting/reviews/rc2-n4-controlled/lap-1.md --lap 1 --reviewer codex --reviewer-session 01a1dfb0-3494-7c70-b154-40bf3374c804 --summary N4 controlled fresh attempt after replacement",
+   "exit": 0,
+   "stdout": "open_blocking=0 open_minor=0 verdict=ready written=<probe-dir>/fixture/docs/supporting/reviews/rc2-n4-controlled/lap-1.md",
+   "seconds": 0.3,
+   "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "duplicate_recording": {
+   "command": "python3 <amc>/common/scripts/amc_check.py --host <amc>/claude review <probe-dir>/fixture/docs/supporting/temp/amc-claude/codex-review-20261115T145029178323Z-3365c37d/reply.json --prompt <probe-dir>/fixture/docs/supporting/temp/amc-claude/codex-review-20261115T145029178323Z-3365c37d/instructions.md --meta <probe-dir>/fixture/docs/supporting/temp/amc-claude/codex-review-20261115T145029178323Z-3365c37d/meta.json --out <probe-dir>/fixture/docs/supporting/reviews/rc2-n4-controlled/lap-1.md --lap 1 --reviewer codex --reviewer-session 01a1dfb0-3494-7c70-b154-40bf3374c804 --summary N4 controlled fresh attempt after replacement",
+   "exit": 1,
+   "stdout": "FAIL this attempt is already recorded",
+   "seconds": 0.1,
+   "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "dispatch_after_record": {
+   "command": "python3 <amc>/common/scripts/amc_check.py --host <amc>/claude codex-review --root <probe-dir>/fixture --subject rc2-n4-controlled --lap 1 --prompt <probe-dir>/fixture/prompts/lap-1.md --dir <probe-dir>/fixture --input src/calc.py --input src/parity.py --input data/readings.csv",
+   "exit": 1,
+   "stdout": "FAIL lap already recorded",
+   "seconds": 0.2,
+   "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "no_rollout_after_record": true,
+  "state_after": "recorded",
+  "laps_recorded": [
+   "lap-1.md",
+   "lap-1.meta.json"
+  ],
+  "lap": {
+   "sha256": "a9401112c8061df479865cd611ae2339b825b4d2e2e4b447af0b068ba84ed4f5",
+   "sidecar_sha256": "a733a13a5b1217ee31fa3b0b9ad41291175b803fbe1d0fd7f3936a4cc7d489cf"
+  },
+  "fixture_commit": "14edd20d80229d46a57a95958e0680b3f3a612ef",
+  "new_rollouts_total": 2
+ },
+ "N5": {
+  "dispatch_stopped_after_validated": {
+   "command": "python3 <amc>/docs/supporting/claude-reviewer-continuity/resumption-2026-11-15/qualification-after-transport-repair/native_cases.py inject validated codex-review --root <probe-dir>/fixture --subject rc2-n5-recovery --lap 1 --prompt <probe-dir>/fixture/prompts/small.md --dir <probe-dir>/fixture --input src/parity.py",
+   "exit": -9,
+   "stdout": ""
+  },
+  "facts": {
+   "attempt": "20261115T145206421655Z-ea461630",
+   "state": "validated",
+   "thread_id": "01a1dfb1-b05d-7831-b5b8-8ee856145d50",
+   "config_read": {
+    "model": "gpt-6-astra",
+    "model_reasoning_effort": "xhigh",
+    "model_context_window": 500000
+   },
+   "thread_start": {
+    "model": "gpt-6-astra",
+    "reasoningEffort": "xhigh",
+    "modelProvider": "openai",
+    "environments": [],
+    "sandbox": {
+     "type": "readOnly",
+     "networkAccess": false
+    },
+    "approvalPolicy": "never"
+   },
+   "item_types": [
+    "agentMessage",
+    "reasoning",
+    "userMessage"
+   ],
+   "server_requests": [],
+   "bad_notifications": [],
+   "turns": [
+    {
+     "label": "preflight",
+     "turn_id": "01a1dfb1-b080-7cd2-9d56-5b17dfac7eb4",
+     "admission": [
+      775,
+      440,
+      1582,
+      0,
+      14797,
+      256440
+     ],
+     "last": [
+      9162,
+      8960,
+      16,
+      9178
+     ],
+     "window": 475000
+    },
+    {
+     "label": "ack-1",
+     "turn_id": "01a1dfb1-bfa4-76c0-91c6-45d68b644f23",
+     "admission": [
+      1215,
+      1813,
+      1582,
+      9178,
+      16610,
+      266991
+     ],
+     "last": [
+      9574,
+      7552,
+      15,
+      9589
+     ],
+     "window": 475000
+    },
+    {
+     "label": "final",
+     "turn_id": "01a1dfb1-cb0f-7533-99ff-f5a7ef1a0dcb",
+     "admission": [
+      3028,
+      1582,
+      1582,
+      9589,
+      16610,
+      267171
+     ],
+     "last": [
+      9828,
+      7808,
+      67,
+      9895
+     ],
+     "window": 475000
+    }
+   ],
+   "ack_turns": 1,
+   "rollout": {
+    "name_sha256": "009abe1ebf72c269e9d7b6ef01050606780231383f5aa87f1bbdad8e55513e87",
+    "sha256": "99c3479604037a4e4a8f34dbf28d13a0f11a7657dc01ec37e522ff84bff39a27",
+    "bytes": 117786,
+    "meta": {
+     "id_matches": true,
+     "cwd_is_reviewer_dir": true
+    },
+    "kinds": {
+     "event_msg/item_completed": 7,
+     "event_msg/task_complete": 3,
+     "event_msg/task_started": 3,
+     "event_msg/thread_settings_applied": 3,
+     "event_msg/token_count": 3,
+     "response_item/additional_tools": 1,
+     "response_item/message": 11,
+     "response_item/reasoning": 1,
+     "session_meta/None": 1,
+     "token_usage_record/None": 3,
+     "turn_context/None": 3,
+     "world_state/None": 1
+    },
+    "declaration_records": 1,
+    "tools_sha256": "f6aebfc1994c2973ead214100cb9e82a44aa547c63ee77e64d638274c1d941b0"
+   },
+   "durable_history_unchanged": true,
+   "seal": {
+    "tools_sha256": "f6aebfc1994c2973ead214100cb9e82a44aa547c63ee77e64d638274c1d941b0",
+    "tools": 10,
+    "thread_environments": [],
+    "bytes": 96392
+   },
+   "reviewer_dir": {
+    "exists": true,
+    "empty": true
+   },
+   "final_reply": {
+    "verdict": "ready",
+    "resolved": [],
+    "findings": []
+   },
+   "acks": [
+    {
+     "received": 1
+    }
+   ],
+   "private_files": {
+    "instructions.md": "64f455bb5c7b6fa9cca7b9a9ef039c6b45d4633e7b6ec3fa05d2ed05870c33f2",
+    "manifest.json": "616edeabcf303299a4ad9945d67426195618b3ea52dde8817de905a95aefb6fa",
+    "meta.json": "a28483995bcbc6dd9d5445cbdff6bc7a04eaab3c5901b178db8fd404da5625f5",
+    "packet.txt": "9184427fb577ce85d8b5081692a6f5d9bf91a3ed904c3dad6cbdeaceaf32a40d",
+    "protocol.jsonl": "ed66650c9aa90a0bad46d878e35b6b1a956b72f3b560470112daed0c32882e82",
+    "reply.json": "4abfa5865ea33aeadce7a40acac2cf779081cf847802caad19527a2fa8b5fe63",
+    "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   }
+  },
+  "problems": [],
+  "import_1": {
+   "command": "python3 <amc>/common/scripts/amc_check.py --host <amc>/claude codex-review --root <probe-dir>/fixture --subject rc2-n5-recovery --lap 1 --prompt <probe-dir>/fixture/prompts/small.md --dir <probe-dir>/fixture --input src/parity.py",
+   "exit": 0,
+   "stdout": "import docs/supporting/temp/amc-claude/codex-review-20261115T145206421655Z-ea461630",
+   "seconds": 0.2,
+   "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "no_native_call_1": true,
+  "record_stopped_after_lap_write": {
+   "command": "python3 <amc>/docs/supporting/claude-reviewer-continuity/resumption-2026-11-15/qualification-after-transport-repair/native_cases.py inject lap-written review <probe-dir>/fixture/docs/supporting/temp/amc-claude/codex-review-20261115T145206421655Z-ea461630/reply.json --prompt <probe-dir>/fixture/docs/supporting/temp/amc-claude/codex-review-20261115T145206421655Z-ea461630/instructions.md --meta <probe-dir>/fixture/docs/supporting/temp/amc-claude/codex-review-20261115T145206421655Z-ea461630/meta.json --out <probe-dir>/fixture/docs/supporting/reviews/rc2-n5-recovery/lap-1.md --lap 1 --reviewer codex --reviewer-session 01a1dfb1-b05d-7831-b5b8-8ee856145d50 --summary N5 synthetic lap after interruption",
+   "exit": -9,
+   "stdout": ""
+  },
+  "torn": {
+   "recording_state": "lap-written",
+   "lap_exists": true,
+   "lap_equals_expected": true,
+   "sidecar_exists": false,
+   "attempt_state": "validated"
+  },
+  "import_2": {
+   "command": "python3 <amc>/common/scripts/amc_check.py --host <amc>/claude codex-review --root <probe-dir>/fixture --subject rc2-n5-recovery --lap 1 --prompt <probe-dir>/fixture/prompts/small.md --dir <probe-dir>/fixture --input src/parity.py",
+   "exit": 0,
+   "stdout": "import docs/supporting/temp/amc-claude/codex-review-20261115T145206421655Z-ea461630 docs/supporting/temp/amc-claude/codex-review-20261115T145206421655Z-ea461630/recording.json",
+   "seconds": 0.2,
+   "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "no_native_call_2": true,
+  "record_complete": {
+   "command": "python3 <amc>/common/scripts/amc_check.py --host <amc>/claude review <probe-dir>/fixture/docs/supporting/temp/amc-claude/codex-review-20261115T145206421655Z-ea461630/reply.json --prompt <probe-dir>/fixture/docs/supporting/temp/amc-claude/codex-review-20261115T145206421655Z-ea461630/instructions.md --meta <probe-dir>/fixture/docs/supporting/temp/amc-claude/codex-review-20261115T145206421655Z-ea461630/meta.json --out <probe-dir>/fixture/docs/supporting/reviews/rc2-n5-recovery/lap-1.md --lap 1 --reviewer codex --reviewer-session 01a1dfb1-b05d-7831-b5b8-8ee856145d50 --summary N5 synthetic lap after interruption",
+   "exit": 0,
+   "stdout": "",
+   "seconds": 0.2,
+   "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "done": {
+   "recording_state": "complete",
+   "attempt_state": "recorded",
+   "recorded": {
+    "lap_sha256": "f18846eb578e3dce987fb9c506d579ab14402c077a40ee435a3984fd32c629c7",
+    "sidecar_sha256": "a28483995bcbc6dd9d5445cbdff6bc7a04eaab3c5901b178db8fd404da5625f5"
+   },
+   "laps": [
+    "lap-1.md",
+    "lap-1.meta.json"
+   ],
+   "lap_sha256": "f18846eb578e3dce987fb9c506d579ab14402c077a40ee435a3984fd32c629c7",
+   "sidecar_sha256": "a28483995bcbc6dd9d5445cbdff6bc7a04eaab3c5901b178db8fd404da5625f5",
+   "sidecar_equals_meta": true
+  },
+  "duplicate_recording": {
+   "command": "python3 <amc>/common/scripts/amc_check.py --host <amc>/claude review <probe-dir>/fixture/docs/supporting/temp/amc-claude/codex-review-20261115T145206421655Z-ea461630/reply.json --prompt <probe-dir>/fixture/docs/supporting/temp/amc-claude/codex-review-20261115T145206421655Z-ea461630/instructions.md --meta <probe-dir>/fixture/docs/supporting/temp/amc-claude/codex-review-20261115T145206421655Z-ea461630/meta.json --out <probe-dir>/fixture/docs/supporting/reviews/rc2-n5-recovery/lap-1.md --lap 1 --reviewer codex --reviewer-session 01a1dfb1-b05d-7831-b5b8-8ee856145d50 --summary N5 synthetic lap after interruption",
+   "exit": 1,
+   "stdout": "FAIL this attempt is already recorded",
+   "seconds": 0.1,
+   "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "dispatch_after_record": {
+   "command": "python3 <amc>/common/scripts/amc_check.py --host <amc>/claude codex-review --root <probe-dir>/fixture --subject rc2-n5-recovery --lap 1 --prompt <probe-dir>/fixture/prompts/small.md --dir <probe-dir>/fixture --input src/parity.py",
+   "exit": 1,
+   "stdout": "FAIL lap already recorded",
+   "seconds": 0.2,
+   "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "new_rollouts_total": 1,
+  "no_rollout_after_dispatch": true,
+  "fixture_commit": "aa644785bd6e70861f097c83622df6a5f2c3783d"
+ },
+ "N6": {
+  "changed": {
+   "file": "claude/scripts/amc_codex_rpc.py (copy)",
+   "before_sha256": "d9e0e25273a78aec41aa33ec76e1c2908bcc297896c95a8d29933734863fb644",
+   "after_sha256": "8382ca02875565836d1af40a31b4b307b64f70fe2ad9668448207c14fb195ecb"
+  },
+  "binding_keys_differing": [
+   "modules"
+  ],
+  "modules_equal": {
+   "amc_codex_review.py": [
+    true
+   ],
+   "amc_codex_rpc.py": [
+    false
+   ]
+  },
+  "run": {
+   "command": "python3 <probe-dir>/n6-copy/common/scripts/amc_check.py --host <probe-dir>/n6-copy/claude codex-review --root <probe-dir>/fixture --subject rc2-n6-unqualified --lap 1 --prompt <probe-dir>/fixture/prompts/small.md --dir <probe-dir>/fixture --input src/parity.py",
+   "exit": 1,
+   "stdout": "unqualified: no qualification receipt for this binding",
+   "seconds": 0.2,
+   "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "no_attempt": true,
+  "no_rollout": true,
+  "no_reviewer_dir": true,
+  "fixture_clean": true
+ },
+ "N7": {
+  "run": {
+   "command": "python3 <amc>/common/scripts/amc_check.py --host <amc>/claude usage --root <probe-dir>/fixture --json",
+   "exit": 0,
+   "seconds": 1.7,
+   "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "report_sha256": "c4aebe0ea5c44f68e38c416aed03751c3b8a208ce4b2ab099a270d310ca7a4cd",
+  "expected": {
+   "laps": {
+    "01a1dfad-97de-7240-a134-42f892a1f5ac": [
+     "rc2-synthetic",
+     1
+    ],
+    "01a1dfae-4bc1-7ae1-a061-0689cc8b69a4": [
+     "rc2-synthetic",
+     2
+    ],
+    "01a1dfb0-3494-7c70-b154-40bf3374c804": [
+     "rc2-n4-controlled",
+     1
+    ],
+    "01a1dfb1-b05d-7831-b5b8-8ee856145d50": [
+     "rc2-n5-recovery",
+     1
+    ]
+   },
+   "unattributed": {
+    "01a1dfab-1067-7f70-befb-1a339ff95c6f": "qualification baseline",
+    "01a1dfab-4f58-7741-87f6-4fbb5237679a": "qualification prose",
+    "01a1dfab-89e9-79d0-8c95-745b8feef537": "qualification code",
+    "01a1dfab-cc5a-7f93-99a4-48539674b28a": "qualification hex",
+    "01a1dfac-0445-7400-b8f3-ff8cf2842eb9": "qualification unicode",
+    "01a1dfac-45f6-7713-a789-b071a9057783": "qualification structured",
+    "01a1dfac-7fc9-7400-9338-b112a6b641a2": "qualification defect",
+    "01a1dfae-fe52-7e43-89d4-ba180a197001": "interrupted rc2-n4-controlled lap 1"
+   },
+   "other_attempt_states": []
+  },
+  "laps": [
+   [
+    "01a1dfb0-3494-7c70-b154-40bf3374c804",
+    "rc2-n4-controlled",
+    1
+   ],
+   [
+    "01a1dfb1-b05d-7831-b5b8-8ee856145d50",
+    "rc2-n5-recovery",
+    1
+   ],
+   [
+    "01a1dfad-97de-7240-a134-42f892a1f5ac",
+    "rc2-synthetic",
+    1
+   ],
+   [
+    "01a1dfae-4bc1-7ae1-a061-0689cc8b69a4",
+    "rc2-synthetic",
+    2
+   ]
+  ],
+  "unattributed": [
+   "interrupted rc2-n4-controlled lap 1",
+   "qualification baseline",
+   "qualification code",
+   "qualification defect",
+   "qualification hex",
+   "qualification prose",
+   "qualification structured",
+   "qualification unicode"
+  ],
+  "laps_exact_once": true,
+  "unattributed_exact_once": true,
+  "counts": {
+   "laps": 4,
+   "unattributed": 8
+  },
+  "totals": {
+   "laps": 722986,
+   "unattributed": 406916
+  },
+  "codex_weekly": {
+   "pct": 62.0,
+   "resets_at": "2026-11-21T10:22:29+00:00"
+  }
+ }
+}

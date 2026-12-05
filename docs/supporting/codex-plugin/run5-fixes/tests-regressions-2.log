@@ -1,0 +1,35 @@
+...........................................................................E.........................................
+======================================================================
+ERROR: test_evidence (unittest.loader._FailedTest.test_evidence)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_evidence
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/loader.py", line 394, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/loader.py", line 337, in _get_module_from_name
+    __import__(name)
+  File "~/Projects/amc/codex/tests/test_evidence.py", line 234
+    patch.object(preflight,'invoke',side_effect=OSError('No signing agent')),
+                                                                             ^
+SyntaxError: invalid syntax
+
+
+----------------------------------------------------------------------
+Ran 117 tests in 6.298s
+
+FAILED (errors=1)
+Approve scope?
+Options: approve | stop
+{"verdict": "ready", "session": "synthetic", "model": "claude-opus-5-5", "effort": "xhigh", "reply": "~/Projects/amc/docs/supporting/codex-plugin/run5-fixes/private/test-scratch/tmprhbqp9mi/docs/supporting/temp/amc/scratch-fixture-20261105T182303-2b14b4048fd7/reply.json", "attempt": "~/Projects/amc/docs/supporting/codex-plugin/run5-fixes/private/test-scratch/tmprhbqp9mi/docs/supporting/temp/amc/scratch-fixture-20261105T182303-2b14b4048fd7", "record": null}
+resume: $amc:plan
+FAIL Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+FAIL New Claude laps require --meta from amc_review.py
+open_blocking=0 open_minor=0 verdict=ready written=~/Projects/amc/docs/supporting/codex-plugin/run5-fixes/private/test-scratch/tmpoa3i2yah/lap-1.md
+The prior AMC controller did not finish. Verify its process and workers have stopped; preserve all work. Resume from saved records?
+Options: workers stopped; resume | stop
+The prior AMC controller did not finish. Verify its process and workers have stopped; preserve all work. Resume from saved records?
+Options: workers stopped; resume | stop
+resume: /amc:build
+resume: $amc:build
+resume: /amc:build

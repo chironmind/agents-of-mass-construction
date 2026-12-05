@@ -1,0 +1,92 @@
+{
+ "type": "lap-5 to lap-6 fix map",
+ "reviewed_lap5_commit": "faf6d49f",
+ "lap5": {
+  "candidate-proposal.md": {
+   "sha256": "5edaa745f03ff796b5d71371e7b93e2303753121bdea75fd15e6b2b956c95775",
+   "fate": "corrected: lap-6/candidate-proposal.md"
+  },
+  "estimate.json": {
+   "sha256": "11b9019d4ccae9409db0bfb90cfd61cccc2b6eaab1c549ced13ddb5fd9c1cdaf",
+   "fate": "regenerated in lap 6"
+  },
+  "fix-map.json": {
+   "sha256": "c31f4bae3c72f35549bd3a5414e175ebd351177009de1d4fec05270b60ed300e",
+   "fate": "regenerated in lap 6"
+  },
+  "forecast.json": {
+   "sha256": "a0ad512664d05980108c6ce9db33c55ef5505eab4956cf601053c19a542eec6b",
+   "fate": "regenerated in lap 6"
+  },
+  "instructions-docs.draft.txt": {
+   "sha256": "882af23f34cfd20bade5c1f9c065aadc9736dc52499be8ac8071e10d6284b412",
+   "fate": "copied unchanged: lap-6/instructions-docs.draft.txt"
+  },
+  "instructions-host.draft.txt": {
+   "sha256": "512fcd0a294a7e84de7ea886a82157b0e05f54b227e026136f03f6bfb90d93c9",
+   "fate": "copied unchanged: lap-6/instructions-host.draft.txt"
+  },
+  "instructions-transport.draft.txt": {
+   "sha256": "93d51422a00116a18758026c0f637d8105e1e458dae993b36165bcbab705b7dd",
+   "fate": "copied unchanged: lap-6/instructions-transport.draft.txt"
+  },
+  "manifest.json": {
+   "sha256": "7cab40e7794b99f45c3cf09d28ee888fda22b87972f0ce39b1837d3d4eb5aba8",
+   "fate": "regenerated in lap 6"
+  },
+  "measure_lap5.py": {
+   "sha256": "9c1312d9315e3c8b26853958f4bfe7c36130f0ba9668a680ba316da3918e7119",
+   "fate": "corrected: lap-6/measure_lap6.py"
+  },
+  "rc2_code_dispatch.py": {
+   "sha256": "f7fbd12bf1edae2dd46c89c6feaef375aca5342aebe4530fc995e82f28340d7b",
+   "fate": "corrected: lap-6/rc2_code_dispatch.py (canonical files only; producer qualification validators; complete payloads; mechanism)"
+  },
+  "rc2_code_split.py": {
+   "sha256": "319fffc156b8ca314dbd751da1c95db513cf8808efdaf9a437cb5b74c2c33844",
+   "fate": "corrected: lap-6/rc2_code_split.py (adopted mechanism role; admission binds the mechanism)"
+  },
+  "responses.md": {
+   "sha256": "1931a10ac711a0ef6d663590c37ae8ba12f2670af46d3aba2f2a35d1a87d7cf8",
+   "fate": "superseded: lap-6/responses.md"
+  },
+  "selection.json": {
+   "sha256": "9a4d7d52e83019597ca1ee9cafff3e6e1d8c1169991b6fee498cac8f4f71d3a6",
+   "fate": "corrected: lap-6/selection.json (lap-6 paths; mechanism binding stated)"
+  },
+  "test_lap5.py": {
+   "sha256": "b48486011b0857e4a0fd9289635789abf5c7748cca9f084b3479e73e35da7216",
+   "fate": "superseded: lap-6/test_lap6.py (controller integration, entry gate)"
+  }
+ },
+ "lap6": {
+  "candidate-proposal.md": "d647b586fb2e0e6813f8e85d67c92625be9050436c744ee97c6cb3169510e62c",
+  "instructions-docs.draft.txt": "882af23f34cfd20bade5c1f9c065aadc9736dc52499be8ac8071e10d6284b412",
+  "instructions-host.draft.txt": "512fcd0a294a7e84de7ea886a82157b0e05f54b227e026136f03f6bfb90d93c9",
+  "instructions-transport.draft.txt": "93d51422a00116a18758026c0f637d8105e1e458dae993b36165bcbab705b7dd",
+  "measure_lap6.py": "ebdfd864794a583858fcce51aef11d1db885fa1f586ec7ffbb943b45184d2198",
+  "mechanism.json": "78360a68ec23eae1fdcb0a3905af363d69dba207471c6d7bef47e71e0f5192d8",
+  "rc2_code_dispatch.py": "8c66d154befa46abadfd98369f2febde2d09caaa8f4a9b778d22e76a66339bcc",
+  "rc2_code_review.py": "1508944c33c359867002183175ac1e80ed528194cf5ba1f6e3d765826c8768e0",
+  "rc2_code_split.py": "516c632f835e9fe5739a2810cf1f318fa2a205bf94847991a91d5440cb7b7ccb",
+  "responses.md": "b83d2903651216a8e5db39364291e074b8c4987a8516ae08331b5da6b60010ad",
+  "selection.json": "b6dac05a1c3adfbaf9818efa90e1a771d831085eaa23b85d384c70265b890b91",
+  "test_lap6.py": "99e13e56181568c340a64b08806592a2513b5b556a2d6e7064f5a28292bb9e8c"
+ },
+ "new": {
+  "rc2_code_review.py": "work controller",
+  "mechanism.json": "adopted mechanism binding"
+ },
+ "findings": {
+  "L5-1": "dispatch.record/recorded: canonical files only, entry digests",
+  "L5-2": "dispatch.qualification",
+  "L5-3": "dispatch.payloads",
+  "L5-4": "mechanism.json, dispatch.mechanism",
+  "L5-5": "rc2_code_review.py",
+  "L5-6": "proposal A2, EntryGate test",
+  "L2-1": "L5-1, L5-4",
+  "L2-3": "L5-6",
+  "L3-2": "L5-1, L5-3",
+  "L4-2": "L5-2, L5-3"
+ }
+}

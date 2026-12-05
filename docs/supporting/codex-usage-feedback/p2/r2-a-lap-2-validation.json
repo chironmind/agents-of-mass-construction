@@ -1,0 +1,49 @@
+{
+  "result": "PASS",
+  "review_subject": "R2-A",
+  "fixes_after_reviewed_revision": "37513199",
+  "checks": [
+    {
+      "command": "python3 -m unittest discover -s common/tests",
+      "tests": 99,
+      "exit_code": 0,
+      "log": "docs/supporting/codex-usage-feedback/dump/p2-a/common-lap2-final.log",
+      "sha256": "a9e84b19c45478546b3c20a52f97e490d48c25c1b201436da44fcc6ec38a1d7d"
+    },
+    {
+      "command": "python3 -m unittest discover -s claude/tests",
+      "tests": 69,
+      "exit_code": 0,
+      "log": "docs/supporting/codex-usage-feedback/dump/p2-a/claude-lap2-final.log",
+      "sha256": "dff886fa5fd3d919fa88309a96d8b935d8e858682c8f6f36828c3d85ddcf8326"
+    },
+    {
+      "command": "python3 -m unittest discover -s codex/tests",
+      "tests": 197,
+      "exit_code": 0,
+      "log": "docs/supporting/codex-usage-feedback/dump/p2-a/codex-lap2-final.log",
+      "sha256": "9e54b0650a7962edf0689ba1ab9eccc624057e2decfa2e3cc403e8072f03da93"
+    }
+  ],
+  "files": {
+    "common/scripts/amc_check.py": "bce99937570a371bdb4efdb82ad6d9239a1bc0db3017b31b3ed99627e206ab1f",
+    "common/reference/stage-common.md": "3f129b05ec726b987f7971ecc4ba159c747fcc49e4b548340f5c3b8df80d2c4a",
+    "common/tests/test_amc_check.py": "3f423d4068f0030b50c1ff326df1415d16d60590c7ca45d476b75a9520e72575",
+    "common/tests/test_common_layer.py": "be4d2d15498eb27e871eee0f51513a6006a27c285a765237d9dbba79ca4e4f92"
+  },
+  "findings_addressed": [
+    "L1-1",
+    "L1-2",
+    "L1-3",
+    "L1-4",
+    "L1-5",
+    "L1-6",
+    "L1-7",
+    "L1-8",
+    "L1-9"
+  ],
+  "independent_follow_up": "due; no finding claimed reviewer-resolved",
+  "additional_author_fix": "Outcome/decision appendices preserve the checked-fix review hash; changed reviewer content invalidates it.",
+  "scope": "Three allowed common files changed; both host source trees unchanged. No R2-B or R2-I implementation.",
+  "additional_stage_check": "Incomplete canonical document partitions, including closeout, remain stage gates even when phase completion metadata exists."
+}

@@ -1,0 +1,44 @@
+{
+ "type": "log",
+ "summary": "RC2 plan step 3: the approved Claude addendum patch applied byte for byte to claude/CHARTER.md; nothing else changed.",
+ "plan": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/lap-7/candidate.md",
+ "plan_step": "11 step 3",
+ "source_revision": "61e29f7db3046d81be44724b0743be782fc0143b",
+ "patch": {
+  "path": "docs/supporting/codex-usage-feedback/reviewer-continuity/claude-protected-wording.diff",
+  "sha256": "75441e90e5a0d4e4a6edcfc6e709bdd4b44fb740c9c3fd20bd15f98c990560bc",
+  "expected_sha256": "75441e90e5a0d4e4a6edcfc6e709bdd4b44fb740c9c3fd20bd15f98c990560bc",
+  "bytes": 1217,
+  "text": "--- a/claude/CHARTER.md\n+++ b/claude/CHARTER.md\n@@ -7,7 +7,14 @@\n \n - **RULE-1 The orchestrator** is one Claude Code session. Its subagents are the plugin's\n   agents, `amc:amc-*`.\n-- **RULE-3 The reviewer** is Codex, run read-only on each document, brief set or change.\n+- **RULE-3, RULE-12 The reviewer** prefers Codex under the common provider/fallback policy.\n+  Each document, brief set or change starts in a fresh independent read-only session with\n+  complete scoped evidence. Qualified correction turns may resume that exact session\n+  with verified history and complete deltas. Continued laps additionally bind native\n+  turns/results and evidence history and check packet plus retained-context limits.\n+  Replacement sessions and provider switches receive complete scoped evidence and\n+  preserve subject, findings and remaining laps. Unavailable continuation retains the\n+  qualified fresh-review route; existing standalone metadata remains valid.\n - **RULE-13, RULE-27 One question at each stop.** Context can't be cleared\n   programmatically, so at the end of each stage the session commits everything and has the\n   user clear it: by approving the next step with plan mode's clear-context option, which\n"
+ },
+ "target": "claude/CHARTER.md",
+ "before": {
+  "sha256": "bf6e3c728b76d68e17c47c203fe1c6d5557db352e4ff1eb31e44b03fd8f222d1",
+  "bytes": 2657,
+  "source": "HEAD"
+ },
+ "after": {
+  "sha256": "e2d168e3d75112e355c837da9e2112f942b55086fd4df91bf03279167e4989b1",
+  "bytes": 3248
+ },
+ "commands": [
+  {
+   "command": "git apply --check -v docs/supporting/codex-usage-feedback/reviewer-continuity/claude-protected-wording.diff",
+   "exit_code": 0,
+   "output": "Checking patch claude/CHARTER.md..."
+  },
+  {
+   "command": "git apply -v docs/supporting/codex-usage-feedback/reviewer-continuity/claude-protected-wording.diff",
+   "exit_code": 0,
+   "output": "Checking patch claude/CHARTER.md...\nApplied patch claude/CHARTER.md cleanly."
+  }
+ ],
+ "changed_files": [
+  "claude/CHARTER.md"
+ ],
+ "diffstat": "claude/CHARTER.md | 9 ++++++++- (8 insertions, 1 deletion)",
+ "names_other_codex_reviewer_model": false,
+ "model_check_note": "Plan 3.8 step-3 check: after application the addendum names no Codex reviewer model (its only model text is RULE-31's Claude roles).",
+ "success": true,
+ "not_applied": "the later lifecycle/Sites proposal (other stages, separate authority)"
+}

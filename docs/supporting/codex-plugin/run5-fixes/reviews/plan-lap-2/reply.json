@@ -1,0 +1,78 @@
+{
+  "verdict": "not ready",
+  "resolved": [
+    {
+      "finding": 1,
+      "status": "NOT RESOLVED",
+      "evidence": "plan.md:63-65 relies on GIT_CEILING_DIRECTORIES while the reviewer cwd stays inside the amc worktree. This lap ran from run5-fixes/private/reviews/plan-lap-2/cwd with the ceiling reportedly set and Git discovery tested to fail, yet its context still received 'Is a git repository: true', branch v1.5-build, git status entries and recent commit subjects including 75155fa8."
+    },
+    {
+      "finding": 2,
+      "status": "RESOLVED",
+      "evidence": "plan.md:48-51 resolves storage through Git's common directory, records the reviewed cwd/branch separately and lets only the orchestrator commit records, and plan.md:179 tests that evidence survives worktree removal."
+    },
+    {
+      "finding": 3,
+      "status": "RESOLVED",
+      "evidence": "plan.md:59-62 specifies a tracked docs/supporting/temp/.gitignore and README created at setup and rules out .git/info/exclude, and plan.md:180 tests clone/restore with git check-ignore and a clean status."
+    },
+    {
+      "finding": 4,
+      "status": "RESOLVED",
+      "evidence": "plan.md:11-13 and 70-75 add the project-t relocation to scope and give the exact source and destination paths, an ignore rule in place before the move, all 28 files matching before and after, no deletion, and the run5-evidence-relocation.json record."
+    },
+    {
+      "finding": 5,
+      "status": "RESOLVED",
+      "evidence": "native-identity-evidence.md:15-35 supplies the real run-5 spawn return shape and the child's parent_thread_id/agent_path, plan.md:107-113 names CODEX_THREAD_ID checked against session metadata with an explicit unresolved fallback, and plan.md:182 tests an absent parent as unresolved."
+    },
+    {
+      "finding": 6,
+      "status": "RESOLVED",
+      "evidence": "The acceptance matrix at plan.md:172-186 covers launch failure (177), killing the helper after its started record (176), clone/restore (180), traversal/symlink/permissions (181), a denied archive (184), and the section 4 static check with the token comparison deferred to the next demo (185)."
+    },
+    {
+      "finding": 7,
+      "status": "RESOLVED",
+      "evidence": "plan.md:9-10 records baseline 75155fa89e32d3b00c30ca13c4681304c6693b99, and plan.md:165-166 requires an allowlisted diff inventory that includes uncommitted and untracked work."
+    },
+    {
+      "finding": 8,
+      "status": "RESOLVED",
+      "evidence": "plan.md:155-158 puts the version bump before final review and compares every installed file's SHA-256 against the final reviewed file manifest."
+    },
+    {
+      "finding": 9,
+      "status": "RESOLVED",
+      "evidence": "plan.md:167-168 records the host, cwd, profile and escalation/network route of each live probe and keeps preflight in the fresh demo session as a live-demo gate."
+    },
+    {
+      "finding": 10,
+      "status": "RESOLVED",
+      "evidence": "plan.md:164 requires each change record to name its run-5 report section and charter RULE id."
+    }
+  ],
+  "findings": [
+    {
+      "severity": "BLOCKING",
+      "file": "docs/supporting/codex-plugin/run5-fixes/plan.md",
+      "line": 63,
+      "problem": "The Git ceiling does not stop the Claude Code host from attaching repository state. This lap passed the `git rev-parse` check that acceptance row 178 requires but still received the branch, status and recent commits, so the claim at lines 64-65 is false for the reviewer actually used and row 178 cannot detect the leak.",
+      "fix": "Run each reviewer attempt from an empty, durable directory outside the project tree with no `.git` at or above it (never automatically deleted), keep its inputs, streams and manifests under temp/amc, and replace row 178 with an ancestor `.git` check plus confirmation from the live synthetic reviewer probe that its session context reports no repository."
+    },
+    {
+      "severity": "MINOR",
+      "file": "docs/supporting/codex-plugin/run5-fixes/plan.md",
+      "line": 127,
+      "problem": "Usage attribution now depends on the guided demo host exposing CODEX_THREAD_ID, but the evidence shows only the observer process exposing it (native-identity-evidence.md:39-41). The section 5 preflight does not check this, and no acceptance row covers the section 5 execution preflight, so a demo could again run without attribution and only find out at the end.",
+      "fix": "Add CODEX_THREAD_ID/CODEX_SESSION_ID exposure, checked against that session's metadata, to the preflight's recorded verifications, and add an acceptance row showing that a missing signing agent, telemetry or thread ID is reported as unverified without changing any settings."
+    },
+    {
+      "severity": "MINOR",
+      "file": "docs/supporting/codex-plugin/run5-fixes/plan.md",
+      "line": 97,
+      "problem": "A registration has only an observation/start bound. If the same parent spawns the same alias again later (a retry, or the worker reuse that section 4 encourages), the earlier registration matches both children, and under row 182 both become unresolved.",
+      "fix": "Bound each alias registration's match window from its start to the next registration of the same alias under the same parent, and add that sequential-reuse case to the native-identities test."
+    }
+  ]
+}

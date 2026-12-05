@@ -1,0 +1,30 @@
+{
+  "subject": "r7/codex",
+  "limit": 5,
+  "completed": [
+    {
+      "lap": 1,
+      "provider": "claude",
+      "session_id": "0d78a141-5b8c-4043-9141-7f3a76e6923c",
+      "verdict": "ready with edits",
+      "evidence": {
+        "reply": {
+          "path": "reviews/r7/codex-lap-1/reply.json",
+          "sha256": "ec6875ef8a821098b1fd7470c96f765ef8968b130c6e75489652e6aa8bc5ef98"
+        },
+        "metadata": {
+          "path": "reviews/r7/codex-lap-1/metadata.json",
+          "sha256": "501a8e40388c77c831f05d1d540822eb86d5d28186169f79d6ead40756edf70a"
+        },
+        "prompt": {
+          "path": "reviews/r7/codex-lap-1/prompt.md",
+          "sha256": "fd2f8e0a6954be0abfbb9e065027155c4fe62c38e4e09ee975c3a72f86ede8d8"
+        },
+        "record": {
+          "path": "reviews/r7/codex-lap-1/review.md",
+          "sha256": "770eec7e91bbe3e4c069e47c18d4e1470af2483cfa81927045f2b91f63b3681b"
+        }
+      }
+    }
+  ]
+}

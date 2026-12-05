@@ -1,0 +1,277 @@
+Complete zero-context fix diff: 411b0fa7..184cdef0. Complete changed files are also supplied as finding-specific context.
+
+diff --git a/docs/supporting/codex-usage-feedback/p0/capability-inventory.json b/docs/supporting/codex-usage-feedback/p0/capability-inventory.json
+index ef9d9843..b5879e44 100644
+--- a/docs/supporting/codex-usage-feedback/p0/capability-inventory.json
++++ b/docs/supporting/codex-usage-feedback/p0/capability-inventory.json
+@@ -33 +33 @@
+-    "answer_correlation": "Ordinary text messages may have no question/option ID. A later structured reply provided a questionItemId referencing the tool call and item index. Bind an actual supplied reference to the saved pending question; retain one outstanding question for plain-text delivery. Do not infer correlation from answer contents or truncated question echoes.",
++    "answer_correlation": "Always keep exactly one outstanding owning-chat question, regardless of expected reply shape. P1 must save any available tool-call/item reference when asking and match any supplied reply reference to that saved ask. An unmatched or unbound supplied reference is no decision; preserve the response and use a supported single-question fallback. This manual P0 ask did not persist an ask-side tool-call reference, so the later host-asserted reference is consistent with the single outstanding question, not independently verified correlation.",
+@@ -54 +54,2 @@
+-      "selection_provenance": "label-match, not authenticated option ID or physical UI click proof"
++      "selection_provenance": "label-match, not authenticated option ID or physical UI click proof",
++      "correlation_limit": "No ask-side tool-call reference was retained. The reply is host-asserted and consistent with the single outstanding P1 question; not proof of independent ask/reply reference matching."
+diff --git a/docs/supporting/codex-usage-feedback/p0/fixtures-and-packets.json b/docs/supporting/codex-usage-feedback/p0/fixtures-and-packets.json
+index 332f8075..2f0e592f 100644
+--- a/docs/supporting/codex-usage-feedback/p0/fixtures-and-packets.json
++++ b/docs/supporting/codex-usage-feedback/p0/fixtures-and-packets.json
+@@ -290,0 +291,13 @@
++  },
++  "editorial_annotations": {
++    "method": "Codex hand annotation after the two captures; these sections are not output claimed from either capture script",
++    "real_packet_comparison": {
++      "source": "p0/compatibility-failure.json comparison_packets: successful AMC plan and three named project-p attempts",
++      "source_sha256": "869fce7e1af718a11e4378722aa8a03ce592a21ecc5f6c9d0463e0400e01ebf7",
++      "transformation": "Copy complete visible bytes; retain separately labelled bundle bytes; compare each visible size with 672000"
++    },
++    "capture_script_binding": {
++      "source": "Git 999d3835:p0/capture_fixtures.py and original inventory.script_sha256",
++      "command": "git show 999d3835:docs/supporting/codex-usage-feedback/p0/capture_fixtures.py; compare SHA-256 to recorded script_sha256",
++      "result": "equal; both afc65ed4df23ee0310631345126e2a8c2c94585c22488ae243538f594aa819b9"
++    }
+diff --git a/docs/supporting/codex-usage-feedback/p0/measure_p1_packet.py b/docs/supporting/codex-usage-feedback/p0/measure_p1_packet.py
+index 683d9e10..60fda317 100644
+--- a/docs/supporting/codex-usage-feedback/p0/measure_p1_packet.py
++++ b/docs/supporting/codex-usage-feedback/p0/measure_p1_packet.py
+@@ -2,0 +3 @@
++import ast
+@@ -51 +52,12 @@ measured = {group: sum(r['numbered_bytes_with_separator'] for r in rows if r['gr
+-wrapper = (HERE / 'r1-review-instructions.txt').read_bytes() + (ROOT / 'common/schemas/review.schema.json').read_bytes()
++review_ast = ast.parse((ROOT / 'codex/scripts/amc_review.py').read_text())
++review_fn = next(n for n in review_ast.body if isinstance(n, ast.FunctionDef) and n.name == 'review')
++full_expr = next(n.value for n in review_fn.body if isinstance(n, ast.Assign)
++                 and any(isinstance(t, ast.Name) and t.id == 'full' for t in n.targets))
++def fixed_text(node):
++    if isinstance(node, ast.Constant) and isinstance(node.value, str): return node.value
++    if isinstance(node, ast.Name) and node.id in ('prompt', 'bundle'): return ''
++    if isinstance(node, ast.BinOp) and isinstance(node.op, ast.Add):
++        return fixed_text(node.left) + fixed_text(node.right)
++    raise ValueError('Review wrapper changed; re-inspect instead of guessing')
++preamble = fixed_text(full_expr).encode()
++wrapper = preamble + (HERE / 'r1-review-instructions.txt').read_bytes() + (ROOT / 'common/schemas/review.schema.json').read_bytes()
+@@ -53 +65 @@ allowances = {'existing_file_growth_numbered': 11000, 'new_helper_numbered': 180
+-              'new_tests_numbered': 27000, 'complete_scoped_diff': 50000,
++              'new_tests_numbered': 27000, 'modified_existing_diff_and_new_file_manifest': 25000,
+@@ -55 +67 @@ allowances = {'existing_file_growth_numbered': 11000, 'new_helper_numbered': 180
+-              'lap2_findings_dispositions_and_fix_diff': 10000}
++              'lap2_findings_dispositions_and_fix_diff': 30000}
+@@ -59,0 +72 @@ result = {'source_revision': revision, 'assembler': 'codex/scripts/amc_review.py
++          'generator_binding': 'exact execution hash recorded by running script; uncommitted at execution, committed-byte comparison recorded separately before review',
+@@ -60,0 +74,4 @@ result = {'source_revision': revision, 'assembler': 'codex/scripts/amc_review.py
++          'fixed_preamble_and_markers_bytes': len(preamble),
++          'composition': 'New helper/tests supplied once in full as additions with path/mode metadata; complete diff covers modified existing files. No changed code omitted. Lap 2 adds prior findings/dispositions/fix diff to the complete fixed subject.',
++          'diff_allowance_basis': '10000 raw net existing-file growth + 2*5000 replaced existing bytes + 5000 line prefixes/context/hunk/file and new-file-manifest overhead = 25000. Estimates are not per-file caps; actual full evidence is always measured.',
++          'lap2_allowance_basis': 'Comparable R0 lap-2 reply 12881 + dispositions 6757 + 10000 fix-diff allowance = 29638; rounded up to 30000. Counts include serialized text; remeasure actual R1 records.',
+diff --git a/docs/supporting/codex-usage-feedback/p0/p1-authority-context.md b/docs/supporting/codex-usage-feedback/p0/p1-authority-context.md
+index f65ce8d2..567ca4b6 100644
+--- a/docs/supporting/codex-usage-feedback/p0/p1-authority-context.md
++++ b/docs/supporting/codex-usage-feedback/p0/p1-authority-context.md
+@@ -6 +6 @@ summary: Exact P1 authority extracts for pre-coding packet measurement.
+-Original docs/supporting/codex-usage-feedback/plan.md, revision 2dba475839f973ef04f1fbe0ef34ee0d0e87334c, lines 79-96:
++Original docs/supporting/codex-usage-feedback/plan.md, revision 411b0fa7a405e34cef2ed73956b5718d6723e298, lines 79-96:
+@@ -26 +26 @@ Original docs/supporting/codex-usage-feedback/plan.md, revision 2dba475839f973ef
+-Original docs/supporting/codex-usage-feedback/contracts.md, revision 2dba475839f973ef04f1fbe0ef34ee0d0e87334c, lines 173-211:
++Original docs/supporting/codex-usage-feedback/contracts.md, revision 411b0fa7a405e34cef2ed73956b5718d6723e298, lines 173-211:
+@@ -67 +67 @@ Original docs/supporting/codex-usage-feedback/contracts.md, revision 2dba475839f
+-Original docs/supporting/codex-usage-feedback/review-subjects.md, revision 2dba475839f973ef04f1fbe0ef34ee0d0e87334c, lines 8-21:
++Original docs/supporting/codex-usage-feedback/review-subjects.md, revision 411b0fa7a405e34cef2ed73956b5718d6723e298, lines 8-21:
+diff --git a/docs/supporting/codex-usage-feedback/p0/p1-entry-decision.md b/docs/supporting/codex-usage-feedback/p0/p1-entry-decision.md
+index dedafc9d..1fbc2f8b 100644
+--- a/docs/supporting/codex-usage-feedback/p0/p1-entry-decision.md
++++ b/docs/supporting/codex-usage-feedback/p0/p1-entry-decision.md
+@@ -48,3 +48,5 @@ plain-text P0 usage answer; neither shape is inferred to exist on every surface.
+-Correlation here uses the actual question-item reference to the single outstanding
+-question, not the truncated question text or answer contents. Preserve the raw answer;
+-selection provenance is an exact label match, not authenticated native-option selection.
++Evidence clarification after R0 lap 3: no ask-side tool-call reference was retained in
++this manual investigation. The host-asserted reference is consistent with the single
++outstanding question; independent reference matching is not proved. The exact owner
++answer above remains the approval. Selection provenance is an exact label match, not
++authenticated native-option selection; the verbatim question/answer/wrapper are unchanged.
+diff --git a/docs/supporting/codex-usage-feedback/p0/p1-entry-proposal.md b/docs/supporting/codex-usage-feedback/p0/p1-entry-proposal.md
+index 4d13ae6d..8ba5c59f 100644
+--- a/docs/supporting/codex-usage-feedback/p0/p1-entry-proposal.md
++++ b/docs/supporting/codex-usage-feedback/p0/p1-entry-proposal.md
+@@ -31 +31 @@ files and six authority/dependency/schema inputs. The seven files total 2,775 li
+-179,472 raw bytes and **192,832 numbered bytes**. Context is **32,530 numbered bytes**;
++179,472 raw bytes and **192,832 numbered bytes**. Context is **32,711 numbered bytes**;
+@@ -37 +37 @@ exact authority extracts identify original paths, revision and line ranges.
+-| Authority, two complete dependency files, native schemas and actual P1 decision, measured | 32,530 |
++| Authority, two complete dependency files, native schemas and actual P1 decision, measured | 32,711 |
+@@ -41 +41 @@ exact authority extracts identify original paths, revision and line ranges.
+-| Complete scoped implementation diff | 50,000 |
++| Complete modified-existing-file diff plus new-file path/mode manifest | 25,000 |
+@@ -43,5 +43,5 @@ exact authority extracts identify original paths, revision and line ranges.
+-| Actual proposed R1 instructions + full schema + separator allowance | 2,414 |
+-| **Lap 1 estimated complete visible packet** | **338,776** |
+-| Lap 2 prior findings, dispositions and fix diff, in addition to the fixed complete change above | 10,000 |
+-| **Lap 2 estimated complete visible packet** | **348,776** |
+-| **Lap 2 headroom under the accepted ceiling** | **1,224** |
++| Actual review preamble/markers + R1 instructions + full schema + separators | 2,740 |
++| **Lap 1 estimated complete visible packet** | **314,283** |
++| Lap 2 prior findings, dispositions and fix diff, in addition to the fixed complete change above | 30,000 |
++| **Lap 2 estimated complete visible packet** | **344,283** |
++| **Lap 2 headroom under the accepted ceiling** | **5,717** |
+@@ -49,4 +49,15 @@ exact authority extracts identify original paths, revision and line ranges.
+-The initial numbered estimate with a generic 4,000-byte wrapper allowance was 350,362
+-and failed the limit. Measuring the actual proposed instructions/schema (2,286 bytes)
+-plus 128 separator bytes yields the table above; no source or required evidence was
+-removed to fit. That failed intermediate estimate remains in ignored scratch.
++Composition is fixed before coding: each new file is supplied **once in full**, marked
++as an addition with path/mode metadata. The patch contains the complete changes to
++modified existing files; it does not repeat the new-file bodies. No changed code is
++omitted. The 25,000-byte patch/manifest estimate allows 10,000 raw net existing-file
++growth, twice 5,000 replaced old bytes, and 5,000 for line prefixes, context, hunk/file
++headers and new-file metadata. These are estimates, not per-file limits.
++
++Lap-2 overhead is derived from the comparable R0 lap-2 reply (12,881 bytes), disposition
++record (6,757) and a 10,000-byte fix-diff allowance: 29,638, rounded to 30,000. The fixed
++326-byte review preamble/evidence markers are extracted from the actual review function;
++instructions/schema plus those markers total 2,612, plus 128 separator bytes = 2,740.
++Current measurement includes the clarified P1 decision record. The earlier 348,776-byte
++estimate duplicated new bodies in its patch allowance and undercounted lap-2 overhead;
++this table supersedes that composition. Its execution/commit provenance is recorded in
++`repair-validation.md`; earlier measurements remain in Git/ignored scratch.
+@@ -62 +73 @@ plus 128k output + 100k host + 100k safety totals 678,000 against the observed 1
+-Headroom is small. Re-estimate while coding; every real packet must include all evidence
++Headroom is 5,717 bytes. Re-estimate while coding; every real packet must include all evidence
+diff --git a/docs/supporting/codex-usage-feedback/p0/p1-entry-question.md b/docs/supporting/codex-usage-feedback/p0/p1-entry-question.md
+index 49cbed6e..06ebb0f3 100644
+--- a/docs/supporting/codex-usage-feedback/p0/p1-entry-question.md
++++ b/docs/supporting/codex-usage-feedback/p0/p1-entry-question.md
+@@ -3 +3 @@ type: log
+-summary: Concrete P1-only review-sizing decision prepared for maintainer; approval pending.
++summary: P1 review-sizing question answered; p1-entry-decision.md supersedes the pending checkpoint.
+diff --git a/docs/supporting/codex-usage-feedback/p0/p1-packet-estimate.json b/docs/supporting/codex-usage-feedback/p0/p1-packet-estimate.json
+index 795aa823..2c2432f3 100644
+--- a/docs/supporting/codex-usage-feedback/p0/p1-packet-estimate.json
++++ b/docs/supporting/codex-usage-feedback/p0/p1-packet-estimate.json
+@@ -2 +2 @@
+-  "source_revision": "2dba475839f973ef04f1fbe0ef34ee0d0e87334c",
++  "source_revision": "411b0fa7a405e34cef2ed73956b5718d6723e298",
+@@ -5 +5 @@
+-  "generator_sha256": "fb4a29cc90316a4126c2cd220f6e2bf01a131c1b5063557636dc5d1939d4db88",
++  "generator_sha256": "74c904221d4b150e4b1ffa335ebc8d60f2bf8d8a9802ed5e0ce194e3c36b104a",
+@@ -85 +85 @@
+-      "sha256": "49e61c4abf1e9213d934a1747fd379d31cd78a0b516b831550706f3e587e9960"
++      "sha256": "09e371728846a24b9905924742cad65cbd472c93e7e067845c3e748f7dcc91a5"
+@@ -106,4 +106,4 @@
+-      "raw_bytes": 3247,
+-      "lines": 51,
+-      "numbered_bytes_with_separator": 3517,
+-      "sha256": "028bb1046c62d015c2c6160376c77a54f155e228571cc8e146246219b52c7831"
++      "raw_bytes": 3420,
++      "lines": 53,
++      "numbered_bytes_with_separator": 3698,
++      "sha256": "c9d6614b819247b89efd71c42f1bdf39f98d933a7f29447ad4c05fa7f96fc25a"
+@@ -112,2 +112,7 @@
+-  "wrapper_bytes": 2286,
+-  "wrapper_sha256": "6f0bcfe4e9fa484af1c7ed1197dcba56292d4e2e35c303470a0dc95ee446b0b4",
++  "generator_binding": "exact execution hash recorded by running script; uncommitted at execution, committed-byte comparison recorded separately before review",
++  "wrapper_bytes": 2612,
++  "wrapper_sha256": "065beea430e7dd5cd228a95fac718466ccbab6c85fb1ab0d14e953386dd65265",
++  "fixed_preamble_and_markers_bytes": 326,
++  "composition": "New helper/tests supplied once in full as additions with path/mode metadata; complete diff covers modified existing files. No changed code omitted. Lap 2 adds prior findings/dispositions/fix diff to the complete fixed subject.",
++  "diff_allowance_basis": "10000 raw net existing-file growth + 2*5000 replaced existing bytes + 5000 line prefixes/context/hunk/file and new-file-manifest overhead = 25000. Estimates are not per-file caps; actual full evidence is always measured.",
++  "lap2_allowance_basis": "Comparable R0 lap-2 reply 12881 + dispositions 6757 + 10000 fix-diff allowance = 29638; rounded up to 30000. Counts include serialized text; remeasure actual R1 records.",
+@@ -116 +121 @@
+-    "context": 32530
++    "context": 32711
+@@ -122 +127 @@
+-    "complete_scoped_diff": 50000,
++    "modified_existing_diff_and_new_file_manifest": 25000,
+@@ -124,2 +129,2 @@
+-    "instructions_schema_and_separators": 2414,
+-    "lap2_findings_dispositions_and_fix_diff": 10000
++    "instructions_schema_and_separators": 2740,
++    "lap2_findings_dispositions_and_fix_diff": 30000
+@@ -127,2 +132,2 @@
+-  "lap1_estimated_visible_bytes": 338776,
+-  "lap2_estimated_visible_bytes": 348776,
++  "lap1_estimated_visible_bytes": 314283,
++  "lap2_estimated_visible_bytes": 344283,
+@@ -130 +135 @@
+-  "lap2_headroom": 1224,
++  "lap2_headroom": 5717,
+diff --git a/docs/supporting/codex-usage-feedback/p0/repair-validation.md b/docs/supporting/codex-usage-feedback/p0/repair-validation.md
+index ed0ec81b..fc04c4f6 100644
+--- a/docs/supporting/codex-usage-feedback/p0/repair-validation.md
++++ b/docs/supporting/codex-usage-feedback/p0/repair-validation.md
+@@ -30 +30 @@ Committed `capture_fixtures.py` at `999d3835`: `afc65ed4df23ee0310631345126e2a8c
+-Original `enrich_provenance.py` at `999d3835`: `2f2d5bab779a4a11e4ebb906dcbf6ee5749bc1834ac00dbac194710101b67264`; that first annotation run had no execution-time generator hash and is not claimed otherwise. The revised generator was rerun and now records its exact running bytes: `c1825bf7bc3736e80ef7eabfbdc5d9de1d16c7e55c7dafa02535e3b2c2c141d4`. Verify this against the committed file in the repair commit before review.
++Original `enrich_provenance.py` at `999d3835`: `2f2d5bab779a4a11e4ebb906dcbf6ee5749bc1834ac00dbac194710101b67264`; that first annotation run had no execution-time generator hash and is not claimed otherwise. The revised generator was rerun and now records its exact running bytes: `c1825bf7bc3736e80ef7eabfbdc5d9de1d16c7e55c7dafa02535e3b2c2c141d4`. Verified after commit: `33559a4d:docs/supporting/codex-usage-feedback/p0/enrich_provenance.py` hashes to that same `c1825bf7bc3736e80ef7eabfbdc5d9de1d16c7e55c7dafa02535e3b2c2c141d4`; PASS, equal to the execution hash in all annotations.
+@@ -34,0 +35,9 @@ Measured source/context totals: 192,832 / 32,530 numbered bytes. Actual proposed
++
++`33559a4d:docs/supporting/codex-usage-feedback/p0/measure_p1_packet.py` hashes to `fb4a29cc90316a4126c2cd220f6e2bf01a131c1b5063557636dc5d1939d4db88`; PASS, equals that revision's recorded execution hash. It was uncommitted when run; the actual running script recorded its bytes. The revised estimate now labels that binding explicitly.
++
++## R0 lap 3 repair validation
++
++- `9dcc8b06:docs/supporting/codex-usage-feedback/p0/enrich_provenance.py` SHA-256 `c1825bf7bc3736e80ef7eabfbdc5d9de1d16c7e55c7dafa02535e3b2c2c141d4`: PASS, equals recorded execution hash in `claude-probes-attempt-2.json`.
++- `9dcc8b06:docs/supporting/codex-usage-feedback/p0/measure_p1_packet.py` SHA-256 `74c904221d4b150e4b1ffa335ebc8d60f2bf8d8a9802ed5e0ce194e3c36b104a`: PASS, equals recorded execution hash in `p1-packet-estimate.json`.
++
++Actual comparisons above ran after commit and before lap 4 dispatch. JSON/Python parsing, all estimator input hashes and the exact 326-byte wrapper extraction passed. Revised complete estimates are 314,283 (lap 1) / 344,283 (lap 2), headroom 5,717. The owner question, answer and response wrapper match `2dba4758` byte for byte; only explanatory provenance prose was clarified. Runtime diff against approved `91661b9b` is empty.
+diff --git a/docs/supporting/codex-usage-feedback/p0/report.md b/docs/supporting/codex-usage-feedback/p0/report.md
+index ea61f666..9a2032be 100644
+--- a/docs/supporting/codex-usage-feedback/p0/report.md
++++ b/docs/supporting/codex-usage-feedback/p0/report.md
+@@ -3 +3 @@ type: supporting
+-summary: P0 measurements complete; R0 lap 1 corrections prepared, with P1 sizing decision pending and P2 profile compatibility failed.
++summary: R0 lap 3 cleared blocking findings and returned ready with edits; P1 basis accepted, remaining minor repairs await follow-up; P2 compatibility failed.
+@@ -10 +10,2 @@ Authority: [maintainer approval](../approval.md) of [plan.md](../plan.md), recor
+-bytes changed. R0 lap 1 returned **not ready**; its corrections await follow-up review.
++bytes changed. R0 lap 2 resolved eleven original findings; lap 3 resolved the P1 entry blocker and
++returned **ready with edits**. Remaining minor repairs require follow-up before P1.
+@@ -83,4 +84,9 @@ was truncated. [p1-entry-decision.md](p1-entry-decision.md) retains the complete
+-wrapper and original question. This proves question correlation for that response, not
+-an option ID or physical UI click. Bind a supplied reference to the saved pending
+-question; do not use a truncated question echo as identity. Both delivery shapes are
+-observed, so the earlier plain-text limitations still apply when no reference arrives.
++wrapper and original question. The reply carries a host-asserted reference consistent with the one outstanding
++question, not independent correlation proof: this manual ask did not retain an ask-side
++tool-call reference. It also does not prove an option ID or physical UI click. P1 must
++keep exactly one outstanding owning-chat question whatever response shape is expected,
++retain any available tool-call/item reference when asking, and reject unmatched or
++unbound supplied references as no decision. Preserve that response and use a supported
++single-question fallback if the surface cannot bind references. Never use a truncated
++question echo as identity. Both delivery shapes are observed; neither permits concurrent
++owning-chat questions.
+@@ -225 +231 @@ inventories the complete planned R1 evidence with actual numbered source/context
+-338,776 estimated visible bytes for lap 1 and 348,776 for lap 2, under the accepted
++314,283 estimated visible bytes for lap 1 and 344,283 for lap 2, under the accepted
+@@ -228 +234,3 @@ success and provisional 672,000-byte estimate bound, without claiming qualificat
+-Every actual R1 attempt must record measured visible bytes and packet hash before dispatch. The maintainer
++The composition supplies new files once in full and patches modified existing files;
++lap-2 overhead and the actual preamble are included. Every actual R1 attempt must
++record measured visible bytes and packet hash before dispatch. The maintainer
+diff --git a/docs/supporting/codex-usage-feedback/p0/review-dispositions.md b/docs/supporting/codex-usage-feedback/p0/review-dispositions.md
+index 520c8dbd..9621dabb 100644
+--- a/docs/supporting/codex-usage-feedback/p0/review-dispositions.md
++++ b/docs/supporting/codex-usage-feedback/p0/review-dispositions.md
+@@ -59,0 +60,27 @@ raw answer is an exact label match, not an option ID or UI-click claim.
++
++## Lap 3 and repairs for lap 4
++
++Lap 3 completed: **ready with edits**, three of five completed laps used. It explicitly
++resolved the P1 acceptance/numbered-size/lap-2/scope blockers and all other carried
++findings except the documentation of committed generator-hash comparisons. Exact reply:
++`../reviews/r0-lap-3/reply.json`. No blocking finding remains, but four minor findings
++must be fixed and re-reviewed before P1. No user acceptance of unfixed findings is sought.
++
++1. Provenance: actual `33559a4d` committed hash comparisons are now recorded as PASS,
++   not future instructions. The new estimator labels execution-time binding explicitly;
++   hand-annotated fixture sections identify their source and transformation. Current
++   revised estimator also gets an actual committed-byte comparison before lap 4 dispatch.
++2. Composition: new files appear once in full with addition metadata; modified existing
++   files have a complete patch. Patch/manifest estimate is 25,000; lap-2 overhead 30,000
++   uses comparable actual reply/disposition sizes; the exact 326-byte preamble is added.
++   With the current decision clarification, totals are 314,283 / 344,283, leaving 5,717
++   under the unchanged accepted ceiling. No evidence was dropped or ceiling raised.
++3. Current summaries: report states lap 3 ready with edits and accepted P1 basis, while
++   entry still awaits R0. Question summary says answered/superseded; verbatim historical
++   question and answer stay unchanged.
++4. Correlation: exactly one owning-chat question is outstanding regardless of expected
++   reply shape. Future P1 stores any available ask-side tool/item reference and rejects
++   unmatched/unbound supplied references as no decision, using a supported fallback.
++   This manual P0 ask lacked an independently retained ask-side reference; the observed
++   reply is host-asserted and consistent with the sole outstanding question, not proof.
++   The owner answer remains explicit approval; no native option or physical click claimed.

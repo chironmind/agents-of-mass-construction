@@ -1,0 +1,16 @@
+---
+type: known-issues
+summary: AMC's known issues: limitations the user decided to leave open, not fixed until the user moves one into work.
+---
+
+# AMC known issues
+
+- 2026-11-15 — Phone (Remote Control), Claude edition: the clear-context option is not offered there, and a plan approval or a permission prompt can fail to show (2026-11-15, 2026-11-07), so the run waits until it is answered at the computer; on Claude Code 2.1.325 an option question and a plan approval both showed (2026-11-18), and a permission prompt was not seen — claude/reference/host-claude.md ("Clear", "Approval") — owner decision: the phone need not support every step, and a chat line that sends the user to the computer is enough; it is said before plan mode's dialog, and a permission prompt cannot be announced beforehand — when a probe on a later Claude Code version shows the clear option, a plan approval and a tool permission prompt on the phone; an approval or prompt that fails to show again is added here and removes nothing — decision: docs/supporting/claude-usage-feedback/interview.md
+
+- 2026-11-19 — Progress page, Claude edition: a call to the page can wait on a tool permission prompt (109 minutes on 2026-11-07, Claude Code 2.1.319, mode not recorded); in one auto-mode session on 2.1.325 no call prompted, and other modes and a fresh session's first calls are not verified — claude/reference/host-claude.md ("Progress page", "Project files") — owner decision: setup does not pre-approve the tools, because auto mode refused the probe session's write of an allow rule and whether a rule stops the prompt is not tested — when an allow rule the user adds is shown to stop the prompt in a mode that prompts; a prompt seen again is added here and removes nothing — decision: docs/supporting/away-from-desk/plan.md
+
+- 2026-11-20 — B37: RC3 settlement deferred; the Codex edition's reviewer continuation is not re-qualified on current code — docs/supporting/codex-usage-feedback/resumption-2026-11-16/delivery-closeout.md — the owner's recorded deferral of 2026-11-20 satisfies R7 L1-4's release condition; the native self-test declined on 2026-11-16 is not run — revisit when B13 decides where the continuation machinery lives — decision: docs/supporting/backlog/plan.md
+
+- 2026-11-20 — B38: The user status line follows the last checkout that ran AMC — claude/scripts/amc_statusline.py (--install) — every run points ~/.claude/settings.json's statusLine at the copy that ran it, so a trial from the dev checkout points every project's status line at dev until a run from ~/Projects/amc-release points it back; it only feeds the usage gate — revisit if dev's status-line script changes what it writes — decision: docs/supporting/backlog/plan.md
+
+- 2026-12-03 — a tracked file whose path holds a newline makes the leak check stop with "leak check: the scan failed" (exit 2) instead of checking it — tools/leak-check.sh, its path list (tr and cut of the git grep output) — none of the repo's 3480 tracked paths holds a newline, the check fails loudly rather than passing, and the script is at its 80-line limit — when a tracked path with a newline appears (or rename that path) — decision: docs/deliverables/d0002-release-4-open-source/supporting/decisions/20261203T151136Z-build-phase-3-candidate-c27-newline-path-scoped.md

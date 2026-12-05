@@ -1,0 +1,130 @@
+{
+  "verdict": "not ready",
+  "resolved": [
+    {
+      "finding": 1,
+      "status": "NOT RESOLVED",
+      "evidence": "P1 entry lacks qualified profile \u2014 p1-entry-proposal.md:13-47 now supplies a concrete 344,472-byte estimate and 350,000-byte ceiling, but p1-entry-question.md:6 and :21 and report.md:194 record that maintainer acceptance is still pending, so the substitute basis is not authorized."
+    },
+    {
+      "finding": 2,
+      "status": "RESOLVED",
+      "evidence": "Missing baseline writer fixtures \u2014 capture_fixtures.py:29 asserts the eced6859 runtime and lines 76-105 invoke the actual baseline Controller/Relay writers, and fixtures-and-packets.json:196-227 lists six path/hash/producer entries whose hashes match the full bodies in baseline-records.md:12-128, with completed-checkpoint file hashes at fixtures-and-packets.json:74-88."
+    },
+    {
+      "finding": 3,
+      "status": "RESOLVED",
+      "evidence": "Owning-chat correlation \u2014 report.md:61-69 and capability-inventory.json:33-44 record the absent question and option IDs, the overlap, the inequality with the displayed labels and the single-outstanding-question requirement, and usage-question.md is supplied."
+    },
+    {
+      "finding": 4,
+      "status": "RESOLVED",
+      "evidence": "Native schema limits \u2014 report.md:76-81 and capability-inventory.json:59-66 limit the proof to experimental 0.167.2 in plan mode only, with isOther free text indistinguishable on the wire and zero/multiple answers requiring explicit handling."
+    },
+    {
+      "finding": 5,
+      "status": "RESOLVED",
+      "evidence": "Wrong-ID probe \u2014 question-probes.json:13-14 renames the field to wrong_id_rejected with an explicit limit, and report.md:56-57 states that consumed, expired and duplicate-ID replay were not tested."
+    },
+    {
+      "finding": 6,
+      "status": "RESOLVED",
+      "evidence": "Effort evidence \u2014 report.md:86-90 separates the requested flags and the separate /effort status confirmation from the absent per-request effort field and the zero thinking tokens."
+    },
+    {
+      "finding": 7,
+      "status": "RESOLVED",
+      "evidence": "Provenance \u2014 claude-probes-attempt-2.json:62-79 and :482-499 add the source commit, script hashes, profile hash and counter method, native-question.json:61-71 and question-probes.json:18-28 add revisions, and source-provenance.json:1-11 records the empty 91661b9b runtime diff and the help-capture hash."
+    },
+    {
+      "finding": 8,
+      "status": "RESOLVED",
+      "evidence": "Arithmetic predicate \u2014 probe-analysis.json:2-9 states both predicates with generator and input hashes, analyze_probes.py:17-18 implements them, and every per-request total and delta in probe-analysis.json:10-76 recomputes correctly."
+    },
+    {
+      "finding": 9,
+      "status": "RESOLVED",
+      "evidence": "Unknown admission \u2014 report.md:103-107 discloses the unknown/stale first attempt-2 dispatch and cites the warn-and-continue rule supplied at review-source-context.md:222-236."
+    },
+    {
+      "finding": 10,
+      "status": "RESOLVED",
+      "evidence": "Historical counters \u2014 compatibility-failure.json:16-35 separates the input, cache and output counters for the retry, and lines 36-303 add the other local successful and failed packets with sums that recompute correctly."
+    },
+    {
+      "finding": 11,
+      "status": "RESOLVED",
+      "evidence": "Reserves \u2014 report.md:158-161 and compatibility-failure.json:304-311 state the 62,929-token residual and that a revision must address reserves and/or partitioning, not counting alone."
+    },
+    {
+      "finding": 12,
+      "status": "RESOLVED",
+      "evidence": "Sites dependencies \u2014 sites-dependencies.json:4-40 retains the four exposed declarations and marks list_available_access_groups unexposed, and report.md:170-179 names the credential fields and the publish-by-default constraints."
+    }
+  ],
+  "findings": [
+    {
+      "severity": "BLOCKING",
+      "file": "docs/supporting/codex-usage-feedback/p0/p1-entry-question.md",
+      "line": 6,
+      "problem": "Finding 1 stays open: there is still no qualified routine-packet profile for review-subjects.md:47-49, and the substitute P1/R1 basis has no recorded maintainer answer (p1-entry-question.md:21; report.md:194), so P1 is not authorized. On the evidence, the 350,000-byte complete-packet ceiling is otherwise a sound conservative development-review basis but not a qualification or exact count: large recorded packets used about 0.38-0.46 input tokens per visible byte including hidden context (worst tiny marginal sample 0.65, hex), so even at 1 token per byte the packet, about 2,600 hidden host tokens and the 128,000 output reserve total about 481,000, far below the observed 1M window and under the demonstrated 361,671-byte success.",
+      "fix": "After correcting the estimate per the minor findings below, ask p1-entry-question.md with the corrected figures, commit the maintainer's verbatim answer as a P1-only decision linked from p1-entry-proposal.md and supply it to R0's next lap; only a recorded 'Accept bounded P1 review basis' answer plus a completed R0 unblocks P1, and P2 stays blocked by the failed C3 compatibility gate regardless."
+    },
+    {
+      "severity": "MINOR",
+      "file": "docs/supporting/codex-usage-feedback/p0/p1-entry-proposal.md",
+      "line": 33,
+      "problem": "The 15,000 bytes allotted to numbering, labels, instructions and schema must also cover the per-line 'N: ' prefix that the numbered evidence format adds (amc_review.py:47, shown at review-source-context.md:116) across roughly 280,000 bytes of full files and authority text, which at ordinary source line lengths is plausibly 15,000 bytes or more on its own. The estimate leaves only 5,528 bytes (1.6%) of headroom, and repair-validation.md:21 measured raw rather than numbered bytes, so a predictable overrun would surface only after coding, contrary to the pre-coding fit check in review-subjects.md:47-49.",
+      "fix": "Render the seven existing files and the planned authority/source context through the actual numbered assembler, record the measured numbered bytes and line counts, and re-derive the total and headroom (updating report.md:192 and p1-entry-question.md:10), or propose the R1 partition before coding."
+    },
+    {
+      "severity": "MINOR",
+      "file": "docs/supporting/codex-usage-feedback/p0/p1-entry-proposal.md",
+      "line": 43,
+      "problem": "The proposal does not say the ceiling applies to every dispatched R1 lap. RULE-12 lap 2 again carries the complete (fixed) change plus the lap-1 findings, dispositions and fix diff (review-subjects.md:10-11), so it is likely the largest R1 packet, yet the estimate models a single packet and no measured per-attempt size record is required.",
+      "fix": "State that the 350,000-byte ceiling applies to each R1 lap's complete visible prompt plus schema, budget lap 2's composition explicitly in the table, and require each R1 attempt record to retain its measured visible bytes and packet hash before dispatch."
+    },
+    {
+      "severity": "MINOR",
+      "file": "docs/supporting/codex-usage-feedback/p0/report.md",
+      "line": 159,
+      "problem": "The arithmetic covers only retry-lap-1, but compatibility-failure.json:247-274 records a validated project-p retry-lap-2 with 956,411 input tokens (2,195,857 visible bytes). That leaves 43,589 tokens for output, host and safety combined, so even an exact counter with zero host/safety reserve rejects it under the 128,000 output reserve; it succeeded only because output was 25,059 tokens, whereas recorded xhigh reviews reached 64,248. Report lines 141-142 and fixtures-and-packets.json:229-246 also mix bundle and visible bytes (1,858,019 vs 1,864,149; 2,329,382 vs 2,334,478), omit retry-lap-2 and keep the stale 'bundle_bytes_at_least' label.",
+      "fix": "Add retry-lap-2 and its 43,589-token residual to report.md, real_packet_comparison and the arithmetic block, compare visible bytes consistently, and state that the P2 revision must decide explicitly whether packets of that class are routine work to admit (leaving at most 43,589 tokens for output, host and safety) or unsafe work to partition."
+    },
+    {
+      "severity": "MINOR",
+      "file": "docs/supporting/codex-usage-feedback/p0/question-probes.json",
+      "line": 16,
+      "problem": "This field still reads 'pending owning-conversation user answer' although capability-inventory.json:32 and p1-entry-question.md:20 record the colour probe as closed unanswered. usage-question.md:3's summary also still says the usage question is pending with no answer, although lines 23-24 record the owner's answer.",
+      "fix": "Annotate question-probes.json (leaving the measurements unchanged) that the native chat colour question closed unanswered, and update usage-question.md's summary to say it was answered and superseded by usage-authorization.md."
+    },
+    {
+      "severity": "MINOR",
+      "file": "docs/supporting/codex-usage-feedback/p0/fixtures-and-packets.json",
+      "line": 3,
+      "problem": "The record names source_commit 85850728, but the expanded capture_fixtures.py that produced it is part of the 85850728..999d3835 fix diff, and repair-validation.md does not confirm that the committed script hashes to script_sha256 afc65ed4. Likewise, the same annotation sentence appears on exact attempt-2 bindings (claude-probes-attempt-2.json:62-77) and on scripts committed later (native-question.json:61-71, question-probes.json:18-28), so exact and assumed-identical bindings are not labelled per record, and enrich_provenance.py, which wrote those annotations, is not hash-bound.",
+      "fix": "Add a per-record binding field (exact at execution / committed later with identity assumed / bytes missing), mark the capture script as uncommitted at execution, and record in repair-validation.md the committed hashes of capture_fixtures.py and enrich_provenance.py and whether they equal the recorded execution hashes."
+    },
+    {
+      "severity": "MINOR",
+      "file": "docs/supporting/codex-usage-feedback/p0/baseline-records.md",
+      "line": 8,
+      "problem": "The set lacks an interrupted baseline Relay pending.json (lap 1 noted the uninventoried file written at probe_questions.py:36; the new relay capture keeps only post-answer events). controller-answered-v1.json neither contains nor resolves the retained pending ID ddb7d43e (its answers carry new IDs b3cb9dc3 and 63d09ab6), and the joined record stores a controller UUID instead of native ID 'synthetic-joined', so the records show a durable v1 pending question disappearing without a decision rather than a v1 resume, which undisclosed P1 tests could misread as a pending-to-answer chain.",
+      "fix": "Before any P1 edit, retain and hash a baseline Relay EOF pending.json (and a baseline Controller resume of the same pending ID, if supported), and state in baseline-records.md and report.md:37-41 that ddb7d43e was superseded unanswered and that joined decisions drop the native question ID and the separate label/description."
+    },
+    {
+      "severity": "MINOR",
+      "file": "docs/supporting/codex-usage-feedback/p0/report.md",
+      "line": 165,
+      "problem": "Two C4-relevant constraints visible in the retained declarations are not recorded. No tool or plugin version is advertised (only skill 1.1.6), so the version-bound trial receipt in contracts.md:337-338 can bind only declaration hashes, which sites-tools.json and sites-dependencies.json do not record; and after site_not_owner_only the declarations direct a fallback to the open-world deploy_site_version (sites-tools.json:11; sites-dependencies.json:25), which an owner-private AMC progress Site must not take automatically.",
+      "fix": "Record a SHA-256 for each retained Sites declaration and note that no tool/plugin version is advertised, then state in report.md that C4 receipts bind those hashes with the skill hash and that an audience mismatch stops and reports instead of using deploy_site_version without a recorded audience decision."
+    },
+    {
+      "severity": "MINOR",
+      "file": "docs/supporting/codex-usage-feedback/p0/compatibility-failure.json",
+      "line": 2,
+      "problem": "Committed safe records embed absolute home-directory paths, including another project's private temp evidence root (compatibility-failure.json:2, 203, 222, 250, 278; native-question.json:50; enrich_provenance.py:75), although the plan keeps transport/scratch locations ignored and commits only safe records (plan.md:64, 229).",
+      "fix": "Replace them with project-labelled repository-relative locators plus the existing hashes, pass the external project root to enrich_provenance.py as an argument, and keep any absolute locator only in the ignored dump."
+    }
+  ]
+}

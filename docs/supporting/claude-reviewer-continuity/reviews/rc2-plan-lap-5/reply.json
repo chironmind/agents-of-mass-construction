@@ -1,0 +1,36 @@
+{
+  "verdict": "ready",
+  "resolved": [
+    {
+      "finding": 1,
+      "status": "RESOLVED",
+      "evidence": "native-entry-amendment/candidate-plan.md:146 requires an observed absence of native tool declarations before evidence, while lines 823\u2013826 keep the route unqualified and stop product code, RC3 and P3\u2013P7 if O2 fails; this is a reviewed gate, not demonstrated capability."
+    },
+    {
+      "finding": 2,
+      "status": "RESOLVED",
+      "evidence": "native-entry-amendment/candidate-plan.md:539 and :840 remove native tool-call provocations and confine detection tests to the fake server, eliminating O3/Q0's unbounded execution."
+    },
+    {
+      "finding": 3,
+      "status": "RESOLVED",
+      "evidence": "native-entry-amendment/candidate-plan.md:538 requires boundary evidence from every qualification thread, and lines 558\u2013561 require receipt validation, renewed qualification after binding changes and a fresh seal before dispatching evidence."
+    },
+    {
+      "finding": 4,
+      "status": "RESOLVED",
+      "evidence": "native-entry-amendment/candidate-plan.md:174\u2013193 explicitly assign model, effort, provider and window checks to supported native sources and exclude sources that lack those values."
+    },
+    {
+      "finding": 5,
+      "status": "RESOLVED",
+      "evidence": "native-entry-amendment/request_bytes.py:35 refuses cumulative totals above 588000 before the exact serialized binary write at line 46, and review_amendment.py:124\u2013127 verifies written requests and records their actual byte evidence."
+    },
+    {
+      "finding": 6,
+      "status": "RESOLVED",
+      "evidence": "native-entry-amendment/candidate-plan.md:1057\u20131059 require auditing attempted and executed activity, including refused server requests, while distinguishing declarations and unavailable historical evidence."
+    }
+  ],
+  "findings": []
+}

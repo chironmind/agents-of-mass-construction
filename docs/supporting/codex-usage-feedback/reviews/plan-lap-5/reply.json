@@ -1,0 +1,11 @@
+{
+  "verdict": "ready",
+  "resolved": [
+    {
+      "finding": 1,
+      "status": "RESOLVED",
+      "evidence": "contracts.md:294-303 settles a finding by a checked fix only when the child quota or shared remainder has run out, and a blocking one only after the user's recorded apply-fix choice; it still requires a lap while both budgets allow one, reports ID, fix commit, check evidence and `not re-reviewed: lap limit reached` without a resolved/accepted label or verdict change, keeps still-required and newly authorized reviews due, and is tested by contracts.md:315-318 and A20 (risks-and-validation.md:47)."
+    }
+  ],
+  "findings": []
+}

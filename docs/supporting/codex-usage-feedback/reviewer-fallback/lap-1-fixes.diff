@@ -1,0 +1,280 @@
+diff --git a/docs/supporting/codex-usage-feedback/review_plan.py b/docs/supporting/codex-usage-feedback/review_plan.py
+index a133b075..a91fc6a5 100644
+--- a/docs/supporting/codex-usage-feedback/review_plan.py
++++ b/docs/supporting/codex-usage-feedback/review_plan.py
+@@ -17,6 +17,7 @@ sys.path.insert(0, str(REPO / 'codex/scripts'))
+ from amc_review import extract
+ from amc_core import load_settings
+ from amc_usage import budget, claude_review
++from review_ledger import ReviewLedger
+ 
+ 
+ def assemble(instructions, names):
+@@ -56,6 +57,9 @@ def main():
+     if not args.name.replace('-', '').isalnum():
+         p.error('simple attempt name required')
+     r1 = args.name.startswith('r1-')
++    rf = re.fullmatch(r'rf-plan-lap-([1-5])(?:-attempt-[0-9]+)?', args.name)
++    if rf:
++        ReviewLedger(WORK).admit(int(rf[1]))
+     extra_match = re.fullmatch(r'r0-lap-([67])(?:-attempt-[0-9]+)?', args.name)
+     extra_r0 = extra_match is not None
+     extra_authority = None
+@@ -210,6 +214,9 @@ def main():
+                     prompt_sha256=hashlib.sha256(prompt.encode()).hexdigest(), visible_bytes=visible_bytes)
+         (public / 'reply.json').write_text(json.dumps(reply, indent=2) + '\n')
+         (public / 'metadata.json').write_text(json.dumps(meta, indent=2) + '\n')
++        if rf:
++            ReviewLedger(WORK).record(int(rf[1]), public / 'reply.json', public / 'metadata.json',
++                                      public / 'prompt.md', public / 'review.md')
+         claude_review(REPO, meta, 'plugin P1 structured questions review' if r1 else
+                       'plugin P0 capability review' if args.name.startswith('r0-') else 'plugin plan: codex usage feedback')
+         record.update(state='validated', verdict=reply['verdict'], finished=time.time()); save()
+diff --git a/docs/supporting/codex-usage-feedback/reviewer-fallback/charter-amendment.md b/docs/supporting/codex-usage-feedback/reviewer-fallback/charter-amendment.md
+index 96c319eb..4f88b51e 100644
+--- a/docs/supporting/codex-usage-feedback/reviewer-fallback/charter-amendment.md
++++ b/docs/supporting/codex-usage-feedback/reviewer-fallback/charter-amendment.md
+@@ -43,9 +43,10 @@ Codex addendum RULE-3/RULE-12, proposed replacement:
+ 
+ > **RULE-3, RULE-12** Prefer Claude for independent review. Under the project fallback
+ > policy, an independent fresh Codex reviewer may review when Claude usage is blocked.
+-> Each route has explicit evidence, native model/effort/session binding and separate
+-> packet admission. Completed laps require validated metadata and a verdict; switching
+-> provider never resets the subject's budget or findings.
++> Both routes independently review explicit tool-free evidence bundles. Every attempt,
++> failed attempts included, retains durable evidence. Each route has native model/effort/
++> session binding and separate packet admission. Completed laps require validated
++> metadata and a verdict; switching provider never resets the subject's budget or findings.
+ 
+ Claude addendum RULE-3, proposed replacement:
+ 
+diff --git a/docs/supporting/codex-usage-feedback/reviewer-fallback/native_bridge.py b/docs/supporting/codex-usage-feedback/reviewer-fallback/native_bridge.py
+index e1e24f48..ae4789a3 100644
+--- a/docs/supporting/codex-usage-feedback/reviewer-fallback/native_bridge.py
++++ b/docs/supporting/codex-usage-feedback/reviewer-fallback/native_bridge.py
+@@ -20,6 +20,7 @@ from amc_core import load_settings, validate_reply
+ from amc_rpc import AppServer
+ from amc_usage import budget, codex_limits, codex_tokens, register
+ from review_plan import assemble
++from review_ledger import ReviewLedger
+ 
+ MODEL, EFFORT, CEILING = 'gpt-6.1-sol', 'xhigh', 180000
+ RESERVES = {'output': 128000, 'host': 64000, 'safety': 64000}
+@@ -64,11 +65,12 @@ def main():
+     r0 = re.fullmatch(r'r0-lap-8(?:-attempt-[1-9][0-9]*)?', args.name) is not None
+     rf = re.fullmatch(r'rf-plan-lap-([1-5])(?:-attempt-[1-9][0-9]*)?', args.name)
+     if not (probe or r0 or rf): raise ValueError('Subject outside the approved bridge')
+-    subject_glob = 'r0-lap-8*' if r0 else 'rf-plan-lap-*'
+-    if not probe:
++    if rf:
++        ReviewLedger(WORK).admit(int(rf[1]))
++    elif r0:
+         completed = sum(json.loads(p.read_text()).get('state') == 'validated'
+-                        for p in (WORK / 'reviews').glob(subject_glob + '/attempt.json'))
+-        assert completed == (0 if r0 else int(rf[1]) - 1), 'Completed-lap allowance exhausted or out of order'
++                        for p in (WORK / 'reviews').glob('r0-lap-8*/attempt.json'))
++        assert completed == 0, 'Completed-lap allowance exhausted'
+     schema = json.loads((ROOT / 'common/schemas/review.schema.json').read_text())
+     if probe:
+         prompt = ('Synthetic review qualification only; not a product review or owner decision. '
+@@ -204,6 +206,9 @@ def main():
+                         'admission_method': 'conservative UTF-8 bytes plus explicit reserves; not exact tokenization'}
+             (public / 'reply.json').write_text(json.dumps(reply, indent=2) + '\n')
+             (public / 'metadata.json').write_text(json.dumps(metadata, indent=2) + '\n')
++            if rf:
++                ReviewLedger(WORK).record(int(rf[1]), public / 'reply.json', public / 'metadata.json',
++                                          public / 'prompt.md', public / 'review.md')
+             if probe:
+                 profile_path.parent.mkdir(exist_ok=True)
+                 profile_path.write_text(json.dumps({'state': 'qualified', 'scope': 'current-work small document bridge only',
+diff --git a/docs/supporting/codex-usage-feedback/reviewer-fallback/plan.md b/docs/supporting/codex-usage-feedback/reviewer-fallback/plan.md
+index f66a474b..305cf3c2 100644
+--- a/docs/supporting/codex-usage-feedback/reviewer-fallback/plan.md
++++ b/docs/supporting/codex-usage-feedback/reviewer-fallback/plan.md
+@@ -24,6 +24,10 @@ record its actual provider, model, effort and session ID. Keep the reviewer read
+ and preserve the host's permission policy. For a route that promises no tools, verify
+ that configuration/behavior rather than infer it from a prompt. Model names and effort
+ are configured per provider; there is no silent downgrade to an available weaker role.
++The Codex edition retains its existing explicit tool-free evidence-bundle requirement
++and durable evidence for every attempt, including failed attempts. A permanent native
++adapter must qualify those controls; the bounded bridge's observed no-tool behavior is
++not a claim that every undisclosed built-in tool was absent from its catalog.
+ 
+ Proposed project setting: `review_fallback: "usage-only" | "never"`, default `usage-only`
+ after the maintainer adopts the charter change. Existing explicit project preferences
+@@ -46,6 +50,10 @@ next lap, but from lap 3 it still reviews only carried findings and their fix di
+ Do not create a new subject or reset a five-lap counter on a vendor switch. A structured
+ same-vendor verdict has the same gate semantics; it is labelled honestly as same-vendor,
+ without claiming the different-training benefit of a cross-vendor review.
++Use a provider-neutral completed-lap ledger whose entries bind canonical prompt, reply,
++metadata and validated lap records. A Claude lap/metadata pair imports without requiring
++a bridge-specific attempt.json. Both adapters validate and register into the same ledger
++before further admission; missing/unregistered results stop rather than reset the count.
+ 
+ ## Authority change
+ 
+diff --git a/docs/supporting/codex-usage-feedback/review_ledger.py b/docs/supporting/codex-usage-feedback/review_ledger.py
+new file mode 100644
+index 00000000..b10435df
+--- /dev/null
++++ b/docs/supporting/codex-usage-feedback/review_ledger.py
+@@ -0,0 +1,90 @@
++"""Provider-neutral completed-lap ledger for serialized RULE-25 work-record reviews."""
++import hashlib
++import json
++import os
++from pathlib import Path
++import tempfile
++from types import SimpleNamespace
++
++from amc_core import cmd_review, validate_meta, validate_reply
++
++
++class ReviewLedger:
++    def __init__(self, base, subject='rf-plan', limit=5):
++        self.base = Path(base).resolve()
++        self.subject, self.limit = subject, limit
++        self.path = self.base / 'reviews' / (subject + '-ledger.json')
++
++    def local(self, path):
++        path = Path(path).resolve()
++        if not path.is_relative_to(self.base):
++            raise ValueError('Review evidence is outside this work record')
++        return path
++
++    def read(self):
++        if not self.path.exists(): return []
++        data = json.loads(self.path.read_text())
++        if data.get('subject') != self.subject or data.get('limit') != self.limit:
++            raise ValueError('Ledger subject or shared limit changed')
++        entries = data['completed']
++        if len(entries) > self.limit: raise ValueError('Shared lap budget exceeded')
++        for n, entry in enumerate(entries, 1):
++            if entry['lap'] != n or entry['provider'] not in ('claude', 'codex'):
++                raise ValueError('Invalid shared lap order/provider')
++            for proof in entry['evidence'].values():
++                path = self.local(self.base / proof['path'])
++                if hashlib.sha256(path.read_bytes()).hexdigest() != proof['sha256']:
++                    raise ValueError('Completed review evidence changed: ' + proof['path'])
++        return entries
++
++    def admit(self, lap):
++        entries = self.read()
++        if lap != len(entries) + 1 or lap > self.limit:
++            raise ValueError('Next lap must follow the shared Claude/Codex ledger within its limit')
++        # An existing complete reply/metadata pair requires registration, not a fresh model call.
++        for path in (self.base / 'reviews').glob(f'{self.subject}-lap-*/metadata.json'):
++            if (path.parent / 'reply.json').is_file() and not any(
++                    entry['evidence']['metadata']['path'] == str(path.relative_to(self.base)) for entry in entries):
++                raise ValueError('Unregistered review result; validate/import it before another dispatch')
++        return entries
++
++    def record(self, lap, reply, metadata, prompt, output):
++        paths = {k:self.local(v) for k,v in
++                 {'reply':reply, 'metadata':metadata, 'prompt':prompt, 'record':output}.items()}
++        result = json.loads(paths['reply'].read_text())
++        meta = json.loads(paths['metadata'].read_text())
++        validate_reply(result); validate_meta(meta)
++        entries = self.read()
++        if lap <= len(entries):
++            old = entries[lap - 1]
++            if (old['session_id'] == meta['session_id'] and all(
++                    old['evidence'][k]['sha256'] == hashlib.sha256(path.read_bytes()).hexdigest()
++                    for k,path in paths.items())):
++                return old
++            raise ValueError('Completed lap cannot be replaced')
++        if lap != len(entries) + 1 or lap > self.limit:
++            raise ValueError('Import must preserve shared lap order and limit')
++        if any(e['session_id'] == meta['session_id'] for e in entries):
++            raise ValueError('A completed native session cannot count twice')
++        previous = self.base / entries[-1]['evidence']['record']['path'] if entries else None
++        args = SimpleNamespace(reply=str(paths['reply']), meta=str(paths['metadata']),
++            prompt=str(paths['prompt']), out=str(paths['record']),
++            summary=f'{self.subject} lap {lap}: {meta["provider"]} independent review', lap=lap,
++            phase=None, previous=str(previous) if previous else None,
++            reviewer=meta['provider'], reviewer_session=meta['session_id'], codex_session=None,
++            reviewed=(meta.get('revisions') or {}).get('head'))
++        problems = cmd_review(args)
++        if problems: raise ValueError('; '.join(problems))
++        entry = {'lap': lap, 'provider': meta['provider'], 'session_id': meta['session_id'],
++                 'verdict': result['verdict'], 'evidence': {k:{'path':str(path.relative_to(self.base)),
++                    'sha256':hashlib.sha256(path.read_bytes()).hexdigest()} for k,path in paths.items()}}
++        self.path.parent.mkdir(parents=True, exist_ok=True)
++        fd, temporary = tempfile.mkstemp(prefix='.' + self.path.name, dir=self.path.parent)
++        try:
++            with os.fdopen(fd, 'w') as handle:
++                json.dump({'subject':self.subject, 'limit':self.limit, 'completed':entries + [entry]}, handle, indent=2)
++                handle.write('\n'); handle.flush(); os.fsync(handle.fileno())
++            os.replace(temporary, self.path)
++        finally:
++            if os.path.exists(temporary): os.unlink(temporary)
++        return entry
+diff --git a/docs/supporting/codex-usage-feedback/reviewer-fallback/test_review_ledger.py b/docs/supporting/codex-usage-feedback/reviewer-fallback/test_review_ledger.py
+new file mode 100644
+index 00000000..26ec5a30
+--- /dev/null
++++ b/docs/supporting/codex-usage-feedback/reviewer-fallback/test_review_ledger.py
+@@ -0,0 +1,63 @@
++"""Synthetic mixed-provider records without bridge attempt.json files."""
++import json
++from pathlib import Path
++import sys
++import tempfile
++import unittest
++
++WORK = Path(__file__).resolve().parent.parent
++ROOT = WORK.parents[2]
++sys.path[:0] = [str(WORK), str(ROOT / 'codex/scripts')]
++from review_ledger import ReviewLedger
++
++
++class SharedLaps(unittest.TestCase):
++    def setUp(self):
++        self.tmp = tempfile.TemporaryDirectory(prefix='amc-review-ledger-')
++        self.addCleanup(self.tmp.cleanup)
++        self.base = Path(self.tmp.name)
++        self.ledger = ReviewLedger(self.base)
++
++    def record(self, lap, provider, *, session=None):
++        folder = self.base / 'records' / f'{provider}-{lap}'
++        folder.mkdir(parents=True)
++        paths = {name:folder / (name + ('.md' if name in ('prompt', 'output') else '.json'))
++                 for name in ('reply', 'metadata', 'prompt', 'output')}
++        reply = {'verdict':'not ready' if lap == 1 else 'ready',
++                 'resolved':[] if lap == 1 else [{'finding':1, 'status':'RESOLVED', 'evidence':'fixture.py:2 uses addition'}],
++                 'findings':[{'severity':'BLOCKING','file':'fixture.py','line':2,
++                              'problem':'Subtraction is not addition.','fix':'Use addition.'}] if lap == 1 else []}
++        paths['reply'].write_text(json.dumps(reply))
++        paths['metadata'].write_text(json.dumps({'provider':provider, 'model':'synthetic-model',
++            'effort':'xhigh','session_id':session or f'synthetic-{provider}-{lap}'}))
++        paths['prompt'].write_text('Synthetic evidence only.\n')
++        entry = self.ledger.record(lap, **paths)
++        return entry, paths
++
++    def test_codex_then_claude_carries_findings_without_attempt_json(self):
++        self.ledger.admit(1)
++        self.record(1, 'codex')
++        self.ledger.admit(2)
++        self.record(2, 'claude')
++        entries = self.ledger.admit(3)
++        self.assertEqual([r['provider'] for r in entries], ['codex','claude'])
++        self.assertFalse(list(self.base.rglob('attempt.json')))
++        with self.assertRaises(ValueError): self.ledger.admit(1)
++        with self.assertRaises(ValueError): self.ledger.admit(4)
++
++    def test_repeat_receipt_does_not_count_twice_and_tampering_blocks(self):
++        entry, paths = self.record(1, 'claude')
++        self.assertEqual(self.ledger.record(1, **paths), entry)
++        self.assertEqual(len(self.ledger.read()), 1)
++        paths['reply'].write_text('{}')
++        with self.assertRaises(ValueError): self.ledger.admit(2)
++
++    def test_unregistered_result_blocks_dispatch_instead_of_resetting(self):
++        folder = self.base / 'reviews/rf-plan-lap-1'; folder.mkdir(parents=True)
++        (folder/'reply.json').write_text('{}'); (folder/'metadata.json').write_text('{}')
++        with self.assertRaisesRegex(ValueError, 'Unregistered'):
++            self.ledger.admit(1)
++
++
++if __name__ == '__main__':
++    unittest.main()

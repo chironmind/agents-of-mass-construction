@@ -1,0 +1,90 @@
+{
+  "verdict": "not ready",
+  "resolved": [],
+  "findings": [
+    {
+      "severity": "BLOCKING",
+      "file": "docs/supporting/codex-plugin/run6-iteration/plan.md",
+      "line": 37,
+      "problem": "The journal protocol has no ordering or liveness rule: if the snapshot is not durable before the first update-index, a crash or a Codex command-timeout SIGKILL (which cannot run any 'on failure' restore) leaves skip-worktree set with no record of the original flags. \"Never discard a live owner's state\" can't be tested without a liveness criterion, and PID checks are unreliable across sandboxed process namespaces.",
+      "fix": "Specify that the wrapper holds an OS advisory lock (flock) in the per-worktree Git dir for the whole operation, writes and fsyncs the journal (operation, HEAD, target, per-entry `git ls-files -v -z` flags) before any flag change, treats a journal as interrupted only when that lock can be acquired, restores and re-verifies flags against the snapshot before marking it recovered (keeping both listings as evidence), and never aborts an in-progress merge or deletes a stale index.lock during recovery."
+    },
+    {
+      "severity": "BLOCKING",
+      "file": "docs/supporting/codex-plugin/run6-iteration/plan.md",
+      "line": 38,
+      "problem": "Recovery is triggered only before another wrapper operation, but the controller's clean-checkpoint test (codex/scripts/amc_run.py:355) is `git status --porcelain` plus lock absence, which cannot see lingering skip-worktree bits. After an interrupted wrapper or a model-written manual workaround, a stage-done or renew checkpoint can be accepted with all archive entries hidden from status, and nothing triggers recovery.",
+      "fix": "Make 'no open archive journal in any worktree and archive index flags equal to the controller's start-of-run index-only snapshot' a condition of Controller.recover(), stage-done and renew validation, and closeout/merge checks, so the controller runs journal recovery or raises a blocker instead of accepting the checkpoint."
+    },
+    {
+      "severity": "BLOCKING",
+      "file": "docs/supporting/codex-plugin/run6-iteration/plan.md",
+      "line": 47,
+      "problem": "'An ordinary approval to continue a wave is not a stage stop' does not say whether a configured guided `wave` stop (RULE-13) is asked before `renew` or by the next thread, and amc_run.py:360 clears `answers`, so the fresh thread receives no decision path. Renew can therefore skip, repeat, or continue past a 'stop' answer, and the undefined 'committed wave progress' lets a partially merged wave count as progress.",
+      "fix": "Specify that when effective stops include `wave`, the orchestrator asks and commits the wave decision before returning `renew`; the controller verifies that committed record names the next wave with a continue answer and passes its path to the next thread; a stop answer yields `paused`; and progress means the highest wave whose every brief is `merged` in committed brief frontmatter on the phase branch."
+    },
+    {
+      "severity": "BLOCKING",
+      "file": "docs/supporting/codex-plugin/run6-iteration/plan.md",
+      "line": 63,
+      "problem": "Capability discovery names no surface or role: controller stages run app-server threads started at amc_run.py:340-341, and RULE-1/RULE-2 require subagents rather than the orchestrator to produce and inspect assets, yet availability could be taken from an interactive-client probe or the model's self-report. Any new host approval request emitted by image, browser or connector tools hits the 'Unsupported server request' raise at amc_run.py:111 and aborts the stage turn.",
+      "fix": "Record availability per surface (app-server controller, interactive CLI/app) and per role from host-provided evidence (tool/config/item metadata), assign generation and image viewing to writer/builder/checker subagents within brief asset scope, relay new host approval methods as non-durable permission questions or fail closed with a saved checkpoint and diagnostic, and run the real image-generation qualification through a controller-started subagent."
+    },
+    {
+      "severity": "MINOR",
+      "file": "docs/supporting/codex-plugin/run6-iteration/plan.md",
+      "line": 90,
+      "problem": "The charter edits are not listed. codex/CHARTER.md RULE-36 (line 180) still adds a known-issue line 'for any limitation an agent finds outside its task', RULE-34 (line 212) defers OpenAI offerings until after the core demos, RULE-13's closed question list lacks the candidate-limitation decision, RULE-27 has no in-stage renewal, and line 3 still reads edition 0.1.",
+      "fix": "List in \u00a75 the exact charter amendments (RULE-13, RULE-27, RULE-34, RULE-36 and the edition/date line), and require each new skill, script and reference to cite the rule id it serves."
+    },
+    {
+      "severity": "MINOR",
+      "file": "docs/supporting/codex-plugin/run6-iteration/plan.md",
+      "line": 18,
+      "problem": "The plan doesn't say when the 'ask once' candidate-limitation question happens under a one-shot grant, or how reuse of an 'existing exact owner decision' is verified. A model could cite a loosely related decision, or a one-shot run could reach merge with candidates still unresolved.",
+      "fix": "Ask at discovery as a RULE-13 decision, or at the latest before merge approval with closeout failing while any candidate is open, and require reuse to cite a decision path whose recorded question names the same issue, verified by the checker."
+    },
+    {
+      "severity": "MINOR",
+      "file": "docs/supporting/codex-plugin/run6-iteration/plan.md",
+      "line": 27,
+      "problem": "'Match exact registered identities, not a broad project cwd heuristic' conflicts with reporting unregistered host guardians, which can only be discovered by project/window matching. The read-only reruns against project-t also lack the preservation evidence run 6 kept.",
+      "fix": "State that unregistered sessions are discovered by a named cwd+window rule and reported only as unattributed (never in AMC totals), and capture before/after HEAD, status, index-flag and AMC-state snapshots for every project-t read."
+    },
+    {
+      "severity": "MINOR",
+      "file": "docs/supporting/codex-plugin/run6-iteration/plan.md",
+      "line": 33,
+      "problem": "Run 6 observed refresh warnings only for `git merge --no-ff`. Wrapping every commit and switch with a 692-entry flag toggle multiplies interruption windows (172 commits in run 6) for cases nobody observed, contrary to RULE-20, and 'incoming tree' is undefined for merges with several merge bases.",
+      "fix": "Add flag toggling only for operations that a fixture reproduces under the installed Git (using a check-only path otherwise), define the precondition as equal `<rev>:archive` tree IDs between HEAD and target plus `git diff --cached --quiet -- archive` for commit, and keep conflicted-merge follow-through (commit, --continue, --abort) inside the wrapper."
+    },
+    {
+      "severity": "MINOR",
+      "file": "docs/supporting/codex-plugin/run6-iteration/plan.md",
+      "line": 68,
+      "problem": "Keeping raw supplied images and screenshots under an ignored `supporting/temp` places possibly secret-bearing data in docs/supporting/, which RULE-17 forbids. Claude's text-bundle review also cannot check committed binary assets or screenshots for secrets, and connector extracts have the same exposure.",
+      "fix": "Keep raw transient visuals and connector extracts under the private `.git/amc-*` area (RULE-22), require a recorded native-image secret inspection before any screenshot or asset is committed, and limit connector use to user-named sources recorded by reference."
+    },
+    {
+      "severity": "MINOR",
+      "file": "docs/supporting/codex-plugin/run6-iteration/plan.md",
+      "line": 70,
+      "problem": "'Acceptance decision' names no acceptor, and RULE-3 review covers documents and code without the plan saying how Claude reviews binary assets. Image-generation usage is also missing from RULE-32 pre-dispatch checks and attribution.",
+      "fix": "Define asset acceptance as passing checks plus Claude review of the asset record (and of the image when the reviewer transport carries it) under brief scope, separate from owner acceptance; run the usage check before generation batches; and report image usage as unknown unless the host exposes counters."
+    },
+    {
+      "severity": "MINOR",
+      "file": "docs/supporting/codex-plugin/run6-iteration/plan.md",
+      "line": 95,
+      "problem": "Run 6's host changed from 0.166.0 to 0.167.0 mid-run, but the plan rechecks versions only once. It doesn't require a version stamp on each probe and review, doesn't treat a mid-iteration change as invalidating earlier probes, and doesn't update the RULE-30 risk-question release names.",
+      "fix": "Record Codex and Claude versions with every probe, review and qualification artifact, rerun affected probes if a version changes during the iteration, and update the risk questions' named releases as RULE-30 requires."
+    },
+    {
+      "severity": "MINOR",
+      "file": "docs/supporting/codex-plugin/run6-iteration/plan.md",
+      "line": 101,
+      "problem": "'Until READY' ignores the RULE-12 five-lap limit and leaves open whether a 'ready with edits' verdict whose fixes were never re-reviewed counts as completion, the same ambiguity the run-6 report describes for eleven subjects.",
+      "fix": "State the lap limit, define completion as `ready` or `ready with edits` whose fixes received a follow-up lap while laps remained, and require any post-cap outcome to be disclosed and taken to the owner as one plain question."
+    }
+  ]
+}

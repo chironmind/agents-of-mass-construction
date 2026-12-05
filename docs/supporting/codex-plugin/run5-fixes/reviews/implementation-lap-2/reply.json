@@ -1,0 +1,64 @@
+{
+  "verdict": "ready with edits",
+  "resolved": [
+    {
+      "finding": 1,
+      "status": "RESOLVED",
+      "evidence": "codex/reference/stage-common.md:231-238 and codex/reference/host-codex.md:72-74,101-104 require committing every attempt's safe execution record with the lap or blocker checkpoint before the next builder/lap, and codex/tests/test_evidence.py:130-136 commits failed and successful records and then runs a clean-tree --base review."
+    },
+    {
+      "finding": 2,
+      "status": "RESOLVED",
+      "evidence": "codex/scripts/amc_preflight.py:30 uses `git config --type=bool --get commit.gpgsign`, and codex/tests/test_evidence.py:278 configures `yes` and asserts signing is required (unverified rather than not-required)."
+    },
+    {
+      "finding": 3,
+      "status": "RESOLVED",
+      "evidence": "codex/scripts/amc_review.py:92-98,275 raises ReviewFailure carrying diagnostic, attempt_dir and execution_record; codex/scripts/amc_preflight.py:56-60 returns them, and codex/tests/test_evidence.py:120-128 verifies the DNS category and exact paths propagate."
+    },
+    {
+      "finding": 4,
+      "status": "RESOLVED",
+      "evidence": "codex/scripts/amc_review.py:76-89,146-148 categorise only stderr plus is_error result events on nonzero exits, line 270 uses a fixed validation category otherwise, and codex/tests/test_evidence.py:115-118 shows ENOTFOUND in assistant text does not yield a DNS category."
+    },
+    {
+      "finding": 5,
+      "status": "RESOLVED",
+      "evidence": "codex/scripts/amc_usage.py:285-296 returns an unverified refresh state with stderr_path evidence, used by codex/scripts/amc_run.py:83,87 (tool response) and 245-247 (stage start), and codex/tests/test_evidence.py:245-254 checks the dynamic-tool response."
+    },
+    {
+      "finding": 6,
+      "status": "RESOLVED",
+      "evidence": "codex/scripts/amc_manage.py:247 reads the edition from PLUGIN_ROOT/plugin.json instead of hard-coding 0.1.0."
+    },
+    {
+      "finding": 7,
+      "status": "RESOLVED",
+      "evidence": "qualification-review-fixes.json:55-130 package hashes match all 74 entries of scope-after-review-fixes.json:100-175, and implementation.md:47-50 labels the earlier qualification.json as historical."
+    },
+    {
+      "finding": 8,
+      "status": "RESOLVED",
+      "evidence": "scope-after-review-fixes.json:4-9 records the allowlist and line 98 classifies docs/supporting/risk-check-data.md as pre-existing, backed by the status observations in risk-row-baseline-evidence.json:3-21."
+    },
+    {
+      "finding": 9,
+      "status": "RESOLVED",
+      "evidence": "codex/scripts/amc_review.py:239-240 records reviewed_branch and reviewed_head in the prepared manifest alongside root/owner, and codex/tests/test_evidence.py:108-110 asserts both."
+    },
+    {
+      "finding": 10,
+      "status": "RESOLVED",
+      "evidence": "codex/README.md:36-40 requires committing amc-codex.json with exclude_archives: true while archive/ is readable, before enabling the deny profile or running init under it."
+    }
+  ],
+  "findings": [
+    {
+      "severity": "MINOR",
+      "file": "codex/scripts/amc_rpc.py",
+      "line": 131,
+      "problem": "The new unguarded `self.process.stdin.close()` raises BrokenPipeError again whenever an earlier send() failed against a dead app-server, because the unflushed bytes are retried on close. The reader join, stderr-handle close and the 'closed'/exit_code manifest update are then skipped, leaving the app-server evidence marked 'started', and test_app_server_keeps_stderr_on_protocol_failure, which explicitly accepts BrokenPipeError from initialize(), would then fail in its finally.",
+      "fix": "Wrap stdin.close() in try/except OSError, as subprocess.Popen.__exit__ does, run the reader join, stderr close and execution 'closed' update in a finally, and add a regression that forces a failed send before close()."
+    }
+  ]
+}

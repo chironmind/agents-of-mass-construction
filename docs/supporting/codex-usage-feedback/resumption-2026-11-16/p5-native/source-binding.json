@@ -1,0 +1,127 @@
+{
+  "observed_checkout_commit": "00bd4502749ce1566f1c25212edd4f0516c90c39",
+  "observed_checkout_tree": "0293718aa5112b38f2486d1524e0efce79ad00db",
+  "p5_reviewer_source_commit": "b2077acf663a0f060513ec2da62ebacca4073351",
+  "current_sources_sha256": {
+    "claude/scripts/amc_codex_review.py": "21c7f43d2f970ca815d6b9f03fab838d9b0e66577192f12532e4fb810046e4db",
+    "claude/scripts/amc_codex_rpc.py": "d9e0e25273a78aec41aa33ec76e1c2908bcc297896c95a8d29933734863fb644",
+    "claude/scripts/amc_host.py": "090d05387cd19e4129a5d0381a86632f1b372e65f2fdb30207f36331e5578b9c",
+    "common/scripts/amc_check.py": "4c237ccb81546618408277e1826709f7069852f2419c9fd43f91c4aaccb34aa2",
+    "common/scripts/amc_context.py": "1f25f0db0966e4004f3d90d8fa7546dad610fef0bb1cc6994e89386f54b5fcc3",
+    "claude/defaults.json": "120a10f000561099868d3596e2973ade2927dbf0ea961cfb2da81721cb008c51",
+    "docs/supporting/claude-reviewer-continuity/resumption-2026-11-15/qualification-after-transport-repair/native_cases.py": "f481e2286317b573b11d5b1357033f416440abac57b3fc57d10845c6fda4cb1e",
+    "docs/supporting/claude-reviewer-continuity/resumption-2026-11-15/qualification-after-transport-repair/n4_controlled.py": "48eb25f89a0c2af7a1ef8a40de13315ec33e4d259c60ac59bf45684c67d874e7",
+    "docs/supporting/claude-reviewer-continuity/resumption-2026-11-15/qualification-after-transport-repair/build_record.py": "23913afefc4639b5cf8939316480a11e8c7600b8b84466dbae436cc582807ed1",
+    "docs/supporting/claude-reviewer-continuity/rc2-native-qualification.json": "23764b07019abed955e98bbd1f5cc7479f58d03e82b6154b654ac966232c3f7b",
+    "docs/supporting/claude-reviewer-continuity/rc3-handoff.md": "0eb2075d23cd64bebba1fd84e222f047f6e880780c182539dcc01a45a0e420b8",
+    "docs/supporting/deliverables-claude/plan.md": "5b74263e5cff9a2828c4f21bca7f35a8e10ae420edaa5d4867e2e574e7d8bb52",
+    "docs/supporting/deliverables-claude/codex-handback.md": "6e427e4ae43b542a9e79176a49b046614444db8babbedf6aa473d1d61b1c016e"
+  },
+  "previous_qualification": {
+    "path": "docs/supporting/claude-reviewer-continuity/rc2-native-qualification.json",
+    "sha256": "23764b07019abed955e98bbd1f5cc7479f58d03e82b6154b654ac966232c3f7b",
+    "candidate": "f08d6db7ffdd60313b9187d0f88699ca6fa1be52",
+    "module_sha256": {
+      "amc_codex_review.py": "c9a0b4eec85351400f2260b3b826bda78d6241f7a734ec33745cb7cd89fd1ff0",
+      "amc_codex_rpc.py": "d9e0e25273a78aec41aa33ec76e1c2908bcc297896c95a8d29933734863fb644"
+    },
+    "threads": 12,
+    "max_admission": {
+      "C+B+R+12000": 236896,
+      "P+B+256000": 425178
+    }
+  },
+  "current_binding_modules_sha256": {
+    "amc_codex_review.py": "21c7f43d2f970ca815d6b9f03fab838d9b0e66577192f12532e4fb810046e4db",
+    "amc_codex_rpc.py": "d9e0e25273a78aec41aa33ec76e1c2908bcc297896c95a8d29933734863fb644"
+  },
+  "current_command_path_sha256": {
+    "common/scripts/amc_check.py": "4c237ccb81546618408277e1826709f7069852f2419c9fd43f91c4aaccb34aa2",
+    "claude/scripts/amc_host.py": "090d05387cd19e4129a5d0381a86632f1b372e65f2fdb30207f36331e5578b9c",
+    "common/scripts/amc_context.py": "1f25f0db0966e4004f3d90d8fa7546dad610fef0bb1cc6994e89386f54b5fcc3",
+    "claude/defaults.json": "120a10f000561099868d3596e2973ade2927dbf0ea961cfb2da81721cb008c51"
+  },
+  "codex_cli": {
+    "version": "codex-cli 0.167.2",
+    "entrypoint": "~/.nvm/versions/node/v24.14.0/lib/node_modules/@openai/codex/bin/codex.js",
+    "entrypoint_sha256": "e14fc83739c13c1074b12bd1acce4010c893c7f6fbfc1593b4a31d74cabb57af",
+    "node_version": "v24.14.0"
+  },
+  "profile": {
+    "effort": "xhigh",
+    "model": "gpt-6-astra",
+    "provider": "openai",
+    "requested_window": 500000,
+    "reserves": {
+      "host": 64000,
+      "output": 128000,
+      "safety": 64000
+    },
+    "source": "fixed",
+    "window": 475000
+  },
+  "limits": {
+    "ceiling": 600000,
+    "chunk_max": 160000,
+    "min_chunk": 1024,
+    "transport_reserve": 12000,
+    "wait": 10.0
+  },
+  "rerun_call_budget": {
+    "N1": 7,
+    "N2": 1,
+    "N3": 1,
+    "N4": 2,
+    "N5": 1,
+    "N6": 0,
+    "N7": 0,
+    "maximum": 12
+  },
+  "prior_observed_counters": {
+    "counter_bearing_turns": 44,
+    "input_tokens": 1128073,
+    "cached_input_tokens_subset_of_input": 239872,
+    "output_tokens": 1829,
+    "total_tokens_input_plus_output": 1129902,
+    "dollar_cost_recorded": false
+  },
+  "prior_observed_usage_gates": [
+    [
+      "n1",
+      "ok",
+      7,
+      60.0
+    ],
+    [
+      "n2",
+      "ok",
+      1,
+      61.0
+    ],
+    [
+      "n3",
+      "ok",
+      1,
+      61.0
+    ],
+    [
+      "n4-controlled",
+      "ok",
+      2,
+      61.0
+    ],
+    [
+      "n5",
+      "ok",
+      1,
+      62.0
+    ]
+  ],
+  "driver_hashes": {
+    "docs/supporting/claude-reviewer-continuity/resumption-2026-11-15/qualification-after-transport-repair/native_cases.py": "f481e2286317b573b11d5b1357033f416440abac57b3fc57d10845c6fda4cb1e",
+    "docs/supporting/claude-reviewer-continuity/resumption-2026-11-15/qualification-after-transport-repair/n4_controlled.py": "48eb25f89a0c2af7a1ef8a40de13315ec33e4d259c60ac59bf45684c67d874e7",
+    "docs/supporting/claude-reviewer-continuity/resumption-2026-11-15/qualification-after-transport-repair/build_record.py": "23913afefc4639b5cf8939316480a11e8c7600b8b84466dbae436cc582807ed1"
+  },
+  "launcher_sha256": "f0e77babaa456faa51adca53c2ced97eae5c4bcc923bf5708f2c811f01639e5c",
+  "launcher_selfcheck_sha256": "e33ed1446b346290e06213d6af838c9e57ab24ab265bca2dfb15f33ee9378633"
+}

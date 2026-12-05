@@ -1,0 +1,234 @@
+{
+  "state": "validated",
+  "subject": "rf-code-lap-1",
+  "synthetic_probe": false,
+  "source_revision": "741a59b82e5d93c4f1c8d7af0dd6a589c2e302ed",
+  "authority": {
+    "path": "docs/supporting/codex-usage-feedback/reviewer-fallback/implementation-question.json",
+    "sha256": "c37427b917bbedbb522d328bcec2951d5b98ad77fea592d65fcea2249a910d90"
+  },
+  "bindings": {
+    "docs/supporting/codex-usage-feedback/reviewer-fallback/native_staged.py": "c54d60639647c23ce5377335d0b96b1021598a9ce4c8baa03e320e3efd78f870",
+    "docs/supporting/codex-usage-feedback/reviewer-fallback/staged_packet.py": "0a5200ce0ae3b41831e7d0c40bba27894e69d8c60e89e2c990167e1f497fedb1",
+    "docs/supporting/codex-usage-feedback/reviewer-fallback/native_bridge.py": "4d238b9fc454e104227fc72aaf13349520e45dda64e82e250c2dd6d83196af89",
+    "docs/supporting/codex-usage-feedback/review_plan.py": "dade9f12dfc99b54e44e63504aebb137ea85252263444714de449258452467a7",
+    "codex/scripts/amc_rpc.py": "b51cbb026674c70cadb997cbf7addf19c010458ef2881982647e40c8d3c352f9"
+  },
+  "logical_visible_bytes": 513902,
+  "logical_packet_sha256": "c1e9bb44763733bac49ae08fbcb4d36dd768c6cb3125c7b1a271e47dcb4abf41",
+  "ceiling": 600000,
+  "reserves": {
+    "output": 128000,
+    "host": 64000,
+    "safety": 64000
+  },
+  "started": 1794539882.936146,
+  "turns": [
+    {
+      "label": "evidence-1",
+      "visible_bytes": 160000,
+      "wire_sha256": "2fc76976950b84a04cafcbbaf27aae6744f5a6abb3a1419c5a1a47b26e1cbeaa",
+      "admission": {
+        "prior_native_context_tokens": 0,
+        "next_visible_bytes": 160000,
+        "reserves": {
+          "output": 128000,
+          "host": 64000,
+          "safety": 64000
+        },
+        "demand": 416000,
+        "context_window": 475000
+      },
+      "usage_admission": "ok",
+      "turn_id": "01a1d2e9-8e1e-7840-9b2e-8a0d9409327d",
+      "usage": {
+        "total": {
+          "totalTokens": 51691,
+          "inputTokens": 51676,
+          "cachedInputTokens": 0,
+          "cacheWriteInputTokens": 0,
+          "outputTokens": 15,
+          "reasoningOutputTokens": 0
+        },
+        "last": {
+          "totalTokens": 51691,
+          "inputTokens": 51676,
+          "cachedInputTokens": 0,
+          "cacheWriteInputTokens": 0,
+          "outputTokens": 15,
+          "reasoningOutputTokens": 0
+        },
+        "modelContextWindow": 475000
+      },
+      "reply": "{\"received\":1}"
+    },
+    {
+      "label": "evidence-2",
+      "visible_bytes": 160000,
+      "wire_sha256": "1969b1ee24d3c2d482527b171eb97efed9969d479618e58a3b8cb253f182e65e",
+      "admission": {
+        "prior_native_context_tokens": 51691,
+        "next_visible_bytes": 160000,
+        "reserves": {
+          "output": 128000,
+          "host": 64000,
+          "safety": 64000
+        },
+        "demand": 467691,
+        "context_window": 475000
+      },
+      "usage_admission": "ok",
+      "turn_id": "01a1d2e9-9b31-79e0-9b88-f8a2506c67fe",
+      "usage": {
+        "total": {
+          "totalTokens": 142075,
+          "inputTokens": 142011,
+          "cachedInputTokens": 0,
+          "cacheWriteInputTokens": 0,
+          "outputTokens": 64,
+          "reasoningOutputTokens": 32
+        },
+        "last": {
+          "totalTokens": 90384,
+          "inputTokens": 90335,
+          "cachedInputTokens": 0,
+          "cacheWriteInputTokens": 0,
+          "outputTokens": 49,
+          "reasoningOutputTokens": 32
+        },
+        "modelContextWindow": 475000
+      },
+      "reply": "{\"received\":2}"
+    },
+    {
+      "label": "evidence-3",
+      "visible_bytes": 128616,
+      "wire_sha256": "a1f44e8b2f178f612714725184982ea9ca3ce7e166faab235195d97cef251248",
+      "admission": {
+        "prior_native_context_tokens": 90384,
+        "next_visible_bytes": 128616,
+        "reserves": {
+          "output": 128000,
+          "host": 64000,
+          "safety": 64000
+        },
+        "demand": 475000,
+        "context_window": 475000
+      },
+      "usage_admission": "ok",
+      "turn_id": "01a1d2e9-aa03-7702-b40c-22a6c0e8c81c",
+      "usage": {
+        "total": {
+          "totalTokens": 263573,
+          "inputTokens": 263484,
+          "cachedInputTokens": 0,
+          "cacheWriteInputTokens": 0,
+          "outputTokens": 89,
+          "reasoningOutputTokens": 40
+        },
+        "last": {
+          "totalTokens": 121498,
+          "inputTokens": 121473,
+          "cachedInputTokens": 0,
+          "cacheWriteInputTokens": 0,
+          "outputTokens": 25,
+          "reasoningOutputTokens": 8
+        },
+        "modelContextWindow": 475000
+      },
+      "reply": "{\"received\":3}"
+    },
+    {
+      "label": "evidence-4",
+      "visible_bytes": 66448,
+      "wire_sha256": "4ea49584f61b66b0ef7deb93ff284ec76e0ea6a187df358d312fb19a84ebdeae",
+      "admission": {
+        "prior_native_context_tokens": 121498,
+        "next_visible_bytes": 66448,
+        "reserves": {
+          "output": 128000,
+          "host": 64000,
+          "safety": 64000
+        },
+        "demand": 443946,
+        "context_window": 475000
+      },
+      "usage_admission": "ok",
+      "turn_id": "01a1d2e9-b7c8-7633-a519-db8d0e93df46",
+      "usage": {
+        "total": {
+          "totalTokens": 403116,
+          "inputTokens": 402999,
+          "cachedInputTokens": 0,
+          "cacheWriteInputTokens": 0,
+          "outputTokens": 117,
+          "reasoningOutputTokens": 51
+        },
+        "last": {
+          "totalTokens": 139543,
+          "inputTokens": 139515,
+          "cachedInputTokens": 0,
+          "cacheWriteInputTokens": 0,
+          "outputTokens": 28,
+          "reasoningOutputTokens": 11
+        },
+        "modelContextWindow": 475000
+      },
+      "reply": "{\"received\":4}"
+    },
+    {
+      "label": "final-review",
+      "visible_bytes": 2119,
+      "wire_sha256": "19ab1618944da073ea154a836962abe84533a7380aa7ac5610c76225f0cec11a",
+      "admission": {
+        "prior_native_context_tokens": 139543,
+        "next_visible_bytes": 2119,
+        "reserves": {
+          "output": 128000,
+          "host": 64000,
+          "safety": 64000
+        },
+        "demand": 397662,
+        "context_window": 475000
+      },
+      "usage_admission": "ok",
+      "turn_id": "01a1d2e9-c64d-79f1-867f-01ef4d842e62",
+      "usage": {
+        "total": {
+          "totalTokens": 554855,
+          "inputTokens": 542802,
+          "cachedInputTokens": 0,
+          "cacheWriteInputTokens": 0,
+          "outputTokens": 12053,
+          "reasoningOutputTokens": 11205
+        },
+        "last": {
+          "totalTokens": 151739,
+          "inputTokens": 139803,
+          "cachedInputTokens": 0,
+          "cacheWriteInputTokens": 0,
+          "outputTokens": 11936,
+          "reasoningOutputTokens": 11154
+        },
+        "modelContextWindow": 475000
+      },
+      "reply": "{\n  \"verdict\": \"not ready\",\n  \"resolved\": [],\n  \"findings\": [\n    {\n      \"severity\": \"BLOCKING\",\n      \"file\": \"codex/scripts/amc_review.py\",\n      \"line\": 148,\n      \"problem\": \"Routed metadata does not bind the submitted instructions or validated native reply to the files supplied to record_lap. An edited or unrelated verdict can therefore be recorded with valid native metadata and subsequently pass verification.\",\n      \"fix\": \"Record adapter-generated instruction, packet and reply hashes, and verify their native-attempt bindings before rendering the canonical lap.\"\n    },\n    {\n      \"severity\": \"BLOCKING\",\n      \"file\": \"codex/scripts/amc_review.py\",\n      \"line\": 180,\n      \"problem\": \"verify_lap does not compare the canonical directory and filename with the metadata's review_scope or frontmatter lap. Copying an unchanged valid pair into another subject's ledger passes verification and makes subject_scope count a review of the wrong subject.\",\n      \"fix\": \"Validate filename/frontmatter lap agreement and bind routed metadata's subject/lap to the canonical ledger path before counting or recording the pair.\"\n    },\n    {\n      \"severity\": \"BLOCKING\",\n      \"file\": \"codex/scripts/amc_review.py\",\n      \"line\": 186,\n      \"problem\": \"Appendix verification checks only that appended bytes begin with Outcome or User decision, permitting a later appended Open findings section. common/scripts/amc_check.py:556 reads the last such section, so an otherwise hash-valid appendix can replace the carried findings with None.\",\n      \"fix\": \"Read carried findings from the immutable original record and reject appendices that redefine reviewer-owned sections.\"\n    },\n    {\n      \"severity\": \"BLOCKING\",\n      \"file\": \"codex/scripts/amc_review.py\",\n      \"line\": 414,\n      \"problem\": \"The new ledger admission unconditionally refuses any lap beyond review_laps, and common recording also requires that fixed limit. This prevents the explicit owner-authorized extra lap retained by RULE-12 and stage-common.md's review procedure.\",\n      \"fix\": \"Account for validated subject-specific extra-lap decisions in dispatch and recording limits while preserving the existing completed-lap count.\"\n    },\n    {\n      \"severity\": \"BLOCKING\",\n      \"file\": \"codex/scripts/amc_review_codex.py\",\n      \"line\": 198,\n      \"problem\": \"An account/rateLimits/read failure aborts the native attempt before budget can apply the existing unknown-window policy. This changes the approved behavior from warning and continuing on unavailable readings to stopping even when reviewer requests remain available.\",\n      \"fix\": \"Retain account-reading failures as unverified usage evidence and apply the existing budget policy before deciding whether to dispatch the turn.\"\n    },\n    {\n      \"severity\": \"BLOCKING\",\n      \"file\": \"codex/scripts/amc_review.py\",\n      \"line\": 503,\n      \"problem\": \"First-use qualification records its native PID in a separate unscoped review-probe manifest, while the pending subject's manifest has no link to that probe. After helper death, subject_scope skips the probe and can redispatch without checking its potentially running native process.\",\n      \"fix\": \"Durably link qualification attempts to the pending subject and parent attempt, and inspect their recorded processes during retry admission.\"\n    },\n    {\n      \"severity\": \"MINOR\",\n      \"file\": \"codex/scripts/amc_review.py\",\n      \"line\": 434,\n      \"problem\": \"The forbidden-session roles omit design_writer, although that role authors specs and plans. The recorded independence exclusions therefore omit a known author category.\",\n      \"fix\": \"Include design_writer when collecting forbidden reviewer sessions.\"\n    }\n  ]\n}"
+    }
+  ],
+  "observed_tool_items": [],
+  "native_cli": "amc/0.167.2",
+  "effective_controls_verified": true,
+  "usage_admission": "ok",
+  "session_id": "01a1d2e9-8c1e-7c50-af96-20b843933af2",
+  "model": "gpt-6.1-sol",
+  "effort": "xhigh",
+  "fresh_thread": true,
+  "sandbox": {
+    "type": "readOnly",
+    "networkAccess": false
+  },
+  "mcp_tools_empty": true,
+  "aggregate_visible_bytes": 517183,
+  "verdict": "not ready",
+  "finished": 1794540344.1723938
+}

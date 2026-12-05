@@ -1,0 +1,80 @@
+{
+  "verdict": "ready with edits",
+  "resolved": [
+    {
+      "finding": 1,
+      "status": "RESOLVED",
+      "evidence": "p1-entry-decision.md:10-17 and :24-28 record the verbatim question, options, answer and accepted P1/R1-only scope (\u2264350,000 bytes, stop/reproposal rule, R0 pass first, P2 blocked, no allowance extension), linked from p1-entry-proposal.md:21-25, p1-entry-question.md:23-25 and report.md:229-231; the correction leaves the accepted ceiling and stop rule unchanged, so the acceptance covers it without a new question."
+    },
+    {
+      "finding": 2,
+      "status": "RESOLVED",
+      "evidence": "measure_p1_packet.py:43-47 calls the actual amc_review.evidence assembler; the rows in p1-packet-estimate.json:6-110 match its prefix/header arithmetic (e.g. amc_manage.py 25,172+1,967+34+2=27,175), and 192,832, 32,530, 338,776, 348,776 and 1,224 all recompute."
+    },
+    {
+      "finding": 3,
+      "status": "RESOLVED",
+      "evidence": "p1-entry-proposal.md:45-47 and :54-57 apply the ceiling to every dispatched R1 lap, budget lap 2 as its own row and require measured bytes plus a packet SHA-256 before each dispatch, mirrored at report.md:226-228 and p1-packet-estimate.json:129."
+    },
+    {
+      "finding": 4,
+      "status": "RESOLVED",
+      "evidence": "report.md:158-160 and :181-187, compatibility-failure.json:276-303 and :341-347, and fixtures-and-packets.json:249-273 now use visible bytes consistently with separate bundle sizes, add retry-lap-2 and require the P2 decision; 2+2,592+953,817=956,411 and 1,000,000\u2212956,411=43,589 recompute."
+    },
+    {
+      "finding": 5,
+      "status": "RESOLVED",
+      "evidence": "question-probes.json:16 now records the colour question as closed unanswered, and usage-question.md:3 says the question was answered and superseded by usage-authorization.md."
+    },
+    {
+      "finding": 6,
+      "status": "NOT RESOLVED",
+      "evidence": "Per-record binding labels and capture_script_binding (fixtures-and-packets.json:285-291, repair-validation.md:28) are added, but repair-validation.md:30 leaves the comparison between the revised enrich_provenance.py's committed bytes and its c1825bf7 execution hash as an instruction rather than a recorded result."
+    },
+    {
+      "finding": 7,
+      "status": "RESOLVED",
+      "evidence": "capture_question_resumption.py:30-50 retains the baseline Relay EOF pending.json and events and an actual Controller.recover on a clone (new UUID; old ID asserted absent), inventoried at fixtures-and-packets.json:227-246 and :275-284; baseline-records.md:8-17 and report.md:43-49 disclose the unanswered supersession and the dropped native ID and separate label/description."
+    },
+    {
+      "finding": 8,
+      "status": "RESOLVED",
+      "evidence": "sites-tools.json:7-42 and :46-48 and sites-dependencies.json:11-48 add per-declaration hashes, the hash method and a null advertised version, and report.md:207-212 binds C4 receipts to those hashes plus the skill hash and stops on an audience mismatch instead of falling back to deploy_site_version."
+    },
+    {
+      "finding": 9,
+      "status": "RESOLVED",
+      "evidence": "compatibility-failure.json:2 and :229-308 use project-labelled relative locators, native-question.json:50 and :77-79 redact codexHome, and enrich_provenance.py:12-16, :100, :113-114 and :129 take the external root as an argument and keep the absolute locator only in the ignored dump."
+    }
+  ],
+  "findings": [
+    {
+      "severity": "MINOR",
+      "file": "docs/supporting/codex-usage-feedback/p0/repair-validation.md",
+      "line": 30,
+      "problem": "Carried finding 6: line 30 says 'Verify this against the committed file in the repair commit before review', which is an instruction, not a result, so no record says whether the committed enrich_provenance.py equals the c1825bf7 hash stamped into every annotated record. The same gaps appear elsewhere: p1-packet-estimate.json:2-5 binds generator fb4a29cc at 2dba4758 with no binding label although measure_p1_packet.py is new in this fix range, and fixtures-and-packets.json:249-273 and :285-291 were rewritten after both capture runs by no supplied script.",
+      "fix": "Record the 33559a4d committed hashes of enrich_provenance.py and measure_p1_packet.py and whether each equals its recorded execution hash, add a binding label to p1-packet-estimate.json, and annotate the hand-updated fixtures-and-packets.json sections with their source."
+    },
+    {
+      "severity": "MINOR",
+      "file": "docs/supporting/codex-usage-feedback/p0/p1-entry-proposal.md",
+      "line": 41,
+      "problem": "The 50,000-byte diff row (measure_p1_packet.py:53) has to repeat the new helper, new tests and existing-file growth that rows 38-40 already budget at 56,000 numbered (~50,000 raw) bytes, plus a '+' per line, file/hunk headers, three-line context and replaced lines, so it overruns by more than the 1,224-byte headroom; the 2,414-byte wrapper also omits the ~326-byte fixed preamble and evidence markers in review() (review-source-context.md:176-180). Row 45's 10,000 bytes for lap-2 prior findings, dispositions and fix diff is also smaller than comparable records (the supplied R0 lap-2 reply.json alone is roughly 12-15 KB), so a self-consistent estimate predicts the overrun the pre-coding check exists to catch.",
+      "fix": "Settle the R1 composition before coding (for example, supply each new file once in full and limit the diff to modified existing files, as this R0 packet does), derive the diff and lap-2 allowances from that composition including the preamble, update measure_p1_packet.py, p1-packet-estimate.json, this table and report.md:224-226, and bring the accepted reproposal before coding if lap 2 still exceeds 350,000."
+    },
+    {
+      "severity": "MINOR",
+      "file": "docs/supporting/codex-usage-feedback/p0/report.md",
+      "line": 3,
+      "problem": "Following the finding-1 fix, the report summary still says the P1 sizing decision is pending, and lines 10-11 still say the lap-1 corrections await follow-up review, which contradicts report.md:229-231. p1-entry-question.md:3 still summarizes 'approval pending', unlike the corrected usage-question.md:3.",
+      "fix": "Update report.md:3 and :10-11 to state R0 lap 2's outcome, the accepted P1 basis and that P1 still awaits R0, and change p1-entry-question.md:3 to 'answered; superseded by p1-entry-decision.md' while keeping the verbatim checkpoint body."
+    },
+    {
+      "severity": "MINOR",
+      "file": "docs/supporting/codex-usage-feedback/p0/report.md",
+      "line": 83,
+      "problem": "The reply shape is response-specific and unknown at ask time (capability-inventory.json:16), yet capability-inventory.json:33 ('retain one outstanding question for plain-text delivery') and line 86 ('when no reference arrives') can be read as allowing concurrent questions whenever a reference is expected, which would leave a later plain-text reply uncorrelatable. No ask-side record (p1-entry-question.md, usage-question.md) kept the calling tool-call ID, so the committed evidence cannot match call_a98c362b\u2026 to the P1 ask; correlation for this answer rests on the single outstanding question plus the host's assertion, which is not 'proof'.",
+      "fix": "State that every owning-chat ask keeps exactly one outstanding question whatever reply shape is expected, that P1 saves the tool-call/item reference at ask time and treats a supplied reference that does not match as no decision, and reword line 83 to describe a host-asserted reference consistent with the single outstanding question."
+    }
+  ]
+}

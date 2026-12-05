@@ -1,0 +1,175 @@
+{
+  "subject": "RC-integration/codex",
+  "lap": 1,
+  "findings": [
+    "L1-1",
+    "L1-2",
+    "L1-3"
+  ],
+  "candidate": "17ccc3aab2843079b5e21b30562746b77a804284",
+  "result": "All three supported workflow blockers reproduced in bounded scripted offline fixtures before any product/test edits.",
+  "method": "Offline injected quota error and persisted foreign/legacy metadata; scripted existing native-history fixture only. No actual model/provider call, full suite or product edit.",
+  "not_claimed": [
+    "Actual native quota refusal, paid reviewer outcome, live model/session qualification or full acceptance campaign.",
+    "A product repair, regression-test edit, passing post-fix result or additional review lap."
+  ],
+  "before_evidence": [
+    {
+      "finding": "L1-1",
+      "foreign": false,
+      "fixture": "/tmp/amc-rc-legacy-quota-a4nyfkff",
+      "error": "ValueError",
+      "message": "Continuity requires committed evidence",
+      "preferred_injected_calls": 1,
+      "native_fallback_calls": 0,
+      "preferred": [
+        {
+          "prepared_paths": [
+            "boundary.txt",
+            "value.txt"
+          ],
+          "prompt": "ORIGINAL unsorted subject prompt",
+          "execution_record": "/tmp/amc-rc-legacy-quota-a4nyfkff/docs/supporting/executions/review-synthetic-native-quota-refusal-20261116T104840-ffb37abb395b.md"
+        }
+      ],
+      "dirty": "?? docs/supporting/executions/"
+    },
+    {
+      "finding": "L1-1",
+      "foreign": true,
+      "fixture": "/tmp/amc-rc-foreign-quota-1sv58d0t",
+      "error": "ValueError",
+      "message": "Continuity requires committed evidence",
+      "preferred_injected_calls": 1,
+      "native_fallback_calls": 0,
+      "preferred": [
+        {
+          "prepared_paths": [
+            "boundary.txt",
+            "value.txt"
+          ],
+          "prompt": "ORIGINAL unsorted subject prompt",
+          "execution_record": "/tmp/amc-rc-foreign-quota-1sv58d0t/docs/supporting/executions/review-synthetic-native-quota-refusal-20261116T104841-97285d6eb597.md"
+        }
+      ],
+      "dirty": "?? docs/supporting/executions/"
+    },
+    {
+      "finding": "L1-2",
+      "fixture": "/tmp/amc-rc-foreign-rename-gc5b1kv0",
+      "committed_head": "33cb7f718896fd334ed2213c5f0cfbbee7f8e76d",
+      "old_foreign_sha256": "62efcce24abecdf071d8a4ca43e069b4f1ef770dd854a1a5cfbaf1838086bbcc",
+      "renamed_body": "boundary A\n",
+      "error": "ValueError",
+      "message": "Replacement baseline needs every previously delivered context input"
+    },
+    {
+      "finding": "L1-2-naming-old-file",
+      "error": "ValueError",
+      "message": "Review input is missing, not a file, or too large: boundary.txt"
+    },
+    {
+      "finding": "L1-3",
+      "fixture": "/tmp/tmpxljqfo0_",
+      "scripted_transport_invocations": 1,
+      "no_real_native_calls": true,
+      "review_mode": "baseline",
+      "previous_hashes": {
+        "previous_record_sha256": null,
+        "previous_packet_sha256": null,
+        "previous_reply_sha256": null
+      },
+      "error": "CheckError",
+      "message": "Unable to record Claude lap: [Errno 2] No such file or directory: '/tmp/tmpxljqfo0_/docs/supporting/reviews/continuity-test/lap-1.meta.json'",
+      "output_retained": false,
+      "sidecar_retained": false,
+      "session_states": [
+        "reply-validated"
+      ],
+      "attempt": "/tmp/tmpxljqfo0_/docs/supporting/temp/amc/review-review-20261116T104841-34d04bd6ae23"
+    }
+  ],
+  "secondary_packet_diagnostic": {
+    "method": "Direct packet recomposition only, not a fallback workaround or model dispatch",
+    "fixture": "/tmp/amc-rc-legacy-quota-a4nyfkff",
+    "original_paths": [
+      "value.txt",
+      "boundary.txt"
+    ],
+    "preferred_delivered_order": [
+      "boundary.txt",
+      "value.txt"
+    ],
+    "repacket_manifest": [
+      {
+        "actual_file": "/tmp/amc-rc-legacy-quota-a4nyfkff/boundary.txt",
+        "metadata_path": "value.txt",
+        "hash_matches_actual": true
+      },
+      {
+        "actual_file": "/tmp/amc-rc-legacy-quota-a4nyfkff/value.txt",
+        "metadata_path": "boundary.txt",
+        "hash_matches_actual": true
+      }
+    ],
+    "previous_lap_sections": 2
+  },
+  "source_hashes": {
+    "codex/scripts/amc_review.py": "61c1e05d602ebe0754f96347e2c10569ed34eae0d7d624f054fea8c40fbf9b8d",
+    "codex/scripts/amc_review_session.py": "6ab44a2def4b664659d700e823ca5148ba6418258cad9466fed36ff206949aae",
+    "common/scripts/amc_check.py": "4c237ccb81546618408277e1826709f7069852f2419c9fd43f91c4aaccb34aa2",
+    "codex/tests/test_review_sessions.py": "efac125e177c0d499f8c937e56ff3c304dfddd77d2297691956fc9c7877f8913",
+    "common/tests/test_common_layer.py": "8af1000167c9bc03ef30ab9dfe6c6de3efada8bb8fad6a96ed6a9840defdd54d"
+  },
+  "scratch": {
+    "docs/supporting/codex-usage-feedback/dump/rc-integration-fixes/investigate.py": "f11006c691cdd36d3015386d150243e2c0ada5fbcbb6c9a513d538e222e06411",
+    "docs/supporting/codex-usage-feedback/dump/rc-integration-fixes/before.json": "a5cf1e1f98b8ee4131d372f2b045821a6d87327264725d26e245f243ec2dc83f"
+  },
+  "severity_assessment": "Unlike the RI result-boundary exposure, these failures happen directly in supported fallback, ordinary committed rename/deletion follow-up and canonical baseline recording. L1-1 prevents qualified alternate routing after explicit preferred quota evidence; L1-2 stops the chain before dispatch for an ordinary fix; L1-3 consumes a scripted review completion then makes recording impossible. Raw BLOCKING classifications are supported; no downgrade or waiver proposed.",
+  "proposals": {
+    "L1-1": {
+      "source": "codex/scripts/amc_review.py _review_selected; codex/scripts/amc_review_session.py Session.packet",
+      "minimal_fix": "Retain caller original prompt and original evidence tuple separately. Preferred historical baseline preparation gets local variables; inherited fallback is rebuilt exactly once from original paths/evidence/prompt. Pass the exact failed preferred attempt identity into packet assembly so its one public execution record can be excluded from dirty-evidence refusal.",
+      "safeguards": [
+        "The exception must derive from the caught ReviewFailure whose native_quota_refusal evidence was explicitly verified, bind the same root/subject/lap, and stay under this owner\u2019s known attempt/execution directories.",
+        "Allow only that exact public execution record, not all execution files, arbitrary dirty project content or a forged pending-session path.",
+        "Do not sort or mutate original inputs relative to caller paths; do not append prior-lap context twice. Keep usage-gate fallback behavior intact.",
+        "In a legacy/foreign project whose execution directory has no tracked records, Git status aggregates it as ?? docs/supporting/executions/. Use exact untracked-file enumeration where needed so the one-file exception works without permitting the entire directory; unrelated execution files must still block."
+      ],
+      "regression_tests": [
+        "In ProductionSession helpers, legacy prior lap and foreign prior lap each get an explicit scripted quota refusal after preferred baseline assembly. Qualified fake alternate completes once and canonical lap2 records; neither real native route is called.",
+        "Use unsorted [value.txt,boundary.txt]; assert every delivered path/hash/body matches its actual source and exactly one previous-lap/carried-findings section is supplied.",
+        "Introduce an unrelated dirty file (and separately another execution record): fallback must refuse before fake alternate dispatch; only exact failed preferred record is allowed."
+      ]
+    },
+    "L1-2": {
+      "source": "codex/scripts/amc_review_session.py Session.packet, with any minimal prior_lap provenance retention in codex/scripts/amc_review.py",
+      "minimal_fix": "For missing required foreign project/worktree context only, prove that it existed in the prior recorded source with the exact foreign SHA and is absent at current committed HEAD. Add an explicit source/path/foreign-SHA attributed deletion tombstone to replacement baseline and retained manifest; include full current renamed replacement body and current full subject diff.",
+      "safeguards": [
+        "An omitted still-existing required boundary remains an error; do not treat it as deleted merely because it was absent from current arguments.",
+        "An unstaged deletion, untracked rename, symlink replacement, unresolved source revision or mismatched prior hash refuses. Existing foreign plugin/common inputs continue requiring explicit context; project deletion handling is not a universal missing-input bypass.",
+        "Tombstone provenance retains exact source type, original path, prior hash and recorded revision where available, plus current committed deletion revision. No placeholder file or invented prior body is created."
+      ],
+      "regression_tests": [
+        "Foreign lap receives boundary.txt; commit git mv boundary.txt renamed.txt and a real fix. Packet and fake follow-up recording pass, contain renamed full body, exact old SHA/source deletion tombstone and carried finding once.",
+        "Committed deletion without replacement is covered separately; same old foreign input omission while it still exists remains rejected.",
+        "Uncommitted deletion/rename, wrong foreign SHA, symlink and unsupported missing foreign plugin/common boundary refuse before dispatch."
+      ]
+    },
+    "L1-3": {
+      "source": "common/scripts/amc_check.py validate_review_session",
+      "minimal_fix": "When the prior sidecar is genuinely absent on a legacy record, permit only a fresh baseline with all previous_* hashes null. Continue rejecting continued mode. Keep sibling sidecar scanning outside that conditional so replay/session reuse checks always run.",
+      "safeguards": [
+        "Malformed or present-but-unreadable sidecar is not legacy absence. Do not weaken prior_lap native-pair validation or allow a native-provenance lap with its metadata removed to become legacy.",
+        "Missing sidecar cannot justify a continued segment or nonnull previous record/packet/reply hashes.",
+        "Scan every sibling sidecar except the exact current output: reused session on baseline and reused native-turn/session result remain rejected."
+      ],
+      "regression_tests": [
+        "Existing ProductionSession scripted native-history fixture dispatches baseline lap2 after legacy lap1 with no sidecar; actual Codex record_lap succeeds, outputs remain, canonical session becomes terminal and no native resend occurs.",
+        "Common-layer checks: absent prior sidecar plus baseline/null hashes is allowed; same absence plus continued/non-null prior hashes refuses.",
+        "Place an older sibling sidecar reusing this session and/or native turn; reject despite immediate prior legacy lap lacking a sidecar. Preserve malformed-sidecar/native-missing-sidecar refusal tests."
+      ]
+    }
+  },
+  "implementation_gate": "No product/test edit is authorized by this investigation. Parent must complete the pre-repair exact complete-packet estimate and authorize the narrow repair first; afterward run only meaningful focused regressions and required shared suites under the existing plan, then original subject follow-up. No Claude edits."
+}

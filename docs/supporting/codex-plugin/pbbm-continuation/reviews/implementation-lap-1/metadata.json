@@ -1,0 +1,141 @@
+{
+  "session_id": "1526ef0b-3043-466c-bc16-9ca2b9aec0e2",
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 73670,
+    "cache_read_input_tokens": 2470,
+    "output_tokens": 48050,
+    "output_tokens_details": {
+      "thinking_tokens": 45681
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 73670,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 48050,
+        "cache_read_input_tokens": 2470,
+        "cache_creation_input_tokens": 73670,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 73670
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 48050,
+      "cacheReadInputTokens": 2470,
+      "cacheCreationInputTokens": 73670,
+      "webSearchRequests": 0,
+      "costUSD": 1.550862,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 45681,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 73670,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "duration_ms": 473179,
+  "num_turns": 2,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "rate_limits": [
+    {
+      "status": "allowed_warning",
+      "resetsAt": 1794034800,
+      "rateLimitType": "seven_day",
+      "utilization": 0.87,
+      "overageStatus": "rejected",
+      "overageDisabledReason": "org_level_disabled",
+      "isUsingOverage": false,
+      "surpassedThreshold": 0.75,
+      "unifiedWindows": {
+        "five_hour": {
+          "utilization": 0.19,
+          "resetsAt": 1793932200,
+          "status": "allowed"
+        },
+        "seven_day": {
+          "utilization": 0.87,
+          "resetsAt": 1794034800,
+          "status": "allowed_warning",
+          "surpassedThreshold": 0.75
+        }
+      },
+      "overageEnabled": false
+    }
+  ],
+  "effort": "xhigh",
+  "effort_status": "Current effort level: xhigh (Deeper reasoning than high, just below maximum (on supported models))",
+  "inputs": [
+    {
+      "path": "docs/supporting/codex-plugin/pbbm-continuation/plan.md",
+      "sha256": "481a46acc461ef49fddbb6123a464a5798cea65472715ae22d3abbbea36e6f7f"
+    },
+    {
+      "path": "docs/supporting/codex-plugin/pbbm-continuation/reviews/plan-lap-2/reply.json",
+      "sha256": "fdb0871ac28b7ed782b45a3cbbf6f4276d2042bf75452f533333c8f593476d1f"
+    },
+    {
+      "path": "docs/supporting/codex-plugin/pbbm-continuation/validation.md",
+      "sha256": "20120de2fabf4a2da2aaf018086e616fe703c6d16111c769f444bf196f9b354e"
+    },
+    {
+      "path": "docs/supporting/codex-plugin/pbbm-continuation/implementation.patch",
+      "sha256": "0bfa000b2519e88e96dcb66a25b8655df337d61dd25e2eba0c3eb49bfe170d22"
+    },
+    {
+      "path": "codex/scripts/amc_run.py",
+      "sha256": "a00486b5725ddf23784a9e7f66d9e210e6151b09b463c8d8ac043f12e010f711"
+    },
+    {
+      "path": "codex/scripts/amc_manage.py",
+      "sha256": "6b247d0c88ba9f03cb89e45761981fe45f7011fb792f8e6b3544ce14dfa7ebcb"
+    },
+    {
+      "path": "codex/scripts/amc_pbbm.py",
+      "sha256": "8de2e17a45dffa7320ec210989a7b35b711680254aa429ccd9dfa94ac168b37b"
+    },
+    {
+      "path": "codex/scripts/amc_state.py",
+      "sha256": "a87267211cc5bda99bd85acdf7c1f243e1f18272d34bc11e7558addebb86c383"
+    },
+    {
+      "path": "codex/scripts/amc_evidence.py",
+      "sha256": "c7c02f27cadddf46cef789ba4625de2a45bd208b61cf8371dec37be8ca5a3b47"
+    },
+    {
+      "path": "codex/scripts/amc_rpc.py",
+      "sha256": "a85b46232b8c43bb84e4967d6f68f43ed8a522d34fe82ecc2ca6ed5c64b2c4bc"
+    },
+    {
+      "path": "codex/tests/test_pbbm.py",
+      "sha256": "4e8565aa85ede0a90c293fb386856474343a241fd21abb41d23f4a7e88e53387"
+    },
+    {
+      "path": "codex/skills/pbbm/SKILL.md",
+      "sha256": "76408ce16c99d17989559e30517407c059a33f72734be91d35114d83c5849778"
+    },
+    {
+      "path": "codex/reference/host-codex.md",
+      "sha256": "08d2591fc794d830ce14283a2286bc92c01bf699b3212574a8030e7072ec17f6"
+    }
+  ]
+}

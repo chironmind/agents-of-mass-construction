@@ -1,0 +1,39 @@
+diff --git a/codex/scripts/amc_preflight.py b/codex/scripts/amc_preflight.py
+index 79e809c8..8a10c57a 100644
+--- a/codex/scripts/amc_preflight.py
++++ b/codex/scripts/amc_preflight.py
+@@ -38 +38,2 @@ def review_budget_preflight(root):
+-            if pending!=scope:continue
++            # Qualification/checkpoint commits move HEAD; dispatch re-admits current source.
++            if {k:v for k,v in pending.items() if k!='source_revision'}!={k:v for k,v in scope.items() if k!='source_revision'}:continue
+diff --git a/codex/tests/test_review_budget.py b/codex/tests/test_review_budget.py
+index 822e5f73..98b828a8 100644
+--- a/codex/tests/test_review_budget.py
++++ b/codex/tests/test_review_budget.py
+@@ -398,0 +399,26 @@ class ReviewBudget(Repo):
++
++    def test_split_resume_survives_checkpoint_and_qualification_commits(self):
++        import amc_preflight
++        spec=importlib.util.spec_from_file_location('budget_split_resume_fixture',PACKAGE.parent/'common/tests/test_amc_check.py')
++        module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
++        fixture=module.ReviewPartitions('test_inflight_split_preserves_numbering_owners_and_cross_part_gate')
++        fixture.setUp();self.addCleanup(fixture.tearDown);fixture.declare();manage.initialize(fixture.dir)
++        subject=fixture.children[0];scope=review.subject_scope(fixture.dir,subject)
++        for valid in (True,False):
++            run=Execution(fixture.dir,'review','pending-split');saved=copy.deepcopy(scope)
++            if not valid:saved['split']['sha256']='wrong-declaration'
++            (run.path/'instructions.md').write_text('Review synthetic child')
++            review.save_resume(run,fixture.dir,[],None,'HEAD',[],subject,saved,60)
++            run.update('failed',review_scope=saved,diagnostic='Review profile unqualified')
++        fixture.commit()  # Blocker checkpoint advances HEAD past the stored source revision.
++        def qualify(root,*args):
++            fixture.write('qualification-marker','Synthetic qualification commit\n');fixture.commit()
++            return {'receipt':'synthetic-receipt','receipt_sha256':'synthetic-hash'}
++        with patch.object(budget,'qualify',side_effect=qualify),patch.object(usage,'budget',return_value='ok'):
++            result=amc_preflight.review_budget_preflight(fixture.dir)
++        self.assertEqual(result['state'],'qualified');self.assertEqual(len(result['resume_reviews']),1)
++        self.assertEqual(result['resume_reviews'][0]['review_scope'],scope)
++        self.assertIn('--subject '+subject+' --lap 3',result['resume_reviews'][0]['command'])
++        current=review.subject_scope(fixture.dir,subject)
++        self.assertNotEqual(current['source_revision'],scope['source_revision'])
++        self.assertEqual(current['split'],scope['split']);self.assertEqual(current['lap'],3)

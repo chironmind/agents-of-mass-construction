@@ -1,0 +1,43 @@
+{
+  "result": "PASS",
+  "status": "conditional approval activated",
+  "reviewed_source": "a994b256056ee4a6c3d1adcab28538fe82bc5180",
+  "verdict": "ready",
+  "open_findings": 0,
+  "R0_completed": 11,
+  "R0_limit": 11,
+  "R2_completed": 3,
+  "R2_limit": 9,
+  "native_session": "01a1d4c0-842d-74f2-8c7f-b98eda02f13d",
+  "native": {
+    "provider": "codex",
+    "model": "gpt-6.1-sol",
+    "effort": "xhigh",
+    "session_id": "01a1d4c0-842d-74f2-8c7f-b98eda02f13d",
+    "native_cli": "amc/0.167.2",
+    "fresh_thread": true,
+    "sandbox": {
+      "type": "readOnly",
+      "networkAccess": false
+    },
+    "effective_controls_verified": true,
+    "mcp_tools_empty": true,
+    "context_window": 475000,
+    "final_native_context_tokens": 135355,
+    "aggregate_visible_bytes": 455534,
+    "observed_tool_items": []
+  },
+  "unchanged_bound_files": {
+    "r2-entry-amendment-proposal.md": "575a8acc69d4564a7cfd825ca1f143a5429164e4492e6e3185af1a1846affdb3",
+    "r2-entry-gate-proposal.json": "2fe15966c382aab1e080af834d066fab7fc3db446ad5decf0195016dc6ac4b2c",
+    "r2-entry-schedule-proposal.diff": "a46c9be9390f17188c7612fcabdc950c98764dc5bb753f401376270a94373a2e"
+  },
+  "review_schedule_sha256": "d15724190b076d0ca0b89fc95d111e7cffd9d328291880d2f843ff434e253ab0",
+  "review_proofs": {
+    "docs/supporting/codex-usage-feedback/reviews/r0-lap-11/reply.json": "e16cf6f9f4ce25071df87d47c3d4ad1d995df253bf2fd44454a462d75822b0b1",
+    "docs/supporting/codex-usage-feedback/reviews/r0-lap-11/metadata.json": "0c193143a5ab3ef306144b12dab75deb84c14a937dbcb0d8235298ebd306ba75",
+    "docs/supporting/codex-usage-feedback/reviews/r0-lap-11/review.md": "fad425238c8fff0e5947b58569f8bd5f6de0a63c72092dc21763a4f36bec4347",
+    "docs/supporting/codex-usage-feedback/reviews/r0-ledger.json": "4515b52c9183322e00532b94344d8d9ae74b92b50f3535353320804e38e078aa"
+  },
+  "next_gate": "R2-B full first-review estimate with actual amendment evidence before coding"
+}

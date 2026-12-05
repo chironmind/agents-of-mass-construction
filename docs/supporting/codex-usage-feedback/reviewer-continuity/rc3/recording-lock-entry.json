@@ -1,0 +1,261 @@
+{
+  "subject": "RC-integration/codex",
+  "baseline": "40d1822177d57ee74a034ce0b5230074b1597130",
+  "authority": "reviewer-continuity/approval.json; resumption-2026-11-15/codex-first-decision.md",
+  "kind": "pre-correction first-review estimate; no review dispatch",
+  "source_selection": "All product interfaces and Codex test modules in full; explicit full-definition Claude fixture/test selection, ranges and reason below. Same review subject and required behaviour; no subject split.",
+  "files": [
+    {
+      "path": "common/CHARTER.md",
+      "bytes": 27411,
+      "sha256": "158d6bd137b50565e3050f180804db000aabe46351262160ba0519a538373770"
+    },
+    {
+      "path": "common/scripts/amc_check.py",
+      "bytes": 111429,
+      "sha256": "c930e648be04de7c68a2575944497cda996d037804bf0701a55bd88d30f6e8bd"
+    },
+    {
+      "path": "common/scripts/amc_review_policy.py",
+      "bytes": 2188,
+      "sha256": "9875a40657eb3cfcb8b0b63dffff637376360fa33fcd65893c83e92002da48a8"
+    },
+    {
+      "path": "common/scripts/amc_context.py",
+      "bytes": 27901,
+      "sha256": "d6975f9395d56b65660a0ddc6279b7f47e0313a7e9737605b19e0b8bcf3f5cab"
+    },
+    {
+      "path": "common/schemas/review.schema.json",
+      "bytes": 1497,
+      "sha256": "8d9c7263285738d8adc54716ee408d0ad892132116f22b7482afe0b61f5a8d9f"
+    },
+    {
+      "path": "codex/scripts/amc_review.py",
+      "bytes": 56118,
+      "sha256": "35a2502f84fcbd5ad0befc9d040d5989224212fd8c81a698c435645239585155"
+    },
+    {
+      "path": "codex/scripts/amc_review_session.py",
+      "bytes": 45166,
+      "sha256": "6ab44a2def4b664659d700e823ca5148ba6418258cad9466fed36ff206949aae"
+    },
+    {
+      "path": "codex/scripts/amc_host.py",
+      "bytes": 8060,
+      "sha256": "83f62522130c4881bb26b012ef8a320248dd8e21cdc440d31ee8ab9feccc33a8"
+    },
+    {
+      "path": "codex/tests/test_review_sessions.py",
+      "bytes": 35981,
+      "sha256": "26b9aa78b7be7dec122d40042244509214b55712a25896a25fbae002d815846c"
+    },
+    {
+      "path": "codex/tests/test_shared_runtime.py",
+      "bytes": 12930,
+      "sha256": "24421464f44708cb6df63ae8d8640e7545bc4d7e16dce3c3199ee50bee3fde68"
+    },
+    {
+      "path": "claude/scripts/amc_codex_review.py",
+      "bytes": 77775,
+      "sha256": "21c7f43d2f970ca815d6b9f03fab838d9b0e66577192f12532e4fb810046e4db"
+    },
+    {
+      "path": "claude/tests/test_codex_review.py",
+      "bytes": 87913,
+      "sha256": "74ed04308f0560b5c36aba70c50a95a7aefa44d682e6893092dba141d3b0406a",
+      "selected_definition_ranges": [
+        [
+          1,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          11,
+          11
+        ],
+        [
+          12,
+          12
+        ],
+        [
+          13,
+          13
+        ],
+        [
+          14,
+          14
+        ],
+        [
+          15,
+          15
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          17
+        ],
+        [
+          18,
+          18
+        ],
+        [
+          19,
+          19
+        ],
+        [
+          21,
+          21
+        ],
+        [
+          22,
+          22
+        ],
+        [
+          23,
+          23
+        ],
+        [
+          24,
+          24
+        ],
+        [
+          25,
+          25
+        ],
+        [
+          26,
+          26
+        ],
+        [
+          28,
+          147
+        ],
+        [
+          150,
+          156
+        ],
+        [
+          159,
+          163
+        ],
+        [
+          166,
+          167
+        ],
+        [
+          170,
+          173
+        ],
+        [
+          176,
+          263
+        ],
+        [
+          683,
+          897
+        ],
+        [
+          900,
+          961
+        ],
+        [
+          1216,
+          1223
+        ],
+        [
+          1226,
+          1244
+        ],
+        [
+          1247,
+          1311
+        ],
+        [
+          1314,
+          1314
+        ],
+        [
+          1315,
+          1316
+        ]
+      ],
+      "selected_bytes": 38908,
+      "selected_sha256": "f4e8d03e7830177407ffe5fa9ff62d667ab118f5b2a475f4668a6e57b3e6ce52",
+      "selection_reason": "All fixture setup and scripted transport, plus complete recording/recovery/lock/metadata/compatibility classes. Unchanged individual transport-capacity, activity, boundary and deliverable tests are outside this Codex recording correction; their original reviews and current suite evidence remain reusable, and native qualification is separately required."
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/reviewer-continuity/plan.md",
+      "bytes": 26117,
+      "sha256": "c11274f855a0c5a11d5e09f07aff25d8f73806918596b13854685e208e114cb3"
+    },
+    {
+      "path": "docs/supporting/review-policy.md",
+      "bytes": 1815,
+      "sha256": "39731d5f9c05dfb9f5ea885d944b0e68548858389ae0e4c788f343239deef345"
+    }
+  ],
+  "serialized_source_envelope_bytes": 491316,
+  "estimated_additional_bytes": {
+    "fix_and_tests_and_diff": 14000,
+    "offline_probe_and_results": 18000,
+    "current_native_qualification_and_validation": 24000,
+    "instructions_and_metadata": 6000
+  },
+  "transport_reserve": 12000,
+  "ceiling": 600000,
+  "first_review_complete_estimate": 565316,
+  "fits": true,
+  "full_cycle_forecast": [
+    {
+      "lap": 1,
+      "complete_estimate": 565316,
+      "fits": true
+    },
+    {
+      "lap": 2,
+      "complete_estimate": 585316,
+      "fits": true
+    },
+    {
+      "lap": 3,
+      "complete_estimate": 605316,
+      "fits": false
+    },
+    {
+      "lap": 4,
+      "complete_estimate": 625316,
+      "fits": false
+    },
+    {
+      "lap": 5,
+      "complete_estimate": 645316,
+      "fits": false
+    }
+  ],
+  "forecast_assumption": "Each correction adds 20,000 bytes for findings, revision evidence and growth; this is not a guarantee or a budget reset.",
+  "dispatch_gate": "Remeasure the actual complete request, all required interfaces and current qualification evidence before any dispatch. This estimate neither qualifies a route nor starts a review.",
+  "prior_estimate": "recording-lock-entry-initial.json retains the all-Claude-tests estimate; its excess was unrelated unchanged test classes, not omitted product interfaces."
+}

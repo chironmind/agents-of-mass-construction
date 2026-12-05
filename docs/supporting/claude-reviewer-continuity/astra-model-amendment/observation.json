@@ -1,0 +1,233 @@
+{
+  "state": "PASS",
+  "purpose": "Synthetic model/window observation only",
+  "source_revision": "1de9b764e301f0533e231f95e0a99e3916d3e654",
+  "script_sha256": "4a6ef0279d503ffec2db4d072c9c02367e45e2b26d7201e0a1870817ff13f55d",
+  "direction_sha256": "dc33f1e072aad8603e44e6ee34c2c3a5361c4c345036a274c00f90257bbcb88e",
+  "native_adapter_source": {
+    "amc_review_codex.py": "15a1252ca090331188fa38f2f9b74bafdd650e925e7a2a8b706026ab28140385",
+    "amc_rpc.py": "b51cbb026674c70cadb997cbf7addf19c010458ef2881982647e40c8d3c352f9",
+    "amc_review.py": "6da42d8a03946929beb22bf549b991d6cea71aaaa89b02ea69a42704a7efa4c9"
+  },
+  "cli_version": "codex-cli 0.167.2",
+  "private_evidence": "docs/supporting/codex-usage-feedback/dump/reviewer-fallback/native-product-fixture-1/docs/supporting/temp/amc/probe-astra-window-observation-20261114T214817-1ab9312150cb",
+  "requested_model": "gpt-6-astra",
+  "effort": "xhigh",
+  "requested_context_window": 500000,
+  "expected_effective_window": 475000,
+  "reserves": {
+    "output": 128000,
+    "host": 64000,
+    "safety": 64000
+  },
+  "environment_selection": [],
+  "formal_review_laps_used": 0,
+  "product_qualification": false,
+  "effective_profile": {
+    "model": "gpt-6-astra",
+    "model_reasoning_effort": "xhigh",
+    "model_context_window": 500000
+  },
+  "pre_thread_usage_admission": "ok",
+  "thread_start": {
+    "model": "gpt-6-astra",
+    "reasoningEffort": "xhigh",
+    "modelProvider": "openai",
+    "sandbox": {
+      "type": "readOnly",
+      "networkAccess": false
+    },
+    "approvalPolicy": "never",
+    "environments": []
+  },
+  "session_id": "01a1dc08-5eb8-75d2-ac42-ab89ddc1c85b",
+  "native_cli": "amc/0.167.2",
+  "effective_context_window": 475000,
+  "actual_request_bytes": {
+    "format": "actual-json-rpc-request-bytes-v1",
+    "counted_methods": [
+      "thread/start",
+      "turn/start"
+    ],
+    "serialization": "json.dumps defaults, UTF-8 bytes, trailing newline",
+    "limit": 588000,
+    "total_bytes": 3761,
+    "requests": [
+      {
+        "method": "thread/start",
+        "id": 5,
+        "bytes": 996,
+        "sha256": "3eafb70ef2a19c706ba61a65a36d865ffeaeb49aab4d5b0b756e795fe9775712",
+        "cumulative_bytes": 996,
+        "path": "codex.actual-request-1.json",
+        "state": "written"
+      },
+      {
+        "method": "turn/start",
+        "id": 8,
+        "bytes": 648,
+        "sha256": "e0ff60c3a460c8c7ebabeee6866dcad47cd2dcccd07c85801048023210fa052b",
+        "cumulative_bytes": 1644,
+        "path": "codex.actual-request-2.json",
+        "state": "written"
+      },
+      {
+        "method": "turn/start",
+        "id": 10,
+        "bytes": 429,
+        "sha256": "760a58d0a4c4af8451b6ad32d07157f47c5f9d9c2d4a91e7a4090b242b11193a",
+        "cumulative_bytes": 2073,
+        "path": "codex.actual-request-3.json",
+        "state": "written"
+      },
+      {
+        "method": "turn/start",
+        "id": 12,
+        "bytes": 1688,
+        "sha256": "b9930973039fcfffea61b0e80e56384bd83b2003bcf59d121ce903f07ecae75c",
+        "cumulative_bytes": 3761,
+        "path": "codex.actual-request-4.json",
+        "state": "written"
+      }
+    ],
+    "refusals": []
+  },
+  "native_turns": [
+    {
+      "label": "evidence-1",
+      "admission": {
+        "prior_native_context_tokens": 0,
+        "next_visible_bytes": 991,
+        "reserves": {
+          "output": 128000,
+          "host": 64000,
+          "safety": 64000
+        },
+        "demand": 256991,
+        "context_window": 475000
+      },
+      "usage_admission": "ok",
+      "usage_read": {
+        "verified": true,
+        "checked_at": 1794692898.536013
+      },
+      "wire_sha256": "2166bb6949c218c0325ded27f3dbe2d63d110fed143bff0e3882a2d8b6a5c059",
+      "turn_id": "01a1dc08-61a8-7a52-aaa9-a8c16598fcb9",
+      "usage": {
+        "total": {
+          "totalTokens": 9302,
+          "inputTokens": 9251,
+          "cachedInputTokens": 0,
+          "cacheWriteInputTokens": 0,
+          "outputTokens": 51,
+          "reasoningOutputTokens": 34
+        },
+        "last": {
+          "totalTokens": 9302,
+          "inputTokens": 9251,
+          "cachedInputTokens": 0,
+          "cacheWriteInputTokens": 0,
+          "outputTokens": 51,
+          "reasoningOutputTokens": 34
+        },
+        "modelContextWindow": 475000
+      },
+      "reply": "{\"received\":1}"
+    },
+    {
+      "label": "evidence-2",
+      "admission": {
+        "prior_native_context_tokens": 9302,
+        "next_visible_bytes": 771,
+        "reserves": {
+          "output": 128000,
+          "host": 64000,
+          "safety": 64000
+        },
+        "demand": 266073,
+        "context_window": 475000
+      },
+      "usage_admission": "ok",
+      "usage_read": {
+        "verified": true,
+        "checked_at": 1794692902.5749218
+      },
+      "wire_sha256": "03ea54d97fddd6fa6ed5c724d066c7eab4066a551863ef7833f436f235795f3c",
+      "turn_id": "01a1dc08-727e-71b0-9f9f-a4a06fa5e74e",
+      "usage": {
+        "total": {
+          "totalTokens": 18662,
+          "inputTokens": 18576,
+          "cachedInputTokens": 0,
+          "cacheWriteInputTokens": 0,
+          "outputTokens": 86,
+          "reasoningOutputTokens": 52
+        },
+        "last": {
+          "totalTokens": 9360,
+          "inputTokens": 9325,
+          "cachedInputTokens": 0,
+          "cacheWriteInputTokens": 0,
+          "outputTokens": 35,
+          "reasoningOutputTokens": 18
+        },
+        "modelContextWindow": 475000
+      },
+      "reply": "{\"received\":2}"
+    },
+    {
+      "label": "final-review",
+      "admission": {
+        "prior_native_context_tokens": 9360,
+        "next_visible_bytes": 2030,
+        "reserves": {
+          "output": 128000,
+          "host": 64000,
+          "safety": 64000
+        },
+        "demand": 267390,
+        "context_window": 475000
+      },
+      "usage_admission": "ok",
+      "usage_read": {
+        "verified": true,
+        "checked_at": 1794692906.770847
+      },
+      "wire_sha256": "4bc83a069756b9242f4b526d2d3e3c63d97dec564f233ec48bb28ab94ed73c16",
+      "turn_id": "01a1dc08-814f-7850-9ef1-05d101c6de58",
+      "usage": {
+        "total": {
+          "totalTokens": 28472,
+          "inputTokens": 28176,
+          "cachedInputTokens": 0,
+          "cacheWriteInputTokens": 0,
+          "outputTokens": 296,
+          "reasoningOutputTokens": 147
+        },
+        "last": {
+          "totalTokens": 9810,
+          "inputTokens": 9600,
+          "cachedInputTokens": 0,
+          "cacheWriteInputTokens": 0,
+          "outputTokens": 210,
+          "reasoningOutputTokens": 95
+        },
+        "modelContextWindow": 475000
+      },
+      "reply": "{\"verdict\":\"not ready\",\"resolved\":[],\"findings\":[{\"severity\":\"BLOCKING\",\"file\":\"first.py\",\"line\":2,\"problem\":\"The function subtracts b from a instead of adding them.\",\"fix\":\"Replace `return a-b` with `return a+b`.\"},{\"severity\":\"BLOCKING\",\"file\":\"last.py\",\"line\":2,\"problem\":\"The function multiplies a and b instead of adding them.\",\"fix\":\"Replace `return a*b` with `return a+b`.\"}]}"
+    }
+  ],
+  "rollout_sha256": "04f82ffbbb738c0786c26234b66b06f67cf0b3147e03389cf7bf8065d73bf9da",
+  "turn_contexts": 3,
+  "declaration_records": [
+    {
+      "tools_type": "list",
+      "tools_sha256": "948c07dc593f2594083cc836bb6bca4b3101f90f988ba5230979565fa3692a8f",
+      "empty": false
+    }
+  ],
+  "no_declared_tools_observed": false,
+  "observed_tool_items": [],
+  "global_config_unchanged": true,
+  "limits": "Small synthetic staged flow, not a stress test of the advertised maximum, not a project review or qualification of the future Claude-owned adapter."
+}

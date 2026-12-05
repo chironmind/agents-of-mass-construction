@@ -1,0 +1,53 @@
+{
+  "verdict": "ready",
+  "resolved": [
+    {
+      "finding": 1,
+      "status": "RESOLVED",
+      "evidence": "Resolved for its blocking trigger: codex/scripts/amc_sites.py:269-277 removes only an exact, whitespace-preceded default `xmlns=\"http://www.w3.org/2000/svg\"` declaration, and only from a scan copy of .html/.htm/.svg text, while the saved bytes and the reference loop (278-282) still use the original text; codex/tests/test_sites.py:81-106 saves a namespaced SVG both as an asset and as the entry with unchanged bytes, and still refuses a remote namespace, that W3C URL used as an href, and fetch(); validation.json reports the test failing before the fix and passing in the 564-test run (reported, not run here); the remaining link and other-namespace refusals are reassessed as new finding 1."
+    },
+    {
+      "finding": 2,
+      "status": "RESOLVED",
+      "evidence": "codex/reference/visuals.md:74-75 and :130, and the brief-writer guidance at codex/reference/host-codex.md:514-516, now name `<deliverable-root>/supporting/visuals/`, matching amc_assets.py:126; codex/tests/test_iteration.py:542-559 starts a real nested deliverable, runs the actual begin/finish in a builder worktree, reads the three prefixes from the Builder file scope section and passes the real cmd_diff gate; this test is reported as failing before the fix and passing after."
+    },
+    {
+      "finding": 3,
+      "status": "NOT RESOLVED",
+      "evidence": "Deferred under policy and not reopened: codex/scripts/amc_sites.py:178-184 still names the export directory only by the projection digest, while index.html depends on the template and render(); there is no new impact or evidence."
+    },
+    {
+      "finding": 4,
+      "status": "NOT RESOLVED",
+      "evidence": "Deferred under policy and not reopened: safe_text at codex/scripts/amc_sites.py:61 still redacts only absolute paths under /home, /Users and /tmp, and amc_sites.py:37-38 still rejects hosting, so the pre-hosting condition is unchanged."
+    },
+    {
+      "finding": 5,
+      "status": "NOT RESOLVED",
+      "evidence": "Partly addressed but still deferred: codex/tests/test_sites.py:81-106 adds the namespaced-SVG case, but nothing yet tests an input without presentation(), the Relay presentation/presentation_result framing (codex/scripts/amc_pbbm.py:82-84, 113-120), or save_design in a nested deliverable or with a Site binding."
+    }
+  ],
+  "findings": [
+    {
+      "severity": "MINOR",
+      "file": "codex/scripts/amc_sites.py",
+      "line": 276,
+      "problem": "Workflow: saving a design export with save-design. Trigger: besides the now-exempt default declaration, the file contains another fixed declaration or an inert URL. Examples: `xmlns:xlink=\"http://www.w3.org/1999/xlink\"`, which Illustrator, Sketch, and Figma exports that contain images add by default; Inkscape's `xmlns:svg`/sodipodi namespaces; an SVG 1.1 DOCTYPE; an XHTML `xmlns`; or an ordinary `<a href=\"https://...\">` link. Evidence: lines 269-275 strip only the exact `xmlns=` SVG string. Any remaining `https?://` then refuses with 'cannot depend on a network resource', which names the file but not the matched text. sites.md:60 tells users only that network dependencies block selection. Impact: these portable designs are refused with a misleading message until the owner rewrites the export (drop an unused xlink declaration, use SVG 2 `href`, remove links) or skips. No bytes are lost. Origin: what remains after the deliberately narrow L1-1 fix; validation.json discloses it. This is inferred from the code path, not executed. Severity: MINOR. Every renderable SVG can now be saved once optional declarations are removed, the refusal fails closed, and the limit is disclosed. The orchestrator may upgrade it if tool-exported SVG or HTML designs with links are a required release input.",
+      "fix": "State in codex/reference/sites.md:60 that any remaining http(s) text (non-default namespace or DOCTYPE URLs, external links, inert script strings) is refused and must be removed or rewritten, for example xlink:href to href, and include the matched URL in the refusal message."
+    },
+    {
+      "severity": "MINOR",
+      "file": "codex/scripts/amc_sites.py",
+      "line": 305,
+      "problem": "P6 lists the pending question among the facts the progress page shows. sites.md:20-23, under 'Local progress export', says validated stage/approval/wave questions can show a redacted question and options. Trigger: run the documented `amc_sites.py export` while the controller holds a saved stage or wave question. Evidence: main() calls export(args.root) with pending=None. The only caller that passes a pending question is RelayState.request through Controller.present (amc_run.py:87-99), and that returns early unless progress is 'sites', which validate() always rejects while HOSTED_QUALIFIED is False (amc_sites.py:37-38). question_projection runs only in direct unit calls (test_sites.py:42-51). Impact: the local page, the only page this release ships, never shows a 'Decision pending' section, so a reader may assume nothing is waiting for a decision. The owning chat still shows the question, and nothing is authorized or lost. Origin: new P6 code; this is inferred from the code path. Severity: MINOR: an optional display gap with a native fallback.",
+      "fix": "Either have the CLI export pass the controller's saved `pending` from amc-controller.json, which question_projection already re-validates, or move that sites.md paragraph under the relay contract and state that the local export does not show pending decisions."
+    },
+    {
+      "severity": "MINOR",
+      "file": "codex/scripts/amc_sites.py",
+      "line": 278,
+      "problem": "Workflow: saving a design whose file list leaves out an asset that is referenced through syntax the check does not parse. Trigger: the asset is referenced by `srcset`, a CSS `@import \"theme.css\"`, an unquoted attribute (`href=theme.css`, common after minification), an uppercase attribute (`SRC=`), or `<object data>`/`poster`. Evidence: the regex at line 278 recognizes only quoted lowercase src/href values and url(...). Those references are therefore never checked against the payload, and the snapshot is published at lines 294-296 without the asset. Impact: the committed portable selection can render differently from what was inspected, even though sites.md:60 says missing referenced assets block selection. The operator's explicit --file list is the only safeguard. Origin: new P6 code that the fix did not change; inferred from the code path, not executed. Severity: MINOR because it needs an incomplete --file list, and a corrected export can be saved under a fresh decision.",
+      "fix": "Extend reference extraction to srcset candidates, @import strings, poster/data attributes and unquoted or uppercase attributes, or state in sites.md exactly which reference forms are checked."
+    }
+  ]
+}

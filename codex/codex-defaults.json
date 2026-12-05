@@ -1,0 +1,32 @@
+{
+  "active_host": "codex",
+  "mode": "guided",
+  "orchestrator": {
+    "model": "gpt-6.1-sol",
+    "effort": "high"
+  },
+  "reviewer": {
+    "model": "claude-opus-5-5",
+    "effort": "xhigh"
+  },
+  "review_fallback": "usage-only",
+  "reviewer_fallback": {
+    "model": "gpt-6.1-sol",
+    "effort": "xhigh"
+  },
+  "review_budget": {
+    "version": 1,
+    "model": "claude-opus-5-5",
+    "context_window": 1000000,
+    "visible_input_budget": 672000,
+    "output_reserve": 128000,
+    "host_reserve": 100000,
+    "safety_margin": 100000,
+    "count_mode": "utf8-bytes-v1"
+  },
+  "grant": null,
+  "bindings": {},
+  "presentation": {"progress": "native", "design": "local"},
+  "site_bindings": {"progress": null, "designs": {}},
+  "exclude_archives": false
+}

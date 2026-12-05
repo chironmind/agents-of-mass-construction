@@ -1,0 +1,1190 @@
+{
+  "format": "complete-git-diff-with-current-line-aliases-v3",
+  "baseline": "7ed28b90b1d243197c6c104386fc12ef163c60a5",
+  "candidate": "17ccc3aab2843079b5e21b30562746b77a804284",
+  "instructions": "Concatenate segments. literal contains exact diff bytes; source means count complete current-file lines starting at 1-based start, each prefixed by +. Every referenced line is supplied in interfaces.md with exact path/revision/range. Reconstructs the full selected-path integration diff byte for byte. Mixed P4/P6 and RC interactions are retained; attribution is not a claim that all bytes originate in RI.",
+  "selected_paths": [
+    "claude/scripts/amc_codex_review.py",
+    "claude/scripts/amc_host.py",
+    "claude/tests/test_codex_review.py",
+    "claude/tests/test_takeover.py",
+    "codex/scripts/amc_host.py",
+    "codex/scripts/amc_manage.py",
+    "codex/scripts/amc_pbbm.py",
+    "codex/scripts/amc_questions.py",
+    "codex/scripts/amc_review.py",
+    "codex/scripts/amc_review_session.py",
+    "codex/scripts/amc_run.py",
+    "codex/scripts/amc_state.py",
+    "codex/tests/test_deliverables.py",
+    "codex/tests/test_review_sessions.py",
+    "codex/tests/test_runtime.py",
+    "common/scripts/amc_check.py",
+    "common/scripts/amc_context.py",
+    "common/scripts/amc_readiness.py",
+    "common/tests/fixture_host/scripts/amc_host.py",
+    "common/tests/test_amc_check.py",
+    "common/tests/test_deliverables.py"
+  ],
+  "complete_original_diff_bytes": 221422,
+  "complete_original_diff_sha256": "319ca3db7f2005c359b1d68c103b4e4a845794d1eed8e87c18dd659b4a98aae6",
+  "segments": [
+    {
+      "literal": "diff --git a/claude/scripts/amc_codex_review.py b/claude/scripts/amc_codex_review.py\nindex f96020e5751710d65f3ca4ccedf99eeb3326c48f..74a5c1fa1781198bd4d2bfe65d1d8debee1ae1ac 100644\n--- a/claude/scripts/amc_codex_review.py\n+++ b/claude/scripts/amc_codex_review.py\n@@ -70,0 +71 @@ MANIFEST, RECORDING, META, SIDECAR = \"manifest.json\", \"recording.json\", \"meta.js\n"
+    },
+    {
+      "source": "claude/scripts/amc_codex_review.py",
+      "start": 71,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -73 +74,18 @@ ATTEMPTS, PROFILES = Path(\"docs/supporting/temp/amc-claude\"), Path(\"docs/support\n-REVIEWS = Path(\"docs/supporting/reviews\")\n"
+    },
+    {
+      "source": "claude/scripts/amc_codex_review.py",
+      "start": 74,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "+\n+\n"
+    },
+    {
+      "source": "claude/scripts/amc_codex_review.py",
+      "start": 77,
+      "count": 3,
+      "prefix": "+"
+    },
+    {
+      "literal": "+\n+\n"
+    },
+    {
+      "source": "claude/scripts/amc_codex_review.py",
+      "start": 82,
+      "count": 5,
+      "prefix": "+"
+    },
+    {
+      "literal": "+\n+\n"
+    },
+    {
+      "source": "claude/scripts/amc_codex_review.py",
+      "start": 89,
+      "count": 3,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -334,0 +353 @@ def admit(root, subject, lap):\n+        context = core.require_current_context(str(root))\n@@ -338 +357 @@ def admit(root, subject, lap):\n-        folder = root / REVIEWS / subject\n+        folder = root / reviews(root) / subject\n@@ -347,2 +366,4 @@ def admit(root, subject, lap):\n-    scope = {\"subject\": subject, \"lap\": lap, \"limit\": limit, **({\"authorizations\": receipts} if receipts else {})}\n-    return adm, scope, (REVIEWS / subject / f\"lap-{lap - 1}.md\").as_posix() if lap > 1 else None\n"
+    },
+    {
+      "source": "claude/scripts/amc_codex_review.py",
+      "start": 366,
+      "count": 4,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -419 +440 @@ class Attempt:\n-        (root / ATTEMPTS).mkdir(parents=True, exist_ok=True)\n+        (root / attempts(root)).mkdir(parents=True, exist_ok=True)\n@@ -422 +443 @@ class Attempt:\n-        folder = root / ATTEMPTS / (ATTEMPT_PREFIX + dispatch[\"attempt_id\"])\n+        folder = root / attempts(root) / (ATTEMPT_PREFIX + dispatch[\"attempt_id\"])\n@@ -431 +452,7 @@ class Attempt:\n-        return [Attempt(p) for p in sorted((root / ATTEMPTS).glob(ATTEMPT_PREFIX + \"*\")) if (p / MANIFEST).is_file()]\n"
+    },
+    {
+      "source": "claude/scripts/amc_codex_review.py",
+      "start": 452,
+      "count": 7,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -439,0 +467,9 @@ class Attempt:\n"
+    },
+    {
+      "source": "claude/scripts/amc_codex_review.py",
+      "start": 467,
+      "count": 9,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -908,0 +945,24 @@ def finish(a, version):\n"
+    },
+    {
+      "source": "claude/scripts/amc_codex_review.py",
+      "start": 945,
+      "count": 22,
+      "prefix": "+"
+    },
+    {
+      "literal": "+\n+\n@@ -928,0 +989,3 @@ def inspect(root, subject, lap, paths, version):\n"
+    },
+    {
+      "source": "claude/scripts/amc_codex_review.py",
+      "start": 989,
+      "count": 3,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -932 +995 @@ def inspect(root, subject, lap, paths, version):\n-    if (root / REVIEWS / subject / f\"lap-{lap}.md\").exists() or any(a.m[\"state\"] == \"recorded\" for a in mine):\n"
+    },
+    {
+      "source": "claude/scripts/amc_codex_review.py",
+      "start": 995,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -940 +1003 @@ def inspect(root, subject, lap, paths, version):\n-        if state in (\"failed\", \"stopped\", \"replaceable\"):\n+        if state in (\"failed\", \"stopped\", \"replaceable\") or a.withdrawn():\n@@ -970 +1033 @@ def forbidden_ids(root):\n-    for path in sorted((root / REVIEWS).rglob(\"lap-*\")):\n+    for path in sorted(p for ledger in ledgers(root) for p in ledger.rglob(\"lap-*\")):\n@@ -974 +1037 @@ def forbidden_ids(root):\n-    return sorted(i for i in ids | {d(a.m.get(\"thread\")).get(\"id\") for a in Attempt.all(root)} if isinstance(i, str) and i)\n+    return sorted(i for i in ids | {d(a.m.get(\"thread\")).get(\"id\") for a in Attempt.everywhere(root)} if isinstance(i, str) and i)\n@@ -1038,4 +1101,4 @@ def cmd_review_bound(args):\n-    out = Path(args.out).resolve().as_posix()\n-    if \"/docs/supporting/reviews/\" not in out:\n-        return [\"--out must be docs/supporting/reviews/<subject>/lap-<n>.md\"]\n-    root = Path(out.rsplit(\"/docs/supporting/reviews/\", 1)[0])\n"
+    },
+    {
+      "source": "claude/scripts/amc_codex_review.py",
+      "start": 1101,
+      "count": 4,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -1057 +1120 @@ def record(root, args, meta):\n-    folder = root / ATTEMPTS / (ATTEMPT_PREFIX + aid)\n+    folder = root / attempts(root) / (ATTEMPT_PREFIX + aid)\n@@ -1060,0 +1124,2 @@ def record(root, args, meta):\n+    if a.withdrawn():\n+        raise Fail(\"this attempt was withdrawn at a deliverable boundary\")\n@@ -1092 +1157 @@ def flush(path):\n-def intent_problem(a, rec, expected, meta):\n+def intent_problem(root, a, rec, expected, meta):\n@@ -1102 +1167 @@ def intent_problem(a, rec, expected, meta):\n-            (REVIEWS / dispatch[\"subject\"] / f\"lap-{dispatch['lap']}.md\").as_posix(), dispatch[\"lap\"], dispatch[\"previous\"], *own]:\n+            (reviews(root) / dispatch[\"subject\"] / f\"lap-{dispatch['lap']}.md\").as_posix(), dispatch[\"lap\"], dispatch[\"previous\"], *own]:\n@@ -1121 +1186 @@ def steps(root, a, args, rec):\n-    if why := intent_problem(a, rec, expected, meta):\n+    if why := intent_problem(root, a, rec, expected, meta):\n@@ -1153,2 +1218,2 @@ def verify(root, a, args, meta):\n-    if out != (root / REVIEWS / subject / f\"lap-{lap}.md\").resolve() or args.lap != lap:\n-        raise Fail(f\"--out and --lap must be {REVIEWS / subject / f'lap-{lap}.md'} and {lap}\")\n"
+    },
+    {
+      "source": "claude/scripts/amc_codex_review.py",
+      "start": 1218,
+      "count": 2,
+      "prefix": "+"
+    },
+    {
+      "literal": "diff --git a/claude/scripts/amc_host.py b/claude/scripts/amc_host.py\nindex 470be35e70d80644edd297ea3dfd7894bf52ea98..efbec8b85bbfa2b5a3c1ee427157ac5974fa9124 100644\n--- a/claude/scripts/amc_host.py\n+++ b/claude/scripts/amc_host.py\n@@ -19,0 +20,4 @@ looks for:\n"
+    },
+    {
+      "source": "claude/scripts/amc_host.py",
+      "start": 20,
+      "count": 4,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -129,0 +134,3 @@ LOCK_TAKE = re.compile(CHECK_CALL + r\"lock take\\b\")\n+# What `amc_check.py stage` prints in a project with a deliverable index (contracts C1). A project without one prints\n+# `stage <stage>[ phase <N>]`, which names no deliverable.\n"
+    },
+    {
+      "source": "claude/scripts/amc_host.py",
+      "start": 136,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -155,0 +163,29 @@ def _session_stage(d, current):\n+def _session_deliverable(d, scope):\n+    \"\"\"Move `scope` ({\"id\": deliverable or None, \"calls\": tool-use ids of `stage` calls}) past line `d` of a main\n+    transcript: `id` becomes the deliverable that a `stage` call's own result prints (`answered` then names that\n+    call), and `lock take` resets it.\n+    None is unknown: nothing is inferred from the command text or from a phase number (RULE-32, contracts C1).\"\"\"\n+    m = d.get(\"message\")\n+    content = m.get(\"content\") if isinstance(m, dict) else None\n+    if not isinstance(content, list):\n+        return scope\n+    for block in content:\n+        if not isinstance(block, dict):\n+            continue\n+        if d.get(\"type\") == \"assistant\" and block.get(\"type\") == \"tool_use\" and block.get(\"name\") == \"Bash\":\n+            command = block[\"input\"].get(\"command\") if isinstance(block.get(\"input\"), dict) else None\n+            if isinstance(command, str) and \"amc_check.py\" in command:\n+                if LOCK_TAKE.search(command):\n+                    scope[\"id\"] = None\n+                if STAGE_CALL.search(command) and isinstance(block.get(\"id\"), str):\n+                    scope[\"calls\"].add(block[\"id\"])\n+        elif d.get(\"type\") == \"user\" and block.get(\"type\") == \"tool_result\" and block.get(\"tool_use_id\") in scope[\"calls\"]:\n+            body = block.get(\"content\")\n+            text = body if isinstance(body, str) else \"\\n\".join(\n+                x[\"text\"] for x in body if isinstance(x, dict) and isinstance(x.get(\"text\"), str)) if isinstance(body, list) else \"\"\n+            found = STAGE_MARK.findall(text)\n+            if found:\n+                scope[\"id\"], scope[\"answered\"] = found[-1], block[\"tool_use_id\"]\n+    return scope\n+\n+\n@@ -200,2 +236,3 @@ def read_claude_messages(projects, root):\n-    message id, as dicts: time, stage, role, model, and the four token counts.\"\"\"\n-    messages, seen_ids = [], set()\n+    message id, as dicts: time, stage, deliverable (an id, or None when no marker recorded one), role, model, and\n+    the four token counts. A subagent has the deliverable its session was in when it started.\"\"\"\n+    messages, seen_ids, moves = [], set(), {}  # moves: session -> [(time, deliverable)], in transcript order\n@@ -204,0 +242,2 @@ def read_claude_messages(projects, root):\n+        scope, deliverable, placed = {\"id\": None, \"calls\": set()}, None, not agent\n+        counted, asked = {}, {}  # message id -> its counted message; a stage call's tool-use id -> its message id\n@@ -209,0 +249,11 @@ def read_claude_messages(projects, root):\n+                before, calls = scope[\"id\"], set(scope[\"calls\"])\n+                deliverable = _session_deliverable(d, scope)[\"id\"]\n+                asked.update(dict.fromkeys(scope[\"calls\"] - calls, (m.get(\"id\") or d.get(\"uuid\")) if isinstance(m, dict) else None))\n+                answered = counted.get(asked.get(scope.pop(\"answered\", None)))\n+                if answered is not None:  # the stage call itself belongs to the deliverable its result names\n+                    answered[\"deliverable\"] = deliverable\n+                if deliverable != before and _line_time(d) is not None:\n+                    moves.setdefault(tr[\"session\"], []).append((_line_time(d), deliverable))\n+            elif not placed and _line_time(d) is not None:\n+                placed = True\n+                deliverable = next((who for when, who in reversed(moves.get(tr[\"session\"], [])) if when <= _line_time(d)), None)\n@@ -220 +270 @@ def read_claude_messages(projects, root):\n-            messages.append({\"time\": t, \"stage\": stage, \"role\": role, \"model\": m.get(\"model\") or \"?\",\n+            messages.append({\"time\": t, \"stage\": stage, \"deliverable\": deliverable, \"role\": role, \"model\": m.get(\"model\") or \"?\",\n@@ -224,0 +275 @@ def read_claude_messages(projects, root):\n+            counted[key] = messages[-1]\n@@ -282 +333,5 @@ def isolated_attempts(root):\n-    for path in sorted((root / \"docs/supporting/reviews\").rglob(\"lap-*.meta.json\")):\n+    try:\n+        ledgers = _review.ledgers(root)\n+    except (CheckError, ValueError):  # an unreadable deliverable index must not break usage\n+        ledgers = [root / _review.REVIEWS]\n+    for path in sorted(p for ledger in ledgers for p in ledger.rglob(\"lap-*.meta.json\")):\n@@ -290 +345,2 @@ def isolated_attempts(root):\n-    for path in sorted((root / _review.ATTEMPTS).glob(\"codex-review-*/manifest.json\")):\n+    for path in sorted([*(root / _review.ATTEMPTS).glob(\"codex-review-*/manifest.json\"),\n+                        *(root / _review.ATTEMPTS).glob(\"d[0-9]*/codex-review-*/manifest.json\")]):\n@@ -340,2 +396,7 @@ def _lap_sessions(root):\n-    \"\"\"{codex session id: (subject, lap, the attempt its sidecar names or None)} from the lap files.\"\"\"\n-    base = Path(root) / \"docs\" / \"supporting\" / \"reviews\"\n+    \"\"\"{codex session id: (subject, lap, the attempt its sidecar names or None, the deliverable or None)} from the\n+    lap files of every deliverable's ledger. The deliverable is None in a project without an index.\"\"\"\n+    try:\n+        ledgers = [(Path(root) / c.paths[\"reviews\"], c.id if c.index_hash else None)\n+                   for c in core.amc_context.contexts(core.Source(root))]  # noqa: F821\n+    except (CheckError, ValueError):  # an unreadable deliverable index must not break usage\n+        ledgers = [(Path(root) / _review.REVIEWS, None)]\n@@ -343,9 +404,10 @@ def _lap_sessions(root):\n-    for path in sorted(base.rglob(\"lap-*.md\")) if base.is_dir() else []:\n-        m = re.fullmatch(r\"lap-(\\d+)\\.md\", path.name)\n-        try:\n-            fields = parse_frontmatter(path)\n-        except (CheckError, OSError, UnicodeDecodeError):\n-            continue\n-        if m and fields.get(\"codex_session\"):\n-            attempt = (_load(path.with_suffix(\".meta.json\")).get(\"dispatch\") or {}).get(\"attempt_id\")\n-            found[fields[\"codex_session\"]] = (path.parent.relative_to(base).as_posix(), int(m.group(1)), attempt)\n+    for base, deliverable in ledgers:\n+        for path in sorted(base.rglob(\"lap-*.md\")) if base.is_dir() else []:\n+            m = re.fullmatch(r\"lap-(\\d+)\\.md\", path.name)\n+            try:\n+                fields = parse_frontmatter(path)\n+            except (CheckError, OSError, UnicodeDecodeError):\n+                continue\n+            if m and fields.get(\"codex_session\"):\n+                attempt = (_load(path.with_suffix(\".meta.json\")).get(\"dispatch\") or {}).get(\"attempt_id\")\n+                found[fields[\"codex_session\"]] = (path.parent.relative_to(base).as_posix(), int(m.group(1)), attempt, deliverable)\n@@ -370,2 +432,3 @@ def usage_report(root, paths, frm=None, to=None, now=None):\n-        g = groups.setdefault((m[\"stage\"], m[\"role\"], m[\"model\"]),\n-                              {\"stage\": m[\"stage\"], \"role\": m[\"role\"], \"model\": m[\"model\"], \"calls\": 0,\n+        g = groups.setdefault((m[\"deliverable\"] or \"\", m[\"stage\"], m[\"role\"], m[\"model\"]),\n+                              {**({\"deliverable\": m[\"deliverable\"]} if m[\"deliverable\"] else {}),\n+                               \"stage\": m[\"stage\"], \"role\": m[\"role\"], \"model\": m[\"model\"], \"calls\": 0,\n@@ -388,0 +452,2 @@ def usage_report(root, paths, frm=None, to=None, now=None):\n+            if lap[3]:\n+                entry[\"deliverable\"] = lap[3]\n@@ -392 +457 @@ def usage_report(root, paths, frm=None, to=None, now=None):\n-    laps.sort(key=lambda e: (e[\"subject\"], e[\"lap\"]))\n+    laps.sort(key=lambda e: (e.get(\"deliverable\", \"\"), e[\"subject\"], e[\"lap\"]))\n@@ -404 +469,3 @@ def format_usage(report):\n-    head = f\"{'stage':<16}{'role':<10}{'model':<24}\" + \"\".join(f\"{c:>14}\" for c in cols)\n+    scoped = any(\"deliverable\" in r for r in report[\"claude\"])  # a column only where a deliverable is recorded\n+    lead = lambda r: r.get(\"deliverable\", \"\").ljust(8) if scoped else \"\"\n+    head = (f\"{'id':<8}\" if scoped else \"\") + f\"{'stage':<16}{'role':<10}{'model':<24}\" + \"\".join(f\"{c:>14}\" for c in cols)\n@@ -406 +473 @@ def format_usage(report):\n-    line = lambda a, b, c, r: a.ljust(16) + b.ljust(10) + c.ljust(24) + \"\".join(f\"{r[k]:>14,}\" for k in cols)\n+    line = lambda a, b, c, r: lead(r) + a.ljust(16) + b.ljust(10) + c.ljust(24) + \"\".join(f\"{r[k]:>14,}\" for k in cols)\n@@ -420 +487 @@ def format_usage(report):\n-        out.append(f\"  {e['subject']}  lap-{e['lap']}  {e['session']}  {e['input']:,}  {e['cached']:,}  \"\n+        out.append(f\"  {e['deliverable'] + '  ' if 'deliverable' in e else ''}{e['subject']}  lap-{e['lap']}  {e['session']}  {e['input']:,}  {e['cached']:,}  \"\n@@ -538,0 +606 @@ def cmd_budget(args):\n+    context = core.deliverable_context(root)  # noqa: F821\n@@ -540 +608 @@ def cmd_budget(args):\n-              \"admitted\": failed is None,\n+              **({\"deliverable\": context.id} if context.index_hash else {}), \"admitted\": failed is None,\n@@ -561,2 +629,2 @@ def usage_status(root, paths=None):\n-            \"tokens\": [{k: r[k] for k in (\"stage\", \"role\", \"model\") + TOKEN_KINDS} for r in report[\"claude\"]],\n-            \"codex\": {\"laps\": [{k: e[k] for k in (\"subject\", \"lap\", \"session\", \"total\")}\n+            \"tokens\": [{k: r[k] for k in (\"deliverable\", \"stage\", \"role\", \"model\") + TOKEN_KINDS if k in r} for r in report[\"claude\"]],\n+            \"codex\": {\"laps\": [{k: e[k] for k in (\"deliverable\", \"subject\", \"lap\", \"session\", \"total\") if k in e}\n@@ -566,0 +635,96 @@ def usage_status(root, paths=None):\n+# ---- the deliverable boundary (RULE-5, RULE-33; docs/supporting/deliverables-claude/plan.md, design 1) ----\n+\n"
+    },
+    {
+      "source": "claude/scripts/amc_host.py",
+      "start": 637,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "+\n+\n"
+    },
+    {
+      "source": "claude/scripts/amc_host.py",
+      "start": 640,
+      "count": 57,
+      "prefix": "+"
+    },
+    {
+      "literal": "+\n+\n"
+    },
+    {
+      "source": "claude/scripts/amc_host.py",
+      "start": 699,
+      "count": 3,
+      "prefix": "+"
+    },
+    {
+      "literal": "+\n+\n"
+    },
+    {
+      "source": "claude/scripts/amc_host.py",
+      "start": 704,
+      "count": 25,
+      "prefix": "+"
+    },
+    {
+      "literal": "+\n+\ndiff --git a/claude/tests/test_codex_review.py b/claude/tests/test_codex_review.py\nindex 2a5018f978dd1f87a80a089e8e037f215cab7bad..289885d57ae60abab6423f62af129412c9dd80b1 100644\n--- a/claude/tests/test_codex_review.py\n+++ b/claude/tests/test_codex_review.py\n@@ -963,0 +964,252 @@ class Recovery(Base):\n"
+    },
+    {
+      "source": "claude/tests/test_codex_review.py",
+      "start": 964,
+      "count": 252,
+      "prefix": "+"
+    },
+    {
+      "literal": "diff --git a/claude/tests/test_takeover.py b/claude/tests/test_takeover.py\nnew file mode 100644\nindex 0000000000000000000000000000000000000000..97fe9577c5db0750994b18c8a5f7ac33700f276f\n--- /dev/null\n+++ b/claude/tests/test_takeover.py\n@@ -0,0 +1,317 @@\n"
+    },
+    {
+      "source": "claude/tests/test_takeover.py",
+      "start": 1,
+      "count": 317,
+      "prefix": "+"
+    },
+    {
+      "literal": "diff --git a/codex/scripts/amc_host.py b/codex/scripts/amc_host.py\nindex 45e077b2697c08e9b67f439070d960272f175f05..5895752c7c4f59e2bfb00519c7fc6cc27ac1c763 100644\n--- a/codex/scripts/amc_host.py\n+++ b/codex/scripts/amc_host.py\n@@ -26 +26 @@ def git(root, argv, text=True):\n-            reads = {'status', 'diff', 'show', 'rev-parse', 'cat-file', 'ls-tree', 'log'}\n"
+    },
+    {
+      "source": "codex/scripts/amc_host.py",
+      "start": 26,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -37 +37,2 @@ def git(root, argv, text=True):\n-                    if not path.is_relative_to(base) or path == base or path.is_relative_to(base / 'archive') or not path.is_file():\n"
+    },
+    {
+      "source": "codex/scripts/amc_host.py",
+      "start": 37,
+      "count": 2,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -77,0 +79,89 @@ def register(sub):\n"
+    },
+    {
+      "source": "codex/scripts/amc_host.py",
+      "start": 79,
+      "count": 89,
+      "prefix": "+"
+    },
+    {
+      "literal": "diff --git a/codex/scripts/amc_manage.py b/codex/scripts/amc_manage.py\nindex 541cba851cbf21732bb3d7ea9f7c862f9d1bfa66..d768f6ca3b912addcd4e09c1133614fdf101261c 100644\n--- a/codex/scripts/amc_manage.py\n+++ b/codex/scripts/amc_manage.py\n@@ -17 +17,2 @@ from amc_state import (PLUGIN_ROOT, SIDECAR, approved_spec, atomic_json, common_\n-                       git, grant_valid, main_spec_hash, require_transition_finished, revoke, settings, spec_hash)\n"
+    },
+    {
+      "source": "codex/scripts/amc_manage.py",
+      "start": 17,
+      "count": 2,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -61 +62,9 @@ def decision(root, question, options, answer, authorization=None, provenance=Non\n-    path = record or f'docs/supporting/decisions/{time.time_ns()}.md'\n"
+    },
+    {
+      "source": "codex/scripts/amc_manage.py",
+      "start": 62,
+      "count": 9,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -64 +73,3 @@ def decision(root, question, options, answer, authorization=None, provenance=Non\n-    if not path.startswith('docs/supporting/decisions/') or target.suffix!='.md':\n"
+    },
+    {
+      "source": "codex/scripts/amc_manage.py",
+      "start": 73,
+      "count": 3,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -115 +126 @@ def authorize(root, phases=None):\n-        ['git','-C',str(root),'cat-file','-e',f'main:docs/phase-{n}/closeout.md'],capture_output=True).returncode]\n+        ['git','-C',str(root),'cat-file','-e',f'main:{context(root).phase(n)}/closeout.md'],capture_output=True).returncode]\n@@ -124,0 +136 @@ def authorize(root, phases=None):\n+    if context(root).index_hash: grant.update(deliverable=context(root).id, host='codex')\n@@ -171 +183 @@ def execution_choice(root, prompt):\n-                 if not git(root, 'ls-tree', '--name-only', 'main', '--', f'docs/phase-{n}/closeout.md')]\n+                 if not git(root, 'ls-tree', '--name-only', 'main', '--', f'{context(root).phase(n)}/closeout.md')]\n@@ -218,0 +231 @@ def execution_choice(root, prompt):\n+        if context(root).index_hash: grant.update(deliverable=context(root).id, host='codex')\n@@ -248,2 +261,4 @@ def guidance(root, target, target_root):\n-    block = (f'{start}\\n## Built with AMC\\n\\nActive host: {target}. Independent reviewer: {reviewer}. Records: docs/spec.md, docs/GLOSSARY.md, '\n-             'docs/phase-*/plan.md and briefs. Read summaries before full documents; supporting records answer why.\\n'\n"
+    },
+    {
+      "source": "codex/scripts/amc_manage.py",
+      "start": 261,
+      "count": 4,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -274 +289 @@ def boundary(root):\n-    for path in (directory / 'amc-runs').glob('phase-*/*.json'):\n+    for path in (directory / 'amc-runs').rglob('*.json'):\n@@ -278 +293 @@ def boundary(root):\n-        if any(line.startswith('branch refs/heads/amc/brief/') for line in record.splitlines()):\n"
+    },
+    {
+      "source": "codex/scripts/amc_manage.py",
+      "start": 293,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -282 +297 @@ def boundary(root):\n-    expected = f'amc/phase-{n}' if n and git(root, 'branch', '--list', f'amc/phase-{n}') else 'main'\n"
+    },
+    {
+      "source": "codex/scripts/amc_manage.py",
+      "start": 297,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -290 +305 @@ def boundary(root):\n-    if (root / 'docs/spec.md').exists():\n+    if (root / context(root).paths['spec']).exists():\n@@ -292,2 +307,2 @@ def boundary(root):\n-        main = parse_frontmatter_text(git(root, 'show', 'main:docs/spec.md'), 'main:docs/spec.md')\n-        current = parse_frontmatter_text((root / 'docs/spec.md').read_text(), 'docs/spec.md')\n"
+    },
+    {
+      "source": "codex/scripts/amc_manage.py",
+      "start": 307,
+      "count": 2,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -298,0 +314,19 @@ def boundary(root):\n"
+    },
+    {
+      "source": "codex/scripts/amc_manage.py",
+      "start": 314,
+      "count": 17,
+      "prefix": "+"
+    },
+    {
+      "literal": "+\n+\n@@ -328,0 +363,5 @@ def transition(root, target, target_root, builder_model=None, builder_effort=Non\n"
+    },
+    {
+      "source": "codex/scripts/amc_manage.py",
+      "start": 363,
+      "count": 5,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -334,0 +374,6 @@ def transition(root, target, target_root, builder_model=None, builder_effort=Non\n"
+    },
+    {
+      "source": "codex/scripts/amc_manage.py",
+      "start": 374,
+      "count": 6,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -336 +381 @@ def transition(root, target, target_root, builder_model=None, builder_effort=Non\n-        briefs = list((root / 'docs').glob('phase-*/wave-*/*.md'))\n+        briefs = list((root / context(root).base).glob('phase-*/wave-*/*.md'))\n@@ -387 +432 @@ def transition(root, target, target_root, builder_model=None, builder_effort=Non\n-        changed_files = list(changes) + ['amc.json', SIDECAR, 'docs/supporting/handoff.md']\n+        changed_files = list(changes) + ['amc.json', SIDECAR, context(root).paths['handoff']]\n@@ -394 +439 @@ def transition(root, target, target_root, builder_model=None, builder_effort=Non\n-        path = root / 'docs/supporting/handoff.md'; path.parent.mkdir(parents=True, exist_ok=True); path.write_text(handoff)\n"
+    },
+    {
+      "source": "codex/scripts/amc_manage.py",
+      "start": 439,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -401 +446 @@ def transition(root, target, target_root, builder_model=None, builder_effort=Non\n-        save_commit(root, list(changes) + ['amc.json',SIDECAR,'docs/supporting/handoff.md'], f'settings: host transition {source} to {target}')\n"
+    },
+    {
+      "source": "codex/scripts/amc_manage.py",
+      "start": 446,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -422 +467 @@ def main():\n-    t=sub.add_parser('transition');t.add_argument('target',choices=['codex','claude']);t.add_argument('--target-root',required=True);t.add_argument('--builder-model');t.add_argument('--builder-effort');t.add_argument('--source-root',help='Required Claude plugin root when taking over from Claude')\n+    t=sub.add_parser('transition');t.add_argument('target',choices=['codex','claude']);t.add_argument('--target-root',required=True);t.add_argument('--builder-model');t.add_argument('--builder-effort');t.add_argument('--source-root',help='Source plugin root: required for Claude; defaults to this installation for Codex')\ndiff --git a/codex/scripts/amc_pbbm.py b/codex/scripts/amc_pbbm.py\nindex c5d3305d409567e1c1f962b52518352b6e74bc78..eb6f54bdc803d7b368b1b853acba7bbd3463c4d7 100644\n--- a/codex/scripts/amc_pbbm.py\n+++ b/codex/scripts/amc_pbbm.py\n@@ -81,0 +82,3 @@ class Relay:\n"
+    },
+    {
+      "source": "codex/scripts/amc_pbbm.py",
+      "start": 82,
+      "count": 3,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -109,0 +113,8 @@ class Relay:\n"
+    },
+    {
+      "source": "codex/scripts/amc_pbbm.py",
+      "start": 113,
+      "count": 8,
+      "prefix": "+"
+    },
+    {
+      "literal": "diff --git a/codex/scripts/amc_questions.py b/codex/scripts/amc_questions.py\nindex 77c91c682b1ef4adac6e4f37360bcb22e72ae3f5..2e967f40ed717711869bb54e01ccc9bdf69a5167 100644\n--- a/codex/scripts/amc_questions.py\n+++ b/codex/scripts/amc_questions.py\n@@ -75 +75 @@ def scope(root, kind, question, context=None, inputs=None):\n-    \"\"\"P1 legacy identity; record-only commits do not alter document authority.\"\"\"\n+    \"\"\"Bind the resolved deliverable; record-only commits do not alter authority.\"\"\"\n@@ -77,4 +77,6 @@ def scope(root, kind, question, context=None, inputs=None):\n-    names = {'amc.json', 'amc-codex.json', 'docs/spec.md', 'docs/GLOSSARY.md',\n-             'docs/supporting/intake.md', 'docs/deliverables.md'}\n-    names.update(str(p.relative_to(root)) for p in root.glob('docs/phase-*/*.md'))\n-    names.update(str(p.relative_to(root)) for p in root.glob('docs/phase-*/wave-*/*.md'))\n"
+    },
+    {
+      "source": "codex/scripts/amc_questions.py",
+      "start": 77,
+      "count": 6,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -85 +87 @@ def scope(root, kind, question, context=None, inputs=None):\n-        excluded = ('docs/supporting/decisions/', 'docs/supporting/executions/', 'docs/supporting/temp/')\n"
+    },
+    {
+      "source": "codex/scripts/amc_questions.py",
+      "start": 87,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -117,4 +119,4 @@ def scope(root, kind, question, context=None, inputs=None):\n-            if not isinstance(record, str) or not record.startswith('docs/supporting/decisions/'):\n-                raise ValueError('Grant record is outside the legacy decision scope')\n-            if not (root / record).resolve().is_relative_to(root / 'docs/supporting/decisions'):\n-                raise ValueError('Grant record escapes the legacy decision scope')\n"
+    },
+    {
+      "source": "codex/scripts/amc_questions.py",
+      "start": 119,
+      "count": 4,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -134,2 +136,2 @@ def scope(root, kind, question, context=None, inputs=None):\n-    return {'deliverable': 'd0001' if not documents['docs/deliverables.md'] and any(documents[n] for n in\n-            ('amc.json', 'docs/spec.md', 'docs/supporting/intake.md')) else None,\n"
+    },
+    {
+      "source": "codex/scripts/amc_questions.py",
+      "start": 136,
+      "count": 2,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -137 +139 @@ def scope(root, kind, question, context=None, inputs=None):\n-            'spec_hash': documents['docs/spec.md'], 'documents': documents,\n+            'spec_hash': documents[spec_path], 'documents': documents,\n@@ -146,2 +148,2 @@ def pending(question, options, scope_value, kind='stage', ident=None, **fields):\n-    if scope_value.get('index_hash') is not None:\n-        raise ValueError('Indexed deliverables require the shared resolver; no legacy question authority inferred')\n"
+    },
+    {
+      "source": "codex/scripts/amc_questions.py",
+      "start": 148,
+      "count": 2,
+      "prefix": "+"
+    },
+    {
+      "literal": "diff --git a/codex/scripts/amc_review.py b/codex/scripts/amc_review.py\nindex 0d2c0b9d16bf7816ff5db03995101c56dbe92576..c2e9aea64c0823864607a1c84928cc7103a02ee7 100644\n--- a/codex/scripts/amc_review.py\n+++ b/codex/scripts/amc_review.py\n@@ -21 +21 @@ from amc_package import identity\n-from amc_state import PLUGIN_ROOT, atomic_json, common_dir, git, settings\n+from amc_state import PLUGIN_ROOT, atomic_json, common_dir, git, settings, context, scoped\n@@ -24,0 +25,7 @@ from amc_evidence import Execution, inside, owner, private_text\n"
+    },
+    {
+      "source": "codex/scripts/amc_review.py",
+      "start": 25,
+      "count": 5,
+      "prefix": "+"
+    },
+    {
+      "literal": "+\n+\n@@ -38,3 +45,9 @@ def evidence(root, paths, base=None, head='HEAD', diff_paths=None):\n-        path = Path(name)\n-        path = (Path(root) / path).resolve() if not path.is_absolute() else path.resolve()\n-        if not any(path.is_relative_to(allowed) for allowed in roots):\n+        path = input_path(root,name)\n+        foreign = None\n+        if str(name).startswith('claude-plugin:'):\n+            for candidate in path.parents:\n+                manifest = candidate/'.claude-plugin/plugin.json'\n+                if manifest.is_file() and json.loads(manifest.read_text()).get('name') == 'amc':\n+                    foreign = candidate; break\n+            if foreign is None: raise ValueError('Explicit foreign input lacks the Claude AMC plugin manifest')\n+        if foreign is None and not any(path.is_relative_to(allowed) for allowed in roots):\n@@ -45 +58 @@ def evidence(root, paths, base=None, head='HEAD', diff_paths=None):\n-        owner = next(allowed for allowed in roots if path.is_relative_to(allowed))\n+        owner = foreign or next(allowed for allowed in roots if path.is_relative_to(allowed))\n@@ -47 +60 @@ def evidence(root, paths, base=None, head='HEAD', diff_paths=None):\n-        source = 'common' if owner == COMMON_ROOT else 'plugin' if owner == PLUGIN_ROOT else 'project'\n+        source = 'claude-plugin' if foreign else 'common' if owner == COMMON_ROOT else 'plugin' if owner == PLUGIN_ROOT else 'project'\n@@ -151 +164 @@ def validate_bundle_meta(meta, core):\n-        if (not isinstance(entry, dict) or entry.get('source') not in ('project', 'plugin', 'common')\n"
+    },
+    {
+      "source": "codex/scripts/amc_review.py",
+      "start": 164,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -171 +184 @@ def save_resume(execution, root, paths, base, head, diff_paths, stage, scope, ti\n-    for name in paths:command+=['--input',str((Path(root)/name).resolve())]\n"
+    },
+    {
+      "source": "codex/scripts/amc_review.py",
+      "start": 184,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -221,0 +235,14 @@ def record_lap(args, core):\n"
+    },
+    {
+      "source": "codex/scripts/amc_review.py",
+      "start": 235,
+      "count": 11,
+      "prefix": "+"
+    },
+    {
+      "literal": "+\n+\n+def _record_lap(args, core):\n@@ -235 +262 @@ def record_lap(args, core):\n-            verify_lap(args.previous, core)\n+            prior_lap(args.previous, core)\n@@ -266,0 +294,85 @@ def record_lap(args, core):\n"
+    },
+    {
+      "source": "codex/scripts/amc_review.py",
+      "start": 294,
+      "count": 67,
+      "prefix": "+"
+    },
+    {
+      "literal": "+\n+\n"
+    },
+    {
+      "source": "codex/scripts/amc_review.py",
+      "start": 363,
+      "count": 14,
+      "prefix": "+"
+    },
+    {
+      "literal": "+\n+\n@@ -273,13 +385 @@ def verify_lap(path, core):\n-        fields = core.parse_frontmatter(path)\n-        expected = {'reviewer': meta['provider'], meta['provider']+'_session': meta['session_id'],\n-                    'reviewer_model': meta['model'], 'reviewer_effort': meta['effort'],\n-                    'bundle_hash': meta['bundle_hash']}\n-        expected.update({'reviewed_' + k:v for k,v in (meta.get('revisions') or {}).items()})\n-        if any(fields.get(k) != v for k, v in expected.items()):\n-            raise core.CheckError('Lap and metadata do not match')\n-        if path.name != f\"lap-{fields.get('lap')}.md\" or not str(fields.get('lap','')).isdigit():\n-            raise core.CheckError('Lap filename and frontmatter do not match')\n-        if 'review_scope' in meta:\n-            core.validate_review_scope(meta, path, int(fields['lap']))\n-            if fields.get('review_subject') != meta['review_scope']['subject']:\n-                raise core.CheckError('Review subject differs from its canonical ledger')\n+        _verify_lap_fields(path, meta, core)\n@@ -289 +389 @@ def verify_lap(path, core):\n-            core.validate_review_session(meta, path.with_name(f\"lap-{int(fields['lap']) - 1}.md\"), path)\n"
+    },
+    {
+      "source": "codex/scripts/amc_review.py",
+      "start": 389,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -442 +542 @@ def extract(stream, model):\n-def review(root, prompt, paths, model, effort, base=None, head='HEAD', timeout=900, executable='claude', diff_paths=None, stage='review', prepared=None, route_record=None, review_scope=None, forbidden_sessions=None, policy_config=None, usage_snapshot=None, _qualification=False, _session=None):\n+def review(root, prompt, paths, model, effort, base=None, head='HEAD', timeout=900, executable='claude', diff_paths=None, stage='review', prepared=None, route_record=None, review_scope=None, forbidden_sessions=None, policy_config=None, usage_snapshot=None, _qualification=False, _session=None, _baseline_manifest=None):\n@@ -447,0 +548,2 @@ def review(root, prompt, paths, model, effort, base=None, head='HEAD', timeout=9\n+    if _baseline_manifest is not None:\n+        execution.update('prepared', continuity_baseline_manifest=_baseline_manifest)\n@@ -569 +671 @@ def subject_scope(root, subject, lap=None):\n-    home = owner(root); folder = inside(home, 'docs/supporting/reviews/'+subject)\n"
+    },
+    {
+      "source": "codex/scripts/amc_review.py",
+      "start": 671,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -570,0 +673 @@ def subject_scope(root, subject, lap=None):\n+    check.require_current_context(root)\n@@ -580 +683 @@ def subject_scope(root, subject, lap=None):\n-        verify_lap(path,check)\n+        prior_lap(path,check)\n@@ -593,0 +697 @@ def subject_scope(root, subject, lap=None):\n"
+    },
+    {
+      "source": "codex/scripts/amc_review.py",
+      "start": 697,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -607,0 +712 @@ def subject_scope(root, subject, lap=None):\n+    if context(root).index_hash: scope['deliverable'] = context(root).id\n@@ -675 +780,9 @@ def _review_selected(root, prompt, paths, model=None, effort=None, base=None, he\n-    # Read-only admission may inspect common legacy history; native dispatch needs the pair.\n+    historical_baseline = False\n+    if scope and scope['lap'] > 1:\n+        from amc_core import check\n+        admission = check.review_admission(owner(root), subject, scope['lap'])\n+        previous = admission.get('previous') or (owner(root) / scoped(root, 'docs/supporting/reviews') / subject /\n+                                                f\"lap-{scope['lap'] - 1}.md\")\n+        previous_meta, _ = prior_lap(previous, check)\n+        historical_baseline = previous_meta is None or previous_meta.get('transport') == 'claude-app-server-v1'\n+    # Historical provenance stays historical; missing legacy metadata forces fresh review.\n@@ -679 +792 @@ def _review_selected(root, prompt, paths, model=None, effort=None, base=None, he\n-        if previous:verify_lap(previous,check)\n+        if previous:prior_lap(previous,check)\n@@ -690 +803 @@ def _review_selected(root, prompt, paths, model=None, effort=None, base=None, he\n-            session = None\n+            session = None; baseline_manifest = None\n@@ -697,0 +811,5 @@ def _review_selected(root, prompt, paths, model=None, effort=None, base=None, he\n+                    if historical_baseline:\n+                        baseline = Session(root, scope, {'provider':'claude', 'package_hash':identity()},\n+                                           None, forbidden, replacement_only=True)\n+                        prepared, prompt = baseline.packet(paths, prepared, prompt, diff_paths)\n+                        baseline_manifest = baseline.candidate['manifest']\n@@ -701 +819,2 @@ def _review_selected(root, prompt, paths, model=None, effort=None, base=None, he\n-                policy_config=policy_config,usage_snapshot=usage_snapshot,_session=session)\n+                policy_config=policy_config,usage_snapshot=usage_snapshot,_session=session,\n+                _baseline_manifest=baseline_manifest)\n@@ -711 +830 @@ def _review_selected(root, prompt, paths, model=None, effort=None, base=None, he\n-        if any(row['subject'] == subject for row in status(root)):\n+        if historical_baseline or any(row['subject'] == subject and row.get('deliverable') == scope.get('deliverable') for row in status(root)):\ndiff --git a/codex/scripts/amc_review_session.py b/codex/scripts/amc_review_session.py\nindex e86637cd54717f4ce68b2ba2265e95da1f1b5964..5f0371bbe6cd333736d807f95258059c9bb3870c 100644\n--- a/codex/scripts/amc_review_session.py\n+++ b/codex/scripts/amc_review_session.py\n@@ -15 +15 @@ from amc_evidence import inside, owner\n-from amc_state import atomic_json, common_dir, git\n+from amc_state import atomic_json, common_dir, context, git, scoped\n@@ -195 +195,2 @@ class Session:\n-            if self.data['repo'] != self.repo or self.data['subject'] != scope['subject']:\n+            if (self.data['repo'] != self.repo or self.data['subject'] != scope['subject']\n+                    or self.data.get('deliverable') != scope.get('deliverable')):\n@@ -219 +220,2 @@ class Session:\n-                     'subject': self.scope['subject'], 'state': 'new', 'binding': self.binding, 'turns': []}\n+                     'subject': self.scope['subject'], 'deliverable':self.scope.get('deliverable'),\n+                     'state': 'new', 'binding': self.binding, 'turns': []}\n@@ -233,0 +236,14 @@ class Session:\n+        previous = None; required_inputs = []\n+        if self.scope['lap'] > 1:\n+            from amc_core import check\n+            from amc_review import prior_lap\n+            admission = check.review_admission(self.home, self.scope['subject'], self.scope['lap'])\n+            previous = Path(admission.get('previous') or inside(self.home,\n+                f\"{scoped(self.root, 'docs/supporting/reviews')}/{self.scope['subject']}/lap-{self.scope['lap']-1}.md\"))\n+            previous_meta, required_inputs = prior_lap(previous, check)\n+            if previous_meta is None:\n+                self.replace('legacy provenance unavailable; complete fresh baseline')\n+            elif previous_meta.get('transport') == 'claude-app-server-v1':\n+                self.replace('foreign host lap; complete fresh baseline')\n+            elif self.continued and sha(check.immutable_review_text(previous)) != self.previous['record_sha256']:\n+                self.replace('immutable previous lap changed; complete replacement baseline')\n@@ -245 +261,2 @@ class Session:\n-        current = {str((self.root / p).resolve()): dict(i) for p, i in zip(paths, inputs)}\n+        from amc_review import input_path\n+        current = {str(input_path(self.root,p)): dict(i) for p, i in zip(paths, inputs)}\n@@ -277,8 +294 @@ class Session:\n-        if self.scope['lap'] > 1:\n-            from amc_core import check\n-            admission = check.review_admission(self.home, self.scope['subject'], self.scope['lap'])\n-            previous = Path(admission.get('previous') or inside(self.home,\n-                f\"docs/supporting/reviews/{self.scope['subject']}/lap-{self.scope['lap']-1}.md\"))\n-            from amc_review import verify_lap\n-            verify_lap(previous, check)\n-            previous_meta = json.loads(previous.with_suffix('.meta.json').read_text())\n+        if previous:\n@@ -286 +296 @@ class Session:\n-            required = {(i['source'], i['path']) for i in previous_meta.get('inputs', [])}\n+            required = {(i['source'], i['path']) for i in required_inputs}\n@@ -290,3 +299,0 @@ class Session:\n-            if self.continued and sha(check.immutable_review_text(previous)) != self.previous['record_sha256']:\n-                self.replace('immutable previous lap changed; complete replacement baseline')\n-                return self.packet(paths, prepared, prompt, diff_paths)\n@@ -373,0 +381 @@ def recorded(root, meta, path):\n+            if data.get('deliverable') != meta.get('review_scope', {}).get('deliverable'): continue\n@@ -376,0 +385 @@ def recorded(root, meta, path):\n+                'deliverable':data.get('deliverable'),\n@@ -388 +397,2 @@ def recorded(root, meta, path):\n-    if data['session_id'] != meta['session_id'] or data['subject'] != meta['review_scope']['subject']:\n"
+    },
+    {
+      "source": "codex/scripts/amc_review_session.py",
+      "start": 397,
+      "count": 2,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -408,0 +419 @@ def recover_pending(root, subject, timeout=60):\n+        if data.get('deliverable') != (context(root).id if context(root).index_hash else None): continue\n@@ -421 +432 @@ def recover_pending(root, subject, timeout=60):\n-        out = inside(home, f\"docs/supporting/reviews/{subject}/lap-{saved['scope']['lap']}.md\")\n"
+    },
+    {
+      "source": "codex/scripts/amc_review_session.py",
+      "start": 432,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -520 +531 @@ def status(root):\n-        row = {k: data.get(k) for k in ('subject', 'segment_id', 'session_id', 'state', 'lap', 'head')}\n"
+    },
+    {
+      "source": "codex/scripts/amc_review_session.py",
+      "start": 531,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "diff --git a/codex/scripts/amc_run.py b/codex/scripts/amc_run.py\nindex 375c9803e57797bb83d8e4776166293ad3d0d523..4e14b722c95e424688ddfcaa789341ac4c71ff93 100644\n--- a/codex/scripts/amc_run.py\n+++ b/codex/scripts/amc_run.py\n@@ -17 +17,2 @@ from amc_state import (PLUGIN_ROOT, approved_spec, atomic_json, common_dir, git,\n-                       require_transition_finished, revoke, scope_complete, settings, spec_hash)\n"
+    },
+    {
+      "source": "codex/scripts/amc_run.py",
+      "start": 17,
+      "count": 2,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -56 +57 @@ def validate_renewal(root, before, after, checkpoint, original_spec):\n-            or before['branch'] != after['branch'] or after['branch'] != f'amc/phase-{before[\"active_phase\"]}'\n"
+    },
+    {
+      "source": "codex/scripts/amc_run.py",
+      "start": 57,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -64,2 +65,2 @@ def validate_renewal(root, before, after, checkpoint, original_spec):\n-    git(root,'cat-file','-e','HEAD:docs/supporting/handoff.md')\n-    if not git(root,'diff','--name-only',checkpoint,'HEAD','--','docs/supporting/handoff.md'):\n"
+    },
+    {
+      "source": "codex/scripts/amc_run.py",
+      "start": 65,
+      "count": 2,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -67 +68 @@ def validate_renewal(root, before, after, checkpoint, original_spec):\n-    if any(line.startswith(f'branch refs/heads/amc/brief/phase-{before[\"active_phase\"]}/')\n"
+    },
+    {
+      "source": "codex/scripts/amc_run.py",
+      "start": 68,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -85,0 +87,14 @@ class Controller:\n"
+    },
+    {
+      "source": "codex/scripts/amc_run.py",
+      "start": 87,
+      "count": 14,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -98,0 +114,4 @@ class Controller:\n"
+    },
+    {
+      "source": "codex/scripts/amc_run.py",
+      "start": 114,
+      "count": 4,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -115 +134,3 @@ class Controller:\n-            pending.setdefault('record', f'docs/supporting/decisions/{prefix}-{pending[\"id\"]}.md')\n"
+    },
+    {
+      "source": "codex/scripts/amc_run.py",
+      "start": 134,
+      "count": 3,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -117,0 +139 @@ class Controller:\n+        self.present('question', pending)\n@@ -124 +146 @@ class Controller:\n-                if (not receipt['record'].startswith('docs/supporting/decisions/') or not path.is_file()\n"
+    },
+    {
+      "source": "codex/scripts/amc_run.py",
+      "start": 146,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -265 +287,2 @@ class Controller:\n-        return self.state['stage'] + (f\" phase {self.state['phase']}\" if self.state.get('phase') else '')\n"
+    },
+    {
+      "source": "codex/scripts/amc_run.py",
+      "start": 287,
+      "count": 2,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -412 +435 @@ class Controller:\n-        if not response or git(self.root,'branch','--show-current') != f'amc/phase-{gate[\"phase\"]}':\n"
+    },
+    {
+      "source": "codex/scripts/amc_run.py",
+      "start": 435,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -433 +456 @@ class Controller:\n-                    or git(self.root,'branch','--show-current') != f'amc/phase-{gate[\"phase\"]}'):\n"
+    },
+    {
+      "source": "codex/scripts/amc_run.py",
+      "start": 456,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -480 +503 @@ class Controller:\n-                    if changed_paths and all(p.startswith('docs/supporting/decisions/') and p.endswith('.md') for p in changed_paths):\n"
+    },
+    {
+      "source": "codex/scripts/amc_run.py",
+      "start": 503,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -487 +510 @@ class Controller:\n-            changed=(head!=gate['expected_head'] or git(self.root,'branch','--show-current')!=f'amc/phase-{gate[\"phase\"]}'\n"
+    },
+    {
+      "source": "codex/scripts/amc_run.py",
+      "start": 510,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -587,0 +611,2 @@ class Controller:\n"
+    },
+    {
+      "source": "codex/scripts/amc_run.py",
+      "start": 611,
+      "count": 2,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -614 +639,83 @@ class Controller:\n-    def run(self, argument='', max_stages=100, pbbm=False):\n"
+    },
+    {
+      "source": "codex/scripts/amc_run.py",
+      "start": 639,
+      "count": 83,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -625,0 +733 @@ class Controller:\n+        self.pin_context()\n@@ -626,0 +735,2 @@ class Controller:\n"
+    },
+    {
+      "source": "codex/scripts/amc_run.py",
+      "start": 735,
+      "count": 2,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -643,0 +754,2 @@ class Controller:\n"
+    },
+    {
+      "source": "codex/scripts/amc_run.py",
+      "start": 754,
+      "count": 2,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -645 +757 @@ class Controller:\n-            revision = self.state.get('revision') if pbbm else None\n+            revision = self.state.get('revision')\n@@ -651 +763 @@ class Controller:\n-                self.state.update(state='complete',workers={},pending=None);self.save();return 'done'\n"
+    },
+    {
+      "source": "codex/scripts/amc_run.py",
+      "start": 763,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -658 +770 @@ class Controller:\n-            if not pbbm and config['mode']=='one-shot' and not continuing:\n"
+    },
+    {
+      "source": "codex/scripts/amc_run.py",
+      "start": 770,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -727,0 +840 @@ class Controller:\n+                self.present('wave' if status['stage'] == 'build' else 'stage')\n@@ -754,0 +868 @@ def main():\n"
+    },
+    {
+      "source": "codex/scripts/amc_run.py",
+      "start": 868,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -758 +872 @@ def main():\n-            result=Controller(args.root).run(args.argument)\n+            result=Controller(args.root).run(args.argument, intake=args.intake)\ndiff --git a/codex/scripts/amc_state.py b/codex/scripts/amc_state.py\nindex f4c6a6a7bbcc65856868835966c054ea98512165..3f585a2c784e27a31bb7233cb236f2115d483c0b 100644\n--- a/codex/scripts/amc_state.py\n+++ b/codex/scripts/amc_state.py\n@@ -120,0 +121,2 @@ def settings(root):\n+    from amc_sites import validate as validate_presentation\n+    validate_presentation(defaults)\n@@ -123,0 +126,24 @@ def settings(root):\n"
+    },
+    {
+      "source": "codex/scripts/amc_state.py",
+      "start": 126,
+      "count": 24,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -125 +151 @@ def spec_hash(root):\n-    path = Path(root) / 'docs/spec.md'\n+    path = Path(root) / context(root).paths['spec']\n@@ -130 +156 @@ def approval_record(root, record):\n-    if not isinstance(record, str) or not record.startswith('docs/supporting/decisions/'):\n"
+    },
+    {
+      "source": "codex/scripts/amc_state.py",
+      "start": 156,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -146,3 +172,4 @@ def approved_spec(root):\n-    path = Path(root) / 'docs/spec.md'\n-    git(root, 'cat-file', '-e', 'HEAD:docs/spec.md')\n-    if git(root, 'status', '--porcelain', '--', 'docs/spec.md'):\n"
+    },
+    {
+      "source": "codex/scripts/amc_state.py",
+      "start": 172,
+      "count": 4,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -157 +184 @@ def main_spec_hash(root):\n-    result = subprocess.run(['git','-C',str(root),'show','main:docs/spec.md'], capture_output=True)\n+    result = git_process(root, ['show', 'main:' + context(root, 'main').paths['spec']])\n@@ -168 +195 @@ def scope_complete(root, config):\n-        ['git','-C',str(root),'cat-file','-e',f'main:docs/phase-{n}/closeout.md'],capture_output=True).returncode == 0 for n in phases)\n"
+    },
+    {
+      "source": "codex/scripts/amc_state.py",
+      "start": 195,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -186 +213,8 @@ def grant_valid(root, config, phase=None):\n-    if set(grant) != {'spec_hash', 'phases', 'merge', 'stops', 'approval_record'}:\n"
+    },
+    {
+      "source": "codex/scripts/amc_state.py",
+      "start": 213,
+      "count": 8,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -200,0 +235 @@ def grant_valid(root, config, phase=None):\n+    if ctx.index_hash: expected.update(deliverable=ctx.id, host='codex')\n@@ -213 +248 @@ def grant_valid(root, config, phase=None):\n-                                         f'main:docs/phase-{n}/closeout.md'],capture_output=True).returncode), None)\n"
+    },
+    {
+      "source": "codex/scripts/amc_state.py",
+      "start": 248,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "diff --git a/codex/tests/test_deliverables.py b/codex/tests/test_deliverables.py\nnew file mode 100644\nindex 0000000000000000000000000000000000000000..3654ab91573ad5d1eeb981f60bf000e198a296b6\n--- /dev/null\n+++ b/codex/tests/test_deliverables.py\n@@ -0,0 +1,258 @@\n"
+    },
+    {
+      "source": "codex/tests/test_deliverables.py",
+      "start": 1,
+      "count": 258,
+      "prefix": "+"
+    },
+    {
+      "literal": "diff --git a/codex/tests/test_review_sessions.py b/codex/tests/test_review_sessions.py\nindex 371ee3266df684288701f5dfd9abc659d8b96419..df625bfa374170e5b0517722723b54e7c472a690 100644\n--- a/codex/tests/test_review_sessions.py\n+++ b/codex/tests/test_review_sessions.py\n@@ -2,0 +3 @@ import copy\n+import fcntl\n@@ -169,0 +171,17 @@ class ProductionSession(Repo):\n"
+    },
+    {
+      "source": "codex/tests/test_review_sessions.py",
+      "start": 171,
+      "count": 17,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -402,0 +421,112 @@ class ProductionSession(Repo):\n"
+    },
+    {
+      "source": "codex/tests/test_review_sessions.py",
+      "start": 421,
+      "count": 112,
+      "prefix": "+"
+    },
+    {
+      "literal": "diff --git a/codex/tests/test_runtime.py b/codex/tests/test_runtime.py\nindex 1afb2685970831868e1dece37fb5af546dcff2f0..5e39eed298788dfe09744f42b1dd6248266d62cd 100644\n--- a/codex/tests/test_runtime.py\n+++ b/codex/tests/test_runtime.py\n@@ -124,0 +125,35 @@ class Takeover(Repo):\n"
+    },
+    {
+      "source": "codex/tests/test_runtime.py",
+      "start": 125,
+      "count": 35,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -136 +171,2 @@ class Takeover(Repo):\n-        self.write('.git/fixture-target/common/scripts/amc_check.py','print(\"FAIL synthetic target rejection\")\\nraise SystemExit(1)\\n')\n"
+    },
+    {
+      "source": "codex/tests/test_runtime.py",
+      "start": 171,
+      "count": 2,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -229,2 +265,5 @@ class Controller(Repo):\n-                if len(counter)==1:owner.write('docs/supporting/intake.md','---\\ntype: intake\\nsummary: fixture\\nstatus: done\\n---\\n')\n-                else:owner.write('docs/spec.md',SPEC)\n"
+    },
+    {
+      "source": "codex/tests/test_runtime.py",
+      "start": 265,
+      "count": 5,
+      "prefix": "+"
+    },
+    {
+      "literal": "diff --git a/common/scripts/amc_check.py b/common/scripts/amc_check.py\nindex 18f9290bd13fd54b4427d101a575b660fe7f304d..37d7d70a89648d686b984f3b157822a9aa83e549 100644\n--- a/common/scripts/amc_check.py\n+++ b/common/scripts/amc_check.py\n@@ -66,0 +67 @@ import amc_readiness as readiness_policy\n+import amc_context\n@@ -74,0 +76 @@ REQUIRED = {\n+    \"deliverables\": [],\n@@ -427 +429,3 @@ def cmd_decision(args):\n-    folder = Path(args.root).resolve() / DECISIONS\n+    context = require_current_context(args.root)\n+    folder = Path(args.root).resolve() / (amc_context.PROJECT_DECISIONS if getattr(args, 'project', False)\n+                                        else context.paths['decisions'])\n@@ -482 +486 @@ def issue_provenance(root, base=\"main\"):\n-        if not record.startswith(\"docs/supporting/\") or not target.is_relative_to(root) or not target.is_file():\n+        if not supporting_path(Source(root), record) or not target.is_relative_to(root) or not target.is_file():\n@@ -496,0 +501,5 @@ def issue_provenance(root, base=\"main\"):\n+        decision_roots = ['docs/supporting/decisions/', amc_context.PROJECT_DECISIONS + '/']\n+        decision_roots += [c.paths['decisions'] + '/' for c in amc_context.contexts(Source(root))]\n+        if not any(record.startswith(prefix) for prefix in decision_roots):\n+            problems.append(f'{where}: owner answer must be in a project or deliverable decisions directory')\n+            continue\n@@ -606 +615 @@ def review_limit(folder, base, through=None):\n-    subject = folder.as_posix().split('/docs/supporting/reviews/', 1)[-1]\n+    subject = re.split(r'/docs/(?:deliverables/[^/]+/)?supporting/reviews/', folder.as_posix(), maxsplit=1)[-1]\n@@ -638 +647 @@ def validate_review_scope(meta, path, lap):\n-            or set(scope) - {'subject','lap','limit','authorizations','split','source_revision'}\n"
+    },
+    {
+      "source": "common/scripts/amc_check.py",
+      "start": 647,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -644 +653,2 @@ def validate_review_scope(meta, path, lap):\n-    suffix = Path('docs/supporting/reviews') / scope['subject'] / f'lap-{lap}.md'\n"
+    },
+    {
+      "source": "common/scripts/amc_check.py",
+      "start": 653,
+      "count": 2,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -646,0 +657,2 @@ def validate_review_scope(meta, path, lap):\n"
+    },
+    {
+      "source": "common/scripts/amc_check.py",
+      "start": 657,
+      "count": 2,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -649 +661 @@ def validate_review_scope(meta, path, lap):\n-        _, members = _split_declarations(Source(root))\n+        _, members = _split_declarations(Source(root, deliverable=context.id))\n@@ -657 +669 @@ def validate_review_scope(meta, path, lap):\n-        declaration = SPLIT_ROOT + member['parent'] + '.json'\n+        declaration = context.paths['reviews'] + '/splits/' + member['parent'] + '.json'\n@@ -663 +675,2 @@ def validate_review_scope(meta, path, lap):\n-                    'split':{'parent':member['parent'], 'sha256':sha}, 'source_revision':source_revision}\n"
+    },
+    {
+      "source": "common/scripts/amc_check.py",
+      "start": 675,
+      "count": 2,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -841,3 +854,5 @@ def cmd_review(args):\n-    if '/docs/supporting/reviews/' in output:\n-        root, tail = output.rsplit('/docs/supporting/reviews/', 1)\n-        subject = str(Path(tail).parent)\n"
+    },
+    {
+      "source": "common/scripts/amc_check.py",
+      "start": 854,
+      "count": 5,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -919 +934 @@ class Source:\n-    def __init__(self, root, ref=None):\n+    def __init__(self, root, ref=None, deliverable=None):\n@@ -920,0 +936,21 @@ class Source:\n"
+    },
+    {
+      "source": "common/scripts/amc_check.py",
+      "start": 936,
+      "count": 21,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -922,0 +959 @@ class Source:\n+        target = self._path(path)\n@@ -924 +961 @@ class Source:\n-            return (self.root / path).is_file()\n+            return target.is_file()\n@@ -927 +964,2 @@ class Source:\n-    def read(self, path):\n+    def read_bytes(self, path):\n+        target = self._path(path)\n@@ -929,2 +967,8 @@ class Source:\n-            return (self.root / path).read_text()\n-        return \"\\n\".join(_git(self.root, \"show\", f\"{self.ref}:{path}\")) + \"\\n\"\n"
+    },
+    {
+      "source": "common/scripts/amc_check.py",
+      "start": 967,
+      "count": 8,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -932,0 +977 @@ class Source:\n+        self._path(prefix)\n@@ -951,0 +997,92 @@ def _git_ok(root, *argv):\n"
+    },
+    {
+      "source": "common/scripts/amc_check.py",
+      "start": 997,
+      "count": 2,
+      "prefix": "+"
+    },
+    {
+      "literal": "+\n+\n"
+    },
+    {
+      "source": "common/scripts/amc_check.py",
+      "start": 1001,
+      "count": 10,
+      "prefix": "+"
+    },
+    {
+      "literal": "+\n+\n"
+    },
+    {
+      "source": "common/scripts/amc_check.py",
+      "start": 1013,
+      "count": 13,
+      "prefix": "+"
+    },
+    {
+      "literal": "+\n+\n"
+    },
+    {
+      "source": "common/scripts/amc_check.py",
+      "start": 1028,
+      "count": 7,
+      "prefix": "+"
+    },
+    {
+      "literal": "+\n+\n"
+    },
+    {
+      "source": "common/scripts/amc_check.py",
+      "start": 1037,
+      "count": 9,
+      "prefix": "+"
+    },
+    {
+      "literal": "+\n+\n"
+    },
+    {
+      "source": "common/scripts/amc_check.py",
+      "start": 1048,
+      "count": 6,
+      "prefix": "+"
+    },
+    {
+      "literal": "+\n+\n"
+    },
+    {
+      "source": "common/scripts/amc_check.py",
+      "start": 1056,
+      "count": 3,
+      "prefix": "+"
+    },
+    {
+      "literal": "+\n+\n"
+    },
+    {
+      "source": "common/scripts/amc_check.py",
+      "start": 1061,
+      "count": 8,
+      "prefix": "+"
+    },
+    {
+      "literal": "+\n+\n"
+    },
+    {
+      "source": "common/scripts/amc_check.py",
+      "start": 1071,
+      "count": 7,
+      "prefix": "+"
+    },
+    {
+      "literal": "+\n+\n"
+    },
+    {
+      "source": "common/scripts/amc_check.py",
+      "start": 1080,
+      "count": 7,
+      "prefix": "+"
+    },
+    {
+      "literal": "+\n+\n@@ -956,0 +1094,27 @@ SUBJECT_NAME = re.compile(r'[A-Za-z0-9_-]+(?:/[A-Za-z0-9_-]+)*')\n+def review_root(src):\n+    return src.context.paths['reviews'] + '/'\n+\n+\n"
+    },
+    {
+      "source": "common/scripts/amc_check.py",
+      "start": 1098,
+      "count": 13,
+      "prefix": "+"
+    },
+    {
+      "literal": "+\n+\n"
+    },
+    {
+      "source": "common/scripts/amc_check.py",
+      "start": 1113,
+      "count": 6,
+      "prefix": "+"
+    },
+    {
+      "literal": "+\n+\n@@ -958 +1122 @@ def _review_bytes(src, path):\n-    if not isinstance(path, str) or not path.startswith('docs/supporting/'):\n+    if not supporting_path(src, path):\n@@ -1006 +1170 @@ def _split_child_laps(src, subject):\n-    rows = _subject_laps(src, subject);prefix = REVIEW_ROOT + subject + '/'\n+    rows = _subject_laps(src, subject);prefix = review_root(src) + subject + '/'\n@@ -1047,2 +1211,2 @@ def _subject_laps(src, subject):\n-    for path in src.list(REVIEW_ROOT + subject):\n-        match = re.fullmatch(re.escape(REVIEW_ROOT + subject) + r'/lap-([1-9][0-9]*)\\.md', path)\n+    for path in src.list(review_root(src) + subject):\n+        match = re.fullmatch(re.escape(review_root(src) + subject) + r'/lap-([1-9][0-9]*)\\.md', path)\n@@ -1061 +1225 @@ def _split_declarations(src):\n-    paths = set(src.list(SPLIT_ROOT, '.json'))\n+    paths = set(src.list((review_root(src) + 'splits/'), '.json'))\n@@ -1063,2 +1227,2 @@ def _split_declarations(src):\n-        history = {p for p in _git(src.root, 'log', '--format=', '--name-only', src.ref or 'HEAD', '--', SPLIT_ROOT)\n-                   if p.startswith(SPLIT_ROOT) and p.endswith('.json')}\n+        history = {p for p in _git(src.root, 'log', '--format=', '--name-only', src.ref or 'HEAD', '--', (review_root(src) + 'splits/'))\n+                   if p.startswith((review_root(src) + 'splits/')) and p.endswith('.json')}\n@@ -1073 +1237 @@ def _split_declarations(src):\n-                or d['parent'].split('/')[0] == 'splits' or path != SPLIT_ROOT + d['parent'] + '.json'\n+                or d['parent'].split('/')[0] == 'splits' or path != (review_root(src) + 'splits/') + d['parent'] + '.json'\n@@ -1098 +1262 @@ def _split_declarations(src):\n-        old_outcomes = REVIEW_ROOT + d['parent'] + '/settlements.json'\n+        old_outcomes = review_root(src) + d['parent'] + '/settlements.json'\n@@ -1148,3 +1312,4 @@ def _split_requirements(src, declaration, extra_ref=None):\n-    scope = declaration['scope'];current = Source(src.root, scope['source_ref']) if scope['source_ref'] else src\n-    sources = [Source(src.root, scope['base']), current]\n-    if extra_ref:sources.append(Source(src.root, extra_ref))\n+    context = src.context\n+    scope = declaration['scope'];current = Source(src.root, scope['source_ref'], context.id) if scope['source_ref'] else src\n+    sources = [Source(src.root, scope['base'], context.id), current]\n+    if extra_ref:sources.append(Source(src.root, extra_ref, context.id))\n@@ -1153 +1318 @@ def _split_requirements(src, declaration, extra_ref=None):\n-    commands, paths, patterns, documents = set(), {'docs/spec.md'}, set(), set()\n+    commands, paths, patterns, documents = set(), {context.paths['spec']}, set(), set()\n@@ -1155 +1320 @@ def _split_requirements(src, declaration, extra_ref=None):\n-        if not source.exists('docs/spec.md'):\n+        if not source.exists(context.paths['spec']):\n@@ -1158 +1323 @@ def _split_requirements(src, declaration, extra_ref=None):\n-            spec = parse_frontmatter_text(source.read('docs/spec.md'), 'docs/spec.md')\n+            spec = parse_frontmatter_text(source.read(context.paths['spec']), context.paths['spec'])\n@@ -1161 +1326 @@ def _split_requirements(src, declaration, extra_ref=None):\n-        if spec.get('type') != 'spec' or check_fields('docs/spec.md', spec, {}):\n+        if spec.get('type') != 'spec' or check_fields(context.paths['spec'], spec, {}):\n@@ -1171 +1336 @@ def _split_requirements(src, declaration, extra_ref=None):\n-            brief = 'docs/' + parent + '.md';fields = source.frontmatter(brief) or {}\n+            brief = context.base + '/' + parent + '.md';fields = source.frontmatter(brief) or {}\n@@ -1181,2 +1346,2 @@ def _split_requirements(src, declaration, extra_ref=None):\n-                documents.update(n for n in source.list('docs/phase-' + phase[1])\n-                                 if re.fullmatch(r'docs/phase-' + phase[1] + r'/wave-[1-9][0-9]*/[^/]+\\.md', n))\n+                documents.update(n for n in source.list(context.base + '/phase-' + phase[1])\n+                                 if re.fullmatch(re.escape(context.base) + '/phase-' + phase[1] + r'/wave-[1-9][0-9]*/[^/]+\\.md', n))\n@@ -1184 +1349 @@ def _split_requirements(src, declaration, extra_ref=None):\n-                documents.add('docs/spec.md' if parent == 'spec' else 'docs/risks.md')\n+                documents.add(context.paths['spec'] if parent == 'spec' else context.paths['risks'])\n@@ -1186,2 +1351,2 @@ def _split_requirements(src, declaration, extra_ref=None):\n-                documents.add('docs/supporting/phase-' + phase[1] + '-spec-change.md'\n-                              if phase[2] == 'spec-change' else 'docs/' + parent + '.md')\n+                documents.add(context.base + '/supporting/phase-' + phase[1] + '-spec-change.md'\n+                              if phase[2] == 'spec-change' else context.base + '/' + parent + '.md')\n@@ -1193 +1358 @@ def _split_requirements(src, declaration, extra_ref=None):\n-                proposal = 'docs/supporting/phase-' + phase[1] + '-spec-change.md'\n+                proposal = context.base + '/supporting/phase-' + phase[1] + '-spec-change.md'\n@@ -1197 +1362 @@ def _split_requirements(src, declaration, extra_ref=None):\n-    if phase:paths.add('docs/phase-' + phase[1] + '/plan.md')\n+    if phase:paths.add(context.base + '/phase-' + phase[1] + '/plan.md')\n@@ -1217 +1382 @@ def _split_requirements(src, declaration, extra_ref=None):\n-    optional = {'docs/phase-' + phase[1] + '/plan.md'} if phase else set()\n+    optional = {context.base + '/phase-' + phase[1] + '/plan.md'} if phase else set()\n@@ -1262 +1427 @@ def _split_settlements(src, declaration, child, last, findings, exhausted):\n-    path = REVIEW_ROOT + subject + '/settlements.json'\n+    path = review_root(src) + subject + '/settlements.json'\n@@ -1294,2 +1459,2 @@ def _split_settlements(src, declaration, child, last, findings, exhausted):\n-        own = REVIEW_ROOT + subject + '/triage.md'\n-        parent = REVIEW_ROOT + declaration['parent']\n+        own = review_root(src) + subject + '/triage.md'\n+        parent = review_root(src) + declaration['parent']\n@@ -1380 +1545 @@ def review_admission(root, subject, lap):\n-        return {'subject':subject, 'lap':lap}\n+        return {'subject':subject, 'lap':lap, **({'deliverable':src.context.id} if src.context.index_hash else {})}\n@@ -1386 +1551 @@ def review_admission(root, subject, lap):\n-    previous = str((Path(root)/REVIEW_ROOT/previous_subject/f'lap-{lap-1}.md').resolve()) if lap > 1 else None\n+    previous = str((Path(root)/review_root(src)/previous_subject/f'lap-{lap-1}.md').resolve()) if lap > 1 else None\n@@ -1391 +1556,2 @@ def review_admission(root, subject, lap):\n-                            'source_revision':source_revision}}\n+                            'source_revision':source_revision,\n+                            **({'deliverable':src.context.id} if src.context.index_hash else {})}}\n@@ -1403 +1569 @@ def _reviews(src, prefix):\n-        m = re.fullmatch(r\"docs/supporting/reviews/(.+)/lap-(\\d+)\\.md\", path)\n+        m = re.fullmatch(re.escape(review_root(src)) + r\"(.+)/lap-(\\d+)\\.md\", path)\n@@ -1417 +1583 @@ def _reviews(src, prefix):\n-        if (REVIEW_ROOT + parent).startswith(prefix):\n+        if (review_root(src) + parent).startswith(prefix):\n@@ -1439 +1605 @@ def _common_dir(root):\n-def _run_state(common, n, slug):\n+def _run_state(common, n, slug, context=None):\n@@ -1443 +1609 @@ def _run_state(common, n, slug):\n-        data = json.loads((common / \"amc-runs\" / f\"phase-{n}\" / f\"{slug}.json\").read_text())\n"
+    },
+    {
+      "source": "common/scripts/amc_check.py",
+      "start": 1609,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -1450,3 +1616,4 @@ def _run_state(common, n, slug):\n-def _phase(root, n, name, current):\n-    branch = f\"amc/phase-{n}\"\n-    complete = _git_ok(root, \"cat-file\", \"-e\", f\"main:docs/phase-{n}/closeout.md\")\n"
+    },
+    {
+      "source": "common/scripts/amc_check.py",
+      "start": 1616,
+      "count": 4,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -1457 +1624 @@ def _phase(root, n, name, current):\n-        src = Source(root)\n+        src = Source(root, deliverable=context.id)\n@@ -1459 +1626 @@ def _phase(root, n, name, current):\n-        src = Source(root, branch)\n+        src = Source(root, branch, context.id)\n@@ -1461 +1628 @@ def _phase(root, n, name, current):\n-        src = Source(root, \"main\")\n+        src = Source(root, \"main\", context.id)\n@@ -1464 +1631 @@ def _phase(root, n, name, current):\n-    base = f\"docs/phase-{n}\"\n+    base = context.phase(n)\n@@ -1469 +1636 @@ def _phase(root, n, name, current):\n-    reviews = _reviews(src, f\"docs/supporting/reviews/phase-{n}\")\n+    reviews = _reviews(src, f\"{context.paths['reviews']}/phase-{n}\")\n@@ -1487 +1654 @@ def _phase(root, n, name, current):\n-            \"run\": _run_state(common, n, m.group(2))})\n+            \"run\": _run_state(common, n, m.group(2), context)})\n@@ -1603,0 +1771,8 @@ def project_status(root, activity=\"\"):\n"
+    },
+    {
+      "source": "common/scripts/amc_check.py",
+      "start": 1771,
+      "count": 8,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -1605 +1780,2 @@ def project_status(root, activity=\"\"):\n-    intake_path = \"docs/supporting/intake.md\"\n"
+    },
+    {
+      "source": "common/scripts/amc_check.py",
+      "start": 1780,
+      "count": 2,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -1607 +1783 @@ def project_status(root, activity=\"\"):\n-    spec = work.frontmatter(\"docs/spec.md\")\n+    spec = work.frontmatter(context.paths['spec'])\n@@ -1615,0 +1792 @@ def project_status(root, activity=\"\"):\n"
+    },
+    {
+      "source": "common/scripts/amc_check.py",
+      "start": 1792,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -1619,3 +1796,5 @@ def project_status(root, activity=\"\"):\n-        \"risks\": _risks(work.frontmatter(\"docs/risks.md\")),\n-        \"reviews\": _reviews(work, \"docs/supporting/reviews/spec\"),\n-        \"phases\": [_phase(root, n, name, current) for n, name in enumerate(names, 1)],\n"
+    },
+    {
+      "source": "common/scripts/amc_check.py",
+      "start": 1796,
+      "count": 5,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -1623,0 +1803,2 @@ def project_status(root, activity=\"\"):\n"
+    },
+    {
+      "source": "common/scripts/amc_check.py",
+      "start": 1803,
+      "count": 2,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -1644,0 +1826 @@ def compact_status(status, root):\n+    out.update({k: status[k] for k in ('deliverable', 'deliverables', 'next_deliverable', 'start_blockers') if k in status})\n@@ -1648,2 +1830,3 @@ def compact_status(status, root):\n-    if (Path(root) / \"docs\" / \"supporting\" / \"handoff.md\").is_file():\n-        out[\"handoff\"] = \"docs/supporting/handoff.md\"\n+    handoff = deliverable_context(root).paths['handoff']\n+    if (Path(root) / handoff).is_file():\n+        out[\"handoff\"] = handoff\n@@ -1677,0 +1861 @@ def cmd_approve(args):\n+    context = require_current_context(root)\n@@ -1678,0 +1863,7 @@ def cmd_approve(args):\n+    active_base = (root / context.base).resolve()\n+    companions = {root.resolve() / 'docs' / name\n+                  for name in ('GLOSSARY.md', 'PROPOSALS.md', 'KNOWN-ISSUES.md')}\n+    if context.index_hash and any(not p.is_relative_to(active_base) and p not in companions for p in paths):\n+        raise CheckError('Approval paths must belong to the active deliverable')\n+    if (root / context.paths['spec']).resolve() in paths and deliverable_complete(root, context):\n+        raise CheckError('Completed deliverables cannot be reopened; request next-deliverable intake')\n@@ -1689,0 +1881,2 @@ def cmd_approve(args):\n+        if context.index_hash and not path.is_relative_to(active_base):\n+            raise CheckError('Status-bearing approval paths must belong to the active deliverable')\n@@ -1742 +1935,2 @@ def cmd_mark(args):\n-    folder = _require_common(args.root) / \"amc-runs\" / f\"phase-{args.phase}\"\n+    context = require_current_context(args.root)\n+    folder = _require_common(args.root) / context.run_root / f\"phase-{args.phase}\"\n@@ -1744,0 +1939,2 @@ def cmd_mark(args):\n+    if context.index_hash:\n+        data['deliverable'] = context.pin\n@@ -1770 +1966,3 @@ def cmd_stage(args):\n-    print(f\"stage {args.name}\" + (f\" phase {args.phase}\" if needs_phase else \"\"))\n"
+    },
+    {
+      "source": "common/scripts/amc_check.py",
+      "start": 1966,
+      "count": 3,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -1778,0 +1977 @@ def cmd_lock(args):\n+        context = require_current_context(args.root)\n@@ -1785 +1984,2 @@ def cmd_lock(args):\n-            f.write(json.dumps({\"time\": _now(), \"what\": args.what}) + \"\\n\")\n+            f.write(json.dumps({\"time\": _now(), \"what\": args.what,\n+                                **({'deliverable':context.pin} if context.index_hash else {})}) + \"\\n\")\n@@ -1807,0 +2008,18 @@ def main(argv=None):\n+    p = sub.add_parser('context')\n+    p.add_argument('--boundary', action='store_true', help='read this host\\'s pending intent without changing it')\n+    p.add_argument('--root', default='.')\n+    p.add_argument('--deliverable')\n+    p = sub.add_parser('deliverables')\n+    p.add_argument('--root', default='.')\n+    p = sub.add_parser('deliverable-start')\n+    p.add_argument('--root', default='.')\n+    p.add_argument('--title', required=True)\n+    p.add_argument('--slug', required=True)\n+    p.add_argument('--idea-file', required=True)\n+    p = sub.add_parser('deliverable-recover')\n+    p.add_argument('--root', default='.')\n+    p.add_argument('--transaction', required=True)\n+    p.add_argument('--decision')\n+    p = sub.add_parser('deliverable-resolve')\n+    p.add_argument('--root', default='.')\n+    p.add_argument('--decision', required=True)\n@@ -1868,0 +2087 @@ def main(argv=None):\n+    p.add_argument('--root', default='.')\n@@ -1879,0 +2099 @@ def main(argv=None):\n+    p.add_argument('--project', action='store_true', help='record project-wide setup, transition or recovery intent')\n@@ -1897 +2117,4 @@ def main(argv=None):\n-                \"decision\": cmd_decision, \"issues\": cmd_issues, **host_commands}\n+                \"decision\": cmd_decision, \"issues\": cmd_issues,\n+                \"context\": cmd_context, \"deliverables\": cmd_deliverables,\n+                \"deliverable-start\": cmd_deliverable_start, \"deliverable-recover\": cmd_deliverable_recover,\n+                \"deliverable-resolve\": cmd_deliverable_resolve, **host_commands}\n@@ -1900 +2123 @@ def main(argv=None):\n-    except CheckError as e:\n+    except (CheckError, amc_context.ContextError) as e:\ndiff --git a/common/scripts/amc_context.py b/common/scripts/amc_context.py\nnew file mode 100644\nindex 0000000000000000000000000000000000000000..ccb9fb12753f73e4fc87e1846a2a82c36849ddbe\n--- /dev/null\n+++ b/common/scripts/amc_context.py\n@@ -0,0 +1,518 @@\n"
+    },
+    {
+      "source": "common/scripts/amc_context.py",
+      "start": 1,
+      "count": 518,
+      "prefix": "+"
+    },
+    {
+      "literal": "diff --git a/common/scripts/amc_readiness.py b/common/scripts/amc_readiness.py\nindex 5d2b9891ae735003c2805697c543158153436836..575862559420d8da56f088689a2e0a655a934ffa 100644\n--- a/common/scripts/amc_readiness.py\n+++ b/common/scripts/amc_readiness.py\n@@ -80 +80,4 @@ def _checked_resolution(core, src, item, source, action):\n-    fixed = core.Source(src.root, commit)\n+    # Resolution records retain the deliverable of their source finding even after\n+    # another deliverable becomes active. Project work records keep the work scope.\n+    context = core.amc_context.context_for_path(src, source['path'])\n+    fixed = core.Source(src.root, commit, context.id)\n@@ -83 +86 @@ def _checked_resolution(core, src, item, source, action):\n-        if fixed.exists('docs/spec.md'):\n+        if fixed.exists(fixed.context.paths['spec']):\n@@ -245 +248,2 @@ def effective(core, src, review_path, triage_path=None, allowed_parent=None):\n-        subject = str(Path(review_path).parent).removeprefix(core.REVIEW_ROOT)\n"
+    },
+    {
+      "source": "common/scripts/amc_readiness.py",
+      "start": 248,
+      "count": 2,
+      "prefix": "+"
+    },
+    {
+      "literal": "diff --git a/common/tests/fixture_host/scripts/amc_host.py b/common/tests/fixture_host/scripts/amc_host.py\nnew file mode 100644\nindex 0000000000000000000000000000000000000000..e22ec1066b49e54507c216b3ed7317851b228bba\n--- /dev/null\n+++ b/common/tests/fixture_host/scripts/amc_host.py\n@@ -0,0 +1,8 @@\n"
+    },
+    {
+      "source": "common/tests/fixture_host/scripts/amc_host.py",
+      "start": 1,
+      "count": 8,
+      "prefix": "+"
+    },
+    {
+      "literal": "diff --git a/common/tests/test_amc_check.py b/common/tests/test_amc_check.py\nindex 02fd60a4c3ef22af360d29fb7c378ffcbc634dd6..64b3ff21f200ec5aad79949376f1f3b24fdff5ac 100644\n--- a/common/tests/test_amc_check.py\n+++ b/common/tests/test_amc_check.py\n@@ -512,0 +513,17 @@ class StatusCommand(TempDir):\n"
+    },
+    {
+      "source": "common/tests/test_amc_check.py",
+      "start": 513,
+      "count": 17,
+      "prefix": "+"
+    },
+    {
+      "literal": "diff --git a/common/tests/test_deliverables.py b/common/tests/test_deliverables.py\nnew file mode 100644\nindex 0000000000000000000000000000000000000000..de2947ccc46c97ab45c13ab80cacb0c7a36dcf55\n--- /dev/null\n+++ b/common/tests/test_deliverables.py\n@@ -0,0 +1,308 @@\n"
+    },
+    {
+      "source": "common/tests/test_deliverables.py",
+      "start": 1,
+      "count": 308,
+      "prefix": "+"
+    }
+  ],
+  "source_inputs": {
+    "claude/scripts/amc_codex_review.py": {
+      "revision": "17ccc3aab2843079b5e21b30562746b77a804284",
+      "sha256": "21c7f43d2f970ca815d6b9f03fab838d9b0e66577192f12532e4fb810046e4db"
+    },
+    "claude/scripts/amc_host.py": {
+      "revision": "17ccc3aab2843079b5e21b30562746b77a804284",
+      "sha256": "090d05387cd19e4129a5d0381a86632f1b372e65f2fdb30207f36331e5578b9c"
+    },
+    "claude/tests/test_codex_review.py": {
+      "revision": "17ccc3aab2843079b5e21b30562746b77a804284",
+      "sha256": "74ed04308f0560b5c36aba70c50a95a7aefa44d682e6893092dba141d3b0406a"
+    },
+    "claude/tests/test_takeover.py": {
+      "revision": "17ccc3aab2843079b5e21b30562746b77a804284",
+      "sha256": "632a7aab7f1cf458f9aaf4e2059d2508f8dbe559b5c425b0835851a7f57337e2"
+    },
+    "codex/scripts/amc_host.py": {
+      "revision": "17ccc3aab2843079b5e21b30562746b77a804284",
+      "sha256": "cd9559c4e4714a9ceee237f0c9927b526508e4e8f48af5ef050d97d1eb573321"
+    },
+    "codex/scripts/amc_manage.py": {
+      "revision": "17ccc3aab2843079b5e21b30562746b77a804284",
+      "sha256": "9c3446cff1a1526bff3ab1848194e491e98e48cbc9f999d10ea42123a4c61d85"
+    },
+    "codex/scripts/amc_pbbm.py": {
+      "revision": "17ccc3aab2843079b5e21b30562746b77a804284",
+      "sha256": "35792c0876242e9d5d06d72d768a80205c7b9c9319a5723465297b53f9f0a412"
+    },
+    "codex/scripts/amc_questions.py": {
+      "revision": "17ccc3aab2843079b5e21b30562746b77a804284",
+      "sha256": "e4b10ef2dde181a51825bb7f1f209eb7489db76bdcccb12042202ccd617715a1"
+    },
+    "codex/scripts/amc_review.py": {
+      "revision": "17ccc3aab2843079b5e21b30562746b77a804284",
+      "sha256": "61c1e05d602ebe0754f96347e2c10569ed34eae0d7d624f054fea8c40fbf9b8d"
+    },
+    "codex/scripts/amc_review_session.py": {
+      "revision": "17ccc3aab2843079b5e21b30562746b77a804284",
+      "sha256": "6ab44a2def4b664659d700e823ca5148ba6418258cad9466fed36ff206949aae"
+    },
+    "codex/scripts/amc_run.py": {
+      "revision": "17ccc3aab2843079b5e21b30562746b77a804284",
+      "sha256": "4eb0914b3cdb0ed000740b1db820d8bb6b80220fe635275dcfedc0d27b57140f"
+    },
+    "codex/scripts/amc_state.py": {
+      "revision": "17ccc3aab2843079b5e21b30562746b77a804284",
+      "sha256": "6cafbddf24b16c5cceaff0b93262cdca18a409354bd2ba12980d5a1b665e86ec"
+    },
+    "codex/tests/test_deliverables.py": {
+      "revision": "17ccc3aab2843079b5e21b30562746b77a804284",
+      "sha256": "7d5064a96ed42451cd2b555f6227a3379b07bedd1aeb43b269a0e94e2610fdaa"
+    },
+    "codex/tests/test_review_sessions.py": {
+      "revision": "17ccc3aab2843079b5e21b30562746b77a804284",
+      "sha256": "efac125e177c0d499f8c937e56ff3c304dfddd77d2297691956fc9c7877f8913"
+    },
+    "codex/tests/test_runtime.py": {
+      "revision": "17ccc3aab2843079b5e21b30562746b77a804284",
+      "sha256": "fea603ce036b1548fdcde1a747335aaa9349aadfdcfe4e4d1bf6d96590610d7c"
+    },
+    "common/scripts/amc_check.py": {
+      "revision": "17ccc3aab2843079b5e21b30562746b77a804284",
+      "sha256": "4c237ccb81546618408277e1826709f7069852f2419c9fd43f91c4aaccb34aa2"
+    },
+    "common/scripts/amc_context.py": {
+      "revision": "17ccc3aab2843079b5e21b30562746b77a804284",
+      "sha256": "1f25f0db0966e4004f3d90d8fa7546dad610fef0bb1cc6994e89386f54b5fcc3"
+    },
+    "common/scripts/amc_readiness.py": {
+      "revision": "17ccc3aab2843079b5e21b30562746b77a804284",
+      "sha256": "b2d1a00c963a8edde42825b979e62a80831779a8ec50a243a0f0e47d0d5146f1"
+    },
+    "common/tests/fixture_host/scripts/amc_host.py": {
+      "revision": "17ccc3aab2843079b5e21b30562746b77a804284",
+      "sha256": "6259f82e1d28c5810a1dc344de0adb6857b2f6ac652f867d834979a43904e6d7"
+    },
+    "common/tests/test_amc_check.py": {
+      "revision": "17ccc3aab2843079b5e21b30562746b77a804284",
+      "sha256": "79e3deb5921672d33368cedb0ad23c510abfbbe1e704ac31de464aa910ec60ce"
+    },
+    "common/tests/test_deliverables.py": {
+      "revision": "17ccc3aab2843079b5e21b30562746b77a804284",
+      "sha256": "62f9f0b4f00fe2da3406be48fdd679fca7cacdeface6d49e86d7d588e7e3745f"
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "verdict": "ready with edits",
+  "resolved": [],
+  "findings": [
+    {
+      "severity": "MINOR",
+      "file": "codex/scripts/amc_review.py",
+      "line": 542,
+      "problem": "For a split child's first effective lap, subject_scope admits the review without checking its carried previous lap, which is the parent's last lap. record_lap (line 234) runs verify_lap on that pair only after the provider call. A parent history without a valid Codex lap/metadata pair, which the I fixture had to seed at codex/tests/test_iteration.py:605-616, therefore spends one native review and leaves a validated attempt. subject_scope then blocks every retry of that attempt as 'awaits recording'.",
+      "fix": "In subject_scope's split branch, call verify_lap on admission['previous'] whenever it is set, before returning the scope, and add an integration case with a bare parent lap that must be refused before invoke or AppServer is reached."
+    },
+    {
+      "severity": "MINOR",
+      "file": "codex/tests/test_iteration.py",
+      "line": 638,
+      "problem": "Every integration child has allocation 1, although the approved R2 allocation is three per child. As a result, no second effective child lap is dispatched or recorded through either native adapter, and the child-to-child chain is never exercised end to end: lap 4 carrying the child's own unfiltered lap-3 findings, with verify_lap on a split-scoped previous lap.",
+      "fix": "Declare one child with allocation 2 and have its lap-3 reply raise one finding. Then record lap 4 through the other provider and assert on both hosts that previous is the child's lap-3, that the finding is carried and resolved, and that last_effective_lap, completed_child_laps and shared_parent_remaining advance."
+    },
+    {
+      "severity": "MINOR",
+      "file": "codex/tests/test_iteration.py",
+      "line": 683,
+      "problem": "The historical-overflow test proves partition coverage only on the groups dict it builds itself. It checks the refusal and resume only by message and scope: it never asserts the retained refusal report, that the recorded child inputs cover all 81 files exactly once with hashes, or that the listed resume carries Partition A's inputs. The exact 2,329,382-byte equality is asserted on the evidence bundle, not on the serialized admitted packet.",
+      "fix": "Read the refused attempt's manifest and each recorded child lap's .meta.json, then assert budget 672000, admission_total, required_reduction, overflow_packet and the unchanged scope; assert that the union of recorded inputs and hashes covers all 81 paths exactly once; and assert that resume_reviews[0]['command'] carries exactly groups[0] as its --input values."
+    },
+    {
+      "severity": "MINOR",
+      "file": "codex/tests/test_iteration.py",
+      "line": 631,
+      "problem": "Canonical recording calls record_lap directly, so the real `amc_check.py --host codex review` registration and argparse path is never exercised. No integration case proves that a validated child attempt redirected to the split parent's lap-3 is refused at recording, although C3 requires refusal at both dispatch and recording.",
+      "fix": "Record child laps through a `--host codex review` subprocess, and add a case targeting the parent's lap-3.md that must fail with 'Split parent' and leave neither a lap file nor a sidecar."
+    },
+    {
+      "severity": "MINOR",
+      "file": "codex/tests/test_iteration.py",
+      "line": 662,
+      "problem": "The lap-4 refusals are checked only by exit code 1, which any unrelated CheckError would also produce, such as a source-revision mismatch. The parent's aggregate_verdict is also never asserted while the cross-part review is still unstarted (line 653).",
+      "fix": "Assert that each child's output contains 'outside its next effective lap or remaining allocation', and assert at line 653 that the parent's aggregate_verdict is 'not ready' on both hosts."
+    },
+    {
+      "severity": "MINOR",
+      "file": "docs/supporting/codex-usage-feedback/p2/review_r2_i_claude.py",
+      "line": 130,
+      "problem": "The committed I qualification proof (r2-i-native-qualification.json) contains a hard-coded previous_attempt statement: a Codex qualification was stopped by normal weekly usage and preserved in r2-i-qualification-usage-stop.json. The driver neither produces nor verifies that file, and the file is absent from the I entry inventory and this packet.",
+      "fix": "Write previous_attempt only from an existing committed stop record together with its SHA-256, or record that no I Codex qualification was attempted, then regenerate r2-i-native-qualification.json."
+    }
+  ]
+}

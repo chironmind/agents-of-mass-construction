@@ -1,0 +1,22 @@
+{
+  "state": "qualified",
+  "bindings": {
+    "docs/supporting/codex-usage-feedback/reviewer-fallback/native_staged.py": "c54d60639647c23ce5377335d0b96b1021598a9ce4c8baa03e320e3efd78f870",
+    "docs/supporting/codex-usage-feedback/reviewer-fallback/staged_packet.py": "0a5200ce0ae3b41831e7d0c40bba27894e69d8c60e89e2c990167e1f497fedb1",
+    "docs/supporting/codex-usage-feedback/reviewer-fallback/native_bridge.py": "4d238b9fc454e104227fc72aaf13349520e45dda64e82e250c2dd6d83196af89",
+    "docs/supporting/codex-usage-feedback/review_plan.py": "dade9f12dfc99b54e44e63504aebb137ea85252263444714de449258452467a7",
+    "codex/scripts/amc_rpc.py": "b51cbb026674c70cadb997cbf7addf19c010458ef2881982647e40c8d3c352f9"
+  },
+  "native_cli": "amc/0.167.2",
+  "model": "gpt-6.1-sol",
+  "effort": "xhigh",
+  "context_window": 475000,
+  "ceiling": 600000,
+  "reserves": {
+    "output": 128000,
+    "host": 64000,
+    "safety": 64000
+  },
+  "probe": "staged-probe-2",
+  "metadata_sha256": "0a56432cd8e78d660421dd870e656007cba0ee5c9f5888d3cdc6c7e603a299ec"
+}

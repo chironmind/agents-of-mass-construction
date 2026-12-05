@@ -1,0 +1,52 @@
+{
+  "status": "PASS: root verified RC2 step-10 closeout; signing this record completes the local RC2 closeout",
+  "author_session": "0a189679-5938-474b-b74b-7f1957539bae",
+  "author_validation": {
+    "path": "docs/supporting/claude-reviewer-continuity/resumption-2026-11-15/closeout/validation.json",
+    "sha256": "960430da30d41afff679f60e2d5e68cd77dcf25784bf7be95648b2414c839487"
+  },
+  "records": [
+    {
+      "path": "docs/supporting/claude-reviewer-continuity/rc2-review-validation.json",
+      "sha256": "1c9eaf0a575ce2f1cd70583246cd70c6ee3239ee51d939eea0ef7686470f7552"
+    },
+    {
+      "path": "docs/supporting/claude-reviewer-continuity/rc2-review-closeout.md",
+      "sha256": "c76228f9151b6dc6a5f6e5aa101135092ccdc09b3286d0dc4cd7ce857717664e"
+    },
+    {
+      "path": "docs/supporting/claude-reviewer-continuity/rc3-handoff.md",
+      "sha256": "0eb2075d23cd64bebba1fd84e222f047f6e880780c182539dcc01a45a0e420b8"
+    }
+  ],
+  "verified_path_hash_pairs": 24,
+  "product_files": {
+    "claude/CHARTER.md": "e2d168e3d75112e355c837da9e2112f942b55086fd4df91bf03279167e4989b1",
+    "claude/scripts/amc_codex_rpc.py": "d9e0e25273a78aec41aa33ec76e1c2908bcc297896c95a8d29933734863fb644",
+    "claude/scripts/amc_codex_review.py": "c9a0b4eec85351400f2260b3b826bda78d6241f7a734ec33745cb7cd89fd1ff0",
+    "claude/scripts/amc_host.py": "05097fd23d8ce772da5887878217c03a1e3ec22d3fdc2698777c14d6182d3045",
+    "claude/tests/test_codex_review.py": "47c1fef7bbd4b2123c5f4a4fdceb4b304650495b665dab46e8044ee52c4e4b37",
+    "claude/tests/test_usage.py": "bc466e62a7063537c8353d7242584f73076a942fbe0c6462890b9294906ed1c7",
+    "claude/tests/test_host_layer.py": "0018d680c155ce129565881f47140cfdcbe28330d6f56431fbaee87cd6707444",
+    "claude/reference/host-claude.md": "952e9d200c0a70dd00045f5cfe160c7a4986bcd1102cff4388615b90caeb964d",
+    "claude/GLOSSARY.md": "763eae998f5a777fdd63c82f348420b6e58f06d40473f2d100ad0e1439fcd9f2",
+    "claude/AGENTS.md": "b5cbb3c19ba0fbbfd963c0bc9f5631bcc146b4ba73a45a3d04aa8b1db46d07ad"
+  },
+  "product_trees": {
+    "claude": "4607151d03cd2e78f0bb956cbb4b7c8c598de587",
+    "common": "97dcadb6be736916a12dc248611f4272b3b5ccb4",
+    "codex": "0da4ea15652c9e6c50c1fe1fd82bc1aab886d26b"
+  },
+  "effective_settlement": {
+    "path": "docs/supporting/claude-reviewer-continuity/resumption-2026-11-15/rc2-effective-review-readiness.json",
+    "sha256": "9901378d4a1f77d6fde99f10f8c2e11de6a5fa911bcb9f18961e90a2ffcdf3ca"
+  },
+  "raw_transport_verdict": "not ready",
+  "effective_transport_verdict": "ready",
+  "review_calls_used": 4,
+  "unused_host_laps": 1,
+  "tests_reused": 488,
+  "native_cases": 7,
+  "root_disposition": "Closeout accurately preserves raw verdicts, original IDs, attributed policy deferrals and native limitations. The author caught and corrected a draft hash transcription before delivery; root recomputed every final cited path hash. No code change, additional review, qualification or suite run is needed for these records.",
+  "next": "Pin this signed joint source for the existing RC3 integration entry measurements; complete RC3 before P3-P7 and the separately authorized protected lifecycle/Sites patch."
+}

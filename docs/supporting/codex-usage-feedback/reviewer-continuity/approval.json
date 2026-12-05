@@ -1,0 +1,28 @@
+{
+  "status": "approved",
+  "answer": "Approved",
+  "interpreted_scope": "Approve full plan and exact changes (Recommended)",
+  "basis": "Direct reply to the immediately preceding full-plan/exact-changes approval question; no additional confirmation needed.",
+  "question_sha256": "4ecb15216d3c566453bf8754751b1a1768ba1e69f3978f488a19068b19f8b2ee",
+  "bindings": {
+    "plan.md": "c11274f855a0c5a11d5e09f07aff25d8f73806918596b13854685e208e114cb3",
+    "protected-wording.diff": "0a14e25c641f6994fb3d0b152669ea639a35a0b9eb7eef153196579b83cbfc3a",
+    "claude-protected-wording.diff": "75441e90e5a0d4e4a6edcfc6e709bdd4b44fb740c9c3fd20bd15f98c990560bc",
+    "claude-handoff.md": "9f31c581c958d8586cbfd070025838b0b88eaa1a45d2a6b89d2e49c6eb9d3658",
+    "review-schedule.diff": "be4e795779687fd4efc8caf6a84eadd3c53394917d3ecbd8f986dd40f96390cd",
+    "r2-i-focused-inventory.json": "e4b854f18f35c93b63f118eeb23d76fc5c39c80916ca452ae73c2be46b4abfcb",
+    "r2-i-inventory-amendment.md": "a43643e2529b1913a3825e8673599faaa2902edfccea58e3e61b6c46bbeccbe6",
+    "resume-2026-11-14.json": "b4fd0990cca3c719d68e382c8f7ccfddd7f995db5bd30b387d22d5cb5fa3737a"
+  },
+  "reviewed_source": "24f53fc4299de045ae3f5e8a12bf3c98c6cfa812",
+  "independent_ready_review": "docs/supporting/codex-usage-feedback/reviews/rc-plan-lap-4/review.md",
+  "independent_ready_review_sha256": "18f1ab4766adcbd6a730565bc0ccdf4238fad0dfe3dfb31ba187b4b6f9516d37",
+  "schedule": {
+    "original_revision": "78541b2c",
+    "original_sha256": "d15724190b076d0ca0b89fc95d111e7cffd9d328291880d2f843ff434e253ab0",
+    "approved_patch_sha256": "be4e795779687fd4efc8caf6a84eadd3c53394917d3ecbd8f986dd40f96390cd",
+    "adopted_sha256": "a7fcacdd80449a6fb7c6987bc15cffb8b4b2d9d47bb689b16d7395050b308517"
+  },
+  "adoption": "Exact schedule and focused I inventory active. Common/Codex protected wording is authorized for RC1 after P2 settlement; Claude-owned wording remains for Claude under RC2.",
+  "limits": "Normal measured usage; existing 600000 complete-packet ceiling including12000 reserve; no additional R0/R2 laps. No installation, push, publication or merge."
+}

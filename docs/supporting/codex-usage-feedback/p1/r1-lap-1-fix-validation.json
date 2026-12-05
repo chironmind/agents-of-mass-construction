@@ -1,0 +1,26 @@
+{
+  "result": "PASS",
+  "command": "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s codex/tests",
+  "tests": 194,
+  "seconds": 47.234,
+  "log": "docs/supporting/codex-usage-feedback/dump/p1/r1-lap-1-fix-tests.log",
+  "log_sha256": "9306cc0472790fced7d5d15947cf8b463f10a3bbb6d4568f19b75d9bb9826dea",
+  "source_hashes": {
+    "codex/scripts/amc_manage.py": "31c62ee6d1193a3385f4fd7755909476672036b2824bd84c807b6667c7d8df35",
+    "codex/scripts/amc_run.py": "2745f5a209e70cf398a6955749dbb1a4b154fe450b802b69a615217e0a0dde41",
+    "codex/scripts/amc_pbbm.py": "4dfb42a96f4cd65d3500cefcd29f7fd412f324745bbf282a5bdd64c90dec91af",
+    "codex/reference/host-codex.md": "d33ea749f7e927373396d39e6ed831a9c9ae08c303f80ad8327cfaf9520757d1",
+    "codex/tests/test_runtime.py": "6595e407723f9cf8ff26a429702796586f2fcefa35610c2df141acf0e824aec3",
+    "codex/tests/test_pbbm.py": "d8d7c62535b75a01c96c790f530ec772acd471c14c61e916aa0249ee58e7d1fd",
+    "codex/tests/test_iteration.py": "eb9d9af487f73fcf9c691b852d735f955d738cc08c6dcb8c951cf19f9e2cccec",
+    "codex/scripts/amc_questions.py": "abae8c123c1e3dfe995e05139d476820fa8b4585c350ccd9f54403db21d8d878",
+    "codex/tests/test_questions.py": "9e01536721192388d0418b4fa37d8d58ede37dc03be51be0cedb2e9c020f9d72"
+  },
+  "diff_check": "PASS",
+  "fix_base": "0f63eb7227d8d787561c45334266e959d2e376c4",
+  "fix_diff_sha256": "1bf16b1e6f07c0bb44046dad40d1f530eb1f3ce2308837e205eb3b1d65ed0631",
+  "native_probe": "native-question-attempt-3.json",
+  "native_probe_sha256": "1140713384f9690aa73727d86b6bc26301ad21ec930e30635a47f66c6e4f4481",
+  "common_and_claude": "Unchanged since RF1; reuse separate passing suites 80 common and 69 Claude",
+  "scope": "P1 fixes for R1 lap 1; independent re-review pending; no install or owner acceptance"
+}

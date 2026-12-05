@@ -1,0 +1,39 @@
+{
+  "status": "approved-conditionally",
+  "answer": "Approved",
+  "selected_option": "Approve conditional entry amendment (Recommended)",
+  "question_path": "docs/supporting/codex-usage-feedback/p2/r2-entry-amendment-question.json",
+  "question_sha256": "55542be875c0f6ac84723bf3f361fbef09af4a4bc3d113ce7c97ee4acb43be63",
+  "proposal_commit": "11f3f92b",
+  "R0_authorized_laps": [
+    11
+  ],
+  "R0_lap_11_scope": "Full independent review of the bounded remaining-P2 entry amendment",
+  "additional_R0_laps": 0,
+  "additional_R2_laps": 0,
+  "parent_R2_limit": 9,
+  "normal_usage_only": true,
+  "conditional_adoption": {
+    "independent_verdict": "ready",
+    "open_findings": 0,
+    "unchanged_bound_files": [
+      "r2-entry-amendment-proposal.md",
+      "r2-entry-gate-proposal.json",
+      "r2-entry-schedule-proposal.diff"
+    ],
+    "refreshed_next_review_entry_required": true
+  },
+  "bindings": {
+    "r2-entry-amendment-proposal.md": "575a8acc69d4564a7cfd825ca1f143a5429164e4492e6e3185af1a1846affdb3",
+    "r2-entry-gate-proposal.json": "2fe15966c382aab1e080af834d066fab7fc3db446ad5decf0195016dc6ac4b2c",
+    "r2-entry-schedule-proposal.diff": "a46c9be9390f17188c7612fcabdc950c98764dc5bb753f401376270a94373a2e",
+    "measure_remaining_entry.py": "90eb6d54de1bfe651c500a1169f9cad77917d399b3ac8aeefaf002699429bc6a",
+    "r2-remaining-entry-estimates.json": "ea5a4a85fac53eeaf5aee453159566e78a57ad4cff506ef6c5670e6c75a33b0e"
+  },
+  "review_preparation_bindings": {
+    "review_entry_amendment.py": "098901b68a3f9fa889477d3ba8beac2be473a3009311f9ec4dcc378c70974556",
+    "r0-lap-11-instructions.txt": "b99e7c907abedb17615bcf86f2f7bd8f0531762eae3e685aae4a5646a710ae64",
+    "r2-entry-amendment-review-inputs.json": "c2ea366343b73702de8a0f527e0bb9b27f2af3b7790efe3ed27766260d4a3e4d"
+  },
+  "product_implementation_authorized_now": false
+}

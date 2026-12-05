@@ -1,0 +1,21 @@
+{
+  "verdict": "ready",
+  "resolved": [
+    {
+      "finding": 1,
+      "status": "RESOLVED",
+      "evidence": "plan.md:63-70 drops the Git ceiling as the isolation claim, uses a durable empty directory under ~/.local/share/amc/reviewer-cwd/ that holds no inputs or output, and requires a live reviewer probe (row 187); the current host shows the fix working: its cwd is ~/.local/share/amc/reviewer-cwd/plan-lap-3-1793901521183635666 and it reports 'Is a git repository: false'."
+    },
+    {
+      "finding": 2,
+      "status": "RESOLVED",
+      "evidence": "plan.md:135-138 adds the exposed native thread ID, checked against session metadata, to the preflight checks, plan.md:115-121 keeps an explicit unresolved fallback, and acceptance row plan.md:192 requires a missing signing agent, telemetry or confirmed thread ID to be reported as unverified without changing settings."
+    },
+    {
+      "finding": 3,
+      "status": "RESOLVED",
+      "evidence": "plan.md:105-107 limits each alias registration to the time before the next registration of the same alias under the same parent and makes a resolved UUID binding immutable, and acceptance row plan.md:191 requires sequential alias reuse to attribute both UUIDs correctly."
+    }
+  ],
+  "findings": []
+}

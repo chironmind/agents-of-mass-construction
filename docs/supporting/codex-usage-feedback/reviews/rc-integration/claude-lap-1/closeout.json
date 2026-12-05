@@ -1,0 +1,44 @@
+{
+  "subject": "RC-integration/claude",
+  "state": "ready under release-readiness-v1",
+  "raw_verdict": "not ready",
+  "reviewed_source": "386f12d5763d1a07431dbcb7d16dad89f8157f83",
+  "product_candidate": "17ccc3aab2843079b5e21b30562746b77a804284",
+  "reviewer": {
+    "provider": "codex",
+    "model": "gpt-6.1-sol",
+    "effort": "xhigh",
+    "session_id": "01a1e3f7-ba15-79a2-8ec6-585b876b6f23"
+  },
+  "resolved": [],
+  "policy_deferred": [
+    "L1-1",
+    "L1-2"
+  ],
+  "raw_blocking_effectively_deferred": [
+    "L1-1"
+  ],
+  "laps_used": 1,
+  "lap_limit": 5,
+  "validation": {
+    "path": "docs/supporting/codex-usage-feedback/reviews/r4-lap-1/validation.json",
+    "sha256": "9e00f54cdcfecd672c298387cd681dfd762b14b6cb5d891c940c4582d94206e3",
+    "reuse": "Existing567 tests; no new execution or native qualification"
+  },
+  "source_assessment": {
+    "path": "docs/supporting/codex-usage-feedback/reviews/rc-integration/claude-lap-1/source-assessment.json",
+    "sha256": "bec6dc82f371c682fb2d880f239aec6c6cd7abef6d187c5ac4526efb47a936dc"
+  },
+  "triage_sha256": "e4d3fc796309301b7e50d05ebfa714007503ca2d66bd784f645a5acbcb074dcc",
+  "remaining_gates": [
+    "RC-integration/codex three required repairs and independent follow-up",
+    "RC3 aggregate settlement",
+    "current-source native qualification remains declined/unverified",
+    "R7 and owner acceptance"
+  ],
+  "limits": [
+    "Duplicate completed attempts can strand a non-withdrawable losing result and persistently block boundaries; no automatic settlement proven.",
+    "Ordinary single-result failure and canonical winner loss not established.",
+    "Unknown-state classification remains original P5/R5 defensive deferral; no new owner-specific acceptance."
+  ]
+}

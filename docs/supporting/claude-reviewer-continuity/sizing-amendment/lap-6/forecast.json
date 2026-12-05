@@ -1,0 +1,466 @@
+{
+ "type": "rc2-code three-child split forecast (lap 6; forecasts, not admissions)",
+ "mode": "draft",
+ "label": "DRAFT: pre-adoption; lap-6 files from the working tree",
+ "measurement_revision": "dd7e65cc976fdea4e10a3a5e2e60c69809e4293c",
+ "allocation": {
+  "transport": 2,
+  "host": 2,
+  "docs": 1
+ },
+ "baseline_product_trees": {
+  "claude": "51e7cd493133e611a76af45ebff28982015f0547",
+  "common": "a778d0b835414987397e237019cd4c3376440e9b",
+  "codex": "ae1b9e42915aff6058b503d57503f27ea69a10cf"
+ },
+ "plan_sha256": "b6ee785a30eded42e19deea71cc4096d6a8a89ddc37e005c05e70a71cebb737d",
+ "coverage": {
+  "plan_lines_quoted": 1102,
+  "plan_lines_excepted": "818-866",
+  "parent_lines_quoted": 323
+ },
+ "selection_sha256": "b6dac05a1c3adfbaf9818efa90e1a771d831085eaa23b85d384c70265b890b91",
+ "lap6_files": {
+  "candidate-proposal.md": "d647b586fb2e0e6813f8e85d67c92625be9050436c744ee97c6cb3169510e62c",
+  "instructions-docs.draft.txt": "882af23f34cfd20bade5c1f9c065aadc9736dc52499be8ac8071e10d6284b412",
+  "instructions-host.draft.txt": "512fcd0a294a7e84de7ea886a82157b0e05f54b227e026136f03f6bfb90d93c9",
+  "instructions-transport.draft.txt": "93d51422a00116a18758026c0f637d8105e1e458dae993b36165bcbab705b7dd",
+  "measure_lap6.py": "ebdfd864794a583858fcce51aef11d1db885fa1f586ec7ffbb943b45184d2198",
+  "mechanism.json": "78360a68ec23eae1fdcb0a3905af363d69dba207471c6d7bef47e71e0f5192d8",
+  "rc2_code_dispatch.py": "8c66d154befa46abadfd98369f2febde2d09caaa8f4a9b778d22e76a66339bcc",
+  "rc2_code_review.py": "1508944c33c359867002183175ac1e80ed528194cf5ba1f6e3d765826c8768e0",
+  "rc2_code_split.py": "516c632f835e9fe5739a2810cf1f318fa2a205bf94847991a91d5440cb7b7ccb",
+  "responses.md": "b83d2903651216a8e5db39364291e074b8c4987a8516ae08331b5da6b60010ad",
+  "selection.json": "b6dac05a1c3adfbaf9818efa90e1a771d831085eaa23b85d384c70265b890b91",
+  "test_lap6.py": "99e13e56181568c340a64b08806592a2513b5b556a2d6e7064f5a28292bb9e8c"
+ },
+ "tools": {
+  "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-3/select_sources.py": "5e14e6b2884ebc41ba6339e2815371293199e9b29912aa066f5f2818948af930",
+  "docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/measure_rc2_code.py": "72f5daeaa645ade813a3cc47ecce4260ed40b79df8733023149d8d8f76f41e3b"
+ },
+ "rules": {
+  "each lap": "assembled complete from rc2_code_split.required_inputs; L2 adds 30,000 repair growth, the lap-1 findings extract plus author responses at their 15,000 cap (14,000 as JSON, 1,000 responses) and 10,000 refreshed checks; conservative host L2 adds 30,000 change-map growth; docs at the final candidate carries two cycles of repair growth (60,000), 30,000 change-map growth and refreshed checks",
+  "context": "each assembled packet: its own maximal chunks, context-limited chunks at 3.699 and 3.0 bytes/token, 408-byte envelope per extra chunk",
+  "risk": "headroom = 600,000 - total; HIGH below 20,000; MEDIUM below 60,000"
+ },
+ "laps": {
+  "transport-L1": {
+   "lap": 1,
+   "S_plus_reserve": 513168,
+   "total": 516576,
+   "headroom": 83424,
+   "risk": "LOW",
+   "above_HIGH": 63424,
+   "maximal_chunks": 4,
+   "context": [
+    {
+     "bytes_per_token": 3.699,
+     "result": "fits",
+     "context_limited_chunks": 4,
+     "final_demand": 403034,
+     "window": 475000
+    },
+    {
+     "bytes_per_token": 3.0,
+     "result": "fits",
+     "context_limited_chunks": 5,
+     "final_demand": 434771,
+     "window": 475000
+    }
+   ],
+   "context_limited": {
+    "extra_chunks": 1,
+    "total": 516984,
+    "headroom": 83016,
+    "above_HIGH": 63016,
+    "risk": "LOW"
+   },
+   "growth": 0,
+   "change_map_growth": 0,
+   "surfaces": {
+    "host-surface.txt": [
+     {
+      "path": "claude/scripts/amc_host.py",
+      "revision": "dd7e65cc976fdea4e10a3a5e2e60c69809e4293c",
+      "blob_sha256": "2d4c0455661b5158c1be5f8378015cecd830738824e25f1ceaa8916985cbe6c6",
+      "roots": {
+       "_usage_paths": "declared",
+       "read_windows": "declared"
+      },
+      "selected": [
+       "json",
+       "os",
+       "Path",
+       "CheckError",
+       "_is_num",
+       "SNAPSHOT_MAX_AGE",
+       "_usage_paths",
+       "_epoch",
+       "latest_codex_weekly",
+       "read_windows"
+      ],
+      "deeper": [
+       "_codex_files",
+       "_parse_time",
+       "_read_codex"
+      ],
+      "bytes": 4661
+     }
+    ]
+   },
+   "requirements": {
+    "mode": "draft",
+    "path": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-6/candidate-proposal.md",
+    "bytes": 11828,
+    "sha256": "b7a6904f39249b991474b282e4e614b8004cd6450cdf1236919a5347dce395f7"
+   }
+  },
+  "transport-L2": {
+   "lap": 2,
+   "S_plus_reserve": 572472,
+   "total": 575880,
+   "headroom": 24120,
+   "risk": "MEDIUM",
+   "above_HIGH": 4120,
+   "maximal_chunks": 4,
+   "context": [
+    {
+     "bytes_per_token": 3.699,
+     "result": "fits",
+     "context_limited_chunks": 5,
+     "final_demand": 419217,
+     "window": 475000
+    },
+    {
+     "bytes_per_token": 3.0,
+     "result": "fits",
+     "context_limited_chunks": 6,
+     "final_demand": 454689,
+     "window": 475000
+    }
+   ],
+   "context_limited": {
+    "extra_chunks": 2,
+    "total": 576696,
+    "headroom": 23304,
+    "above_HIGH": 3304,
+    "risk": "MEDIUM"
+   },
+   "growth": 30000,
+   "change_map_growth": 0,
+   "surfaces": {
+    "host-surface.txt": [
+     {
+      "path": "claude/scripts/amc_host.py",
+      "revision": "dd7e65cc976fdea4e10a3a5e2e60c69809e4293c",
+      "blob_sha256": "2d4c0455661b5158c1be5f8378015cecd830738824e25f1ceaa8916985cbe6c6",
+      "roots": {
+       "_usage_paths": "declared",
+       "read_windows": "declared"
+      },
+      "selected": [
+       "json",
+       "os",
+       "Path",
+       "CheckError",
+       "_is_num",
+       "SNAPSHOT_MAX_AGE",
+       "_usage_paths",
+       "_epoch",
+       "latest_codex_weekly",
+       "read_windows"
+      ],
+      "deeper": [
+       "_codex_files",
+       "_parse_time",
+       "_read_codex"
+      ],
+      "bytes": 4661
+     }
+    ]
+   },
+   "requirements": {
+    "mode": "draft",
+    "path": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-6/candidate-proposal.md",
+    "bytes": 11828,
+    "sha256": "b7a6904f39249b991474b282e4e614b8004cd6450cdf1236919a5347dce395f7"
+   }
+  },
+  "host-L1": {
+   "lap": 1,
+   "S_plus_reserve": 434265,
+   "total": 437548,
+   "headroom": 162452,
+   "risk": "LOW",
+   "above_HIGH": 142452,
+   "maximal_chunks": 3,
+   "context": [
+    {
+     "bytes_per_token": 3.699,
+     "result": "fits",
+     "context_limited_chunks": 3,
+     "final_demand": 381520,
+     "window": 475000
+    },
+    {
+     "bytes_per_token": 3.0,
+     "result": "fits",
+     "context_limited_chunks": 4,
+     "final_demand": 408278,
+     "window": 475000
+    }
+   ],
+   "context_limited": {
+    "extra_chunks": 1,
+    "total": 437956,
+    "headroom": 162044,
+    "above_HIGH": 142044,
+    "risk": "LOW"
+   },
+   "growth": 0,
+   "change_map_growth": 0,
+   "surfaces": {
+    "transport-surface.txt": [],
+    "docs-surface.txt": []
+   },
+   "requirements": {
+    "mode": "draft",
+    "path": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-6/candidate-proposal.md",
+    "bytes": 11828,
+    "sha256": "b7a6904f39249b991474b282e4e614b8004cd6450cdf1236919a5347dce395f7"
+   }
+  },
+  "host-L2": {
+   "lap": 2,
+   "S_plus_reserve": 493088,
+   "total": 496780,
+   "headroom": 103220,
+   "risk": "LOW",
+   "above_HIGH": 83220,
+   "maximal_chunks": 4,
+   "context": [
+    {
+     "bytes_per_token": 3.699,
+     "result": "fits",
+     "context_limited_chunks": 4,
+     "final_demand": 397682,
+     "window": 475000
+    },
+    {
+     "bytes_per_token": 3.0,
+     "result": "fits",
+     "context_limited_chunks": 4,
+     "final_demand": 428022,
+     "window": 475000
+    }
+   ],
+   "context_limited": {
+    "extra_chunks": 0,
+    "total": 496780,
+    "headroom": 103220,
+    "above_HIGH": 83220,
+    "risk": "LOW"
+   },
+   "growth": 30000,
+   "change_map_growth": 0,
+   "surfaces": {
+    "transport-surface.txt": [],
+    "docs-surface.txt": []
+   },
+   "requirements": {
+    "mode": "draft",
+    "path": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-6/candidate-proposal.md",
+    "bytes": 11828,
+    "sha256": "b7a6904f39249b991474b282e4e614b8004cd6450cdf1236919a5347dce395f7"
+   }
+  },
+  "host-L2-conservative": {
+   "lap": 2,
+   "S_plus_reserve": 525287,
+   "total": 528982,
+   "headroom": 71018,
+   "risk": "LOW",
+   "above_HIGH": 51018,
+   "maximal_chunks": 4,
+   "context": [
+    {
+     "bytes_per_token": 3.699,
+     "result": "fits",
+     "context_limited_chunks": 4,
+     "final_demand": 406388,
+     "window": 475000
+    },
+    {
+     "bytes_per_token": 3.0,
+     "result": "fits",
+     "context_limited_chunks": 5,
+     "final_demand": 438906,
+     "window": 475000
+    }
+   ],
+   "context_limited": {
+    "extra_chunks": 1,
+    "total": 529390,
+    "headroom": 70610,
+    "above_HIGH": 50610,
+    "risk": "LOW"
+   },
+   "growth": 30000,
+   "change_map_growth": 30000,
+   "surfaces": {
+    "transport-surface.txt": [],
+    "docs-surface.txt": []
+   },
+   "requirements": {
+    "mode": "draft",
+    "path": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-6/candidate-proposal.md",
+    "bytes": 11828,
+    "sha256": "b7a6904f39249b991474b282e4e614b8004cd6450cdf1236919a5347dce395f7"
+   }
+  },
+  "docs-L1": {
+   "lap": 1,
+   "S_plus_reserve": 341098,
+   "total": 344315,
+   "headroom": 255685,
+   "risk": "LOW",
+   "above_HIGH": 235685,
+   "maximal_chunks": 3,
+   "context": [
+    {
+     "bytes_per_token": 3.699,
+     "result": "fits",
+     "context_limited_chunks": 3,
+     "final_demand": 356315,
+     "window": 475000
+    },
+    {
+     "bytes_per_token": 3.0,
+     "result": "fits",
+     "context_limited_chunks": 3,
+     "final_demand": 377050,
+     "window": 475000
+    }
+   ],
+   "context_limited": {
+    "extra_chunks": 0,
+    "total": 344315,
+    "headroom": 255685,
+    "above_HIGH": 235685,
+    "risk": "LOW"
+   },
+   "growth": 0,
+   "change_map_growth": 0,
+   "surfaces": {},
+   "requirements": {
+    "mode": "draft",
+    "path": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-6/candidate-proposal.md",
+    "bytes": 11828,
+    "sha256": "b7a6904f39249b991474b282e4e614b8004cd6450cdf1236919a5347dce395f7"
+   }
+  },
+  "docs-L1-at-final-after-two-repairs": {
+   "lap": 1,
+   "S_plus_reserve": 445708,
+   "total": 449204,
+   "headroom": 150796,
+   "risk": "LOW",
+   "above_HIGH": 130796,
+   "maximal_chunks": 3,
+   "context": [
+    {
+     "bytes_per_token": 3.699,
+     "result": "fits",
+     "context_limited_chunks": 3,
+     "final_demand": 384671,
+     "window": 475000
+    },
+    {
+     "bytes_per_token": 3.0,
+     "result": "fits",
+     "context_limited_chunks": 4,
+     "final_demand": 412163,
+     "window": 475000
+    }
+   ],
+   "context_limited": {
+    "extra_chunks": 1,
+    "total": 449612,
+    "headroom": 150388,
+    "above_HIGH": 130388,
+    "risk": "LOW"
+   },
+   "growth": 60000,
+   "change_map_growth": 30000,
+   "surfaces": {},
+   "requirements": {
+    "mode": "draft",
+    "path": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-6/candidate-proposal.md",
+    "bytes": 11828,
+    "sha256": "b7a6904f39249b991474b282e4e614b8004cd6450cdf1236919a5347dce395f7"
+   }
+  }
+ },
+ "worst_risk_per_lap": {
+  "transport-L1": "LOW",
+  "transport-L2": "MEDIUM",
+  "host-L1": "LOW",
+  "host-L2": "LOW",
+  "host-L2-conservative": "LOW",
+  "docs-L1": "LOW",
+  "docs-L1-at-final-after-two-repairs": "LOW"
+ },
+ "pre_code_gate": "PASS",
+ "schedule": {
+  "rule": "transport alone while not ready with two laps left; host first reviews at the tree where transport is ready or has one lap left; after any repair both code children review the new tree; docs reviews once at the frozen final candidate where both are ready; every product change stales every earlier ready lap",
+  "settling_paths": {
+   "C1: T1, H1 ready; D1": {
+    "laps": 3,
+    "calls": 15
+   },
+   "C1: T1 ready, H1 not; C2: T2, H2 ready; D1": {
+    "laps": 5,
+    "calls": 29
+   },
+   "C1: T1 not; C2: T2, H1 ready; D1": {
+    "laps": 4,
+    "calls": 28
+   }
+  },
+  "owner_decision_when": [
+   "any finding at D1 (docs has one lap)",
+   "any repair after T2 or H2 (no lap left to re-review the new tree)",
+   "C1: T1 not; C2: T2 ready, H1 not (transport cannot re-review the repair)",
+   "a packet that does not fit at dispatch"
+  ],
+  "no_hidden_review": "a stale ready lap is never carried; no finding is waived; no lap is added or reset"
+ },
+ "usage": {
+  "rule": "admitted only if reading + calls x 1% + 3% reserve < 95% (strict)",
+  "last_numeric_reading": {
+   "pct": 23,
+   "source": "O2 native reading before O2 model use; sizing laps 1-5 recorded only unknown codex_10080"
+  },
+  "calls_after_reading": {
+   "O2 thread": 1,
+   "rc2-sizing-plan laps 1-5": 5
+  },
+  "planning_start_pct": 29,
+  "admissible_calls_now": 62,
+  "amendment_review_calls": {
+   "completed_of_10": 5,
+   "planned": 1,
+   "worst_case_remaining_cycle_laps": 5
+  },
+  "code_calls_worst_case": {
+   "C1 qualification + T1 + H1": 14,
+   "C2 requalification + T2 + H2": 14,
+   "D1 at the frozen candidate": 1,
+   "fix after the lap limit: requalification, then owner decision": 12,
+   "total": 41
+  },
+  "worst_case_total": 46,
+  "spare_at_planning_value": 16,
+  "note": "Planning values, not measurements; the gate re-reads before every batch; no quota reset."
+ }
+}

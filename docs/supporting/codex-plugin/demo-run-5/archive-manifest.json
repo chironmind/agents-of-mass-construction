@@ -1,0 +1,952 @@
+{
+  "type": "checkpoint-archive",
+  "summary": "Non-destructive interrupted Codex demo run 5 checkpoint",
+  "created_at": "2026-11-05T16:25:20.418671+00:00",
+  "archive": "~/.local/share/amc/runs/project-t/run-5-interrupted-2af60f4",
+  "project": "~/Projects/project-t",
+  "head": "2af60f4106d8df0fbe5f96f62bf03ca162284596",
+  "files": [
+    {
+      "path": "claude/-home-user-Projects-project-t-dump-amc-spec-runtime-amc-review-fa7z1gje/065bfda0-32b9-4b0a-b3f4-57e49cb1f5fd.jsonl",
+      "source": "~/.claude/projects/-home-user-Projects-project-t-dump-amc-spec-runtime-amc-review-fa7z1gje/065bfda0-32b9-4b0a-b3f4-57e49cb1f5fd.jsonl",
+      "bytes": 2882,
+      "sha256": "f1eccfa993d58377c12d994118ee36dfa6c1d04bcb9ec6d3f18869efa6442cce"
+    },
+    {
+      "path": "claude/-home-user-Projects-project-t-dump-amc-spec-runtime-amc-review-fa7z1gje/222f4120-d2a1-4199-901b-ac90fb7879e9.jsonl",
+      "source": "~/.claude/projects/-home-user-Projects-project-t-dump-amc-spec-runtime-amc-review-fa7z1gje/222f4120-d2a1-4199-901b-ac90fb7879e9.jsonl",
+      "bytes": 191540,
+      "sha256": "c1ce81d75a219c17d2138912055573e62eb06da40d4c5b5a994f60fe2f932c2a"
+    },
+    {
+      "path": "claude/-home-user-Projects-project-t-dump-amc-spec-runtime-amc-review-kcpj9r6h/9af6a896-f3a8-4cc9-885d-188dcb6bf48f.jsonl",
+      "source": "~/.claude/projects/-home-user-Projects-project-t-dump-amc-spec-runtime-amc-review-kcpj9r6h/9af6a896-f3a8-4cc9-885d-188dcb6bf48f.jsonl",
+      "bytes": 2882,
+      "sha256": "4f5eb3b8577e149a60a4725abc24e77584e64d1d4bd79d9a59d381d942671daf"
+    },
+    {
+      "path": "claude/-home-user-Projects-project-t-dump-amc-spec-runtime-amc-review-kcpj9r6h/9c420ae4-c699-4c7f-9ba1-5c59efbd9484.jsonl",
+      "source": "~/.claude/projects/-home-user-Projects-project-t-dump-amc-spec-runtime-amc-review-kcpj9r6h/9c420ae4-c699-4c7f-9ba1-5c59efbd9484.jsonl",
+      "bytes": 191762,
+      "sha256": "efb1cb22f25ea6c82d21961a2913dee5ae626401d14861c7445f60946b9c7da7"
+    },
+    {
+      "path": "codex/rollout-2026-11-05T11-06-32-01a1ab63-937b-7103-92ec-4196e4c237a6.jsonl",
+      "source": "~/.codex/sessions/2026/11/05/rollout-2026-11-05T11-06-32-01a1ab63-937b-7103-92ec-4196e4c237a6.jsonl",
+      "bytes": 1624381,
+      "sha256": "806f51d0cd61ff5249c4e130fa07172567abe93b7b696d1588caf41e93fed0f6"
+    },
+    {
+      "path": "codex/rollout-2026-11-05T11-06-32-01a1ab63-93d7-7142-a56c-3a8ec7059045.jsonl",
+      "source": "~/.codex/sessions/2026/11/05/rollout-2026-11-05T11-06-32-01a1ab63-93d7-7142-a56c-3a8ec7059045.jsonl",
+      "bytes": 824445,
+      "sha256": "9d3770dcf963ff4017ff7198539b0bf614e02dd1577105195d35d462fe6af7cb"
+    },
+    {
+      "path": "codex/rollout-2026-11-05T11-18-21-01a1ab6e-6473-7ce2-ae58-9b1f09bd2f82.jsonl",
+      "source": "~/.codex/sessions/2026/11/05/rollout-2026-11-05T11-18-21-01a1ab6e-6473-7ce2-ae58-9b1f09bd2f82.jsonl",
+      "bytes": 201854,
+      "sha256": "772ba62cb64bdc8f3c45e44dd6c694d2d530da5940cbad63021aef83e16b1918"
+    },
+    {
+      "path": "codex/rollout-2026-11-05T11-18-30-01a1ab6e-89d7-7692-ad4e-0cd8b8ca1926.jsonl",
+      "source": "~/.codex/sessions/2026/11/05/rollout-2026-11-05T11-18-30-01a1ab6e-89d7-7692-ad4e-0cd8b8ca1926.jsonl",
+      "bytes": 191356,
+      "sha256": "b2de6a6ae3e26253bdb7ddca9f569efe0e00ab6f9cd6c9bb5566bed4190e7bfc"
+    },
+    {
+      "path": "codex/rollout-2026-11-05T11-21-27-01a1ab71-3b75-7c90-9ca5-9206fc37a7c4.jsonl",
+      "source": "~/.codex/sessions/2026/11/05/rollout-2026-11-05T11-21-27-01a1ab71-3b75-7c90-9ca5-9206fc37a7c4.jsonl",
+      "bytes": 208245,
+      "sha256": "f4ec261c712112ccf271c909f15a08aca2726ba01522f2a089a7ce89e8921e01"
+    },
+    {
+      "path": "codex/rollout-2026-11-05T11-31-57-01a1ab7a-db6b-7402-8ec7-a9f2de289b40.jsonl",
+      "source": "~/.codex/sessions/2026/11/05/rollout-2026-11-05T11-31-57-01a1ab7a-db6b-7402-8ec7-a9f2de289b40.jsonl",
+      "bytes": 199642,
+      "sha256": "9b4e6cc0cbcb50c3f5ca3ab0f5d1eee4f922c9fe60597574c399e8fbc408e75c"
+    },
+    {
+      "path": "codex/rollout-2026-11-05T11-32-19-01a1ab7b-30c9-79b3-b856-e6243b038f24.jsonl",
+      "source": "~/.codex/sessions/2026/11/05/rollout-2026-11-05T11-32-19-01a1ab7b-30c9-79b3-b856-e6243b038f24.jsonl",
+      "bytes": 223200,
+      "sha256": "3378f9d532aa3af149ecba7fe81f37b0375aad3b5eaaa1f19ebde3bf0b3a1335"
+    },
+    {
+      "path": "codex/rollout-2026-11-05T11-37-45-01a1ab80-2735-7890-9885-e03824f4766b.jsonl",
+      "source": "~/.codex/sessions/2026/11/05/rollout-2026-11-05T11-37-45-01a1ab80-2735-7890-9885-e03824f4766b.jsonl",
+      "bytes": 200611,
+      "sha256": "df4b1a13ba54046671d7dc28656005d01efdb2a86f47ef7f0333cc983aa24b7e"
+    },
+    {
+      "path": "codex/rollout-2026-11-05T11-38-05-01a1ab80-76d2-79a3-9e30-b21cb49ab6bb.jsonl",
+      "source": "~/.codex/sessions/2026/11/05/rollout-2026-11-05T11-38-05-01a1ab80-76d2-79a3-9e30-b21cb49ab6bb.jsonl",
+      "bytes": 213689,
+      "sha256": "c412ca247c49b99ba439b0b74e399064d7cd1460967eb0021b389779e7298c84"
+    },
+    {
+      "path": "codex/rollout-2026-11-05T11-40-03-01a1ab82-45b5-7113-8ed3-3ac53e9ddc8c.jsonl",
+      "source": "~/.codex/sessions/2026/11/05/rollout-2026-11-05T11-40-03-01a1ab82-45b5-7113-8ed3-3ac53e9ddc8c.jsonl",
+      "bytes": 201815,
+      "sha256": "2a2606faf03c0811297b4d39ee77c83d3fce5d472d8efe8da0b99b2ed3a4a2ed"
+    },
+    {
+      "path": "codex/rollout-2026-11-05T11-40-19-01a1ab82-8406-7453-8ab1-e242f9ec1f45.jsonl",
+      "source": "~/.codex/sessions/2026/11/05/rollout-2026-11-05T11-40-19-01a1ab82-8406-7453-8ab1-e242f9ec1f45.jsonl",
+      "bytes": 215231,
+      "sha256": "1a7e5eccf2d7fc5d293a4db1b41ac876ebfbf4b67e3483421741911814e3e292"
+    },
+    {
+      "path": "codex/rollout-2026-11-05T11-47-55-01a1ab89-781f-7682-831e-95e325edfdd8.jsonl",
+      "source": "~/.codex/sessions/2026/11/05/rollout-2026-11-05T11-47-55-01a1ab89-781f-7682-831e-95e325edfdd8.jsonl",
+      "bytes": 201087,
+      "sha256": "7035ff61fe72518e72dcb8b227b5b4448abc2a9563c0ada91790b521691436c0"
+    },
+    {
+      "path": "codex/rollout-2026-11-05T11-48-11-01a1ab89-b485-7350-a4d8-3d7944c5a619.jsonl",
+      "source": "~/.codex/sessions/2026/11/05/rollout-2026-11-05T11-48-11-01a1ab89-b485-7350-a4d8-3d7944c5a619.jsonl",
+      "bytes": 210636,
+      "sha256": "3caee54d521988e8f0416a947bcd004baa46fd0ea60591b8890fd6576618aa23"
+    },
+    {
+      "path": "codex/rollout-2026-11-05T11-54-54-01a1ab8f-dd5b-7aa1-85ce-d2cdc563b2ce.jsonl",
+      "source": "~/.codex/sessions/2026/11/05/rollout-2026-11-05T11-54-54-01a1ab8f-dd5b-7aa1-85ce-d2cdc563b2ce.jsonl",
+      "bytes": 202315,
+      "sha256": "33674699911c2ebb146612886924b659a768f222a61cc342a1f19aaf831dd84c"
+    },
+    {
+      "path": "codex/rollout-2026-11-05T11-55-08-01a1ab90-1304-7602-bb9f-50bf844495d6.jsonl",
+      "source": "~/.codex/sessions/2026/11/05/rollout-2026-11-05T11-55-08-01a1ab90-1304-7602-bb9f-50bf844495d6.jsonl",
+      "bytes": 209431,
+      "sha256": "94fa0ce3cc8737b0be68d784e506f50105a7c6220236e3fd869a7c1f5a629822"
+    },
+    {
+      "path": "codex/rollout-2026-11-05T12-01-17-01a1ab95-b683-7b81-bc12-76809411e457.jsonl",
+      "source": "~/.codex/sessions/2026/11/05/rollout-2026-11-05T12-01-17-01a1ab95-b683-7b81-bc12-76809411e457.jsonl",
+      "bytes": 207399,
+      "sha256": "ccb12970a7a793154b52f1b1a50499b9ee5fb3afef29ddf195ac9385811e6bf9"
+    },
+    {
+      "path": "codex/rollout-2026-11-05T12-01-34-01a1ab95-f563-7581-9abc-5e958cdfe864.jsonl",
+      "source": "~/.codex/sessions/2026/11/05/rollout-2026-11-05T12-01-34-01a1ab95-f563-7581-9abc-5e958cdfe864.jsonl",
+      "bytes": 228007,
+      "sha256": "2dc297fbd7f60d03361114a8a3116824bbfb283c6d542892d55dd337c7ec5f34"
+    },
+    {
+      "path": "codex/rollout-2026-11-05T12-06-17-01a1ab9a-4709-7a60-a82b-cf0ea432f91c.jsonl",
+      "source": "~/.codex/sessions/2026/11/05/rollout-2026-11-05T12-06-17-01a1ab9a-4709-7a60-a82b-cf0ea432f91c.jsonl",
+      "bytes": 204265,
+      "sha256": "dd0e431eb2c190fae1db1d30b70a3cbde13000ab6e0fc9bb0c467b271a3f08c4"
+    },
+    {
+      "path": "codex/rollout-2026-11-05T12-06-31-01a1ab9a-7eac-7ef1-8d82-1a5112a5e688.jsonl",
+      "source": "~/.codex/sessions/2026/11/05/rollout-2026-11-05T12-06-31-01a1ab9a-7eac-7ef1-8d82-1a5112a5e688.jsonl",
+      "bytes": 211647,
+      "sha256": "7a31c6ceca13c253229dfc48d01550731dae7d5e361cfffc2104587978182abe"
+    },
+    {
+      "path": "codex/rollout-2026-11-05T12-15-43-01a1aba2-eb74-78a3-973e-6b17de77525a.jsonl",
+      "source": "~/.codex/sessions/2026/11/05/rollout-2026-11-05T12-15-43-01a1aba2-eb74-78a3-973e-6b17de77525a.jsonl",
+      "bytes": 207748,
+      "sha256": "2694377f727fd9a2dfa7d075f450706d8d700f489cc23fbfe1bda0cff8d86d14"
+    },
+    {
+      "path": "codex/rollout-2026-11-05T12-15-57-01a1aba3-2337-7ea2-8c1c-06fd37ea92a8.jsonl",
+      "source": "~/.codex/sessions/2026/11/05/rollout-2026-11-05T12-15-57-01a1aba3-2337-7ea2-8c1c-06fd37ea92a8.jsonl",
+      "bytes": 215786,
+      "sha256": "df955867b0779d33a5b30f91d841551cee57b688692496d04a9a47486c978328"
+    },
+    {
+      "path": "codex/rollout-2026-11-05T12-18-37-01a1aba5-9441-7500-8778-84f8e931fdbb.jsonl",
+      "source": "~/.codex/sessions/2026/11/05/rollout-2026-11-05T12-18-37-01a1aba5-9441-7500-8778-84f8e931fdbb.jsonl",
+      "bytes": 223253,
+      "sha256": "1aa919aaf319aee6e3ef9bc69d2c4f370876dc5691361518c8ca16888f67b8b0"
+    },
+    {
+      "path": "codex/rollout-2026-11-05T12-20-04-01a1aba6-e794-7291-9072-efbeedcd4ecc.jsonl",
+      "source": "~/.codex/sessions/2026/11/05/rollout-2026-11-05T12-20-04-01a1aba6-e794-7291-9072-efbeedcd4ecc.jsonl",
+      "bytes": 247092,
+      "sha256": "4d73aae89aa230d42608c47950cea344f678063fad8f656ec1adbe7e4f658443"
+    },
+    {
+      "path": "codex/rollout-2026-11-05T12-23-31-01a1abaa-0f06-7463-a502-b678ac1d5902.jsonl",
+      "source": "~/.codex/sessions/2026/11/05/rollout-2026-11-05T12-23-31-01a1abaa-0f06-7463-a502-b678ac1d5902.jsonl",
+      "bytes": 2092771,
+      "sha256": "1cc200a9f979dba3d0820b5ed67f826f224f667ad7d8c97fd9df1c39f80cf3f3"
+    },
+    {
+      "path": "codex/rollout-2026-11-05T12-23-31-01a1abaa-0f83-7d01-b3cc-ef26e875f177.jsonl",
+      "source": "~/.codex/sessions/2026/11/05/rollout-2026-11-05T12-23-31-01a1abaa-0f83-7d01-b3cc-ef26e875f177.jsonl",
+      "bytes": 1612650,
+      "sha256": "2ad7cb3edca5aeecce06624093cea3faa088498057705dcc68069c1de9f8a45c"
+    },
+    {
+      "path": "codex/rollout-2026-11-05T12-26-24-01a1abac-b3e2-7e82-bebe-7a44dcb35df0.jsonl",
+      "source": "~/.codex/sessions/2026/11/05/rollout-2026-11-05T12-26-24-01a1abac-b3e2-7e82-bebe-7a44dcb35df0.jsonl",
+      "bytes": 331284,
+      "sha256": "e9b79a93223664c813af558326f8676c6374b615655038200415fe201676c5d1"
+    },
+    {
+      "path": "codex/rollout-2026-11-05T12-31-36-01a1abb1-74ed-7de0-8660-c07afe3a058e.jsonl",
+      "source": "~/.codex/sessions/2026/11/05/rollout-2026-11-05T12-31-36-01a1abb1-74ed-7de0-8660-c07afe3a058e.jsonl",
+      "bytes": 319703,
+      "sha256": "c9e61fa2990aac60543cf4a2f4b252abdd808632835daaca56795759ddfacb71"
+    },
+    {
+      "path": "codex/rollout-2026-11-05T12-35-04-01a1abb4-a383-7712-b7d5-1a21c541eef0.jsonl",
+      "source": "~/.codex/sessions/2026/11/05/rollout-2026-11-05T12-35-04-01a1abb4-a383-7712-b7d5-1a21c541eef0.jsonl",
+      "bytes": 236587,
+      "sha256": "a1da2e8fe5909e5919edbee0e49ae79fd5b0cbabf9626079ac45515f4af4d26b"
+    },
+    {
+      "path": "codex/rollout-2026-11-05T13-14-09-01a1abd8-6942-7c21-9e18-2ee3c6a71931.jsonl",
+      "source": "~/.codex/sessions/2026/11/05/rollout-2026-11-05T13-14-09-01a1abd8-6942-7c21-9e18-2ee3c6a71931.jsonl",
+      "bytes": 223166,
+      "sha256": "cb9d8c9b58a0f74ccc8edb4b303cb421d904c0708bff0ae2038afdad04cc4a8f"
+    },
+    {
+      "path": "codex/rollout-2026-11-05T13-16-00-01a1abda-1ce6-7712-a9b5-874d194cdb45.jsonl",
+      "source": "~/.codex/sessions/2026/11/05/rollout-2026-11-05T13-16-00-01a1abda-1ce6-7712-a9b5-874d194cdb45.jsonl",
+      "bytes": 585620,
+      "sha256": "2170433c61654b3a4178bd6c4d5c85029d8ec2b8f2f318599ba3bb0dcabebeb7"
+    },
+    {
+      "path": "codex/rollout-2026-11-05T13-19-58-01a1abdd-bf18-7fd3-8561-65e9e1b2dda1.jsonl",
+      "source": "~/.codex/sessions/2026/11/05/rollout-2026-11-05T13-19-58-01a1abdd-bf18-7fd3-8561-65e9e1b2dda1.jsonl",
+      "bytes": 438614,
+      "sha256": "e9cb374eb1ec77ebe0704e5827e92242be00f55b8eaea9fd0436ee540f8e6cd4"
+    },
+    {
+      "path": "codex/rollout-2026-11-05T13-21-43-01a1abdf-584a-7222-ad9f-88d3ae150edc.jsonl",
+      "source": "~/.codex/sessions/2026/11/05/rollout-2026-11-05T13-21-43-01a1abdf-584a-7222-ad9f-88d3ae150edc.jsonl",
+      "bytes": 596898,
+      "sha256": "af76dcba546578aa3e3cce083b8e2eb640983a3d79983f588e823f6bb14def32"
+    },
+    {
+      "path": "codex/rollout-2026-11-05T13-26-44-01a1abe3-ee7c-7bb0-8822-6d64f6389baf.jsonl",
+      "source": "~/.codex/sessions/2026/11/05/rollout-2026-11-05T13-26-44-01a1abe3-ee7c-7bb0-8822-6d64f6389baf.jsonl",
+      "bytes": 196576,
+      "sha256": "e0d8b1a83e835f19ff96905da56024577efe7ae9d85b85a1a7cb6b27caa29e48"
+    },
+    {
+      "path": "codex/rollout-2026-11-05T13-30-00-01a1abe6-edef-7853-9f8f-1db51b0e5f42.jsonl",
+      "source": "~/.codex/sessions/2026/11/05/rollout-2026-11-05T13-30-00-01a1abe6-edef-7853-9f8f-1db51b0e5f42.jsonl",
+      "bytes": 234101,
+      "sha256": "f0159ac292e8443276dece0855f7fae617cd25dec0bfe197db52c033aae1618e"
+    },
+    {
+      "path": "codex/rollout-2026-11-05T13-47-38-01a1abf7-13ef-7292-bc71-fce86baf3d6d.jsonl",
+      "source": "~/.codex/sessions/2026/11/05/rollout-2026-11-05T13-47-38-01a1abf7-13ef-7292-bc71-fce86baf3d6d.jsonl",
+      "bytes": 253123,
+      "sha256": "0c69f095721d68cbfdabb10e4a6b95f7893616521182cacde2ec91b8cf5c888a"
+    },
+    {
+      "path": "codex/rollout-2026-11-05T13-55-27-01a1abfe-3ac7-7953-a683-d59443335da5.jsonl",
+      "source": "~/.codex/sessions/2026/11/05/rollout-2026-11-05T13-55-27-01a1abfe-3ac7-7953-a683-d59443335da5.jsonl",
+      "bytes": 310393,
+      "sha256": "800d887f69c4cffaac00847acefa1ad3214344aa8410eedbab61dfccc67d55b2"
+    },
+    {
+      "path": "codex/rollout-2026-11-05T13-58-48-01a1ac01-4b7e-78a3-b342-2a7459ea9578.jsonl",
+      "source": "~/.codex/sessions/2026/11/05/rollout-2026-11-05T13-58-48-01a1ac01-4b7e-78a3-b342-2a7459ea9578.jsonl",
+      "bytes": 299905,
+      "sha256": "406db64a09440e5a3f02bebf4f1122e05f90e82a5c60fa018603e35ec99800e4"
+    },
+    {
+      "path": "codex/rollout-2026-11-05T15-54-32-01a1ac6b-3ed0-75a1-b057-a331c53443eb.jsonl",
+      "source": "~/.codex/sessions/2026/11/05/rollout-2026-11-05T15-54-32-01a1ac6b-3ed0-75a1-b057-a331c53443eb.jsonl",
+      "bytes": 331941,
+      "sha256": "7893e794f44efc5b5c37e6f30e74557647efce3de5fe2771e6046aa33bcd78cd"
+    },
+    {
+      "path": "codex/rollout-2026-11-05T16-03-21-01a1ac73-5277-7e61-ba96-bce061047aec.jsonl",
+      "source": "~/.codex/sessions/2026/11/05/rollout-2026-11-05T16-03-21-01a1ac73-5277-7e61-ba96-bce061047aec.jsonl",
+      "bytes": 260077,
+      "sha256": "c80f6ad950235f097035dab65694fba9a748ddfc63e50bcc0185106cb052f476"
+    },
+    {
+      "path": "installed-plugin/.agents/plugins/marketplace.json",
+      "source": "~/.codex/plugins/cache/amc-local/amc/0.1.0/.agents/plugins/marketplace.json",
+      "bytes": 207,
+      "sha256": "1a2e2099b938dd849a54457bfaf3485fb34f7524d810b99e83da5fd063ed85f5"
+    },
+    {
+      "path": "installed-plugin/.gitignore",
+      "source": "~/.codex/plugins/cache/amc-local/amc/0.1.0/.gitignore",
+      "bytes": 19,
+      "sha256": "862263fa1f46c20f0d1e4dac5ffcc75abd55c08211b2c3864c5f8764b9d87793"
+    },
+    {
+      "path": "installed-plugin/AGENTS.md",
+      "source": "~/.codex/plugins/cache/amc-local/amc/0.1.0/AGENTS.md",
+      "bytes": 1046,
+      "sha256": "0a5ea21002b6ab861a6b5250ced83841eebbb8f9fd439a8ca28da2fcd29c9817"
+    },
+    {
+      "path": "installed-plugin/CHARTER.md",
+      "source": "~/.codex/plugins/cache/amc-local/amc/0.1.0/CHARTER.md",
+      "bytes": 18388,
+      "sha256": "71fa52fc81573d85394822a9f0929d69a7a5d64feee9192c25f116914427e2f2"
+    },
+    {
+      "path": "installed-plugin/GLOSSARY.md",
+      "source": "~/.codex/plugins/cache/amc-local/amc/0.1.0/GLOSSARY.md",
+      "bytes": 9733,
+      "sha256": "0104e9019fad46a1bcc42939a159ff1fe64f8751e648d187195ba344d5094bb1"
+    },
+    {
+      "path": "installed-plugin/PROPOSALS.md",
+      "source": "~/.codex/plugins/cache/amc-local/amc/0.1.0/PROPOSALS.md",
+      "bytes": 1203,
+      "sha256": "cdbecefd0f757cc16b95be207bc465cd068e87f3c1187519a20bc7e34ff013b6"
+    },
+    {
+      "path": "installed-plugin/README.md",
+      "source": "~/.codex/plugins/cache/amc-local/amc/0.1.0/README.md",
+      "bytes": 6988,
+      "sha256": "53c4f6b1adb2b5960f00991c12e0bc3b52e0b829d76cff2dfbb14e128c707205"
+    },
+    {
+      "path": "installed-plugin/agents/amc-builder.md",
+      "source": "~/.codex/plugins/cache/amc-local/amc/0.1.0/agents/amc-builder.md",
+      "bytes": 2715,
+      "sha256": "f6db86f530559008c8664f2bb951dbcdee51cac42a3bb8d5595ca8bdd8c039f6"
+    },
+    {
+      "path": "installed-plugin/agents/amc-checker.md",
+      "source": "~/.codex/plugins/cache/amc-local/amc/0.1.0/agents/amc-checker.md",
+      "bytes": 2905,
+      "sha256": "6ead990dcc71380db4ae686d7d66810301d24193f48475485bbae792fb131606"
+    },
+    {
+      "path": "installed-plugin/agents/amc-scout.md",
+      "source": "~/.codex/plugins/cache/amc-local/amc/0.1.0/agents/amc-scout.md",
+      "bytes": 1802,
+      "sha256": "e90591152070c731b3decc286715e25de128907b1d71e04043d95e7a6ba32d6c"
+    },
+    {
+      "path": "installed-plugin/agents/amc-writer.md",
+      "source": "~/.codex/plugins/cache/amc-local/amc/0.1.0/agents/amc-writer.md",
+      "bytes": 3185,
+      "sha256": "145ac4154065b7ea828c7dbac9e98d344505e3836527e327b23d38b40c9f1be1"
+    },
+    {
+      "path": "installed-plugin/claude-bindings.json",
+      "source": "~/.codex/plugins/cache/amc-local/amc/0.1.0/claude-bindings.json",
+      "bytes": 465,
+      "sha256": "3e49a799b552b85c3443fdc66d4f05c9f7b56c7778a5c7c168aecbed3f840674"
+    },
+    {
+      "path": "installed-plugin/codex-defaults.json",
+      "source": "~/.codex/plugins/cache/amc-local/amc/0.1.0/codex-defaults.json",
+      "bytes": 233,
+      "sha256": "60f31b9d8e8ce91e9909c4291c59d07e39b27f33b29901dca48074e1ae0c157d"
+    },
+    {
+      "path": "installed-plugin/defaults.json",
+      "source": "~/.codex/plugins/cache/amc-local/amc/0.1.0/defaults.json",
+      "bytes": 1009,
+      "sha256": "03ef4d423144f55210b458e5692aafe12827482489ae6f2d305c398c59e1a350"
+    },
+    {
+      "path": "installed-plugin/demo/rough-idea.md",
+      "source": "~/.codex/plugins/cache/amc-local/amc/0.1.0/demo/rough-idea.md",
+      "bytes": 765,
+      "sha256": "091b08c604607e5d3e8e7e470ea3760b56aa48dc736bbc9fc38ae94d949e5a53"
+    },
+    {
+      "path": "installed-plugin/origin.json",
+      "source": "~/.codex/plugins/cache/amc-local/amc/0.1.0/origin.json",
+      "bytes": 4387,
+      "sha256": "f9f2afadb2fcac8f09e0615393abb5cb0d2fc487ac6d69c8640e5c96b0f2197e"
+    },
+    {
+      "path": "installed-plugin/plugin.json",
+      "source": "~/.codex/plugins/cache/amc-local/amc/0.1.0/plugin.json",
+      "bytes": 237,
+      "sha256": "c5427557056812091e77de89f593c220c6fa912ad38a851de5120bede952f347"
+    },
+    {
+      "path": "installed-plugin/reference/host-codex.md",
+      "source": "~/.codex/plugins/cache/amc-local/amc/0.1.0/reference/host-codex.md",
+      "bytes": 8043,
+      "sha256": "fe8a62b9937b5b8cbf51d086e1156a059ac22a8b247990989f7ec14d70a837f5"
+    },
+    {
+      "path": "installed-plugin/reference/offerings.md",
+      "source": "~/.codex/plugins/cache/amc-local/amc/0.1.0/reference/offerings.md",
+      "bytes": 1378,
+      "sha256": "6ccebef4392127b4530c57d1efd61bcfe424024edc768e23d21e58d689b121ab"
+    },
+    {
+      "path": "installed-plugin/reference/risk-questions.md",
+      "source": "~/.codex/plugins/cache/amc-local/amc/0.1.0/reference/risk-questions.md",
+      "bytes": 2518,
+      "sha256": "55227dab2dac913cd7311ea133e1e2485a50e4d29e01f5da11ca2e7e074d817a"
+    },
+    {
+      "path": "installed-plugin/reference/session.md",
+      "source": "~/.codex/plugins/cache/amc-local/amc/0.1.0/reference/session.md",
+      "bytes": 4863,
+      "sha256": "135a95e4d7b8c22d119984bc4b7912bb8439a1d6cb3cc55b091f233b3cc72448"
+    },
+    {
+      "path": "installed-plugin/reference/settings.md",
+      "source": "~/.codex/plugins/cache/amc-local/amc/0.1.0/reference/settings.md",
+      "bytes": 1774,
+      "sha256": "530fa3fc4da29c4661495c638373a9373437c8ca8be861bbef4048ebfb0aa774"
+    },
+    {
+      "path": "installed-plugin/reference/stage-common.md",
+      "source": "~/.codex/plugins/cache/amc-local/amc/0.1.0/reference/stage-common.md",
+      "bytes": 28103,
+      "sha256": "b4d29d715ede492f6a4d356e3012b50749b93b483cbb9a1f73b58053d1bd56e7"
+    },
+    {
+      "path": "installed-plugin/reference/stages/briefs.md",
+      "source": "~/.codex/plugins/cache/amc-local/amc/0.1.0/reference/stages/briefs.md",
+      "bytes": 3924,
+      "sha256": "c6f0f07e0fb54df234be26e5a3de0edf83568f7408685eedd42de0d1c863172e"
+    },
+    {
+      "path": "installed-plugin/reference/stages/build.md",
+      "source": "~/.codex/plugins/cache/amc-local/amc/0.1.0/reference/stages/build.md",
+      "bytes": 5428,
+      "sha256": "c2b624022b4f829e7e7e026446a2dea4f062683e77f1c8db24bb4bbfd9fc7413"
+    },
+    {
+      "path": "installed-plugin/reference/stages/intake.md",
+      "source": "~/.codex/plugins/cache/amc-local/amc/0.1.0/reference/stages/intake.md",
+      "bytes": 3995,
+      "sha256": "30c1483326f73e52863486b57afc5b09bd16abd283c98a418a73594c73e991ec"
+    },
+    {
+      "path": "installed-plugin/reference/stages/merge.md",
+      "source": "~/.codex/plugins/cache/amc-local/amc/0.1.0/reference/stages/merge.md",
+      "bytes": 4973,
+      "sha256": "d177425c23757aa44b6c6d9b0766750f2ffe291aae0d9a36b2338e236197e805"
+    },
+    {
+      "path": "installed-plugin/reference/stages/plan.md",
+      "source": "~/.codex/plugins/cache/amc-local/amc/0.1.0/reference/stages/plan.md",
+      "bytes": 5193,
+      "sha256": "68a75299eae5e9a6ed3a196c87bb170895f985e66fc876508df9c2f5537f8cf3"
+    },
+    {
+      "path": "installed-plugin/reference/stages/spec.md",
+      "source": "~/.codex/plugins/cache/amc-local/amc/0.1.0/reference/stages/spec.md",
+      "bytes": 3581,
+      "sha256": "5c1f03b24efa252e5b64719c9ae5e8b9679032c43c3f6f472faf50580f809d22"
+    },
+    {
+      "path": "installed-plugin/schemas/review.schema.json",
+      "source": "~/.codex/plugins/cache/amc-local/amc/0.1.0/schemas/review.schema.json",
+      "bytes": 2049,
+      "sha256": "de53cfd92f7cad71d56da22303ab96d281864718f3e0ed679660996a5046360d"
+    },
+    {
+      "path": "installed-plugin/scripts/amc_check.py",
+      "source": "~/.codex/plugins/cache/amc-local/amc/0.1.0/scripts/amc_check.py",
+      "bytes": 64799,
+      "sha256": "d6f8f1632c867c5c2ba75525529fde37376def01ec149741f7f8870b2a23279f"
+    },
+    {
+      "path": "installed-plugin/scripts/amc_manage.py",
+      "source": "~/.codex/plugins/cache/amc-local/amc/0.1.0/scripts/amc_manage.py",
+      "bytes": 17761,
+      "sha256": "9ab0c1599c4e490cb6140b8f492a7359e1a70f75d08b9c449571b7520a2cbcdb"
+    },
+    {
+      "path": "installed-plugin/scripts/amc_review.py",
+      "source": "~/.codex/plugins/cache/amc-local/amc/0.1.0/scripts/amc_review.py",
+      "bytes": 9579,
+      "sha256": "0fede68a9a36c843ab3524b2d3405b4503e6e1c3bd2adc4cde8be5f8ec77d4ea"
+    },
+    {
+      "path": "installed-plugin/scripts/amc_rpc.py",
+      "source": "~/.codex/plugins/cache/amc-local/amc/0.1.0/scripts/amc_rpc.py",
+      "bytes": 4537,
+      "sha256": "ff89b1adaeabce949348d00816ff286d0bd38c737c3dc2d6a5ff8f8552922a60"
+    },
+    {
+      "path": "installed-plugin/scripts/amc_run.py",
+      "source": "~/.codex/plugins/cache/amc-local/amc/0.1.0/scripts/amc_run.py",
+      "bytes": 18375,
+      "sha256": "fc286398d9fb117f1cbc1c76dbf696822f6cc9b9cf6134d52586bd67e46e675b"
+    },
+    {
+      "path": "installed-plugin/scripts/amc_state.py",
+      "source": "~/.codex/plugins/cache/amc-local/amc/0.1.0/scripts/amc_state.py",
+      "bytes": 7616,
+      "sha256": "c7bb641356d207ae26c086bd31a2dabaeb86997c66c9ab07d84523d9793b5e1a"
+    },
+    {
+      "path": "installed-plugin/scripts/amc_usage.py",
+      "source": "~/.codex/plugins/cache/amc-local/amc/0.1.0/scripts/amc_usage.py",
+      "bytes": 8942,
+      "sha256": "7a0edaa148889f1a3b541a12c60e688240b91ce007e3abba2904e5ce0bed1497"
+    },
+    {
+      "path": "installed-plugin/skills/briefs/SKILL.md",
+      "source": "~/.codex/plugins/cache/amc-local/amc/0.1.0/skills/briefs/SKILL.md",
+      "bytes": 1266,
+      "sha256": "c2962d7c60dce65a77cdf39d0b15accb42fe3ba99245a907452bbd035d931998"
+    },
+    {
+      "path": "installed-plugin/skills/briefs/agents/openai.yaml",
+      "source": "~/.codex/plugins/cache/amc-local/amc/0.1.0/skills/briefs/agents/openai.yaml",
+      "bytes": 237,
+      "sha256": "a55110221a94bc4bb5d42293cfee14f4b46a5fd205eced50f3b8c6b61012a3bb"
+    },
+    {
+      "path": "installed-plugin/skills/build/SKILL.md",
+      "source": "~/.codex/plugins/cache/amc-local/amc/0.1.0/skills/build/SKILL.md",
+      "bytes": 1261,
+      "sha256": "b171d55ee06dd3a54e7707aff97521f812fa8289445eb6ae7cd9ea214bb47bac"
+    },
+    {
+      "path": "installed-plugin/skills/build/agents/openai.yaml",
+      "source": "~/.codex/plugins/cache/amc-local/amc/0.1.0/skills/build/agents/openai.yaml",
+      "bytes": 233,
+      "sha256": "93aab7a0fc536d1a9e802dae3242e86134404579d8b8c69f2e3c2703808c30ff"
+    },
+    {
+      "path": "installed-plugin/skills/intake/SKILL.md",
+      "source": "~/.codex/plugins/cache/amc-local/amc/0.1.0/skills/intake/SKILL.md",
+      "bytes": 1273,
+      "sha256": "72196a0955695a40b65df64f9a239b6e6bb5f92d005e821aa0f54322af4a3198"
+    },
+    {
+      "path": "installed-plugin/skills/intake/agents/openai.yaml",
+      "source": "~/.codex/plugins/cache/amc-local/amc/0.1.0/skills/intake/agents/openai.yaml",
+      "bytes": 251,
+      "sha256": "2ea8a5aa2b278fc7d6c226d03b6d0dcaa334b598dc2800220b0439d1b8f34286"
+    },
+    {
+      "path": "installed-plugin/skills/merge/SKILL.md",
+      "source": "~/.codex/plugins/cache/amc-local/amc/0.1.0/skills/merge/SKILL.md",
+      "bytes": 1273,
+      "sha256": "5ab057f580411ac0e99c78a544dccdd8b99dd4992f84f77b59d278ebdc02bf55"
+    },
+    {
+      "path": "installed-plugin/skills/merge/agents/openai.yaml",
+      "source": "~/.codex/plugins/cache/amc-local/amc/0.1.0/skills/merge/agents/openai.yaml",
+      "bytes": 257,
+      "sha256": "a475bbbec643d351b13ccd8e787881118e4334efcd97fde635ff2d28e3c40475"
+    },
+    {
+      "path": "installed-plugin/skills/pbbm/SKILL.md",
+      "source": "~/.codex/plugins/cache/amc-local/amc/0.1.0/skills/pbbm/SKILL.md",
+      "bytes": 1284,
+      "sha256": "35b123b871dcb57a608b86cf3b7996e00e2c95326d599de0edd6800bdfdb243a"
+    },
+    {
+      "path": "installed-plugin/skills/pbbm/agents/openai.yaml",
+      "source": "~/.codex/plugins/cache/amc-local/amc/0.1.0/skills/pbbm/agents/openai.yaml",
+      "bytes": 285,
+      "sha256": "478ef4488e5e18ca533424abf3cec5ed54ccc7197befc648ac4ae8b6347d0478"
+    },
+    {
+      "path": "installed-plugin/skills/plan/SKILL.md",
+      "source": "~/.codex/plugins/cache/amc-local/amc/0.1.0/skills/plan/SKILL.md",
+      "bytes": 1242,
+      "sha256": "4298b5dd41acbea51a89949edd382dd1204cde12a69d8d2eb8c0b4d66c215c99"
+    },
+    {
+      "path": "installed-plugin/skills/plan/agents/openai.yaml",
+      "source": "~/.codex/plugins/cache/amc-local/amc/0.1.0/skills/plan/agents/openai.yaml",
+      "bytes": 201,
+      "sha256": "0fac081aa8437e2bdda6d3696c82093087bce7d8f10335cfcd867fee3a8879ce"
+    },
+    {
+      "path": "installed-plugin/skills/settings/SKILL.md",
+      "source": "~/.codex/plugins/cache/amc-local/amc/0.1.0/skills/settings/SKILL.md",
+      "bytes": 1268,
+      "sha256": "b92f3c6c954d983125cab81f40a4c7318f17cef0d5c68e9f9ddf699174daafe6"
+    },
+    {
+      "path": "installed-plugin/skills/settings/agents/openai.yaml",
+      "source": "~/.codex/plugins/cache/amc-local/amc/0.1.0/skills/settings/agents/openai.yaml",
+      "bytes": 229,
+      "sha256": "bf0f3113131b51e0e54d78a1d7c7719c8dc65f0ed3ff7b8fadaf98c190bd99c2"
+    },
+    {
+      "path": "installed-plugin/skills/spec/SKILL.md",
+      "source": "~/.codex/plugins/cache/amc-local/amc/0.1.0/skills/spec/SKILL.md",
+      "bytes": 1591,
+      "sha256": "443c4a9942bdf4abe617b69040c852cadbe9f1e9eb3842d5bed4f551f64f95e3"
+    },
+    {
+      "path": "installed-plugin/skills/spec/agents/openai.yaml",
+      "source": "~/.codex/plugins/cache/amc-local/amc/0.1.0/skills/spec/agents/openai.yaml",
+      "bytes": 289,
+      "sha256": "a38e631a5de99bbd7755216b5893a0174831a47598b4e470cdb160283a7d1369"
+    },
+    {
+      "path": "installed-plugin/templates/brief.md",
+      "source": "~/.codex/plugins/cache/amc-local/amc/0.1.0/templates/brief.md",
+      "bytes": 814,
+      "sha256": "a4bb3771f8489463f296ff5b4422d8206cc3ec177ba809d9f6e1355cbaa4c5bd"
+    },
+    {
+      "path": "installed-plugin/templates/closeout.md",
+      "source": "~/.codex/plugins/cache/amc-local/amc/0.1.0/templates/closeout.md",
+      "bytes": 566,
+      "sha256": "b85591426164704a683c27cd562bc31105a1e81e0649342f830ea8bcf7700b0e"
+    },
+    {
+      "path": "installed-plugin/templates/glossary.md",
+      "source": "~/.codex/plugins/cache/amc-local/amc/0.1.0/templates/glossary.md",
+      "bytes": 150,
+      "sha256": "56160cd6b22bb632776765bd0a58c422abaeab724a0250c72960fdfbd9b7968d"
+    },
+    {
+      "path": "installed-plugin/templates/intake.md",
+      "source": "~/.codex/plugins/cache/amc-local/amc/0.1.0/templates/intake.md",
+      "bytes": 140,
+      "sha256": "a9ed1c612dcebc8f0bfef8b6cdde96b81736cffdd67ae69c3ea2f5fd371c36b5"
+    },
+    {
+      "path": "installed-plugin/templates/known-issues.md",
+      "source": "~/.codex/plugins/cache/amc-local/amc/0.1.0/templates/known-issues.md",
+      "bytes": 393,
+      "sha256": "fed8d7ba30216378c4d416191f133bebbbb391e78387df912babf793fb6945b7"
+    },
+    {
+      "path": "installed-plugin/templates/plan.md",
+      "source": "~/.codex/plugins/cache/amc-local/amc/0.1.0/templates/plan.md",
+      "bytes": 807,
+      "sha256": "22d72db6e6cdc99f45ed5883c2a5361069e03f04c12731114d564f240f86bda8"
+    },
+    {
+      "path": "installed-plugin/templates/project-agents.md",
+      "source": "~/.codex/plugins/cache/amc-local/amc/0.1.0/templates/project-agents.md",
+      "bytes": 1558,
+      "sha256": "0c360ee02c9daf5ef10cb16d9ef4edd9892f3de4a1a1cfc7bfe82fd658336507"
+    },
+    {
+      "path": "installed-plugin/templates/proposals.md",
+      "source": "~/.codex/plugins/cache/amc-local/amc/0.1.0/templates/proposals.md",
+      "bytes": 220,
+      "sha256": "534fa0f95b817179f0bf34896008b9ec9c42cfe804e5e5de5d6c89dd069b872d"
+    },
+    {
+      "path": "installed-plugin/templates/review-briefs.md",
+      "source": "~/.codex/plugins/cache/amc-local/amc/0.1.0/templates/review-briefs.md",
+      "bytes": 2563,
+      "sha256": "ffe9d8efd2edc91388b87c3995b4fb59322798295c24a09d06f17789a1bd61de"
+    },
+    {
+      "path": "installed-plugin/templates/review-change.md",
+      "source": "~/.codex/plugins/cache/amc-local/amc/0.1.0/templates/review-change.md",
+      "bytes": 2275,
+      "sha256": "74979ab0f327d7c385b96e468b64a6880ecf3d60d5a78a9f2c264058f7cd13dc"
+    },
+    {
+      "path": "installed-plugin/templates/review-document.md",
+      "source": "~/.codex/plugins/cache/amc-local/amc/0.1.0/templates/review-document.md",
+      "bytes": 2469,
+      "sha256": "3321e2c2fa350d17c503ce7f5316abeea60dfb5fdb90cc3938149bd1604ee5b5"
+    },
+    {
+      "path": "installed-plugin/templates/risks.md",
+      "source": "~/.codex/plugins/cache/amc-local/amc/0.1.0/templates/risks.md",
+      "bytes": 762,
+      "sha256": "94bc4564986047b893f7c63584e20658f0b316960dd0489c82b278f39a30f6b5"
+    },
+    {
+      "path": "installed-plugin/templates/spec.md",
+      "source": "~/.codex/plugins/cache/amc-local/amc/0.1.0/templates/spec.md",
+      "bytes": 553,
+      "sha256": "cead88a158f5dc9936ade661385c5e605c23c52d9f77933e0b75397ffd4f46bb"
+    },
+    {
+      "path": "installed-plugin/tests/test_amc_check.py",
+      "source": "~/.codex/plugins/cache/amc-local/amc/0.1.0/tests/test_amc_check.py",
+      "bytes": 59628,
+      "sha256": "a66001a3b0cea07380346f9bfb2d681612eef32f46511cf316cf48277bd093cc"
+    },
+    {
+      "path": "installed-plugin/tests/test_host_layer.py",
+      "source": "~/.codex/plugins/cache/amc-local/amc/0.1.0/tests/test_host_layer.py",
+      "bytes": 3304,
+      "sha256": "d310bf2bcb41aa7d47f4a14712c3bb493afb6347dc521f5925bccf1a4e4f438b"
+    },
+    {
+      "path": "installed-plugin/tests/test_runtime.py",
+      "source": "~/.codex/plugins/cache/amc-local/amc/0.1.0/tests/test_runtime.py",
+      "bytes": 25290,
+      "sha256": "26594099f596138fe89344d6e93703f13f06610589366979d6cb62acdf29aea0"
+    },
+    {
+      "path": "observer-records/.gitignore",
+      "source": "~/Projects/amc/docs/supporting/codex-plugin/demo-run-5/.gitignore",
+      "bytes": 22,
+      "sha256": "d56537a93a9565b3322aa9bc821c9cc30a16303467032cade13b069e394cfddc"
+    },
+    {
+      "path": "observer-records/analyse.py",
+      "source": "~/Projects/amc/docs/supporting/codex-plugin/demo-run-5/analyse.py",
+      "bytes": 5632,
+      "sha256": "22d6db55ec2d83b118c8323b38b798a5ef82d26188ab9e6bd6beb5a66d97e4f0"
+    },
+    {
+      "path": "observer-records/archive_checkpoint.py",
+      "source": "~/Projects/amc/docs/supporting/codex-plugin/demo-run-5/archive_checkpoint.py",
+      "bytes": 4770,
+      "sha256": "f29316c6f2493eeb60737a646a86c36b85f80fb3868f7081a7cf9fb308c25694"
+    },
+    {
+      "path": "observer-records/feedback.md",
+      "source": "~/Projects/amc/docs/supporting/codex-plugin/demo-run-5/feedback.md",
+      "bytes": 7861,
+      "sha256": "0df81707fda0d12c6c78ab9abc45c7938ed17c35b618bb2932a0c1cd23ace663"
+    },
+    {
+      "path": "observer-records/native-usage.json",
+      "source": "~/Projects/amc/docs/supporting/codex-plugin/demo-run-5/native-usage.json",
+      "bytes": 60190,
+      "sha256": "84ed99cc8b6b9478e3c44a493527a46079cbc5fc81aad5c8eb2b6d0240448ab4"
+    },
+    {
+      "path": "observer-records/preflight.json",
+      "source": "~/Projects/amc/docs/supporting/codex-plugin/demo-run-5/preflight.json",
+      "bytes": 8283,
+      "sha256": "3a027b344b5c24658dc50d6721ac47801b8b185804408ce762027b8b171b1a22"
+    },
+    {
+      "path": "observer-records/private/claude-connectivity-1/invocation.json",
+      "source": "~/Projects/amc/docs/supporting/codex-plugin/demo-run-5/private/claude-connectivity-1/invocation.json",
+      "bytes": 852,
+      "sha256": "3c9467a5d47da8fc51a80c90902d1be4d1222e85e1b112f0dfae669b7e4df75b"
+    },
+    {
+      "path": "observer-records/private/claude-connectivity-1/prompt.txt",
+      "source": "~/Projects/amc/docs/supporting/codex-plugin/demo-run-5/private/claude-connectivity-1/prompt.txt",
+      "bytes": 110,
+      "sha256": "4b6dc2ca66d96d45857b69e38af05f5eedc77202d13b1c06ae20db02ab74539f"
+    },
+    {
+      "path": "observer-records/private/claude-connectivity-1/result.json",
+      "source": "~/Projects/amc/docs/supporting/codex-plugin/demo-run-5/private/claude-connectivity-1/result.json",
+      "bytes": 2090,
+      "sha256": "85f6b785ffdbcb2f06661de3756ac37266790aa2a38912ca78fca969324edc4f"
+    },
+    {
+      "path": "observer-records/private/claude-connectivity-1/stderr.log",
+      "source": "~/Projects/amc/docs/supporting/codex-plugin/demo-run-5/private/claude-connectivity-1/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "observer-records/private/claude-connectivity-1/stdout.jsonl",
+      "source": "~/Projects/amc/docs/supporting/codex-plugin/demo-run-5/private/claude-connectivity-1/stdout.jsonl",
+      "bytes": 7166,
+      "sha256": "45fd9849357d6aa15485bc72087f29351af4c7d96ce6c6a9314446131a4139e0"
+    },
+    {
+      "path": "observer-records/probe_claude.py",
+      "source": "~/Projects/amc/docs/supporting/codex-plugin/demo-run-5/probe_claude.py",
+      "bytes": 3184,
+      "sha256": "622ba2259e395e354591f517b9a4aaf776c3c72fa15bc65c676e8a3ce5fa46ba"
+    },
+    {
+      "path": "project-ignored/dump/amc/spec/project-t-amc-safe.py",
+      "source": "~/Projects/project-t/dump/amc/spec/project-t-amc-safe.py",
+      "bytes": 1363,
+      "sha256": "758d659ac8612e1e3af859abf89c20215c29f3ff636ad2894a928885385b6654"
+    },
+    {
+      "path": "project-ignored/dump/amc/spec/project-t-spec-draft.snapshot.json",
+      "source": "~/Projects/project-t/dump/amc/spec/project-t-spec-draft.snapshot.json",
+      "bytes": 3,
+      "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+    },
+    {
+      "path": "project-ignored/dump/amc/spec/project-t-spec-mitigations.Tlae2g",
+      "source": "~/Projects/project-t/dump/amc/spec/project-t-spec-mitigations.Tlae2g",
+      "bytes": 1216,
+      "sha256": "fa8dc19cbfade10fb1a34670ad457af1399152a7624315b1073c3d847d4028fe"
+    },
+    {
+      "path": "project-ignored/dump/amc/spec/project-t-spec-review-lap1.preview.txt",
+      "source": "~/Projects/project-t/dump/amc/spec/project-t-spec-review-lap1.preview.txt",
+      "bytes": 46389,
+      "sha256": "9f5d5577934bb89d2ec2a70c5eab4e7d1e0a1b2f5b2e67f712a5bc94a3b113a4"
+    },
+    {
+      "path": "project-ignored/dump/amc/spec/project-t-spec-review-lap1.prompt.md",
+      "source": "~/Projects/project-t/dump/amc/spec/project-t-spec-review-lap1.prompt.md",
+      "bytes": 1612,
+      "sha256": "9b293f29b8f271235ed32f7286fb65538de0ecff4834f80981535866c7af43fa"
+    },
+    {
+      "path": "project-ignored/dump/amc/spec/project-t-spec-review-permission.snapshot.json",
+      "source": "~/Projects/project-t/dump/amc/spec/project-t-spec-review-permission.snapshot.json",
+      "bytes": 3,
+      "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+    },
+    {
+      "path": "project-ignored/dump/amc/spec/project-t-spec-risk-mitigations.snapshot.json",
+      "source": "~/Projects/project-t/dump/amc/spec/project-t-spec-risk-mitigations.snapshot.json",
+      "bytes": 3,
+      "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+    },
+    {
+      "path": "project-ignored/dump/amc/spec/project-t-spec-signing-decision.aqwPjy",
+      "source": "~/Projects/project-t/dump/amc/spec/project-t-spec-signing-decision.aqwPjy",
+      "bytes": 477,
+      "sha256": "a689a949c8bcaefe58808f5fd06200addc60f2e8a07c67d579a0082b2e4c1a80"
+    },
+    {
+      "path": "project-ignored/dump/amc/spec/project-t-spec-signing-resume.snapshot.json",
+      "source": "~/Projects/project-t/dump/amc/spec/project-t-spec-signing-resume.snapshot.json",
+      "bytes": 553,
+      "sha256": "3b14e9357e35e8533110a14d78b7ee1dc13c798005bf2522aa737ef5c25783b3"
+    },
+    {
+      "path": "project-ignored/dump/amc/spec/project-t-spec-signing-stop.snapshot.json",
+      "source": "~/Projects/project-t/dump/amc/spec/project-t-spec-signing-stop.snapshot.json",
+      "bytes": 455,
+      "sha256": "1be5cba681c3c91dc84cb4abe6fd5d48990a166ce083e365c2f8d13105909c95"
+    },
+    {
+      "path": "project-ignored/dump/amc/spec/lap1-attempt2/effort-status-returned-exit-0-stderr-9dec7362a33d48398693f6deeb2cc521.log",
+      "source": "~/Projects/project-t/dump/amc/spec/lap1-attempt2/effort-status-returned-exit-0-stderr-9dec7362a33d48398693f6deeb2cc521.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "project-ignored/dump/amc/spec/lap1-attempt2/effort-status-returned-exit-0-stdout-db04686153a14b4cae9f446a69d308f2.log",
+      "source": "~/Projects/project-t/dump/amc/spec/lap1-attempt2/effort-status-returned-exit-0-stdout-db04686153a14b4cae9f446a69d308f2.log",
+      "bytes": 1289,
+      "sha256": "b1e4a4dd830c3cf9c3528793dfd89f9ce865ae5bd25d5fd4a1cc190bd77d421a"
+    },
+    {
+      "path": "project-ignored/dump/amc/spec/lap1-attempt2/review-returned-exit-1-stderr-5fef829d8f794aec9eaad3cdf4f16a93.log",
+      "source": "~/Projects/project-t/dump/amc/spec/lap1-attempt2/review-returned-exit-1-stderr-5fef829d8f794aec9eaad3cdf4f16a93.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "project-ignored/dump/amc/spec/lap1-attempt2/review-returned-exit-1-stdout-419f6d53663e4200a69a12ab3bc33f82.log",
+      "source": "~/Projects/project-t/dump/amc/spec/lap1-attempt2/review-returned-exit-1-stdout-419f6d53663e4200a69a12ab3bc33f82.log",
+      "bytes": 7268,
+      "sha256": "07fff69719cfbb8eca5598f47942dd6fa2e391cd2b253983c73381b6b405c154"
+    },
+    {
+      "path": "project-ignored/dump/amc/spec/lap1-attempt2-command.log",
+      "source": "~/Projects/project-t/dump/amc/spec/lap1-attempt2-command.log",
+      "bytes": 44,
+      "sha256": "50eb8f73d570795e14914056e7a6c07a15a4558e9f67afadffaadab086296caf"
+    },
+    {
+      "path": "project-ignored/dump/amc/spec/lap1-attempt2-error-summary.json",
+      "source": "~/Projects/project-t/dump/amc/spec/lap1-attempt2-error-summary.json",
+      "bytes": 153,
+      "sha256": "e9288b4ff436511365b4702c448286e7de8d35e91c1013353772357185016905"
+    },
+    {
+      "path": "project-ignored/dump/amc/spec/lap1-command.log",
+      "source": "~/Projects/project-t/dump/amc/spec/lap1-command.log",
+      "bytes": 44,
+      "sha256": "50eb8f73d570795e14914056e7a6c07a15a4558e9f67afadffaadab086296caf"
+    },
+    {
+      "path": "project-ignored/dump/amc/spec/payload-approval-commit.txt",
+      "source": "~/Projects/project-t/dump/amc/spec/payload-approval-commit.txt",
+      "bytes": 933,
+      "sha256": "73023533944f248104254809bf80bfc93e87eb96eeba14b84def33a15a1ac225"
+    },
+    {
+      "path": "project-ignored/dump/amc/spec/relocate-before.snapshot.json",
+      "source": "~/Projects/project-t/dump/amc/spec/relocate-before.snapshot.json",
+      "bytes": 3,
+      "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+    },
+    {
+      "path": "project-ignored/dump/amc/spec/retry2-authority-commit.txt",
+      "source": "~/Projects/project-t/dump/amc/spec/retry2-authority-commit.txt",
+      "bytes": 437,
+      "sha256": "ab95885005b95bab33981dec52cb2276c944127be3698db354adf21abf1afc20"
+    },
+    {
+      "path": "project-ignored/dump/amc/spec/retry2-before.snapshot.json",
+      "source": "~/Projects/project-t/dump/amc/spec/retry2-before.snapshot.json",
+      "bytes": 3,
+      "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+    },
+    {
+      "path": "project-ignored/dump/amc/spec/retry2-handoff-before.snapshot.json",
+      "source": "~/Projects/project-t/dump/amc/spec/retry2-handoff-before.snapshot.json",
+      "bytes": 3,
+      "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+    },
+    {
+      "path": "project-ignored/dump/amc/spec/retry2-installed-helper.sha256",
+      "source": "~/Projects/project-t/dump/amc/spec/retry2-installed-helper.sha256",
+      "bytes": 65,
+      "sha256": "69db2ea7e1354ca279a3310e7ea1be19fc743bf4fcb0a88d5ece373a88385a9c"
+    },
+    {
+      "path": "project-ignored/dump/amc/spec/retry2-runbook.md",
+      "source": "~/Projects/project-t/dump/amc/spec/retry2-runbook.md",
+      "bytes": 5294,
+      "sha256": "fd07595b1a70d2fb1d1ff58bd4bfc9352aa8087ba7d6d0fbd51d10714f82a147"
+    },
+    {
+      "path": "project-ignored/dump/amc/spec/retry2_capture.py",
+      "source": "~/Projects/project-t/dump/amc/spec/retry2_capture.py",
+      "bytes": 2893,
+      "sha256": "c90df4c12039d1c9b9fb8b8847fbbf3f8c8c3f132a4ebf15c0f3aa45f23899ad"
+    },
+    {
+      "path": "project-ignored/dump/amc/spec/review-failure-diagnostic.md",
+      "source": "~/Projects/project-t/dump/amc/spec/review-failure-diagnostic.md",
+      "bytes": 3759,
+      "sha256": "17cbd4d4f706b9b4082a4c83f829bb20cdff6186b670a4007039b99bd0d88784"
+    },
+    {
+      "path": "project-ignored/dump/amc/spec/review-failure-handoff-before.snapshot.json",
+      "source": "~/Projects/project-t/dump/amc/spec/review-failure-handoff-before.snapshot.json",
+      "bytes": 3,
+      "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+    },
+    {
+      "path": "project-ignored/dump/amc/spec/scratch-manifest.json",
+      "source": "~/Projects/project-t/dump/amc/spec/scratch-manifest.json",
+      "bytes": 4461,
+      "sha256": "bf1afb35d9c0b76c07700fa9db4cd53777a7edcc3e31a7d9fa63d238143f43bd"
+    },
+    {
+      "path": "project-private-state/amc-codex-usage.json",
+      "source": "~/Projects/project-t/.git/amc-codex-usage.json",
+      "bytes": 6354,
+      "sha256": "12f701f23639fa4186a3e281c7408836cd0ef13b28c1c3893bda67caa6c7dbe4"
+    },
+    {
+      "path": "project-private-state/amc-codex-usage.lock",
+      "source": "~/Projects/project-t/.git/amc-codex-usage.lock",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "project-private-state/amc-controller.lock",
+      "source": "~/Projects/project-t/.git/amc-controller.lock",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "repository.bundle",
+      "source": "git bundle main",
+      "bytes": 1010936,
+      "sha256": "ce5e3672506e8c1d7f9e77e492784cf7c690998110614218c524be8e30054504"
+    }
+  ],
+  "limitations": [
+    "Checkpoint copy, not restart.py reset or final demo archive.",
+    "Native session files were stable at capture; an open session may append later.",
+    "Observer probe records are separate from demo review evidence.",
+    "No original temporary files were removed; durable dump copies are preserved."
+  ]
+}

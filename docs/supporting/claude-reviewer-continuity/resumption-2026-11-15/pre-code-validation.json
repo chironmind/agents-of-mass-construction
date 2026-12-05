@@ -1,0 +1,51 @@
+{
+  "status": "PASS",
+  "adoption_commit": "66c59012df04eb05bc6c3576a710fd6af7182623",
+  "pinned_revision": "d10bf7bd79ff368f124f06242e336012120a8f74",
+  "baseline_product_trees": {
+    "common": "97dcadb6be736916a12dc248611f4272b3b5ccb4",
+    "codex": "0da4ea15652c9e6c50c1fe1fd82bc1aab886d26b",
+    "claude": "f32c3ff4a9016ceea4071e8e6bdba30bfd69a5b5"
+  },
+  "adoption_sha256": "2f95e05915c3f33c2746713310dee52990d11afbd87abdae89a5ae4664c76dda",
+  "decision_sha256": "534613e2c09b0c4642539a632aead51123b89b84b5757e0850b062fb1823ff8a",
+  "tests": {
+    "command": "python3 -I -B -m unittest discover -s docs/supporting/claude-reviewer-continuity/resumption-2026-11-15/rc2-code -p test_rc2.py",
+    "count": 29,
+    "exit_code": 0,
+    "log": "docs/supporting/codex-usage-feedback/dump/rc2-resumption-2026-11-15/root-adopted-tests.log",
+    "log_sha256": "bb7c6c9bcc59ea44e37a7d1fa349dc83e38f887b30533f384ca1bb212d4e185f"
+  },
+  "measurement": {
+    "command": "python3 -I -B docs/supporting/claude-reviewer-continuity/resumption-2026-11-15/rc2-code/measure_rc2.py --mode adopted --revision 66c59012df04eb05bc6c3576a710fd6af7182623",
+    "exit_code": 0,
+    "mode": "adopted",
+    "gate": "PASS",
+    "worst_context_limited_bytes": 576916,
+    "ceiling": 600000,
+    "log_sha256": "b1db3ea87d5f192944b082019fa483cfc7e58d7788e708aa089455b87c92772d"
+  },
+  "generated_files": {
+    "docs/supporting/claude-reviewer-continuity/resumption-2026-11-15/rc2-code/estimate.json": "a91931d6dc633695d9d39fb87905464d5265f19cc94c9f38378006af2c975051",
+    "docs/supporting/claude-reviewer-continuity/resumption-2026-11-15/rc2-code/forecast.json": "4a0d4a9e2ddea66726ef8fd6322a0873da6a6cb4a1ffb367316b774053c9d7da",
+    "docs/supporting/claude-reviewer-continuity/resumption-2026-11-15/rc2-code/manifest.json": "a22a804f934ca89177e709f98a88b3d9c09d14fbbe43797cfca76ca87d554dd6",
+    "docs/supporting/claude-reviewer-continuity/resumption-2026-11-15/rc2-code/fix-map.json": "ac79bb078c68a10a1c058d936abbf15fa201a17aaea5016617bac13641693df2"
+  },
+  "scope": "Resume approved RC2 steps 3-7; exact prior Claude continuity addendum and bounded adapter inventory. Product qualification and independent implementation review remain pending.",
+  "review_accounting": {
+    "sizing_review_stop_preserved": true,
+    "new_reviews": 0,
+    "code_allocations": {
+      "transport": 2,
+      "host": 2,
+      "docs": 1
+    },
+    "total_remaining": 5,
+    "allowance_reset": false
+  },
+  "limits": [
+    "Local tests use stub native services; this is not a new native qualification or independent review.",
+    "The frozen producer reuses its original qualification only; no qualification is claimed for changed live package bytes.",
+    "The earlier preparation validation describes its committed draft artifacts; these regenerated files describe adopted mode."
+  ]
+}

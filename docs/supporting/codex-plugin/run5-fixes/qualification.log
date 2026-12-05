@@ -1,0 +1,62 @@
+AMC status scope: active project; historical archive/ excluded explicitly.
+{
+  "preflight": {
+    "state": "passed",
+    "checks": {
+      "git": {
+        "state": "verified",
+        "excluded_paths": [
+          "archive/"
+        ]
+      },
+      "identity": {
+        "session_id": null,
+        "reason": "native thread metadata does not match this project",
+        "state": "unverified"
+      },
+      "account": {
+        "state": "ok",
+        "measured_at": 1793903714.1228564
+      },
+      "signing": {
+        "state": "verified",
+        "unreferenced_commit": "0e1c6a3b2f7360f8262507019c15a267ba33c851"
+      },
+      "reviewer": {
+        "state": "verified",
+        "model": "claude-opus-5-5",
+        "effort": "xhigh",
+        "evidence": "~/Projects/amc/docs/supporting/codex-plugin/run5-fixes/private/qualification/docs/supporting/temp/amc/review-preflight-20261105T183514-b6c384efaa65",
+        "session_id": "dc23948a-adef-4070-8251-7265baa3d877"
+      }
+    },
+    "record": "~/Projects/amc/docs/supporting/codex-plugin/run5-fixes/private/qualification/docs/supporting/executions/preflight-host-20261105T183512-50f533ec87b8.md",
+    "evidence": "~/Projects/amc/docs/supporting/codex-plugin/run5-fixes/private/qualification/docs/supporting/temp/amc/preflight-host-20261105T183512-50f533ec87b8",
+    "limitations": "Missing identity/account readings remain explicitly unverified under the existing unknown-window policy. Success applies only to this recorded host and route."
+  },
+  "native_sandbox": {
+    "exit_code": 1,
+    "command": [
+      "codex",
+      "sandbox",
+      "-C",
+      "~/Projects/amc/docs/supporting/codex-plugin/run5-fixes/private/qualification",
+      "-P",
+      "amc-demo",
+      "-c",
+      "permissions.amc-demo.extends=\":workspace\"",
+      "-c",
+      "permissions.amc-demo.filesystem.\":workspace_roots\".archive=\"deny\"",
+      "-c",
+      "permissions.amc-demo.network.enabled=true",
+      "python3",
+      "-c",
+      "import json,os,socket,sys\nfrom pathlib import Path\nsys.path.insert(0,sys.argv[1])\nimport amc_check\nroot=Path.cwd()\ntry:\n    (root/'archive/prior.md').read_text();denied=False\nexcept PermissionError:denied=True\ndirty=amc_check._dirty(root)\ndns=bool(socket.getaddrinfo('api.anthropic.com',443))\nresult={'archive_read_denied':denied,'unexpected_active_file_detected':'unexpected.py' in dirty,'archive_absent_from_scope':not any(p.startswith('archive/') for p in dirty),'dns_resolved':dns}\nprint(json.dumps(result))\nassert all(result.values()),result\n",
+      "~/Projects/amc/codex/scripts"
+    ],
+    "stdout": "",
+    "stderr": "Error: filesystem path `\":workspace_roots\"` must be absolute, use `~/...`, or start with `:`\n"
+  },
+  "observer_identity_verified": true,
+  "limitation": "Observer and synthetic fixture only. Fresh project-t host must run its own preflight."
+}

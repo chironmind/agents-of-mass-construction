@@ -1,0 +1,71 @@
+{
+  "state": "PASS",
+  "meaning": "Native author provenance and offline checks passed for independent lap3 only. No plan adoption or implementation authority.",
+  "session_id": "460e0361-d4ff-402b-a90e-a761ff4491d1",
+  "native_author_binding": {
+    "model": "claude-opus-5-5",
+    "effort": "xhigh",
+    "same_session": true,
+    "permission_denials": []
+  },
+  "source_revision": "c4a38bbc17fd6c4ee7c72d6f80e949537185f5c0",
+  "prior_snapshots": [
+    "22b1fd5e",
+    "c4a38bbc"
+  ],
+  "bindings": {
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-3/candidate-proposal.md": "d3dd4adc7bf91f92b059f28de8fe082dd8bf08ed5ec468f61e34b95251b00d56",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-3/estimate.json": "f31f68c229d678d871203d9713732c9be4646f6b2bbf978b89acb5a2d6a310c9",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-3/fix-map.json": "7da67b849c8aa87b7b8fcd5c6d825c3422bf41c69d0b3acdd94dbb3bb616eb70",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-3/forecast.json": "5d4a71dfbf49becfef866155d27ee1f24b5597b622914a425ce2cdf64b204136",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-3/manifest.json": "c71afcea9873def91c9dbf3673b1c4b85f33f35d2554369c8ebeff936fa298fe",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-3/measure_lap3.py": "f8ad7de3818508f95b853d6693b3b51dd5704befe1c572ae5c77376106975715",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-3/rc2_code_split.py": "0290c58bc1cccda7eb8a724f9349a35db325328a45564098f6abd3a6e05acd8f",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-3/responses.md": "36a9cba52d661f65e0c0855968dee1488245e1639f958c1d5061c328f4a474f8",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-3/select_sources.py": "5e14e6b2884ebc41ba6339e2815371293199e9b29912aa066f5f2818948af930",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-3/selection.json": "446257861a7c1ba2e51b8058b51458962085188ada220e90dc4fab20311ef07f",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-3/test_lap3.py": "1d4b2ca823d6b6e42f9eb06f0526dab53ad3c07aec495a4e011ae6d7a786e8a0"
+  },
+  "native_evidence": {
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-3/authoring/metadata.json": "20647d819fdd53a07646a61f39c9f295206796c115709f7c2b19cff9b6dbc5b9",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-3/authoring/result.json": "c3e78b838d856b883ab3d093314e98e0d743bc80e168fa009dfc930eb9aecf1c",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-3/authoring/repair-1/metadata.json": "e9a21b95996046fc8063f0c6e967c18e7a6c12fdfb18dfa8cd68c5e925a138a6",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-3/authoring/repair-1/result.json": "f51c829bf2dfc01050d9a781cf8401593934387ea118ac0bbe275e120e35b50f",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-3/authoring/repair-2/prompt.md": "1b26af48a4adbf3eb8f1cb2dea51336740e38664ba45863a4b47f4990795680d",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-3/authoring/repair-2/request.json": "e3d563fbda4b657f39f1b9335ce5ad9adabecff8a28a54545b2e010280b26eac",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-3/authoring/repair-2/metadata.json": "b4a15985fc3c5f81e5aeb24edea5088bb9ac2b31c94127377defd7ec92a42672",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-3/authoring/repair-2/result.json": "ec171b0cd09fe67be138148fe3bd4c405ed0e9e70965b00ebfa278a5943de7a1"
+  },
+  "checks": {
+    "tests": "20 passed: real committed bindings, stale/omitted inputs, canonical findings, shared budget, actual surface wrapper and actual adopted estimator entry with complete child packets in a later synthetic commit",
+    "test_reuse": "Last repair changes only one prose sentence and generated digests; all code/test/selection hashes equal the tested snapshot c4a38bbc",
+    "deterministic_regeneration": "estimate, forecast, manifest and fix-map reproduced byte-for-byte after final prose correction",
+    "syntax": "all Python parsed and JSON loaded",
+    "original_and_lap2_inputs_unchanged": true,
+    "foreign_notes_unchanged": true,
+    "product_sources_unchanged_from": "ef7094d7",
+    "real_owner_adoption_absent": true,
+    "additional_tool_result_bytes": {
+      "sizing-lap3-author": 14438,
+      "sizing-lap3-integration-repair": 10960,
+      "sizing-lap3-wording": 1164
+    },
+    "root_findings": "surface wrapper now rejects missing/misattributed names; explicit adopted revision entry tested; margin wording distinguishes ceiling headroom from HIGH threshold"
+  },
+  "private_check_evidence": {
+    "tests": {
+      "path": "docs/supporting/codex-usage-feedback/dump/rc2-implementation/sizing-lap3-root-tests-final.log",
+      "sha256": "95349f5cc9988ec7c4bbbff86be757f360df1ab693e44a8bf6f5744ad973fa1b"
+    },
+    "reproduction": {
+      "path": "docs/supporting/codex-usage-feedback/dump/rc2-implementation/sizing-lap3-root-measure-final.log",
+      "sha256": "8a3887ca3cf42c44fee634e576283b2163c6d6a3c1e1708c38c6814485b7b717"
+    }
+  },
+  "review_cycle": {
+    "completed": 2,
+    "allowance": 10,
+    "next": 3
+  },
+  "next": "Sign complete findings/fix packet and dispatch independent lap3 under standing consent."
+}

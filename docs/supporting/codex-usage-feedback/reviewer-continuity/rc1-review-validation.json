@@ -1,0 +1,39 @@
+{
+  "subject": "RC-code",
+  "component": "RC1",
+  "gate_complete": true,
+  "verdict": "ready",
+  "open_findings": [],
+  "completed_laps": 3,
+  "limit": 5,
+  "unused_laps": 2,
+  "reviewed_source": "99b251fa0783e0d8ec88180011ecbf1f289a6624",
+  "tested_source": "20f9e976",
+  "review": {
+    "reply": {
+      "path": "reviews/rc-code-lap-3/reply.json",
+      "sha256": "fb678c31bc7ddbc3b5b1ba43e3b8aad383b8ab76a21317cbaf90dc5c0185f1b0"
+    },
+    "metadata": {
+      "path": "reviews/rc-code-lap-3/metadata.json",
+      "sha256": "f822f47f56cfffe0294dd9a38648f3dcc3f694f9b01596ac75d992882839d087"
+    },
+    "prompt": {
+      "path": "reviews/rc-code-lap-3/prompt.md",
+      "sha256": "cbb38032be163341eca9f19432ccc0cdc1ab3e42b21b9f373ab38b841daa45d6"
+    },
+    "record": {
+      "path": "reviews/rc-code-lap-3/review.md",
+      "sha256": "5a76da2f8540d69cba1ca4e11202175f4b6018a266d8b97c18dee51965868f09"
+    }
+  },
+  "bindings": {
+    "docs/supporting/codex-usage-feedback/reviewer-continuity/approval.json": "151e3d675787368007fa8f05eb1982ce79909a4df12931d4300c5788262cfc8c",
+    "docs/supporting/codex-usage-feedback/reviewer-continuity/plan.md": "c11274f855a0c5a11d5e09f07aff25d8f73806918596b13854685e208e114cb3",
+    "docs/supporting/codex-usage-feedback/reviewer-continuity/rc1-validation.json": "bff65deb027ab72b37b785ec003a63ecec89fb71a7fa218d2911da5faf73aa3c",
+    "docs/supporting/codex-usage-feedback/reviewer-continuity/rc1-native-validation.json": "b4537c4f6c418ff3ec5a7d9853e26a93230f1186e1a422afcb5415eaf17bf07c",
+    "docs/supporting/codex-usage-feedback/reviewer-continuity/code-lap-3-preflight.json": "1fad7ccf1905fd984eec29504517beae159ff37f06e939cd36b43d9d2980bd31"
+  },
+  "validation": "430 tests across all three suites; current exact native Claude continuity and fresh Claude/Codex qualifications",
+  "limits": "RC1 component only. Stop RC-code at ready; do not spend unused laps. RC2 Claude adapter plan/review/maintainer approval and RC3 integration remain required before P3-P7. No installation, push, merge, publication or owner acceptance."
+}

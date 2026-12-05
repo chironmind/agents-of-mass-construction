@@ -1,0 +1,87 @@
+{
+ "type": "rc2-native-qualification-completion-validation",
+ "summary": "RC2 step 8 complete at the signed candidate 42fdc224: N1-N7 PASS. The supplementary N4 proved running with the owned app-server group suspended through the real 60 s wait, the replaceable boundary with no send, and one fresh lap recorded once; N5, N6 and N7 passed. 14 native threads in total (attempt 2: 11; completion: 3). Canonical record written (24,973 bytes); claude/AGENTS.md gained one dated facts entry; plugin validation and details unchanged.",
+ "status": "PASS: N1-N7 at the exact candidate binding; pending root signing and the independent code reviews",
+ "triage": "docs/supporting/claude-reviewer-continuity/resumption-2026-11-15/qualification-completion/orchestrator-triage.md (N4-Q1)",
+ "source": {
+  "candidate": "42fdc2245bc47e1709238c2aea1c34079c711786",
+  "checked_at_head": "5c387c6d76706747838af09d8d428f4a92bd854d",
+  "gate": "docs/supporting/claude-reviewer-continuity/resumption-2026-11-15/fixture-correction/implementation-validation.json",
+  "product_files_equal_gate_and_head_before_any_model_call": true,
+  "product_files_equal_gate_and_head_after": "all 9 non-AGENTS files; claude/AGENTS.md changed only by the authorized entry",
+  "amc_codex_review.py": "0a0c1d41132c54cf26919f83d7d254134d174588f1861ed47a97f9e3fde396b4",
+  "amc_codex_rpc.py": "d9e0e25273a78aec41aa33ec76e1c2908bcc297896c95a8d29933734863fb644",
+  "amc_host.py": "05097fd23d8ce772da5887878217c03a1e3ec22d3fdc2698777c14d6182d3045"
+ },
+ "native_versions": {"codex_cli": "codex-cli 0.167.2", "initialize_user_agent": "amc_claude_review/0.167.2", "claude_code": "2.1.325 (Claude Code)"},
+ "receipt": {
+  "path": "<probe-dir>/fixture/docs/supporting/review-profiles/claude-edition-codex-32770e6d4c63cdb230f5835edb59cfa5c9dd188472d78c535aa95a9d10c45f84.json",
+  "sha256": "ea2ecee65cc53afb947b35d0a92dac30fdfe171ddf545af3da8b75866574ee41",
+  "binding_sha256": "32770e6d4c63cdb230f5835edb59cfa5c9dd188472d78c535aa95a9d10c45f84",
+  "fixture_commit": "bff2873",
+  "declared_tools_sha256": "f6aebfc1994c2973ead214100cb9e82a44aa547c63ee77e64d638274c1d941b0"
+ },
+ "cases": {
+  "N1": "PASS (attempt 2, reused): qualified, 7 threads",
+  "N2": "PASS (attempt 2, reused)",
+  "N3": "PASS (attempt 2, reused)",
+  "N4": "PASS: first run (attempt 2) proved replacement and one fresh lap; supplementary rc2-n4-controlled proved running (60.2 s, exit 1, no new attempt/thread/rollout, group alive and stopped), resume (group exited by itself 50 ms after SIGCONT), the replaceable boundary (inspect() unchanged returned None; stopped -9 before prepare; no new rollout/attempt/reviewer dir; manifest snapshot b271bcb2...), one fresh dispatch whose rollout was the only new one, recorded once; duplicate recording and dispatch refused",
+  "N5": "PASS: stop after validated (-9), import with no native call; stop after lap write (-9: lap equal to expected, no sidecar, lap-written), import naming recording.json with no native call; completed: one lap, one sidecar equal to meta, recorded; duplicate recording and dispatch refused; 1 rollout",
+  "N6": "PASS: copy with amc_codex_rpc.py changed; only 'modules' differs; unqualified: no qualification receipt for this binding; no attempt, rollout or reviewer dir; fixture clean",
+  "N7": "PASS: usage --json counts 5 lap threads (rc2-synthetic 1 and 2, rc2-n4-interrupt 1, rc2-n4-controlled 1, rc2-n5-recovery 1) and 9 unattributed (7 qualification, 2 interrupted N4) exactly once each, ids derived from the retained manifests; no other attempt state; attempt 1 and O1/O2 threads not counted"
+ },
+ "threads": {"total": 14, "attempt_2": 11, "completion": 3, "by_case": "N1 7, N2 1, N3 1, N4 2, N4 controlled 2, N5 1",
+             "correction": "attempt 2's report said 10 threads; the actual count was 11"},
+ "gates": [
+  {"batch": "N4 controlled", "command": "budget --codex-laps 2", "output": "ok", "codex_weekly_pct": 56.0},
+  {"batch": "N5", "command": "budget --codex-laps 1", "output": "ok", "codex_weekly_pct": 56.0}
+ ],
+ "commands": [
+  "python3 -B qualification-attempt-2/native_cases.py gate n4-controlled 2",
+  "python3 -B qualification-completion/n4_controlled.py n4",
+  "python3 -B qualification-attempt-2/native_cases.py gate n5 1",
+  "python3 -B qualification-attempt-2/native_cases.py n5",
+  "python3 -B qualification-attempt-2/native_cases.py n6",
+  "python3 -B qualification-completion/n4_controlled.py n7",
+  "python3 -B qualification-completion/build_pass_record.py",
+  "claude plugin validate claude",
+  "claude --plugin-dir claude plugin details amc",
+  "python3 -B common/scripts/amc_check.py --host claude frontmatter claude/AGENTS.md --root ."
+ ],
+ "documentation_checks": [
+  {"command": "claude plugin validate claude", "exit_code": 0, "result": "Validation passed with warnings (README, LICENSE, icon, author: known distribution items)",
+   "log": "docs/supporting/codex-usage-feedback/dump/rc2-native-qualification-completion/plugin-validate.log",
+   "log_sha256": "983113da16f6c9a32cded2e50f839c31e0e70b8c7275df3a108062933e8b7f46", "equals_step_7_log": true},
+  {"command": "claude --plugin-dir claude plugin details amc", "exit_code": 0, "skills": 8, "agents": 5,
+   "log_sha256": "9e4a6b82d838e6837336ba61754f2ca7d359a06fc52d861a8de7ec243f28fa4b", "equals_step_7_log": true},
+  {"command": "amc_check.py --host claude frontmatter claude/AGENTS.md", "exit_code": 0, "output": "ok"}
+ ],
+ "agents_update": {
+  "file": "claude/AGENTS.md",
+  "before_sha256": "ceed540613c6b41958b6b031ab9b8a0839869d475bc809145552d2b92ac2e076",
+  "after_sha256": "122cb66e8897567ca901ce8ee158dfd4bf881997e35291c36d750a37bbef6ea6",
+  "bytes": [17509, 19102],
+  "change": "one dated 'Checked 2026-11-15' entry appended to Verified tool facts (21 lines): the reviewer profile as config/read, counters and turn_context show it; the 10 declared tools with environments []; rollout session_meta id/cwd and history within 10 s; app-server exit ~50 ms after its client dies; tokens per byte by content"
+ },
+ "canonical_record": {
+  "path": "docs/supporting/claude-reviewer-continuity/rc2-native-qualification.json",
+  "sha256": "16d67f8d36cd4c4d9b06860c88165ff07a21f66596a0c579609f90a009bc73c5",
+  "bytes": 24973,
+  "allowance": 25000,
+  "replaced": "attempt 1's FAIL (625447d5...), archived byte-equal at qualification-attempts/attempt-1/rc2-native-qualification.json",
+  "builder": "qualification-completion/build_pass_record.py: recomputes every thread from the retained manifests, logs and rollouts and writes nothing unless every N1-N7 check holds"
+ },
+ "evidence": {
+  "cases_completion": {"path": "docs/supporting/claude-reviewer-continuity/resumption-2026-11-15/qualification-completion/cases-completion.json", "sha256": "be8632c4f7834331c905351df019ad4c4d4ed4bd7bd1a1a728d360c98574affa"},
+  "attempt_2_cases_unchanged": {"path": "docs/supporting/claude-reviewer-continuity/resumption-2026-11-15/qualification-attempt-2/cases.json", "sha256": "850cbfdb2f47ee3439f7c17bf39c68e2bc3c4700038ce4bc51b4dda0a5af5e45"},
+  "private_manifest": {"path": "docs/supporting/codex-usage-feedback/dump/rc2-native-qualification-attempt-2/work/private-manifest-completion.txt", "sha256": "2228f5d2289fe6536cd1a7cfbbab3001c05e439f36b6b741800721f6614a6362", "files": 174},
+  "attempt_2_private_manifest_unchanged": "4949c0163380cd8c4e7c48e4199af3b4c4844ec15bc6f7e7602aa8367020e83d",
+  "n4c_manifest_snapshot": "<private>/n4c-manifest-at-replaceable-boundary.json b271bcb26d188c07d2e921faca501ce7ed9ed2ecee83f4e78cce41caae17a6ea",
+  "fixture": "~/.local/share/amc/rc2-native-qualification-attempt-2/fixture, clean at 6a1d5f4",
+  "work_scripts": {"n4_controlled.py": "defcfaeebfb74a92e26d05bd55268312f7f31b8b60c1a1456281b2ac07565658",
+                   "build_pass_record.py": "1bab6ce24e3d2dbdb4e3c717a597dc80e5d59f5814585526f10fa4e4a36d7c45",
+                   "attempt_2_native_cases.py_unchanged": "ca534fa5e996aa83b3b130fc812e5fe83cc80dad76cf81feb4e85bc111169698"}
+ },
+ "process_safety": "signals went only to the driver's own helper and to the app-server group verified as that helper's (manifest pids, parent, cwd, command line, membership); SIGCONT in finally; the group exited by itself; no app-server process remains",
+ "not_done": "no product edit beyond the AGENTS entry; no suite rerun (code unchanged); no retry or repeated case; no admission, reserve or ceiling change; no review; no AMC Git mutation; no native reasoning content read"
+}

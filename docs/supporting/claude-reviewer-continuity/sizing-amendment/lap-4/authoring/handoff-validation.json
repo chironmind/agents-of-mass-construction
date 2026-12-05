@@ -1,0 +1,45 @@
+{
+  "state": "PASS",
+  "meaning": "Author provenance and offline reproduction only; complete forecast FAILS, no adoption or code authority. Candidate preserved as measured blocker while a concrete smaller split is drafted.",
+  "session_id": "460e0361-d4ff-402b-a90e-a761ff4491d1",
+  "native_author_binding": {
+    "model": "claude-opus-5-5",
+    "effort": "xhigh",
+    "permission_denials": []
+  },
+  "bindings": {
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4/fix-map.json": "3ef24fabfbd14a581b873b92ce27cd5a11d164023ac3cf69fa919a8ec5f9239c",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4/measure_lap4.py": "859ee454f159d90bf4fb340fa2f055bcbc27b817ae113b684deb0efe1410db05",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4/selection.json": "cb03909134c8a11c2b2372d89fe88bb0c82b3c197c18f7d83d5e89eb5801b36c",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4/manifest.json": "fd95d7bf73a55d1dc61e696e5987a62e5c2659fe59ba62253746ee3606af4a7b",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4/responses.md": "7e5ceff6c21431d058d6ac79127f04fc8fcd9bc035d274e6ea0bd6060bf804e2",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4/rc2_code_split.py": "e7fb2352731549bb05ffbcb1ebb195c90aca95bf0c432844a980eabedf8a41f3",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4/forecast.json": "11009004c755a107326012ffb24dc4eda60363d35f765eca8f24f0796e40b3d5",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4/candidate-proposal.md": "7912342fae74173d16b2a08aa5938ab8cca7fed9c9823b547b22e25b65a8dc56",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4/estimate.json": "e33e99ac9a42aa682b84d9119fb47a72db36878d36397bc5300f82d38d84ba67",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4/test_lap4.py": "a5bfee8f31b2210caa90dfd96a6be120616f746a5bc1682d6ffeee7074db043e"
+  },
+  "checks": {
+    "tests": "21 passed via actual fixture entry paths",
+    "deterministic_regeneration": "all authored files byte-identical after independent estimator run",
+    "syntax": "all Python and JSON parsed",
+    "original_inputs_and_foreign_notes_unchanged": true,
+    "product_sources_unchanged_from": "ef7094d7",
+    "additional_tool_result_bytes": 11407
+  },
+  "private_check_evidence": {
+    "docs/supporting/codex-usage-feedback/dump/rc2-implementation/sizing-lap4-root-tests.log": "5d2a8d34eabe8aaa4364e0d81d26576babde53988c442ce38ed8ddf8f40b1ecd",
+    "docs/supporting/codex-usage-feedback/dump/rc2-implementation/sizing-lap4-root-measure.log": "f5dd7f5f7c32d3d8d6aace88c0dce0d36a935a7f439bb689cae0b86be5a0b9bf"
+  },
+  "native_evidence": {
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4/authoring/metadata.json": "678bba2fbb361362e893ae72d9b30e6aee15bc54b6c852649ea54d9f4b711b44",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4/authoring/result.json": "e508fccfbd1bce398d7953de9ce965e22635a6b18bca28f68d362cceaf9cc996"
+  },
+  "forecast_gate": "FAIL: transport-L2, transport-L3, host-L2-conservative",
+  "review_cycle": {
+    "completed": 3,
+    "allowance": 10,
+    "next": 4
+  },
+  "next": "Prepare and measure a concrete smaller split within this same unapproved amendment; no implementation/adoption."
+}

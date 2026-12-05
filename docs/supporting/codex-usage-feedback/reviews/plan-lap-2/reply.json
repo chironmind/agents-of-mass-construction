@@ -1,0 +1,120 @@
+{
+  "verdict": "not ready",
+  "resolved": [
+    {
+      "finding": 1,
+      "status": "RESOLVED",
+      "evidence": "contracts.md:91-103 adds the read-only deliverable_boundary hook covering saved questions/revisions/wave gates/chains/receipts, start refusal, and a committed-withdrawal resolve hook/command, wired into plan.md:129-131,141-142, claude-handoff.md:21-22 and A16 (risks-and-validation.md:43)."
+    },
+    {
+      "finding": 2,
+      "status": "RESOLVED",
+      "evidence": "contracts.md:105-120 defines a routing table for skills, terminal argument and PBBM --revision across no-record/open/unfinished/complete states, refuses reopening complete specs, adds the Resume/Revise/Stop question and requires amc_run.py --argument to route before its done return, with A17 at risks-and-validation.md:44."
+    },
+    {
+      "finding": 3,
+      "status": "RESOLVED",
+      "evidence": "review-subjects.md:22-33 names R0-R7 plus RI with provider, complete inputs, timing gates and lap budgets, and review-subjects.md:47-50 plus plan.md:221-222 require a reviewed, approved amendment before any further partition."
+    },
+    {
+      "finding": 4,
+      "status": "RESOLVED",
+      "evidence": "contracts.md:245-253 requires a recorded split decision naming starting laps, quotas and single finding ownership, shares the parent's remaining budget, types the cross-part subject, and is tested by A20 (risks-and-validation.md:47); a residual brief-set gap is listed as a new finding."
+    },
+    {
+      "finding": 5,
+      "status": "RESOLVED",
+      "evidence": "contracts.md:212-222 adds finite synthetic runtime requalification in amc_preflight.py --review-budget with committed receipts, a 'Review profile unqualified' checkpoint and exact resume command, reflected in plan.md:104-105 and A5 (risks-and-validation.md:32)."
+    },
+    {
+      "finding": 6,
+      "status": "RESOLVED",
+      "evidence": "contracts.md:224-233 and plan.md:71-73 add a baseline spec/plan/brief/code and in-flight admission gate that blocks P2 pending reviewed, maintainer-approved revision, with A19 at risks-and-validation.md:46; the cap's conflict with that gate is a new finding."
+    },
+    {
+      "finding": 7,
+      "status": "RESOLVED",
+      "evidence": "contracts.md:157-168 adds relay-asserted selection_source and accepts an authorizing ID only when the raw answer normalizes exactly to that choice's ID/label/number/alias, all else being a change request, tested by A2 (risks-and-validation.md:29)."
+    },
+    {
+      "finding": 8,
+      "status": "RESOLVED",
+      "evidence": "contracts.md:265-273 and plan.md:208-209 reject sites settings until a recorded owner-authorized synthetic trial passes and remove hosted publication otherwise, with A22 at risks-and-validation.md:49."
+    },
+    {
+      "finding": 9,
+      "status": "RESOLVED",
+      "evidence": "contracts.md:280-285 allowlists only validated stage/approval/wave questions after RULE-17 redaction and renders permission/recovery/unknown kinds as 'host decision pending', with A13 at risks-and-validation.md:40 covering malicious labels."
+    },
+    {
+      "finding": 10,
+      "status": "RESOLVED",
+      "evidence": "plan.md:173-175 and claude-handoff.md:12-14 require Codex RULE-12 review and recorded maintainer approval of Claude's adapter plan before implementation and treat P5's row as a correctable proposal."
+    },
+    {
+      "finding": 11,
+      "status": "RESOLVED",
+      "evidence": "contracts.md:38-40 allocates IDs above committed index, open/closed journals and start-resolution decisions, and contracts.md:130-141 adds status-surfaced deliverable-recover with Resume/Abandon/Stop, preserved bytes and journal closing, tested by A18 (risks-and-validation.md:45)."
+    },
+    {
+      "finding": 12,
+      "status": "RESOLVED",
+      "evidence": "contracts.md:16-21 limits start rewrites to the index, project handoff pointer and AGENTS.md AMC section with an exact legacy handoff snapshot, and risks-and-validation.md:14 narrows the byte-retention proof accordingly."
+    },
+    {
+      "finding": 13,
+      "status": "RESOLVED",
+      "evidence": "contracts.md:22-26 adds docs/supporting/project-decisions/ distinct from legacy decisions/ and states that issues accepts only those two roots or an indexed deliverable's decisions root, replacing the amc_check.py:476 docs/supporting/ prefix rule."
+    },
+    {
+      "finding": 14,
+      "status": "RESOLVED",
+      "evidence": "contracts.md:259-262 stores Site data in a dedicated closed site_bindings key separate from transition bindings and requires transition to preserve it, tested by A22 (risks-and-validation.md:49)."
+    },
+    {
+      "finding": 15,
+      "status": "RESOLVED",
+      "evidence": "contracts.md:179-181 and plan.md:88 bind P1 scopes to implicit legacy d0001/null index_hash and invalidate all pre-index v1/v2 pending scopes on index creation, tested by A21 (risks-and-validation.md:48)."
+    },
+    {
+      "finding": 16,
+      "status": "RESOLVED",
+      "evidence": "contracts.md:72-75 defines the indexed 'stage <stage> deliverable <id> [phase <N>]' marker for the common stage command and both usage readers with legacy compatibility, tested by A21."
+    },
+    {
+      "finding": 17,
+      "status": "RESOLVED",
+      "evidence": "charter-proposal.md:13 and :24 add RULE-5 intake and RULE-36 issue-candidate paths matching C1's legacy and nested supporting locations."
+    }
+  ],
+  "findings": [
+    {
+      "severity": "BLOCKING",
+      "file": "docs/supporting/codex-usage-feedback/contracts.md",
+      "line": 203,
+      "problem": "C3 keeps a 200,000-byte visible cap (lines 203, 207) but also requires admitting routine previously successful work, citing the 361,671-byte plan packet that succeeded at lap 1 (lines 226-229). With the stated 1M window and 328,000 reserved tokens, the window arithmetic allows 672,000 estimated tokens, so the cap alone makes A19 fail and blocks P2 unless an exact counter qualifies, a result already known before P0.",
+      "fix": "Derive the candidate visible budget from the window arithmetic and the recorded successful packet sizes so that the 361,671-byte packet is admitted, or state now in D5, P2 and the approval brief that P2 proceeds only with a qualified exact counter."
+    },
+    {
+      "severity": "MINOR",
+      "file": "docs/supporting/codex-usage-feedback/contracts.md",
+      "line": 112,
+      "problem": "A refused revision of a complete deliverable is 'preserved' (line 112), and a Resume answer keeps a differing idea as 'unapplied input' (line 115). C1 does not say whether these count as deliverable_boundary pending items ('unfinished spec revisions', line 93); if stored like amc_run.py:455-465's incomplete `revision`, they would block the very next-deliverable start the user is directed to.",
+      "fix": "State that preserved or unapplied inputs are committed non-pending records that the next intake may cite, exclude them from deliverable_boundary, and cover this in A16/A17."
+    },
+    {
+      "severity": "MINOR",
+      "file": "docs/supporting/codex-usage-feedback/contracts.md",
+      "line": 91,
+      "problem": "The common checker loads only one edition's hooks through `--host` (AGENTS.md:35-38), so start sees only the active host's saved state. C1 never says whether host transition must settle or hand over the source host's pending items, yet plan.md:181 requires takeover tests 'with ... a pending revision' whose expected outcome is therefore undefined.",
+      "fix": "Require host transition either to refuse while the source host's deliverable_boundary reports pending items or to hand them over through a common record, and state the expected outcome in the P5/A11 takeover tests."
+    },
+    {
+      "severity": "MINOR",
+      "file": "docs/supporting/codex-usage-feedback/contracts.md",
+      "line": 250,
+      "problem": "The cross-part subject type is defined only for code and document splits, not for RULE-12 brief-set subjects. Also, common `_reviews` (amc_check.py:704-713) reports `len(laps)`, so a child that starts at lap 3 would show 1 lap, and amc_check.py is outside P2's file inventory.",
+      "fix": "Define the brief-set cross-part type, specify how dispatch and status read a child's starting lap and allocation, and add the required common lap-count change to the owning step's file inventory."
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "status": "asked; awaiting owner answer",
+  "tool": "functions.request_user_input_async",
+  "question_sha256": "1b72d16a69368e0ead549dd03687d589d42dc78085d239362cc676e39a5d0157",
+  "question": "Decision needed: approve the reviewed RC2 correction and let Claude continue? It uses gpt-6.1-sol/xhigh for reviews, adds environments: [], and first runs one synthetic qualification thread. Coding starts only if that thread proves no tools are declared and the code-review estimate fits. Approval also covers the documented schema-map projection for later code reviews and the RC3 audit. Existing usage, byte and lap limits stay unchanged.",
+  "options": [
+    "Approve the reviewed correction",
+    "Discuss the model or scope first"
+  ],
+  "asked_at": "2026-11-14T21:11:42.637622+00:00",
+  "signed_review_gate": "5f3a464c",
+  "tool_accepted": true
+}

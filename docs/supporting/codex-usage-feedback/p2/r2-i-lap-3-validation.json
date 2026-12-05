@@ -1,0 +1,50 @@
+{
+  "result": "PASS",
+  "subject": "R2-I",
+  "lap": 3,
+  "files": {
+    "codex/scripts/amc_review_budget.py": "27cee5a60f90f7e6eb386d283ae21eaaa85472673b19126259a52390fa2b4b83",
+    "codex/scripts/amc_review.py": "0c2af74e082a8822f82bcd5de69d13c118d24893b44dfd8a275cec8b75c376dc",
+    "codex/scripts/amc_state.py": "a0e9807859bae71b3fabb2db288570d16173ecb1dbe46e629d3bce7f0a32141b",
+    "codex/scripts/amc_preflight.py": "50a3123b9a0c8e488cd0b4fd5179ec66495a54f8dca6d045e7909362459e0b20",
+    "codex/codex-defaults.json": "ab3cd5f352cd5d1eb580919700a725699fbe78b3de51856cc84cffb17af43447",
+    "codex/reference/host-codex.md": "b8004b13bdabbb8430c27e51ba067881876dcb4c5a28c0d416904df3e57c51db",
+    "codex/tests/test_review_budget.py": "bb66e4e6bb87ba330fae467bd76dd1c97c6145be629d9b788f0001a4652622d6",
+    "codex/tests/test_runtime.py": "c880b2e242b0f3b198c70118a588fdab740944f3d4462a8c3c18c6fd27eeaf9c",
+    "codex/tests/test_evidence.py": "a60d00aae237e9578993e5b3e013957b97016035168676979f7c71e21531e593",
+    "common/scripts/amc_check.py": "0b1aca4164ee887324c26c824abda8913c1c5689535feaed8ffa42c9b81fb131",
+    "common/reference/stage-common.md": "899d86c44f21b4a294a60b59b87656d8a3645100528b07a60f0ed4187b7e9b29",
+    "common/tests/test_amc_check.py": "c201574b3f04f11da7526c312208b38ebcc9913d4b7c40c1689514a24f2ecc00",
+    "common/tests/test_common_layer.py": "be4d2d15498eb27e871eee0f51513a6006a27c285a765237d9dbba79ca4e4f92",
+    "codex/tests/test_iteration.py": "fe616af4bd41158f90c4c63ab9f0f209ef33ebe421d6824d36fd4605fb9b895f",
+    "docs/supporting/codex-usage-feedback/p2/review_r2_i_claude.py": "1453e33665bed27dd5aa45e0f37a406cca19de8e562e7e4f32d437a4046824b2",
+    "docs/supporting/codex-usage-feedback/p2/r2-i-lap-3-fix.diff": "c6360e704271f4740a3d86303c3364f2df020e3f8b91f6959e0ce7a08166f503",
+    "docs/supporting/codex-usage-feedback/p2/r2-i-lap-3-qualification-change.json": "3689677e5cb47d24b9231a360c33836e41a1ef6ece5ef775348058195069111a"
+  },
+  "checks": [
+    {
+      "suite": "common",
+      "tests": 106,
+      "result": "PASS",
+      "log": "docs/supporting/codex-usage-feedback/dump/p2-b/I-lap-3-common.log",
+      "sha256": "b1a57e20e36b51d90d66d03beaf1b2d5d08ef575b2239c5c080022befabcb519"
+    },
+    {
+      "suite": "claude",
+      "tests": 69,
+      "result": "PASS",
+      "log": "docs/supporting/codex-usage-feedback/dump/p2-b/I-lap-3-claude.log",
+      "sha256": "968e8f2ab35d9967dd6352ae3218811a540ecfea70420bdd2743ca4994ce75db"
+    },
+    {
+      "suite": "codex",
+      "tests": 234,
+      "result": "PASS",
+      "log": "docs/supporting/codex-usage-feedback/dump/p2-b/I-lap-3-codex.log",
+      "sha256": "d0b22c26abae7969eb854acc09bc8dacdfee9c37d808d292162569e20d161102"
+    }
+  ],
+  "total": 409,
+  "scope": "Only the L2-1 test assertions changed since reviewed lap 2. Work driver unchanged. Full before/after qualification pair is identical; exact current native binding verified and reused.",
+  "native_proof_sha256": "c99f7391811811c9699fb39f8d0beb26be2634aa2ee6c2f22d2c0c00d0c87bf1"
+}

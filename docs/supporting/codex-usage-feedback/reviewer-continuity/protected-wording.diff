@@ -1,0 +1,57 @@
+--- a/common/CHARTER.md
++++ b/common/CHARTER.md
+@@ -34,11 +34,16 @@
+   When that provider's measured usage gate or explicit quota refusal prevents a review,
+   a recorded project policy may select a fresh reviewer from the host's own provider.
+   The selected provider must pass its own usage, capability and packet/context checks.
+-  The reviewer receives the complete scoped evidence in a fresh read-only session;
+-  the orchestrator and authors do not review their own work. Each lap records the actual
+-  provider, model, effort, session and fallback reason. A provider switch preserves the
+-  subject, lap count, findings and owner decisions. A reviewer remains required in v1;
+-  if no configured reviewer is admitted, the plugin saves its work and stops.
++  Each subject starts in a fresh read-only reviewer session with complete scoped evidence.
++  That independent reviewer may continue correction laps with verified retained evidence
++  and complete intervening changes. The orchestrator and authors never review their own
++  work. Each lap records the actual provider, model, effort, session and fallback reason.
++  Continued laps additionally bind native turn/result identities and the evidence chain.
++  Every initial, replacement or provider-switch session receives complete scoped evidence.
++  Replacement sessions and provider switches preserve subject, lap count, findings and
++  owner decisions. Every continued turn checks its new packet and retained context;
++  unknown or altered history cannot authorize an incremental review. A reviewer remains
++  required in v1; if no configured reviewer is admitted, save the work and stop.
+ - **RULE-4 The user** answers intake questions, chooses settings when the defaults don't
+   suit, and approves at the points in RULE-13.
+ 
+@@ -100,6 +105,9 @@
+   diff check, document checks) must pass; accepting covers checker notes only.
+ - **RULE-12 Reviews stop.** At most five review laps per document, brief set or change by
+   default. From the third lap, a lap checks only the earlier findings and the fix's diff.
++  Earlier laps review the complete subject; verified retained baseline evidence plus
++  complete intervening changes may supply that context without resending unchanged files.
++  Session continuation never adds laps or changes a finding's owner or disposition.
+   Only a finding that would change behavior blocks. Every open minor finding is fixed
+   before approval or merge, and the checks run again. While laps remain, a fix also gets
+   another lap, a fix of minor findings or minor checker notes included, because fixing a
+--- a/codex/CHARTER.md
++++ b/codex/CHARTER.md
+@@ -8,10 +8,16 @@
+   agents. In PBBM the visible chat relays real decisions; independent stage threads do the work.
+ - **RULE-3, RULE-12** Prefer Claude for independent review. Under the project fallback
+   policy, an independent fresh Codex reviewer may review when Claude usage is blocked.
+-  Both routes independently review explicit tool-free evidence bundles. Every attempt,
+-  failed attempts included, retains durable evidence. Each route has native model/effort/
+-  session binding and separate packet admission. Completed laps require validated
+-  metadata and a verdict; switching provider never resets the subject's budget or findings.
++  Both routes independently review explicit tool-free evidence. Each subject starts in a
++  fresh session with complete scoped evidence; qualified correction turns resume that
++  exact session with verified history, complete deltas and necessary new context.
++  Every attempt, including failures, retains durable evidence. Each route has native
++  model/effort/session binding and packet admission; continued laps additionally bind
++  native turns and evidence history and check retained-context admission on every turn.
++  Completed laps require validated metadata and a verdict. Replacement sessions and
++  provider switches receive complete scoped evidence and preserve the subject's budget
++  and findings. Unavailable continuation uses a qualified fresh baseline or checkpoints
++  without claiming a completed review.
+ - **RULE-13, RULE-33** Guided mode uses configured stops. A recorded one-shot grant after
+   spec approval covers named phases and local merges only. Changes to the spec, host or scope
+   revoke it; permissions, blockers and scope changes still require actual decisions.

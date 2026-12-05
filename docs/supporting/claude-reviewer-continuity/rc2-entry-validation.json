@@ -1,0 +1,247 @@
+{
+ "type": "rc2-entry-validation",
+ "summary": "RC2 plan step 0: authority, review and parent bindings verified; base pinned; the three suites pass separately (430 tests); no foreign test records a Codex lap through the Claude host.",
+ "plan": "docs/supporting/claude-reviewer-continuity/plan.md",
+ "plan_sha256": "cb678794ccc8cefe92b6cb60c42cf19f66e3f4af62426330f476fc440d97f758",
+ "plan_step": "0",
+ "state": "PASS",
+ "pinned_base": {
+  "branch": "codex/deliverable-plan",
+  "head": "c6850ffcdde580b245ccc26cd62403fb6dfdafbd",
+  "contains_rc1_tested_source_20f9e976": true,
+  "contains_reviewed_source_97289be9": true,
+  "contains_owner_authority_a7ad2cea": true,
+  "contains_p2_settlement_6a38c2fc": true,
+  "plan_unchanged_since_97289be9": true
+ },
+ "author": {
+  "role": "Claude implementer, fresh session",
+  "session_id": "d0561473-2485-4bfb-95ff-0dcfec93a8fa",
+  "model": "claude-opus-5-5",
+  "dispatch_metadata": "docs/supporting/claude-reviewer-continuity/implementation/step-01-attempt-1/request.json"
+ },
+ "gates": {
+  "rc2_plan_settled": {
+   "subject": "RC2-plan",
+   "verdict": "ready",
+   "completed_laps": 3,
+   "limit": 5,
+   "open_findings": [],
+   "resolved_findings": {"lap_1": 6, "lap_2": 4},
+   "reviewed_source": "97289be9e55f2643bf391299281dcd9388727f41",
+   "ready_review_sha256": "849aa29b295cac7763245a3b5fbe35e847418a39b5ca5a8ad220fdab1faebb4e",
+   "result": "settled: independently ready at lap 3 of 5, all 10 findings resolved"
+  },
+  "owner_authority": {
+   "record": "docs/supporting/claude-reviewer-continuity/approval.json",
+   "commit": "a7ad2ceaca402233c8169dac0ff4a463eaf4d87a",
+   "status": "approved",
+   "answer_verbatim": "It's fine, I've asked to stand down, please launch the Claude session yourself",
+   "question_sha256": "9f0936a2f5f9c3cec1a89a22f8bd8b14f5c38bceb846c0eea814851ad4e009d6",
+   "plan_sha256_bound": "cb678794ccc8cefe92b6cb60c42cf19f66e3f4af62426330f476fc440d97f758",
+   "result": "current; binds this plan digest"
+  },
+  "historical_pending_state": "plan-review-validation.json keeps maintainer_approval \"pending\" and implementation_authorized false at its historical checkpoint; approval.json and approval.md at a7ad2cea supersede it (approval.md says so). Not treated as current.",
+  "rc1": {
+   "subject": "RC-code",
+   "verdict": "ready",
+   "completed_laps": 3,
+   "limit": 5,
+   "reviewed_source": "99b251fa0783e0d8ec88180011ecbf1f289a6624",
+   "tested_source": "20f9e976",
+   "validation": "430 tests across all three suites; current exact native Claude continuity and fresh Claude/Codex qualifications",
+   "native_state": "PASS",
+   "native_candidate_source": "20f9e976",
+   "codex_continuity": "unavailable"
+  },
+  "p2": {
+   "record": "docs/supporting/codex-usage-feedback/p2/r2-aggregate-validation.json",
+   "sha256": "08718a961cf3d4ca890a19a9bccfa8b09edb11f79e2306995d4055ad19320ebe",
+   "result": "PASS",
+   "gate_complete": true,
+   "aggregate_verdict": "ready",
+   "settled_by_commit": "6a38c2fc",
+   "note": "settled; RC2 does not reopen it"
+  }
+ },
+ "bindings": {
+  "docs/supporting/claude-reviewer-continuity/approval-question.json": {
+   "expected": "9f0936a2f5f9c3cec1a89a22f8bd8b14f5c38bceb846c0eea814851ad4e009d6",
+   "actual": "9f0936a2f5f9c3cec1a89a22f8bd8b14f5c38bceb846c0eea814851ad4e009d6",
+   "match": true
+  },
+  "docs/supporting/claude-reviewer-continuity/approval.json": {
+   "expected": "45bae0559c30fb9820e7734e9f79fae3dd1e1c13f9e4d8d11561f698cbbe68f0",
+   "actual": "45bae0559c30fb9820e7734e9f79fae3dd1e1c13f9e4d8d11561f698cbbe68f0",
+   "match": true
+  },
+  "docs/supporting/claude-reviewer-continuity/authoring/attempt-3/metadata.json": {
+   "expected": "35bb183a9822878fce4c746562075aef61436ef7c3890a0f3e26f468640313fb",
+   "actual": "35bb183a9822878fce4c746562075aef61436ef7c3890a0f3e26f468640313fb",
+   "match": true
+  },
+  "docs/supporting/claude-reviewer-continuity/authoring/current.json": {
+   "expected": "b985d1cc57393f052444282e2df70f04b4b3ea6e356141ea460146deabbfb61f",
+   "actual": "b985d1cc57393f052444282e2df70f04b4b3ea6e356141ea460146deabbfb61f",
+   "match": true
+  },
+  "docs/supporting/claude-reviewer-continuity/lap-3-preflight.json": {
+   "expected": "141bb2f7f2aab6e15959f26d5807c5f7fe06ef36d43905d006db86ecf005942e",
+   "actual": "141bb2f7f2aab6e15959f26d5807c5f7fe06ef36d43905d006db86ecf005942e",
+   "match": true
+  },
+  "docs/supporting/claude-reviewer-continuity/plan-review-validation.json": {
+   "expected": "1d35c1c4f90f7801363744c4de340ddb7ad997bad959473d0e8af92f1759d74a",
+   "actual": "1d35c1c4f90f7801363744c4de340ddb7ad997bad959473d0e8af92f1759d74a",
+   "match": true
+  },
+  "docs/supporting/claude-reviewer-continuity/plan.md": {
+   "expected": "cb678794ccc8cefe92b6cb60c42cf19f66e3f4af62426330f476fc440d97f758",
+   "actual": "cb678794ccc8cefe92b6cb60c42cf19f66e3f4af62426330f476fc440d97f758",
+   "match": true
+  },
+  "docs/supporting/claude-reviewer-continuity/review_plan.py": {
+   "expected": "b648d1c53c5feab936f60a5c57d089fede43ae025fe1b22a142362d171132199",
+   "actual": "b648d1c53c5feab936f60a5c57d089fede43ae025fe1b22a142362d171132199",
+   "match": true
+  },
+  "docs/supporting/claude-reviewer-continuity/reviews/rc2-plan-lap-3/metadata.json": {
+   "expected": "41d7c2110721464e924a144ba343c9a4aef2e161eb0cb38df3d5ac6f7fec7efd",
+   "actual": "41d7c2110721464e924a144ba343c9a4aef2e161eb0cb38df3d5ac6f7fec7efd",
+   "match": true
+  },
+  "docs/supporting/claude-reviewer-continuity/reviews/rc2-plan-lap-3/prompt.md": {
+   "expected": "fe0d13611da609f90df27c9c32f1ee23c292344cfbeddc95dd1d5c55fe41fc88",
+   "actual": "fe0d13611da609f90df27c9c32f1ee23c292344cfbeddc95dd1d5c55fe41fc88",
+   "match": true
+  },
+  "docs/supporting/claude-reviewer-continuity/reviews/rc2-plan-lap-3/reply.json": {
+   "expected": "4ef73c610ba9e52fcee656c013a52e79da042308a6cba932d426589a4f271609",
+   "actual": "4ef73c610ba9e52fcee656c013a52e79da042308a6cba932d426589a4f271609",
+   "match": true
+  },
+  "docs/supporting/claude-reviewer-continuity/reviews/rc2-plan-lap-3/review.md": {
+   "expected": "849aa29b295cac7763245a3b5fbe35e847418a39b5ca5a8ad220fdab1faebb4e",
+   "actual": "849aa29b295cac7763245a3b5fbe35e847418a39b5ca5a8ad220fdab1faebb4e",
+   "match": true
+  },
+  "docs/supporting/codex-usage-feedback/reviewer-continuity/approval.json": {
+   "expected": "151e3d675787368007fa8f05eb1982ce79909a4df12931d4300c5788262cfc8c",
+   "actual": "151e3d675787368007fa8f05eb1982ce79909a4df12931d4300c5788262cfc8c",
+   "match": true
+  },
+  "docs/supporting/codex-usage-feedback/reviewer-continuity/claude-handoff.md": {
+   "expected": "9f31c581c958d8586cbfd070025838b0b88eaa1a45d2a6b89d2e49c6eb9d3658",
+   "actual": "9f31c581c958d8586cbfd070025838b0b88eaa1a45d2a6b89d2e49c6eb9d3658",
+   "match": true
+  },
+  "docs/supporting/codex-usage-feedback/reviewer-continuity/claude-protected-wording.diff": {
+   "expected": "75441e90e5a0d4e4a6edcfc6e709bdd4b44fb740c9c3fd20bd15f98c990560bc",
+   "actual": "75441e90e5a0d4e4a6edcfc6e709bdd4b44fb740c9c3fd20bd15f98c990560bc",
+   "match": true
+  },
+  "docs/supporting/codex-usage-feedback/reviewer-continuity/code-lap-3-preflight.json": {
+   "expected": "1fad7ccf1905fd984eec29504517beae159ff37f06e939cd36b43d9d2980bd31",
+   "actual": "1fad7ccf1905fd984eec29504517beae159ff37f06e939cd36b43d9d2980bd31",
+   "match": true
+  },
+  "docs/supporting/codex-usage-feedback/reviewer-continuity/plan.md": {
+   "expected": "c11274f855a0c5a11d5e09f07aff25d8f73806918596b13854685e208e114cb3",
+   "actual": "c11274f855a0c5a11d5e09f07aff25d8f73806918596b13854685e208e114cb3",
+   "match": true
+  },
+  "docs/supporting/codex-usage-feedback/reviewer-continuity/rc1-native-validation.json": {
+   "expected": "b4537c4f6c418ff3ec5a7d9853e26a93230f1186e1a422afcb5415eaf17bf07c",
+   "actual": "b4537c4f6c418ff3ec5a7d9853e26a93230f1186e1a422afcb5415eaf17bf07c",
+   "match": true
+  },
+  "docs/supporting/codex-usage-feedback/reviewer-continuity/rc1-review-validation.json": {
+   "expected": "72c8b093745bef53fc9d6263446dbe49021aa20bfa809268affab4f3fce9eeb0",
+   "actual": "72c8b093745bef53fc9d6263446dbe49021aa20bfa809268affab4f3fce9eeb0",
+   "match": true
+  },
+  "docs/supporting/codex-usage-feedback/reviewer-continuity/rc1-validation.json": {
+   "expected": "bff65deb027ab72b37b785ec003a63ecec89fb71a7fa218d2911da5faf73aa3c",
+   "actual": "bff65deb027ab72b37b785ec003a63ecec89fb71a7fa218d2911da5faf73aa3c",
+   "match": true
+  }
+ },
+ "suites": {
+  "runs": [
+   {
+    "suite": "common",
+    "command": "python3 -m unittest discover -s common/tests",
+    "exit": 0,
+    "seconds": 9,
+    "ran": "Ran 107 tests",
+    "tests": 107,
+    "result": "OK",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "77cee4d4f2923406d16833e31dbb51adbe5aec76e6b8b1e93de98d888dd0fc84",
+    "stderr_bytes": 207
+   },
+   {
+    "suite": "claude",
+    "command": "python3 -m unittest discover -s claude/tests",
+    "exit": 0,
+    "seconds": 5,
+    "ran": "Ran 69 tests",
+    "tests": 69,
+    "result": "OK",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "a3939e78350c7f00298c1cee008a4552ca0f402fe0685ac3a84c275cb34869ad",
+    "stderr_bytes": 168
+   },
+   {
+    "suite": "codex",
+    "command": "python3 -m unittest discover -s codex/tests",
+    "exit": 0,
+    "seconds": 153,
+    "ran": "Ran 254 tests",
+    "tests": 254,
+    "result": "OK",
+    "stdout_sha256": "a814daf0dd6da7ba3c39a2e3358a051ab25079b748cf1dbb36cf5b438adf5f5b",
+    "stderr_sha256": "6bd669c9b1ba6ec6ce2960422d18e484910771307c826c6f5edef5692df7faa3",
+    "stderr_bytes": 3612
+   }
+  ],
+  "total_tests": 430,
+  "all_pass": true,
+  "environment": "separate processes from the repo root at the pinned head; TMPDIR docs/supporting/codex-usage-feedback/dump/rc2-implementation/step-01-attempt-1/work/suites/<suite>/tmp and PYTHONPYCACHEPREFIX docs/supporting/codex-usage-feedback/dump/rc2-implementation/step-01-attempt-1/work/suites/pycache; all other inherited environment kept",
+  "checkout_unchanged": "git status identical before and after; no file under common/, claude/ or codex/ newer than the run",
+  "baseline_reuse": "none; plan step 0 asks for all three suites at the pinned base, so all three ran",
+  "matches_rc1_count": "RC1 recorded 430 tests across the three suites at 20f9e976; 430 again here"
+ },
+ "compatibility_search": {
+  "question": "Does any test in common/tests or codex/tests run review through --host with the Claude plugin root and record a Codex lap without bound metadata (plan section 11 step 0)?",
+  "method": "read-only grep of every --host, set_host, amc_host, claude-root path and review invocation in common/tests/*.py and codex/tests/*.py, then reading each call site",
+  "common_tests": [
+   "review runs use --host common/tests/fixture_host, which has defaults.json only and no amc_host.py (test_amc_check.py:23-24, 55-59, 310-318, 748, 799, 979)",
+   "HostHooks writes its own temporary host (test_amc_check.py:1207-1250)",
+   "test_amc_check.py:1046 loads codex/scripts/amc_host.py (the Codex host), never the Claude host"
+  ],
+  "codex_tests": [
+   "review through --host only with the Codex package root: test_iteration.py:622-629 (--host PACKAGE), test_shared_runtime.py:19-21 and 80 (default host=PACKAGE), test_runtime.py:258-271 (in-process Codex-bound check)",
+   "the Claude plugin root reaches --host only through the cli helper (test_iteration.py:599-603), for review-admit (test_iteration.py:658, 660, 680, 703, 788), status (test_iteration.py:650 via phase_reviews, 787) and frontmatter (test_runtime.py:100)",
+   "amc_manage transition reads only claude/.claude-plugin/plugin.json and claude/defaults.json (test_runtime.py:94-133, 286; test_shared_runtime.py:143, 146)"
+  ],
+  "result": "compatible: no foreign test records a Codex lap through the Claude host, so the section 6.7 wrapper cannot break a suite RC2 may not edit; no plan correction needed",
+  "note_for_later_steps": "codex/tests/test_iteration.py runs status through the Claude host, which calls its usage_status hook; the section 6.11 selector change must keep those cases passing (step 7 runs codex/tests unedited)"
+ },
+ "preserved_untracked": {
+  "docs/supporting/claude-usage-feedback/changes.md": {
+   "sha256": "9131f2b004accd90de3e9e893d28be02bdafe23d3e6c5f9785761dcc2d0c83d7",
+   "actual": "9131f2b004accd90de3e9e893d28be02bdafe23d3e6c5f9785761dcc2d0c83d7",
+   "unchanged": true,
+   "read_for_this_task": false
+  },
+  "docs/supporting/claude-usage-feedback/interview.md": {
+   "sha256": "ddcbb66ba40be33e867c46f4ab25f2ddd30de2cfa5d79005ec47c288518aca34",
+   "actual": "ddcbb66ba40be33e867c46f4ab25f2ddd30de2cfa5d79005ec47c288518aca34",
+   "unchanged": true,
+   "read_for_this_task": false
+  }
+ },
+ "private_evidence": "docs/supporting/codex-usage-feedback/dump/rc2-implementation/step-01-attempt-1/work/suites (ignored by docs/supporting/codex-usage-feedback/.gitignore)",
+ "limits": "Entry gate evidence only: not an independent review, not owner acceptance, no product change. No lap, split, quota exception, installation, push, merge or publication."
+}

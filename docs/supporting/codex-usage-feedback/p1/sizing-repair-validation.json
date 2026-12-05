@@ -1,0 +1,25 @@
+{
+  "state": "local-checks-pass-repairs-not-re-reviewed",
+  "repair_source_revision": "fbfeffdd",
+  "reviewed_baseline": "5b55882c",
+  "fix_paths": [
+    "docs/supporting/codex-usage-feedback/review_plan.py",
+    "docs/supporting/codex-usage-feedback/p1/sizing-amendment.md",
+    "docs/supporting/codex-usage-feedback/p1/sizing-review-dispositions.md",
+    "docs/supporting/codex-usage-feedback/p1/measure_sizing_repair.py",
+    "docs/supporting/codex-usage-feedback/p1/dispatch-preflight.json",
+    "docs/supporting/codex-usage-feedback/p1/sizing-projections.json",
+    "docs/supporting/codex-usage-feedback/p1/owner-ceiling-decision-proxy.md",
+    "docs/supporting/codex-usage-feedback/p1/r1-amended-instructions.txt",
+    "docs/supporting/codex-usage-feedback/p1/r1-usage-after-sizing-review.json"
+  ],
+  "amendment_sha256": "0c4a49770abd97c4662940db0c071a464f823398b45d9f3c1611c1169f6b277b",
+  "fix_diff_sha256": "61870489b1a3efbada3689585899fbb0f3a180a99370f7ce342b68f6dd8eef55",
+  "original_packet_bytes": 358197,
+  "original_packet_hash_reproduced": true,
+  "wrapper_reconciles_exactly": true,
+  "p1_source_and_tests": "Nine source hashes unchanged from c7b7d02f and 167-test validation; no product re-test needed for record changes",
+  "actual_review_result": "R0 lap 6 not ready; 1 blocking and 4 minor; common amc_check review succeeded",
+  "remaining_r0_laps": 0,
+  "r1_completed_laps": 0
+}

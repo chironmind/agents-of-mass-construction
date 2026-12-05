@@ -1,0 +1,52 @@
+{
+  "state": "PASS",
+  "kind": "orchestrator handoff verification, not independent review or production qualification",
+  "plan_path": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/lap-7/candidate.md",
+  "plan_sha256": "b6ee785a30eded42e19deea71cc4096d6a8a89ddc37e005c05e70a71cebb737d",
+  "source_revision": "baa367bf7020ad96260211ce2ebeed584a86735e",
+  "observed_checkpoint_revision": "bafadd12cff5a12b1168d90655e470b5b1fa9a74",
+  "native_builder": "b108ee5e-63b0-4500-b4d4-f394eb19eb39",
+  "native_builder_output_sha256": "1693ed41243b6b499a747e732fb5692158573c99b4a1d5ba47f05f5f9e7206cf",
+  "native_observation_thread": "01a1dc54-8739-78d3-9428-7716057b1da4",
+  "native_observation_turns": 4,
+  "checked": [
+    "native structured result and exact identity",
+    "approved plan and authority unchanged",
+    "one live observation thread, four dispatched turns, correct explicit controls",
+    "Astra/xhigh, process500000 and all native windows475000",
+    "complete matching history, bounded completion delays, declaration seal and unchanged bytes after exit",
+    "O1 exact retained rollout, declaration-before-completion order",
+    "usage/context/packet admissions",
+    "only stdlib observer imports; product sources unchanged",
+    "foreign owner notes unchanged by hash"
+  ],
+  "files": [
+    {
+      "path": "docs/supporting/claude-reviewer-continuity/probes/observe_app_server.py",
+      "bytes": 73571,
+      "sha256": "b5e891180b590a3a4a6a2c24012e48162dfa88c8879132af6f20ea89490e35e2"
+    },
+    {
+      "path": "docs/supporting/claude-reviewer-continuity/rc2-protocol-observation-2.json",
+      "bytes": 42230,
+      "sha256": "b75cd8d3b22fef8ecf672c3356397c144ba8da2c201a150f9a225f41c3f02a41"
+    },
+    {
+      "path": "docs/supporting/claude-reviewer-continuity/implementation/step-1b-attempt-1/engineering-handoff.md",
+      "bytes": 8219,
+      "sha256": "b40a86c10ccc93d2d16aa21eeb798fafa43de88aeeb483cc86a831775ad0f19d"
+    },
+    {
+      "path": "docs/supporting/claude-reviewer-continuity/implementation/step-1b-attempt-1/metadata.json",
+      "bytes": 3339,
+      "sha256": "ebe1ab27e1ca808937ee2ecb0eede5a77725684e660e841682e0d0440e4cdef5"
+    },
+    {
+      "path": "docs/supporting/claude-reviewer-continuity/implementation/step-1b-attempt-1/result.json",
+      "bytes": 5795,
+      "sha256": "5a0649aa7a5b294ca1911c4dcecd015d5c0aee72a1530384c3c2cb09c43631eb"
+    }
+  ],
+  "public_evidence_path_clarification": "The observation private_evidence.directory names the work/ directory, but its <private>/work/... keys resolve with <private> = the attempt root docs/supporting/codex-usage-feedback/dump/rc2-implementation/step-1b-attempt-1. This resolves the saved evidence hashes without changing the original authored record.",
+  "next_action": "Step2 only: complete code-review estimate and full-cycle forecast. Product code still gated."
+}

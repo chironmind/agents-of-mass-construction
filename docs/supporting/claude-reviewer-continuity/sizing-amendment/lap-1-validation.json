@@ -1,0 +1,27 @@
+{
+  "state": "PASS",
+  "meaning": "Completed independent review validated; candidate is NOT READY",
+  "cycle_lap": 1,
+  "allowance": 10,
+  "remaining": 9,
+  "verdict": "not ready",
+  "blocking": 5,
+  "minor": 1,
+  "reviewer": {
+    "provider": "codex",
+    "session_id": "01a1dca7-6fce-7952-8879-33905ee252a3",
+    "model": "gpt-6.1-sol",
+    "effort": "xhigh"
+  },
+  "reviewed_source": "cc3f5df6b2f43791a242e0c632b93a7f17f972ab",
+  "actual_request_bytes": 489533,
+  "total_with_reserve": 501533,
+  "final_native_context_tokens": 146748,
+  "bindings": {
+    "docs/supporting/claude-reviewer-continuity/reviews/rc2-sizing-plan-lap-1/reply.json": "8c1d5924d10bbf30bd32f0cc36b40ed05b860b8ab876fb4bb192713893a76095",
+    "docs/supporting/claude-reviewer-continuity/reviews/rc2-sizing-plan-lap-1/metadata.json": "cf08012fcfa488c04f081a9396af15f5253a2c0bfca5eff8a5b28ad3ad5480cb",
+    "docs/supporting/claude-reviewer-continuity/reviews/rc2-sizing-plan-lap-1/prompt.md": "6f0e2606e341505b1f7689603ac3311ea8dffd3a370e0ea6e34f4e2ae6e65c32",
+    "docs/supporting/claude-reviewer-continuity/reviews/rc2-sizing-plan-lap-1/review.md": "3b0d1f84d0e68271e64e04efb6b5b5fe2f9e549f0b8c82339b15fa445a36e0e8"
+  },
+  "next_action": "Same Claude author corrects the six findings in a new immutable lap2 candidate. No product code, no new allowance or raised ceiling."
+}

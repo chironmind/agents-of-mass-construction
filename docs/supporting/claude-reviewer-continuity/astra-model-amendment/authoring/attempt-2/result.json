@@ -1,0 +1,20 @@
+{
+  "edits": [
+    {
+      "file": "candidate-validated-review.md",
+      "old": "     - **Unknown facts keep the route unqualified.** Until O2 and every qualification thread observe the sealed set, `environments: []` and the recheck at the exact binding, no receipt is `qualified`, no lap starts and RC2 writes no code (\u00a711 step 1b).",
+      "new": "     - **Unknown facts keep the route unqualified, in two gates, in this order:**\n       - **Before step 2 and any code.** O2 must observe the sealed set, `environments: []` and the recheck at the exact binding (\u00a710, \u00a711 step 1b). Otherwise RC2 writes no code.\n       - **Before a `qualified` receipt or any production review.** Every one of the 7 qualification threads must observe them again at that binding (\u00a76.9). Otherwise no receipt is `qualified` and no lap starts. Every dispatch's seal and recheck still apply as well (\u00a76.5 steps 9 and 11)."
+    },
+    {
+      "file": "proposal.md",
+      "old": "Nothing is approved, and no code, probe or review has run.",
+      "new": "Nothing is approved. No RC2 product code, no new Claude-edition O2 or qualification probe, and no review of this amendment has run; the completed Astra work observation is recorded in section 1."
+    },
+    {
+      "file": "proposal.md",
+      "old": "- No probe has run and no product code exists.",
+      "new": "- No new Claude-edition O2 or qualification probe has run, and no RC2 product code exists. The completed Astra work observation (\u00a71) qualifies nothing."
+    }
+  ],
+  "summary": "Both corrections are made as exact substring replacements; everything else is unchanged, both variants included.\n\n- **A1, in `candidate-validated-review.md`:** the paragraph is now two gates in order.\n  1. O2 must observe the sealed set, `environments: []` and the recheck before step 2 or any code.\n  2. All 7 qualification threads must observe them again before a receipt is qualified or a production review runs. The per-dispatch seal and recheck still apply.\n- **A2, in `proposal.md`:** the summary and the limits now say that no new Claude-edition O2 or qualification probe, no RC2 product code, and no review of this amendment has run. They also point to the completed Astra work observation in section 1, which qualifies nothing.\n\n`candidate-strict.md` is not touched."
+}

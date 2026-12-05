@@ -1,0 +1,41 @@
+{
+  "verdict": "not ready",
+  "resolved": [],
+  "findings": [
+    {
+      "severity": "BLOCKING",
+      "file": "codex/scripts/amc_sites.py",
+      "line": 269,
+      "problem": "Workflow: saving a selected design with `amc_assets.py save-design` (sites.md:56-75). This is the local design path the native-only release ships. Trigger: the export contains a standalone SVG with the standard `xmlns=\"http://www.w3.org/2000/svg\"`, which an SVG needs to render as a document or `<img>`. Any external `<a href>` link, or bundled JS whose strings or comments contain a URL, also triggers it. Evidence: lines 266-270 run `re.search(r'https?://|...')` over the whole text of every .html/.svg/.css/.js file, so namespace URIs and inert strings count as network dependencies. Line 263 and sites.md allow an .svg entry document, but a renderable one can essentially never be saved. The only test (test_sites.py:86-87) uses `<svg></svg>` with no namespace. Impact: the owner cannot save a design that really is portable and gets a misleading 'network resource' error, leaving only Skip. The check fails closed and loses no data. Origin: new P6 code; this is inferred from the code path and was not executed. Severity: BLOCKING because the refusal is deterministic for ordinary SVG assets in a shipped release path. The orchestrator may downgrade it if SVG and bundled-script designs are declared out of scope.",
+      "fix": "Apply the network check only to the reference values the asset loop already extracts (src/href/url(), plus srcset/@import) and to fetch/WebSocket calls, so namespace URIs and inert text pass; add tests with a namespaced SVG asset and an .svg entry."
+    },
+    {
+      "severity": "BLOCKING",
+      "file": "codex/reference/visuals.md",
+      "line": 130,
+      "problem": "Workflow: a builder runs an approved visual brief in a nested deliverable. Nested is the default for a new project's first intake and for every later deliverable. Trigger: the brief declares the prefixes visuals.md:130-132 prescribes: `<deliverable-root>/design/assets/`, `docs/supporting/visuals/` and `docs/supporting/executions/`. Evidence: amc_assets.finish now writes its public record to `{context(root).base}/supporting/visuals/` (amc_assets.py:126). For a nested deliverable that is `docs/deliverables/<id>-<slug>/supporting/visuals/`. visuals.md:74-75 and :130 still name the project-wide `docs/supporting/visuals/`. The diff check accepts only declared prefixes (visuals.md:132-133), and its only test is legacy-layout (test_iteration.py:525-538). Impact: the committed record falls outside the brief's files, so the RULE-9 diff gate and the stray check fail. The approved brief must then be revised before the visual work can merge. Legacy projects are unaffected. Origin: mixed P4/P6 path adoption in P6-inventory files: the asset prefix was updated but the record prefix was not. It may belong to R4. This is inferred from the code path; cmd_diff was not run here. Severity: BLOCKING as a deterministic regression of a documented, supported workflow for the new default layout.",
+      "fix": "Change visuals.md lines 75 and 130 (and the brief-writer guidance that cites them) to `<deliverable-root>/supporting/visuals/`, and add a nested-deliverable variant of the cmd_diff visual-brief test."
+    },
+    {
+      "severity": "MINOR",
+      "file": "codex/scripts/amc_sites.py",
+      "line": 178,
+      "problem": "Trigger: after a package update changes templates/progress.html, render() or safe_text, run `amc_sites.py export` or a relay refresh on unchanged committed records. Evidence: the export directory is keyed only by the projection digest (line 178), but index.html is built from the template and the render output (lines 182-183). amc_assets.publish raises 'Existing output differs' when an existing target has different bytes (amc_assets.py:76-78). Impact: the requested local export fails until the records change or someone deletes the ignored scratch directory. The CLI shows a traceback and the controller marks presentation unavailable; native progress still works. Origin: new P6 code; inferred from the code path. Severity: MINOR: the export is optional, recoverable and loses no data.",
+      "fix": "Key the export directory by the projection digest plus the template bytes and a renderer version (or the rendered page hash), and keep snapshot.json's source_hash as the projection digest."
+    },
+    {
+      "severity": "MINOR",
+      "file": "codex/scripts/amc_sites.py",
+      "line": 61,
+      "problem": "C4 forbids private paths in the allowlisted projection, and sites.md describes safe_text as a conservative backstop. Trigger: a stage or wave question, or one of its options, contains an absolute path outside /home, /Users or /tmp, for example /srv/acme/docs/spec.md or a path under /root, /var, /opt or /mnt. Evidence: the regex on line 61 redacts only those three prefixes. A later `docs|archive|dump/` match removes just the tail, so '/srv/acme/' stays in question_projection (lines 81-83) and therefore in snapshot.json and index.html. Impact: none in this release, because the export stays in ignored local scratch and hosting is rejected. It would expose the project and host layout once projections are uploaded. Origin: new P6 code; inferred from the code path. Severity: MINOR, defensive and relevant only before hosting is enabled.",
+      "fix": "Make safe_text replace any absolute POSIX or Windows path token with [PATH], and add a test with a /srv-style project root before hosting is qualified."
+    },
+    {
+      "severity": "MINOR",
+      "file": "codex/tests/test_sites.py",
+      "line": 70,
+      "problem": "P6 requires tests for absent tools, stale or failed updates, resumed creation, scope-safe projection and portable export. It lists test_pbbm, test_iteration and test_host_layer, but none of them changed. Evidence: test_optional_presentation (lines 70-79) only covers a relay whose presentation() raises, with settings patched to `sites`. No test covers a terminal or other input without a `presentation` method. No test covers the PBBM Relay.presentation emission or its presentation_result branch (amc_pbbm.py:82-84 and 113-120), which re-emits the pending question after each result. No test covers save_design in a nested deliverable, with a site binding, or with a namespaced SVG. Impact: findings 1 and 2, and any future relay regressions, pass the suite. All executed evidence comes from the legacy d0001 fixtures. Origin: P6 test inventory. Severity: MINOR: a coverage gap with no direct workflow failure of its own.",
+      "fix": "Add focused tests for the no-tools/terminal path, Relay presentation and presentation_result framing, nested-deliverable save_design with and without a site binding, and a namespaced SVG design."
+    }
+  ]
+}

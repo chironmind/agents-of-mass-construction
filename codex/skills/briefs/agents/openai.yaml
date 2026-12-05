@@ -1,0 +1,6 @@
+interface:
+  display_name: "AMC briefs"
+  short_description: "Write the next phase's implementation briefs."
+  default_prompt: "Use $amc:briefs to write the next phase's implementation briefs."
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,59 @@
+{
+  "verdict": "ready with edits",
+  "resolved": [
+    {
+      "finding": 1,
+      "status": "RESOLVED",
+      "evidence": "codex/reference/stages/build.md lines 8, 74-77 and 98-99 (and merge.md 83-90) now use `<git>` for switch, merge, merge --abort and worktree remove; the raw commands that remain (worktree add, merge-base, log, push, fetch) do not refresh the main checkout's archive."
+    },
+    {
+      "finding": 2,
+      "status": "RESOLVED",
+      "evidence": "codex/scripts/amc_run.py:302-321 checks HEAD, branch, spec, config, MERGE_HEAD/sequencer/index.lock state, other dirty files and other staged paths before save_commit, then pauses with the record uncommitted; codex/tests/test_iteration.py:283-303 covers an external commit and a switch to main."
+    },
+    {
+      "finding": 3,
+      "status": "RESOLVED",
+      "evidence": "codex/scripts/amc_git.py:95-97 writes the history copy before the restored marker; verify_closed (110-113) replaces re-restore in protected (128) and remove_worktree (220); codex/tests/test_iteration.py:110-121 and 151-163 check that the history bytes stay unchanged."
+    },
+    {
+      "finding": 4,
+      "status": "RESOLVED",
+      "evidence": "codex/scripts/amc_git.py:136-139 and 151 persist a name-to-commit map in the prepared journal; lines 134 and 140 compare identities with diff --cached --no-ext-diff --no-textconv and ls-tree."
+    },
+    {
+      "finding": 5,
+      "status": "RESOLVED",
+      "evidence": "codex/scripts/amc_run.py:99-102 persists the received answer, 263-274 republishes the decision or preserves a lost response, and 303-310/324 recognize the exact committing marker; codex/tests/test_iteration.py:305-338 cover all three windows."
+    },
+    {
+      "finding": 6,
+      "status": "NOT RESOLVED",
+      "evidence": "codex/scripts/amc_run.py:519 now opens the gate only after a completed wave, but in direct runs line 276 still asks the final-wave question even though line 534 pauses for either answer (see the new finding)."
+    },
+    {
+      "finding": 7,
+      "status": "RESOLVED",
+      "evidence": "codex/scripts/amc_git.py:175-184 reports the admin directory and journal state without pruning, and 193-204 lists baseline/current flags with restore commands; codex/reference/host-codex.md:255-264 documents re-baselining; codex/tests/test_iteration.py:142-149 covers a missing worktree."
+    },
+    {
+      "finding": 8,
+      "status": "RESOLVED",
+      "evidence": "codex/scripts/amc_git.py:232-237 catches ValueError/OSError and prints a plain stderr diagnostic with exit status 1."
+    },
+    {
+      "finding": 9,
+      "status": "RESOLVED",
+      "evidence": "codex/tests/test_iteration.py:123-140 asserts the auto-GC marker and lock acquisition right after the wrapper commit with no fallback; 73-80 denies archive/ during a --only commit; 359-374 add the wave_basis and final-wave Controller tests; 296-303 add the branch-switch test."
+    }
+  ],
+  "findings": [
+    {
+      "severity": "MINOR",
+      "file": "codex/scripts/amc_run.py",
+      "line": 276,
+      "problem": "In a direct non-chain run (continue_chain false), the final-wave gate asks 'Continue to finish this build stage and save the merge handoff, or stop here?' after the thread already returned done, line 513 confirmed the stage moved to merge, and line 507 required a clean committed handoff. Line 534 then returns paused for 'continue', the same result line 524 gives for 'stop', so the owner is asked a question with no effect, and the committed decision describes finished work as still to do.",
+      "fix": "At line 519, do not open the wave gate when current_wave(after) is None and continue_chain is false, because the stage end is already the stop; change test_direct_final_wave_question_matches_single_stage_scope to expect only the wave-1 question."
+    }
+  ]
+}

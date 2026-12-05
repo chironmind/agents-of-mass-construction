@@ -1,0 +1,718 @@
+{
+ "type": "rc2-native-qualification-completion-cases",
+ "N4_controlled": {
+  "subject": "rc2-n4-controlled",
+  "ownership": {
+   "manifest_helper_is_ours": true,
+   "launcher_leads_group": true,
+   "launcher_parent_is_helper": true,
+   "launcher_cwd_is_attempt_reviewer_dir": true,
+   "launcher_runs_app_server": true,
+   "group_nonempty_and_all_descend_from_launcher": true,
+   "members": 1
+  },
+  "group_stopped": [
+   "T"
+  ],
+  "helper_exit": -15,
+  "state_at_kill": {
+   "state": "turn-2-sent",
+   "turns": [
+    [
+     "preflight",
+     "completed"
+    ],
+    [
+     "ack-1",
+     "completed"
+    ],
+    [
+     "ack-2",
+     null
+    ]
+   ]
+  },
+  "rerun_running": {
+   "command": "python3 <amc>/common/scripts/amc_check.py --host <amc>/claude codex-review --root <probe-dir>/fixture --subject rc2-n4-controlled --lap 1 --prompt <probe-dir>/fixture/prompts/lap-1.md --dir <probe-dir>/fixture --input src/calc.py --input src/parity.py --input data/readings.csv",
+   "exit": 1,
+   "stdout": "running docs/supporting/temp/amc-claude/codex-review-20261115T134241412803Z-13976550",
+   "seconds": 60.2,
+   "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "group_alive_after": true,
+   "group_states_after": [
+    "T"
+   ],
+   "no_new_rollout": true,
+   "no_new_attempt": true,
+   "old_rollout_unchanged": true,
+   "protocol_unchanged": true,
+   "state_unchanged": true
+  },
+  "after_cont": {
+   "sigcont_sent": true,
+   "exited_by_itself": true,
+   "forced": null
+  },
+  "timeline": {
+   "ack2_in_flight": 8.73,
+   "group_sigstop": 8.74,
+   "helper_sigterm": 8.75,
+   "helper_reaped": 8.75,
+   "rerun_running_start": 8.77,
+   "rerun_running_end": 69.02,
+   "group_sigcont": 69.05,
+   "group_gone": 69.1,
+   "boundary_stopped": 79.48,
+   "fresh_done": 99.1
+  },
+  "boundary": {
+   "command": "python3 <amc>/docs/supporting/claude-reviewer-continuity/resumption-2026-11-15/qualification-completion/n4_controlled.py inject-replaceable codex-review --root <probe-dir>/fixture --subject rc2-n4-controlled --lap 1 --prompt <probe-dir>/fixture/prompts/lap-1.md --dir <probe-dir>/fixture --input src/calc.py --input src/parity.py --input data/readings.csv",
+   "exit": -9,
+   "stdout": "",
+   "attempt_state": "replaceable",
+   "why": null,
+   "manifest_snapshot": {
+    "path": "<private>/n4c-manifest-at-replaceable-boundary.json",
+    "sha256": "b271bcb26d188c07d2e921faca501ce7ed9ed2ecee83f4e78cce41caae17a6ea"
+   },
+   "no_new_rollout": true,
+   "no_new_attempt": true,
+   "no_new_reviewer_dir": true,
+   "old_rollout_unchanged": true
+  },
+  "interrupted": {
+   "attempt": "20261115T134241412803Z-13976550",
+   "thread_id": "01a1df72-24c0-7912-a18b-60d1e3fd4a79",
+   "state": "replaceable",
+   "rollout_sha256": "384a991668c45262319e1a590728e45260184398f889b4e486c7ca12d3f39a5c",
+   "old_rollout_unchanged": true,
+   "protocol_sha256": "2b3597652d4647c8640555b748606ecddf9d8fbd62367c312c840ae458085bc9",
+   "reviewer_dir_empty": true,
+   "turns": [
+    [
+     "preflight",
+     "01a1df72-24f9-7cb0-b261-0a713ece22dd",
+     "completed"
+    ],
+    [
+     "ack-1",
+     "01a1df72-36e9-7fc0-81fd-d790e66cb92a",
+     "completed"
+    ],
+    [
+     "ack-2",
+     "01a1df72-431e-74d3-90b6-5083fa212477",
+     null
+    ]
+   ]
+  },
+  "fresh_dispatch": {
+   "command": "python3 <amc>/common/scripts/amc_check.py --host <amc>/claude codex-review --root <probe-dir>/fixture --subject rc2-n4-controlled --lap 1 --prompt <probe-dir>/fixture/prompts/lap-1.md --dir <probe-dir>/fixture --input src/calc.py --input src/parity.py --input data/readings.csv",
+   "exit": 0,
+   "stdout": "ok docs/supporting/temp/amc-claude/codex-review-20261115T134400935817Z-412c6eb1",
+   "seconds": 19.6,
+   "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "fresh_attempts": 1,
+  "new_rollouts_fresh": [
+   {
+    "id": "01a1df73-5987-7af0-84e5-b091c7c0ecff",
+    "cwd": "<reviewer-base>/20261115T134400935817Z-412c6eb1"
+   }
+  ],
+  "only_new_rollout_is_fresh": true,
+  "fresh": {
+   "attempt": "20261115T134400935817Z-412c6eb1",
+   "state": "validated",
+   "thread_id": "01a1df73-5987-7af0-84e5-b091c7c0ecff",
+   "config_read": {
+    "model": "gpt-6-astra",
+    "model_reasoning_effort": "xhigh",
+    "model_context_window": 500000
+   },
+   "thread_start": {
+    "model": "gpt-6-astra",
+    "reasoningEffort": "xhigh",
+    "modelProvider": "openai",
+    "environments": [],
+    "sandbox": {
+     "type": "readOnly",
+     "networkAccess": false
+    },
+    "approvalPolicy": "never"
+   },
+   "item_types": [
+    "agentMessage",
+    "reasoning",
+    "userMessage"
+   ],
+   "server_requests": [],
+   "bad_notifications": [],
+   "turns": [
+    {
+     "label": "preflight",
+     "turn_id": "01a1df73-59a7-7702-be54-c75275b018e7",
+     "admission": [
+      775,
+      440,
+      1582,
+      0,
+      14797,
+      256440
+     ],
+     "last": [
+      9162,
+      8960,
+      16,
+      9178
+     ],
+     "window": 475000
+    },
+    {
+     "label": "ack-1",
+     "turn_id": "01a1df73-6a29-7220-8a12-d2f0cbecc245",
+     "admission": [
+      1215,
+      160000,
+      1582,
+      9178,
+      174797,
+      425178
+     ],
+     "last": [
+      85509,
+      7552,
+      15,
+      85524
+     ],
+     "window": 475000
+    },
+    {
+     "label": "ack-2",
+     "turn_id": "01a1df73-77d0-7200-9462-fe86b18a8f63",
+     "admission": [
+      161215,
+      62099,
+      1582,
+      85524,
+      236896,
+      403623
+     ],
+     "last": [
+      116633,
+      0,
+      15,
+      116648
+     ],
+     "window": 475000
+    },
+    {
+     "label": "final",
+     "turn_id": "01a1df73-8857-7553-a7ae-72f02b83348c",
+     "admission": [
+      223314,
+      1582,
+      1582,
+      116648,
+      236896,
+      374230
+     ],
+     "last": [
+      116887,
+      7808,
+      86,
+      116973
+     ],
+     "window": 475000
+    }
+   ],
+   "ack_turns": 2,
+   "rollout": {
+    "name_sha256": "ef2750f11d3b177becdea50eab067de5e54b7f547366cc7ab28e7aa8c0e3a24e",
+    "sha256": "3564ffaad9b28f7c1f939a724706be5df18d14ac83b09db04e57ca702ccf40d5",
+    "bytes": 564688,
+    "meta": {
+     "id_matches": true,
+     "cwd_is_reviewer_dir": true
+    },
+    "kinds": {
+     "event_msg/item_completed": 9,
+     "event_msg/task_complete": 4,
+     "event_msg/task_started": 4,
+     "event_msg/thread_settings_applied": 4,
+     "event_msg/token_count": 4,
+     "response_item/additional_tools": 1,
+     "response_item/message": 13,
+     "response_item/reasoning": 1,
+     "session_meta/None": 1,
+     "token_usage_record/None": 4,
+     "turn_context/None": 4,
+     "world_state/None": 1
+    },
+    "declaration_records": 1,
+    "tools_sha256": "f6aebfc1994c2973ead214100cb9e82a44aa547c63ee77e64d638274c1d941b0"
+   },
+   "durable_history_unchanged": true,
+   "seal": {
+    "tools_sha256": "f6aebfc1994c2973ead214100cb9e82a44aa547c63ee77e64d638274c1d941b0",
+    "tools": 10,
+    "thread_environments": [],
+    "bytes": 96391
+   },
+   "reviewer_dir": {
+    "exists": true,
+    "empty": true
+   },
+   "final_reply": {
+    "verdict": "ready",
+    "resolved": [],
+    "findings": []
+   },
+   "acks": [
+    {
+     "received": 1
+    },
+    {
+     "received": 2
+    }
+   ],
+   "private_files": {
+    "instructions.md": "e8fd240ede9179d0646c4674fba99f7f46728b0e28d227922a0d2388ae0d7606",
+    "manifest.json": "37f55d3a7b9e082dbdacf251ecb14b8bc9d21f73a070b9e12fcb20fb8c824b24",
+    "meta.json": "c063dc45e1577c729e56e594f874a9ca51a97f86a8111cca91b2a95b32e6a1f0",
+    "packet.txt": "600732fce1ff2224f6603231ecf96e2f2358ee6ab45741c7b2f21fab559d495b",
+    "protocol.jsonl": "50b7bdaee54cc57bf98e40ae423d645f63d563b09eb527fbe4cd15ae3dd4cc00",
+    "reply.json": "4abfa5865ea33aeadce7a40acac2cf779081cf847802caad19527a2fa8b5fe63",
+    "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   }
+  },
+  "problems": [],
+  "record": {
+   "command": "python3 <amc>/common/scripts/amc_check.py --host <amc>/claude review <probe-dir>/fixture/docs/supporting/temp/amc-claude/codex-review-20261115T134400935817Z-412c6eb1/reply.json --prompt <probe-dir>/fixture/docs/supporting/temp/amc-claude/codex-review-20261115T134400935817Z-412c6eb1/instructions.md --meta <probe-dir>/fixture/docs/supporting/temp/amc-claude/codex-review-20261115T134400935817Z-412c6eb1/meta.json --out <probe-dir>/fixture/docs/supporting/reviews/rc2-n4-controlled/lap-1.md --lap 1 --reviewer codex --reviewer-session 01a1df73-5987-7af0-84e5-b091c7c0ecff --summary N4 controlled fresh attempt after replacement",
+   "exit": 0,
+   "stdout": "open_blocking=0 open_minor=0 verdict=ready written=<probe-dir>/fixture/docs/supporting/reviews/rc2-n4-controlled/lap-1.md",
+   "seconds": 0.2,
+   "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "duplicate_recording": {
+   "command": "python3 <amc>/common/scripts/amc_check.py --host <amc>/claude review <probe-dir>/fixture/docs/supporting/temp/amc-claude/codex-review-20261115T134400935817Z-412c6eb1/reply.json --prompt <probe-dir>/fixture/docs/supporting/temp/amc-claude/codex-review-20261115T134400935817Z-412c6eb1/instructions.md --meta <probe-dir>/fixture/docs/supporting/temp/amc-claude/codex-review-20261115T134400935817Z-412c6eb1/meta.json --out <probe-dir>/fixture/docs/supporting/reviews/rc2-n4-controlled/lap-1.md --lap 1 --reviewer codex --reviewer-session 01a1df73-5987-7af0-84e5-b091c7c0ecff --summary N4 controlled fresh attempt after replacement",
+   "exit": 1,
+   "stdout": "FAIL this attempt is already recorded",
+   "seconds": 0.1,
+   "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "dispatch_after_record": {
+   "command": "python3 <amc>/common/scripts/amc_check.py --host <amc>/claude codex-review --root <probe-dir>/fixture --subject rc2-n4-controlled --lap 1 --prompt <probe-dir>/fixture/prompts/lap-1.md --dir <probe-dir>/fixture --input src/calc.py --input src/parity.py --input data/readings.csv",
+   "exit": 1,
+   "stdout": "FAIL lap already recorded",
+   "seconds": 0.1,
+   "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "no_rollout_after_record": true,
+  "state_after": "recorded",
+  "laps_recorded": [
+   "lap-1.md",
+   "lap-1.meta.json"
+  ],
+  "lap": {
+   "sha256": "ed45599c06a2d51088fe1a496f16c27d87d7d1a68a003feecd37ffa535864c4e",
+   "sidecar_sha256": "c063dc45e1577c729e56e594f874a9ca51a97f86a8111cca91b2a95b32e6a1f0"
+  },
+  "fixture_commit": "3ec25f0764d47ee4a7d2b97dd9bc5974d3d472f8",
+  "new_rollouts_total": 2
+ },
+ "N5": {
+  "dispatch_stopped_after_validated": {
+   "command": "python3 <amc>/docs/supporting/claude-reviewer-continuity/resumption-2026-11-15/qualification-attempt-2/native_cases.py inject validated codex-review --root <probe-dir>/fixture --subject rc2-n5-recovery --lap 1 --prompt <probe-dir>/fixture/prompts/small.md --dir <probe-dir>/fixture --input src/parity.py",
+   "exit": -9,
+   "stdout": ""
+  },
+  "facts": {
+   "attempt": "20261115T134444515750Z-2cdc23f4",
+   "state": "validated",
+   "thread_id": "01a1df74-03b3-7fc2-af15-b0c7d32aa366",
+   "config_read": {
+    "model": "gpt-6-astra",
+    "model_reasoning_effort": "xhigh",
+    "model_context_window": 500000
+   },
+   "thread_start": {
+    "model": "gpt-6-astra",
+    "reasoningEffort": "xhigh",
+    "modelProvider": "openai",
+    "environments": [],
+    "sandbox": {
+     "type": "readOnly",
+     "networkAccess": false
+    },
+    "approvalPolicy": "never"
+   },
+   "item_types": [
+    "agentMessage",
+    "reasoning",
+    "userMessage"
+   ],
+   "server_requests": [],
+   "bad_notifications": [],
+   "turns": [
+    {
+     "label": "preflight",
+     "turn_id": "01a1df74-03d9-7690-9a00-364e3db9c39d",
+     "admission": [
+      775,
+      440,
+      1582,
+      0,
+      14797,
+      256440
+     ],
+     "last": [
+      9162,
+      0,
+      16,
+      9178
+     ],
+     "window": 475000
+    },
+    {
+     "label": "ack-1",
+     "turn_id": "01a1df74-2c29-70b1-96ac-efc1ac0ac6ce",
+     "admission": [
+      1215,
+      1813,
+      1582,
+      9178,
+      16610,
+      266991
+     ],
+     "last": [
+      9578,
+      0,
+      15,
+      9593
+     ],
+     "window": 475000
+    },
+    {
+     "label": "final",
+     "turn_id": "01a1df74-51c8-7d52-b265-c8af93dfcd65",
+     "admission": [
+      3028,
+      1582,
+      1582,
+      9593,
+      16610,
+      267175
+     ],
+     "last": [
+      9832,
+      0,
+      58,
+      9890
+     ],
+     "window": 475000
+    }
+   ],
+   "ack_turns": 1,
+   "rollout": {
+    "name_sha256": "c7ddc4ec3715e46be1ff3be71b4ca5454b55b818964d19216ab1170f88e07271",
+    "sha256": "94b14aa3d026a3b3047a5b67aed8b8c268c729dbf9048dbd496145991f99f425",
+    "bytes": 117567,
+    "meta": {
+     "id_matches": true,
+     "cwd_is_reviewer_dir": true
+    },
+    "kinds": {
+     "event_msg/item_completed": 7,
+     "event_msg/task_complete": 3,
+     "event_msg/task_started": 3,
+     "event_msg/thread_settings_applied": 3,
+     "event_msg/token_count": 3,
+     "response_item/additional_tools": 1,
+     "response_item/message": 11,
+     "response_item/reasoning": 1,
+     "session_meta/None": 1,
+     "token_usage_record/None": 3,
+     "turn_context/None": 3,
+     "world_state/None": 1
+    },
+    "declaration_records": 1,
+    "tools_sha256": "f6aebfc1994c2973ead214100cb9e82a44aa547c63ee77e64d638274c1d941b0"
+   },
+   "durable_history_unchanged": true,
+   "seal": {
+    "tools_sha256": "f6aebfc1994c2973ead214100cb9e82a44aa547c63ee77e64d638274c1d941b0",
+    "tools": 10,
+    "thread_environments": [],
+    "bytes": 96379
+   },
+   "reviewer_dir": {
+    "exists": true,
+    "empty": true
+   },
+   "final_reply": {
+    "verdict": "ready",
+    "resolved": [],
+    "findings": []
+   },
+   "acks": [
+    {
+     "received": 1
+    }
+   ],
+   "private_files": {
+    "instructions.md": "64f455bb5c7b6fa9cca7b9a9ef039c6b45d4633e7b6ec3fa05d2ed05870c33f2",
+    "manifest.json": "7bad06040460164d6720e807c0e02d3f30e591a780000115cf47fc63bb7028e7",
+    "meta.json": "55d5bd917468639683b1192d84952e79e770e27e4f6c41cb9df227adcc42f9b1",
+    "packet.txt": "b213b1fd939165008e44a86030a4c08b22af64e7914b1bc996639432147656ba",
+    "protocol.jsonl": "efbaf29768aa84403a2838e78b99bd83933f241b43e6d2d840f3d056f4366ce3",
+    "reply.json": "4abfa5865ea33aeadce7a40acac2cf779081cf847802caad19527a2fa8b5fe63",
+    "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   }
+  },
+  "problems": [],
+  "import_1": {
+   "command": "python3 <amc>/common/scripts/amc_check.py --host <amc>/claude codex-review --root <probe-dir>/fixture --subject rc2-n5-recovery --lap 1 --prompt <probe-dir>/fixture/prompts/small.md --dir <probe-dir>/fixture --input src/parity.py",
+   "exit": 0,
+   "stdout": "import docs/supporting/temp/amc-claude/codex-review-20261115T134444515750Z-2cdc23f4",
+   "seconds": 0.1,
+   "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "no_native_call_1": true,
+  "record_stopped_after_lap_write": {
+   "command": "python3 <amc>/docs/supporting/claude-reviewer-continuity/resumption-2026-11-15/qualification-attempt-2/native_cases.py inject lap-written review <probe-dir>/fixture/docs/supporting/temp/amc-claude/codex-review-20261115T134444515750Z-2cdc23f4/reply.json --prompt <probe-dir>/fixture/docs/supporting/temp/amc-claude/codex-review-20261115T134444515750Z-2cdc23f4/instructions.md --meta <probe-dir>/fixture/docs/supporting/temp/amc-claude/codex-review-20261115T134444515750Z-2cdc23f4/meta.json --out <probe-dir>/fixture/docs/supporting/reviews/rc2-n5-recovery/lap-1.md --lap 1 --reviewer codex --reviewer-session 01a1df74-03b3-7fc2-af15-b0c7d32aa366 --summary N5 synthetic lap after interruption",
+   "exit": -9,
+   "stdout": ""
+  },
+  "torn": {
+   "recording_state": "lap-written",
+   "lap_exists": true,
+   "lap_equals_expected": true,
+   "sidecar_exists": false,
+   "attempt_state": "validated"
+  },
+  "import_2": {
+   "command": "python3 <amc>/common/scripts/amc_check.py --host <amc>/claude codex-review --root <probe-dir>/fixture --subject rc2-n5-recovery --lap 1 --prompt <probe-dir>/fixture/prompts/small.md --dir <probe-dir>/fixture --input src/parity.py",
+   "exit": 0,
+   "stdout": "import docs/supporting/temp/amc-claude/codex-review-20261115T134444515750Z-2cdc23f4 docs/supporting/temp/amc-claude/codex-review-20261115T134444515750Z-2cdc23f4/recording.json",
+   "seconds": 0.2,
+   "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "no_native_call_2": true,
+  "record_complete": {
+   "command": "python3 <amc>/common/scripts/amc_check.py --host <amc>/claude review <probe-dir>/fixture/docs/supporting/temp/amc-claude/codex-review-20261115T134444515750Z-2cdc23f4/reply.json --prompt <probe-dir>/fixture/docs/supporting/temp/amc-claude/codex-review-20261115T134444515750Z-2cdc23f4/instructions.md --meta <probe-dir>/fixture/docs/supporting/temp/amc-claude/codex-review-20261115T134444515750Z-2cdc23f4/meta.json --out <probe-dir>/fixture/docs/supporting/reviews/rc2-n5-recovery/lap-1.md --lap 1 --reviewer codex --reviewer-session 01a1df74-03b3-7fc2-af15-b0c7d32aa366 --summary N5 synthetic lap after interruption",
+   "exit": 0,
+   "stdout": "",
+   "seconds": 0.2,
+   "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "done": {
+   "recording_state": "complete",
+   "attempt_state": "recorded",
+   "recorded": {
+    "lap_sha256": "3275400064621905c9e6cae8726ff3b8efeb8d902f172265d6a174d504a9353a",
+    "sidecar_sha256": "55d5bd917468639683b1192d84952e79e770e27e4f6c41cb9df227adcc42f9b1"
+   },
+   "laps": [
+    "lap-1.md",
+    "lap-1.meta.json"
+   ],
+   "lap_sha256": "3275400064621905c9e6cae8726ff3b8efeb8d902f172265d6a174d504a9353a",
+   "sidecar_sha256": "55d5bd917468639683b1192d84952e79e770e27e4f6c41cb9df227adcc42f9b1",
+   "sidecar_equals_meta": true
+  },
+  "duplicate_recording": {
+   "command": "python3 <amc>/common/scripts/amc_check.py --host <amc>/claude review <probe-dir>/fixture/docs/supporting/temp/amc-claude/codex-review-20261115T134444515750Z-2cdc23f4/reply.json --prompt <probe-dir>/fixture/docs/supporting/temp/amc-claude/codex-review-20261115T134444515750Z-2cdc23f4/instructions.md --meta <probe-dir>/fixture/docs/supporting/temp/amc-claude/codex-review-20261115T134444515750Z-2cdc23f4/meta.json --out <probe-dir>/fixture/docs/supporting/reviews/rc2-n5-recovery/lap-1.md --lap 1 --reviewer codex --reviewer-session 01a1df74-03b3-7fc2-af15-b0c7d32aa366 --summary N5 synthetic lap after interruption",
+   "exit": 1,
+   "stdout": "FAIL this attempt is already recorded",
+   "seconds": 0.1,
+   "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "dispatch_after_record": {
+   "command": "python3 <amc>/common/scripts/amc_check.py --host <amc>/claude codex-review --root <probe-dir>/fixture --subject rc2-n5-recovery --lap 1 --prompt <probe-dir>/fixture/prompts/small.md --dir <probe-dir>/fixture --input src/parity.py",
+   "exit": 1,
+   "stdout": "FAIL lap already recorded",
+   "seconds": 0.1,
+   "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "new_rollouts_total": 1,
+  "no_rollout_after_dispatch": true,
+  "fixture_commit": "6a1d5f4e11e5d9c41496dd94be9717fd9beb59c3"
+ },
+ "N6": {
+  "changed": {
+   "file": "claude/scripts/amc_codex_rpc.py (copy)",
+   "before_sha256": "d9e0e25273a78aec41aa33ec76e1c2908bcc297896c95a8d29933734863fb644",
+   "after_sha256": "8382ca02875565836d1af40a31b4b307b64f70fe2ad9668448207c14fb195ecb"
+  },
+  "binding_keys_differing": [
+   "modules"
+  ],
+  "modules_equal": {
+   "amc_codex_review.py": [
+    true
+   ],
+   "amc_codex_rpc.py": [
+    false
+   ]
+  },
+  "run": {
+   "command": "python3 <probe-dir>/n6-copy/common/scripts/amc_check.py --host <probe-dir>/n6-copy/claude codex-review --root <probe-dir>/fixture --subject rc2-n6-unqualified --lap 1 --prompt <probe-dir>/fixture/prompts/small.md --dir <probe-dir>/fixture --input src/parity.py",
+   "exit": 1,
+   "stdout": "unqualified: no qualification receipt for this binding",
+   "seconds": 0.2,
+   "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "no_attempt": true,
+  "no_rollout": true,
+  "no_reviewer_dir": true,
+  "fixture_clean": true
+ },
+ "N7": {
+  "run": {
+   "command": "python3 <amc>/common/scripts/amc_check.py --host <amc>/claude usage --root <probe-dir>/fixture --json",
+   "exit": 0,
+   "seconds": 1.7,
+   "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "report_sha256": "a74aea056cbc46c545fc82fc968e3c9cfea9af15ea4d14ae13c586b4352aab0d",
+  "expected": {
+   "laps": {
+    "01a1df69-96dd-73d3-a3b1-296c7bb02e1c": [
+     "rc2-synthetic",
+     1
+    ],
+    "01a1df6a-3dcc-7920-8a92-8ed91922ed58": [
+     "rc2-synthetic",
+     2
+    ],
+    "01a1df6b-0940-7c40-86b5-25e2f347117b": [
+     "rc2-n4-interrupt",
+     1
+    ],
+    "01a1df73-5987-7af0-84e5-b091c7c0ecff": [
+     "rc2-n4-controlled",
+     1
+    ],
+    "01a1df74-03b3-7fc2-af15-b0c7d32aa366": [
+     "rc2-n5-recovery",
+     1
+    ]
+   },
+   "unattributed": {
+    "01a1df67-bcc5-7c83-85b0-8a319f0e521a": "qualification baseline",
+    "01a1df67-e9d7-7880-8b74-1f9702690049": "qualification prose",
+    "01a1df68-1fda-78c2-85ef-c3fd78ebacb5": "qualification code",
+    "01a1df68-6439-7263-9b69-d800e0b7a059": "qualification hex",
+    "01a1df68-9e89-7030-aab6-36026434e694": "qualification unicode",
+    "01a1df68-d9d6-7c91-8be0-20ab3e4a0440": "qualification structured",
+    "01a1df69-1330-7403-96f8-319c5eb2882b": "qualification defect",
+    "01a1df6a-a858-7262-9ead-aa0f5976c230": "interrupted rc2-n4-interrupt lap 1",
+    "01a1df72-24c0-7912-a18b-60d1e3fd4a79": "interrupted rc2-n4-controlled lap 1"
+   },
+   "other_attempt_states": []
+  },
+  "laps": [
+   [
+    "01a1df73-5987-7af0-84e5-b091c7c0ecff",
+    "rc2-n4-controlled",
+    1
+   ],
+   [
+    "01a1df6b-0940-7c40-86b5-25e2f347117b",
+    "rc2-n4-interrupt",
+    1
+   ],
+   [
+    "01a1df74-03b3-7fc2-af15-b0c7d32aa366",
+    "rc2-n5-recovery",
+    1
+   ],
+   [
+    "01a1df69-96dd-73d3-a3b1-296c7bb02e1c",
+    "rc2-synthetic",
+    1
+   ],
+   [
+    "01a1df6a-3dcc-7920-8a92-8ed91922ed58",
+    "rc2-synthetic",
+    2
+   ]
+  ],
+  "unattributed": [
+   "interrupted rc2-n4-controlled lap 1",
+   "interrupted rc2-n4-interrupt lap 1",
+   "qualification baseline",
+   "qualification code",
+   "qualification defect",
+   "qualification hex",
+   "qualification prose",
+   "qualification structured",
+   "qualification unicode"
+  ],
+  "laps_exact_once": true,
+  "unattributed_exact_once": true,
+  "counts": {
+   "laps": 5,
+   "unattributed": 9
+  },
+  "totals": {
+   "laps": 1051388,
+   "unattributed": 501575
+  },
+  "codex_weekly": {
+   "pct": 56.0,
+   "resets_at": "2026-11-21T10:22:29+00:00"
+  }
+ },
+ "gates": {
+  "n4-controlled": {
+   "command": "python3 <amc>/common/scripts/amc_check.py --host <amc>/claude budget --root <probe-dir>/fixture --codex-laps 2",
+   "exit": 0,
+   "stdout": "ok",
+   "seconds": 0.2,
+   "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "log_record": {
+    "time": "2026-11-15T13:42:37+00:00",
+    "kind": "codex",
+    "role": "codex",
+    "count": 2,
+    "admitted": true,
+    "readings": {
+     "claude_weekly": {
+      "pct": 6,
+      "resets_at": "2026-11-21T07:00:00+00:00"
+     },
+     "codex_weekly": {
+      "pct": 56.0,
+      "resets_at": "2026-11-21T10:22:29+00:00"
+     }
+    }
+   }
+  },
+  "n5": {
+   "command": "python3 <amc>/common/scripts/amc_check.py --host <amc>/claude budget --root <probe-dir>/fixture --codex-laps 1",
+   "exit": 0,
+   "stdout": "ok",
+   "seconds": 0.2,
+   "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "log_record": {
+    "time": "2026-11-15T13:44:39+00:00",
+    "kind": "codex",
+    "role": "codex",
+    "count": 1,
+    "admitted": true,
+    "readings": {
+     "claude_weekly": {
+      "pct": 6,
+      "resets_at": "2026-11-21T07:00:00+00:00"
+     },
+     "codex_weekly": {
+      "pct": 56.0,
+      "resets_at": "2026-11-21T10:22:29+00:00"
+     }
+    }
+   }
+  }
+ }
+}

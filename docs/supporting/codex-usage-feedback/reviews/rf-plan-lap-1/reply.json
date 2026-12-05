@@ -1,0 +1,20 @@
+{
+  "verdict": "not ready",
+  "resolved": [],
+  "findings": [
+    {
+      "severity": "BLOCKING",
+      "file": "docs/supporting/codex-usage-feedback/reviewer-fallback/native_bridge.py",
+      "line": 69,
+      "problem": "RF-plan admission counts only validated bridge attempt.json records, while the supplied Claude route creates lap/metadata pairs without that record. Returning to Claude and then Codex therefore lacks shared accounting and can reject the correct next lap.",
+      "fix": "Use one provider-neutral RF-plan ledger containing completed Claude and Codex laps before admitting the requested lap number."
+    },
+    {
+      "severity": "BLOCKING",
+      "file": "docs/supporting/codex-usage-feedback/reviewer-fallback/charter-amendment.md",
+      "line": 44,
+      "problem": "The Codex addendum replacement drops the existing tool-free evidence-bundle requirement and explicit durable evidence for every attempt. Fresh read-only sessions and completed-lap metadata do not preserve those guarantees, so this availability amendment also weakens isolation and failed-attempt auditing.",
+      "fix": "Preserve the existing tool-free-bundle and durable-per-attempt requirements while adding provider selection and shared-budget wording."
+    }
+  ]
+}

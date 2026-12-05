@@ -1,0 +1,6 @@
+interface:
+  display_name: "AMC plan"
+  short_description: "Plan the next phase in waves."
+  default_prompt: "Use $amc:plan to plan the next phase in waves."
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,33 @@
+{
+  "state": "ready",
+  "summary": "L6-1 is fixed in lap 7 with one narrow controller change. rc2_code_review.dispatch now has a third branch: when admission.json exists and attempt.json does not, nothing was sent, because the first attempt save comes before any send. In that case the new readmit() re-verifies the saved admission through rc2_code_dispatch.admitted (authority and adoption at its commit, re-derived binding, mechanism, scope, fresh assembly equal to its packet digests). It also requires the admission to bind the dispatched revision (stale commits refused), the lap to still be next within the shared budget (split.scope), and no unregistered result (ReviewLedger.admit). It then reuses the admission instead of calling admit again; the new attempt records the admission's sha256 and reused_admission=true. resume() without an attempt now refuses with 'Unsent admission without an attempt' and points to dispatch. The existing unsent-attempt retry uses the same readmit(), so it gains the same revision and next-lap checks; after-send recovery is unchanged. New test Controller.test_interrupted_between_admission_and_first_attempt kills the controller at its first attempt save, leaving admission.json, no attempt.json and no native call. It shows that resume refuses, two tampered admissions are refused (packet digest; binding input), and an admission for an older commit is refused when dispatching a newer one. Recovery at the admitted revision keeps the admission bytes unchanged, binds their digest in the attempt, makes exactly one native send and one execution with written requests (thread/start plus two turn/start), and writes one ledger entry; the other children follow and the gate settles with no problems. rc2_code_split.py and the instruction drafts are byte-identical to lap 6. rc2_code_dispatch.py changes only the lap-7 paths in MECHANISM; selection.json changes only paths plus a shorter history note. The proposal gets lap-7 commands (same byte length inside the requirements part), a recovery-table row, figures and usage; mechanism.json is regenerated (its verified_by text now names measure_lap7.py); the fix map runs lap 6 to lap 7. Figures: draft gate PASS; transport-L2 is MEDIUM at 576,680 context-limited, 3,320 above HIGH (lap 6: 576,696); every packet is 16 bytes smaller; all other laps LOW. Usage: 6 of 10 completed, 4 remain, 61 calls admissible, worst case 45, 16 spare, no reset.",
+  "files": [
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-7/rc2_code_review.py",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-7/test_lap7.py",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-7/rc2_code_dispatch.py",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-7/rc2_code_split.py",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-7/measure_lap7.py",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-7/mechanism.json",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-7/selection.json",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-7/candidate-proposal.md",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-7/responses.md",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-7/instructions-transport.draft.txt",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-7/instructions-host.draft.txt",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-7/instructions-docs.draft.txt",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-7/estimate.json",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-7/forecast.json",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-7/manifest.json",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-7/fix-map.json"
+  ],
+  "checks": [
+    "python3 -I -B -m unittest discover -s docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-7 -p test_lap7.py: 24 tests OK in about 43 s (the 23 lap-6 tests plus the L6-1 interruption test).",
+    "python3 -I -B docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-7/measure_lap7.py --mode draft: gate PASS; transport-L2 576,680 context-limited MEDIUM (3,320 above HIGH); all other laps LOW; every total 16 bytes below lap 6.",
+    "Determinism: two consecutive draft runs gave byte-identical estimate.json, forecast.json, manifest.json and fix-map.json; the estimate's lap7_files digests (12 files) equal the final files.",
+    "mechanism.json files equal rc2_code_dispatch.digests() of the lap-7 files; the obsolete-path test caught and led to correcting a stale measure_lap6.py reference in mechanism.json's verified_by text.",
+    "The proposal's requirements part is the same byte length as lap 6 (11,828), changed only in the two stated lap-7 commands; the EntryGate test resolves them and runs the adopted command in a temporary committed fixture.",
+    "Narrow diff against lap 6: rc2_code_split.py and the three instruction drafts byte-identical; rc2_code_dispatch.py has 2 changed lines (paths); rc2_code_review.py has 21 changed lines (readmit, the new branch, resume refusal, docstring).",
+    "Write scope: only lap-7 files outside authoring/ and the lap-7 private scratch; no lap-6, product, common, codex or claude change. Files not written by me and left untouched: session-handoff.md (modified), owner-review-stop.json and review-retrospective.md (new)."
+  ],
+  "blockers": [],
+  "next_action": "Root reruns the lap-7 suite and the exact draft generation, commits lap 7, and sends the narrow L6-1 correction for independent lap 7 (review 7 of 10, 4 remaining) under standing consent. Root should first check the new untracked owner-review-stop.json, which I did not write or read. Owner adoption stays a separate decision after independent readiness; the adoption must bind lap-7/mechanism.json under the 'mechanism' role."
+}

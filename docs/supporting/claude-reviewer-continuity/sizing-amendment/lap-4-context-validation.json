@@ -1,0 +1,467 @@
+{
+  "state": "PASS",
+  "meaning": "Attributed unchanged context selection only; all changed/current source and complete fix states remain full.",
+  "revision": "ed754fd8ff09f0ee28dc4f2384189b701b911079",
+  "common": {
+    "source": "common/scripts/amc_check.py",
+    "sha256": "f291cbfff2e6d0f164abb9d611b5a08f04f6430c6e0002a5f802f2f520d69ace",
+    "excerpt": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4-common-context.md",
+    "excerpt_sha256": "a57e44c0fc848bb7d55090fb05ade512bbc88c2e60e788c8f8aa00d8b2433a05",
+    "ranges": [
+      [
+        2,
+        47
+      ],
+      [
+        48,
+        48
+      ],
+      [
+        49,
+        49
+      ],
+      [
+        50,
+        50
+      ],
+      [
+        51,
+        51
+      ],
+      [
+        52,
+        52
+      ],
+      [
+        53,
+        53
+      ],
+      [
+        54,
+        54
+      ],
+      [
+        55,
+        55
+      ],
+      [
+        56,
+        56
+      ],
+      [
+        57,
+        57
+      ],
+      [
+        58,
+        58
+      ],
+      [
+        59,
+        59
+      ],
+      [
+        61,
+        61
+      ],
+      [
+        62,
+        62
+      ],
+      [
+        63,
+        63
+      ],
+      [
+        64,
+        64
+      ],
+      [
+        65,
+        65
+      ],
+      [
+        68,
+        82
+      ],
+      [
+        83,
+        84
+      ],
+      [
+        85,
+        85
+      ],
+      [
+        86,
+        86
+      ],
+      [
+        87,
+        87
+      ],
+      [
+        88,
+        88
+      ],
+      [
+        91,
+        92
+      ],
+      [
+        95,
+        102
+      ],
+      [
+        105,
+        122
+      ],
+      [
+        125,
+        126
+      ],
+      [
+        129,
+        134
+      ],
+      [
+        148,
+        149
+      ],
+      [
+        237,
+        254
+      ],
+      [
+        257,
+        259
+      ],
+      [
+        262,
+        283
+      ],
+      [
+        286,
+        315
+      ],
+      [
+        341,
+        345
+      ],
+      [
+        361,
+        364
+      ],
+      [
+        406,
+        406
+      ],
+      [
+        407,
+        407
+      ],
+      [
+        408,
+        408
+      ],
+      [
+        521,
+        543
+      ],
+      [
+        546,
+        546
+      ],
+      [
+        549,
+        555
+      ],
+      [
+        558,
+        571
+      ],
+      [
+        574,
+        603
+      ],
+      [
+        606,
+        644
+      ],
+      [
+        647,
+        649
+      ],
+      [
+        652,
+        667
+      ],
+      [
+        670,
+        685
+      ],
+      [
+        688,
+        688
+      ],
+      [
+        691,
+        733
+      ],
+      [
+        736,
+        765
+      ],
+      [
+        768,
+        806
+      ],
+      [
+        809,
+        884
+      ],
+      [
+        887,
+        916
+      ],
+      [
+        919,
+        920
+      ],
+      [
+        923,
+        923
+      ],
+      [
+        924,
+        924
+      ],
+      [
+        925,
+        925
+      ],
+      [
+        928,
+        942
+      ],
+      [
+        945,
+        952
+      ],
+      [
+        955,
+        958
+      ],
+      [
+        961,
+        973
+      ],
+      [
+        976,
+        986
+      ],
+      [
+        989,
+        997
+      ],
+      [
+        1000,
+        1013
+      ],
+      [
+        1016,
+        1026
+      ],
+      [
+        1029,
+        1104
+      ],
+      [
+        1107,
+        1114
+      ],
+      [
+        1117,
+        1191
+      ],
+      [
+        1194,
+        1202
+      ],
+      [
+        1205,
+        1228
+      ],
+      [
+        1231,
+        1285
+      ],
+      [
+        1288,
+        1321
+      ],
+      [
+        1324,
+        1343
+      ],
+      [
+        1667,
+        1667
+      ],
+      [
+        1701,
+        1701
+      ],
+      [
+        1771,
+        1784
+      ],
+      [
+        1830,
+        1847
+      ]
+    ]
+  },
+  "host": {
+    "path": "claude/scripts/amc_host.py",
+    "revision": "ed754fd8ff09f0ee28dc4f2384189b701b911079",
+    "blob_sha256": "2d4c0455661b5158c1be5f8378015cecd830738824e25f1ceaa8916985cbe6c6",
+    "roots": {
+      "register": "declared",
+      "_usage_paths": "declared",
+      "read_windows": "declared"
+    },
+    "selected": [
+      "argparse",
+      "datetime",
+      "json",
+      "os",
+      "Path",
+      "CheckError",
+      "Reported",
+      "_is_num",
+      "_require_common",
+      "load_settings",
+      "BUDGET_ROLES",
+      "SNAPSHOT_MAX_AGE",
+      "_usage_paths",
+      "_epoch",
+      "latest_codex_weekly",
+      "cmd_usage",
+      "read_windows",
+      "cmd_budget",
+      "cmd_codex_meta",
+      "register"
+    ],
+    "deeper": [
+      "_codex_files",
+      "_estimate",
+      "_iso",
+      "_parse_time",
+      "_read_codex",
+      "_read_log",
+      "codex_lap_meta",
+      "format_usage",
+      "usage_report"
+    ],
+    "bytes": 9772
+  },
+  "host_excerpt": {
+    "path": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4-host-context.md",
+    "sha256": "92550275a56039cf8c2b5a125efa4c8e37f285547ea05936bc7c1d92224cc967"
+  },
+  "base": {
+    "path": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/lap-7/candidate.md",
+    "sha256": "b6ee785a30eded42e19deea71cc4096d6a8a89ddc37e005c05e70a71cebb737d",
+    "excerpt": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4-base-context.md",
+    "excerpt_sha256": "72cd03c27c7ba1435df3df307e420c77e557bbf79c6e4c6118a8e9f06b606abc",
+    "ranges": [
+      [
+        1,
+        12
+      ],
+      [
+        132,
+        162
+      ],
+      [
+        220,
+        290
+      ],
+      [
+        470,
+        534
+      ],
+      [
+        634,
+        677
+      ],
+      [
+        801,
+        817
+      ],
+      [
+        867,
+        894
+      ],
+      [
+        932,
+        1083
+      ],
+      [
+        1114,
+        1151
+      ]
+    ],
+    "omitted": [
+      {
+        "first": 13,
+        "last": 131,
+        "bytes": 12343,
+        "sha256": "b0d64d841d11720449508e3f32f6f1b78ed51f4354747cd1f57d6f316538f12e"
+      },
+      {
+        "first": 163,
+        "last": 219,
+        "bytes": 7741,
+        "sha256": "35d5611e3d846dc5e73ad1bb706ece2ea4127348e8ffcc7e53f575b59e2cc1f9"
+      },
+      {
+        "first": 291,
+        "last": 469,
+        "bytes": 21724,
+        "sha256": "c0ed0211b58346afd8926259fab1e6fddffde9cb8a0a6c6eb71415ba814b7803"
+      },
+      {
+        "first": 535,
+        "last": 633,
+        "bytes": 10683,
+        "sha256": "7143def040cb7a1e6aae32a20743240640157986ae258fc7fa5b4fdebef8a258"
+      },
+      {
+        "first": 678,
+        "last": 800,
+        "bytes": 12094,
+        "sha256": "3051ca853f6e5695377eedff45819e644a7d00fb20f3a6932ad57a9999cd90e5"
+      },
+      {
+        "first": 818,
+        "last": 866,
+        "bytes": 5540,
+        "sha256": "d4a37b80cbe8c9e35f724fb62dfb37a3d0e59bc0f9999c26939765238c317540"
+      },
+      {
+        "first": 895,
+        "last": 931,
+        "bytes": 3123,
+        "sha256": "6b1548d115a5fe19132de0f55477a90dd78564c540621f667b5c5dd00681fef1"
+      },
+      {
+        "first": 1084,
+        "last": 1113,
+        "bytes": 3066,
+        "sha256": "78a4ac7f9c4482d0b07c9467c1a22140907015b2b8e60ad46596b5eabd2a05a6"
+      }
+    ]
+  }
+}

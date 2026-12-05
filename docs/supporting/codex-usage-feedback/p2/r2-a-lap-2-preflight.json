@@ -1,0 +1,264 @@
+{
+  "logical_visible_bytes": 582189,
+  "logical_packet_sha256": "f073d7c9089290873f0db1c2afba61e9fbb29df199853a12ae88668a1c4ba3a6",
+  "wire_envelope_reserve": 12000,
+  "projected_wire_bytes": 594189,
+  "ceiling": 600000,
+  "instructions_sha256": "f3d641a7bcff85e52e990e4a0d5d9aca567736ce39542ba186eb60bdf5ae70fd",
+  "input_inventory_sha256": "80695615dd58f61b0cddf1e0537c67862d66b12ba22f06740ee88ed0197fc6ee",
+  "driver_sha256": "34c9f55299c7b536a3529a0dbb3dd320d0392e91db4aa173308f61298de4ec0e",
+  "native_source_binding": {
+    "amc_review_codex.py": "e4bba5e9fc9a61554a26e00913305de0c5492fd5c9f5b415ee0e6bfd2057ad8a",
+    "amc_rpc.py": "b51cbb026674c70cadb997cbf7addf19c010458ef2881982647e40c8d3c352f9",
+    "amc_review.py": "2a3fe15ef6a32f9c9e45b3e3d90d58397854e46187915cba91fb37305918ee1f"
+  },
+  "inputs": [
+    {
+      "path": "common/scripts/amc_check.py",
+      "sha256": "bce99937570a371bdb4efdb82ad6d9239a1bc0db3017b31b3ed99627e206ab1f",
+      "raw_bytes": 89585,
+      "section_bytes": 98974
+    },
+    {
+      "path": "common/reference/stage-common.md",
+      "sha256": "3f129b05ec726b987f7971ecc4ba159c747fcc49e4b548340f5c3b8df80d2c4a",
+      "raw_bytes": 47367,
+      "section_bytes": 50561
+    },
+    {
+      "path": "common/tests/test_amc_check.py",
+      "sha256": "3f423d4068f0030b50c1ff326df1415d16d60590c7ca45d476b75a9520e72575",
+      "raw_bytes": 77943,
+      "section_bytes": 85307
+    },
+    {
+      "path": "common/tests/test_common_layer.py",
+      "sha256": "be4d2d15498eb27e871eee0f51513a6006a27c285a765237d9dbba79ca4e4f92",
+      "raw_bytes": 3159,
+      "section_bytes": 3500
+    },
+    {
+      "path": "codex/scripts/amc_review.py",
+      "sha256": "2a3fe15ef6a32f9c9e45b3e3d90d58397854e46187915cba91fb37305918ee1f",
+      "raw_bytes": 37911,
+      "section_bytes": 41030
+    },
+    {
+      "path": "codex/scripts/amc_host.py",
+      "sha256": "5cb9789423c131ef1775df9abbbff1d7d348b733f37d55d0b5dcc2da9a0cd627",
+      "raw_bytes": 2973,
+      "section_bytes": 3302
+    },
+    {
+      "path": "claude/scripts/amc_host.py",
+      "sha256": "2d4c0455661b5158c1be5f8378015cecd830738824e25f1ceaa8916985cbe6c6",
+      "raw_bytes": 26435,
+      "section_bytes": 29243
+    },
+    {
+      "path": "common/scripts/amc_review_policy.py",
+      "sha256": "9875a40657eb3cfcb8b0b63dffff637376360fa33fcd65893c83e92002da48a8",
+      "raw_bytes": 2188,
+      "section_bytes": 2379
+    },
+    {
+      "path": "common/schemas/review.schema.json",
+      "sha256": "8d9c7263285738d8adc54716ee408d0ad892132116f22b7482afe0b61f5a8d9f",
+      "raw_bytes": 1497,
+      "section_bytes": 1678
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/p2/r2-authority-context.md",
+      "sha256": "ebeab1f1b7b3538b15ca42731abb2bb2390d01959d0158adccf1919b25642a99",
+      "raw_bytes": 12209,
+      "section_bytes": 12899
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/review-subjects.md",
+      "sha256": "1498119d8437fbce96687e18b5fe2da2241bd768ea679f8fa67cd28bdabd7591",
+      "raw_bytes": 5997,
+      "section_bytes": 6268
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/approval.md",
+      "sha256": "513b304e3c6ca5eee1afb92452c228988753095b8bf0c2dd5b4469aee57a6397",
+      "raw_bytes": 2211,
+      "section_bytes": 2427
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/p2/amendment-approval.md",
+      "sha256": "2c7210686988538db23241eff5890fa4486e1cbc55f62286cb2316ded781579a",
+      "raw_bytes": 1100,
+      "section_bytes": 1233
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/p2/amendment-approval-question.json",
+      "sha256": "cf9d45863ba7745e54ee8c2ff147dd6078e2f7297f4ef2e3947733ae99211567",
+      "raw_bytes": 1455,
+      "section_bytes": 1603
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/p2/review-closeout.md",
+      "sha256": "87c64a862f2a4f02216b7c51faa45bc287b1ecfc93319b20db9c4743d7ba7192",
+      "raw_bytes": 2731,
+      "section_bytes": 2949
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/p2/review-validation.json",
+      "sha256": "d1c654902e49e15cc447af1d0c49a4957e5227000b96f1a6e80fb3d876fa1e1a",
+      "raw_bytes": 2024,
+      "section_bytes": 2282
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/reviewer-fallback/qualification/product-probe-3.json",
+      "sha256": "153bd0de727645f7f0fa2a4d3a34461765eaf8816be126f455982c830530a2de",
+      "raw_bytes": 2676,
+      "section_bytes": 3041
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/reviewer-fallback/qualification/product-probe-3-metadata.json",
+      "sha256": "da725bf7ba6a0bacf51bbd3abbd35a3daa0a4092513b2db151caf34b9c48b467",
+      "raw_bytes": 3906,
+      "section_bytes": 4551
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/p2/r2-partition-proposal.md",
+      "sha256": "08929ad5982bc4fbe52530eab52087258a031dbf39ef9b0d5581e2097a58e4af",
+      "raw_bytes": 9545,
+      "section_bytes": 10271
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/p2/r2-partition-approval.json",
+      "sha256": "4e4d1f11e1cb84494ea478a99f316a35cae06a99e9b9aea12aa6b38a26a86f2a",
+      "raw_bytes": 2015,
+      "section_bytes": 2265
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/p2/r2-partition-approval.md",
+      "sha256": "b9ca40ab1101f75c364f51f56142707734743f253344af6203401327163a7c4a",
+      "raw_bytes": 1563,
+      "section_bytes": 1743
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/p2/r2-split-declaration.json",
+      "sha256": "6415495fcf1ff81832f5760141f142a30d986a4e44775a632019641f2e22cb72",
+      "raw_bytes": 1342,
+      "section_bytes": 1579
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/p2/r2-partition-adoption.md",
+      "sha256": "c0eea4b4c2c795a9a132862c4505057597733dc301bc7db8cfe4567d4264b9ee",
+      "raw_bytes": 1287,
+      "section_bytes": 1431
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/p2/r2-partition-review-closeout.md",
+      "sha256": "8582fdce26aede49d0540d9c44b2e12fc8ac871dad84c7f24d7ba7d12ef9f08e",
+      "raw_bytes": 1537,
+      "section_bytes": 1708
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/p2/r2-partition-review-validation.json",
+      "sha256": "b3c1be64701eb087c8c96cdced3916e2a25294f4ce3ff9f661a5431d8ab91280",
+      "raw_bytes": 1013,
+      "section_bytes": 1184
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/reviews/r0-lap-10/reply.json",
+      "sha256": "e16cf6f9f4ce25071df87d47c3d4ad1d995df253bf2fd44454a462d75822b0b1",
+      "raw_bytes": 61,
+      "section_bytes": 146
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/reviews/r0-lap-10/metadata.json",
+      "sha256": "ac36c3cac526ec7c8d4bc29310d5fb833fed5f698874b8ca778b759666ddf3b6",
+      "raw_bytes": 12938,
+      "section_bytes": 14758
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/p2/r2-a-entry.json",
+      "sha256": "a496e15ff0de1aa4a814e7bda8986bea449536a381a6af268e022c29ea801995",
+      "raw_bytes": 7324,
+      "section_bytes": 8251
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/p2/r2-a-implementation-validation.json",
+      "sha256": "d4a695d939987dbe8a2ba4ef8d7e0b8fe637932b1ebd1f61f3b1f516625f424c",
+      "raw_bytes": 2637,
+      "section_bytes": 2916
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/p2/r2-a-implementation.md",
+      "sha256": "228a8ec85045aab3a995a18401b95f76a389b5a72c3dccbc735a78f1a4428284",
+      "raw_bytes": 1658,
+      "section_bytes": 1820
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/p2/review_r2_a.py",
+      "sha256": "34c9f55299c7b536a3529a0dbb3dd320d0392e91db4aa173308f61298de4ec0e",
+      "raw_bytes": 12244,
+      "section_bytes": 13040
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/p2/r2-a-dispatch-validation.json",
+      "sha256": "db957234dd1b273e9d350578a3ce9fbd4633b7a67ec8573b6319fa7926a4d1c0",
+      "raw_bytes": 848,
+      "section_bytes": 981
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/reviewer-fallback/preferred-usage-refresh.json",
+      "sha256": "8f0a1daa7863385e22e71fb981fe58ff2ddc9151b2ed942e43785ff7646003bd",
+      "raw_bytes": 699,
+      "section_bytes": 866
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/p2/r2-a-lap-2-change.diff",
+      "sha256": "e75672396068f5e0dc875e4614e9f8530a80de0b45368a8881f8c9d0732c9ec2",
+      "raw_bytes": 66280,
+      "section_bytes": 71378
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/p2/r2-a-lap-2-fix.diff",
+      "sha256": "06c161a3cd4f6775782577f1f7bab7c8e749ccddd71900ea716a9d6d96be4a02",
+      "raw_bytes": 42406,
+      "section_bytes": 45377
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/p2/r2-a-lap-2-dispositions.md",
+      "sha256": "39fe868ce3957cecf5ae4a54a7f1621ed44f04f837c5d76e80a8f375ae6ddbd8",
+      "raw_bytes": 3352,
+      "section_bytes": 3598
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/p2/r2-a-lap-2-validation.json",
+      "sha256": "aed669bcc3c9b170e004389531b50076c4a5a9e52f8c1c63cb10c9567a86559e",
+      "raw_bytes": 2038,
+      "section_bytes": 2296
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/reviews/r2-a-lap-1/reply.json",
+      "sha256": "2d9e360eb28405e70412a098eadff2b46845c8242c445d496f5ad697e627e79b",
+      "raw_bytes": 4882,
+      "section_bytes": 5220
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/reviews/r2-a-lap-1/metadata.json",
+      "sha256": "e2d9cbbc189654958c63a98390193d351de5f5940fd74ddeb188e7e1f01e50b9",
+      "raw_bytes": 12800,
+      "section_bytes": 14616
+    }
+  ],
+  "subject": "R2-A",
+  "lap": 2,
+  "authority": {
+    "path": "docs/supporting/codex-usage-feedback/p2/r2-partition-approval.json",
+    "sha256": "4e4d1f11e1cb84494ea478a99f316a35cae06a99e9b9aea12aa6b38a26a86f2a",
+    "ceiling": 600000,
+    "parent": "R2",
+    "parent_limit": 9,
+    "parent_completed": 1,
+    "subject": "R2-A",
+    "total_laps": 3,
+    "normal_usage_only": true
+  }
+}

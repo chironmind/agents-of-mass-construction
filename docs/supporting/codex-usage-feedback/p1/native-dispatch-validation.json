@@ -1,0 +1,36 @@
+{
+  "state": "passed-local-dispatch-checks-no-native-call",
+  "checks": [
+    "approved authority binds original proposal",
+    "same serializer reproduces complete packet",
+    "unapproved proxy inventory refused",
+    "lap budget cannot skip first lap",
+    "oversized complete packet refused",
+    "unchanged reviewed native adapter profile reusable",
+    "transport uses unchanged normal usage settings"
+  ],
+  "driver_sha256": "5f530623c4b2a686b9216338919fb7360d4b4d9291a5b91fa1b0581865f1c2e8",
+  "profile": {
+    "state": "qualified",
+    "source_binding": {
+      "amc_review_codex.py": "e4bba5e9fc9a61554a26e00913305de0c5492fd5c9f5b415ee0e6bfd2057ad8a",
+      "amc_rpc.py": "b51cbb026674c70cadb997cbf7addf19c010458ef2881982647e40c8d3c352f9",
+      "amc_review.py": "2a3fe15ef6a32f9c9e45b3e3d90d58397854e46187915cba91fb37305918ee1f"
+    },
+    "binding": {
+      "model": "gpt-6.1-sol",
+      "effort": "xhigh"
+    },
+    "native_cli": "amc/0.167.2",
+    "context_window": 475000,
+    "ceiling": 600000,
+    "reserves": {
+      "output": 128000,
+      "host": 64000,
+      "safety": 64000
+    },
+    "evidence": "docs/supporting/temp/amc/review-probe-codex-qualification-20261113T034638-f472d24ce051",
+    "session_id": "01a1d303-b9db-7b91-9623-335262aba5c0"
+  },
+  "logical_visible_bytes": 450421
+}

@@ -1,0 +1,59 @@
+{
+  "verdict": "ready with edits",
+  "resolved": [
+    {
+      "finding": 1,
+      "status": "RESOLVED",
+      "evidence": "L1-7: codex/scripts/amc_review.py:517 passes probe=_qualification so amc_review.py:400-402 registers Claude probes via the 'preflight' path (role probe, accepted_review false) then restores the qualification stage, and codex/scripts/amc_review_budget.py:243-248 reclassifies Codex probe sessions as probe/accepted_review false in a finally block while keeping normal chunking, covered by codex/tests/test_review_budget.py:322-346."
+    },
+    {
+      "finding": 2,
+      "status": "RESOLVED",
+      "evidence": "L1-8: codex/scripts/amc_review.py:168 saves no resume for unscoped probes, codex/scripts/amc_preflight.py:33-39 lists only unqualified attempts whose scope equals subject_scope's next unfinished lap (excluding recorded and awaiting-record laps), and codex/reference/host-codex.md:151-153 documents the --review-budget prerequisite, tested at codex/tests/test_review_budget.py:359-379."
+    },
+    {
+      "finding": 3,
+      "status": "RESOLVED",
+      "evidence": "L1-12: codex/scripts/amc_review.py:78-83 derives diff and instructions/schema bytes once, and both the Claude route (amc_review.py:465) and the Codex route (amc_review.py:666-667) pass those sections to admit(), with nonzero diff contributors asserted for both providers at codex/tests/test_review_budget.py:317-318."
+    },
+    {
+      "finding": 4,
+      "status": "RESOLVED",
+      "evidence": "L2-1: codex/scripts/amc_review.py:71 restores revisions to only base/head, and codex/tests/test_review_budget.py:302-320 dispatches a scoped --base review through review_selected for Claude and Codex, records the lap and passes verify_lap."
+    },
+    {
+      "finding": 5,
+      "status": "RESOLVED",
+      "evidence": "L2-2: codex/scripts/amc_review.py:345-350 skips malformed JSON lines in the structured-error scan, and codex/tests/test_evidence.py:38 with 75-78 keeps the 'DNS lookup failed (ENOTFOUND)' diagnostic for a nonzero exit with a truncated '{' line."
+    },
+    {
+      "finding": 6,
+      "status": "RESOLVED",
+      "evidence": "L2-3: codex/scripts/amc_review_budget.py:122-128 retains serialized-packet.json before profile validation and records the exact 'Review profile unqualified' diagnostic, profile_detail, qualification command and packet hash before raising BudgetError, tested without dispatch at codex/tests/test_review_budget.py:348-357."
+    },
+    {
+      "finding": 7,
+      "status": "RESOLVED",
+      "evidence": "L2-4: codex/scripts/amc_review.py:481 keeps the exact 'Review profile unqualified' diagnostic with a separate profile_detail, and codex/tests/test_review_budget.py:372-377 shows budget preflight listing the CLI-changed attempt as the only resume."
+    },
+    {
+      "finding": 8,
+      "status": "RESOLVED",
+      "evidence": "L2-5: codex/scripts/amc_review_budget.py:259-266 compares each probe's first-request input against the baseline first request (counter method v2 at line 70, validated at line 91), keeps the peak only for host/window/output/safety checks, and codex/tests/test_review_budget.py:391-398 refuses a 1.01 underestimate despite a large generated baseline peak."
+    },
+    {
+      "finding": 9,
+      "status": "RESOLVED",
+      "evidence": "L2-6: codex/scripts/amc_review_budget.py:200-207 persists the reuse and pending execution records via --only commits, and codex/scripts/amc_preflight.py:40-43 commits the wrapper's own record, with a clean executions directory and preserved unrelated staging asserted at codex/tests/test_review_budget.py:145 and 381-389."
+    }
+  ],
+  "findings": [
+    {
+      "severity": "MINOR",
+      "file": "codex/scripts/amc_preflight.py",
+      "line": 38,
+      "problem": "The new resume filter requires the stored scope to equal subject_scope() exactly, but a split child's scope includes source_revision pinned to checkout HEAD at dispatch (when source_ref is null). HEAD always moves afterwards through the blocker checkpoint, the qualification receipt commit and this preflight's record commit, so a still-pending document or brief-set split child is never listed in resume_reviews.",
+      "fix": "Compare only the stable scope identity (subject, lap, limit and split parent/sha) rather than source_revision, since the resume re-admits current source, and add a split-child regression to the preflight resume test."
+    }
+  ]
+}

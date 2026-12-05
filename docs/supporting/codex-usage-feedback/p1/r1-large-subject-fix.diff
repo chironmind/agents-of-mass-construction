@@ -1,0 +1,58 @@
+diff --git a/codex/scripts/amc_questions.py b/codex/scripts/amc_questions.py
+index 83456664..77c91c68 100644
+--- a/codex/scripts/amc_questions.py
++++ b/codex/scripts/amc_questions.py
+@@ -124,7 +124,13 @@ def scope(root, kind, question, context=None, inputs=None):
+         path = root / name
+         if not path.resolve().is_relative_to(root):
+             raise ValueError('Question scope contains a path outside the project')
+-        documents[name] = hashlib.sha256(path.read_bytes()).hexdigest() if path.is_file() else None
++        documents[name] = None
++        if path.is_file():
++            digest = hashlib.sha256()
++            with path.open('rb') as handle:
++                for block in iter(lambda: handle.read(1024 * 1024), b''):
++                    digest.update(block)
++            documents[name] = digest.hexdigest()
+     return {'deliverable': 'd0001' if not documents['docs/deliverables.md'] and any(documents[n] for n in
+             ('amc.json', 'docs/spec.md', 'docs/supporting/intake.md')) else None,
+             'index_hash': documents['docs/deliverables.md'],
+diff --git a/codex/tests/test_questions.py b/codex/tests/test_questions.py
+index 89294058..1070a5fe 100644
+--- a/codex/tests/test_questions.py
++++ b/codex/tests/test_questions.py
+@@ -1,5 +1,6 @@
+ """C2 decisions: real meanings, faithful words, bounded scope and interruption."""
+ import copy
++import hashlib
+ import io
+ import json
+ import os
+@@ -8,6 +9,7 @@ import select
+ import subprocess
+ import sys
+ import time
++import tracemalloc
+ import unittest
+ from unittest.mock import patch
+ 
+@@ -194,6 +196,19 @@ class ControllerDecisions(Repo):
+         self.assertFalse(state.grant_valid(self.root,state.settings(self.root),1))
+         self.assertEqual(self.git('status','--porcelain'),'')
+ 
++    def test_implicit_scope_hashes_large_subject_with_bounded_memory(self):
++        path=self.root/'large-subject.bin'; block=b'fixture-byte-data'*65536
++        expected=hashlib.sha256()
++        with path.open('wb') as handle:
++            for _ in range(16):handle.write(block);expected.update(block)
++        tracemalloc.start()
++        try:
++            scope=questions.scope(self.root,'stage','Approve subject?')
++            _,peak=tracemalloc.get_traced_memory()
++        finally:tracemalloc.stop()
++        self.assertEqual(scope['documents']['large-subject.bin'],expected.hexdigest())
++        self.assertLess(peak,4*1024*1024,'Scope hashing must not allocate the entire large subject')
++
+     def test_input_paths_reject_escape_and_bind_missing_file_creation(self):
+         for path in ('../outside', '/tmp/other', 'docs'):
+             with self.subTest(path=path), self.assertRaises(ValueError):

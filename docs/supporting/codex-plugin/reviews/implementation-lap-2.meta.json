@@ -1,0 +1,519 @@
+{
+  "session_id": "cff8f773-bf8a-46f5-889f-c6d625c5e55c",
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 171008,
+    "cache_read_input_tokens": 2470,
+    "output_tokens": 33320,
+    "output_tokens_details": {
+      "thinking_tokens": 29445
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 171008,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 33320,
+        "cache_read_input_tokens": 2470,
+        "cache_creation_input_tokens": 171008,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 171008
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 33320,
+      "cacheReadInputTokens": 2470,
+      "cacheCreationInputTokens": 171008,
+      "webSearchRequests": 0,
+      "costUSD": 2.034966,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 29445,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 171008,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "duration_ms": 324695,
+  "num_turns": 2,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "rate_limits": [
+    {
+      "status": "allowed_warning",
+      "resetsAt": 1794034800,
+      "rateLimitType": "seven_day",
+      "utilization": 0.77,
+      "overageStatus": "rejected",
+      "overageDisabledReason": "org_level_disabled",
+      "isUsingOverage": false,
+      "surpassedThreshold": 0.75,
+      "unifiedWindows": {
+        "five_hour": {
+          "utilization": 0.09,
+          "resetsAt": 1793817600,
+          "status": "allowed"
+        },
+        "seven_day": {
+          "utilization": 0.77,
+          "resetsAt": 1794034800,
+          "status": "allowed_warning",
+          "surpassedThreshold": 0.75
+        }
+      },
+      "overageEnabled": false
+    }
+  ],
+  "effort": "xhigh",
+  "effort_status": "Current effort level: xhigh (Deeper reasoning than high, just below maximum (on supported models))",
+  "revisions": null,
+  "bundle_hash": "211bb1ac9ea5234d1ee446c08a86997558c581fdf892c39a9d4dcc6d1774a5f1",
+  "inputs": [
+    {
+      "path": "codex/GLOSSARY.md",
+      "source": "project",
+      "revision": "a66aa4df3c6da828f5959b27de6f190b92a39170",
+      "hash": "0104e9019fad46a1bcc42939a159ff1fe64f8751e648d187195ba344d5094bb1"
+    },
+    {
+      "path": "codex/claude-bindings.json",
+      "source": "project",
+      "revision": "a66aa4df3c6da828f5959b27de6f190b92a39170",
+      "hash": "3e49a799b552b85c3443fdc66d4f05c9f7b56c7778a5c7c168aecbed3f840674"
+    },
+    {
+      "path": "codex/PROPOSALS.md",
+      "source": "project",
+      "revision": "a66aa4df3c6da828f5959b27de6f190b92a39170",
+      "hash": "5693dbe5dbc114a8579010a88c24d43093a89feb7795f2ef5bd7d1fcdb722bf7"
+    },
+    {
+      "path": "codex/defaults.json",
+      "source": "project",
+      "revision": "a66aa4df3c6da828f5959b27de6f190b92a39170",
+      "hash": "03ef4d423144f55210b458e5692aafe12827482489ae6f2d305c398c59e1a350"
+    },
+    {
+      "path": "codex/origin.json",
+      "source": "project",
+      "revision": "a66aa4df3c6da828f5959b27de6f190b92a39170",
+      "hash": "f9f2afadb2fcac8f09e0615393abb5cb0d2fc487ac6d69c8640e5c96b0f2197e"
+    },
+    {
+      "path": "codex/CHARTER.md",
+      "source": "project",
+      "revision": "a66aa4df3c6da828f5959b27de6f190b92a39170",
+      "hash": "71fa52fc81573d85394822a9f0929d69a7a5d64feee9192c25f116914427e2f2"
+    },
+    {
+      "path": "codex/plugin.json",
+      "source": "project",
+      "revision": "a66aa4df3c6da828f5959b27de6f190b92a39170",
+      "hash": "c5427557056812091e77de89f593c220c6fa912ad38a851de5120bede952f347"
+    },
+    {
+      "path": "codex/AGENTS.md",
+      "source": "project",
+      "revision": "a66aa4df3c6da828f5959b27de6f190b92a39170",
+      "hash": "0a5ea21002b6ab861a6b5250ced83841eebbb8f9fd439a8ca28da2fcd29c9817"
+    },
+    {
+      "path": "codex/codex-defaults.json",
+      "source": "project",
+      "revision": "a66aa4df3c6da828f5959b27de6f190b92a39170",
+      "hash": "60f31b9d8e8ce91e9909c4291c59d07e39b27f33b29901dca48074e1ae0c157d"
+    },
+    {
+      "path": "codex/README.md",
+      "source": "project",
+      "revision": "a66aa4df3c6da828f5959b27de6f190b92a39170",
+      "hash": "27713720c76da2b7ec89ff305e42a31d02cc9648a262ae93784b63d25c903c2d"
+    },
+    {
+      "path": "codex/.gitignore",
+      "source": "project",
+      "revision": "a66aa4df3c6da828f5959b27de6f190b92a39170",
+      "hash": "862263fa1f46c20f0d1e4dac5ffcc75abd55c08211b2c3864c5f8764b9d87793"
+    },
+    {
+      "path": "codex/schemas/review.schema.json",
+      "source": "project",
+      "revision": "a66aa4df3c6da828f5959b27de6f190b92a39170",
+      "hash": "de53cfd92f7cad71d56da22303ab96d281864718f3e0ed679660996a5046360d"
+    },
+    {
+      "path": "codex/tests/test_host_layer.py",
+      "source": "project",
+      "revision": "a66aa4df3c6da828f5959b27de6f190b92a39170",
+      "hash": "d310bf2bcb41aa7d47f4a14712c3bb493afb6347dc521f5925bccf1a4e4f438b"
+    },
+    {
+      "path": "codex/tests/test_amc_check.py",
+      "source": "project",
+      "revision": "a66aa4df3c6da828f5959b27de6f190b92a39170",
+      "hash": "a66001a3b0cea07380346f9bfb2d681612eef32f46511cf316cf48277bd093cc"
+    },
+    {
+      "path": "codex/tests/test_runtime.py",
+      "source": "project",
+      "revision": "a66aa4df3c6da828f5959b27de6f190b92a39170",
+      "hash": "e7636cb9c75a1b7a17601fa45cd5cc7819f88fcd396d440b7f0522e11c0ec486"
+    },
+    {
+      "path": "codex/agents/amc-builder.md",
+      "source": "project",
+      "revision": "a66aa4df3c6da828f5959b27de6f190b92a39170",
+      "hash": "f6db86f530559008c8664f2bb951dbcdee51cac42a3bb8d5595ca8bdd8c039f6"
+    },
+    {
+      "path": "codex/agents/amc-checker.md",
+      "source": "project",
+      "revision": "a66aa4df3c6da828f5959b27de6f190b92a39170",
+      "hash": "6ead990dcc71380db4ae686d7d66810301d24193f48475485bbae792fb131606"
+    },
+    {
+      "path": "codex/agents/amc-scout.md",
+      "source": "project",
+      "revision": "a66aa4df3c6da828f5959b27de6f190b92a39170",
+      "hash": "e90591152070c731b3decc286715e25de128907b1d71e04043d95e7a6ba32d6c"
+    },
+    {
+      "path": "codex/agents/amc-writer.md",
+      "source": "project",
+      "revision": "a66aa4df3c6da828f5959b27de6f190b92a39170",
+      "hash": "145ac4154065b7ea828c7dbac9e98d344505e3836527e327b23d38b40c9f1be1"
+    },
+    {
+      "path": "codex/reference/risk-questions.md",
+      "source": "project",
+      "revision": "a66aa4df3c6da828f5959b27de6f190b92a39170",
+      "hash": "55227dab2dac913cd7311ea133e1e2485a50e4d29e01f5da11ca2e7e074d817a"
+    },
+    {
+      "path": "codex/reference/offerings.md",
+      "source": "project",
+      "revision": "a66aa4df3c6da828f5959b27de6f190b92a39170",
+      "hash": "6ccebef4392127b4530c57d1efd61bcfe424024edc768e23d21e58d689b121ab"
+    },
+    {
+      "path": "codex/reference/stage-common.md",
+      "source": "project",
+      "revision": "a66aa4df3c6da828f5959b27de6f190b92a39170",
+      "hash": "b4d29d715ede492f6a4d356e3012b50749b93b483cbb9a1f73b58053d1bd56e7"
+    },
+    {
+      "path": "codex/reference/session.md",
+      "source": "project",
+      "revision": "a66aa4df3c6da828f5959b27de6f190b92a39170",
+      "hash": "135a95e4d7b8c22d119984bc4b7912bb8439a1d6cb3cc55b091f233b3cc72448"
+    },
+    {
+      "path": "codex/reference/host-codex.md",
+      "source": "project",
+      "revision": "a66aa4df3c6da828f5959b27de6f190b92a39170",
+      "hash": "fe8a62b9937b5b8cbf51d086e1156a059ac22a8b247990989f7ec14d70a837f5"
+    },
+    {
+      "path": "codex/reference/settings.md",
+      "source": "project",
+      "revision": "a66aa4df3c6da828f5959b27de6f190b92a39170",
+      "hash": "a21dd50bcad7deff5225b0342e4f5a04f6fb2c04f2c36647d800e088492d07cf"
+    },
+    {
+      "path": "codex/scripts/amc_rpc.py",
+      "source": "project",
+      "revision": "a66aa4df3c6da828f5959b27de6f190b92a39170",
+      "hash": "ff89b1adaeabce949348d00816ff286d0bd38c737c3dc2d6a5ff8f8552922a60"
+    },
+    {
+      "path": "codex/scripts/amc_run.py",
+      "source": "project",
+      "revision": "a66aa4df3c6da828f5959b27de6f190b92a39170",
+      "hash": "a4bfe917509545e30471f496f99dbacb21ca5aea55d8c1e160768698bf5d2c68"
+    },
+    {
+      "path": "codex/scripts/amc_check.py",
+      "source": "project",
+      "revision": "a66aa4df3c6da828f5959b27de6f190b92a39170",
+      "hash": "d6f8f1632c867c5c2ba75525529fde37376def01ec149741f7f8870b2a23279f"
+    },
+    {
+      "path": "codex/scripts/amc_usage.py",
+      "source": "project",
+      "revision": "a66aa4df3c6da828f5959b27de6f190b92a39170",
+      "hash": "7a0edaa148889f1a3b541a12c60e688240b91ce007e3abba2904e5ce0bed1497"
+    },
+    {
+      "path": "codex/scripts/amc_review.py",
+      "source": "project",
+      "revision": "a66aa4df3c6da828f5959b27de6f190b92a39170",
+      "hash": "91b3f29d36b6116f876ce41689dcbdea1fed8572be34511b93393815e8848783"
+    },
+    {
+      "path": "codex/scripts/amc_state.py",
+      "source": "project",
+      "revision": "a66aa4df3c6da828f5959b27de6f190b92a39170",
+      "hash": "2a6d533a333f2dde304e84c651f4f7f2087bbfdd0140ff5d9453c0ca31ff4f54"
+    },
+    {
+      "path": "codex/scripts/amc_manage.py",
+      "source": "project",
+      "revision": "a66aa4df3c6da828f5959b27de6f190b92a39170",
+      "hash": "9198b30f88bf1c2f283c1634a360bf6c99b3dceaef409e61cd2314249095d76d"
+    },
+    {
+      "path": "codex/demo/rough-idea.md",
+      "source": "project",
+      "revision": "a66aa4df3c6da828f5959b27de6f190b92a39170",
+      "hash": "091b08c604607e5d3e8e7e470ea3760b56aa48dc736bbc9fc38ae94d949e5a53"
+    },
+    {
+      "path": "codex/templates/review-change.md",
+      "source": "project",
+      "revision": "a66aa4df3c6da828f5959b27de6f190b92a39170",
+      "hash": "74979ab0f327d7c385b96e468b64a6880ecf3d60d5a78a9f2c264058f7cd13dc"
+    },
+    {
+      "path": "codex/templates/review-document.md",
+      "source": "project",
+      "revision": "a66aa4df3c6da828f5959b27de6f190b92a39170",
+      "hash": "3321e2c2fa350d17c503ce7f5316abeea60dfb5fdb90cc3938149bd1604ee5b5"
+    },
+    {
+      "path": "codex/templates/proposals.md",
+      "source": "project",
+      "revision": "a66aa4df3c6da828f5959b27de6f190b92a39170",
+      "hash": "534fa0f95b817179f0bf34896008b9ec9c42cfe804e5e5de5d6c89dd069b872d"
+    },
+    {
+      "path": "codex/templates/review-briefs.md",
+      "source": "project",
+      "revision": "a66aa4df3c6da828f5959b27de6f190b92a39170",
+      "hash": "ffe9d8efd2edc91388b87c3995b4fb59322798295c24a09d06f17789a1bd61de"
+    },
+    {
+      "path": "codex/templates/closeout.md",
+      "source": "project",
+      "revision": "a66aa4df3c6da828f5959b27de6f190b92a39170",
+      "hash": "b85591426164704a683c27cd562bc31105a1e81e0649342f830ea8bcf7700b0e"
+    },
+    {
+      "path": "codex/templates/glossary.md",
+      "source": "project",
+      "revision": "a66aa4df3c6da828f5959b27de6f190b92a39170",
+      "hash": "56160cd6b22bb632776765bd0a58c422abaeab724a0250c72960fdfbd9b7968d"
+    },
+    {
+      "path": "codex/templates/intake.md",
+      "source": "project",
+      "revision": "a66aa4df3c6da828f5959b27de6f190b92a39170",
+      "hash": "a9ed1c612dcebc8f0bfef8b6cdde96b81736cffdd67ae69c3ea2f5fd371c36b5"
+    },
+    {
+      "path": "codex/templates/risks.md",
+      "source": "project",
+      "revision": "a66aa4df3c6da828f5959b27de6f190b92a39170",
+      "hash": "94bc4564986047b893f7c63584e20658f0b316960dd0489c82b278f39a30f6b5"
+    },
+    {
+      "path": "codex/templates/known-issues.md",
+      "source": "project",
+      "revision": "a66aa4df3c6da828f5959b27de6f190b92a39170",
+      "hash": "fed8d7ba30216378c4d416191f133bebbbb391e78387df912babf793fb6945b7"
+    },
+    {
+      "path": "codex/templates/project-agents.md",
+      "source": "project",
+      "revision": "a66aa4df3c6da828f5959b27de6f190b92a39170",
+      "hash": "c2262e45fcc750e9ccf5850130bb70c129ff8cd8c75ac7d161c95e394b10294e"
+    },
+    {
+      "path": "codex/templates/brief.md",
+      "source": "project",
+      "revision": "a66aa4df3c6da828f5959b27de6f190b92a39170",
+      "hash": "a4bb3771f8489463f296ff5b4422d8206cc3ec177ba809d9f6e1355cbaa4c5bd"
+    },
+    {
+      "path": "codex/templates/plan.md",
+      "source": "project",
+      "revision": "a66aa4df3c6da828f5959b27de6f190b92a39170",
+      "hash": "22d72db6e6cdc99f45ed5883c2a5361069e03f04c12731114d564f240f86bda8"
+    },
+    {
+      "path": "codex/templates/spec.md",
+      "source": "project",
+      "revision": "a66aa4df3c6da828f5959b27de6f190b92a39170",
+      "hash": "cead88a158f5dc9936ade661385c5e605c23c52d9f77933e0b75397ffd4f46bb"
+    },
+    {
+      "path": "codex/.agents/plugins/marketplace.json",
+      "source": "project",
+      "revision": "a66aa4df3c6da828f5959b27de6f190b92a39170",
+      "hash": "1a2e2099b938dd849a54457bfaf3485fb34f7524d810b99e83da5fd063ed85f5"
+    },
+    {
+      "path": "codex/reference/stages/intake.md",
+      "source": "project",
+      "revision": "a66aa4df3c6da828f5959b27de6f190b92a39170",
+      "hash": "30c1483326f73e52863486b57afc5b09bd16abd283c98a418a73594c73e991ec"
+    },
+    {
+      "path": "codex/reference/stages/build.md",
+      "source": "project",
+      "revision": "a66aa4df3c6da828f5959b27de6f190b92a39170",
+      "hash": "c2b624022b4f829e7e7e026446a2dea4f062683e77f1c8db24bb4bbfd9fc7413"
+    },
+    {
+      "path": "codex/reference/stages/merge.md",
+      "source": "project",
+      "revision": "a66aa4df3c6da828f5959b27de6f190b92a39170",
+      "hash": "d177425c23757aa44b6c6d9b0766750f2ffe291aae0d9a36b2338e236197e805"
+    },
+    {
+      "path": "codex/reference/stages/plan.md",
+      "source": "project",
+      "revision": "a66aa4df3c6da828f5959b27de6f190b92a39170",
+      "hash": "68a75299eae5e9a6ed3a196c87bb170895f985e66fc876508df9c2f5537f8cf3"
+    },
+    {
+      "path": "codex/reference/stages/spec.md",
+      "source": "project",
+      "revision": "a66aa4df3c6da828f5959b27de6f190b92a39170",
+      "hash": "5c1f03b24efa252e5b64719c9ae5e8b9679032c43c3f6f472faf50580f809d22"
+    },
+    {
+      "path": "codex/reference/stages/briefs.md",
+      "source": "project",
+      "revision": "a66aa4df3c6da828f5959b27de6f190b92a39170",
+      "hash": "c6f0f07e0fb54df234be26e5a3de0edf83568f7408685eedd42de0d1c863172e"
+    },
+    {
+      "path": "codex/skills/settings/SKILL.md",
+      "source": "project",
+      "revision": "a66aa4df3c6da828f5959b27de6f190b92a39170",
+      "hash": "b92f3c6c954d983125cab81f40a4c7318f17cef0d5c68e9f9ddf699174daafe6"
+    },
+    {
+      "path": "codex/skills/build/SKILL.md",
+      "source": "project",
+      "revision": "a66aa4df3c6da828f5959b27de6f190b92a39170",
+      "hash": "b171d55ee06dd3a54e7707aff97521f812fa8289445eb6ae7cd9ea214bb47bac"
+    },
+    {
+      "path": "codex/skills/plan/SKILL.md",
+      "source": "project",
+      "revision": "a66aa4df3c6da828f5959b27de6f190b92a39170",
+      "hash": "4298b5dd41acbea51a89949edd382dd1204cde12a69d8d2eb8c0b4d66c215c99"
+    },
+    {
+      "path": "codex/skills/pbbm/SKILL.md",
+      "source": "project",
+      "revision": "a66aa4df3c6da828f5959b27de6f190b92a39170",
+      "hash": "35b123b871dcb57a608b86cf3b7996e00e2c95326d599de0edd6800bdfdb243a"
+    },
+    {
+      "path": "codex/skills/spec/SKILL.md",
+      "source": "project",
+      "revision": "a66aa4df3c6da828f5959b27de6f190b92a39170",
+      "hash": "403a9c8f81b8f91ed8b05954f82626441a588d037469b620013020d8e328516c"
+    },
+    {
+      "path": "codex/skills/merge/SKILL.md",
+      "source": "project",
+      "revision": "a66aa4df3c6da828f5959b27de6f190b92a39170",
+      "hash": "5ab057f580411ac0e99c78a544dccdd8b99dd4992f84f77b59d278ebdc02bf55"
+    },
+    {
+      "path": "codex/skills/intake/SKILL.md",
+      "source": "project",
+      "revision": "a66aa4df3c6da828f5959b27de6f190b92a39170",
+      "hash": "72196a0955695a40b65df64f9a239b6e6bb5f92d005e821aa0f54322af4a3198"
+    },
+    {
+      "path": "codex/skills/briefs/SKILL.md",
+      "source": "project",
+      "revision": "a66aa4df3c6da828f5959b27de6f190b92a39170",
+      "hash": "c2962d7c60dce65a77cdf39d0b15accb42fe3ba99245a907452bbd035d931998"
+    },
+    {
+      "path": "codex/skills/settings/agents/openai.yaml",
+      "source": "project",
+      "revision": "a66aa4df3c6da828f5959b27de6f190b92a39170",
+      "hash": "bf0f3113131b51e0e54d78a1d7c7719c8dc65f0ed3ff7b8fadaf98c190bd99c2"
+    },
+    {
+      "path": "codex/skills/build/agents/openai.yaml",
+      "source": "project",
+      "revision": "a66aa4df3c6da828f5959b27de6f190b92a39170",
+      "hash": "93aab7a0fc536d1a9e802dae3242e86134404579d8b8c69f2e3c2703808c30ff"
+    },
+    {
+      "path": "codex/skills/plan/agents/openai.yaml",
+      "source": "project",
+      "revision": "a66aa4df3c6da828f5959b27de6f190b92a39170",
+      "hash": "0fac081aa8437e2bdda6d3696c82093087bce7d8f10335cfcd867fee3a8879ce"
+    },
+    {
+      "path": "codex/skills/pbbm/agents/openai.yaml",
+      "source": "project",
+      "revision": "a66aa4df3c6da828f5959b27de6f190b92a39170",
+      "hash": "478ef4488e5e18ca533424abf3cec5ed54ccc7197befc648ac4ae8b6347d0478"
+    },
+    {
+      "path": "codex/skills/spec/agents/openai.yaml",
+      "source": "project",
+      "revision": "a66aa4df3c6da828f5959b27de6f190b92a39170",
+      "hash": "a38e631a5de99bbd7755216b5893a0174831a47598b4e470cdb160283a7d1369"
+    },
+    {
+      "path": "codex/skills/merge/agents/openai.yaml",
+      "source": "project",
+      "revision": "a66aa4df3c6da828f5959b27de6f190b92a39170",
+      "hash": "a475bbbec643d351b13ccd8e787881118e4334efcd97fde635ff2d28e3c40475"
+    },
+    {
+      "path": "codex/skills/intake/agents/openai.yaml",
+      "source": "project",
+      "revision": "a66aa4df3c6da828f5959b27de6f190b92a39170",
+      "hash": "2ea8a5aa2b278fc7d6c226d03b6d0dcaa334b598dc2800220b0439d1b8f34286"
+    },
+    {
+      "path": "codex/skills/briefs/agents/openai.yaml",
+      "source": "project",
+      "revision": "a66aa4df3c6da828f5959b27de6f190b92a39170",
+      "hash": "a55110221a94bc4bb5d42293cfee14f4b46a5fd205eced50f3b8c6b61012a3bb"
+    },
+    {
+      "path": "docs/supporting/codex-plugin/reviews/implementation-lap-1.md",
+      "source": "project",
+      "revision": "a66aa4df3c6da828f5959b27de6f190b92a39170",
+      "hash": "35c22504d432a1f09b1063c85faa700c3396efbff201decf67842f875cd270b9"
+    },
+    {
+      "path": "docs/supporting/codex-plugin/reviews/implementation-lap-1-assessment.md",
+      "source": "project",
+      "revision": "a66aa4df3c6da828f5959b27de6f190b92a39170",
+      "hash": "d4c184e43411f7fa4094acc000afc56a41f3d786a88bc133d45315f909433ec5"
+    }
+  ],
+  "diff_paths": [],
+  "isolation": "empty temporary cwd; safe-mode; restricted; no tools; strict empty MCP; managed policy/auth retained"
+}

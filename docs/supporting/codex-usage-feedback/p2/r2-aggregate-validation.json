@@ -1,0 +1,34 @@
+{
+  "result": "PASS",
+  "parent": "R2",
+  "gate_complete": true,
+  "aggregate_verdict": "ready",
+  "completed": 9,
+  "limit": 9,
+  "children": {
+    "R2-A": {
+      "state": "independently ready",
+      "completed": 3,
+      "limit": 3
+    },
+    "R2-B": {
+      "state": "settled under RULE-12/C3",
+      "completed": 3,
+      "limit": 3,
+      "disclosure": "Original ready-with-edits verdict preserved; L3-1 fixed at ae86609a, checked, NOT RE-REVIEWED: LAP LIMIT REACHED. No acceptance or reviewer-resolved claim."
+    },
+    "R2-I": {
+      "state": "independently ready",
+      "completed": 3,
+      "limit": 3,
+      "open_findings": 0
+    }
+  },
+  "bindings": {
+    "docs/supporting/codex-usage-feedback/p2/r2-a-review-validation.json": "25780d40ebe190dca6612bb14962010d9e74e0a223866a5bb4404c87ef77f7e8",
+    "docs/supporting/codex-usage-feedback/p2/r2-b-review-validation.json": "b151044cf9efb252b1fdba46678cc8f619f885dc6d214906707136341bc720c1",
+    "docs/supporting/codex-usage-feedback/p2/r2-i-review-validation.json": "676e05b1e6091e387474273b0f8aaa14a6038cf9adcd921d83ffd7df05e35e21"
+  },
+  "next": "Approved reviewer-continuity RC1 entry estimate, then RC1\u2013RC3 settlement before P3\u2013P7.",
+  "active_plan_approval_sha256": "151e3d675787368007fa8f05eb1982ce79909a4df12931d4300c5788262cfc8c"
+}

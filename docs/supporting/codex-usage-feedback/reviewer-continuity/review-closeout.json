@@ -1,0 +1,21 @@
+{
+  "result": "PASS",
+  "gate": "independent-plan-review-ready; maintainer approval pending",
+  "verdict": "ready",
+  "open_findings": 0,
+  "followup_due": false,
+  "completed_laps": 4,
+  "limit": 5,
+  "unused_laps_not_a_target": 1,
+  "source_revision": "24f53fc4299de045ae3f5e8a12bf3c98c6cfa812",
+  "session_id": "9aa4379d-11dc-4951-a535-05d6f1b0fd7f",
+  "evidence": {
+    "docs/supporting/codex-usage-feedback/reviews/rc-plan-lap-4/reply.json": "6bd7b6e2814eff3a15210797f07ce10c47e02638dbc38cba92a3e53cebddec40",
+    "docs/supporting/codex-usage-feedback/reviews/rc-plan-lap-4/metadata.json": "fbb8dd9418c28a7402c45addc1e8a460b14c20fc496b3f3f723f90fd3bb0850d",
+    "docs/supporting/codex-usage-feedback/reviews/rc-plan-lap-4/prompt.md": "bb8555a2f97d135ce64556105a5e55bb727720b525166496c6035a55a68d25e5",
+    "docs/supporting/codex-usage-feedback/reviews/rc-plan-lap-4/review.md": "18f1ab4766adcbd6a730565bc0ccdf4238fad0dfe3dfb31ba187b4b6f9516d37"
+  },
+  "preserved": "R0 11/11, R2-A 3/3, R2-B 3/3, R2-I 1/3, parent 7/9; six I findings still open. Product/protected files and active schedule unchanged.",
+  "actual_native_route": "Claude 2.1.325 fresh-session route qualified by six probes; continuation remains unimplemented/unqualified",
+  "checks": "Canonical ledger and native metadata validated; current reviewed plan/fix hashes verified; all exact proposed diffs apply without applying them. No product changes or new product-suite claim."
+}

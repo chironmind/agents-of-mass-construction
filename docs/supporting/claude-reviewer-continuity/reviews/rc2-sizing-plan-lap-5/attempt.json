@@ -1,0 +1,249 @@
+{
+  "state": "validated",
+  "source_revision": "faf6d49f049903dbf0e45a5b50eda32b5cf1c170",
+  "subject": "RC2-plan/sizing-amendment",
+  "lap": 5,
+  "limit": 10,
+  "parent_lifetime_completed_before_cycle": 7,
+  "authorization_sha256": "910b5f79fe859f7e1bcf99fa3c458e171e71011ce09b8601761c1c0dfe840d72",
+  "review_materials_permission_sha256": "cfd1930a436f00e5a473b23e0e14763ab35d57e5071042fa366414474e365746",
+  "correction_validation_sha256": "207ff0b677344c0129b4eb68b0bcf1914631db3eddc096b85966aa50bac464c4",
+  "execution": "docs/supporting/codex-usage-feedback/dump/reviewer-fallback/native-product-fixture-1/docs/supporting/temp/amc/review-RC2-sizing-plan-lap-5-20261115T035219-e887b7f99af3",
+  "measurement": {
+    "subject": "rc2-sizing-plan",
+    "lap": 5,
+    "limit": 10,
+    "logical_packet_bytes": 582368,
+    "transport_reserve": 12000,
+    "total": 594368,
+    "ceiling": 600000,
+    "packet_sha256": "a03f90fafec8378a85c058034c57a709a0bf0a2bf9bfdd84070e47b3900d48fd",
+    "inputs": [
+      {
+        "path": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-5/candidate-proposal.md",
+        "sha256": "5edaa745f03ff796b5d71371e7b93e2303753121bdea75fd15e6b2b956c95775",
+        "raw_bytes": 14899,
+        "section_bytes": 15105
+      },
+      {
+        "path": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-5/estimate.json",
+        "sha256": "11b9019d4ccae9409db0bfb90cfd61cccc2b6eaab1c549ced13ddb5fd9c1cdaf",
+        "raw_bytes": 60896,
+        "section_bytes": 9526
+      },
+      {
+        "path": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-5/fix-map.json",
+        "sha256": "c31f4bae3c72f35549bd3a5414e175ebd351177009de1d4fec05270b60ed300e",
+        "raw_bytes": 3509,
+        "section_bytes": 1864
+      },
+      {
+        "path": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-5/forecast.json",
+        "sha256": "a0ad512664d05980108c6ce9db33c55ef5505eab4956cf601053c19a542eec6b",
+        "raw_bytes": 12780,
+        "section_bytes": 5238
+      },
+      {
+        "path": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-5/instructions-docs.draft.txt",
+        "sha256": "882af23f34cfd20bade5c1f9c065aadc9736dc52499be8ac8071e10d6284b412",
+        "raw_bytes": 938,
+        "section_bytes": 1049
+      },
+      {
+        "path": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-5/instructions-host.draft.txt",
+        "sha256": "512fcd0a294a7e84de7ea886a82157b0e05f54b227e026136f03f6bfb90d93c9",
+        "raw_bytes": 1490,
+        "section_bytes": 1601
+      },
+      {
+        "path": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-5/instructions-transport.draft.txt",
+        "sha256": "93d51422a00116a18758026c0f637d8105e1e458dae993b36165bcbab705b7dd",
+        "raw_bytes": 1160,
+        "section_bytes": 1276
+      },
+      {
+        "path": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-5/manifest.json",
+        "sha256": "7cab40e7794b99f45c3cf09d28ee888fda22b87972f0ce39b1837d3d4eb5aba8",
+        "raw_bytes": 31721,
+        "section_bytes": 21607
+      },
+      {
+        "path": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-5/measure_lap5.py",
+        "sha256": "9c1312d9315e3c8b26853958f4bfe7c36130f0ba9668a680ba316da3918e7119",
+        "raw_bytes": 28843,
+        "section_bytes": 29178
+      },
+      {
+        "path": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-5/rc2_code_dispatch.py",
+        "sha256": "f7fbd12bf1edae2dd46c89c6feaef375aca5342aebe4530fc995e82f28340d7b",
+        "raw_bytes": 10460,
+        "section_bytes": 10650
+      },
+      {
+        "path": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-5/rc2_code_split.py",
+        "sha256": "319fffc156b8ca314dbd751da1c95db513cf8808efdaf9a437cb5b74c2c33844",
+        "raw_bytes": 14093,
+        "section_bytes": 14325
+      },
+      {
+        "path": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-5/responses.md",
+        "sha256": "1931a10ac711a0ef6d663590c37ae8ba12f2670af46d3aba2f2a35d1a87d7cf8",
+        "raw_bytes": 5786,
+        "section_bytes": 5909
+      },
+      {
+        "path": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-5/selection.json",
+        "sha256": "9a4d7d52e83019597ca1ee9cafff3e6e1d8c1169991b6fee498cac8f4f71d3a6",
+        "raw_bytes": 19438,
+        "section_bytes": 5382
+      },
+      {
+        "path": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-5/test_lap5.py",
+        "sha256": "b48486011b0857e4a0fd9289635789abf5c7748cca9f084b3479e73e35da7216",
+        "raw_bytes": 26431,
+        "section_bytes": 26748
+      },
+      {
+        "path": "docs/supporting/claude-reviewer-continuity/sizing-amendment/authorization.json",
+        "sha256": "910b5f79fe859f7e1bcf99fa3c458e171e71011ce09b8601761c1c0dfe840d72",
+        "raw_bytes": 3359,
+        "section_bytes": 2537
+      },
+      {
+        "path": "docs/supporting/claude-reviewer-continuity/sizing-amendment/review-materials-permission.json",
+        "sha256": "cfd1930a436f00e5a473b23e0e14763ab35d57e5071042fa366414474e365746",
+        "raw_bytes": 1552,
+        "section_bytes": 1481
+      },
+      {
+        "path": "docs/supporting/codex-usage-feedback/review-allowance-policy.md",
+        "sha256": "a75f21fda4e538540a335ab7399b7a2194c00e5be3a51c580397dfe52440a245",
+        "raw_bytes": 2486,
+        "section_bytes": 2559
+      },
+      {
+        "path": "docs/supporting/claude-reviewer-continuity/sizing-amendment/review_sizing_lap5.py",
+        "sha256": "48c76ac8c853f5f2b7acfabf8ddbf1669e99599c0b36e637b4a7a6cdc08691ec",
+        "raw_bytes": 7351,
+        "section_bytes": 7477
+      },
+      {
+        "path": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/request_bytes.py",
+        "sha256": "2301159847118ede125977bd8eef3c7391b727159c1e71fd8d562ec2a6b31183",
+        "raw_bytes": 2445,
+        "section_bytes": 2572
+      },
+      {
+        "path": "common/CHARTER.md",
+        "sha256": "bb9fcec12117e57514e0f034552927bfc0dc087433cf4f72f59941a8a96f69b0",
+        "raw_bytes": 21395,
+        "section_bytes": 21606
+      },
+      {
+        "path": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-5-common-context.md",
+        "sha256": "cfae0479b6e5de0e20f6d2b3fb1892287576d51bc93f78f3207588d53be84c85",
+        "raw_bytes": 74122,
+        "section_bytes": 75145
+      },
+      {
+        "path": "docs/supporting/codex-usage-feedback/review_ledger.py",
+        "sha256": "846be0829dd431b3dfd66501e66c684d33b12caaf354d2b7c248cad0869113f5",
+        "raw_bytes": 4917,
+        "section_bytes": 4980
+      },
+      {
+        "path": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-5-base-context.md",
+        "sha256": "9124298c10e4f128a6d93d14916b6142abb52ceea78515c4034406535f1cbb20",
+        "raw_bytes": 20642,
+        "section_bytes": 20887
+      },
+      {
+        "path": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/adoption.json",
+        "sha256": "80f9032d0dbd5e16ff0a781ea8c7235b5fc1a2a7b363c80609283681b22d8a0a",
+        "raw_bytes": 2082,
+        "section_bytes": 1565
+      },
+      {
+        "path": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/plan-review-validation.json",
+        "sha256": "1b1554d06e6df8438ea343a70ff22571b416cd80f92302ec78a6d51b4bc5e55e",
+        "raw_bytes": 1712,
+        "section_bytes": 1486
+      },
+      {
+        "path": "docs/supporting/claude-reviewer-continuity/implementation/step-1b-attempt-1/handoff-validation.json",
+        "sha256": "855a5b865acb0b35cb94a3e436d862510d09732ec55298b603bbdc4be4a8627c",
+        "raw_bytes": 2886,
+        "section_bytes": 2505
+      },
+      {
+        "path": "docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/measure_rc2_code.py",
+        "sha256": "72f5daeaa645ade813a3cc47ecce4260ed40b79df8733023149d8d8f76f41e3b",
+        "raw_bytes": 34540,
+        "section_bytes": 34993
+      },
+      {
+        "path": "docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/excerpts/parent-plan-rc2.md",
+        "sha256": "599ea7275a32b07bead813f5a55a9e546b1ac1d04ca8bfa126097d90db780c62",
+        "raw_bytes": 24726,
+        "section_bytes": 25037
+      },
+      {
+        "path": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/rc2-code-split-declaration.json",
+        "sha256": "4a574da928f18a29800c8ca320bb06cc753a23bab0ea052bf84cbccc59d9018b",
+        "raw_bytes": 3285,
+        "section_bytes": 2668
+      },
+      {
+        "path": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-3/select_sources.py",
+        "sha256": "5e14e6b2884ebc41ba6339e2815371293199e9b29912aa066f5f2818948af930",
+        "raw_bytes": 7409,
+        "section_bytes": 7581
+      },
+      {
+        "path": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/packet_lossless_amendment.py",
+        "sha256": "43341f47a067a50313143bce059e7a99b16371eae10f650b96f0a7cc08d9f274",
+        "raw_bytes": 6559,
+        "section_bytes": 6727
+      },
+      {
+        "path": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4-validation.json",
+        "sha256": "c1a39d0ac67c15d5007966afcf0497ee8d30936303c63894e25ec420ed382aaa",
+        "raw_bytes": 9643,
+        "section_bytes": 6917
+      },
+      {
+        "path": "docs/supporting/claude-reviewer-continuity/reviews/rc2-sizing-plan-lap-4/reply.json",
+        "sha256": "68d73e3c987a35eff4cf8866129183b2e9979af5b87f415781af733c0767511b",
+        "raw_bytes": 4673,
+        "section_bytes": 1991
+      },
+      {
+        "path": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-5/authoring/handoff-validation.json",
+        "sha256": "207ff0b677344c0129b4eb68b0bcf1914631db3eddc096b85966aa50bac464c4",
+        "raw_bytes": 4755,
+        "section_bytes": 3888
+      },
+      {
+        "path": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-5-complete-change.json",
+        "sha256": "dd27593c6a71aa0bd5d41459655c28f8cdc7701893e12f1a8fda60bdef132847",
+        "raw_bytes": 229292,
+        "section_bytes": 97238
+      },
+      {
+        "path": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-5-native-context.md",
+        "sha256": "f7826624894dc62d497dc4be6757643034b6e586fa5e798ea8a0d5356f798d02",
+        "raw_bytes": 17115,
+        "section_bytes": 17392
+      },
+      {
+        "path": "codex/scripts/amc_evidence.py",
+        "sha256": "c7c02f27cadddf46cef789ba4625de2a45bd208b61cf8371dec37be8ca5a3b47",
+        "raw_bytes": 6958,
+        "section_bytes": 7091
+      }
+    ],
+    "instructions_sha256": "e077f98bce891db59a58a9a85797ce39467cff1039e120e3c0e03e36202a4e7a"
+  },
+  "session_id": "01a1dd55-a576-7410-a9d1-cc65c7be29e7",
+  "verdict": "not ready"
+}

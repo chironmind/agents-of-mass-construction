@@ -1,0 +1,18 @@
+--- a/claude/CHARTER.md
++++ b/claude/CHARTER.md
+@@ -7,7 +7,14 @@
+ 
+ - **RULE-1 The orchestrator** is one Claude Code session. Its subagents are the plugin's
+   agents, `amc:amc-*`.
+-- **RULE-3 The reviewer** is Codex, run read-only on each document, brief set or change.
++- **RULE-3, RULE-12 The reviewer** prefers Codex under the common provider/fallback policy.
++  Each document, brief set or change starts in a fresh independent read-only session with
++  complete scoped evidence. Qualified correction turns may resume that exact session
++  with verified history and complete deltas. Continued laps additionally bind native
++  turns/results and evidence history and check packet plus retained-context limits.
++  Replacement sessions and provider switches receive complete scoped evidence and
++  preserve subject, findings and remaining laps. Unavailable continuation retains the
++  qualified fresh-review route; existing standalone metadata remains valid.
+ - **RULE-13, RULE-27 One question at each stop.** Context can't be cleared
+   programmatically, so at the end of each stage the session commits everything and has the
+   user clear it: by approving the next step with plan mode's clear-context option, which

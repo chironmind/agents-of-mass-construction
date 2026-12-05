@@ -1,0 +1,1012 @@
+diff --git a/claude/scripts/amc_codex_review.py b/claude/scripts/amc_codex_review.py
+index f96020e5751710d65f3ca4ccedf99eeb3326c48f..74a5c1fa1781198bd4d2bfe65d1d8debee1ae1ac 100644
+--- a/claude/scripts/amc_codex_review.py
++++ b/claude/scripts/amc_codex_review.py
+@@ -68,9 +68,27 @@ FINAL = ("FINAL REVIEW TURN. Every evidence chunk was delivered in the previous
+ RESULT = {"ok": "ok {}", "import": "import {}", "resume": "import {} {}", "running": "running {}",
+           "recovery": "recovery-needed {}: {}", "qualified": "qualified {}"}
+ MANIFEST, RECORDING, META, SIDECAR = "manifest.json", "recording.json", "meta.json", ".meta.json"
++WITHDRAWN = "withdrawn.json"  # beside MANIFEST: a boundary withdrawal; the attempt is then final (P5 plan, design 1)
+ ATTEMPT_PREFIX, RECEIPT_PREFIX, RECEIPT_TYPE = "codex-review-", "claude-edition-codex-", "amc-claude-codex-qualification"
+ ATTEMPTS, PROFILES = Path("docs/supporting/temp/amc-claude"), Path("docs/supporting/review-profiles")
+-REVIEWS = Path("docs/supporting/reviews")
++REVIEWS = Path("docs/supporting/reviews")  # the legacy layout's ledger; `reviews` resolves the active deliverable's
++
++
++def reviews(root):
++    """The active deliverable's review ledger, relative to the project root (REVIEWS in the legacy layout)."""
++    return Path(core.deliverable_context(str(root)).paths["reviews"])
++
++
++def attempts(root):
++    """The active deliverable's attempts folder, relative to the project root: ATTEMPTS in the legacy layout and
++    ATTEMPTS/<id> in a nested one, so one deliverable's attempts never answer for another's subject and lap."""
++    context = core.deliverable_context(str(root))
++    return ATTEMPTS if context.layout == "legacy" else ATTEMPTS / context.id
++
++
++def ledgers(root):
++    """Every deliverable's review ledger, absolute: a reviewer session is never reused across deliverables."""
++    return [Path(root) / c.paths["reviews"] for c in core.amc_context.contexts(core.Source(root))]
+ PLUGIN = Path(__file__).resolve().parent.parent
+ COMMON = PLUGIN.parent / "common"
+ SCHEMA = COMMON / "schemas" / "review.schema.json"
+@@ -332,10 +350,11 @@ def preadmit(packet, schema, reviewer, largest=""):
+ def admit(root, subject, lap):
+     """(the common admission, the admitted review scope, the previous lap) (RULE-12)."""
+     try:
++        context = core.require_current_context(str(root))
+         adm = core.review_admission(str(root), subject, lap)
+         if adm.get("split"):
+             return adm, adm["review_scope"], rel(root, adm["previous"])
+-        folder = root / REVIEWS / subject
++        folder = root / reviews(root) / subject
+         done = sorted(int(m[1]) for p in folder.glob("lap-*.md") if (m := re.fullmatch(r"lap-(\d+)\.md", p.name)))
+         if done != list(range(1, len(done) + 1)) or lap != len(done) + 1:
+             raise Fail(f"lap {lap} is not the next lap of {subject}")
+@@ -344,8 +363,10 @@ def admit(root, subject, lap):
+         raise Fail(str(e))
+     if lap > limit:
+         raise Fail(f"lap {lap} is beyond {subject}'s review limit of {limit}")
+-    scope = {"subject": subject, "lap": lap, "limit": limit, **({"authorizations": receipts} if receipts else {})}
+-    return adm, scope, (REVIEWS / subject / f"lap-{lap - 1}.md").as_posix() if lap > 1 else None
++    # A nested deliverable's scope names it: the shared validation refuses the recording otherwise (plan lap 1, P1-1).
++    scope = {"subject": subject, "lap": lap, "limit": limit, **({"authorizations": receipts} if receipts else {}),
++             **({"deliverable": context.id} if context.layout == "nested" else {})}
++    return adm, scope, (reviews(root) / subject / f"lap-{lap - 1}.md").as_posix() if lap > 1 else None
+ 
+ 
+ # ---- the binding and the receipt (§6.9) ----
+@@ -416,10 +437,10 @@ class Attempt:
+ 
+     @classmethod
+     def create(cls, root, dispatch):
+-        (root / ATTEMPTS).mkdir(parents=True, exist_ok=True)
++        (root / attempts(root)).mkdir(parents=True, exist_ok=True)
+         if not (root / core.TEMP / ".gitignore").exists():
+             (root / core.TEMP / ".gitignore").write_text("*\n")
+-        folder = root / ATTEMPTS / (ATTEMPT_PREFIX + dispatch["attempt_id"])
++        folder = root / attempts(root) / (ATTEMPT_PREFIX + dispatch["attempt_id"])
+         folder.mkdir(mode=0o700)
+         atomic(folder / MANIFEST, dumps({"attempt_id": dispatch["attempt_id"], "dispatch": dispatch,
+                                          "dispatch_sha256": sha(canonical(dispatch)), "state": "prepared",
+@@ -428,7 +449,13 @@ class Attempt:
+ 
+     @staticmethod
+     def all(root):
+-        return [Attempt(p) for p in sorted((root / ATTEMPTS).glob(ATTEMPT_PREFIX + "*")) if (p / MANIFEST).is_file()]
++        return [Attempt(p) for p in sorted((root / attempts(root)).glob(ATTEMPT_PREFIX + "*")) if (p / MANIFEST).is_file()]
++
++    @staticmethod
++    def everywhere(root):
++        """Every deliverable's attempts: the legacy folder, then each `<id>` folder beside its attempts."""
++        folders = [root / ATTEMPTS] + sorted(p for p in (root / ATTEMPTS).glob("d[0-9]*") if p.is_dir())
++        return [Attempt(p) for f in folders for p in sorted(f.glob(ATTEMPT_PREFIX + "*")) if (p / MANIFEST).is_file()]
+ 
+     def save(self, **changes):
+         self.m.update(changes)
+@@ -437,6 +464,15 @@ class Attempt:
+     def recording(self):
+         return json.loads((self.dir / RECORDING).read_text()) if (self.dir / RECORDING).exists() else None
+ 
++    def withdrawn(self):
++        """The boundary withdrawal that made this attempt final, or None. Other bytes raise: unknown state refuses."""
++        if not (self.dir / WITHDRAWN).exists():
++            return None
++        value = json.loads((self.dir / WITHDRAWN).read_text())
++        if not isinstance(value, dict) or not isinstance(value.get("record"), str) or value.get("attempt_id") != self.id:
++            raise ValueError(f"malformed {WITHDRAWN} in {self.dir}")
++        return value
++
+     def alive(self):
+         """A recorded process group or helper (never this process) is still running."""
+         pids = d(self.m.get("pids"))
+@@ -906,6 +942,30 @@ def finish(a, version):
+ 
+ # ---- recovery (§6.8) ----
+ 
++def pending_kind(a, paths):
++    """What an attempt still owes at a deliverable boundary (P5 plan, design 1), read without saving anything:
++    None when it is final; else review-recording, review-running, review-result (a result that is not recorded yet:
++    never withdrawn, it is imported or recovered) or review-attempt (dead, without a result: the only kind a
++    withdrawal may make final). The evidence is `inspect`'s own; evidence that cannot be read counts as a result."""
++    if a.withdrawn():
++        return None
++    if "probe" in d(a.m.get("dispatch")):  # a qualification probe: receipt evidence, never a lap to record
++        return "review-running" if a.alive() else None
++    if (a.recording() or {}).get("state") not in (None, "complete", "aborted"):
++        return "review-recording"
++    state, turns = a.m.get("state"), a.m.get("turns") or []
++    if state in ("recorded", "failed", "stopped", "replaceable"):
++        return None
++    if a.alive():
++        return "review-running"
++    if state in ("validated", "recovery-needed") or (turns and d(turns[-1]).get("label") == "final" and d(turns[-1]).get("status")):
++        return "review-result"
++    try:
++        return "review-result" if final_reply(paths["codex_sessions"], Path(paths["reviewer_cwd"]) / a.id) else "review-attempt"
++    except (OSError, KeyError, TypeError):
++        return "review-result"
++
++
+ def final_reply(sessions, reviewer):
+     """Whether a native rollout run in `reviewer` holds an agent message after the final-review control message."""
+     for path in sorted(Path(sessions).rglob("rollout-*.jsonl")):
+@@ -926,10 +986,13 @@ def final_reply(sessions, reviewer):
+ def inspect(root, subject, lap, paths, version):
+     """The result line for an earlier attempt of this subject and lap, or None when a new one may start."""
+     mine = [a for a in Attempt.all(root) if (a.m["dispatch"].get("subject"), a.m["dispatch"].get("lap")) == (subject, lap)]
++    bound = core.deliverable_context(str(root))
++    if bound.layout == "nested" and any(d(a.m["dispatch"].get("review_scope")).get("deliverable") != bound.id for a in mine):
++        raise Fail("an attempt in this deliverable's folder is bound to another deliverable")
+     for a in mine:
+         if (a.recording() or {}).get("state") not in (None, "complete", "aborted"):
+             return RESULT["resume"].format(rel(root, a.dir), rel(root, a.dir / RECORDING))
+-    if (root / REVIEWS / subject / f"lap-{lap}.md").exists() or any(a.m["state"] == "recorded" for a in mine):
++    if (root / reviews(root) / subject / f"lap-{lap}.md").exists() or any(a.m["state"] == "recorded" for a in mine):
+         raise Fail("lap already recorded")
+     for a in mine:
+         state, where, reviewer = a.m["state"], rel(root, a.dir), Path(paths["reviewer_cwd"]) / a.id
+@@ -937,7 +1000,7 @@ def inspect(root, subject, lap, paths, version):
+             return RESULT["import"].format(where)
+         if state == "recovery-needed":
+             raise Line(RESULT["recovery"].format(where, a.m.get("why")))
+-        if state in ("failed", "stopped", "replaceable"):
++        if state in ("failed", "stopped", "replaceable") or a.withdrawn():
+             continue
+         end = time.monotonic() + RUNNING_WAIT
+         while a.alive() and time.monotonic() < end:
+@@ -967,11 +1030,11 @@ def inspect(root, subject, lap, paths, version):
+ 
+ def forbidden_ids(root):
+     ids = {os.environ[k] for k in ("CODEX_THREAD_ID", "CODEX_SESSION_ID") if os.environ.get(k)}
+-    for path in sorted((root / REVIEWS).rglob("lap-*")):
++    for path in sorted(p for ledger in ledgers(root) for p in ledger.rglob("lap-*")):
+         with contextlib.suppress(core.CheckError, OSError, ValueError, AttributeError):
+             ids.add(json.loads(path.read_text()).get("session_id") if path.name.endswith(SIDECAR)
+                     else core.parse_frontmatter(path).get("codex_session"))
+-    return sorted(i for i in ids | {d(a.m.get("thread")).get("id") for a in Attempt.all(root)} if isinstance(i, str) and i)
++    return sorted(i for i in ids | {d(a.m.get("thread")).get("id") for a in Attempt.everywhere(root)} if isinstance(i, str) and i)
+ 
+ 
+ def cmd_codex_review(args):
+@@ -1035,10 +1098,10 @@ def cmd_review_bound(args):
+         return core.cmd_review(args)
+     if meta.get("transport") != TRANSPORT:
+         return ["new Claude-edition Codex laps come from codex-review"]
+-    out = Path(args.out).resolve().as_posix()
+-    if "/docs/supporting/reviews/" not in out:
+-        return ["--out must be docs/supporting/reviews/<subject>/lap-<n>.md"]
+-    root = Path(out.rsplit("/docs/supporting/reviews/", 1)[0])
++    try:
++        root = core.review_location(args.out)[0]
++    except core.CheckError:
++        return ["--out must be the active deliverable's supporting/reviews/<subject>/lap-<n>.md"]
+     try:
+         with dispatch_lock(root):
+             return record(root, args, meta)
+@@ -1054,10 +1117,12 @@ def arguments(root, args):
+ 
+ def record(root, args, meta):
+     aid = str(d(meta.get("dispatch")).get("attempt_id"))
+-    folder = root / ATTEMPTS / (ATTEMPT_PREFIX + aid)
++    folder = root / attempts(root) / (ATTEMPT_PREFIX + aid)
+     if not re.fullmatch(r"[0-9TZ]+-[0-9a-f]+", aid) or not (folder / MANIFEST).is_file():
+         raise Fail("no review attempt for this metadata")
+     a = Attempt(folder)
++    if a.withdrawn():
++        raise Fail("this attempt was withdrawn at a deliverable boundary")
+     rec = a.recording()
+     if rec and rec["state"] == "complete":
+         raise Fail("this attempt is already recorded")
+@@ -1089,7 +1154,7 @@ def flush(path):
+             os.close(fd)
+ 
+ 
+-def intent_problem(a, rec, expected, meta):
++def intent_problem(root, a, rec, expected, meta):
+     """Why the persisted intent, or a payload source it names, is not this attempt's own transaction; else None."""
+     m, dispatch, args = a.m, a.m["dispatch"], d(rec.get("args"))
+     own = [sha((a.dir / n).read_bytes()) if (a.dir / n).is_file() else None for n in ("instructions.md", "reply.json", META)]
+@@ -1099,7 +1164,7 @@ def intent_problem(a, rec, expected, meta):
+         return "the expected lap or sidecar bytes differ from the intent"
+     if sha(canonical(dispatch)) != m["dispatch_sha256"] or rec.get("admission") != dispatch["review_scope"] or [
+             args.get(k) for k in ("out", "lap", "previous", "prompt", "reply", "meta")] != [
+-            (REVIEWS / dispatch["subject"] / f"lap-{dispatch['lap']}.md").as_posix(), dispatch["lap"], dispatch["previous"], *own]:
++            (reviews(root) / dispatch["subject"] / f"lap-{dispatch['lap']}.md").as_posix(), dispatch["lap"], dispatch["previous"], *own]:
+         return "the intent is not this attempt's recording"
+     if m["state"] == "recorded" and m.get("recorded") != hashes:
+         return "the attempt is marked recorded with other bytes"
+@@ -1118,7 +1183,7 @@ def steps(root, a, args, rec):
+         a.save(state="recovery-needed", why=why)
+         raise Line(RESULT["recovery"].format(where, detail))
+ 
+-    if why := intent_problem(a, rec, expected, meta):
++    if why := intent_problem(root, a, rec, expected, meta):
+         refuse(why, why)
+     if found is not None and not expected.startswith(found):
+         refuse("a lap file with other bytes", f"{out.name} holds bytes this transaction did not write")
+@@ -1150,8 +1215,8 @@ def verify(root, a, args, meta):
+     """Every check before the intent; returns the expected lap text, from the common rendering, and the scope."""
+     m, dispatch = a.m, a.m["dispatch"]
+     subject, lap, out = dispatch["subject"], dispatch["lap"], Path(args.out).resolve()
+-    if out != (root / REVIEWS / subject / f"lap-{lap}.md").resolve() or args.lap != lap:
+-        raise Fail(f"--out and --lap must be {REVIEWS / subject / f'lap-{lap}.md'} and {lap}")
++    if out != (root / reviews(root) / subject / f"lap-{lap}.md").resolve() or args.lap != lap:
++        raise Fail(f"--out and --lap must be {reviews(root) / subject / f'lap-{lap}.md'} and {lap}")
+     if out.exists():
+         raise Fail(f"{out.name} exists and this attempt did not write it")
+     if m["state"] != "validated" or (a.dir / META).read_bytes() != Path(args.meta).read_bytes():
+diff --git a/claude/scripts/amc_host.py b/claude/scripts/amc_host.py
+index 470be35e70d80644edd297ea3dfd7894bf52ea98..efbec8b85bbfa2b5a3c1ee427157ac5974fa9124 100644
+--- a/claude/scripts/amc_host.py
++++ b/claude/scripts/amc_host.py
+@@ -17,6 +17,10 @@ looks for:
+     codex-qualify                         the qualification receipt for that route (RULE-3, RULE-30)
+     review (wrapped)                      records a codex-review attempt once, with its sidecar
+   usage_status(root)                    the usage block of `status` (RULE-28, RULE-32)
++  deliverable_boundary(root, context)   what this edition has saved that must be settled before the next
++                                        deliverable starts or another host takes over (RULE-5, RULE-33)
++  resolve_deliverable_boundary(root, context, decision)
++                                        withdraws exactly the reviewer attempts a committed decision names
+ 
+ The reviewer route lives in amc_codex_review.py and amc_codex_rpc.py; this module loads it.
+ 
+@@ -127,6 +131,9 @@ CHECK_CALL = (r"(?:amc_check\.py[\"']?(?:\s+--host(?:\s+|=)(?:\"[^\"]*\"|'[^']*'
+               r"|\$\{?[A-Za-z_]\w*\}?)\s+")
+ STAGE_CALL = re.compile(CHECK_CALL + r"stage (intake|spec|plan|briefs|build|merge)(?: --phase (\d+))?\b")
+ LOCK_TAKE = re.compile(CHECK_CALL + r"lock take\b")
++# What `amc_check.py stage` prints in a project with a deliverable index (contracts C1). A project without one prints
++# `stage <stage>[ phase <N>]`, which names no deliverable.
++STAGE_MARK = re.compile(r"^stage (?:intake|spec|plan|briefs|build|merge) deliverable (d\d{4,})(?: phase \d+)?$", re.M)
+ 
+ 
+ def _session_stage(d, current):
+@@ -153,6 +160,35 @@ def _session_stage(d, current):
+     return current
+ 
+ 
++def _session_deliverable(d, scope):
++    """Move `scope` ({"id": deliverable or None, "calls": tool-use ids of `stage` calls}) past line `d` of a main
++    transcript: `id` becomes the deliverable that a `stage` call's own result prints (`answered` then names that
++    call), and `lock take` resets it.
++    None is unknown: nothing is inferred from the command text or from a phase number (RULE-32, contracts C1)."""
++    m = d.get("message")
++    content = m.get("content") if isinstance(m, dict) else None
++    if not isinstance(content, list):
++        return scope
++    for block in content:
++        if not isinstance(block, dict):
++            continue
++        if d.get("type") == "assistant" and block.get("type") == "tool_use" and block.get("name") == "Bash":
++            command = block["input"].get("command") if isinstance(block.get("input"), dict) else None
++            if isinstance(command, str) and "amc_check.py" in command:
++                if LOCK_TAKE.search(command):
++                    scope["id"] = None
++                if STAGE_CALL.search(command) and isinstance(block.get("id"), str):
++                    scope["calls"].add(block["id"])
++        elif d.get("type") == "user" and block.get("type") == "tool_result" and block.get("tool_use_id") in scope["calls"]:
++            body = block.get("content")
++            text = body if isinstance(body, str) else "\n".join(
++                x["text"] for x in body if isinstance(x, dict) and isinstance(x.get("text"), str)) if isinstance(body, list) else ""
++            found = STAGE_MARK.findall(text)
++            if found:
++                scope["id"], scope["answered"] = found[-1], block["tool_use_id"]
++    return scope
++
++
+ def claude_transcripts(projects, root):
+     """The project's Claude transcripts in usage's file order (each main one, then its subagents),
+     as dicts: path, session (the main file's stem), agent (id or None), role, and stage (a
+@@ -197,16 +233,30 @@ def claude_transcripts(projects, root):
+ 
+ def read_claude_messages(projects, root):
+     """Every assistant message of the project's sessions and their subagents, deduplicated by
+-    message id, as dicts: time, stage, role, model, and the four token counts."""
+-    messages, seen_ids = [], set()
++    message id, as dicts: time, stage, deliverable (an id, or None when no marker recorded one), role, model, and
++    the four token counts. A subagent has the deliverable its session was in when it started."""
++    messages, seen_ids, moves = [], set(), {}  # moves: session -> [(time, deliverable)], in transcript order
+     for tr in claude_transcripts(projects, root):
+         agent, role, stage = tr["agent"], tr["role"], tr["stage"]
+         current = "session"  # main transcripts: moved by the stage and lock markers in Bash calls
++        scope, deliverable, placed = {"id": None, "calls": set()}, None, not agent
++        counted, asked = {}, {}  # message id -> its counted message; a stage call's tool-use id -> its message id
+         for d in _json_lines(tr["path"]):
+             m = d.get("message")
+             if not agent:
+                 current = _session_stage(d, current)
+                 stage = current
++                before, calls = scope["id"], set(scope["calls"])
++                deliverable = _session_deliverable(d, scope)["id"]
++                asked.update(dict.fromkeys(scope["calls"] - calls, (m.get("id") or d.get("uuid")) if isinstance(m, dict) else None))
++                answered = counted.get(asked.get(scope.pop("answered", None)))
++                if answered is not None:  # the stage call itself belongs to the deliverable its result names
++                    answered["deliverable"] = deliverable
++                if deliverable != before and _line_time(d) is not None:
++                    moves.setdefault(tr["session"], []).append((_line_time(d), deliverable))
++            elif not placed and _line_time(d) is not None:
++                placed = True
++                deliverable = next((who for when, who in reversed(moves.get(tr["session"], [])) if when <= _line_time(d)), None)
+             if d.get("type") != "assistant" or not isinstance(m, dict) or not isinstance(m.get("usage"), dict):
+                 continue
+             if m.get("model") == "<synthetic>":
+@@ -217,11 +267,12 @@ def read_claude_messages(projects, root):
+                 continue
+             seen_ids.add(key)
+             u = m["usage"]
+-            messages.append({"time": t, "stage": stage, "role": role, "model": m.get("model") or "?",
++            messages.append({"time": t, "stage": stage, "deliverable": deliverable, "role": role, "model": m.get("model") or "?",
+                              "input": u.get("input_tokens") or 0,
+                              "cache_write": u.get("cache_creation_input_tokens") or 0,
+                              "cache_read": u.get("cache_read_input_tokens") or 0,
+                              "output": u.get("output_tokens") or 0})
++            counted[key] = messages[-1]
+     return messages
+ 
+ 
+@@ -279,7 +330,11 @@ def isolated_attempts(root):
+     """{attempt id: recorded thread id or None}: this project's known isolated review attempts, from
+     committed lap sidecars, committed qualification receipts and attempt manifests (§6.11)."""
+     root, found = Path(root), {}
+-    for path in sorted((root / "docs/supporting/reviews").rglob("lap-*.meta.json")):
++    try:
++        ledgers = _review.ledgers(root)
++    except (CheckError, ValueError):  # an unreadable deliverable index must not break usage
++        ledgers = [root / _review.REVIEWS]
++    for path in sorted(p for ledger in ledgers for p in ledger.rglob("lap-*.meta.json")):
+         meta = _load(path)
+         if meta.get("transport") == _review.TRANSPORT:
+             found[(meta.get("dispatch") or {}).get("attempt_id")] = meta.get("session_id")
+@@ -287,7 +342,8 @@ def isolated_attempts(root):
+         for probe in _load(path).get("probes") or []:
+             if isinstance(probe, dict):
+                 found.setdefault(probe.get("attempt_id"), probe.get("thread_id"))
+-    for path in sorted((root / _review.ATTEMPTS).glob("codex-review-*/manifest.json")):
++    for path in sorted([*(root / _review.ATTEMPTS).glob("codex-review-*/manifest.json"),
++                        *(root / _review.ATTEMPTS).glob("d[0-9]*/codex-review-*/manifest.json")]):
+         m = _load(path)
+         found.setdefault(m.get("attempt_id"), (m.get("thread") or {}).get("id"))
+     found.pop(None, None)
+@@ -337,18 +393,24 @@ def latest_codex_weekly(sessions, scan=20):
+ 
+ 
+ def _lap_sessions(root):
+-    """{codex session id: (subject, lap, the attempt its sidecar names or None)} from the lap files."""
+-    base = Path(root) / "docs" / "supporting" / "reviews"
++    """{codex session id: (subject, lap, the attempt its sidecar names or None, the deliverable or None)} from the
++    lap files of every deliverable's ledger. The deliverable is None in a project without an index."""
++    try:
++        ledgers = [(Path(root) / c.paths["reviews"], c.id if c.index_hash else None)
++                   for c in core.amc_context.contexts(core.Source(root))]  # noqa: F821
++    except (CheckError, ValueError):  # an unreadable deliverable index must not break usage
++        ledgers = [(Path(root) / _review.REVIEWS, None)]
+     found = {}
+-    for path in sorted(base.rglob("lap-*.md")) if base.is_dir() else []:
+-        m = re.fullmatch(r"lap-(\d+)\.md", path.name)
+-        try:
+-            fields = parse_frontmatter(path)
+-        except (CheckError, OSError, UnicodeDecodeError):
+-            continue
+-        if m and fields.get("codex_session"):
+-            attempt = (_load(path.with_suffix(".meta.json")).get("dispatch") or {}).get("attempt_id")
+-            found[fields["codex_session"]] = (path.parent.relative_to(base).as_posix(), int(m.group(1)), attempt)
++    for base, deliverable in ledgers:
++        for path in sorted(base.rglob("lap-*.md")) if base.is_dir() else []:
++            m = re.fullmatch(r"lap-(\d+)\.md", path.name)
++            try:
++                fields = parse_frontmatter(path)
++            except (CheckError, OSError, UnicodeDecodeError):
++                continue
++            if m and fields.get("codex_session"):
++                attempt = (_load(path.with_suffix(".meta.json")).get("dispatch") or {}).get("attempt_id")
++                found[fields["codex_session"]] = (path.parent.relative_to(base).as_posix(), int(m.group(1)), attempt, deliverable)
+     return found
+ 
+ 
+@@ -367,8 +429,9 @@ def usage_report(root, paths, frm=None, to=None, now=None):
+     for m in read_claude_messages(paths["claude_projects"], root):
+         if (frm and m["time"] < frm) or m["time"] > to:
+             continue
+-        g = groups.setdefault((m["stage"], m["role"], m["model"]),
+-                              {"stage": m["stage"], "role": m["role"], "model": m["model"], "calls": 0,
++        g = groups.setdefault((m["deliverable"] or "", m["stage"], m["role"], m["model"]),
++                              {**({"deliverable": m["deliverable"]} if m["deliverable"] else {}),
++                               "stage": m["stage"], "role": m["role"], "model": m["model"], "calls": 0,
+                                **{k: 0 for k in TOKEN_KINDS}})
+         g["calls"] += 1
+         for k in TOKEN_KINDS:
+@@ -386,10 +449,12 @@ def usage_report(root, paths, frm=None, to=None, now=None):
+         lap = laps_by_session.get(s["id"])
+         if lap and (s["attempt"] is None or lap[2] == s["attempt"]):  # an isolated lap's sidecar names its attempt
+             entry["subject"], entry["lap"] = lap[:2]
++            if lap[3]:
++                entry["deliverable"] = lap[3]
+             laps.append(entry)
+         else:
+             unattributed.append(entry)
+-    laps.sort(key=lambda e: (e["subject"], e["lap"]))
++    laps.sort(key=lambda e: (e.get("deliverable", ""), e["subject"], e["lap"]))
+     weekly = latest_codex_weekly(paths["codex_sessions"])
+     return {"window": {"from": frm.isoformat(timespec="seconds") if frm else None,
+                        "to": to.isoformat(timespec="seconds")},
+@@ -401,9 +466,11 @@ def format_usage(report):
+     w = report["window"]
+     out = [f"window: {w['from'] or 'the beginning'} to {w['to']}", ""]
+     cols = ("calls",) + TOKEN_KINDS + ("total",)
+-    head = f"{'stage':<16}{'role':<10}{'model':<24}" + "".join(f"{c:>14}" for c in cols)
++    scoped = any("deliverable" in r for r in report["claude"])  # a column only where a deliverable is recorded
++    lead = lambda r: r.get("deliverable", "").ljust(8) if scoped else ""
++    head = (f"{'id':<8}" if scoped else "") + f"{'stage':<16}{'role':<10}{'model':<24}" + "".join(f"{c:>14}" for c in cols)
+     out.append(head)
+-    line = lambda a, b, c, r: a.ljust(16) + b.ljust(10) + c.ljust(24) + "".join(f"{r[k]:>14,}" for k in cols)
++    line = lambda a, b, c, r: lead(r) + a.ljust(16) + b.ljust(10) + c.ljust(24) + "".join(f"{r[k]:>14,}" for k in cols)
+     for r in report["claude"]:
+         out.append(line(r["stage"], r["role"], r["model"], r))
+     sums = {}
+@@ -417,7 +484,7 @@ def format_usage(report):
+     out.append(line("TOTAL", "", "", {k: sum(s[k] for s in sums.values()) for k in cols}))
+     out += ["", "codex laps (subject, lap, session, input, cached, output, total):"]
+     for e in report["codex"]["laps"]:
+-        out.append(f"  {e['subject']}  lap-{e['lap']}  {e['session']}  {e['input']:,}  {e['cached']:,}  "
++        out.append(f"  {e['deliverable'] + '  ' if 'deliverable' in e else ''}{e['subject']}  lap-{e['lap']}  {e['session']}  {e['input']:,}  {e['cached']:,}  "
+                    f"{e['output']:,}  {e['total']:,}")
+     if not report["codex"]["laps"]:
+         out.append("  none")
+@@ -536,8 +603,9 @@ def cmd_budget(args):
+         est = _estimate(records, kind, role, window, default)
+         if reading["pct"] + est * count + reserve >= maxima[window] and failed is None:
+             failed = (window, reading, est)
++    context = core.deliverable_context(root)  # noqa: F821
+     record = {"time": now.isoformat(timespec="seconds"), "kind": kind, "role": role, "count": count,
+-              "admitted": failed is None,
++              **({"deliverable": context.id} if context.index_hash else {}), "admitted": failed is None,
+               "readings": {w: {"pct": r["pct"], "resets_at": _iso(r["resets_at"])}
+                            for w, (r, _) in readings.items() if r is not None}}
+     with open(log, "a") as f:
+@@ -558,12 +626,108 @@ def usage_status(root, paths=None):
+                for w, (r, _) in read_windows(paths, now).items()}
+     report = usage_report(root, paths, now=now)
+     return {"windows": windows,
+-            "tokens": [{k: r[k] for k in ("stage", "role", "model") + TOKEN_KINDS} for r in report["claude"]],
+-            "codex": {"laps": [{k: e[k] for k in ("subject", "lap", "session", "total")}
++            "tokens": [{k: r[k] for k in ("deliverable", "stage", "role", "model") + TOKEN_KINDS if k in r} for r in report["claude"]],
++            "codex": {"laps": [{k: e[k] for k in ("deliverable", "subject", "lap", "session", "total") if k in e}
+                                for e in report["codex"]["laps"]],
+                       "unattributed": sum(e["total"] for e in report["codex"]["unattributed"])}}
+ 
+ 
++# ---- the deliverable boundary (RULE-5, RULE-33; docs/supporting/deliverables-claude/plan.md, design 1) ----
++
++WITHDRAWABLE = "review-attempt"  # dead, without a result: the only kind a withdrawal may make final
++
++
++def _boundary(root):
++    """What this edition has saved outside its committed stage records, as [(pending item, attempt or None)]:
++    unmerged brief markers and brief worktrees, and reviewer attempts that are not final. Read-only. A malformed
++    marker or manifest raises ValueError, so unknown state refuses. The run lock is not read: `deliverable-start`
++    and a host transition hold it while they ask, and another run's lock already refuses both."""
++    root = Path(root).resolve()
++    try:
++        common = _require_common(root)
++    except CheckError as e:
++        raise ValueError(str(e)) from None
++    check = f"python3 {Path(core.__file__).resolve()} --host {Path(__file__).resolve().parent.parent}"  # noqa: F821
++    found = []
++
++    def add(ident, kind, record, resume, attempt=None):
++        found.append(({"id": ident, "kind": kind, "record": str(record), "resume": resume}, attempt))
++
++    runs = common / "amc-runs"
++    for marker in sorted(runs.rglob("*.json")) if runs.is_dir() else []:
++        try:
++            state = json.loads(marker.read_text()).get("state")
++        except (OSError, ValueError, AttributeError):
++            state = None
++        if not isinstance(state, str) or not core.RUN_STATE.fullmatch(state):  # noqa: F821
++            raise ValueError(f"Malformed brief marker: {marker}")
++        if state != "merged":
++            add("brief:" + marker.relative_to(runs).with_suffix("").as_posix(), "brief-recovery", marker, COMMAND_PREFIX + "pbbm")
++    listing = core._git_run(root, ["worktree", "list", "--porcelain"])  # noqa: F821
++    if listing.returncode:
++        raise ValueError("Cannot list the Git worktrees")
++    for block in listing.stdout.split("\n\n"):
++        lines = block.splitlines()
++        branch = next((m[1] for line in lines if (m := re.fullmatch(r"branch refs/heads/(amc/(?:d[0-9]+/)?brief/.+)", line))), None)
++        if branch:
++            where = next((line[len("worktree "):] for line in lines if line.startswith("worktree ")), branch)
++            add("worktree:" + branch, "brief-recovery", where, COMMAND_PREFIX + "pbbm")
++    paths = _usage_paths()
++    for a in _review.Attempt.everywhere(root):
++        dispatch = a.m.get("dispatch") if isinstance(a.m, dict) else None
++        if not isinstance(dispatch, dict) or not isinstance(a.m.get("state"), str):
++            raise ValueError(f"Malformed reviewer attempt: {a.dir}")
++        kind = _review.pending_kind(a, paths)
++        if kind is None:
++            continue
++        lap = (f"qualification probe {dispatch['probe']}" if "probe" in dispatch
++               else f"{dispatch.get('subject')} lap {dispatch.get('lap')}")
++        again = f"dispatch {lap} again with `{check} codex-review`"
++        resume = {
++            "review-recording": f"rerun `{check} review` with the arguments in {a.dir / _review.RECORDING}",
++            "review-running": f"wait for attempt {a.id} to stop, then read the boundary again: {check} context --root {root} --boundary",
++            "review-result": (f"the owner decides (host file, \"Review lap\", recovery-needed): {a.m.get('why')}"
++                              if a.m["state"] == "recovery-needed" else
++                              f"{again}: it prints `import` without a model call; then record the lap"),
++            WITHDRAWABLE: (f"{again}, or withdraw it: {check} deliverable-resolve --root {root} "
++                           "--decision <a committed record under docs/supporting/project-decisions/>"),
++        }[kind]
++        add("review:" + a.id, kind, a.dir, resume, a)
++    return found
++
++
++def deliverable_boundary(root, context):
++    """The read-only boundary hook: {"host": "claude", "pending": [{id, kind, record, resume}]}."""
++    return {"host": "claude", "pending": [item for item, _ in _boundary(root)]}
++
++
++def resolve_deliverable_boundary(root, context, decision):
++    """Withdraw exactly the pending reviewer attempts that a committed project decision names. Only an attempt
++    that is dead and holds no result can be withdrawn: a result is imported or recovered, never discarded here.
++    The attempt's own files stay as they are; `withdrawn.json` beside its manifest makes it final for this hook
++    and for the reviewer route. Nothing is granted and no host is activated."""
++    ids = decision.get("ids") if isinstance(decision, dict) else None
++    if (not isinstance(decision, dict) or set(decision) != {"host", "context", "ids", "action", "record"}
++            or decision["host"] != "claude" or decision["action"] != "withdraw" or not isinstance(decision["record"], str)
++            or not isinstance(context, dict)
++            or decision["context"] != {k: context.get(k) for k in ("id", "layout", "base", "index_hash")}
++            or not isinstance(ids, list) or not ids or not all(isinstance(i, str) for i in ids) or len(set(ids)) != len(ids)):
++        raise ValueError("Withdrawal must bind this host, deliverable and exact pending IDs")
++    pending = {item["id"]: (item, attempt) for item, attempt in _boundary(root)}
++    if any(i not in pending for i in ids):
++        raise ValueError("Pending intent changed; record a decision against the current boundary")
++    kept = [i for i in ids if pending[i][0]["kind"] != WITHDRAWABLE]
++    if kept:
++        raise ValueError("Only a reviewer attempt that is dead and holds no result can be withdrawn; "
++                         "settle these by their resume route: " + ", ".join(kept))
++    for i in ids:
++        a = pending[i][1]
++        _review.atomic(a.dir / _review.WITHDRAWN, _review.dumps({
++            "attempt_id": a.id, "record": decision["record"], "context": decision["context"],
++            "state": a.m["state"], "time": core._now()}))  # noqa: F821
++    return {"host": "claude", "resolved": ids, "pending": deliverable_boundary(root, context)["pending"]}
++
++
+ def register(sub):
+     """This host's subcommands, added to the common script's parser; returns name -> function.
+     `review` is returned as the recording wrapper, which calls the common `cmd_review` (§6.7)."""
+diff --git a/claude/tests/test_codex_review.py b/claude/tests/test_codex_review.py
+index 2a5018f978dd1f87a80a089e8e037f215cab7bad..289885d57ae60abab6423f62af129412c9dd80b1 100644
+--- a/claude/tests/test_codex_review.py
++++ b/claude/tests/test_codex_review.py
+@@ -961,6 +961,258 @@ class Recovery(Base):
+         self.assertEqual(self.launches(), [])
+ 
+ 
++class Boundary(Base):
++    """The deliverable boundary hooks (docs/supporting/deliverables-claude/plan.md, design 1; contracts C1):
++    what this edition reports as pending, and the only thing a withdrawal may settle."""
++
++    def context(self):
++        return core.deliverable_context(self.root).as_dict()
++
++    def pending(self):
++        report = amc.deliverable_boundary(self.root, self.context())
++        self.assertEqual(report["host"], "claude")
++        for item in report["pending"]:
++            self.assertEqual(set(item), {"id", "kind", "record", "resume"})
++            self.assertTrue(all(isinstance(v, str) and v for v in item.values()), item)
++        return {i["id"]: i["kind"] for i in report["pending"]}
++
++    def decision(self, *ids, **changes):
++        pin = {k: self.context()[k] for k in ("id", "layout", "base", "index_hash")}
++        return {"host": "claude", "context": pin, "ids": list(ids), "action": "withdraw",
++                "record": "docs/supporting/project-decisions/withdraw.md", **changes}
++
++    def resolve(self, *ids, **changes):
++        return amc.resolve_deliverable_boundary(self.root, self.context(), self.decision(*ids, **changes))
++
++    def dead(self, subject, reply_in_rollout):
++        """An attempt whose processes are gone before its final turn was persisted, as Recovery's c and e."""
++        a = self.ok(subject=subject)
++        a.save(state="turn-1-completed", turns=a.m["turns"][:2])
++        if not reply_in_rollout:
++            path = Path(a.m["thread"]["path"])
++            lines = path.read_bytes().splitlines(keepends=True)
++            path.write_bytes(b"".join(lines[:max(i for i, x in enumerate(lines) if b"FINAL REVIEW TURN" in x)]))
++        return a
++
++    def marker(self, name, state):
++        path = core._require_common(self.root) / "amc-runs" / f"{name}.json"
++        path.parent.mkdir(parents=True, exist_ok=True)
++        path.write_text(state if state.startswith("{") or state == "torn" else json.dumps({"state": state}))
++        return path
++
++    def test_clear_project_final_attempts_and_the_command(self):
++        probes = [a for a in rv.Attempt.all(self.root) if "probe" in a.m["dispatch"]]
++        self.assertEqual((len(probes), {a.m["state"] for a in probes}), (7, {"validated"}))  # the qualification's own
++        self.assertEqual(self.pending(), {})
++        a = self.ok()
++        self.assertEqual(self.record(a)[0], 0)
++        b = self.ok(subject="b")
++        b.save(state="failed")
++        self.assertEqual(self.pending(), {})
++        code, out = run("context", "--root", self.root, "--boundary")
++        self.assertEqual((code, json.loads(out)), (0, {"host": "claude", "pending": []}))
++
++    def test_brief_markers_and_worktrees(self):
++        self.marker("phase-1/done", "merged")
++        self.assertEqual(self.pending(), {})
++        self.marker("phase-1/a", "gate")
++        self.marker("d0002/phase-1/b", "lap-2")
++        git(self.root, "worktree", "add", "-q", "-b", "amc/brief/phase-1/c", self.root.parent / f"{self.root.name}-wt")
++        git(self.root, "worktree", "add", "-q", "-b", "amc/phase-1", self.root.parent / f"{self.root.name}-phase")
++        self.assertEqual(self.pending(), {"brief:phase-1/a": "brief-recovery", "brief:d0002/phase-1/b": "brief-recovery",
++                                          "worktree:amc/brief/phase-1/c": "brief-recovery"})
++        with self.assertRaisesRegex(ValueError, "Only a reviewer attempt"):
++            self.resolve("brief:phase-1/a")
++        for bad in ("torn", '{"state": "paused"}', "[]"):
++            path = self.marker("phase-2/x", bad)
++            with self.assertRaisesRegex(ValueError, "Malformed brief marker"):
++                self.pending()
++            code, out = run("context", "--root", self.root, "--boundary")
++            self.assertEqual(code, 1)
++            self.assertIn("Host boundary cannot be read", out)
++            path.unlink()
++
++    def test_attempt_kinds_are_read_without_saving(self):
++        result = self.ok(subject="validated")
++        final = self.ok(subject="final")
++        final.save(state=f"turn-{len(final.m['turns']) - 1}-completed")
++        reply = self.dead("reply", reply_in_rollout=True)
++        nothing = self.dead("nothing", reply_in_rollout=False)
++        recording = self.ok(subject="recording")
++        rv.atomic(recording.dir / rv.RECORDING, rv.dumps({"state": "lap-written"}))
++        sleeper = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(30)"], start_new_session=True)
++        self.addCleanup(lambda: (sleeper.kill(), sleeper.wait()))
++        running = self.ok(subject="running")
++        running.save(state="turn-1-sent", pids={"pgid": sleeper.pid})
++        before = {a.id: (a.dir / rv.MANIFEST).read_bytes() for a in rv.Attempt.all(self.root)}
++        self.assertEqual(self.pending(), {
++            f"review:{result.id}": "review-result", f"review:{final.id}": "review-result", f"review:{reply.id}": "review-result",
++            f"review:{nothing.id}": "review-attempt", f"review:{recording.id}": "review-recording",
++            f"review:{running.id}": "review-running"})
++        self.assertEqual(before, {a.id: (a.dir / rv.MANIFEST).read_bytes() for a in rv.Attempt.all(self.root)})
++        with mock.patch.dict(os.environ, {"AMC_CODEX_SESSIONS": str(self.root / "prompt.md")}):
++            self.assertEqual(self.pending()[f"review:{nothing.id}"], "review-attempt")
++        with mock.patch.object(rv, "final_reply", side_effect=OSError("unreadable")):
++            self.assertEqual(self.pending()[f"review:{nothing.id}"], "review-result")
++        (nothing.dir / rv.MANIFEST).write_text("{}")
++        with self.assertRaisesRegex(ValueError, "Malformed reviewer attempt"):
++            self.pending()
++
++    def test_withdrawal_binds_host_context_and_exact_ids(self):
++        a = self.dead("a", reply_in_rollout=False)
++        ident = f"review:{a.id}"
++        for changes in ({"host": "codex"}, {"action": "accept"}, {"ids": []}, {"ids": [ident, ident]}, {"ids": ident},
++                        {"context": dict(self.decision()["context"], id="d0009")}, {"record": None}, {"extra": 1}):
++            with self.assertRaisesRegex(ValueError, "must bind this host"):
++                self.resolve(ident, **changes)
++        with self.assertRaisesRegex(ValueError, "Pending intent changed"):
++            self.resolve(ident, "review:unknown")
++        self.assertFalse((a.dir / rv.WITHDRAWN).exists())
++
++    def test_a_completed_result_is_never_withdrawn(self):
++        """Plan lap 1, P1-2: a validated result, a persisted final completion and an unpersisted final reply stay
++        pending; no new call is admitted for their lap, and import and recovery remain available."""
++        result = self.ok(subject="validated")
++        final = self.ok(subject="final")
++        for name in ("reply.json", "meta.json", "instructions.md"):
++            (final.dir / name).unlink()
++        final.save(state=f"turn-{len(final.m['turns']) - 1}-completed")
++        reply = self.dead("reply", reply_in_rollout=True)
++        recording = self.ok(subject="recording")
++        rv.atomic(recording.dir / rv.RECORDING, rv.dumps({"state": "lap-written"}))
++        n = len(self.launches())
++        for a in (result, final, reply, recording):
++            with self.assertRaisesRegex(ValueError, "Only a reviewer attempt"):
++                self.resolve(f"review:{a.id}")
++            self.assertFalse((a.dir / rv.WITHDRAWN).exists())
++        self.assertEqual(self.dispatch(subject="validated")[1].strip(), f"import {rv.rel(self.root, result.dir)}")
++        self.assertEqual(self.dispatch(subject="final")[1].split()[0], "import")
++        self.assertTrue(self.dispatch(subject="reply")[1].startswith("recovery-needed"))
++        self.assertEqual(len(self.launches()), n)
++        self.assertEqual(self.pending()[f"review:{reply.id}"], "review-result")
++        with self.assertRaisesRegex(ValueError, "Only a reviewer attempt"):
++            self.resolve(f"review:{reply.id}")
++
++    def test_an_eligible_withdrawal_makes_the_attempt_final(self):
++        a = self.dead("a", reply_in_rollout=False)
++        kept = self.ok(subject="kept")
++        manifest, ident = (a.dir / rv.MANIFEST).read_bytes(), f"review:{a.id}"
++        out = self.resolve(ident)
++        self.assertEqual(out, {"host": "claude", "resolved": [ident], "pending": [
++            i for i in amc.deliverable_boundary(self.root, self.context())["pending"]]})
++        self.assertEqual([i["id"] for i in out["pending"]], [f"review:{kept.id}"])
++        self.assertEqual((a.dir / rv.MANIFEST).read_bytes(), manifest)
++        mark = json.loads((a.dir / rv.WITHDRAWN).read_text())
++        self.assertEqual((mark["attempt_id"], mark["record"], mark["state"]),
++                         (a.id, "docs/supporting/project-decisions/withdraw.md", "turn-1-completed"))
++        with self.assertRaisesRegex(ValueError, "Pending intent changed"):
++            self.resolve(ident)
++        self.assertIn("withdrawn at a deliverable boundary", self.record(a)[1])
++        code, text = self.dispatch(subject="a")
++        self.assertEqual((code, text.split()[0]), (0, "ok"))
++        self.assertNotEqual(self.attempt().id, a.id)
++        self.assertEqual((a.dir / rv.MANIFEST).read_bytes(), manifest)
++        (a.dir / rv.WITHDRAWN).write_text("{}")
++        with self.assertRaisesRegex(ValueError, "malformed withdrawn.json"):
++            self.pending()
++
++    def test_withdrawal_through_the_shared_command(self):
++        a = self.dead("a", reply_in_rollout=False)
++        ident, record = f"review:{a.id}", "docs/supporting/project-decisions/withdraw-a.md"
++        block = {k: v for k, v in self.decision(ident).items() if k != "record"}
++        (self.root / record).parent.mkdir(parents=True)
++        (self.root / record).write_text("---\ntype: decision\nsummary: s\n---\n\n**Asked:** Withdraw it?\n\n**Answer:** Yes\n\n"
++                                        "```amc-deliverable-withdrawal\n" + json.dumps(block) + "\n```\n")
++        commit(self.root, "decision")
++        code, out = run("deliverable-resolve", "--root", self.root, "--decision", record)
++        self.assertEqual(code, 0, out)
++        self.assertEqual(json.loads(out), {"host": "claude", "resolved": [ident], "pending": []})
++        self.assertEqual(json.loads((a.dir / rv.WITHDRAWN).read_text())["record"], record)
++        self.assertEqual(run("context", "--root", self.root, "--boundary")[0], 0)
++
++
++class Deliverables(Base):
++    """A second deliverable keeps its own review ledger and attempts, and its review scope names it
++    (docs/supporting/deliverables-claude/plan.md, design 2; plan lap 1, P1-1)."""
++
++    def nest(self):
++        """Complete the legacy delivery on main, then start nested d0002 through the shared command."""
++        (self.root / "docs/spec.md").write_text(
++            "---\ntype: spec\nsummary: s\nstatus: approved\nphases: [one]\n---\n\nThe spec.\nSecond line.\n")
++        (self.root / "docs/phase-1").mkdir()
++        (self.root / "docs/phase-1/closeout.md").write_text("---\ntype: closeout\nsummary: Done\nphase: 1\n---\n")
++        commit(self.root, "the legacy delivery is complete")
++        idea = self.root.parent / f"{self.root.name}-idea.txt"
++        idea.write_text("The next idea.\n")
++        return run("deliverable-start", "--root", self.root, "--title", "Next", "--slug", "next", "--idea-file", idea)
++
++    def test_a_project_without_an_index_is_unchanged(self):
++        a = self.ok()
++        self.assertEqual(a.dir.parent, self.root / rv.ATTEMPTS)
++        self.assertNotIn("deliverable", a.m["dispatch"]["review_scope"])
++        self.assertEqual((rv.reviews(self.root), rv.attempts(self.root)), (rv.REVIEWS, rv.ATTEMPTS))
++        self.assertEqual(self.record(a)[0], 0)
++        self.assertNotIn("deliverable", json.loads((self.root / rv.REVIEWS / "doc/lap-1.meta.json").read_text())["review_scope"])
++
++    def test_the_same_subject_and_lap_in_two_deliverables(self):
++        legacy = self.ok()
++        self.assertEqual(self.record(legacy)[0], 0)
++        before = {p: p.read_bytes() for p in (self.root / rv.REVIEWS).rglob("*") if p.is_file()}
++        commit(self.root, "the legacy lap")
++        code, out = self.nest()
++        self.assertEqual(code, 0, out)
++        context = core.deliverable_context(self.root)
++        self.assertEqual((context.id, context.layout), ("d0002", "nested"))
++        ledger = self.root / context.paths["reviews"]
++        a = self.ok()  # doc lap 1 again: the legacy lap and its recorded attempt do not answer for d0002
++        self.assertEqual(a.dir.parent, self.root / rv.ATTEMPTS / "d0002")
++        self.assertEqual(a.m["dispatch"]["review_scope"]["deliverable"], "d0002")
++        self.assertIsNone(a.m["dispatch"]["previous"])
++        code, out = self.record(a)  # the legacy ledger is not this attempt's
++        self.assertEqual(code, 1, out)
++        self.assertIn("--out", out)
++        code, out = self.record(a, out=ledger / "doc/lap-1.md")  # through the wrapper and the shared scope validation
++        self.assertEqual(code, 0, out)
++        meta = json.loads((ledger / "doc/lap-1.meta.json").read_text())
++        self.assertEqual((meta["review_scope"]["deliverable"], meta["dispatch"]["attempt_id"]), ("d0002", a.id))
++        self.assertEqual(rv.Attempt(a.dir).m["state"], "recorded")
++        self.assertEqual({p: p.read_bytes() for p in (self.root / rv.REVIEWS).rglob("*") if p.is_file()}, before)
++        self.assertEqual(self.failed(), "FAIL lap already recorded\n")
++        commit(self.root, "the nested lap")
++        b = self.ok(lap=2)
++        self.assertEqual(b.m["dispatch"]["previous"], (Path(context.paths["reviews"]) / "doc/lap-1.md").as_posix())
++        self.assertEqual(self.record(b, lap=2, out=ledger / "doc/lap-2.md", previous=Path(context.paths["reviews"]) / "doc/lap-1.md")[0], 0)
++        # A reviewer session is never reused across deliverables, and usage still finds every isolated attempt.
++        self.assertLessEqual({legacy.m["thread"]["id"], a.m["thread"]["id"]}, set(rv.forbidden_ids(self.root)))
++        known = amc.isolated_attempts(self.root)
++        self.assertEqual((known[legacy.id], known[a.id], known[b.id]),
++                         (legacy.m["thread"]["id"], a.m["thread"]["id"], b.m["thread"]["id"]))
++        self.assertEqual({i["kind"] for i in amc.deliverable_boundary(self.root, context.as_dict())["pending"]}, set())
++
++    def test_an_attempt_is_bound_to_its_deliverable_not_only_its_folder(self):
++        self.assertEqual(self.nest()[0], 0)
++        a = self.ok()
++        a.m["dispatch"]["review_scope"]["deliverable"] = "d0009"
++        a.save()
++        n = len(self.launches())
++        self.assertIn("bound to another deliverable", self.failed())
++        self.assertEqual(len(self.launches()), n)
++
++    def test_the_next_deliverable_waits_for_pending_review_intent(self):
++        pending = self.ok(subject="pending")  # validated, not recorded: a result, so it cannot be withdrawn
++        code, out = self.nest()
++        self.assertEqual(code, 1, out)
++        self.assertIn("Resolve pending intent before starting", out)
++        self.assertIn(f"review:{pending.id}", out)
++        self.assertFalse((self.root / "docs/deliverables.md").exists())
++        self.assertEqual(self.record(pending)[0], 0)
++        commit(self.root, "the pending lap")
++        idea = self.root.parent / f"{self.root.name}-idea.txt"
++        code, out = run("deliverable-start", "--root", self.root, "--title", "Next", "--slug", "next", "--idea-file", idea)
++        self.assertEqual(code, 0, out)
++        self.assertEqual(core.deliverable_context(self.root).id, "d0002")
++
++
+ class Lock(Base):
+     def test_concurrent_dispatch_qualification_and_recording_are_refused(self):
+         """Test 13."""
+diff --git a/claude/tests/test_host_layer.py b/claude/tests/test_host_layer.py
+index 093bc95f6c8348e31702b978cc47d861daccefa2..b8698da9f8f1e038da3c8ea8ad243b8b16ddaeb8 100644
+--- a/claude/tests/test_host_layer.py
++++ b/claude/tests/test_host_layer.py
+@@ -91,6 +91,62 @@ class EntryPoints(unittest.TestCase):
+             self.assertNotIn("$ARGUMENTS", path.read_text(), path)
+ 
+ 
++class Deliverables(unittest.TestCase):
++    """Repeated deliverables (docs/supporting/deliverables-claude/plan.md, step 3): this edition's
++    instructions take record paths from the shared context, both clear forms pin the scope, and
++    the host file names the boundary's kinds as the hook reports them (RULE-5, RULE-27, RULE-33)."""
++
++    def test_the_host_file_names_the_boundary_as_the_hook_reports_it(self):
++        self.assertIn("Deliverable boundary", headings(HOST))
++        text = HOST.read_text()
++        section = text[text.index("## Deliverable boundary"):text.index("## Design")]
++        code = "".join((CLAUDE / "scripts" / name).read_text() for name in ("amc_host.py", "amc_codex_review.py"))
++        for kind in ("brief-recovery", "review-recording", "review-running", "review-result", "review-attempt"):
++            self.assertIn(f"- `{kind}`:", section)
++            self.assertIn(f'"{kind}"', code)
++        for needed in ("amc-deliverable-withdrawal", "deliverable-resolve --root", "next_deliverable",
++                       "docs/supporting/project-decisions/", "A result is never withdrawn"):
++            self.assertIn(needed, section)
++
++    def test_both_clear_forms_pin_the_deliverable(self):
++        text = HOST.read_text()
++        clear = text[text.index("## Clear"):text.index("## An approval with the clear")]
++        self.assertEqual(clear.count("   Deliverable: <id> <index_hash, or none>\n"), 2)
++        self.assertEqual(clear.count("check the Deliverable line"), 2)
++        self.assertIn("`Deliverable:`, `Plugin root:`", clear)  # a change request keeps the pin
++        self.assertIn("changes nothing and stops", clear)
++
++    def test_record_paths_come_from_the_shared_context(self):
++        fixed = re.compile(r"docs/(spec\.md|risks\.md|phase-<N>|design/|supporting/(intake|reviews|gates|decisions|handoff))")
++        files = [HOST, *sorted((CLAUDE / "skills").glob("*/SKILL.md")), *sorted((CLAUDE / "agents").glob("*.md")),
++                 *sorted((CLAUDE / "templates").glob("*.md"))]
++        for path in files:
++            for n, line in enumerate(path.read_text().splitlines(), 1):
++                if fixed.search(line):
++                    self.assertIn("legacy", line, f"{path.relative_to(CLAUDE)}:{n}: a fixed record path")
++        template = (CLAUDE / "templates" / "project-agents.md").read_text()
++        for needed in ("`<deliverable-root>/spec.md`", "`<deliverable-root>/phase-<N>/closeout.md`", "`deliverable`",
++                       "`/amc:intake <idea>` starts the next deliverable"):
++            self.assertIn(needed, template)
++
++    def test_the_progress_page_reads_the_deliverable_fields(self):
++        """Static: the page's script was also run by hand against real status output for a project without an
++        index, one with a second deliverable, and a state with every field absent (the plan, step 5)."""
++        page = (CLAUDE / "templates" / "progress.html").read_text()
++        for needed in ('id="scope" hidden', 'id="next-more" hidden', 'id="deliverables-panel"', "[hidden] { display: none !important; }",
++                       "s.deliverable", "s.deliverables", "s.start_blockers", "s.next_deliverable", "s.revision",
++                       "r.deliverable", "l.deliverable", "renderDeliverables, renderAwaiting", 'db.doc("state/current")'):
++            self.assertIn(needed, page)
++        self.assertIn("names the active deliverable", HOST.read_text())
++
++    def test_entry_points_route_a_finished_deliverable(self):
++        intake = (CLAUDE / "skills" / "intake" / "SKILL.md").read_text()
++        spec = (CLAUDE / "skills" / "spec" / "SKILL.md").read_text()
++        self.assertIn("starts the next\ndeliverable", intake)
++        self.assertIn("is never reopened", intake)
++        self.assertIn("while `stage` is `done`: the deliverable is complete and is not reopened", spec)
++
++
+ class AgentReplies(unittest.TestCase):
+     """Review readiness (docs/supporting/review-readiness/proposal.md): the agents' replies
+     carry triage evidence, in the shape the shared procedures and checks read (RULE-9,
+diff --git a/claude/tests/test_usage.py b/claude/tests/test_usage.py
+index 42d4a0eb346c163b7b9026e1dcc84c0b892b6304..79cfb21a94afb28f4c4469eb9cbc13a3183a52d9 100644
+--- a/claude/tests/test_usage.py
++++ b/claude/tests/test_usage.py
+@@ -422,5 +422,100 @@ class IsolatedAttribution(UsageFixture):
+         self.assertEqual(usage(), (laps, ["Q1"]))
+ 
+ 
++class DeliverableAttribution(UsageFixture):
++    """Usage by deliverable (docs/supporting/deliverables-claude/plan.md, design 4; contracts C1): the id is the one
++    the stage command's own result prints, never read from the command text or a phase number (RULE-32)."""
++
++    CHECK = "python3 /p/common/scripts/amc_check.py --host /p/claude "
++
++    def call(self, mid, ts, command):
++        row = self.msg(mid, ts)
++        row["message"]["content"] = [{"type": "tool_use", "id": "t" + mid, "name": "Bash", "input": {"command": command}}]
++        return row
++
++    def result(self, mid, ts, text, blocks=False):
++        return {"type": "user", "timestamp": ts, "message": {"content": [{
++            "type": "tool_result", "tool_use_id": "t" + mid, "content": [{"type": "text", "text": text}] if blocks else text}]}}
++
++    def usage(self, *extra):
++        code, out = run("usage", "--root", self.root, "--from", "2026-01-01T00:00:00Z", "--to", "2026-12-01T00:00:00Z",
++                        "--claude-projects", self.claude, "--codex-sessions", self.codex, *extra)
++        self.assertEqual(code, 0, out)
++        return out
++
++    def test_the_printed_marker_names_the_deliverable(self):
++        t = "2026-11-02T10:%02d:00Z"
++        self.jl(self.folder / "s1.jsonl", [
++            self.msg("m0", t % 0),
++            self.call("c1", t % 1, self.CHECK + "lock take --what x && " + self.CHECK + "stage build --phase 1"),
++            self.result("c1", t % 2, "ok\nstage build deliverable d0002 phase 1\n"),
++            self.msg("m1", t % 3),
++            self.call("c2", t % 10, self.CHECK + "lock take --what y"),
++            self.result("c2", t % 11, "ok\n"),
++            self.msg("m2", t % 12),
++            self.call("c3", t % 13, self.CHECK + "stage plan --phase 1"),
++            self.result("c3", t % 14, "stage plan phase 1\n"),  # a project without an index prints no id
++            self.msg("m3", t % 15),
++            self.call("c4", t % 16, "cat notes.txt"),
++            self.result("c4", t % 17, "stage build deliverable d0009 phase 1\n"),  # not a stage call's result
++            self.msg("m4", t % 18),
++            self.call("c5", t % 19, self.CHECK + "stage merge --phase 2"),
++            self.result("c5", t % 20, "stage merge deliverable d0003 phase 2", blocks=True),
++            self.msg("m5", t % 21)])
++        self.agent("s1", "A", "amc:amc-builder", "amc build phase 1", [self.msg("a1", t % 4), self.msg("a2", t % 30)])
++        self.agent("s1", "B", "amc:amc-writer", "amc merge phase 2", [self.msg("b1", t % 22)])
++        self.agent("s1", "C", "amc:amc-scout", "amc plan phase 1", [self.msg("x1", "2026-11-02T09:59:00Z")])
++        rows = json.loads(self.usage("--json"))["claude"]
++        self.assertEqual({(r.get("deliverable"), r["stage"], r["role"]): r["calls"] for r in rows}, {
++            (None, "session", "session"): 3,               # m0, the second lock take and m2
++            ("d0002", "build phase 1", "session"): 2,      # the stage call itself and m1
++            ("d0002", "build phase 1", "builder"): 2,      # started in d0002, and stays there
++            (None, "plan phase 1", "session"): 4,          # c3, m3, c4 and m4: no id was printed
++            ("d0003", "merge phase 2", "session"): 2,
++            ("d0003", "merge phase 2", "writer"): 1,
++            (None, "plan phase 1", "scout"): 1})           # started before any marker: unknown, not guessed
++        self.assertTrue(all("deliverable" not in r or r["deliverable"] for r in rows))
++        text = self.usage()
++        self.assertIn(f"{'id':<8}{'stage':<16}{'role':<10}", text)
++        self.assertIn(f"{'d0002':<8}{'build phase 1':<16}{'builder':<10}", text)
++        self.assertIn(f"{'':<8}{'plan phase 1':<16}{'scout':<10}", text)
++
++    def test_a_project_without_an_index_reports_as_before(self):
++        self.jl(self.folder / "s1.jsonl", [
++            self.call("c1", "2026-11-02T10:01:00Z", self.CHECK + "stage build --phase 1"),
++            self.result("c1", "2026-11-02T10:02:00Z", "stage build phase 1\n"),
++            self.msg("m1", "2026-11-02T10:03:00Z")])
++        report = json.loads(self.usage("--json"))
++        self.assertEqual([sorted(r) for r in report["claude"]],
++                         [sorted(["stage", "role", "model", "calls", "input", "cache_write", "cache_read", "output", "total"])])
++        self.assertTrue(self.usage().splitlines()[2].startswith(f"{'stage':<16}{'role':<10}{'model':<24}"))
++        self.snapshot()
++        self.assertEqual(self.budget("--role", "writer", "--count", "1")[0], 0)
++        self.assertNotIn("deliverable", self.log()[-1])
++
++    def test_laps_and_the_usage_log_name_an_indexed_deliverable(self):
++        index = {"version": 1, "active": "d0002", "entries": [{"id": "d0001", "title": "Initial delivery", "layout": "legacy"},
++                                                              {"id": "d0002", "title": "Next", "layout": "nested", "slug": "next"}]}
++        base = "docs/deliverables/d0002-next"
++        files = {"docs/deliverables.md": "---\ntype: deliverables\nsummary: s\n---\n\n```amc-deliverables\n" + json.dumps(index) + "\n```\n",
++                 base + "/supporting/intake.md": "---\ntype: intake\nsummary: s\nstatus: open\n---\n",
++                 "docs/supporting/reviews/spec/lap-1.md": "---\ntype: review\nsummary: r\nlap: 1\nverdict: ready\ncodex_session: T1\n---\n",
++                 base + "/supporting/reviews/spec/lap-1.md": "---\ntype: review\nsummary: r\nlap: 1\nverdict: ready\ncodex_session: T2\n---\n"}
++        for name, text in files.items():
++            (self.root / name).parent.mkdir(parents=True, exist_ok=True)
++            (self.root / name).write_text(text)
++        self.git("add", "-A", cwd=self.root)
++        self.git("commit", "-q", "-m", "indexed", cwd=self.root)
++        for tid, minute in (("T1", 5), ("T2", 6)):
++            self.codex_session(tid, self.root, f"2026-11-02T10:0{minute}:00Z", 100 * minute)
++        laps = json.loads(self.usage("--json"))["codex"]["laps"]
++        self.assertEqual([(e["deliverable"], e["subject"], e["lap"], e["session"]) for e in laps],
++                         [("d0001", "spec", 1, "T1"), ("d0002", "spec", 1, "T2")])
++        self.assertIn("  d0002  spec  lap-1  T2  ", self.usage())
++        self.snapshot()
++        self.assertEqual(self.budget("--role", "writer", "--count", "1")[0], 0)
++        self.assertEqual(self.log()[-1]["deliverable"], "d0002")
++
++
+ if __name__ == "__main__":
+     unittest.main()

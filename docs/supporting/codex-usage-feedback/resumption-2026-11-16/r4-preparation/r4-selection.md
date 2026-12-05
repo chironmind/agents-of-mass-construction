@@ -1,0 +1,21 @@
+# R4 source selection and provenance
+
+Product source: `9ff7fe2a50043d8be078f63ab3652463de98768c`. R3 closeout is committed at `eac1331c`: raw lap-2 `ready`, three resolved original findings, five policy-deferred findings, two of five laps used and no required follow-up. Its exact latest reply, triage, closeout, ledger and source-bound 562-test/package validation are inputs. R4 remains the original P4 lifecycle-adoption subject, including H3's Codex source-root correction, with its unchanged five-lap maximum. P6-only files remain excluded; mixed P4/P6 changes remain fully present but P6 behavior is outside this verdict. Later RC3 changes are explicit continuity context. No new subject, partition, lap reset, approval or verdict is created.
+
+## Complete changes and source boundaries
+
+The complete 161,537-byte original diff combines selected P4 Codex paths at `ea4325b60579e1750f238939cab0da35eed8e7b7`, H3 at `bad2b294231a898d5ac7c7ce17c421ae0a43a1dc`, and attributed RC3 context at `8cab887d`. `r4-change.json` preserves every byte: removed lines/headers/unmatched historical lines remain literal; aliases reference only exact current ranges actually supplied. Historical-to-current mapping handles later shifts/replacements. Reconstruction verifies the original `r4-change.diff` byte for byte.
+
+`r4-interface-extracts.md` labels original path, product revision, checksum and ranges. It supplies complete changed/relevant definitions, all module imports/state, and complete module-local invoked helpers. Mixed test classes retain declaration/state, full changed methods, setup, inherited repository fixture and invoked helpers. New deliverable tests, package helpers, charter and config remain full-file inputs. Unchanged unrelated definitions are omitted. `coverage.json` records complete selected definitions and every mapped current added-line coverage check; historical replaced lines remain in the diff.
+
+The shared Context/resolver, Lifecycle start/pending/boundary/resolve APIs and start transaction helpers remain complete. Lifecycle recover/_abandon are unchanged R3 recovery internals outside the R4 start/boundary call path. The readiness effective() return-shape boundary, policy and basic read helpers remain complete; adjudication helpers are unchanged already-reviewed R3 internals. Checker interfaces/status and counterpart host boundaries remain complete definitions. These shared/Claude bodies are context, not R4-authored changes; R3's readiness is reused at the exact product source.
+
+## Evidence selection
+
+Applicable plan/C1 excerpts, approval/protected wording, inventory corrections, current validation, P5 step-8 plan context, exact I1-1/H3 and I1-2 review wording, full P5 triage, unchanged Claude acceptance tests and RC3 offline dispositions remain inputs. H3 handback and schedule excerpts retain source/revision/range labels. Unrelated P5 tutorial/other-request prose and unrelated subject rows are omitted. The old handoff repeats separately supplied authority, outcomes and proofs and is not an input; its historical no-Claude checkpoint does not override current reviews-resumed.md.
+
+Verbose R3 metadata/checksum inventories remain at original paths; r4-evidence-context.json supplies exact relevant binding/outcome fields and declares omitted repeated metadata. Each combined-commit path appears once under its role in the compact inventory. Full original inventories and the restored 689,015-byte wire measurement remain under measurement-history/ or r4-inventory-full.json. Raw packet/wire copies are ignored scratch, never dispatched inputs. inputs.json separates packet inputs from archives.
+
+## Preflight
+
+measurement.json records exact serialization with the dispatch prefix and BEGIN/END EVIDENCE suffix, the unchanged 12,000-byte transport reserve and 600,000-byte ceiling. Actual R3 records replace the speculative future reserve. The complete current packet fits; no required changed code is truncated, and no source or review allowance changes. Any changed input requires reassembly and remeasurement. Current-source native qualification, RC3/RI, release and owner acceptance remain separate gates. This preparation executes no model calls, product/native tests, git mutations or subagents.

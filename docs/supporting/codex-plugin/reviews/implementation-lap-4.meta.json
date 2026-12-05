@@ -1,0 +1,141 @@
+{
+  "session_id": "ef73aa8a-21f1-4796-ab7d-ab1b18901566",
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 22535,
+    "cache_read_input_tokens": 2470,
+    "output_tokens": 9287,
+    "output_tokens_details": {
+      "thinking_tokens": 8088
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 22535,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 9287,
+        "cache_read_input_tokens": 2470,
+        "cache_creation_input_tokens": 22535,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 22535
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 9287,
+      "cacheReadInputTokens": 2470,
+      "cacheCreationInputTokens": 22535,
+      "webSearchRequests": 0,
+      "costUSD": 0.366522,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 8088,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 22535,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "duration_ms": 91352,
+  "num_turns": 2,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "rate_limits": [
+    {
+      "status": "allowed_warning",
+      "resetsAt": 1794034800,
+      "rateLimitType": "seven_day",
+      "utilization": 0.77,
+      "overageStatus": "rejected",
+      "overageDisabledReason": "org_level_disabled",
+      "isUsingOverage": false,
+      "surpassedThreshold": 0.75,
+      "unifiedWindows": {
+        "five_hour": {
+          "utilization": 0.14,
+          "resetsAt": 1793817600,
+          "status": "allowed"
+        },
+        "seven_day": {
+          "utilization": 0.77,
+          "resetsAt": 1794034800,
+          "status": "allowed_warning",
+          "surpassedThreshold": 0.75
+        }
+      },
+      "overageEnabled": false
+    }
+  ],
+  "effort": "xhigh",
+  "effort_status": "Current effort level: xhigh (Deeper reasoning than high, just below maximum (on supported models))",
+  "revisions": null,
+  "bundle_hash": "abceb4fdfd8216857dac1d82e8924ae326c9c60f908431b1e88e7146fd693a9f",
+  "inputs": [
+    {
+      "path": "codex/scripts/amc_manage.py",
+      "source": "project",
+      "revision": "a66aa4df3c6da828f5959b27de6f190b92a39170",
+      "hash": "9ab0c1599c4e490cb6140b8f492a7359e1a70f75d08b9c449571b7520a2cbcdb"
+    },
+    {
+      "path": "codex/templates/project-agents.md",
+      "source": "project",
+      "revision": "a66aa4df3c6da828f5959b27de6f190b92a39170",
+      "hash": "0c360ee02c9daf5ef10cb16d9ef4edd9892f3de4a1a1cfc7bfe82fd658336507"
+    },
+    {
+      "path": "codex/README.md",
+      "source": "project",
+      "revision": "a66aa4df3c6da828f5959b27de6f190b92a39170",
+      "hash": "53c4f6b1adb2b5960f00991c12e0bc3b52e0b829d76cff2dfbb14e128c707205"
+    },
+    {
+      "path": "docs/supporting/codex-plugin/design.md",
+      "source": "project",
+      "revision": "a66aa4df3c6da828f5959b27de6f190b92a39170",
+      "hash": "72932ee3c2878439844e3f1e5a94e269834d138ab2ecda8e31a882de96494675"
+    },
+    {
+      "path": "docs/supporting/codex-plugin/execution.md",
+      "source": "project",
+      "revision": "a66aa4df3c6da828f5959b27de6f190b92a39170",
+      "hash": "0c962befd3350cea7b741b38698be0bc37d62d7ea41ac630756cc4621038f8f2"
+    },
+    {
+      "path": "docs/supporting/codex-plugin/probes/qualification.md",
+      "source": "project",
+      "revision": "a66aa4df3c6da828f5959b27de6f190b92a39170",
+      "hash": "f418dd6f278576679060a8e94f34691d8925f4b537d824564424e5cbdde541fa"
+    },
+    {
+      "path": "docs/supporting/codex-plugin/reviews/implementation-lap-3.md",
+      "source": "project",
+      "revision": "a66aa4df3c6da828f5959b27de6f190b92a39170",
+      "hash": "c826fb3a68ed0eb2e4d66d482f8c969e08ed9a41602a42e807ec88ce8a894e66"
+    },
+    {
+      "path": "docs/supporting/codex-plugin/reviews/implementation-lap-4.diff.txt",
+      "source": "project",
+      "revision": "a66aa4df3c6da828f5959b27de6f190b92a39170",
+      "hash": "162735c08326e3a96391a977bb509ba8756e01c9b45509b7553d9241402c4ee1"
+    }
+  ],
+  "diff_paths": [],
+  "isolation": "empty temporary cwd; safe-mode; restricted; no tools; strict empty MCP; managed policy/auth retained"
+}

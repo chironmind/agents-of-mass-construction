@@ -1,0 +1,34 @@
+{
+  "verdict": "ready with edits",
+  "resolved": [
+    {
+      "finding": 1,
+      "status": "RESOLVED",
+      "evidence": "amc_pbbm.py:77-94 now emits `rejected` and re-emits the same pending question for blank, invalid-JSON, wrong-ID, extra-key or empty-answer lines, raising Pending only on EOF (80-81) or oversize (82-83); test_pbbm.py:300-311 asserts four rejections, five same-ID questions and one answer, and host-codex.md:181-182 tells the relay to correct the wrapper without inventing an answer."
+    },
+    {
+      "finding": 2,
+      "status": "RESOLVED",
+      "evidence": "amc_run.py:231-233 discards a saved guided chain at entry when a grant is valid or when nothing has been dispatched and its phase differs, 234-237 discards a completed saved one-shot subset, and the guided 'done' at 254-257 is therefore reachable only after this invocation dispatched (counted at 345); test_pbbm.py:145-163 cover all three cases with real Git."
+    },
+    {
+      "finding": 3,
+      "status": "RESOLVED",
+      "evidence": "SKILL.md:11-17 treats invocation text as the command argument, preserves a spec-revision request verbatim, routes it through session.md 'The loop' and stages/spec.md as a spec stage, forbids launching the controller against the old spec, and requires clarification for unclear arguments."
+    },
+    {
+      "finding": 4,
+      "status": "RESOLVED",
+      "evidence": "validation.md:43, 49, 51 and 55-59 record the exact unittest command and the 155/157/161 pass counts, and preservation.json gives 74 installed-0.1.1 and 51 Claude-baseline before/after SHA-256 values with empty mismatches (lines 157, 268)."
+    }
+  ],
+  "findings": [
+    {
+      "severity": "MINOR",
+      "file": "codex/scripts/amc_run.py",
+      "line": 234,
+      "problem": "A saved one-shot chain whose grant_record differs from the current grant (for example after a transition revoked it and the user re-ran authorize) survives line 234, which only discards a completed same-record subset. With a newer valid grant, lines 245 and 259 then fail on the record mismatch and line 266 re-asks setup, contrary to host-codex.md:183-184; approving there replaces an explicit terminal phase subset with all remaining phases (amc_manage.py:173).",
+      "fix": "When nothing has been dispatched in this invocation, also discard a saved one-shot chain whose grant_record differs from the current grant's approval_record, so line 240 reuses a valid newer grant (or setup is offered otherwise), and add a real-Git regression for that case."
+    }
+  ]
+}

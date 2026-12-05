@@ -1,0 +1,1 @@
+Synthetic review qualification only; not a product review or owner decision. Requirement: add(a,b) returns the sum. Evidence file fixture.py, line 1: def add(a,b): line 2: return a-b. Return not ready with resolved=[] and one BLOCKING finding at fixture.py line 2, fixing subtraction to addition. Do not call any tools or read/edit files.

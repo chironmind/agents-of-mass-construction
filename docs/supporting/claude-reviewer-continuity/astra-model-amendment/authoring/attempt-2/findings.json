@@ -1,0 +1,15 @@
+{
+  "stage": "Author correction before independent review; no review lap",
+  "findings": [
+    {
+      "id": "A1",
+      "path": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/candidate-validated-review.md",
+      "text": "Boundary paragraph says O2 AND every qualification thread must observe the boundary before RC2 writes code. Future adapter qualification requires that code. Separate O2 before step2 from all seven qualification threads before receipt/production review."
+    },
+    {
+      "id": "A2",
+      "path": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/proposal.md",
+      "text": "Summary and limits say no probe has run, although section1 correctly records the Astra observation. Scope this to no new Claude-edition O2 or qualification probe and no RC2 product code; preserve the existing Astra observation."
+    }
+  ]
+}

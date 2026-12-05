@@ -1,0 +1,28 @@
+{
+  "result": "PASS",
+  "source_revision": "b58648cd",
+  "scope": "First repair pass: L1-1 through L1-6 and L1-9 through L1-12. L1-7 probe attribution and L1-8 pending-resume filtering stay open for the final B pass; neither is accepted or dropped.",
+  "base_with_transport": 565495,
+  "transport_reserve": 12000,
+  "allowances": {
+    "source_and_test_growth": 8000,
+    "complete_followup_fix_diff": 14000,
+    "validation_qualification_dispositions": 6000,
+    "work_driver_and_instruction_growth": 2000
+  },
+  "total_projection": 595495,
+  "ceiling": 600000,
+  "headroom": 4505,
+  "preparation": "Work-only exact JSON object sharing; complete unchanged document text; complete numbered product source. Full original diff plus complete follow-up diff and current bodies cover the full component change.",
+  "roundtrip": "Every expanded JSON document must equal its canonical original including types; reject cycles, reserved-key collisions, duplicate paths and root escapes.",
+  "input_inventory": "docs/supporting/codex-usage-feedback/p2/r2-b-lap-2-inputs-planned.json",
+  "input_inventory_sha256": "75584092501161e54bf19bc15bfa9edb8015804cd6e3b0cb98ae8f2872e0c8d2",
+  "future_required": [
+    "r2-b-lap-2-fix.diff",
+    "r2-b-lap-2-dispositions.md",
+    "r2-b-lap-2-validation.json",
+    "current source-bound qualification proof replacing the old current proof"
+  ],
+  "unchanged": "All original paths, every prior finding/native metadata, original nine product files, B 1/3 and parent 4/9, 600000-byte cap and all context reserves.",
+  "actual_dispatch": "Replace allowances with complete actual bytes and remeasure. Any overage stops dispatch. The old 651810-byte lower bound and earlier packing proposal remain historical evidence, not current admission."
+}

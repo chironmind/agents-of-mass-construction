@@ -1,0 +1,130 @@
+diff --git a/docs/supporting/codex-usage-feedback/claude-handoff.md b/docs/supporting/codex-usage-feedback/claude-handoff.md
+index d4f31bb5..c34b96d6 100644
+--- a/docs/supporting/codex-usage-feedback/claude-handoff.md
++++ b/docs/supporting/codex-usage-feedback/claude-handoff.md
+@@ -20,8 +20,11 @@ Required changes:
+   legacy intake. Preserve resume and RULE-16 revisions within one active deliverable.
+ - Implement both boundary hooks and C1's routing/recovery/usage-marker contracts, so
+   saved pending state cannot cross into a new deliverable.
+-- Refuse transition while the source host has pending items; preserve them and allow
+-  takeover only after recorded settlement. Unapplied-input records are non-pending.
++- Refuse transition while either host has pending items; preserve them and allow scoped
++  withdrawal on the inactive host through C1's common command. Accept an explicit source
++  plugin root in both directions; missing adapters name the recovery command. Test source
++  and inactive-target pending state, missing-adapter recovery and takeover only when both
++  hooks are clear. Unapplied-input records are non-pending.
+ - Update Artifact progress to show active/history identity and scoped pending decisions.
+   Preserve ArtifactData semantics and all Claude approval/clear behavior.
+ - Save selected designs to the scoped design root; retain legacy `docs/design/`.
+diff --git a/docs/supporting/codex-usage-feedback/contracts.md b/docs/supporting/codex-usage-feedback/contracts.md
+index cf65efd5..1287d658 100644
+--- a/docs/supporting/codex-usage-feedback/contracts.md
++++ b/docs/supporting/codex-usage-feedback/contracts.md
+@@ -99,14 +99,28 @@ answer, or explicitly withdraw the pending intent through a committed project de
+ The corresponding `resolve_deliverable_boundary(root, context, decision)` hook validates
+ the recorded withdrawal against exact pending IDs/scope, preserves original records,
+ marks only those items resolved and revokes associated receipts. Common exposes it as
+-`deliverable-resolve --decision PATH`; this command never creates an answer. Re-run the
+-read hook before start. No stale revision or one-shot mode is carried into the new scope.
+-Host transition must inspect the source host's boundary hook before changing active_host
+-or any binding. Refuse takeover while any source item is pending, preserving its state
+-and naming its answer/withdrawal resume command. Missing source adapter or unknown state
+-also refuses. After settlement, both hooks must report clear before transfer. No implicit
+-handover of pending intent occurs. P5/A11 test refusal in each direction with a pending
+-revision, exact state retention, then successful takeover after settlement.
++`deliverable-resolve --root PROJECT --decision PATH`; this command never creates an
++answer. It permits scoped withdrawal even when the selected host is inactive, under the
++same project lock, committed-decision and exact pending-ID/scope checks. It cannot run a
++stage, activate a host or grant authority. The diagnostic supplies the concrete command:
++`python3 <common-root>/scripts/amc_check.py --host <pending-host-plugin-root>
++deliverable-resolve --root PROJECT --decision PATH` (`--host` precedes the command and
++names a plugin root). Re-run the read hook before start. No stale revision or one-shot
++mode is carried into the new scope.
++Host transition inspects both source and target boundary hooks before changing
++active_host or any binding. Refuse pending items on either host, preserving state and
++naming each item's exact settlement command: its normal answer/resume flow if active,
++or the scoped withdrawal command above for either host, including an inactive target.
++Use the existing `transition TARGET --source-root SOURCE --target-root TARGET_ROOT`
++options to resolve both adapters; accept explicit source roots in either direction.
++Validate the source manifest/host identity against recorded active_host and require its
++boundary hooks. Missing/wrong adapters or unknown state refuse with the expected host,
++failing root, exact corrected-root retry command and applicable saved-state recovery
++route; never infer clear state from absence. After settlement both hooks must report
++clear before transfer. No implicit handover of pending intent occurs. P5/A11 test both
++directions with source pending, inactive-target pending and missing-source-adapter
++cases: exact state retention, inactive withdrawal, explicit-root recovery and successful
++takeover only after both sides are clear.
+ 
+ Routing applies equally to both skill entry points and the terminal controller:
+ 
+@@ -274,8 +288,22 @@ completed_child_laps, allocation, child_remaining and shared_parent_remaining; a
+ child has no last lap. Unsplit legacy subjects keep their existing output. Counting
+ completed siblings consumes the shared parent budget even if a local filename starts at
+ lap 3. The shared stage procedure uses these budget fields, never directory length alone.
+-Common tests cover brief-set splitting after lap 2, correct status and refusal to dispatch
+-or record beyond either the child quota or shared remainder.
++A declared parent reports `status: split`, shared_parent_remaining, all child/cross-part
++statuses and a derived aggregate_verdict plus gate_complete. Preserve its historical
++laps/verdict unchanged as history, not as the current stage gate. Required child and
++cross-part reviews must each finish under RULE-12: every finding resolved or explicitly
++accepted and no follow-up due. Only then is gate_complete true and aggregate_verdict
++ready; accepted findings retain their decisions and original reviewer verdicts. Missing,
++unstarted, blocked or follow-up-due reviews keep gate_complete false and aggregate_verdict
++not ready; otherwise unaccepted minor findings yield ready with edits and a false gate.
++The stage gate consumes this aggregate, including cross-part completion; it cannot pass
++on one ready child or remain blocked solely by the parent's pre-split verdict. Once a
++split is declared, common admission and `cmd_review` refuse any new parent lap at both
++dispatch and recording, so only declared allocations consume the shared remainder.
++Common tests cover brief-set splitting after lap 2, correct child/parent status, an
++unstarted cross-part review, aggregate completion after all required reviews settle,
++accepted findings/follow-up rules, direct-parent dispatch/record refusal and refusal
++beyond either the child quota or shared remainder.
+ 
+ ## C4 — Sites ownership and data
+ 
+diff --git a/docs/supporting/codex-usage-feedback/plan.md b/docs/supporting/codex-usage-feedback/plan.md
+index 4400f51d..c0f07fdc 100644
+--- a/docs/supporting/codex-usage-feedback/plan.md
++++ b/docs/supporting/codex-usage-feedback/plan.md
+@@ -112,6 +112,7 @@ Owner: Codex. Depends on P0; serialized after P1 because tests/host guidance ove
+   subjects with an explicit dependency/coverage map, through the approved plan process.
+   Implement split declarations, common dispatch/record admission and status accounting
+   in the shared checker/procedure, including brief-set subjects; all three suites apply.
++  Aggregate child/cross-part completion at the parent; refuse new laps on a split parent.
+ - Retain complete private raw packets and concise safe metadata. Categorize provider
+   `prompt_too_long` distinctly. Retry with changed preparation gets a fresh attempt within
+   the unfinished lap; unchanged overflow packets are not automatically resubmitted.
+@@ -180,8 +181,9 @@ Owner: Claude for `claude/`; Codex supplies [handoff](claude-handoff.md). Depend
+   progress artifact projection and design save paths. Preserve Artifact/ArtifactData,
+   Claude's approval/clear behavior, Codex reviewer and model bindings.
+ - Both hosts consume common context/status. Require takeover tests in both directions
+-  with legacy and nested projects: a pending source revision refuses without changing
+-  state, and takeover succeeds after that intent is answered/withdrawn. Preserve old links.
++  with legacy and nested projects: source or inactive-target pending state and a missing
++  source adapter refuse without changing state. Test scoped inactive withdrawal, explicit
++  source-root recovery and success only when both hooks are clear (C1). Preserve old links.
+ - Run all three suites independently. Integration must not disable old tests or silently
+   skip cross-edition tests. Required changes outside listed files update this plan first.
+ 
+diff --git a/docs/supporting/codex-usage-feedback/risks-and-validation.md b/docs/supporting/codex-usage-feedback/risks-and-validation.md
+index 5afe3d65..afbb4735 100644
+--- a/docs/supporting/codex-usage-feedback/risks-and-validation.md
++++ b/docs/supporting/codex-usage-feedback/risks-and-validation.md
+@@ -35,7 +35,7 @@ stage or independent checker ran. Mitigations below are incorporated in the plan
+ | A8 | Existing no-index projects resume draft intake, revised spec and mid-wave build unchanged; completed ones can start nested B | P3–P5 |
+ | A9 | Corrupt/missing index paths, symlink escape, wrong main/index, active workers and interrupted transaction preserve work and refuse unsafe progress | P3–P5 |
+ | A10 | Same-text specs in A/B cannot share grants, pending decisions, markers, risk/review results or completion | P4/P5 |
+-| A11 | Both directions refuse while source-host pending state exists, preserving it exactly; after recorded settlement, transition preserves ID, history, owner guidance and actual review attribution | P5 |
++| A11 | Both directions refuse source or inactive-target pending state and missing source adapters without changing state; diagnostics give exact withdrawal/root-retry commands; scoped inactive-host withdrawal and explicit source-root recovery permit takeover only after both hooks clear, preserving ID, history, owner guidance and actual review attribution | P5 |
+ | A12 | Optional Sites disabled/absent/failing permits workflow; successful projection shows source revision and scoped records | P6 |
+ | A13 | Interrupted Site creation reuses ID; out-of-order update cannot replace newer data; no private scratch or permission/recovery commands, paths, JSON or options appear in payload even under malicious model-supplied labels | P6 |
+ | A14 | Selected design export is complete, hashed, linked to its actual Site/version and decision; later hosted edits do not change it | P6 |
+@@ -44,7 +44,7 @@ stage or independent checker ran. Mitigations below are incorporated in the plan
+ | A17 | Each C1 routing-table cell behaves identically in skills and terminal/PBBM entry points; complete specs cannot reopen, differing ideas receive Resume/Revise/Stop, and preserved text is a non-pending record the next intake can cite | P3–P5 |
+ | A18 | Recovery after changed HEAD/files offers explicit choices, archives original bytes, reserves abandoned IDs, refuses committed-start rollback and exposes status/resume instructions | P3–P5 |
+ | A19 | Representative baseline spec/plan/brief/code packets and in-flight reviews remain admissible; routine regression blocks P2 until a reviewed, approved revision | P0/P2 |
+-| A20 | Code/document/brief-set splits after lap 2 assign every carried ID once; dispatch/recording enforce child/shared quotas and status reports effective lap plus remaining budgets rather than counting child files alone | P2 |
++| A20 | Code/document/brief-set splits after lap 2 assign every carried ID once; dispatch/recording enforce child/shared quotas and refuse new parent laps; status reports effective lap/budgets and parent aggregate, blocks for unstarted cross-part or follow-up-due reviews, and completes only after all child/cross-part findings settle under RULE-12, preserving accepted decisions and historical verdicts | P2 |
+ | A21 | P1 legacy/null v2 pending scopes invalidate after indexing; both usage readers distinguish indexed A/B markers while accepting legacy syntax | P4/P5 |
+ | A22 | Without successful hosted qualification, both `sites` settings reject; transition preserves dedicated Site bindings; disabled release still supports native/local/export behavior | P6 |
+ 

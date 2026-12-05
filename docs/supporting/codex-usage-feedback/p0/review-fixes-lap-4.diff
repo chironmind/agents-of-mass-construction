@@ -1,0 +1,57 @@
+diff --git a/docs/supporting/codex-usage-feedback/p0/repair-validation.md b/docs/supporting/codex-usage-feedback/p0/repair-validation.md
+index fc04c4f6..9ff732e8 100644
+--- a/docs/supporting/codex-usage-feedback/p0/repair-validation.md
++++ b/docs/supporting/codex-usage-feedback/p0/repair-validation.md
+@@ -1,6 +1,6 @@
+ ---
+ type: log
+-summary: P0 lap-1 repair checks pass against unchanged runtime; baseline suite evidence reused.
++summary: Cumulative P0 repair checks, numbered-packet measurements and completed generator provenance comparisons.
+ ---
+ 
+ # Repair validation
+diff --git a/docs/supporting/codex-usage-feedback/p0/report.md b/docs/supporting/codex-usage-feedback/p0/report.md
+index 9a2032be..95f6799e 100644
+--- a/docs/supporting/codex-usage-feedback/p0/report.md
++++ b/docs/supporting/codex-usage-feedback/p0/report.md
+@@ -235,8 +235,9 @@ The composition supplies new files once in full and patches modified existing fi
+ lap-2 overhead and the actual preamble are included. Every actual R1 attempt must
+ record measured visible bytes and packet hash before dispatch. The maintainer
+ accepted this substitute basis in [p1-entry-decision.md](p1-entry-decision.md), after
+-the second R0 packet was dispatched. **P1 still awaits R0 passing**. A follow-up must
+-confirm the remaining repairs and that actual decision before implementation starts. No profile is
++the second R0 packet was dispatched. **P1 still awaits R0 passing**. The remaining minor repairs must
++pass their required follow-up review before implementation starts; the actual P1
++decision was already confirmed by R0 lap 3. No profile is
+ selected: the approved P0/C3 gate explicitly blocks P2 on a routine regression. R0 must
+ assess the evidence and its claimed P1 readiness without waiving that gate or treating
+ the failed profile as an accepted limitation.
+diff --git a/docs/supporting/codex-usage-feedback/p0/review-dispositions.md b/docs/supporting/codex-usage-feedback/p0/review-dispositions.md
+index 9621dabb..8f51bda6 100644
+--- a/docs/supporting/codex-usage-feedback/p0/review-dispositions.md
++++ b/docs/supporting/codex-usage-feedback/p0/review-dispositions.md
+@@ -1,6 +1,6 @@
+ ---
+ type: log
+-summary: R0 lap 2 resolved eleven original findings; actual P1 acceptance and eight minor repairs prepared for bounded lap 3.
++summary: Cumulative R0 review outcomes and finding dispositions; exact replies preserve each checkpoint.
+ ---
+ 
+ # R0 capability review
+@@ -84,3 +84,16 @@ must be fixed and re-reviewed before P1. No user acceptance of unfixed findings
+    This manual P0 ask lacked an independently retained ask-side reference; the observed
+    reply is host-asserted and consistent with the sole outstanding question, not proof.
+    The owner answer remains explicit approval; no native option or physical click claimed.
++
++## Lap 4 and final bounded follow-up
++
++Lap 4 completed: **ready with edits**, four of five completed laps used. All four lap-3
++findings were explicitly resolved. One new minor finding concerns current status wording
++in this record, `repair-validation.md` and the report's P1 boundary paragraph. The fix
++uses cumulative summaries and states that the actual P1 decision was already confirmed
++by lap 3; only remaining minor repairs need follow-up. Exact reply is
++`../reviews/r0-lap-4/reply.json`. No technical or blocking finding remains.
++
++Local check: all three requested wording changes are present; no native measurements,
++source, authority, ceiling, owner answer or prior exchange changed. The final R0 lap is
++limited to this wording finding and its fix diff under RULE-12.

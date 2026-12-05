@@ -1,0 +1,23 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "plan_markdown",
+    "summary",
+    "unresolved_decisions"
+  ],
+  "properties": {
+    "plan_markdown": {
+      "type": "string"
+    },
+    "summary": {
+      "type": "string"
+    },
+    "unresolved_decisions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

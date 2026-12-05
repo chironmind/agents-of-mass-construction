@@ -1,0 +1,1082 @@
+--- before/codex/scripts/amc_run.py
++++ after/codex/scripts/amc_run.py
+@@ -5,11 +5,12 @@
+ import json
+ import re
+ import sys
++import uuid
+ from pathlib import Path
+ from amc_check import project_status
+-from amc_manage import ask, controller_lock, decision, initialize
++from amc_manage import ask, controller_lock, decision, execution_choice, initialize
+ from amc_rpc import AppServer
+-from amc_state import (PLUGIN_ROOT, atomic_json, common_dir, git, grant_valid, main_spec_hash,
++from amc_state import (PLUGIN_ROOT, approved_spec, atomic_json, common_dir, git, grant_valid, main_spec_hash,
+                        require_transition_finished, revoke, scope_complete, settings, spec_hash)
+ from amc_usage import budget, codex_limits, codex_tokens, register, refresh_from_server
+ 
+@@ -37,19 +38,19 @@
+         self.server_factory, self.input_fn, self.output = server_factory, input_fn, output
+         self.final = None
+         self.answers = []
++        self.dispatched = 0
+ 
+     def save(self):
+         atomic_json(self.path, self.state)
+ 
+-    def question(self, question, options, durable=True):
+-        pending = {'question':question,'options':options,'durable':durable}
+-        if durable:
+-            self.state.update(state='pending', pending=pending)
+-        else:
+-            self.state['control_pending'] = pending
++    def question(self, question, options, durable=True, kind=None, context=None):
++        pending = {'id':str(uuid.uuid4()), 'kind':kind or ('stage' if durable else 'recovery'),
++                   'question':question,'options':options,'durable':durable, 'context':context}
++        self.state.update(state='pending', pending=pending)
+         self.save()
+         if self.input_fn is not None:
+-            answer = self.input_fn(question, options)
++            answer = (self.input_fn.question(pending) if hasattr(self.input_fn, 'question')
++                      else self.input_fn(question, options))
+         elif sys.stdin.isatty():
+             answer = ask(question, options)
+         else:
+@@ -57,16 +58,16 @@
+             raise Pending('A real user answer is required. Run amc_run.py in your terminal to continue.')
+         if not isinstance(answer, str) or not answer.strip():
+             raise Pending('No answer supplied; decision remains pending')
+-        record = decision(self.root, question, options, answer) if durable else None
+-        if durable:
+-            self.state.update(state='running', pending=None)
+-        else:
+-            self.state.pop('control_pending', None)
++        provenance = {'question_id':pending['id'], 'kind':pending['kind']}
++        relay_session = getattr(self.input_fn, 'session_id', None)
++        if relay_session: provenance['relay_session'] = relay_session
++        record = decision(self.root, question, options, answer, provenance=provenance) if durable else None
++        self.state.update(state='running', pending=None)
+         if record:
+             self.answers.append(record)
+             self.state.setdefault('answers', []).append(record)
+         self.save()
+-        return {'answer':answer,'record':record}
++        return {'answer':answer,'record':record,'provenance':provenance}
+ 
+     def request(self, method, params):
+         try:
+@@ -99,11 +100,13 @@
+         if method in ('item/commandExecution/requestApproval', 'item/fileChange/requestApproval'):
+             # Permissions are about this exact host request, never a blanket AMC grant.
+             answer = self.question('Host permission request: ' + json.dumps(params, ensure_ascii=False),
+-                                   ['accept','decline','cancel'], durable=False)['answer']
++                                   ['accept','decline','cancel'], durable=False, kind='permission',
++                                   context={'method':method, 'params':params})['answer']
+             return {'decision':answer if answer in ('accept','decline','cancel') else 'cancel'}
+         if method == 'item/permissions/requestApproval':
+             answer = self.question('Host permissions: ' + json.dumps(params, ensure_ascii=False),
+-                                   ['approve requested permissions for this turn','decline'], durable=False)['answer']
++                                   ['approve requested permissions for this turn','decline'], durable=False,
++                                   kind='permission', context={'method':method, 'params':params})['answer']
+             return {'permissions':params['permissions'] if answer == 'approve requested permissions for this turn' else {}, 'scope':'turn'}
+         raise ValueError(f'Unsupported server request {method}; no approval inferred')
+ 
+@@ -161,14 +164,25 @@
+         require_transition_finished(self.root)
+         dirty = git(self.root,'status','--porcelain')
+         pending = self.state.get('pending')
+-        if self.state.get('state') in ('running','interrupted') or self.state.get('workers'):
++        kind = pending.get('kind', 'stage' if pending.get('durable') else 'permission') if pending else None
++        if kind == 'stage':
++            self.state['stage_pending'] = pending
++        if (self.state.get('recovery_required') or self.state.get('state') in ('running','interrupted') or self.state.get('workers')
++                or (kind in ('stage','permission') and self.state.get('thread'))):
++            self.state['recovery_required'] = True
++            self.save()  # EOF at this question must not erase recovery or the original stage question.
+             answer = self.question('The prior AMC controller did not finish. Verify its process and workers have stopped; preserve all work. Resume from saved records?', ['workers stopped; resume','stop'], durable=False)['answer']
+             if answer != 'workers stopped; resume': raise Pending('Recovery not confirmed')
+             self.state['workers']={}
+-        if pending:
++            self.state['recovery_required'] = False
++        saved_stage = self.state.get('stage_pending')
++        if saved_stage:
++            self.question(saved_stage['question'],saved_stage['options'])
++            self.state.pop('stage_pending', None)
++        else:
+             # Permission grants cannot be replayed into a new thread. The host will request again.
+-            if pending.get('durable'): self.question(pending['question'],pending['options'])
+-            else: self.state['pending']=None
++            self.state['pending']=None
++        self.state.pop('control_pending', None)  # Legacy controls never grant a fresh request.
+         lock = self.directory / 'amc-run.lock'
+         if lock.exists():
+             answer = self.question('An AMC stage lock remains: '+lock.read_text()+'. After verifying no stage is running, release it for this resume?', ['release verified stale lock','stop'], durable=False)['answer']
+@@ -179,6 +193,77 @@
+             if answer != 'keep and resume': raise Pending('Dirty work preserved')
+             self.state['kept_dirty']=True
+         self.save()
++
++    def chain_setup(self, status):
++        """Select authority once, or renew it explicitly at a clean changed boundary."""
++        if git(self.root, 'status', '--porcelain'):
++            self.state['chain'] = {'mode':'guided', 'phase':status['active_phase'],
++                                   'spec_hash':spec_hash(self.root), 'deferred':True}
++            self.save()
++            return True  # Resume kept work with normal stops; choose mode after its clean checkpoint.
++        choice = execution_choice(self.root, lambda q,o: self.question(q,o,durable=False,kind='setup'))
++        self.state['state'] = 'saved'
++        if choice in ('stop','done'):
++            self.state['chain'] = None
++            self.save()
++            return False
++        config = settings(self.root)
++        self.state['chain'] = {'mode':config['mode'], 'phase':status['active_phase'],
++                               'spec_hash':spec_hash(self.root),
++                               'grant_record':(config.get('grant') or {}).get('approval_record')}
++        self.save()
++        return True
++
++    def chain_boundary(self, status):
++        """Return run/done/paused; a changed authority is a real in-chat decision."""
++        if status['stage'] not in ('plan','briefs','build','merge'):
++            self.output('PBBM requires an approved specification. Next command: ' + str(status.get('next')))
++            return 'paused'
++        approved_spec(self.root)
++        if spec_hash(self.root) != main_spec_hash(self.root):
++            raise ValueError('PBBM requires the same approved spec committed on main; preserve and resolve the changed scope first')
++        config = settings(self.root)
++        if config['active_host'] != 'codex':
++            raise ValueError('Active host changed; preserve this checkpoint for the selected host')
++        chain = self.state.get('chain')
++        if chain and chain.get('complete'): chain = None
++        valid_grant = grant_valid(self.root, config, status['active_phase'])
++        if chain and chain['mode']=='guided' and (valid_grant or
++                (not self.dispatched and chain['phase'] != status['active_phase'])):
++            chain = None
++        if (chain and not self.dispatched and chain['mode']=='one-shot'
++                and (chain.get('grant_record') != (config.get('grant') or {}).get('approval_record')
++                     or scope_complete(self.root,config))):
++            chain = None
++        if not chain:
++            self.state['chain'] = None
++        if not chain and valid_grant:
++            chain = {'mode':'one-shot','phase':status['active_phase'], 'spec_hash':spec_hash(self.root),
++                     'grant_record':config['grant']['approval_record']}
++            self.state['chain'] = chain
++            self.save()
++        if (chain and chain['mode']=='one-shot'
++                and chain.get('grant_record') == (config.get('grant') or {}).get('approval_record')
++                and scope_complete(self.root, config)):
++            revoke(self.root)
++            chain['complete'] = True
++            self.save()
++            return 'done'
++        unchanged = (chain and chain['spec_hash'] == spec_hash(self.root) == main_spec_hash(self.root))
++        if unchanged and chain['mode']=='guided' and config['mode']=='guided' and not chain.get('deferred'):
++            if status['active_phase'] != chain['phase']:
++                chain['complete'] = True
++                self.save()
++                return 'done'
++            return 'run'
++        if (unchanged and chain['mode']=='one-shot' and grant_valid(self.root,config,status['active_phase'])
++                and chain.get('grant_record') == config['grant']['approval_record']):
++            return 'run'
++        if unchanged and chain.get('deferred') and git(self.root,'status','--porcelain'):
++            return 'run'
++        if chain or config['mode']=='one-shot':
++            self.output('PBBM execution authority needs a current choice; prior mode/scope will not be extended silently.')
++        return 'run' if self.chain_setup(status) else 'paused'
+ 
+     def prompt(self, status, argument):
+         return (f'Run exactly one AMC stage: {status["stage"]}; phase {status["active_phase"]}. '
+@@ -191,12 +276,15 @@
+                 'Do not start the next stage, launch another controller or clear/fork/resume yourself. '
+                 'Finish all workers, save a committed handoff, release the stage lock, and return only the required outcome JSON. '
+                 'done means this stage is complete; paused means a saved stop; blocked means unresolved work. '
++                'An answered routine approval followed by stage completion is done, not paused. '
++                'For a PBBM chain, the controller starts the next stage; do not ask the user to reinvoke PBBM. '
+                 f'Argument from user: {argument!r}. '
+                 f'Saved decision paths: {self.state.get("answers",[])}. '
+                 f'User chose to preserve dirty work: {self.state.get("kept_dirty",False)}. '
+                 'Read relevant summaries and the handoff; never redo committed gates/reviews.')
+ 
+-    def run(self, argument='', max_stages=100):
++    def run(self, argument='', max_stages=100, pbbm=False):
++        self.dispatched = 0
+         if not (self.root / 'amc.json').exists():
+             initialize(self.root)  # Already under the controller lock; no nested CLI lock.
+         elif not (self.root / 'amc-codex.json').exists():
+@@ -213,9 +301,13 @@
+             if status['stage']=='done':
+                 revoke(self.root)
+                 self.state.update(state='complete',workers={},pending=None);self.save();return 'done'
++            if pbbm:
++                boundary = self.chain_boundary(status)
++                if boundary != 'run':
++                    self.state['state']='saved';self.save();return boundary
+             config=settings(self.root)
+             continuing=grant_valid(self.root,config,status['active_phase'])
+-            if config['mode']=='one-shot' and not continuing:
++            if not pbbm and config['mode']=='one-shot' and not continuing:
+                 if scope_complete(self.root,config):
+                     revoke(self.root)
+                     self.state.update(state='saved',workers={},pending=None);self.save()
+@@ -250,6 +342,7 @@
+                     if started.get('model') != config['orchestrator']['model'] or started.get('reasoningEffort') != config['orchestrator']['effort']:
+                         raise ValueError('Native model/effort differs from the requested orchestrator binding')
+                     thread=started['thread']
++                    self.dispatched += 1
+                     self.state['thread']=thread['id'];self.save()
+                     register(self.root,thread['id'],'codex','orchestrator',self.stage_label(),started['model'],started['reasoningEffort'])
+                     turn=server.call('turn/start',{'threadId':thread['id'],'effort':config['orchestrator']['effort'],
+@@ -267,7 +360,7 @@
+                 self.state.update(state='saved',checkpoint=git(self.root,'rev-parse','HEAD'),answers=[],kept_dirty=False)
+                 self.save()
+                 self.output(self.final['summary'])
+-                if not continuing or self.final['status']=='paused': return 'paused'
++                if self.final['status']=='paused' or (not pbbm and not continuing): return 'paused'
+             except BaseException:
+                 if self.state.get('state')!='pending': self.state['state']='interrupted'
+                 self.save();raise
+--- before/codex/scripts/amc_manage.py
++++ after/codex/scripts/amc_manage.py
+@@ -54,13 +54,15 @@
+     save_commit(root, paths, 'settings: initialize Codex edition')
+ 
+ 
+-def decision(root, question, options, answer, authorization=None):
++def decision(root, question, options, answer, authorization=None, provenance=None):
+     path = f'docs/supporting/decisions/{time.time_ns()}.md'
+     content = ('---\ntype: log\nsummary: Recorded user decision for AMC execution (RULE-13).\n---\n\n'
+                f'**Asked:** {question}\n\n**Options:** {json.dumps(options, ensure_ascii=False)}\n\n'
+                f'**Answer:** {answer}\n')
+     if authorization is not None:
+         content += '\n```amc-authorization\n' + json.dumps(authorization, indent=2) + '\n```\n'
++    if provenance:
++        content += '\n```amc-provenance\n' + json.dumps(provenance, indent=2) + '\n```\n'
+     (root / path).parent.mkdir(parents=True, exist_ok=True)
+     (root / path).write_text(content)
+     return path
+@@ -118,6 +120,78 @@
+         saved = json.loads(receipt.read_text()) if receipt.exists() else {}
+         saved[record] = hashlib.sha256((root / record).read_bytes()).hexdigest()
+         atomic_json(receipt, saved)
++
++
++def execution_choice(root, prompt):
++    """Controller-only setup, before a stage, using a real host question callback.
++
++    This supported route preserves the standalone authorize command's agent guard.
++    Caller owns controller_lock; answer provenance is an audit trail, not authentication.
++    """
++    root = Path(root)
++    clean(root)
++    if (common_dir(root) / 'amc-run.lock').exists():
++        raise ValueError('Choose execution mode outside an active AMC stage')
++    fields = approved_spec(root)
++    before = spec_hash(root)
++    if before != main_spec_hash(root):
++        raise ValueError('Execution choice requires the same approved spec on main')
++    config = settings(root)
++    if config['active_host'] != 'codex':
++        raise ValueError('Transition to Codex before starting PBBM')
++    remaining = [n for n in range(1, len(fields['phases']) + 1)
++                 if not git(root, 'ls-tree', '--name-only', 'main', '--', f'docs/phase-{n}/closeout.md')]
++    if not remaining:
++        return 'done'
++    options = (['approve-one-shot'] if fields['merge'] == 'local' else []) + ['keep-guided', 'stop']
++    question = (f'PBBM for approved spec {before}. Choose approve-one-shot to run remaining phases '
++                f'{[(n, fields["phases"][n-1]) for n in remaining]} including local merges with no routine '
++                f'plan/brief/wave/merge stops, or keep-guided to complete phase {remaining[0]} with '
++                'configured approvals in this same invocation. Scope changes, blockers and host permissions '
++                'still need actual decisions. Choose stop to leave the work saved.')
++    if fields['merge'] != 'local':
++        question = (f'PBBM for approved spec {before}: complete phase {remaining[0]} with configured '
++                    'approvals, or stop? PR merge remains subject to its actual approval; one-shot PR '
++                    'execution is not supported.')
++    while True:
++        reply = prompt(question, options)
++        answer = reply['answer']
++        provenance = reply.get('provenance')
++        if not isinstance(answer, str) or not answer.strip():
++            raise ValueError('No execution choice supplied')
++        choice = {'one-shot': 'approve-one-shot', 'one shot': 'approve-one-shot',
++                  'configured approvals': 'keep-guided', 'guided': 'keep-guided'}.get(
++                      answer.strip().casefold(), answer.strip().casefold())
++        # Recheck the state after the user took time to answer, before recording authority.
++        clean(root)
++        if (before != spec_hash(root) or before != main_spec_hash(root)
++                or settings(root)['active_host'] != 'codex'
++                or (common_dir(root) / 'amc-run.lock').exists()):
++            record = decision(root, question, options, answer, provenance=provenance)
++            save_commit(root, [record], 'settings: execution answer invalidated by changed state')
++            raise ValueError('Execution scope changed while awaiting the answer; no grant created')
++        grant = {'spec_hash': before, 'phases': remaining, 'merge': 'local', 'stops': []}
++        record = decision(root, question, options, answer,
++                          dict(grant, choice='approve-one-shot') if choice == 'approve-one-shot' and choice in options else None,
++                          provenance=provenance)
++        if choice not in options:
++            save_commit(root, [record], 'settings: record unclear execution choice')
++            question = 'That answer did not select an offered execution mode. ' + question
++            continue
++        if choice == 'stop':
++            save_commit(root, [record], 'settings: PBBM stopped by user')
++            return 'stop'
++        revoke(root)
++        config.update(mode='one-shot' if choice == 'approve-one-shot' else 'guided',
++                      grant=dict(grant, approval_record=record) if choice == 'approve-one-shot' else None)
++        atomic_json(root / SIDECAR, config)
++        save_commit(root, [record, SIDECAR], 'settings: PBBM execution mode chosen by user')
++        if choice == 'approve-one-shot':
++            receipt = common_dir(root) / 'amc-authorizations.json'
++            saved = json.loads(receipt.read_text()) if receipt.exists() else {}
++            saved[record] = hashlib.sha256((root / record).read_bytes()).hexdigest()
++            atomic_json(receipt, saved)
++        return config['mode']
+ 
+ 
+ def guidance(root, target, target_root):
+--- before/codex/skills/pbbm/SKILL.md
++++ after/codex/skills/pbbm/SKILL.md
+@@ -1,6 +1,6 @@
+ ---
+ name: pbbm
+-description: Explicit AMC command. Continue plan, briefs, build and merge from the saved phase checkpoint. Use only when the user invokes $amc:pbbm or explicitly requests this AMC stage.
++description: Explicit AMC command. Run the plan, briefs, build and merge chain from the saved checkpoint in one invocation, with fresh stage threads and decisions in this chat. Use only when the user invokes $amc:pbbm or explicitly requests this chain.
+ ---
+ 
+ # AMC pbbm (RULE-1, RULE-2, RULE-27)
+@@ -8,12 +8,26 @@
+ Resolve the plugin root from this installed SKILL.md: its parent is the skill folder;
+ two more parents reach the package root. All referenced resources are inside that root.
+ Do not use a source checkout path, environment substitution or the parent Claude plugin.
+-Read `reference/host-codex.md` and `reference/session.md` in the plugin root first.
+-Command: `pbbm`. Arguments are the user's invocation text after the command; never
+-assume Claude's `$ARGUMENTS` expansion exists. Follow `reference/settings.md` for settings;
+-otherwise follow the saved stage through the session procedure. `pbbm` is the one phase
+-chain, not a separate set of procedures. Explicitly delegate all writing, checking,
+-scouting and building to fresh native subagents using the role hand-ins in `agents/`.
+-In guided chat, run exactly one stage and stop for a new session. For automatic stage
+-transitions, give the user the `amc_run.py` terminal command from the host guide. Never
+-start nested controllers inside a stage, or simulate a fresh stage inside this chat.
++Treat text after the invocation as the user's command argument. If it requests a spec
++revision, preserve it word for word and follow `reference/session.md` → "The loop"
++and `reference/stages/spec.md` for that revision under RULE-16, finishing as a spec
++stage instead of entering the relay below. Do not launch the phase controller against
++the old spec or silently drop the request. An unclear argument needs clarification
++before dispatch. A later phase chain requires the revised spec to be reviewed, explicitly
++approved and committed, and current execution authority.
++For the phase chain, read `reference/host-codex.md` → "PBBM" and follow that transport procedure. This chat
++relays one controller invocation; it does not run a product stage or take its run lock.
++The controller's fresh stage threads read `reference/session.md`, delegate the writing,
++checking and building, and use the same stage procedures as the individual commands.
++
++Launch the packaged `scripts/amc_pbbm.py --root <project> --chat` in a persistent PTY
++through the host's normal execution/permission tools. Relay progress and actual questions
++here. Forward only the user's real reply, verbatim with its pending question ID; never
++answer a workflow or permission question yourself. Keep the process and invocation alive
++through ordinary questions and completed stages until its completed event. Do not tell
++the user to invoke PBBM again between plan, briefs, build and merge.
++
++Use the host procedure's saved session handle after relay interruption/compaction. Do not
++launch a duplicate live controller or claim this conversation was cleared. Stage threads
++must never invoke this entry point or nest another controller. The approved spec and
++recorded execution scope control what runs; a genuine stop preserves its checkpoint.
+--- before/codex/reference/host-codex.md
++++ after/codex/reference/host-codex.md
+@@ -134,8 +134,9 @@
+ 
+ ## Clear (RULE-27)
+ 
+-A stage never clears itself. Guided chat ends with a committed handoff and the next command
+-for a **new** Codex session. The native terminal controller starts an independent thread per
++A stage never clears itself. An individually invoked stage ends with a committed handoff
++and the next command for a **new** Codex session. PBBM instead uses the continuous chat
++relay below. The legacy native terminal controller starts an independent thread per
+ stage: `python3 <plugin-root>/scripts/amc_run.py --root <project> [--argument <rough-idea>]`.
+ Run it in a user-connected terminal. It saves pending decisions if no terminal is attached;
+ rerun there to answer. It inherits normal sandbox and approval policy; never add bypass flags.
+@@ -145,6 +146,58 @@
+ merge, is rechecked before each stage, and never changes shared `amc.json.stops`.
+ Do not launch a nested controller inside a stage thread or a hidden background parent loop.
+ 
++## PBBM (RULE-1, RULE-13, RULE-17, RULE-27, RULE-32, RULE-33)
++
++One invocation owns the phase chain. The current chat is a visible relay; product stages
++run in independent native threads. Do not apply the individual-stage chat stop above to
++this relay, or run a stage in it. After a normal stage approval the controller continues.
++
++1. Launch `python3 <plugin-root>/scripts/amc_pbbm.py --root <project> --chat` through the
++   normal host execution tool with a persistent PTY and a short initial yield. Use the
++   actual permission route needed for Git writes, configured signing, and app-server
++   network access; no bypass flags, removed identity variables, or invented approvals.
++   The adapter frames stdout/stderr as JSON lines and disables terminal echo/canonical
++   input. It checks main's committed evidence-ignore rule before writing private logs.
++2. The `started` event gives the PID, ignored evidence directory and `host_session_file`.
++   Save the execution tool's returned session handle and the current native relay session
++   ID to that JSON file, using a structured file write. That file is referenced by the
++   manifest; the controller state also points to the evidence directory. Private events,
++   pending question and manifest stay in `docs/supporting/temp/amc/`, never /tmp.
++3. Poll the same execution session at bounded intervals and relay meaningful `progress`
++   events. A `question` has an ID, kind, full question/options and, for permissions, exact
++   request context. Present it with the host's real user-question mechanism. Preserve
++   every option and the relevant details; a permission applies only to that request.
++   Await the actual reply; silence, model preference and an execution grant are not answers.
++   With an asynchronous question tool, keep the PTY alive while waiting. If the host
++   needs a turn end to collect input, retain the session handle and pending question for
++   the next turn, without claiming the chain completed.
++4. Forward only that user's reply, word for word, as one JSON line
++   `{"id":"<pending-id>","answer":"<actual reply>"}` using write-stdin on the same
++   session. Escape JSON with a serializer, not shell interpolation. Do not translate a
++   free-text answer into an approval token. Setup accepts explicit mode labels and asks
++   again if ambiguous; records retain the raw answer and session/question provenance.
++   Request secret placeholders and redact an actual secret before forwarding/recording
++   as the existing Ask procedure requires. Never prequeue answers or replay a permission.
++   A `rejected` transport event repeats the same question ID without ending its stage.
++   Correct the JSON wrapper and retransmit the actual reply; do not invent another answer.
++5. Continue relaying through all authorized stages. Existing valid one-shot grants are
++   reused; otherwise the mode choice appears here once at setup or after a genuine scope
++   change. Guided PBBM covers the active phase with configured approvals; one-shot covers
++   its recorded phases/local merges. Keep actual stop/blocker outcomes; do not override
++   them to keep the chain running. A `completed` event is the authority for reporting
++   completion or the saved stopping point. An internal stage `done` is not chain completion.
++6. After relay compaction or a later turn, read the saved host-session file and
++   `pending.json`, then reattach to the same execution handle. If it no longer works,
++   inspect the manifest/process before restarting. Never duplicate a live controller.
++   An ended adapter can be invoked by the relay again to use its saved recovery flow;
++   honor actual stop answers and verify stale workers/locks through that flow. Do not
++   claim an untested host retains handles forever. Original events remain preserved.
++
++The native terminal controller and standalone authorize command remain available for
++explicit terminal use; they are not setup steps the PBBM user must perform. Individual
++stage commands still run one stage. The controller uses the same checks, review and
++approval rules in every mode, and no-stop execution still respects host permissions.
++
+ ## Design (RULE-34)
+ 
+ Use saved designs supplied by the user. Artifact creation and optional image generation
+--- before/codex/reference/session.md
++++ after/codex/reference/session.md
+@@ -82,6 +82,8 @@
+ 1. Setup, host preflight, visible progress and take the run lock.
+ 2. Run `<check> status`; N is `active_phase`. The command's stage must match `stage`.
+    `pbbm` accepts plan, briefs, build or merge, always using that same stage procedure.
++   The PBBM entry point itself is a controller relay (`<host>` → "PBBM"), not this
++   single-stage loop in the parent chat. Only its fresh stage threads run this loop.
+    A spec revision argument follows `stages/spec.md`. Otherwise give `next` and stop when
+    the requested command doesn't match. Do not rerun completed work.
+ 3. Resume. Read `reference/stage-common.md` and `reference/stages/<stage>.md` and follow
+@@ -99,8 +101,11 @@
+ the handoff in the same task. Do not spawn another writer only to duplicate that checkpoint.
+ Commit safe `docs/supporting/executions/` records with the stage; private temp evidence stays
+ ignored and remains until verified archival and authorized cleanup.
+-Under the controller, return its required outcome JSON; it verifies state, then either
+-stops (guided) or creates a fresh thread for the next authorized stage (one-shot).
+-In ordinary chat, give the next command (`$amc:pbbm` for a phase stage) and tell the user
++Under the controller, return its required outcome JSON. A completed stage returns `done`,
++including after an answered routine approval; `paused` means an actual user/usage stop.
++PBBM verifies the checkpoint and creates the next fresh authorized stage thread, including
++in a guided chain. Do not ask its user to reinvoke PBBM after a completed stage. The legacy
++single-stage terminal route still returns after one guided stage.
++For an individually invoked stage in ordinary chat, give the next command (`$amc:pbbm` for a phase stage) and tell the user
+ to invoke it in a new session. Never claim this conversation was cleared. Completion is
+ local engineering completion; owner demo acceptance remains separate.
+--- before/codex/CHARTER.md
++++ after/codex/CHARTER.md
+@@ -189,7 +189,7 @@
+ 
+ ## Context, progress and releases
+ 
+-- **RULE-27 Every stage starts in a fresh context.** It reconstructs its inputs from committed records. Guided execution saves and stops after each stage; the user explicitly invokes continuation in a new session or invokes the native controller again to start a new thread. After explicit spec approval, one-shot execution uses that controller to start an independent thread per stage automatically. Resume/fork/compaction and fresh workers inside a growing parent do not count. The controller manages lifecycle and user decisions only; the model follows the same stage procedures in both modes.
++- **RULE-27 Every stage starts in a fresh context.** It reconstructs its inputs from committed records. An individually invoked stage saves and ends after that stage. PBBM owns one continuous invocation: its controller starts independent stage threads, automatically continuing after completed stages within the authorized scope. Guided chains retain configured approvals; one-shot chains run within their recorded grant after explicit spec approval. A thin visible chat relay carries progress and real decisions, never product work, and never requires routine stage reinvocation. Resume/fork/compaction and fresh workers inside a growing product-stage parent do not count as fresh stages. The controller manages lifecycle and user decisions only; the model follows the same stage procedures in both modes.
+ 
+ - **RULE-28 Progress is visible.** Stream stage, worker, check and review activity in the native client or terminal, and show questions with relevant document summaries. State comes from committed records and Git. No Claude artifact substitute is required. Native progress displays do not replace the audit trail.
+ 
+--- before/codex/GLOSSARY.md
++++ after/codex/GLOSSARY.md
+@@ -53,7 +53,7 @@
+ | **wave** | A group of briefs in a phase that can run in parallel. The next wave starts once the whole wave has merged. RULE-9. |
+ 
+ | **controller** | Deterministic native client that starts independent stage threads, relays questions/permissions and persists checkpoints; it does not plan or build. RULE-27. |
+-| **guided** | One stage per explicit invocation, with configured approval stops; next stage needs a new session or controller invocation. RULE-13, RULE-27. |
++| **guided** | Execution with configured approval stops. Individual commands run one stage; PBBM continues its active-phase chain after the user answers, in fresh stage threads, without another command. RULE-13, RULE-27. |
+ | **one-shot grant** | Recorded authority for an approved spec hash, named phases and local merges, plus a local consent receipt; it waives routine stops only and is revalidated before each stage. RULE-13, RULE-33. |
+ | **host transition** | Deterministic preparation of a clean saved checkpoint for the other host, preserving history and revoking grants across branches. RULE-33. |
+ | **Codex settings file** | amc-codex.json: committed active host, execution mode, reviewer/orchestrator bindings, grant and saved host bindings, separate from shared amc.json. RULE-31, RULE-33. |
+--- before/codex/README.md
++++ after/codex/README.md
+@@ -62,8 +62,18 @@
+ 
+ ## Guided or one-shot
+ 
+-Guided chat runs one stage, saves its records, then gives the next command for a new
+-session. For terminal execution use the script in this package (or its installed cache):
++After spec approval, invoke `$amc:pbbm` once. It resumes the saved phase stage and runs
++plan → briefs → build → merge in independent native threads. Questions and progress stay
++in the same chat; an ordinary approval continues the chain without another command.
++Choose guided execution for the active phase with configured approvals, or one-shot
++for the remaining approved phases and local merges with no routine stops. Existing
++valid one-shot authority is reused. Scope changes, blockers, host permissions and an
++explicit request to stop remain real decisions. The chat retains a process handle and
++saved question so it can reconnect; a lost process resumes through recorded recovery.
++
++Individual stage commands still run just their named stage, save records and give the
++next command for a fresh session. The following legacy terminal route remains available
++for users who explicitly choose it; PBBM does its setup in chat:
+ 
+ ```sh
+ python3 /path/to/amc/codex/scripts/amc_run.py --root /path/to/project --argument /path/to/idea.md
+--- before/codex/tests/test_runtime.py
++++ after/codex/tests/test_runtime.py
+@@ -271,7 +271,7 @@
+         c=run.Controller(self.root);c.state={'state':'interrupted','workers':{}};c.save()
+         with patch('sys.stdin.isatty',return_value=False),self.assertRaises(run.Pending):c.recover()
+         c=run.Controller(self.root)
+-        self.assertEqual(c.state['state'],'interrupted');self.assertIn('control_pending',c.state)
++        self.assertEqual(c.state['pending']['kind'],'recovery');self.assertTrue(c.state['recovery_required'])
+         with patch('sys.stdin.isatty',return_value=False),self.assertRaises(run.Pending):c.recover()
+     def test_malformed_sidecar_reports_fail(self):
+         self.write('amc-codex.json','{bad json')
+--- before/codex/scripts/amc_pbbm.py
++++ after/codex/scripts/amc_pbbm.py
+@@ -0,0 +1,172 @@
++#!/usr/bin/env python3
++"""In-chat PBBM transport: fresh stage threads and real, correlated decisions (RULE-13, RULE-27, RULE-33)."""
++import argparse
++import contextlib
++import io
++import json
++import os
++from pathlib import Path
++import sys
++import termios
++
++from amc_evidence import Execution, IGNORE, owner, require_layout
++from amc_manage import controller_lock, initialize
++from amc_run import Controller, Pending
++from amc_state import atomic_json, git
++from amc_usage import ledger, native_id
++
++
++class Progress(io.TextIOBase):
++    def __init__(self, relay):
++        self.relay = relay
++
++    def write(self, text):
++        self.relay.progress(text, end='')
++        return len(text)
++
++    def flush(self):
++        self.relay.flush_progress()
++
++
++class Relay:
++    """JSON-lines transport only; no inferred/default answers or permission reuse."""
++    def __init__(self, execution, stdin=None, stdout=None, session_id=None):
++        self.execution = execution
++        self.stdin, self.stdout = stdin or sys.stdin, stdout or sys.stdout
++        self.session_id = session_id
++        self.buffer = ''
++        self.terminal = None
++        self.log = (execution.path / 'events.jsonl').open('x', buffering=1)
++        if self.stdin.isatty():
++            fd = self.stdin.fileno()
++            self.terminal = termios.tcgetattr(fd)
++            configured = list(self.terminal)
++            configured[6] = list(self.terminal[6])
++            configured[3] &= ~(termios.ECHO | termios.ICANON)
++            configured[6][termios.VMIN], configured[6][termios.VTIME] = 1, 0
++            termios.tcsetattr(fd, termios.TCSANOW, configured)
++
++    def emit(self, event_type, **fields):
++        value = dict(type=event_type, **fields)
++        line = json.dumps(value, ensure_ascii=False) + '\n'
++        self.log.write(line)
++        self.log.flush()
++        if event_type in ('question', 'answer', 'completed'):
++            os.fsync(self.log.fileno())
++        self.stdout.write(line)
++        self.stdout.flush()
++
++    def progress(self, *parts, sep=' ', end='\n', flush=False):
++        self.buffer += sep.join(str(p) for p in parts) + end
++        while '\n' in self.buffer or len(self.buffer) >= 1024:
++            if '\n' in self.buffer[:1024]:
++                line, self.buffer = self.buffer.split('\n', 1)
++            else:
++                line, self.buffer = self.buffer[:1024], self.buffer[1024:]
++            if line: self.emit('progress', text=line)
++        if flush and len(self.buffer) >= 1024: self.flush_progress()
++
++    def flush_progress(self):
++        if self.buffer:
++            value, self.buffer = self.buffer, ''
++            self.emit('progress', text=value)
++
++    def question(self, pending):
++        self.flush_progress()
++        atomic_json(self.execution.path / 'pending.json', pending)
++        while True:
++            self.emit('question', **pending)
++            line = self.stdin.readline(1024 * 1024 + 1)
++            if not line:
++                raise Pending('Chat transport closed; the pending decision and checkpoint are saved')
++            if len(line) > 1024 * 1024:
++                raise Pending('Chat answer exceeds transport limit; no decision inferred')
++            try:
++                answer = json.loads(line)
++            except ValueError:
++                self.emit('rejected', id=pending['id'], reason='Invalid answer JSON; no decision inferred')
++                continue
++            if (not isinstance(answer, dict) or set(answer) != {'id', 'answer'}
++                    or answer['id'] != pending['id'] or not isinstance(answer['answer'], str)
++                    or not answer['answer'].strip()):
++                self.emit('rejected', id=pending['id'], reason='Answer does not match this question; no decision inferred')
++                continue
++            break
++        self.emit('answer', id=pending['id'], answer=answer['answer'], relay_session=self.session_id)
++        atomic_json(self.execution.path / 'pending.json', None)
++        return answer['answer']
++
++    def close(self):
++        self.flush_progress()
++        if self.terminal is not None:
++            termios.tcsetattr(self.stdin.fileno(), termios.TCSANOW, self.terminal)
++        self.log.close()
++
++
++def prepare(root):
++    if root != owner(root):
++        raise ValueError('Start PBBM from the main checkout, not a brief worktree')
++    if (git(root, 'branch', '--show-current') != 'main'
++            and git(root, 'show', 'main:docs/supporting/temp/.gitignore', check=False) != IGNORE.strip()):
++        raise ValueError('Initialize the evidence ignore rule on main before a phase-chain upgrade; no stage started')
++    if not (root / 'amc.json').exists():
++        initialize(root)
++    elif not (root / 'amc-codex.json').exists():
++        raise ValueError('Existing shared settings require the explicit host transition first')
++    try: require_layout(root)
++    except ValueError: initialize(root)
++    if git(root, 'show', 'main:docs/supporting/temp/.gitignore', check=False) != IGNORE.strip():
++        raise ValueError('The evidence ignore rule must be committed on main before PBBM logging')
++
++
++def main():
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument('--root', default='.')
++    parser.add_argument('--chat', action='store_true', required=True)
++    args = parser.parse_args()
++    root = Path(args.root).resolve()
++    relay = execution = None
++    startup = io.StringIO()
++    try:
++        with controller_lock(root):
++            with contextlib.redirect_stdout(startup), contextlib.redirect_stderr(startup):
++                prepare(root)
++            execution = Execution(root, 'pbbm', 'chat', public=False)
++            session = os.environ.get('CODEX_THREAD_ID') or os.environ.get('CODEX_SESSION_ID')
++            session = session if native_id(session) else None
++            relay = Relay(execution, session_id=session)
++            execution.update('started', relay_session=session,
++                             host_session_file=str(execution.path / 'host-session.json'))
++            relay.emit('started', pid=os.getpid(), evidence=str(execution.path),
++                       host_session_file=str(execution.path / 'host-session.json'), relay_session=session)
++            relay.progress(startup.getvalue(), end='')
++            stream = Progress(relay)
++            with contextlib.redirect_stdout(stream), contextlib.redirect_stderr(stream):
++                if session:
++                    with ledger(root) as data:
++                        data['sessions'].setdefault(session, {'provider':'codex','role':'relay',
++                            'stage':'pbbm','model':'unknown','cwd':str(root)})
++                controller = Controller(root, input_fn=relay, output=relay.progress)
++                controller.state['relay_evidence'] = str(execution.path)
++                controller.save()
++                result = controller.run(pbbm=True)
++            execution.update(result)
++            relay.flush_progress()
++            relay.emit('completed', status=result, evidence=str(execution.path))
++            return 0
++    except (Exception, KeyboardInterrupt) as error:
++        if execution: execution.update('interrupted', diagnostic=type(error).__name__)
++        if relay:
++            relay.flush_progress()
++            relay.emit('completed', status='interrupted', error=str(error), evidence=str(execution.path))
++        else:
++            # Even startup errors are framed; do not fabricate a started controller.
++            print(json.dumps({'type':'completed','status':'blocked','error':str(error),
++                              'startup_output':startup.getvalue()}), flush=True)
++        return 1
++    finally:
++        if relay: relay.close()
++
++
++if __name__ == '__main__':
++    raise SystemExit(main())
+--- before/codex/tests/test_pbbm.py
++++ after/codex/tests/test_pbbm.py
+@@ -0,0 +1,365 @@
++"""A continuous chat invocation, bounded authority, and recoverable transport."""
++import contextlib
++import io
++import json
++import os
++import pty
++import select
++import subprocess
++import sys
++import time
++import uuid
++from unittest.mock import patch
++
++from test_runtime import Repo, BRIEF, PACKAGE, check, manage, run, state
++from amc_evidence import Execution
++from amc_pbbm import Relay, prepare
++import amc_pbbm as pbbm
++
++
++class Chain(Repo):
++    def setUp(self):
++        super().setUp()
++        self.spec()
++        manage.initialize(self.root)
++        self.calls, self.questions, self.threads = [], [], []
++
++    def server(self, pause=None, before=None):
++        owner = self
++        class Fake:
++            def __init__(self, root, event_handler, request_handler):
++                self.events, self.requests = event_handler, request_handler
++            def __enter__(self): return self
++            def __exit__(self, *args): pass
++            def initialize(self): pass
++            def call(self, method, params, **kwargs):
++                if method == 'thread/start':
++                    ident = str(uuid.uuid4()); owner.threads.append(ident)
++                    return {'thread':{'id':ident}, 'model':params['model'],
++                            'reasoningEffort':params['config']['model_reasoning_effort']}
++                if method == 'turn/start': return {'turn':{'id':'fixture'}}
++                return {}
++            def wait_turn(self, ident, timeout=None):
++                status = check.project_status(owner.root)
++                stage, phase = status['stage'], status['active_phase']
++                owner.calls.append((stage, phase))
++                if before: before(stage, phase)
++                if stage in check.load_settings(owner.root)['stops']:
++                    result = self.requests('item/tool/call', {'tool':'amc_ask_user',
++                        'arguments':{'question':f'Approve synthetic {stage}?', 'options':['approve','stop']}})
++                    answer = json.loads(result['contentItems'][0]['text'])['answer']
++                    if answer == 'stop':
++                        owner.commit()
++                        self.finish('paused')
++                        return {'status':'completed'}
++                owner.advance(stage, phase)
++                self.finish('paused' if stage == pause else 'done')
++                return {'status':'completed'}
++            def finish(self, status):
++                self.events({'method':'item/completed','params':{'item':{'type':'agentMessage',
++                    'text':json.dumps({'status':status,'summary':'Synthetic checkpoint'})}}})
++        return Fake
++
++    def advance(self, stage, phase):
++        directory = f'docs/phase-{phase}'
++        if stage == 'plan':
++            self.git('switch','-qc',f'amc/phase-{phase}')
++            self.write(directory+'/plan.md',f'---\ntype: plan\nsummary: fixture\nphase: {phase}\nstatus: approved\nui: no\n---\n')
++        elif stage == 'briefs':
++            self.write(directory+'/wave-1/brief.md',BRIEF.replace('phase: 1',f'phase: {phase}'))
++        elif stage == 'build':
++            path = directory+'/wave-1/brief.md'
++            self.write(path,(self.root/path).read_text().replace('status: approved','status: merged'))
++        elif stage == 'merge':
++            self.write(directory+'/closeout.md',f'---\ntype: closeout\nsummary: complete\nphase: {phase}\n---\n')
++        else: self.fail('Unexpected stage '+stage)
++        self.commit()
++        if stage == 'merge':
++            self.git('switch','-q','main')
++            self.assertEqual(self.git('status','--porcelain'),'')
++            self.git('merge','--ff-only',f'amc/phase-{phase}')
++            self.assertEqual(self.git('status','--porcelain'),'')
++
++    def answer(self, q, options):
++        self.questions.append((q, options))
++        return 'keep-guided' if 'keep-guided' in options else 'approve'
++
++    def controller(self, **kwargs):
++        return run.Controller(self.root, server_factory=self.server(**kwargs),
++                              input_fn=self.answer, output=lambda *a,**k:None)
++
++    def test_guided_one_invocation_four_fresh_stages_with_inline_approvals(self):
++        execution = Execution(self.root,'pbbm','fixture',public=False)
++        with (execution.path/'events.jsonl').open('w') as log:
++            log.write('private live log\n'); log.flush()
++            self.assertEqual(self.controller().run(pbbm=True),'done')
++        self.assertEqual(self.calls,[(s,1) for s in ('plan','briefs','build','merge')])
++        self.assertEqual(len(set(self.threads)),4)
++        self.assertEqual(len(self.questions),3)  # setup, plan, merge
++        self.assertEqual(self.git('status','--porcelain'),'')
++        self.assertEqual(check.project_status(self.root)['active_phase'],2)
++
++    def test_chat_entry_point_drives_the_whole_chain_with_framed_startup(self):
++        output = io.StringIO()
++        class FixtureInput(io.StringIO):
++            def readline(self, limit=-1):
++                question = json.loads(output.getvalue().splitlines()[-1])
++                assert question['type']=='question'
++                answer = 'keep-guided' if question['kind']=='setup' else 'approve'
++                return json.dumps({'id':question['id'],'answer':answer})+'\n'
++        factory = lambda root, **kwargs: run.Controller(root,server_factory=self.server(),**kwargs)
++        def noisy_prepare(root):
++            print('Synthetic startup diagnostic',file=sys.stderr)
++            prepare(root)
++        with patch.object(pbbm,'Controller',side_effect=factory), patch.object(pbbm,'prepare',side_effect=noisy_prepare), \
++                patch.object(sys,'argv',['amc_pbbm.py','--root',str(self.root),'--chat']), \
++                patch.object(sys,'stdin',FixtureInput()), contextlib.redirect_stdout(output):
++            self.assertEqual(pbbm.main(),0)
++        events = [json.loads(x) for x in output.getvalue().splitlines()]
++        self.assertEqual(events[0]['type'],'started')
++        self.assertEqual(events[-1]['status'],'done')
++        self.assertEqual([e['kind'] for e in events if e['type']=='question'],['setup','stage','stage'])
++        self.assertIn({'type':'progress','text':'Synthetic startup diagnostic'},events)
++        self.assertEqual(len(self.calls),4)
++        self.assertEqual(self.git('status','--porcelain'),'')
++
++    def test_valid_grant_runs_both_phases_without_reauthorization(self):
++        self.grant()
++        self.assertEqual(self.controller().run(pbbm=True),'done')
++        self.assertEqual(len(set(self.threads)),8)
++        self.assertEqual(self.questions,[])
++        self.assertEqual(check.project_status(self.root)['stage'],'done')
++
++    def test_subset_ends_without_extending_authority(self):
++        self.grant([1])
++        self.assertEqual(self.controller().run(pbbm=True),'done')
++        self.assertEqual(len(self.calls),4)
++        self.assertEqual(self.questions,[])
++
++    def saved_chain(self, mode='guided', grant_record=None):
++        controller = self.controller()
++        controller.state = {'state':'saved','chain':{'mode':mode,'phase':1,
++            'spec_hash':state.spec_hash(self.root),'grant_record':grant_record}}
++        controller.save()
++
++    def test_old_guided_chain_does_not_consume_next_invocation(self):
++        self.saved_chain()
++        for stage in ('plan','briefs','build','merge'):self.advance(stage,1)
++        self.assertEqual(self.controller().run(pbbm=True),'done')
++        self.assertEqual(self.calls,[(s,2) for s in ('plan','briefs','build','merge')])
++        self.assertIn('keep-guided',self.questions[0][1])
++
++    def test_saved_guided_chain_reuses_new_valid_grant(self):
++        self.saved_chain();self.grant()
++        self.assertEqual(self.controller().run(pbbm=True),'done')
++        self.assertEqual(len(self.calls),8)
++        self.assertEqual(self.questions,[])
++
++    def test_old_completed_subset_offers_setup_in_same_invocation(self):
++        self.grant([1]);self.saved_chain('one-shot',state.settings(self.root)['grant']['approval_record'])
++        for stage in ('plan','briefs','build','merge'):self.advance(stage,1)
++        self.assertEqual(self.controller().run(pbbm=True),'done')
++        self.assertEqual(self.calls[0],('plan',2))
++        self.assertIn('keep-guided',self.questions[0][1])
++
++    def test_newer_narrow_grant_replaces_old_one_shot_chain_without_setup(self):
++        self.grant(); self.saved_chain('one-shot',state.settings(self.root)['grant']['approval_record'])
++        self.grant([1])
++        newer_record = state.settings(self.root)['grant']['approval_record']
++        self.assertEqual(self.controller().run(pbbm=True),'done')
++        self.assertEqual(self.calls,[(s,1) for s in ('plan','briefs','build','merge')])
++        self.assertEqual(self.questions,[])
++        self.assertEqual(state.settings(self.root)['grant']['approval_record'],newer_record)
++
++    def test_resume_approved_plan_starts_briefs_and_keeps_review(self):
++        self.advance('plan',1)
++        self.write('docs/supporting/reviews/keep.md','Existing completed review'); self.commit()
++        original = self.git('log','-1','--format=%H','--','docs/phase-1/plan.md')
++        self.assertEqual(self.controller().run(pbbm=True),'done')
++        self.assertEqual(self.calls[0],('briefs',1))
++        self.assertEqual(self.git('log','-1','--format=%H','--','docs/phase-1/plan.md'),original)
++        self.assertEqual((self.root/'docs/supporting/reviews/keep.md').read_text(),'Existing completed review')
++
++    def test_explicit_stage_stop_does_not_continue(self):
++        controller = self.controller()
++        controller.input_fn = lambda q,o: 'keep-guided' if 'keep-guided' in o else 'stop'
++        self.assertEqual(controller.run(pbbm=True),'paused')
++        self.assertEqual(self.calls,[('plan',1)])
++        self.assertEqual(check.project_status(self.root)['stage'],'plan')
++
++    def test_saved_pause_outcome_does_not_continue(self):
++        self.assertEqual(self.controller(pause='plan').run(pbbm=True),'paused')
++        self.assertEqual(len(self.calls),1)
++
++    def test_revoked_grant_gets_in_chat_choice(self):
++        self.grant(); state.revoke(self.root)
++        self.assertEqual(self.controller().run(pbbm=True),'done')
++        self.assertEqual(self.questions[0][1],['approve-one-shot','keep-guided','stop'])
++        self.assertEqual(len(self.calls),4)
++
++    def test_dirty_recovery_defers_mode_until_clean_stage(self):
++        self.write('saved-work.md','Preserve this interrupted work')
++        controller = self.controller()
++        def reply(q, options):
++            self.questions.append((q,options))
++            return 'keep and resume' if 'keep and resume' in options else ('keep-guided' if 'keep-guided' in options else 'approve')
++        controller.input_fn = reply
++        self.assertEqual(controller.run(pbbm=True),'done')
++        self.assertIn('Saved working-tree changes',self.questions[0][0])
++        self.assertIn('Approve synthetic plan',self.questions[1][0])
++        self.assertIn('keep-guided',self.questions[2][1])
++        self.assertEqual((self.root/'saved-work.md').read_text(),'Preserve this interrupted work')
++
++    def test_draft_spec_never_dispatches_stage(self):
++        path = self.root/'docs/spec.md'; path.write_text(path.read_text().replace('approved','draft')); self.commit()
++        self.assertEqual(self.controller().run(pbbm=True),'paused')
++        self.assertEqual(self.calls,[])
++
++    def test_dirty_recovery_cannot_bypass_committed_spec_approval(self):
++        path = self.root/'docs/spec.md'
++        approved = path.read_text()
++        path.write_text(approved.replace('approved','draft')); self.commit()
++        path.write_text(approved)  # Draft on main, uncommitted approval in the worktree.
++        controller = self.controller()
++        controller.input_fn = lambda q,o:'keep and resume'
++        with self.assertRaisesRegex(ValueError,'Spec must be committed'):controller.run(pbbm=True)
++        self.assertEqual(self.calls,[])
++        self.assertEqual(path.read_text(),approved)
++
++    def test_ambiguous_setup_is_recorded_verbatim_and_reasked(self):
++        answers = iter(['perhaps, I have a question','stop'])
++        self.assertEqual(manage.execution_choice(self.root,lambda q,o:{'answer':next(answers)}),'stop')
++        records = '\n'.join(p.read_text() for p in (self.root/'docs/supporting/decisions').glob('*.md'))
++        self.assertIn('**Answer:** perhaps, I have a question',records)
++        self.assertFalse(state.grant_valid(self.root,state.settings(self.root),1))
++        self.assertEqual(self.git('status','--porcelain'),'')
++
++    def test_pr_setup_cannot_grant_local_merges(self):
++        path = self.root/'docs/spec.md';path.write_text(path.read_text().replace('merge: local','merge: pr'));self.commit()
++        questions = []
++        def reply(q,o): questions.append(o);return {'answer':'stop'}
++        manage.execution_choice(self.root,reply)
++        self.assertEqual(questions,[['keep-guided','stop']])
++
++    def test_old_setup_and_permission_answers_are_not_replayed(self):
++        for kind in ('setup','permission','recovery'):
++            with self.subTest(kind=kind):
++                controller = self.controller()
++                controller.state = {'state':'pending','pending':{'kind':kind,'question':'old','options':['accept'],'durable':False}}
++                controller.recover()
++                self.assertIsNone(controller.state.get('pending'))
++                self.assertEqual(self.questions,[])
++
++    def test_one_shot_never_approves_a_host_permission(self):
++        self.grant(); controller = self.controller(); controller.input_fn = lambda q,o:'approve-one-shot'
++        self.assertEqual(controller.request('item/commandExecution/requestApproval',{'command':'precise request'}),{'decision':'cancel'})
++
++    def test_recovery_eof_keeps_original_stage_question(self):
++        controller = self.controller()
++        controller.state = {'state':'pending','thread':'old-thread','pending':{
++            'kind':'stage','question':'Original stage question','options':['approve','stop'],'durable':True}}
++        controller.save()
++        controller.input_fn = None
++        with patch('sys.stdin.isatty',return_value=False), self.assertRaises(run.Pending): controller.recover()
++        resumed = self.controller()
++        def reply(q,o):
++            self.questions.append((q,o))
++            return 'workers stopped; resume' if 'workers stopped; resume' in o else 'stop'
++        resumed.input_fn = reply
++        resumed.recover()
++        self.assertEqual(self.questions[-1][0],'Original stage question')
++        self.assertFalse(resumed.state['recovery_required'])
++        self.assertNotIn('stage_pending',resumed.state)
++
++    def test_phase_only_ignore_layout_blocks_before_logging(self):
++        # Reproduce an upgrade whose private ignore file exists only on the phase branch.
++        self.git('switch','-qc','amc/phase-1')
++        phase_head = self.git('rev-parse','HEAD')
++        self.git('branch','-f','main','HEAD~1')
++        with self.assertRaisesRegex(ValueError,'on main'): prepare(self.root)
++        self.assertEqual(self.git('rev-parse','HEAD'),phase_head)
++        self.assertFalse((self.root/'docs/supporting/temp/amc').exists())
++
++
++class Transport(Repo):
++    def setUp(self):
++        super().setUp();manage.initialize(self.root)
++
++    def test_exact_reply_and_question_identity(self):
++        text = ' Please explain first.\nDo not approve yet. '
++        execution = Execution(self.root,'pbbm','fixture',public=False)
++        out = io.StringIO()
++        relay = Relay(execution,stdin=io.StringIO(json.dumps({'id':'q','answer':text})+'\n'),stdout=out)
++        try: self.assertEqual(relay.question({'id':'q','kind':'stage','question':'approve?','options':[]}),text)
++        finally: relay.close()
++        events = [json.loads(x) for x in out.getvalue().splitlines()]
++        self.assertEqual(events[-1]['answer'],text)
++        self.assertEqual(json.loads((execution.path/'pending.json').read_text()),None)
++
++    def test_eof_malformed_or_stale_answer_preserves_pending(self):
++        for value in ('','accept\n','{"id":"wrong","answer":"accept"}\n','{"id":"q","answer":""}\n'):
++            with self.subTest(value=value):
++                execution = Execution(self.root,'pbbm','fixture',public=False)
++                relay = Relay(execution,stdin=io.StringIO(value),stdout=io.StringIO())
++                try:
++                    with self.assertRaises(run.Pending):relay.question({'id':'q','kind':'permission','question':'host request','options':[]})
++                finally:relay.close()
++                self.assertEqual(json.loads((execution.path/'pending.json').read_text())['id'],'q')
++
++    def test_bad_wrappers_reask_without_ending_the_stage(self):
++        values = ['\n','not json\n','{"id":"wrong","answer":"accept"}\n',
++                  '{"id":"q","answer":""}\n','{"id":"q","answer":"actual reply"}\n']
++        execution = Execution(self.root,'pbbm','retry',public=False)
++        output = io.StringIO()
++        relay = Relay(execution,stdin=io.StringIO(''.join(values)),stdout=output)
++        try:self.assertEqual(relay.question({'id':'q','kind':'stage','question':'continue?','options':[]}), 'actual reply')
++        finally:relay.close()
++        events = [json.loads(x) for x in output.getvalue().splitlines()]
++        self.assertEqual(len([e for e in events if e['type']=='rejected']),4)
++        self.assertEqual([e['id'] for e in events if e['type']=='question'],['q']*5)
++        self.assertEqual(len([e for e in events if e['type']=='answer']),1)
++
++    def test_real_pty_no_echo_all_output_framed_and_long_reply_preserved(self):
++        program = '''import contextlib,sys
++from pathlib import Path
++sys.path.insert(0,sys.argv[1])
++from amc_pbbm import Relay,Progress
++from amc_evidence import Execution
++r=Relay(Execution(Path(sys.argv[2]),'pbbm','pty',public=False))
++with contextlib.redirect_stdout(Progress(r)),contextlib.redirect_stderr(Progress(r)):
++ print('stderr before question',file=sys.stderr)
++ answer=r.question({'id':'q','kind':'stage','question':'synthetic?','options':[]})
++r.emit('completed',status='done',length=len(answer),answer=answer)
++r.close()
++'''
++        master, slave = pty.openpty()
++        proc = subprocess.Popen([sys.executable,'-B','-c',program,str(PACKAGE/'scripts'),str(self.root)],stdin=slave,stdout=slave,stderr=slave)
++        os.close(slave)
++        self.addCleanup(os.close,master)
++        events, buffer, sent = [], b'', False
++        answer = 'long real PTY reply ' + 'x'*6000
++        try:
++            deadline = time.monotonic()+20
++            while time.monotonic()<deadline:
++                readable,_,_ = select.select([master],[],[],.1)
++                if not readable: continue
++                try: data = os.read(master,65536)
++                except OSError: break
++                if not data: break
++                buffer += data
++                while b'\n' in buffer:
++                    line, buffer = buffer.split(b'\n',1)
++                    event = json.loads(line); events.append(event)
++                    if event['type']=='question':
++                        self.assertFalse(sent); sent=True
++                        payload=(json.dumps({'id':'q','answer':answer})+'\n').encode()
++                        while payload:
++                            n=os.write(master,payload);payload=payload[n:]
++                if any(e['type']=='completed' for e in events): break
++            proc.wait(timeout=5)
++        finally:
++            if proc.poll() is None:proc.kill();proc.wait()
++        self.assertEqual(proc.returncode,0)
++        self.assertEqual(events[-1]['answer'],answer)
++        self.assertEqual(events[0],{'type':'progress','text':'stderr before question'})
++        self.assertEqual(self.git('status','--porcelain'),'')

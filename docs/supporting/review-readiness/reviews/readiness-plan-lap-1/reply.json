@@ -1,0 +1,69 @@
+{
+  "verdict": "ready",
+  "resolved": [],
+  "findings": [
+    {
+      "severity": "MINOR",
+      "file": "docs/supporting/review-readiness/charter-amendment.diff",
+      "line": 64,
+      "problem": "Trigger: a reviewer labels a finding BLOCKING and the orchestrator's triage judges it non-blocking (the L6-1 pattern). Amended RULE-12 forbids only a *silent* downgrade, and the existing split settlements (amc_check.py:1265-1270) require an owner decision only for status `accepted`. So a recorded, orchestrator-only policy deferral of a raw BLOCKING finding is neither clearly forbidden nor mechanically checked, while proposal.md:60-62 sends disagreement that affects shipping to the owner. Impact: the editions could diverge, and the orchestrator, which is not independent, could settle a reviewer's blocker without the owner. It can be deferred because the proposal states the intent and steps 2-3 can encode it before any project uses it. Origin: new (amendment wording).",
+      "fix": "In stage-common and the issues/settlement checks, require the owner's specific decision (which can be batched) for any raw-BLOCKING finding not dispositioned as fix, keeping the raw label and the triage reason, and add the same sentence to RULE-12 at the next maintainer charter edit."
+    },
+    {
+      "severity": "MINOR",
+      "file": "docs/supporting/review-readiness/proposal.md",
+      "line": 129,
+      "problem": "Trigger: an existing project (e.g. the demo project) resumes after this change with no recorded adoption. Step 2 removes automatic minor-fix dispatch, but the plan does not say which rules that project runs under or what marks adoption, and validate_settings (amc_check.py:171-172) has a closed key list with no policy field for the `issues`/settlement checks to read. Impact: an implementer must either silently apply the new rules (forbidden by line 130) or invent dual-mode behaviour. It can be deferred because one deterministic marker can be chosen within the scoped build. Origin: new.",
+      "fix": "Choose one deterministic adoption marker (e.g. a validated amc.json setting backed by a decision record), and specify that an unadopted existing project is asked once at its next run while its legacy records are read unchanged."
+    },
+    {
+      "severity": "MINOR",
+      "file": "common/CHARTER.md",
+      "line": 182,
+      "problem": "Trigger: after the exact diff is applied, several existing lines still state the old policy. RULE-22's layout still calls KNOWN-ISSUES.md 'accepted limitations' (line 177) and says issue-candidates.md holds limitations 'until the user decides each' (line 182). RULE-10 (lines 83-84) still frames closeout around findings 'the user chose to leave unfixed'. The glossary's 'blocker' (GLOSSARY.md:10) collides with the new 'release blocker'. Impact: an agent reading those lines could keep per-candidate questions or leave policy-deferred findings out of closeout. It can be deferred because amended RULE-13/RULE-36 are more specific and step 2 aligns the glossary and procedures. Origin: incomplete amendment (new).",
+      "fix": "Record this as a maintainer known issue, define 'release blocker' and 'essential release constraint' in GLOSSARY.md during step 2, and update RULE-22's two layout comments and RULE-10's closeout clause at the next maintainer charter edit."
+    },
+    {
+      "severity": "MINOR",
+      "file": "docs/supporting/review-readiness/charter-amendment.diff",
+      "line": 87,
+      "problem": "Trigger: amended RULE-13 asks the user only 'for a material change under RULE-16'. The old text covered any change under RULE-16, and RULE-16 (CHARTER.md:139-140) still requires a question for every change that is not a small correction. Amended RULE-11 (diff lines 36-51) also no longer states that a blocking note goes back to a fresh subagent or that work with an open blocking note never reaches review (old lines 97-103). The proposal motivates neither change. Impact: an implementer aligning stage-common (lines 75 and 192-201) to the new text could drop an owner question or the fresh-subagent and pre-review stops. This is not confirmed, since stage-common and RULE-16 still carry the behaviour. Origin: new (amendment wording).",
+      "fix": "Keep stage-common's RULE-16 question, its fresh-subagent send-back and its no-review-with-an-open-blocker rule unchanged and covered by regression tests, treat 'material' as 'any change other than a small correction', and correct both wordings at the next maintainer charter edit."
+    },
+    {
+      "severity": "MINOR",
+      "file": "common/scripts/amc_check.py",
+      "line": 680,
+      "problem": "Trigger: as amended RULE-12 implies, the lap-3+ template is changed to paste only earlier blocking (or non-deferred) findings. But open_after_lap maps resolved[n] to the nth entry of the previous lap's full `## Open findings` list (amc_check.py:670-680, read at line 862). Impact: a reviewer's RESOLVED for blocker 1 would close whichever finding is first in the full list, corrupting stable IDs and possibly hiding an open blocker. This is a foreseeable implementation path, not current behaviour, and a focused test can catch it. Origin: new.",
+      "fix": "Either keep pasting the full numbered carried list with each deferred or accepted disposition marked (telling the reviewer to assess only the blocking ones), or map resolved entries by stable ID, and add a regression test for carrying over a mix of blocking and deferred findings."
+    },
+    {
+      "severity": "MINOR",
+      "file": "docs/supporting/review-readiness/proposal.md",
+      "line": 9,
+      "problem": "Trigger: the orchestrator defers MINOR findings from this plan review and from the implementation review of AMC itself. RULE-36, the proposal and AGENTS.md name only a project's `docs/KNOWN-ISSUES.md` and give the plugin repository no list or pointer. Impact: deferred plugin findings could be scattered across work folders, weakening the owner's 'everything is recorded' direction. It can be deferred because owner-direction.md:23 names docs/KNOWN-ISSUES.md, which the orchestrator can use. Origin: new.",
+      "fix": "Use the repo-root docs/KNOWN-ISSUES.md for AMC's own deferred findings, linking each to its lap record and triage record, and add a one-line pointer to it in AGENTS.md during step 2."
+    },
+    {
+      "severity": "MINOR",
+      "file": "docs/supporting/review-readiness/proposal.md",
+      "line": 132,
+      "problem": "Trigger: step 6 says to run the three suites 'once after shared changes', which can be read as running them before Claude adapts claude/ in step 4. AGENTS.md:32-34 requires every suite to pass before a common change lands, and the approved sequence (approval.json, step 3) runs them after both editions. Impact: the implementation review could see a branch head whose final edition changes were never validated together. It can be deferred because the approved sequence already gives the right order. Origin: new (wording).",
+      "fix": "Run all three suites on the final branch head after both editions' changes and before the implementation review, re-run them after any blocker fix, and record the commands and results."
+    },
+    {
+      "severity": "MINOR",
+      "file": "docs/supporting/review-readiness/proposal.md",
+      "line": 137,
+      "problem": "Trigger: the single implementation review goes to Claude, the preferred reviewer for Codex's common/ and codex/ work, but its subject also includes Claude-authored claude/ changes, and RULE-3 (CHARTER.md:33-36) permits same-provider review only through a recorded usage fallback. Impact: the claude/ portion would get a same-provider review without that basis (a fresh session may still meet RULE-3's independence requirement), and the plan does not say how that coverage is recorded. It can be deferred because it can be disclosed or decided at dispatch. Origin: new.",
+      "fix": "Before dispatch, record which reviewer covers claude/ and disclose any same-provider coverage in the lap record, or give the owner one concrete choice: accept that disclosed coverage, or authorize a Codex review of claude/."
+    },
+    {
+      "severity": "MINOR",
+      "file": "common/schemas/review.schema.json",
+      "line": 32,
+      "problem": "Trigger: proposal.md:36-42 requires each finding's problem text to give the workflow, trigger, consequence, evidence type, reason to block or defer, and origin. The schema description (line 32) and all three templates still limit problem to 'one or two sentences', and step 2 does not list the schema. Impact: reviewers may cut short the classification evidence the orchestrator triages on, though validate_reply (amc_check.py:536-543) does not enforce length, so nothing fails. Origin: new.",
+      "fix": "In step 2, update the schema's description text and the templates' sentence limits so the required elements fit, with no structural schema change."
+    }
+  ]
+}

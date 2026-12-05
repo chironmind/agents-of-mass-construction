@@ -1,0 +1,30 @@
+{
+  "result": "PASS",
+  "subject": "R2-A",
+  "reviewed_source": "b7ac2300c2073dc0df43123013b52b00fdf464cf",
+  "final_product_source": "f8901d31",
+  "verdict": "ready",
+  "open_findings": 0,
+  "completed_child_laps": 3,
+  "allocated_child_laps": 3,
+  "completed_parent_laps": 3,
+  "parent_limit": 9,
+  "native_session": "01a1d4aa-731f-7462-a354-29aab5b9c07e",
+  "aggregate_visible_bytes": 502880,
+  "native_context_tokens": 150862,
+  "ledger_validated": true,
+  "file_hashes_unchanged_since_tests": true,
+  "tests": {
+    "python3 -m unittest discover -s common/tests": 106,
+    "python3 -m unittest discover -s claude/tests": 69,
+    "python3 -m unittest discover -s codex/tests": 197
+  },
+  "proofs": {
+    "docs/supporting/codex-usage-feedback/reviews/r2-a-lap-3/reply.json": "ba07b408dc367c65168f9bf9cb7dc232702561a42449c225ce5cdf3c283c6a12",
+    "docs/supporting/codex-usage-feedback/reviews/r2-a-lap-3/metadata.json": "d2b1181f7f8de7b99ce7cf1f1f2c8e02c716a9397acfaad6fd8fe23243ef023d",
+    "docs/supporting/codex-usage-feedback/reviews/r2-a-lap-3/review.md": "29a97d3f5d4d1feecebc9f410691450944c405d78815352371ec2ce3e0e55e62",
+    "docs/supporting/codex-usage-feedback/reviews/r2-a-ledger.json": "e7826ce99c8dfb7f32b7bf280d6192b6afdd0c12f098f633d79c3ac1264fbc25",
+    "docs/supporting/codex-usage-feedback/p2/r2-a-lap-3-validation.json": "1a753741a6139c79a3540c49e7b894ed4737e8f30f438016deb1bfa203cdc64a"
+  },
+  "limit": "Local component checkpoint only; B entry, B review, I integration and Claude adaptation/landing remain required."
+}

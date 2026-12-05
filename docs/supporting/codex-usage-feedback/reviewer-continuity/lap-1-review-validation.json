@@ -1,0 +1,28 @@
+{
+  "result": "PASS",
+  "meaning": "Completed review validated; plan not ready",
+  "verdict": "not ready",
+  "session_id": "6769fc42-c3f0-4d24-b18f-fbbc2a4691f0",
+  "source_revision": "f39d334910f33561da9dd066e9e7862c26caa102",
+  "open_findings": 19,
+  "blocking": 6,
+  "remaining_laps": 4,
+  "evidence": {
+    "reply": {
+      "path": "reviews/rc-plan-lap-1/reply.json",
+      "sha256": "687d5522c800bc8f3c7a1470f0e12ffcb065e1be780cdc4da30c48a1c85c6b65"
+    },
+    "metadata": {
+      "path": "reviews/rc-plan-lap-1/metadata.json",
+      "sha256": "6c4b1efdb5a6007af0ee72dc1bcc1e9c9229f0814d77103e4f4620f7dde6e27e"
+    },
+    "prompt": {
+      "path": "reviews/rc-plan-lap-1/prompt.md",
+      "sha256": "8de9ed8147da5595525538995b37229bc63f125fe1e140fb3f599ede805852a0"
+    },
+    "record": {
+      "path": "reviews/rc-plan-lap-1/review.md",
+      "sha256": "1e2970f70f1a06fd6601ca9a6ff5a54a87bbbbb5a7742f6ff834f2aacd1333d9"
+    }
+  }
+}

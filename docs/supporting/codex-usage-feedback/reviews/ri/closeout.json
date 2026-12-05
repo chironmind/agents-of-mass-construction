@@ -1,0 +1,51 @@
+{
+  "subject": "RI",
+  "product_candidate": "17ccc3aab2843079b5e21b30562746b77a804284",
+  "state": "both independent integration verdicts settled under release-readiness-v1",
+  "verdicts": [
+    {
+      "subject": "RI/claude",
+      "path": "docs/supporting/codex-usage-feedback/reviews/ri/claude-lap-1/closeout.json",
+      "sha256": "09f03939b4611f94ca9dbc6ee8984111b3980c444b2f76c6d44e0844d29bb66c",
+      "raw_verdict": "ready",
+      "effective_verdict": "ready",
+      "gate_complete": true,
+      "open_findings": 0,
+      "policy_deferred": [
+        "L1-1",
+        "L1-2",
+        "L1-3",
+        "L1-4"
+      ],
+      "laps_used": 1,
+      "lap_limit": 5
+    },
+    {
+      "subject": "RI/codex",
+      "path": "docs/supporting/codex-usage-feedback/reviews/ri/codex-lap-1/closeout.json",
+      "sha256": "f1729eea967fa62e28d51f3cc3a36051a55ebb6f14e3ac0b2c380ed57ccaa372",
+      "raw_verdict": "not ready",
+      "effective_verdict": "ready",
+      "gate_complete": true,
+      "open_findings": 0,
+      "policy_deferred": [
+        "L1-1",
+        "L1-2"
+      ],
+      "laps_used": 1,
+      "lap_limit": 5
+    }
+  ],
+  "evaluation": "common/scripts/amc_check.py readiness run separately against each committed review and attributed triage; both effective ready, no open findings. Raw Codex not ready retained.",
+  "duplicate_findings": {
+    "RI/codex L1-1": "RI/claude L1-2",
+    "RI/codex L1-2": "RI/claude L1-4"
+  },
+  "product_changes_from_RI": false,
+  "required_followup_due": false,
+  "limits": [
+    "Four unique limitations remain policy-deferred; no individual owner acceptance.",
+    "Separate RC integration/qualification and R7 remain outstanding at this checkpoint.",
+    "Current-product native campaign remains declined; no release/install/merge authority."
+  ]
+}

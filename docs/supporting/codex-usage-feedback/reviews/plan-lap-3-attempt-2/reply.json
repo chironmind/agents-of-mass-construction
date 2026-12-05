@@ -1,0 +1,41 @@
+{
+  "verdict": "ready with edits",
+  "resolved": [
+    {
+      "finding": 1,
+      "status": "RESOLVED",
+      "evidence": "contracts.md:213-220 replaces the 200,000 cap with window minus 328,000 reserved tokens (672,000 at the verified 1M window), admitting the 361,671-byte packet and rejecting the 2,329,382-byte packet, while contracts.md:243-247 keeps the routine-packet gate and reviewed-revision path."
+    },
+    {
+      "finding": 2,
+      "status": "RESOLVED",
+      "evidence": "contracts.md:124-127 makes preserved refused-revision text and unapplied ideas committed non-pending `unapplied-input` records excluded from boundary hooks and unable to block the directed next start, mirrored in claude-handoff.md:24 and tested by A16/A17 (risks-and-validation.md:43-44)."
+    },
+    {
+      "finding": 3,
+      "status": "RESOLVED",
+      "evidence": "contracts.md:104-109 requires transition to read the source boundary hook before changing active_host or bindings and to refuse with state preserved while items are pending, allowing takeover only after settlement, with the expected test outcome stated in plan.md:183-184, claude-handoff.md:23-24 and A11 (risks-and-validation.md:38)."
+    },
+    {
+      "finding": 4,
+      "status": "RESOLVED",
+      "evidence": "contracts.md:264-278 adds the `brief set` cross-part type, a shared split declaration validated by common admission and cmd_review, and `_reviews` effective-lap and remaining-budget fields, with common checker/procedure/tests added to P2 at plan.md:113-114 and :245 and A20 at risks-and-validation.md:47."
+    }
+  ],
+  "findings": [
+    {
+      "severity": "MINOR",
+      "file": "docs/supporting/codex-usage-feedback/contracts.md",
+      "line": 107,
+      "problem": "Line 107 requires both hosts' boundary hooks to report clear, but C1 gives no way to settle pending items on an inactive host (Codex refuses runs while inactive at amc_run.py:449, and deliverable-resolve is not stated to work for an inactive host). Line 106's missing-source-adapter refusal names no recovery either, since the existing command locates only an explicit target root (amc_manage.py:303-306), and A11 tests only source-side pending items.",
+      "fix": "Make every takeover refusal name its exact settlement route: allow `deliverable-resolve --host <inactive host> --decision PATH` withdrawal for an inactive host's items, accept and report an explicit source plugin root when the adapter is missing, and add target-side-pending and missing-adapter refusal cases to A11 and the P5 takeover tests."
+    },
+    {
+      "severity": "MINOR",
+      "file": "docs/supporting/codex-usage-feedback/contracts.md",
+      "line": 274,
+      "problem": "The new `_reviews` contract defines output only for split children and unsplit subjects, so a split parent would still report its two laps and a `not ready` verdict and could block the stage gate indefinitely. Admission is also not stated to refuse further parent laps, which would consume budget outside the declared quotas.",
+      "fix": "Specify that a declared parent reports split status with shared_parent_remaining and an aggregate verdict derived from its children and cross-part subject, that common admission and `cmd_review` refuse new parent laps after the split, and cover both in A20 and the common tests."
+    }
+  ]
+}

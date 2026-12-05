@@ -1,0 +1,23 @@
+{
+  "state": "PASS",
+  "owner_answer_record": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/allowance-decision.md",
+  "authorization_sha256": "3ffb45f4c1fa70e7bd68caabb50ad8d109de01df4767583b00920f52c3358b23",
+  "review_cycle": {
+    "id": "astra-model-amendment",
+    "first_global_lap": 6,
+    "allowance": 10
+  },
+  "lifetime_limit": 15,
+  "completed_prior_laps_preserved": 5,
+  "amendment_completed_laps": 0,
+  "candidate_unchanged": true,
+  "proposal_unchanged": true,
+  "complete_packet_bytes": 595976,
+  "ceiling": 600000,
+  "preflight_sha256": "e84594f1562a477835c2c9118998fa54da1f2d5e24edefdb664c182d44b066a7",
+  "driver_sha256": "fc5d27802062e5e09f094df83b859b9d47417ea858f9c888115cd27d9a42566e",
+  "complete_driver_diff_sha256": "27c3bbb56214be95020c164a8fcf6773111a507ff93d2dafc6d57619c3f40d5a",
+  "syntax_and_import": "PASS",
+  "product_sources_unchanged": true,
+  "next_action": "After signed record and exact authority revalidation, dispatch lifetime lap6 as Astra amendment lap1/10; no review yet run"
+}

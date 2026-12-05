@@ -1,0 +1,20 @@
+{
+  "status": "approved",
+  "question": "Do you approve the reviewed oversized-review policy amendment? Approval lets me apply the exact C3 paragraph change and prepare P2\u2019s required implementation-entry checks. Oversized reviews would require an explicit split that preserves their history, findings and remaining budget. This decision does not waive the packet qualification, implementation-review or cross-edition gates.",
+  "options": [
+    "Approve the amendment (recommended)",
+    "Request changes"
+  ],
+  "answer": "Approved",
+  "reviewed_source": "c40935f58a3d054edbff2157d96e9671a77f11be",
+  "bindings": {
+    "admission-amendment-proposal.md": "648bbf0a20968eecf33f539dbd42842998bf6fda3c9971f3adb71c01e0bd177b",
+    "proposed-contract.diff": "eed9ff47bf704c3e300df6eb1bdcac6c022ef35c28cdd7325af35d6540814d93",
+    "review-validation.json": "d1c654902e49e15cc447af1d0c49a4957e5227000b96f1a6e80fb3d876fa1e1a"
+  },
+  "contract_before_sha256": "9acaf2a3cbf57c5507374f5aca01012c87588c8ac9c91522f29869ba87573d9a",
+  "contract_after_sha256": "b3e0527c839577f443b11c7ee2e122e23e1811b683476a7a839f458b4f74ec77",
+  "scope": "Apply exact reviewed C3 amendment and prepare required R2 entry evidence; preserve existing code/review/ownership gates; no install, push or merge",
+  "selected_option": "Approve the amendment (recommended)",
+  "presentation": "Actual owner response to explicit visible policy-amendment question; no UI selection claimed"
+}

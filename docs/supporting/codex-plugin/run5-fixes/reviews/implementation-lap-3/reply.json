@@ -1,0 +1,11 @@
+{
+  "verdict": "ready",
+  "resolved": [
+    {
+      "finding": 1,
+      "status": "RESOLVED",
+      "evidence": "codex/scripts/amc_rpc.py:131-141 now wraps stdin.close() in try/except OSError with the reader join, stderr-handle close and execution 'closed'/exit_code update in finally, and codex/tests/test_evidence.py:258-267 waits for a real exit-7 subprocess, forces send() to raise BrokenPipeError, then asserts close() succeeds with stderr and stdout closed, state 'closed', exit_code 7 and stderr retained."
+    }
+  ],
+  "findings": []
+}

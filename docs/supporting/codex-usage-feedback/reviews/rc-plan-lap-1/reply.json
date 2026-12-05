@@ -1,0 +1,139 @@
+{
+  "verdict": "not ready",
+  "resolved": [],
+  "findings": [
+    {
+      "severity": "BLOCKING",
+      "file": "docs/supporting/codex-usage-feedback/reviewer-continuity/protected-wording.diff",
+      "line": 12,
+      "problem": "The proposed RULE-3 deletes 'The reviewer receives the complete scoped evidence in a fresh read-only session' and only gives replacement sessions a 'complete bounded baseline', so the authoritative rule no longer requires a subject's first session to receive complete scoped evidence. 'Bounded' can also be read as allowing truncation, and the explicit provider-switch preservation clause is dropped.",
+      "fix": "Reword to require that each subject's first session, and every replacement or provider-switch session, receives the complete scoped evidence in a fresh read-only session, drop 'bounded', and keep 'A provider switch preserves the subject, lap count, findings and owner decisions'."
+    },
+    {
+      "severity": "BLOCKING",
+      "file": "docs/supporting/codex-usage-feedback/reviewer-continuity/plan.md",
+      "line": 60,
+      "problem": "The delta covers the 'commit-to-commit diff for the reviewed subject' plus hashes of unspecified files, but not retained context outside the subject's paths (full interface bodies, attributed boundary excerpts, contract/plan text), which can change between heads, for example through RULE-9's phase-branch merge before a fix. 'Unchanged source stays in the verified session history' then cannot be verified, and the reviewer judges against stale context.",
+      "fix": "Require the manifest to list every file and attributed excerpt delivered in any earlier turn of the session with its delivered and current hash, resend a diff or new full body for each changed item, and stop if any delivered item cannot be re-hashed."
+    },
+    {
+      "severity": "BLOCKING",
+      "file": "docs/supporting/codex-usage-feedback/reviewer-continuity/plan.md",
+      "line": 164,
+      "problem": "RC1 edits files still under the unfinished R2 gate: test_iteration.py (I's sole product change, the target of L1-2 to L1-5), amc_review.py (L1-1 at subject_scope), the split/admission code in amc_check.py settled by A at 3/3, and amc_review_budget.py settled by B at 3/3. Because R2-I resumes only after RC1 and the plan never says which source revision I reviews, either I's lap 2 absorbs RC1 bytes or A/B-reviewed code changes with no lap left to review it, contrary to review-subjects.md ('Do not claim a prior component reviewed new bytes').",
+      "fix": "Specify that RC1 is built on a separate branch, that the bridge runs RC1 transports from its own worktree while R2-I reviews and repairs only the P2 source lineage, and that RC1 is rebased onto the settled R2 result, with its changed bytes reviewed under RC-code, only after the R2 aggregate gate."
+    },
+    {
+      "severity": "BLOCKING",
+      "file": "docs/supporting/codex-usage-feedback/reviewer-continuity/plan.md",
+      "line": 142,
+      "problem": "RC1 starts after 'required maintainer rule adoption', but the proposed common RULE-3 requires every lap, fresh laps included, to record native turn/result identity and an evidence chain (protected-wording.diff:15-16). The Claude host records only session-level codex-meta until RC2, so adopting the text first leaves that edition non-compliant with the authoritative charter, contrary to RULE-37's landing condition.",
+      "fix": "Either adopt the common wording together with the common landing after RC2 (authorizing any earlier R2-I bridge use by its own explicit maintainer decision) or restrict the per-turn identity and evidence-chain clause to continued laps so existing fresh laps on both hosts stay compliant."
+    },
+    {
+      "severity": "BLOCKING",
+      "file": "docs/supporting/codex-usage-feedback/reviewer-continuity/plan.md",
+      "line": 75,
+      "problem": "The session record binds no reviewer working directory or environment, but production creates a new empty cwd and TMPDIR for each Execution (amc_review.py:359-378), while both probes resumed from the single cwd each probe created once. Claude Code stores sessions per project directory, so resuming from a separate attempt, and Codex thread/resume with a different cwd, is undemonstrated.",
+      "fix": "Add a persistent per-session reviewer cwd and runtime binding (path, emptiness and outside-Git proof) to the session record, and require RC1 qualification to resume from a separate Execution in a new process using that recorded directory."
+    },
+    {
+      "severity": "BLOCKING",
+      "file": "docs/supporting/codex-usage-feedback/reviewer-continuity/plan.md",
+      "line": 209,
+      "problem": "Replacing R2-I's approved evidence inventory with a focused baseline amends an in-flight split subject's scope under C3 and review-subjects.md, but the only stated gate is RC1 approval and qualification. The concrete retained/replaced/archived map does not exist yet, this review cannot check it, and a tool-free I reviewer cannot see what was archived.",
+      "fix": "Require the concrete inventory map, with its reasons, to be committed, included in the R2-I lap-2 packet and approved by an explicit recorded owner decision before that lap is dispatched, consuming no RC-plan, R0 or R2 lap."
+    },
+    {
+      "severity": "MINOR",
+      "file": "docs/supporting/codex-usage-feedback/reviewer-continuity/plan.md",
+      "line": 210,
+      "problem": "The retention list names product/interface source and fixture helpers, but not work-record files targeted by an open I finding. L1-6 is at p2/review_r2_i_claude.py:130 and concerns r2-i-native-qualification.json, both work records the focused baseline might replace or archive.",
+      "fix": "Explicitly retain every file and record targeted by an open I finding in the I baseline, naming review_r2_i_claude.py and r2-i-native-qualification.json for L1-6."
+    },
+    {
+      "severity": "MINOR",
+      "file": "docs/supporting/codex-usage-feedback/reviewer-continuity/plan.md",
+      "line": 158,
+      "problem": "The scoped local work-record bridge will dispatch and record formal R2-I laps, but its driver is not in any review subject's scope. L1-6 shows such drivers can carry defects into committed proofs.",
+      "fix": "Place the bridge driver and any ledger or recording helper it adds in RC-code's scope, or in a named subject, and require it to be independently ready before any formal R2-I use."
+    },
+    {
+      "severity": "MINOR",
+      "file": "docs/supporting/codex-usage-feedback/reviewer-continuity/plan.md",
+      "line": 160,
+      "problem": "R2-I, and therefore P3, may resume only after RC1 and the bridge are ready. There is no path if RC-code exhausts its laps or continuation cannot be qualified, even though I's lap 2 is a fresh segment anyway.",
+      "fix": "State that if RC1 is not ready, R2-I resumes through the existing qualified fresh-session route under the active entry gate, or the choice goes to the owner as one plain question."
+    },
+    {
+      "severity": "MINOR",
+      "file": "docs/supporting/codex-usage-feedback/reviewer-continuity/plan.md",
+      "line": 122,
+      "problem": "The Claude probe shows result.modelUsage is session-cumulative (turn 2 outputTokens 432 = 229+203; turn 3 cacheReadInputTokens 7005 = 3322+3683) while result.usage is per invocation, and turn 1's two assistant-event usage entries are identical streaming snapshots (output_tokens 4 against a final 229). 'Per-invocation totals' does not say which field to use, so an implementation could double-count usage or understate retained output.",
+      "fix": "Specify result.usage, with usage.iterations for per-request counts, as the additive source keyed by native result ID; treat modelUsage as cumulative (monotonic or ignored); and deduplicate assistant events by message ID, never using their streaming output_tokens as final."
+    },
+    {
+      "severity": "MINOR",
+      "file": "docs/supporting/codex-usage-feedback/reviewer-continuity/plan.md",
+      "line": 90,
+      "problem": "Production thread/start passes dynamicTools: [], selectedCapabilityRoots: [] and allowProviderModelFallback: false (amc_review_codex.py:174-178), but the observed ThreadResumeParams fields (capabilities.md:26-28) include none of them, and the probe's own thread/start omitted them. 'Reapply and verify tool isolation on every resume' is therefore not shown to be possible.",
+      "fix": "Require RC1 qualification to prove, through a supported read and with a probe whose thread/start matches production, that these start-time controls persist across thread/resume, and refuse continuation otherwise."
+    },
+    {
+      "severity": "MINOR",
+      "file": "docs/supporting/codex-usage-feedback/reviewer-continuity/plan.md",
+      "line": 86,
+      "problem": "For the Codex-owned Claude transport (the preferred route), no interface is named for proving native history ends at the last registered turn, and capabilities.md:36 lists transcript integrity as unproven. The probe's native_result_id is the stream result event's uuid, with no evidence it appears in persisted history, and effort is verified only by a separate fresh '/effort status' process (amc_review.py:468-472), not within the resumed session.",
+      "fix": "Name the qualified Claude history source and the persisted identifier each lap binds to, verify model and effort within the resumed invocation itself, and treat Claude continuation as unavailable (fresh segment) until both are qualified."
+    },
+    {
+      "severity": "MINOR",
+      "file": "docs/supporting/codex-usage-feedback/reviewer-continuity/plan.md",
+      "line": 79,
+      "problem": "The state machine binds a lap to one expected prior native turn and one new turn/result ID, but the Codex transport sends each packet as several acknowledgement turns followed by a final-review turn (amc_review_codex.py:227-241). The recorded chain, and recovery after an interruption between chunks, are undefined.",
+      "fix": "Define a Codex lap as its ordered evidence-acknowledgement turn IDs plus its final-review turn ID, have the history check accept only matching acknowledgements before the final turn, and treat interruption mid-sequence as history-altering unless an explicit chunk-resume rule is qualified."
+    },
+    {
+      "severity": "MINOR",
+      "file": "docs/supporting/codex-usage-feedback/reviewer-continuity/plan.md",
+      "line": 114,
+      "problem": "'Stale counters stop continuation' is undefined: after a process restart the only observation is the previous turn's persisted counter, so a wall-clock staleness rule would block every resume. The plan also does not say whether the qualified 600,000-byte aggregate (checked per run as aggregate_visible_bytes <= ceiling in validate_bundle_meta) bounds each lap or the whole session.",
+      "fix": "Define a valid observation as the counter bound to the last registered native turn after history verification, independent of elapsed time, and state whether the byte ceiling applies per lap or cumulatively per session and how lap metadata records it."
+    },
+    {
+      "severity": "MINOR",
+      "file": "docs/supporting/codex-usage-feedback/reviewer-continuity/plan.md",
+      "line": 72,
+      "problem": "The 'durable project-local session record' is not specified as committed or ignored. RULE-27/33 and the Codex addendum's RULE-18 need resume state in committed records, while private bodies stay in ignored temp and native histories live in provider homes outside the project.",
+      "fix": "Specify a committed safe session record (IDs, hashes, heads, state) with private bodies in ignored temp, and require a fresh segment whenever a clone, takeover or cleanup lacks the native history or archive."
+    },
+    {
+      "severity": "MINOR",
+      "file": "docs/supporting/codex-usage-feedback/reviewer-continuity/plan.md",
+      "line": 166,
+      "problem": "The plan changes recording, status and possibly settings, but the inventory omits the Codex host-hook module that registers the review wrapper and supplies status (scripts/amc_host.py per AGENTS.md), any defaults.json, and amc_rpc.py. It also never decides whether continuation is a user setting.",
+      "fix": "Decide whether continuation is a setting, and add every file that decision implies to the inventory now: the host hook module, defaults and settings-validation tests, and amc_rpc.py if reattach or thread reads are added."
+    },
+    {
+      "severity": "MINOR",
+      "file": "docs/supporting/codex-usage-feedback/reviewer-continuity/plan.md",
+      "line": 188,
+      "problem": "RC-integration mixes Codex-authored and Claude-authored boundary changes but names no reviewer arrangement, whereas the existing RI subject requires separate, independently recorded verdicts from both providers.",
+      "fix": "State that RC-integration records a separate verdict for each authoring vendor's changes, each from that vendor's preferred other-provider reviewer under RULE-3, as RI does."
+    },
+    {
+      "severity": "MINOR",
+      "file": "docs/supporting/codex-usage-feedback/reviewer-continuity/claude-handoff.md",
+      "line": 13,
+      "problem": "The handoff does not flag that the Claude host's codex_lap_meta (amc_host.py excerpt, lines 523-554) takes model and effort via setdefault from the first turn_context in the rollout file. For a resumed thread that is lap 1's binding, so later laps would report the wrong model and effort.",
+      "fix": "State in the handoff that each lap's metadata must come from the turn_context of that lap's own native turn ID."
+    },
+    {
+      "severity": "MINOR",
+      "file": "docs/supporting/codex-usage-feedback/reviewer-continuity/claude-handoff.md",
+      "line": 23,
+      "problem": "The proposed Claude addendum entry says 'Start an independent read-only reviewer per subject' without 'fresh', unlike the common and Codex wording. The current Claude entry it would replace is not in this packet, so a dropped host obligation cannot be detected.",
+      "fix": "Add 'fresh', and present the proposal as an exact diff against the attributed current claude/CHARTER.md entry."
+    }
+  ]
+}

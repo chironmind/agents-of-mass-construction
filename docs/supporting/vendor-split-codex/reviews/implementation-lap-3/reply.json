@@ -1,0 +1,34 @@
+{
+  "verdict": "ready with edits",
+  "resolved": [],
+  "findings": [
+    {
+      "severity": "MINOR",
+      "file": "codex/reference/host-codex.md",
+      "line": 60,
+      "problem": "Each answer's writer now leaves docs/supporting/handoff.md uncommitted beside the intake record. Common's last Commits point (common/reference/stage-common.md:428-430) allows only the intake record to be uncommitted before an interview question. On resume, Setup step 5 (stage-common.md:38-43) sends any other kept edit to a fresh writer plus the pre-review gate, and that gate has no handoff subject.",
+      "fix": "State that during intake the handoff is the one uncommitted file allowed beside the intake record at interview questions, and that resume recovers it with that record without a writer or gate."
+    },
+    {
+      "severity": "MINOR",
+      "file": "codex/reference/host-codex.md",
+      "line": 59,
+      "problem": "Writing follow-ups (the exact pending question 'after it is offered' here, and the final factual status at line 192) run after the writer's stray check, which common takes only around a spawn (stage-common.md:57-65), so these writes escape RULE-2's stray check. Also, once a question is offered through a blocking amc_ask_user or a turn-ending chat question, the orchestrator cannot follow up while it is still pending, which conflicts with saving before the next question (line 60).",
+      "fix": "Record the exact pending question once its text is final and before asking it, and take a fresh snapshot and stray check, with the same allowed paths, around every writing follow-up."
+    },
+    {
+      "severity": "MINOR",
+      "file": "codex/reference/host-codex.md",
+      "line": 190,
+      "problem": "Clear assumes a writer is 'already saving that checkpoint'. No such writer exists after the orchestrator's own `<check> approve` commit (line 43), or at a usage `stop:` raised before a batch. Line 193 rules out a handoff-only worker, and Stopping step 1 and the usage gate (stage-common.md:103, 542) say to start nothing, so the handoff has no permitted author in those cases.",
+      "fix": "Add that when no writer is saving the checkpoint, exactly one checkpoint writer is dispatched for the handoff, and at a usage `stop:` that single writer is the only dispatch Stopping permits."
+    },
+    {
+      "severity": "MINOR",
+      "file": "codex/reference/host-codex.md",
+      "line": 47,
+      "problem": "The supplied common procedures show `<check> approve` taking bodies only through `--body-file` (stage-common.md:352, 417, 471). A no-stop plan approval that applies a spec-change proposal already passes `--body-file \"$B\"`, so it is unclear how the new `--body` combines with it, or whether the checker accepts it. 'Validate the grant' names no command and no action on failure, so an invalid grant could still lead to a plain no-stop approval despite a configured raw stop.",
+      "fix": "Append the grant line to the approval body file and pass a single `--body-file`, name the command that validates the grant, and on failure use the raw `amc.json.stops`, asking at a configured stop instead of approving."
+    }
+  ]
+}

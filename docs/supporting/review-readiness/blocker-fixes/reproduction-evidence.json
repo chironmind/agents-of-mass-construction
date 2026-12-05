@@ -1,0 +1,30 @@
+{
+  "reviewed_implementation": "f7e6c6cb4b8a6b83939c186c5077bc3aab76d3e0",
+  "fix_commit": "5558cf30b146a04291aeb2889268fce94cb28df4",
+  "scope": [
+    "common/reference/readiness.md",
+    "common/reference/stage-common.md",
+    "common/scripts/amc_check.py",
+    "common/scripts/amc_readiness.py",
+    "common/tests/test_readiness.py"
+  ],
+  "formal_review": "docs/supporting/review-readiness/reviews/readiness-implementation-lap-1/review.md",
+  "findings": [
+    "L1-1",
+    "L1-2"
+  ],
+  "coverage": "locally checked; not independently re-reviewed; authorized review allowance exhausted",
+  "before": {
+    "runtime_commit": "f7e6c6cb4b8a6b83939c186c5077bc3aab76d3e0",
+    "new_reproductions": 4,
+    "result": "3 failures and 1 error on reviewed implementation",
+    "log": "docs/supporting/codex-usage-feedback/dump/review-readiness/blocker-fixes/before.log",
+    "sha256": "bef8e7c4328461fcf7114d8c7d0a093405ff52d46980f4648ed9136a1b1305ee"
+  },
+  "focused_after": {
+    "tests": 47,
+    "result": "pass",
+    "log": "docs/supporting/codex-usage-feedback/dump/review-readiness/blocker-fixes/focused-and-splits.log",
+    "sha256": "35f28d64557995d773c7c29c7f606c538b49afc7e7640f822e4c1b55c3742bdf"
+  }
+}

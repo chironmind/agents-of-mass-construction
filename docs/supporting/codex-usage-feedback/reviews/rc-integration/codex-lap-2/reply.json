@@ -1,0 +1,48 @@
+{
+  "verdict": "ready",
+  "resolved": [
+    {
+      "finding": 1,
+      "status": "RESOLVED",
+      "evidence": "codex/scripts/amc_review.py:805-819 keeps the caller's original prepared/prompt separate from the preferred baseline, and :835-836 rebuilds the fallback packet once from those originals with failed_preferred; codex/scripts/amc_review_session.py:257-268 accepts that record only for the exact attempt inside the owner checkout (matching id, kind review, root, failed state, identical review_scope and re-proved native quota events), while :270-271 still refuses every other untracked path, now listed file by file; the test_review_sessions.py tests from :519 cover legacy and foreign refusal fallbacks (one prompt, one previous-lap section, hashes matching the right paths, preferred_attempt recorded, canonical record written) and refuse both an unrelated dirty file and an unrelated execution record."
+    },
+    {
+      "finding": 2,
+      "status": "RESOLVED",
+      "evidence": "codex/scripts/amc_review_session.py:278-290 adds a manifest tombstone only for a foreign project input that is missing from both the working tree and the clean committed HEAD and whose bytes at the recorded prior revision hash to the foreign sha256, and :308-313 emits it as REPLACEMENT BOUNDARY with that hash, revision and HEAD; inputs that exist but were omitted, uncommitted deletions, wrong hashes and non-project inputs still fail at the :271 clean-tree check or the :329-330 coverage check, as the rename-through-recording, deletion and negative tests in codex/tests/test_review_sessions.py exercise."
+    },
+    {
+      "finding": 3,
+      "status": "RESOLVED",
+      "evidence": "common/scripts/amc_check.py:759-765 accepts an absent prior sidecar (and not a symlink) only for baseline mode with every previous_* hash null and no bundle_hash, review_subject or review_route frontmatter; the sibling session/turn replay scan at :777 runs on both branches; common/tests/test_common_layer.py:83 and the real Codex record_lap regression test_legacy_session_baseline_records_without_sidecar_or_native_resend show one recorded lap, no resend and an unchanged legacy record."
+    },
+    {
+      "finding": 4,
+      "status": "NOT RESOLVED",
+      "evidence": "After the repair, codex/scripts/amc_review_session.py:464-466 still calls verify_lap on whatever canonical lap exists, and codex/scripts/amc_host.py _boundary_items still lists no review sessions, so the deferred MINOR limitation on interrupted cross-host continuation recovery is unchanged and its recorded triage still applies."
+    }
+  ],
+  "findings": [
+    {
+      "severity": "MINOR",
+      "file": "codex/scripts/amc_review_session.py",
+      "line": 385,
+      "problem": "Trigger: under qualified continuity, the subject already has a recorded Codex session index, and the lap just before has neither a sidecar nor native frontmatter. One example is a lap that claude/scripts/amc_codex_review.py cmd_review_bound hands to common cmd_review for non-Codex metadata; cmd_review writes only the lap file. Evidence: when prior_lap returns None, Session.packet replaces the segment, but replace() keeps self.previous, so at line 385 complete() fills previous_record/packet/reply_sha256 from the old index; common/scripts/amc_check.py:761-764 then refuses any missing-sidecar baseline whose previous hashes are not null, and the new L1-3 regressions cover only a subject with no index. Impact: the same as original L1-3: record_lap removes the new lap and sidecar, the completed reply stays reply-validated, and it can never be recorded. Origin: the L1-3 fix is incomplete because it covers only the no-index case. Severity: MINOR, because it is latent behind continuity qualification, which is currently unverified, and it needs a sidecar-less lap after native laps, which no supplied current flow is shown to produce.",
+      "fix": "When packet replaces the segment because prior_lap returned no metadata, have complete() emit null previous_* hashes for that baseline instead of the retained index's hashes, and add a Codex record_lap regression with an existing session index followed by a sidecar-less lap."
+    },
+    {
+      "severity": "MINOR",
+      "file": "codex/scripts/amc_review_session.py",
+      "line": 329,
+      "problem": "Trigger: qualified continuity starts a new-subject baseline with no retained session index after lap N-1 was recorded by this host (for example a fresh Codex fallback, or a preferred lap that was not continued), and the fix then deletes or renames a file listed in that lap's metadata inputs. Evidence: the tombstone at lines 279-290 applies only when foreign_inputs is set, so neither the old manifest nor the current evidence covers the path and lines 329-330 refuse; naming the deleted path instead makes evidence() raise missing input; repair-validation.md discloses this case as untested. Impact: that route cannot dispatch the subject until the route changes. The current product routes (unqualified preferred and the Codex fallback) are unaffected. Origin: existing limitation; the same coverage rule was present at 297df. Severity: MINOR, because it is latent, fails closed and loses no record.",
+      "fix": "Apply the same proven-committed-deletion tombstone (absent at the clean HEAD, with bytes at the recorded revision matching the recorded hash) to own-host project inputs that have no retained before-image, and add a regression for a deletion after a standalone own-host lap."
+    },
+    {
+      "severity": "MINOR",
+      "file": "codex/scripts/amc_review_session.py",
+      "line": 285,
+      "problem": "Trigger: a committed foreign sidecar whose input revision (or the dispatch head used in its place) is not a full hex commit ID, for example a value starting with '-' or a symbolic or relative ref. Evidence: prior_lap copies the value without validation (codex/scripts/amc_review.py:355-356), and line 285 passes str(revision)+':'+path to git show with no commit check and no end of option parsing, unlike _split_source_revision in common/scripts/amc_check.py. Impact: a value starting with '-' can be parsed as a git show option (for example --output, which writes a file into the checkout after the clean-tree check has passed), and a non-commit ref can be reported as the tombstone's revision; the content hash still prevents a false tombstone. Origin: new in the L1-2 repair. Severity: MINOR, because it needs malformed or hostile committed review metadata and never admits omitted context.",
+      "fix": "Before git show, require the foreign revision to match [0-9a-f]{40,64} and pass `git cat-file -e <revision>^{commit}`, and otherwise skip the tombstone so the coverage check still refuses."
+    }
+  ]
+}

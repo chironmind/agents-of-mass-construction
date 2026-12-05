@@ -1,0 +1,44 @@
+{
+  "status": "pending-owner-decision",
+  "question": "Approve the bounded entry amendment for the remaining P2 work, and repurpose unused plan-review lap R0-11 to review it in full? R2-A is ready. B's complete-cycle estimate exceeds 600,000 bytes, although its first-review estimate fits. This amendment would permit coding only when the next complete review estimate fits, and still require every actual review packet to fit the unchanged 600,000-byte ceiling. B and integration retain three reviews each; normal usage and all reserves remain unchanged. A later oversized packet could stop work for another decision. Adoption is conditional on an independent ready review with no open findings and unchanged proposal/policy/schedule-patch bytes. No implementation starts before that and a refreshed entry check. No extra laps, quota, cap increase or evidence omission is authorized.",
+  "options": [
+    "Approve conditional entry amendment (Recommended)",
+    "Keep full-cycle entry gate"
+  ],
+  "answer": null,
+  "R0_authorized_laps_if_approved": [
+    11
+  ],
+  "additional_R0_laps": 0,
+  "additional_R2_laps": 0,
+  "parent_R2_limit": 9,
+  "completed_R2_laps": 3,
+  "remaining_allocations": {
+    "R2-B": 3,
+    "R2-I": 3
+  },
+  "normal_usage_only": true,
+  "conditional_adoption": {
+    "independent_verdict": "ready",
+    "open_findings": 0,
+    "unchanged_bound_files": [
+      "r2-entry-amendment-proposal.md",
+      "r2-entry-gate-proposal.json",
+      "r2-entry-schedule-proposal.diff"
+    ],
+    "refreshed_next_review_entry_required": true
+  },
+  "bindings": {
+    "r2-entry-amendment-proposal.md": "575a8acc69d4564a7cfd825ca1f143a5429164e4492e6e3185af1a1846affdb3",
+    "r2-entry-gate-proposal.json": "2fe15966c382aab1e080af834d066fab7fc3db446ad5decf0195016dc6ac4b2c",
+    "r2-entry-schedule-proposal.diff": "a46c9be9390f17188c7612fcabdc950c98764dc5bb753f401376270a94373a2e",
+    "measure_remaining_entry.py": "90eb6d54de1bfe651c500a1169f9cad77917d399b3ac8aeefaf002699429bc6a",
+    "r2-remaining-entry-estimates.json": "ea5a4a85fac53eeaf5aee453159566e78a57ad4cff506ef6c5670e6c75a33b0e"
+  },
+  "review_preparation_bindings": {
+    "review_entry_amendment.py": "098901b68a3f9fa889477d3ba8beac2be473a3009311f9ec4dcc378c70974556",
+    "r0-lap-11-instructions.txt": "b99e7c907abedb17615bcf86f2f7bd8f0531762eae3e685aae4a5646a710ae64",
+    "r2-entry-amendment-review-inputs.json": "c2ea366343b73702de8a0f527e0bb9b27f2af3b7790efe3ed27766260d4a3e4d"
+  },
+  "decline_effect": "Existing full-cycle gate stays in force; B stays unstarted. A remains ready. A different measured proposal is required."
+}

@@ -1,0 +1,264 @@
+{
+  "finding": "RI/Codex L1-1",
+  "raw_severity": "BLOCKING",
+  "product_candidate": "17ccc3aab2843079b5e21b30562746b77a804284",
+  "method": "Bounded offline synthetic saved-manifest exercise, real CLI boundary/transition/start/shared recording guard and source inspection. No full suites, model calls, product edits or commits in AMC checkout. Synthetic fixture Git only.",
+  "scratch": "docs/supporting/codex-usage-feedback/dump/ri-investigation",
+  "fixture": "/tmp/amc-ri-unrecorded-ug72gnag",
+  "source_hashes": {
+    "codex/scripts/amc_review.py": "61c1e05d602ebe0754f96347e2c10569ed34eae0d7d624f054fea8c40fbf9b8d",
+    "codex/scripts/amc_host.py": "cd9559c4e4714a9ceee237f0c9927b526508e4e8f48af5ef050d97d1eb573321",
+    "codex/scripts/amc_run.py": "4eb0914b3cdb0ed000740b1db820d8bb6b80220fe635275dcfedc0d27b57140f",
+    "codex/scripts/amc_manage.py": "9c3446cff1a1526bff3ab1848194e491e98e48cbc9f999d10ea42123a4c61d85",
+    "common/scripts/amc_check.py": "4c237ccb81546618408277e1826709f7069852f2419c9fd43f91c4aaccb34aa2",
+    "common/scripts/amc_context.py": "1f25f0db0966e4004f3d90d8fa7546dad610fef0bb1cc6994e89386f54b5fcc3",
+    "claude/scripts/amc_codex_review.py": "21c7f43d2f970ca815d6b9f03fab838d9b0e66577192f12532e4fb810046e4db"
+  },
+  "artifacts": {
+    "docs/supporting/codex-usage-feedback/dump/ri-investigation/probe.py": "c6176c16d2e47611459c32415a5b8bb1feef32b47c0f84b3a757d292e7e97ac7",
+    "docs/supporting/codex-usage-feedback/dump/ri-investigation/followup.py": "2d27a004fb66ff31d0ac76ac87584714ccaa695385ba7ed90e9db331343a017c",
+    "docs/supporting/codex-usage-feedback/dump/ri-investigation/probe-result.json": "d15f51d15da542ea6f74298aac2448159bad9a8853d167a12a073be4f1f867b4"
+  },
+  "executed_evidence": [
+    {
+      "label": "injected_result",
+      "scope": {
+        "subject": "spec",
+        "lap": 1,
+        "limit": 5,
+        "deliverable": "d0001"
+      },
+      "manifest": "/tmp/amc-ri-unrecorded-ug72gnag/project/docs/supporting/temp/amc/review-injected-validated-unrecorded-20261116T103711-0f1a473ce615/manifest.json",
+      "public_execution": "/tmp/amc-ri-unrecorded-ug72gnag/project/docs/supporting/executions/review-injected-validated-unrecorded-20261116T103711-0f1a473ce615.md",
+      "dirty": "?? docs/supporting/executions/",
+      "fixture_only_reply": {
+        "verdict": "ready",
+        "resolved": [],
+        "findings": []
+      }
+    },
+    {
+      "label": "same_host_repeat_scope",
+      "exception": "ValueError",
+      "message": "A completed review awaits recording; preserve/import it before retrying"
+    },
+    {
+      "label": "boundary_with_unrecorded_result",
+      "args": [
+        "~/Projects/amc/common/scripts/amc_check.py",
+        "--host",
+        "~/Projects/amc/codex",
+        "context",
+        "--root",
+        "/tmp/amc-ri-unrecorded-ug72gnag/project",
+        "--boundary"
+      ],
+      "exit": 0,
+      "stdout": "{\n  \"host\": \"codex\",\n  \"pending\": []\n}\n",
+      "stderr": ""
+    },
+    {
+      "label": "dirty_takeover_refusal",
+      "args": [
+        "~/Projects/amc/codex/scripts/amc_manage.py",
+        "--root",
+        "/tmp/amc-ri-unrecorded-ug72gnag/project",
+        "transition",
+        "claude",
+        "--source-root",
+        "~/Projects/amc/codex",
+        "--target-root",
+        "~/Projects/amc/claude"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "FAIL Working tree/index must be clean; preserve and resolve existing changes first\n"
+    },
+    {
+      "label": "clean_checkpoint",
+      "dirty": "",
+      "canonical_review_exists": false
+    },
+    {
+      "label": "clean_takeover_with_unrecorded_result",
+      "args": [
+        "~/Projects/amc/codex/scripts/amc_manage.py",
+        "--root",
+        "/tmp/amc-ri-unrecorded-ug72gnag/project",
+        "transition",
+        "claude",
+        "--source-root",
+        "~/Projects/amc/codex",
+        "--target-root",
+        "~/Projects/amc/claude"
+      ],
+      "exit": 0,
+      "stdout": "resume: (all phases complete)\n",
+      "stderr": ""
+    },
+    {
+      "label": "claude_same_canonical_lap_admission_only",
+      "args": [
+        "-c",
+        "import json,sys\nfrom pathlib import Path\nsys.path.insert(0,sys.argv[1]);import amc_check as core\nhost=core.set_host(sys.argv[2]);root=Path(sys.argv[3]);rv=host._review\nadm,scope,previous=rv.admit(root,'spec',1)\nprint(json.dumps({'scope':scope,'inspect':rv.inspect(root,'spec',1,host._usage_paths(),'offline-no-native'),'note':'Admission/inspection only; no prelaunch/dispatch/native request called'}))\n",
+        "~/Projects/amc/common/scripts",
+        "~/Projects/amc/claude",
+        "/tmp/amc-ri-unrecorded-ug72gnag/project"
+      ],
+      "exit": 0,
+      "stdout": "{\"scope\": {\"subject\": \"spec\", \"lap\": 1, \"limit\": 5, \"deliverable\": \"d0001\"}, \"inspect\": null, \"note\": \"Admission/inspection only; no prelaunch/dispatch/native request called\"}\n",
+      "stderr": ""
+    },
+    {
+      "label": "return_codex_before_next_start",
+      "args": [
+        "~/Projects/amc/codex/scripts/amc_manage.py",
+        "--root",
+        "/tmp/amc-ri-unrecorded-ug72gnag/project",
+        "transition",
+        "codex",
+        "--source-root",
+        "~/Projects/amc/claude",
+        "--target-root",
+        "~/Projects/amc/codex"
+      ],
+      "exit": 0,
+      "stdout": "resume: (all phases complete)\n",
+      "stderr": ""
+    },
+    {
+      "label": "next_start_with_unrecorded_result",
+      "result": {
+        "id": "d0002",
+        "layout": "nested",
+        "base": "docs/deliverables/d0002-second",
+        "index_hash": "17ae5ae85bca01d137a0228768443b525f430e96e68dc3abce680d679b131455",
+        "title": "Second",
+        "slug": "second",
+        "paths": {
+          "spec": "docs/deliverables/d0002-second/spec.md",
+          "risks": "docs/deliverables/d0002-second/risks.md",
+          "design": "docs/deliverables/d0002-second/design",
+          "intake": "docs/deliverables/d0002-second/supporting/intake.md",
+          "decisions": "docs/deliverables/d0002-second/supporting/decisions",
+          "gates": "docs/deliverables/d0002-second/supporting/gates",
+          "reviews": "docs/deliverables/d0002-second/supporting/reviews",
+          "issue_candidates": "docs/deliverables/d0002-second/supporting/issue-candidates.md",
+          "handoff": "docs/deliverables/d0002-second/supporting/handoff.md"
+        },
+        "run_root": "amc-runs/d0002",
+        "indexed": true
+      },
+      "before_deliverable": "d0001",
+      "after_deliverable": "d0002",
+      "old_manifest_retained": true,
+      "old_reply_retained": true
+    },
+    {
+      "label": "old_deliverable_common_recording_guard",
+      "args": [
+        "~/Projects/amc/common/scripts/amc_check.py",
+        "--host",
+        "~/Projects/amc/codex",
+        "review",
+        "--reply",
+        "/tmp/amc-ri-unrecorded-ug72gnag/project/docs/supporting/temp/amc/review-injected-validated-unrecorded-20261116T103711-0f1a473ce615/reply.json",
+        "--meta",
+        "/tmp/amc-ri-unrecorded-ug72gnag/deliberately-absent-meta.json",
+        "--prompt",
+        "/tmp/amc-ri-unrecorded-ug72gnag/deliberately-absent-prompt.md",
+        "--out",
+        "/tmp/amc-ri-unrecorded-ug72gnag/project/docs/deliverables/d0001-first/supporting/reviews/spec/lap-1.md",
+        "--summary",
+        "Synthetic guard exercise",
+        "--lap",
+        "1"
+      ],
+      "exit": 2,
+      "stdout": "",
+      "stderr": "usage: amc_check.py [-h] [--host HOST]\n                    {context,deliverables,deliverable-start,deliverable-recover,deliverable-resolve,frontmatter,caps,diff,snapshot,stray,review,review-admit,readiness,status,settings,approve,stage,mark,temp,decision,issues,lock,dirty,verify-lap}\n                    ...\namc_check.py: error: unrecognized arguments: --reply\n"
+    },
+    {
+      "label": "shared_old_deliverable_recording_guard_actual_common_cli",
+      "args": [
+        "~/Projects/amc/common/scripts/amc_check.py",
+        "--host",
+        "~/Projects/amc/common/tests/fixture_host",
+        "review",
+        "/tmp/amc-ri-unrecorded-ug72gnag/project/docs/supporting/temp/amc/review-injected-validated-unrecorded-20261116T103711-0f1a473ce615/reply.json",
+        "--meta",
+        "/tmp/amc-ri-unrecorded-ug72gnag/deliberately-absent-meta.json",
+        "--prompt",
+        "/tmp/amc-ri-unrecorded-ug72gnag/deliberately-absent-prompt.md",
+        "--out",
+        "/tmp/amc-ri-unrecorded-ug72gnag/project/docs/deliverables/d0001-first/supporting/reviews/spec/lap-1.md",
+        "--summary",
+        "Synthetic guard exercise",
+        "--lap",
+        "1"
+      ],
+      "exit": 1,
+      "stdout": "FAIL Cannot append a review to an inactive deliverable\n",
+      "stderr": ""
+    },
+    {
+      "label": "incomplete_deliverable_blocks_start_before_boundary",
+      "exception": "ContextError",
+      "message": "The current deliverable is unfinished; resume it or revise its scope",
+      "deliverable_complete": false
+    },
+    {
+      "label": "incomplete_delivery_takeover_with_unrecorded_result",
+      "args": [
+        "~/Projects/amc/codex/scripts/amc_manage.py",
+        "--root",
+        "/tmp/amc-ri-unrecorded-ug72gnag/project",
+        "transition",
+        "claude",
+        "--source-root",
+        "~/Projects/amc/codex",
+        "--target-root",
+        "~/Projects/amc/claude"
+      ],
+      "exit": 0,
+      "stdout": "resume: /amc:intake\n",
+      "stderr": ""
+    },
+    {
+      "label": "return_codex_with_incomplete_delivery_result_retained",
+      "args": [
+        "~/Projects/amc/codex/scripts/amc_manage.py",
+        "--root",
+        "/tmp/amc-ri-unrecorded-ug72gnag/project",
+        "transition",
+        "codex",
+        "--source-root",
+        "~/Projects/amc/claude",
+        "--target-root",
+        "~/Projects/amc/codex"
+      ],
+      "exit": 0,
+      "stdout": "resume: $amc:intake\n",
+      "stderr": ""
+    }
+  ],
+  "facts": {
+    "normal_validated_return": "Source-confirmed: review() saves reply/meta, updates state validated and returns normally; standalone CLI exports the raw result and exits. Canonical recording is a separate command. No interruption is needed for a validated-unrecorded result. A new native review was not executed to establish this source fact.",
+    "same_host_protection": "Executed: injected validated result makes subject_scope refuse the same spec/lap with completed-review-awaits-recording.",
+    "boundary_gap": "Executed actual common CLI through Codex hook returns host codex with pending [].",
+    "clean_tree_nuance": "Executed: public execution record makes the tree dirty and real transition refuses. Saving that public execution record in a synthetic checkpoint without canonical recording makes the tree clean; takeover then succeeds.",
+    "transfer_duplicate_exposure": "Executed real transfer to Claude; Claude admit returns same deliverable/spec/lap1 and inspect returns null. This demonstrates duplicate admission opportunity, not an actual paid call, bill or successful downstream qualification. Normal usage and native qualification still govern a real dispatch.",
+    "return_route": "Executed real return transfer to Codex while retaining both the completed-delivery and incomplete-delivery injected results. Original same-host recording is not executed because no native provenance was manufactured, but same active deliverable can again use its original record route.",
+    "next_start_completed_case": "Executed next start moves d0001 to d0002 despite the injected unrecorded result only after synthetic prior approved spec/phase closeout already mark d0001 complete. This is extra/post-completion review evidence, not proof a required review was bypassed through the full normal approval/build/merge workflow.",
+    "next_start_incomplete_case": "Executed incomplete d0002 refuses start before reaching the boundary: current deliverable is unfinished. Thus required unfinished delivery still prevents the claimed general next-start path.",
+    "historical_recording_guard": "Executed actual common CLI with explicit common fixture host, avoiding Codex native-submission validation: after d0002 starts, trying to append under d0001 refuses Cannot append a review to an inactive deliverable before reading deliberately absent metadata. Full Codex native import after start was not executed.",
+    "active_host_distinction": "Source inspection found no blanket active-host check in the common historical-deliverable guard. The demonstrated refusal concerns inactive deliverable identity after next start, not host transfer alone. Transfer back is a demonstrated practical containment before next start."
+  },
+  "limits": [
+    "Injected manifest/reply is labelled synthetic and is not a model outcome, valid native submission, actual paid cost or independently recorded review.",
+    "The first attempted recording CLI used unsupported --reply and exited 2; retained unchanged. Corrected positional-reply invocation through explicit fixture host later exercised the actual shared historical guard and exited 1.",
+    "No interrupted-stage or ordinary required-review completion campaign was executed. A full normal phase cannot be said to finish with a required review missing on this evidence.",
+    "No automatic/manual recovery of an already stranded post-completion result is proven. Preserve result and committed history; do not reset the index to force recording."
+  ],
+  "policy_assessment": "Confirmed missing integration boundary and duplicate-cost/progress risk. This does not establish a release-blocking ordinary required-workflow failure: incomplete delivery blocks a next start, transfer back is available before new start, private result and committed history survive. Parent orchestrator explicitly selected MINOR deferred under release-readiness-v1, retaining raw BLOCKING/not-ready and the normal-return (not crash-only) trigger."
+}

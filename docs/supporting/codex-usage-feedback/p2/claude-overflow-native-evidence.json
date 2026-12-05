@@ -1,0 +1,16 @@
+{
+  "source": "Retained native Claude transport refusal; locally inspected, no live project prompt/source transmitted",
+  "source_stream_sha256": "0a1bdf394edfb0d7ed68b66ff7ca5b2fe24da4cdaea12214864867067b27c7ec",
+  "source_manifest_sha256": "ebb430bae7830e0d0199942a9c5e5ce987fb306f4865b641b6532fa3d221ddd6",
+  "cli_version": "2.1.322",
+  "native_result": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": true,
+    "result": "Prompt is too long \u00b7 the request is ~1061402 tokens (limit 1000000) but this conversation is only ~582978 tokens \u2014 the rest is system prompt, tool definitions, and attachment content. A single-exchange conversation cannot be compacted; reduce attached files/tools or start with less context.",
+    "errors": null,
+    "error": null
+  },
+  "native_review_exit_code": 1,
+  "excerpt_limit": "Only native diagnostic/result fields; project prompt and source deliberately excluded."
+}

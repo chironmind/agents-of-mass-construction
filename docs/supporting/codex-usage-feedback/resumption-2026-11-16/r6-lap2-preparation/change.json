@@ -1,0 +1,696 @@
+{
+  "format": "complete-git-diff-with-current-line-aliases-v3",
+  "source_revision": "068d66b7da4c974198de261a55d45622ab34e7ab",
+  "baseline": "25622dc5e0656c9b950f9aa9215730b594f75b57",
+  "scope_note": "Full zero-context diff for every P6 inventory path from the pre-implementation base to the pinned product revision. The implementation commit combines P3/P4/P6, so attribution within shared files is not inferred. No added or removed diff line is omitted.",
+  "instructions": "Read segments in order. literal is exact diff text including all headers and removals. For each source segment, read the full corresponding source body supplied below and select the specified consecutive lines; prefix each with + to reconstruct the exact added lines. All removals, unique code and changed hunks are present. The reconstruction equals the retained raw change.diff archive byte for byte.",
+  "segments": [
+    {
+      "literal": "diff --git a/codex/GLOSSARY.md b/codex/GLOSSARY.md\nindex 7938d31e..6124eb61 100644\n--- a/codex/GLOSSARY.md\n+++ b/codex/GLOSSARY.md\n@@ -12,0 +13,8 @@ Shared terms are in `common/GLOSSARY.md` (RULE-14, RULE-37).\n"
+    },
+    {
+      "source": "codex/GLOSSARY.md",
+      "start": 13,
+      "count": 8,
+      "prefix": "+"
+    },
+    {
+      "literal": "diff --git a/codex/README.md b/codex/README.md\nindex d74b499f..b9029675 100644\n--- a/codex/README.md\n+++ b/codex/README.md\n@@ -146,0 +147,3 @@ projects with partial amc.json retain the actual Claude defaults. Override the f\n"
+    },
+    {
+      "source": "codex/README.md",
+      "start": 147,
+      "count": 3,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -222,0 +226,36 @@ mode reuses existing authority but does not invent acceptance of new limitations\n"
+    },
+    {
+      "source": "codex/README.md",
+      "start": 226,
+      "count": 36,
+      "prefix": "+"
+    },
+    {
+      "literal": "diff --git a/codex/codex-defaults.json b/codex/codex-defaults.json\nindex 768cda9a..a8445824 100644\n--- a/codex/codex-defaults.json\n+++ b/codex/codex-defaults.json\n@@ -27,0 +28,2 @@\n"
+    },
+    {
+      "source": "codex/codex-defaults.json",
+      "start": 28,
+      "count": 2,
+      "prefix": "+"
+    },
+    {
+      "literal": "diff --git a/codex/reference/host-codex.md b/codex/reference/host-codex.md\nindex 7712d90e..90e9d366 100644\n--- a/codex/reference/host-codex.md\n+++ b/codex/reference/host-codex.md\n@@ -100 +100 @@ For the shared intake procedure's record writes, use one writer task to save eac\n-and update `docs/supporting/handoff.md` together. Give the exact sanitized question,\n"
+    },
+    {
+      "source": "codex/reference/host-codex.md",
+      "start": 100,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -372,0 +373,8 @@ policy remains unchanged; a warning is not evidence that a budget was successful\n"
+    },
+    {
+      "source": "codex/reference/host-codex.md",
+      "start": 373,
+      "count": 8,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -377 +385,3 @@ at stage/wave/review boundaries and questions. `status --activity ...` supplies\n-facts. This action means visible progress; there is no artifact or page URL.\n"
+    },
+    {
+      "source": "codex/reference/host-codex.md",
+      "start": 385,
+      "count": 3,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -381,0 +392,4 @@ facts. This action means visible progress; there is no artifact or page URL.\n"
+    },
+    {
+      "source": "codex/reference/host-codex.md",
+      "start": 392,
+      "count": 4,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -500,3 +514,5 @@ Spec/plan writers read supplied designs and their evidence; brief writers declar\n-visual directory prefixes and product asset destinations. Add only the assigned worker's\n-visual files to its allowed stray-check paths, as \"Builder file scope\" says. Designers\n-are native design_writer roles; no Claude artifact equivalent is invented.\n"
+    },
+    {
+      "source": "codex/reference/host-codex.md",
+      "start": 514,
+      "count": 5,
+      "prefix": "+"
+    },
+    {
+      "literal": "diff --git a/codex/reference/offerings.md b/codex/reference/offerings.md\nindex 04e67240..3b83d39e 100644\n--- a/codex/reference/offerings.md\n+++ b/codex/reference/offerings.md\n@@ -21,0 +22 @@ with the package development record; runtime projects keep `docs/supporting/capa\n"
+    },
+    {
+      "source": "codex/reference/offerings.md",
+      "start": 22,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -25 +26 @@ Follow `reference/visuals.md`. Do not recreate Claude artifacts or silently make\n-feature calls. Common-core extraction remains a later maintainer decision.\n"
+    },
+    {
+      "source": "codex/reference/offerings.md",
+      "start": 26,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "diff --git a/codex/reference/sites.md b/codex/reference/sites.md\nnew file mode 100644\nindex 00000000..853e0150\n--- /dev/null\n+++ b/codex/reference/sites.md\n@@ -0,0 +1,76 @@\n"
+    },
+    {
+      "source": "codex/reference/sites.md",
+      "start": 1,
+      "count": 76,
+      "prefix": "+"
+    },
+    {
+      "literal": "diff --git a/codex/reference/visuals.md b/codex/reference/visuals.md\nindex 695c66aa..332eb38f 100644\n--- a/codex/reference/visuals.md\n+++ b/codex/reference/visuals.md\n@@ -69 +69 @@ usage remains unknown unless the host exposes image-specific counters.\n-   (not the rejected binary). Do not import it into docs/design. Never copy a known\n"
+    },
+    {
+      "source": "codex/reference/visuals.md",
+      "start": 69,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -74,2 +74,2 @@ usage remains unknown unless the host exposes image-specific counters.\n-   This copies a uniquely named asset under `docs/design/assets/` and writes a linked\n-   record under `docs/supporting/visuals/`. It cannot overwrite an existing image.\n"
+    },
+    {
+      "source": "codex/reference/visuals.md",
+      "start": 74,
+      "count": 2,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -130 +130 @@ source's existence does not authorize exporting project contents to it.\n-A visual brief declares directory entries `docs/design/assets/`, `docs/supporting/visuals/`\n"
+    },
+    {
+      "source": "codex/reference/visuals.md",
+      "start": 130,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -136,0 +137,8 @@ cannot destroy them; that narrow evidence exception permits no product/main-doc\n"
+    },
+    {
+      "source": "codex/reference/visuals.md",
+      "start": 137,
+      "count": 8,
+      "prefix": "+"
+    },
+    {
+      "literal": "diff --git a/codex/scripts/amc_assets.py b/codex/scripts/amc_assets.py\nindex fd219c73..fb9a9f1b 100644\n--- a/codex/scripts/amc_assets.py\n+++ b/codex/scripts/amc_assets.py\n@@ -12,0 +13 @@ from amc_evidence import Execution, inside, require_layout\n"
+    },
+    {
+      "source": "codex/scripts/amc_assets.py",
+      "start": 13,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -18,0 +20,2 @@ def begin(root, label, request, prompt, tool, surface, role, references=()):\n"
+    },
+    {
+      "source": "codex/scripts/amc_assets.py",
+      "start": 20,
+      "count": 2,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -38,0 +42,2 @@ def reopen(root, attempt):\n"
+    },
+    {
+      "source": "codex/scripts/amc_assets.py",
+      "start": 42,
+      "count": 2,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -48,0 +54,2 @@ def reopen(root, attempt):\n"
+    },
+    {
+      "source": "codex/scripts/amc_assets.py",
+      "start": 54,
+      "count": 2,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -100 +107 @@ def finish(root, attempt, asset, inspection, response=None):\n-    relative = f'docs/design/assets/{run.id}{extension}'\n"
+    },
+    {
+      "source": "codex/scripts/amc_assets.py",
+      "start": 107,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -119 +126 @@ def finish(root, attempt, asset, inspection, response=None):\n-    record = inside(Path(root),f'docs/supporting/visuals/{run.id}.md')\n"
+    },
+    {
+      "source": "codex/scripts/amc_assets.py",
+      "start": 126,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -162,0 +170,3 @@ def main():\n"
+    },
+    {
+      "source": "codex/scripts/amc_assets.py",
+      "start": 170,
+      "count": 3,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -166,0 +177,4 @@ def main():\n"
+    },
+    {
+      "source": "codex/scripts/amc_assets.py",
+      "start": 177,
+      "count": 4,
+      "prefix": "+"
+    },
+    {
+      "literal": "diff --git a/codex/scripts/amc_pbbm.py b/codex/scripts/amc_pbbm.py\nindex c5d3305d..eb6f54bd 100644\n--- a/codex/scripts/amc_pbbm.py\n+++ b/codex/scripts/amc_pbbm.py\n@@ -81,0 +82,3 @@ class Relay:\n"
+    },
+    {
+      "source": "codex/scripts/amc_pbbm.py",
+      "start": 82,
+      "count": 3,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -109,0 +113,8 @@ class Relay:\n"
+    },
+    {
+      "source": "codex/scripts/amc_pbbm.py",
+      "start": 113,
+      "count": 8,
+      "prefix": "+"
+    },
+    {
+      "literal": "diff --git a/codex/scripts/amc_run.py b/codex/scripts/amc_run.py\nindex 375c9803..4e14b722 100644\n--- a/codex/scripts/amc_run.py\n+++ b/codex/scripts/amc_run.py\n@@ -17 +17,2 @@ from amc_state import (PLUGIN_ROOT, approved_spec, atomic_json, common_dir, git,\n-                       require_transition_finished, revoke, scope_complete, settings, spec_hash)\n"
+    },
+    {
+      "source": "codex/scripts/amc_run.py",
+      "start": 17,
+      "count": 2,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -56 +57 @@ def validate_renewal(root, before, after, checkpoint, original_spec):\n-            or before['branch'] != after['branch'] or after['branch'] != f'amc/phase-{before[\"active_phase\"]}'\n"
+    },
+    {
+      "source": "codex/scripts/amc_run.py",
+      "start": 57,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -64,2 +65,2 @@ def validate_renewal(root, before, after, checkpoint, original_spec):\n-    git(root,'cat-file','-e','HEAD:docs/supporting/handoff.md')\n-    if not git(root,'diff','--name-only',checkpoint,'HEAD','--','docs/supporting/handoff.md'):\n"
+    },
+    {
+      "source": "codex/scripts/amc_run.py",
+      "start": 65,
+      "count": 2,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -67 +68 @@ def validate_renewal(root, before, after, checkpoint, original_spec):\n-    if any(line.startswith(f'branch refs/heads/amc/brief/phase-{before[\"active_phase\"]}/')\n"
+    },
+    {
+      "source": "codex/scripts/amc_run.py",
+      "start": 68,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -85,0 +87,14 @@ class Controller:\n"
+    },
+    {
+      "source": "codex/scripts/amc_run.py",
+      "start": 87,
+      "count": 14,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -98,0 +114,4 @@ class Controller:\n"
+    },
+    {
+      "source": "codex/scripts/amc_run.py",
+      "start": 114,
+      "count": 4,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -115 +134,3 @@ class Controller:\n-            pending.setdefault('record', f'docs/supporting/decisions/{prefix}-{pending[\"id\"]}.md')\n"
+    },
+    {
+      "source": "codex/scripts/amc_run.py",
+      "start": 134,
+      "count": 3,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -117,0 +139 @@ class Controller:\n"
+    },
+    {
+      "source": "codex/scripts/amc_run.py",
+      "start": 139,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -124 +146 @@ class Controller:\n-                if (not receipt['record'].startswith('docs/supporting/decisions/') or not path.is_file()\n"
+    },
+    {
+      "source": "codex/scripts/amc_run.py",
+      "start": 146,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -265 +287,2 @@ class Controller:\n-        return self.state['stage'] + (f\" phase {self.state['phase']}\" if self.state.get('phase') else '')\n"
+    },
+    {
+      "source": "codex/scripts/amc_run.py",
+      "start": 287,
+      "count": 2,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -412 +435 @@ class Controller:\n-        if not response or git(self.root,'branch','--show-current') != f'amc/phase-{gate[\"phase\"]}':\n"
+    },
+    {
+      "source": "codex/scripts/amc_run.py",
+      "start": 435,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -433 +456 @@ class Controller:\n-                    or git(self.root,'branch','--show-current') != f'amc/phase-{gate[\"phase\"]}'):\n"
+    },
+    {
+      "source": "codex/scripts/amc_run.py",
+      "start": 456,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -480 +503 @@ class Controller:\n-                    if changed_paths and all(p.startswith('docs/supporting/decisions/') and p.endswith('.md') for p in changed_paths):\n"
+    },
+    {
+      "source": "codex/scripts/amc_run.py",
+      "start": 503,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -487 +510 @@ class Controller:\n-            changed=(head!=gate['expected_head'] or git(self.root,'branch','--show-current')!=f'amc/phase-{gate[\"phase\"]}'\n"
+    },
+    {
+      "source": "codex/scripts/amc_run.py",
+      "start": 510,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -587,0 +611,2 @@ class Controller:\n"
+    },
+    {
+      "source": "codex/scripts/amc_run.py",
+      "start": 611,
+      "count": 2,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -614 +639,83 @@ class Controller:\n-    def run(self, argument='', max_stages=100, pbbm=False):\n"
+    },
+    {
+      "source": "codex/scripts/amc_run.py",
+      "start": 639,
+      "count": 83,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -625,0 +733 @@ class Controller:\n"
+    },
+    {
+      "source": "codex/scripts/amc_run.py",
+      "start": 733,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -626,0 +735,2 @@ class Controller:\n"
+    },
+    {
+      "source": "codex/scripts/amc_run.py",
+      "start": 735,
+      "count": 2,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -643,0 +754,2 @@ class Controller:\n"
+    },
+    {
+      "source": "codex/scripts/amc_run.py",
+      "start": 754,
+      "count": 2,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -645 +757 @@ class Controller:\n-            revision = self.state.get('revision') if pbbm else None\n"
+    },
+    {
+      "source": "codex/scripts/amc_run.py",
+      "start": 757,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -651 +763 @@ class Controller:\n-                self.state.update(state='complete',workers={},pending=None);self.save();return 'done'\n"
+    },
+    {
+      "source": "codex/scripts/amc_run.py",
+      "start": 763,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -658 +770 @@ class Controller:\n-            if not pbbm and config['mode']=='one-shot' and not continuing:\n"
+    },
+    {
+      "source": "codex/scripts/amc_run.py",
+      "start": 770,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -727,0 +840 @@ class Controller:\n"
+    },
+    {
+      "source": "codex/scripts/amc_run.py",
+      "start": 840,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -754,0 +868 @@ def main():\n"
+    },
+    {
+      "source": "codex/scripts/amc_run.py",
+      "start": 868,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -758 +872 @@ def main():\n-            result=Controller(args.root).run(args.argument)\n"
+    },
+    {
+      "source": "codex/scripts/amc_run.py",
+      "start": 872,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "diff --git a/codex/scripts/amc_sites.py b/codex/scripts/amc_sites.py\nnew file mode 100644\nindex 00000000..d1eaaf72\n--- /dev/null\n+++ b/codex/scripts/amc_sites.py\n@@ -0,0 +1,309 @@\n"
+    },
+    {
+      "source": "codex/scripts/amc_sites.py",
+      "start": 1,
+      "count": 309,
+      "prefix": "+"
+    },
+    {
+      "literal": "diff --git a/codex/scripts/amc_state.py b/codex/scripts/amc_state.py\nindex f4c6a6a7..3f585a2c 100644\n--- a/codex/scripts/amc_state.py\n+++ b/codex/scripts/amc_state.py\n@@ -120,0 +121,2 @@ def settings(root):\n"
+    },
+    {
+      "source": "codex/scripts/amc_state.py",
+      "start": 121,
+      "count": 2,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -123,0 +126,24 @@ def settings(root):\n"
+    },
+    {
+      "source": "codex/scripts/amc_state.py",
+      "start": 126,
+      "count": 24,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -125 +151 @@ def spec_hash(root):\n-    path = Path(root) / 'docs/spec.md'\n"
+    },
+    {
+      "source": "codex/scripts/amc_state.py",
+      "start": 151,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -130 +156 @@ def approval_record(root, record):\n-    if not isinstance(record, str) or not record.startswith('docs/supporting/decisions/'):\n"
+    },
+    {
+      "source": "codex/scripts/amc_state.py",
+      "start": 156,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -146,3 +172,4 @@ def approved_spec(root):\n-    path = Path(root) / 'docs/spec.md'\n-    git(root, 'cat-file', '-e', 'HEAD:docs/spec.md')\n-    if git(root, 'status', '--porcelain', '--', 'docs/spec.md'):\n"
+    },
+    {
+      "source": "codex/scripts/amc_state.py",
+      "start": 172,
+      "count": 4,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -157 +184 @@ def main_spec_hash(root):\n-    result = subprocess.run(['git','-C',str(root),'show','main:docs/spec.md'], capture_output=True)\n"
+    },
+    {
+      "source": "codex/scripts/amc_state.py",
+      "start": 184,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -168 +195 @@ def scope_complete(root, config):\n-        ['git','-C',str(root),'cat-file','-e',f'main:docs/phase-{n}/closeout.md'],capture_output=True).returncode == 0 for n in phases)\n"
+    },
+    {
+      "source": "codex/scripts/amc_state.py",
+      "start": 195,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -186 +213,8 @@ def grant_valid(root, config, phase=None):\n-    if set(grant) != {'spec_hash', 'phases', 'merge', 'stops', 'approval_record'}:\n"
+    },
+    {
+      "source": "codex/scripts/amc_state.py",
+      "start": 213,
+      "count": 8,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -200,0 +235 @@ def grant_valid(root, config, phase=None):\n"
+    },
+    {
+      "source": "codex/scripts/amc_state.py",
+      "start": 235,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -213 +248 @@ def grant_valid(root, config, phase=None):\n-                                         f'main:docs/phase-{n}/closeout.md'],capture_output=True).returncode), None)\n"
+    },
+    {
+      "source": "codex/scripts/amc_state.py",
+      "start": 248,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "diff --git a/codex/skills/visuals/SKILL.md b/codex/skills/visuals/SKILL.md\nindex 283982be..fe04e1ba 100644\n--- a/codex/skills/visuals/SKILL.md\n+++ b/codex/skills/visuals/SKILL.md\n@@ -33,0 +34,10 @@ stage, use its existing owner and scoped worker task; never start a nested contr\n"
+    },
+    {
+      "source": "codex/skills/visuals/SKILL.md",
+      "start": 34,
+      "count": 10,
+      "prefix": "+"
+    },
+    {
+      "literal": "diff --git a/codex/templates/progress.html b/codex/templates/progress.html\nnew file mode 100644\nindex 00000000..e18d0af8\n--- /dev/null\n+++ b/codex/templates/progress.html\n@@ -0,0 +1,11 @@\n"
+    },
+    {
+      "source": "codex/templates/progress.html",
+      "start": 1,
+      "count": 11,
+      "prefix": "+"
+    },
+    {
+      "literal": "diff --git a/codex/tests/test_iteration.py b/codex/tests/test_iteration.py\nindex 7262eaf9..3ea89332 100644\n--- a/codex/tests/test_iteration.py\n+++ b/codex/tests/test_iteration.py\n@@ -8,0 +9 @@ from pathlib import Path\n"
+    },
+    {
+      "source": "codex/tests/test_iteration.py",
+      "start": 9,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -540,0 +542,19 @@ class Assets(Repo):\n"
+    },
+    {
+      "source": "codex/tests/test_iteration.py",
+      "start": 542,
+      "count": 19,
+      "prefix": "+"
+    },
+    {
+      "literal": "diff --git a/codex/tests/test_sites.py b/codex/tests/test_sites.py\nnew file mode 100644\nindex 00000000..5e9ee657\n--- /dev/null\n+++ b/codex/tests/test_sites.py\n@@ -0,0 +1,132 @@\n"
+    },
+    {
+      "source": "codex/tests/test_sites.py",
+      "start": 1,
+      "count": 132,
+      "prefix": "+"
+    }
+  ],
+  "source_inputs": {
+    "codex/GLOSSARY.md": {
+      "sha256": "3923f41da6f46ba93eca425ecbcc2b84a4c032569f6d091bd018bf468e2f4331",
+      "bytes": 1251,
+      "lines": 20
+    },
+    "codex/README.md": {
+      "sha256": "8c73b5df14b19567620b5490270330302fa0683eeafd7021d728f39a6f4c97c9",
+      "bytes": 17181,
+      "lines": 261
+    },
+    "codex/codex-defaults.json": {
+      "sha256": "0462ec82dacb4840e2dbc0e197dbc1efb95ea5d6cd832ffaf3b3c36676695e56",
+      "bytes": 721,
+      "lines": 31
+    },
+    "codex/reference/host-codex.md": {
+      "sha256": "29cb95c5b6efc33ac7fc335bec5c6da976a65fa60edf94e33ff13234d29c3aa1",
+      "bytes": 46076,
+      "lines": 610
+    },
+    "codex/reference/offerings.md": {
+      "sha256": "58b6b00e0825ac15432008742484c3be3d5d9f0675fb293d8597e7cdf566359a",
+      "bytes": 2496,
+      "lines": 31
+    },
+    "codex/reference/sites.md": {
+      "sha256": "ce25bd65138d991aa7c1916478eba68ba1fa95a73855977bcbf84ca460afe704",
+      "bytes": 5219,
+      "lines": 76
+    },
+    "codex/reference/visuals.md": {
+      "sha256": "e18d21817005c6f43f1c3f6ddfc19ff8481319133b0f0dedadc6db015ebce020",
+      "bytes": 9913,
+      "lines": 144
+    },
+    "codex/scripts/amc_assets.py": {
+      "sha256": "2103b518f40323bd1eca511576648e4586965672efc8d86bd9b23c7723c66146",
+      "bytes": 10198,
+      "lines": 185
+    },
+    "codex/scripts/amc_pbbm.py": {
+      "sha256": "35792c0876242e9d5d06d72d768a80205c7b9c9319a5723465297b53f9f0a412",
+      "bytes": 12225,
+      "lines": 240
+    },
+    "codex/scripts/amc_run.py": {
+      "sha256": "4eb0914b3cdb0ed000740b1db820d8bb6b80220fe635275dcfedc0d27b57140f",
+      "bytes": 59801,
+      "lines": 877
+    },
+    "codex/scripts/amc_sites.py": {
+      "sha256": "88bb115f91c01f6742c4d4c81f8fe451f03b928fd919db053ff694129556a8aa",
+      "bytes": 18143,
+      "lines": 309
+    },
+    "codex/scripts/amc_state.py": {
+      "sha256": "6cafbddf24b16c5cceaff0b93262cdca18a409354bd2ba12980d5a1b665e86ec",
+      "bytes": 12202,
+      "lines": 262
+    },
+    "codex/skills/visuals/SKILL.md": {
+      "sha256": "3018ddde5b5287c2853390e744d82c51e11f17f6255c86333e245633d2f56642",
+      "bytes": 2940,
+      "lines": 43
+    },
+    "codex/templates/progress.html": {
+      "sha256": "b02d41f46ae84fdf438679ffe8be25e79a46c31271b740b282dcc462443cb674",
+      "bytes": 883,
+      "lines": 11
+    },
+    "codex/tests/test_iteration.py": {
+      "sha256": "eadecc3081c6cb5d356521ce08f8176989d3826b1b4715139a2ad4491a897f79",
+      "bytes": 55117,
+      "lines": 810
+    },
+    "codex/tests/test_sites.py": {
+      "sha256": "4c5f5f878d52f2528a999c2452b74e5ea73b1dc5e952a03d90e0fbdd98dbca79",
+      "bytes": 8663,
+      "lines": 132
+    }
+  },
+  "complete_original_diff_sha256": "74e4d86253496d60b3c026573e822af737f989127bdda8261f3db38f1eaa169d",
+  "complete_original_diff_bytes": 64883
+}

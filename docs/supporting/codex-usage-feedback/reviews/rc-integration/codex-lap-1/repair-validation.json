@@ -1,0 +1,59 @@
+{
+  "product_baseline": "17ccc3aab2843079b5e21b30562746b77a804284",
+  "repair_scope": [
+    "RC-integration/codex L1-1",
+    "RC-integration/codex L1-2",
+    "RC-integration/codex L1-3"
+  ],
+  "pre_repair_entry": "a84faec2",
+  "result": "focused checks pass; awaiting parent full suites/commit/independent follow-up",
+  "files": {
+    "codex/scripts/amc_review.py": "b7d1fe3e4f355fc32c7e31ac11433c5d68cd513fea5908d5be0c474ea90f388d",
+    "codex/scripts/amc_review_session.py": "5299498b627c22384f2ed23a3e1fa0bb14e9857f650a73530c805776861c5b34",
+    "common/scripts/amc_check.py": "25cfa577fe7832926c224cbaef347be82b58fe47d4e0d06b87de60c3787ebdd2",
+    "codex/tests/test_review_sessions.py": "6715414d7cc91955c1e9b2559f7cf9aac20bb36400d5c071d438aae134a1fb56",
+    "common/tests/test_common_layer.py": "83af567a4e7f6d48f8005beafab739f3b952cfbb281080773976804aac1c45b4"
+  },
+  "diff": {
+    "path": "docs/supporting/codex-usage-feedback/dump/rc-integration-fixes/repair.diff",
+    "sha256": "639b40cebc5405a6fc9217ba7d0a1fe2b8cf2f75d40dcefc2ea19633c6262963",
+    "bytes": 22228
+  },
+  "checks": [
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 TMPDIR=/tmp PYTHONPATH=codex/tests python3 -B -m unittest test_review_sessions",
+      "tests": 34,
+      "result": "pass",
+      "log": "docs/supporting/codex-usage-feedback/dump/rc-integration-fixes/review-sessions-after-2.log",
+      "sha256": "a707a920303d766d8bf591108bb78bd0caf4fe008b4ca0154d60b66b2f574875"
+    },
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 TMPDIR=/tmp PYTHONPATH=common/tests python3 -B -m unittest test_common_layer",
+      "tests": 5,
+      "result": "pass",
+      "log": "docs/supporting/codex-usage-feedback/dump/rc-integration-fixes/common-layer-after.log",
+      "sha256": "0e628cb3078fa3ef493bd5a6614aae5fc2e52bb11383774d0738b3c32af009c1"
+    },
+    {
+      "command": "git diff --check",
+      "result": "pass"
+    }
+  ],
+  "retained_before_evidence": {
+    "path": "docs/supporting/codex-usage-feedback/reviews/rc-integration/codex-lap-1/repair-investigation.json",
+    "sha256": "3aab808a59e2408c38c54aae99c7f0eb6a7d17be799492a8a8d6ad2b629f6c57",
+    "scratch_before": "docs/supporting/codex-usage-feedback/dump/rc-integration-fixes/before.json",
+    "scratch_sha256": "a5cf1e1f98b8ee4131d372f2b045821a6d87327264725d26e245f243ec2dc83f"
+  },
+  "retained_failed_after_run": {
+    "path": "docs/supporting/codex-usage-feedback/dump/rc-integration-fixes/review-sessions-after.log",
+    "sha256": "812e90f919d56cb6c5772a242f7eacd4e4e850b96bcfde324abb6812bdfe25cf",
+    "result": "33 tests, one failure in new sequential-deletion assertion; corrected new test separates foreign rename+canonical recording from foreign committed-deletion packet coverage. Tombstone behavior explicitly restricted to foreign prior metadata."
+  },
+  "limits": [
+    "No full suites, native/model calls, current-source qualification, package rebuild, installation or commits performed.",
+    "All scripted reviewer/qualification transports remain synthetic fixtures; focused test outputs are not real provider outcomes.",
+    "No Claude files, L1-4/minor fixes or unrelated product paths edited.",
+    "Existing tests/assertions retained. Parent owns required three suites, signed candidate, exact follow-up packet and independent original-subject review."
+  ]
+}

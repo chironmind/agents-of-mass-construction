@@ -1,0 +1,34 @@
+{
+  "verdict": "ready with edits",
+  "resolved": [
+    {
+      "finding": 1,
+      "status": "RESOLVED",
+      "evidence": "repair-validation.md:30 and :36 now record PASS committed-byte comparisons at 33559a4d for enrich_provenance.py (c1825bf7\u2026) and measure_p1_packet.py (fb4a29cc\u2026), and :40-41 record the same for the current 9dcc8b06 generators; p1-packet-estimate.json:112 adds generator_binding; fixtures-and-packets.json:292-304 names the method, source, source hash and transformation for the hand-updated sections (results as recorded; hashes not recomputed here)."
+    },
+    {
+      "finding": 2,
+      "status": "RESOLVED",
+      "evidence": "p1-entry-proposal.md:41-63 and p1-packet-estimate.json:115-133 fix the composition (each new file once in full; the patch covers only modified existing files) and derive the 25,000 patch and 30,000 lap-2 allowances; measure_p1_packet.py:52-63 extracts the preamble, whose six fixed strings recount to 326 (326+2,286+128=2,740); 192,832+32,711+88,740=314,283, +30,000=344,283 and headroom 5,717 recompute; report.md:231-236 is updated."
+    },
+    {
+      "finding": 3,
+      "status": "RESOLVED",
+      "evidence": "report.md:3 and :10-11 now state that lap 3 returned ready with edits, that the P1 basis was accepted and that P1 still awaits follow-up; p1-entry-question.md:3 reads answered/superseded, and the checkpoint body at :6-21 is unchanged."
+    },
+    {
+      "finding": 4,
+      "status": "RESOLVED",
+      "evidence": "capability-inventory.json:33 and :55, report.md:84-92 and p1-entry-decision.md:48-52 require exactly one outstanding owning-chat question whatever the reply shape, require saving the ask-side reference and treat an unmatched or unbound reference as no decision; they describe call_a98c362b\u2026 as host-asserted and consistent with the sole question, not as proof."
+    }
+  ],
+  "findings": [
+    {
+      "severity": "MINOR",
+      "file": "docs/supporting/codex-usage-feedback/p0/review-dispositions.md",
+      "line": 3,
+      "problem": "The fix diff appended the lap-3 outcome and lap-4 repairs (review-dispositions.md:61-86, repair-validation.md:38-43), but the front-matter summaries still say 'eight minor repairs prepared for bounded lap 3' (review-dispositions.md:3) and 'P0 lap-1 repair checks pass' (repair-validation.md:3). report.md:238-239 still says a follow-up must confirm 'that actual decision', which lap 3 already resolved. This contradicts the finding-3 repair claim at review-dispositions.md:78-80 that current summaries reflect lap 3.",
+      "fix": "Change review-dispositions.md:3 to say lap 3 returned ready with edits and four minor repairs are prepared for lap 4, change repair-validation.md:3 to cover the lap-1 to lap-3 repair checks, and reword report.md:238-239 to say only that the remaining minor repairs must pass follow-up review before implementation."
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "status": "active",
+  "version": 1,
+  "subjects": [
+    "R2-B",
+    "R2-I"
+  ],
+  "entry_gate": "next complete packet estimate must fit; retain full-cycle overage as explicit risk",
+  "actual_dispatch_gate": "complete exact serialized packet must fit qualified route",
+  "ceiling": 600000,
+  "transport_reserve": 12000,
+  "native_context_and_reserves": "unchanged",
+  "before_followup_fix": "estimate full next packet with all carried findings and planned fix growth before repairs",
+  "if_next_packet_does_not_fit": "stop and return concrete revised proposal before dependent implementation or dispatch",
+  "scope_and_allocation": "unchanged A 3/3 complete; B 0/3; I 0/3; parent 3/9",
+  "additional_R2_laps": 0,
+  "additional_R0_laps": 0,
+  "R0_lap_11_scope": "full review of this exact entry amendment",
+  "normal_usage_only": true,
+  "conditional_adoption": "actual owner answer; independent ready verdict with zero open findings; unchanged bound proposal/policy/schedule patch",
+  "actual_approval": "docs/supporting/codex-usage-feedback/p2/r2-entry-amendment-approval.json",
+  "independent_review": "docs/supporting/codex-usage-feedback/reviews/r0-lap-11/review.md",
+  "reviewed_source": "a994b256056ee4a6c3d1adcab28538fe82bc5180"
+}

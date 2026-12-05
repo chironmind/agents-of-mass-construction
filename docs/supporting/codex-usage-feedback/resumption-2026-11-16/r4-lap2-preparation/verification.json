@@ -1,0 +1,31 @@
+{
+  "wire_bytes": 587454,
+  "transport_reserve_bytes": 12000,
+  "total": 599454,
+  "ceiling": 600000,
+  "overage": -546,
+  "diff_exact_reconstruction_from_actually_supplied_ranges": true,
+  "raw_diff_bytes": 173058,
+  "raw_diff_sha256": "8d391c087c68f7e1a193aee24919cefb253b7a993da0f2fe0e65c0b0a3dd2cf3",
+  "source_aliases": 283,
+  "source_alias_lines": 1562,
+  "mapped_current_changed_lines_covered": 1012,
+  "complete_selected_definitions_verified": 208,
+  "full_module_imports_state_verified": true,
+  "input_hashes_verified": 28,
+  "archive_hashes_verified": 5,
+  "packet_wire_duplicates_in_manifest": false,
+  "largest_source_context_contributors": {
+    "codex/scripts/amc_run.py": 59980,
+    "codex/scripts/amc_review.py": 53780,
+    "codex/scripts/amc_review_session.py": 35555,
+    "codex/scripts/amc_manage.py": 30669,
+    "common/scripts/amc_context.py": 23388,
+    "claude/tests/test_takeover.py": 18384,
+    "common/scripts/amc_check.py": 18046,
+    "codex/tests/test_review_sessions.py": 15428
+  },
+  "original_plus_followup_git_diff_verified": true,
+  "followup_diff_bytes": 11334,
+  "checks": "Read-only preparation verification; no product tests, native self-tests, model calls, git mutations or subagents."
+}

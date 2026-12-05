@@ -1,0 +1,11 @@
+{
+  "verdict": "ready",
+  "resolved": [
+    {
+      "finding": 1,
+      "status": "RESOLVED",
+      "evidence": "codex/scripts/amc_review_session.py:442-456 now captures extract's ValueError/CheckError and replaces a definitive stopped terminal result, :501-506 replaces on session.complete/validate_meta ValueError/CheckError instead of blocking, and :470 lets a first-lap stop before history creation replace, with codex/tests/test_review_sessions.py:302-338 covering wrong model, invalid schema, invalid history and the distinct completed-but-missing-history stop."
+    }
+  ],
+  "findings": []
+}

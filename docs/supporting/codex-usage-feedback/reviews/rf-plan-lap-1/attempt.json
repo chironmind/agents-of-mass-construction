@@ -1,0 +1,104 @@
+{
+  "state": "validated",
+  "subject": "rf-plan-lap-1",
+  "synthetic_probe": false,
+  "source_revision": "fb06d9f5d996ccba126e9aad49ffafec27b264ef",
+  "visible_bytes": 119927,
+  "hard_ceiling": 180000,
+  "reserves": {
+    "output": 128000,
+    "host": 64000,
+    "safety": 64000
+  },
+  "complete_packet_sha256": "a4f649dd49dee739a461ed1dd9baf7573b00d6f6c20c71d2f6922f72770c254c",
+  "driver_sha256": "b3cb585e7720959ea458c7422d6b585db24ed4489f72a666dddfe35687a2ccc2",
+  "authority": {
+    "path": "docs/supporting/codex-usage-feedback/reviewer-fallback/bridge-question.md",
+    "sha256": "9b9b32014b1be1e87a4ff1efec2640c997a14b1a127998823707b465e26ce6dc"
+  },
+  "started": 1794535039.91263,
+  "messages": [
+    "{\n  \"verdict\": \"not ready\",\n  \"resolved\": [],\n  \"findings\": [\n    {\n      \"severity\": \"BLOCKING\",\n      \"file\": \"docs/supporting/codex-usage-feedback/reviewer-fallback/native_bridge.py\",\n      \"line\": 69,\n      \"problem\": \"RF-plan admission counts only validated bridge attempt.json records, while the supplied Claude route creates lap/metadata pairs without that record. Returning to Claude and then Codex therefore lacks shared accounting and can reject the correct next lap.\",\n      \"fix\": \"Use one provider-neutral RF-plan ledger containing completed Claude and Codex laps before admitting the requested lap number.\"\n    },\n    {\n      \"severity\": \"BLOCKING\",\n      \"file\": \"docs/supporting/codex-usage-feedback/reviewer-fallback/charter-amendment.md\",\n      \"line\": 44,\n      \"problem\": \"The Codex addendum replacement drops the existing tool-free evidence-bundle requirement and explicit durable evidence for every attempt. Fresh read-only sessions and completed-lap metadata do not preserve those guarantees, so this availability amendment also weakens isolation and failed-attempt auditing.\",\n      \"fix\": \"Preserve the existing tool-free-bundle and durable-per-attempt requirements while adding provider selection and shared-budget wording.\"\n    }\n  ]\n}"
+  ],
+  "tool_items": [],
+  "configured_controls": {
+    "features.apps": false,
+    "features.plugins": false,
+    "features.memories": false,
+    "features.shell_tool": false,
+    "features.multi_agent": false,
+    "features.hooks": false,
+    "features.browser_use": false,
+    "features.in_app_browser": false,
+    "features.computer_use": false,
+    "features.image_generation": false,
+    "features.view_image": false,
+    "features.goals": false,
+    "features.sleep_tool": false,
+    "features.code_mode": false,
+    "features.code_mode_host": false,
+    "web_search": "disabled",
+    "memories.use_memories": false,
+    "memories.generate_memories": false,
+    "project_doc_max_bytes": 0
+  },
+  "metadata": {},
+  "initialize": {
+    "userAgent": "amc/0.167.2 (Pop!_OS 24.4.0; x86_64) xterm-256color (amc; 0.2.0)",
+    "platformFamily": "unix",
+    "platformOs": "linux"
+  },
+  "cli_binding": "amc/0.167.2",
+  "effective_controls_verified": true,
+  "usage_admission": "ok",
+  "catalog_model": {
+    "id": "gpt-6.1-sol",
+    "model": "gpt-6.1-sol",
+    "supportedReasoningEfforts": [
+      {
+        "reasoningEffort": "low",
+        "description": "Fast responses with lighter reasoning"
+      },
+      {
+        "reasoningEffort": "medium",
+        "description": "Balances speed and reasoning depth for everyday tasks"
+      },
+      {
+        "reasoningEffort": "high",
+        "description": "Greater reasoning depth for complex problems"
+      },
+      {
+        "reasoningEffort": "xhigh",
+        "description": "Extra high reasoning depth for complex problems"
+      },
+      {
+        "reasoningEffort": "max",
+        "description": "Maximum reasoning depth for the hardest problems"
+      },
+      {
+        "reasoningEffort": "ultra",
+        "description": "Maximum reasoning with automatic task delegation"
+      }
+    ]
+  },
+  "session_id": "01a1d29f-a61c-7101-96ae-b4317ea168fe",
+  "model": "gpt-6.1-sol",
+  "effort": "xhigh",
+  "sandbox": {
+    "type": "readOnly",
+    "networkAccess": false
+  },
+  "fresh_thread": true,
+  "mcp_tools_empty": true,
+  "context_window": 475000,
+  "native_tokens": {
+    "totalTokens": 48205,
+    "inputTokens": 38212,
+    "cachedInputTokens": 0,
+    "cacheWriteInputTokens": 0,
+    "outputTokens": 9993,
+    "reasoningOutputTokens": 9711
+  },
+  "verdict": "not ready",
+  "finished": 1794535373.1044376
+}

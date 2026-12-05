@@ -1,0 +1,58 @@
+{
+  "verdict": "not ready",
+  "resolved": [
+    {
+      "finding": 1,
+      "status": "NOT RESOLVED",
+      "evidence": "L1-1 remains unresolved: the work ledger avoids canonical admission, but sizing-amendment/lap-2/rc2_code_split.py:85 checks only the presence of candidate and evidence fields without verifying their source bindings."
+    },
+    {
+      "finding": 2,
+      "status": "RESOLVED",
+      "evidence": "L1-2 is resolved by sizing-amendment/lap-2/candidate-proposal.md:66, which assigns host the independent cross-part review and every integration finding within the unchanged 3+2 allocation."
+    },
+    {
+      "finding": 3,
+      "status": "NOT RESOLVED",
+      "evidence": "L1-3 remains unresolved because sizing-amendment/lap-2/measure_lap2.py:47 excludes module-level contract values and does not implement the declared candidate-reference and contract-token selections."
+    },
+    {
+      "finding": 4,
+      "status": "RESOLVED",
+      "evidence": "L1-4 is resolved by sizing-amendment/lap-2/candidate-proposal.md:100, which makes every changed product tree stale for both children and requires follow-up within allocation or an owner decision."
+    },
+    {
+      "finding": 5,
+      "status": "NOT RESOLVED",
+      "evidence": "L1-5 remains unresolved because sizing-amendment/lap-2/measure_lap2.py:98 always synthesizes the requirements placeholder, and its inventories omit the authoritative selection.json."
+    },
+    {
+      "finding": 6,
+      "status": "RESOLVED",
+      "evidence": "L1-6 is resolved by sizing-amendment/lap-2/responses.md:65 and the corresponding forecast, which use the strict boundary and account separately for the remaining amendment-review calls."
+    }
+  ],
+  "findings": [
+    {
+      "severity": "BLOCKING",
+      "file": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-2/rc2_code_split.py",
+      "line": 85,
+      "problem": "record() accepts arbitrary candidate and evidence values, while gate() compares them only against caller-supplied dictionaries; neither verifies the committed snapshot or packet inputs. The acceptance fixtures consequently pass with no candidate commit and nonexistent evidence, so they do not establish A2's authoritative source binding.",
+      "fix": "Bind the committed candidate and complete input manifest before dispatch, verify those bindings at recording and settlement, and add rejection fixtures for missing or mismatched commits and stale or omitted inputs."
+    },
+    {
+      "severity": "BLOCKING",
+      "file": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-2/measure_lap2.py",
+      "line": 47,
+      "problem": "The selector includes only functions/classes and direct-call dependencies; its generated host selection already omits SNAPSHOT_MAX_AGE, which the supplied read_windows body uses. It also never executes the declared candidate-reference/contract-token rules, leaving shared constants, paths and record definitions outside the promised complete interface selection.",
+      "fix": "Implement the declared candidate selectors with the required module-level contract values and dependency context, and test successful selection plus omission and over-allowance failures."
+    },
+    {
+      "severity": "BLOCKING",
+      "file": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-2/measure_lap2.py",
+      "line": 98,
+      "problem": "Regeneration always pads the draft requirements instead of reading the adopted amended-requirements.md, so A2's post-adoption replacement gate cannot be performed as specified. Both child inventories also omit selection.json despite A4 making it authoritative, leaving part of the governing amended contract unestimated and unavailable to the child reviewers.",
+      "fix": "Include selection.json in both inventories and consume the committed adopted requirements instead of their placeholder, verify their adoption bindings, and regenerate the complete estimates and forecasts before code."
+    }
+  ]
+}

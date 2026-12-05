@@ -1,0 +1,79 @@
+{
+  "source_plan": "docs/supporting/codex-usage-feedback/plan.md",
+  "step": "P3; R3 lap 1 corrections L1-1, L1-2, L1-4",
+  "baseline": "6107992f0045966c03eaa52593dc387738797177",
+  "reviewed_source": "dad1c6b0156bc6e7cbf44cd5ad5270a4215f7e56",
+  "source_sha256": {
+    "common/scripts/amc_check.py": "4c237ccb81546618408277e1826709f7069852f2419c9fd43f91c4aaccb34aa2",
+    "common/scripts/amc_context.py": "1f25f0db0966e4004f3d90d8fa7546dad610fef0bb1cc6994e89386f54b5fcc3",
+    "common/reference/stages/plan.md": "812070187cf341372a478236d226b19d6c0dc22f8fb91c2b5243d4451b2db964",
+    "common/tests/test_deliverables.py": "62f9f0b4f00fe2da3406be48fdd679fca7cacdeface6d49e86d7d588e7e3745f"
+  },
+  "suites": [
+    {
+      "suite": "common",
+      "exit": 0,
+      "tests": 148,
+      "seconds": 21.56,
+      "log_sha256": "5be37b1f5138d2aaad0a93d7d7c6819b5d646007ed2b51ec3ba0457a1efe0da6"
+    },
+    {
+      "suite": "claude",
+      "exit": 0,
+      "tests": 137,
+      "seconds": 121.24,
+      "log_sha256": "1f03a39aece8ed0c27acc8c7d8c354b491624376034b37cfeb10fbdf1e46f97c"
+    },
+    {
+      "suite": "codex",
+      "exit": 0,
+      "tests": 277,
+      "seconds": 192.34,
+      "log_sha256": "d547dde5f3496bfd612112bf4b6d6951e32e0ddbded4d98a6ae3d573b194258f"
+    }
+  ],
+  "total_tests": 562,
+  "focused": {
+    "tests": 24,
+    "exit": 0
+  },
+  "before": {
+    "new_checks": 5,
+    "failures": 4,
+    "explanation": "Nested approval, both host-guidance fixtures, and proposal path fail on baseline. Existing scope-refusal behavior passes."
+  },
+  "package": {
+    "hash": "2c16d51a53dec24e4e1d68ff127c5895b42795f24535f2c165fbad5a9bf8e08c",
+    "files": 96,
+    "smoke": "passed; copied bundle with checkout reads denied"
+  },
+  "logs": {
+    "docs/supporting/codex-usage-feedback/dump/r3-fixes/before.log": "970f56b3a1e9d19f082fbc615b18a79e5be373cf5e87f2ae106f6d8b6ae6e9ad",
+    "docs/supporting/codex-usage-feedback/dump/r3-fixes/claude.log": "1f03a39aece8ed0c27acc8c7d8c354b491624376034b37cfeb10fbdf1e46f97c",
+    "docs/supporting/codex-usage-feedback/dump/r3-fixes/codex.log": "d547dde5f3496bfd612112bf4b6d6951e32e0ddbded4d98a6ae3d573b194258f",
+    "docs/supporting/codex-usage-feedback/dump/r3-fixes/common.log": "5be37b1f5138d2aaad0a93d7d7c6819b5d646007ed2b51ec3ba0457a1efe0da6",
+    "docs/supporting/codex-usage-feedback/dump/r3-fixes/focused.log": "1cdb10d2608a6eb2818ec0600c51b8b905a09fe564f3985373433a904979fb80",
+    "docs/supporting/codex-usage-feedback/dump/r3-fixes/package-smoke.log": "078e5870d97a980cab30019265d2ebf0ed7e57fd0f9752f1a1ed265ab2addb08"
+  },
+  "review": {
+    "provider": "claude",
+    "model": "claude-opus-5-5",
+    "effort": "xhigh",
+    "session_id": "67e182ce-e130-4513-83da-86b59c83c7ae",
+    "laps_used": 1,
+    "laps_limit": 5,
+    "raw_verdict": "not ready",
+    "locally_corrected": [
+      "L1-1",
+      "L1-2",
+      "L1-4"
+    ],
+    "policy_deferred": [
+      "L1-3",
+      "L1-5"
+    ],
+    "fixes_independently_re_reviewed": false
+  },
+  "claude_source_changed": false,
+  "installation_merge_publication": false
+}

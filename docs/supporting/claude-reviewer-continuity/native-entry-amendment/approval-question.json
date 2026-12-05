@@ -1,0 +1,16 @@
+{
+  "question": "Decision needed: approve the reviewed RC2 correction and let Claude continue? It uses gpt-6.1-sol/xhigh for reviews, adds environments: [], and first runs one synthetic qualification thread. Coding starts only if that thread proves no tools are declared and the code-review estimate fits. Approval also covers the documented schema-map projection for later code reviews and the RC3 audit. Existing usage, byte and lap limits stay unchanged.",
+  "options": [
+    "Approve the reviewed correction",
+    "Discuss the model or scope first"
+  ],
+  "reviewed_source": "43a4eb1ea27aacadd08f401371b808cb5ade37fc",
+  "candidate_plan_sha256": "650e96548900be819c9b58cf21b2a5ded71ada5075bd9812512ae72adba726ac",
+  "proposal_sha256": "a8dafa9e3d517fcd498239a58f7d1481a68ac64a3eaade50177d7e3b216d5e2d",
+  "adoption_diff_sha256": "8b9a13a6f928dedbf9e9779ede4c018613b759698b6a40f6d061fa2fa0b61267",
+  "validation_sha256": "7a5e281a8f6e66e3ad0718d9d7839216e1d00236f14ddaada42a7a989e0a5890",
+  "original_approval_preserved": "docs/supporting/claude-reviewer-continuity/approval.json",
+  "reason": "Original approved plan section10 requires a reviewed correction when native controls or context cannot be satisfied. ROOT AGENTS.md RULE-25 requires maintainer approval of the reviewed plan. The old approval does not cover the fixed reviewer profile, environments control, O2 gate or schema-map projection.",
+  "scope": "Exact corrected plan adoption; Claude-owned continuation at step1b O2 and subsequent steps only if every gate passes. No extra plan laps, quota exception, merge, installation, push or publication.",
+  "status": "pending"
+}

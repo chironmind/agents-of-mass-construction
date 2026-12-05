@@ -1,0 +1,81 @@
+{
+ "type": "lap-4b to lap-5 fix map",
+ "reviewed_lap4b_commit": "7585c172",
+ "lap4b": {
+  "candidate-proposal.md": {
+   "sha256": "1ff3faa27e83beede65ea89b7d60c60009131b1bb010e4f4b383c2031e64f8a8",
+   "fate": "corrected: lap-5/candidate-proposal.md (current, consistent prose)"
+  },
+  "estimate.json": {
+   "sha256": "006dd050209472da8e0e971cfb103c3ec1ee304f638a93bcdda29791ebfebf8e",
+   "fate": "regenerated in lap 5"
+  },
+  "fix-map.json": {
+   "sha256": "4ef9cdff1bf469ddfad48b29fb03ebb1b2af23c4af5d99fc6731db2783c3daac",
+   "fate": "regenerated in lap 5"
+  },
+  "forecast.json": {
+   "sha256": "46960fdc4bfbc784f0f0b6af7f11c2429a9a094276a3a929675919957d63ffeb",
+   "fate": "regenerated in lap 5"
+  },
+  "instructions-docs.draft.txt": {
+   "sha256": "882af23f34cfd20bade5c1f9c065aadc9736dc52499be8ac8071e10d6284b412",
+   "fate": "copied unchanged: lap-5/instructions-docs.draft.txt"
+  },
+  "manifest.json": {
+   "sha256": "df450b502f124d64b85216b1fe3f2ee5efc06c1efcfd986adad0d832b98b3e2d",
+   "fate": "regenerated in lap 5"
+  },
+  "measure_lap4b.py": {
+   "sha256": "36f6a5902b5783f630e2a0c383faffd6be4c4a21dea2cc07be87caebd649067f",
+   "fate": "corrected: lap-5/measure_lap5.py (extract inventory, current drafts)"
+  },
+  "rc2-code-split-declaration.json": {
+   "sha256": "4a574da928f18a29800c8ca320bb06cc753a23bab0ea052bf84cbccc59d9018b",
+   "fate": "reused unchanged by pinned path"
+  },
+  "rc2_code_split.py": {
+   "sha256": "75317352866ea75f05598a126dd3361e021229ca67232049762155d745fcb075",
+   "fate": "split: lap-5/rc2_code_split.py (admission contract + findings extract) and lap-5/rc2_code_dispatch.py (work-route acceptance)"
+  },
+  "responses.md": {
+   "sha256": "c38f1b4843ebf1ac5db80122e4b46802f6f74b130507aaf1477836e8e527d48c",
+   "fate": "superseded: lap-5/responses.md"
+  },
+  "selection.json": {
+   "sha256": "e76664ad0d6fba9a9946f6156d7a742df08313dc3ab7d7c0fa13ef325fbccc67",
+   "fate": "corrected: lap-5/selection.json (extract contract, ledger keys, current drafts, lap-5 paths)"
+  },
+  "test_lap4b.py": {
+   "sha256": "eddb900b4cfcab784c66be00f952f3dd57432c10bb25e8ea1b7762614d3a9d23",
+   "fate": "superseded: lap-5/test_lap5.py"
+  }
+ },
+ "lap5": {
+  "candidate-proposal.md": "5edaa745f03ff796b5d71371e7b93e2303753121bdea75fd15e6b2b956c95775",
+  "instructions-docs.draft.txt": "882af23f34cfd20bade5c1f9c065aadc9736dc52499be8ac8071e10d6284b412",
+  "instructions-host.draft.txt": "512fcd0a294a7e84de7ea886a82157b0e05f54b227e026136f03f6bfb90d93c9",
+  "instructions-transport.draft.txt": "93d51422a00116a18758026c0f637d8105e1e458dae993b36165bcbab705b7dd",
+  "measure_lap5.py": "9c1312d9315e3c8b26853958f4bfe7c36130f0ba9668a680ba316da3918e7119",
+  "rc2_code_dispatch.py": "f7fbd12bf1edae2dd46c89c6feaef375aca5342aebe4530fc995e82f28340d7b",
+  "rc2_code_split.py": "319fffc156b8ca314dbd751da1c95db513cf8808efdaf9a437cb5b74c2c33844",
+  "responses.md": "1931a10ac711a0ef6d663590c37ae8ba12f2670af46d3aba2f2a35d1a87d7cf8",
+  "selection.json": "9a4d7d52e83019597ca1ee9cafff3e6e1d8c1169991b6fee498cac8f4f71d3a6",
+  "test_lap5.py": "b48486011b0857e4a0fd9289635789abf5c7748cca9f084b3479e73e35da7216"
+ },
+ "new": {
+  "rc2_code_dispatch.py": "work-route acceptance",
+  "instructions-transport.draft.txt": "current 2-lap draft",
+  "instructions-host.draft.txt": "current cross-part draft"
+ },
+ "findings": {
+  "L4-1": "findings extract",
+  "L4-2": "work-route evidence",
+  "L4-3": "current drafts and prose",
+  "L1-5": "L4-1",
+  "L2-3": "L4-1",
+  "L3-3": "L4-1",
+  "L2-1": "L4-2",
+  "L3-2": "L4-2"
+ }
+}

@@ -1,0 +1,111 @@
+{
+  "state": "PASS",
+  "meaning": "Completed independent review validated; candidate NOT READY; carry all canonical open findings",
+  "cycle_lap": 4,
+  "allowance": 10,
+  "remaining": 6,
+  "verdict": "not ready",
+  "settled_ready": false,
+  "open_findings": [
+    [
+      "L1-5",
+      "BLOCKING",
+      "`docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/split-proposal-manifest.json` \u2014 Both inventories retain the Astra base authority and unsplit draft framing without allowances for the amended requirements, their owner adoption, or the split declaration and decision; neither supplies common/CHARTER.md despite the draft naming it as authority. These omissions leave the actual amended packets unestimated, particularly with only 29,982 bytes of transport L2 headroom and 24,659 bytes in the conservative host L2 forecast. **Fix:** Add the applicable amended contract, governing text, owner/split authority and child-specific framing to the inventories with explicit allowances, then require regenerated complete estimates and forecasts to pass after adoption and before code."
+    ],
+    [
+      "L2-1",
+      "BLOCKING",
+      "`docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-2/rc2_code_split.py:85` \u2014 record() accepts arbitrary candidate and evidence values, while gate() compares them only against caller-supplied dictionaries; neither verifies the committed snapshot or packet inputs. The acceptance fixtures consequently pass with no candidate commit and nonexistent evidence, so they do not establish A2's authoritative source binding. **Fix:** Bind the committed candidate and complete input manifest before dispatch, verify those bindings at recording and settlement, and add rejection fixtures for missing or mismatched commits and stale or omitted inputs."
+    ],
+    [
+      "L2-3",
+      "BLOCKING",
+      "`docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-2/measure_lap2.py:98` \u2014 Regeneration always pads the draft requirements instead of reading the adopted amended-requirements.md, so A2's post-adoption replacement gate cannot be performed as specified. Both child inventories also omit selection.json despite A4 making it authoritative, leaving part of the governing amended contract unestimated and unavailable to the child reviewers. **Fix:** Include selection.json in both inventories and consume the committed adopted requirements instead of their placeholder, verify their adoption bindings, and regenerate the complete estimates and forecasts before code."
+    ],
+    [
+      "L3-2",
+      "BLOCKING",
+      "`docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-3/rc2_code_split.py:128` \u2014 Recording recomputes the binding supplied in metadata but never matches it against a saved pre-dispatch admission or the actual prompt/native input manifest. A result can consequently be associated with another valid committed snapshot; the successful fixtures record only 'fixture prompt' without supplying its claimed bound inputs. **Fix:** Persist the admitted binding before dispatch and require recording to match it and the qualified transport's actual packet/input digests, with rejection fixtures for substituted valid commits and stale or omitted dispatched evidence."
+    ],
+    [
+      "L3-3",
+      "BLOCKING",
+      "`docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-3/measure_lap3.py:279` \u2014 L3 counts new-file bodies, checks and repair material while omitting the rest of the fixed/generated inventory that A4 still requires. Those omitted current rows total 319,061 serialized bytes, taking the same projection from 378,955 to 698,016 before additional framing, so the claimed LOW forecast does not establish the pre-code gate. **Fix:** Define and enforce a complete RULE-12 L3 inventory with its governing and dependency context, assemble that packet, and regenerate its forecast and admission result within the unchanged ceiling."
+    ],
+    [
+      "L4-1",
+      "BLOCKING",
+      "`docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/measure_lap4b.py:276` \u2014 The authoritative L2 inventory includes the complete earlier review.md, whose unchanged ReviewLedger/render_lap output embeds the entire L1 prompt; this line substitutes a 15,000-byte findings placeholder. The forecast therefore omits most of a mandatory previous packet and does not establish the claimed PASS within 600,000 bytes. **Fix:** Retain full review history, bind a verified attributed findings-and-responses extract as the later-lap input, and regenerate and test the complete forecasts through the actual L1-record-to-L2 assembly path."
+    ],
+    [
+      "L4-2",
+      "BLOCKING",
+      "`docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/rc2_code_split.py:260` \u2014 The supplied request archive is never matched to the qualified execution, request threadId, or final native result associated with the recorded session and reply; successful fixtures even supply thread/start with empty params. The supplied work driver's guard proof is native.actual_request_bytes, which this path never checks, so a fabricated or relabelled archive can satisfy these checks. **Fix:** Integrate recording with the qualified driver's persisted actual_request_bytes and native submission evidence, verify written requests and the returned result against the admitted session and packet, and add fixtures rejecting fabricated or relabelled archives."
+    ],
+    [
+      "L4-3",
+      "BLOCKING",
+      "`docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/measure_lap4b.py:280` \u2014 The active framing path still reads the lap-2 drafts, which give transport three laps and assign host the documentation files now owned by docs. Those prompts contradict the proposed 2+2+1 allocation and finding partition. **Fix:** Add corrected lap-4b host and transport drafts, preserve the lap-2 prompts as history, update selection.json to use the new drafts, and regenerate the packets."
+    ]
+  ],
+  "new_findings": 3,
+  "resolved_prior_findings": [
+    {
+      "finding": 1,
+      "status": "RESOLVED",
+      "evidence": "L1-1 is resolved by docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/test_lap4b.py:206, which demonstrates work-ledger recording without canonical review_admission."
+    },
+    {
+      "finding": 2,
+      "status": "NOT RESOLVED",
+      "evidence": "L1-5 remains unresolved because docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/measure_lap4b.py:276 underestimates the mandatory earlier review records, invalidating the complete forecasts."
+    },
+    {
+      "finding": 3,
+      "status": "NOT RESOLVED",
+      "evidence": "L2-1 remains unresolved because docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/rc2_code_split.py:260 does not bind the supplied request archive to the qualified execution and returned native result."
+    },
+    {
+      "finding": 4,
+      "status": "NOT RESOLVED",
+      "evidence": "L2-3's adopted-input loading is implemented, but complete regeneration remains unmet at docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/measure_lap4b.py:276 because earlier review records are replaced with undersized placeholders."
+    },
+    {
+      "finding": 5,
+      "status": "RESOLVED",
+      "evidence": "L3-1 is resolved by docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/rc2_code_split.py:123, which derives required inputs from the committed adoption-bound selection without a caller-supplied required list."
+    },
+    {
+      "finding": 6,
+      "status": "NOT RESOLVED",
+      "evidence": "L3-2 remains unresolved because docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/rc2_code_split.py:212 accepts request files without verifying their qualified session or correspondence to the recorded reply."
+    },
+    {
+      "finding": 7,
+      "status": "NOT RESOLVED",
+      "evidence": "L3-3 remains unresolved because docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/measure_lap4b.py:276 omits most of the actual mandatory earlier review.md contents from the replacement L2 forecasts."
+    },
+    {
+      "finding": 8,
+      "status": "RESOLVED",
+      "evidence": "L3-4 is resolved by docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/measure_lap4b.py:306, which independently recomputes context-limited chunks and envelope overhead for each assembled lap and conservative variant."
+    }
+  ],
+  "reviewer": {
+    "provider": "codex",
+    "session_id": "01a1dd3b-4ce8-7313-b6b5-096ae99e30a8",
+    "model": "gpt-6.1-sol",
+    "effort": "xhigh"
+  },
+  "reviewed_source": "7585c172bda17cd0c03450ee47958262212924d1",
+  "actual_request_bytes": 582705,
+  "total_with_reserve": 594705,
+  "final_native_context_tokens": 176229,
+  "bindings": {
+    "docs/supporting/claude-reviewer-continuity/reviews/rc2-sizing-plan-lap-4/reply.json": "68d73e3c987a35eff4cf8866129183b2e9979af5b87f415781af733c0767511b",
+    "docs/supporting/claude-reviewer-continuity/reviews/rc2-sizing-plan-lap-4/metadata.json": "6663d4fdb9a75e97cfcfe75021cccf1696b20cdb6254c50499fc65b43588ef61",
+    "docs/supporting/claude-reviewer-continuity/reviews/rc2-sizing-plan-lap-4/prompt.md": "17e69cb18ce1b62298f3d183ffc5496d6503794b6b8e49a8a30e19356ea7f948",
+    "docs/supporting/claude-reviewer-continuity/reviews/rc2-sizing-plan-lap-4/review.md": "79e961fa55a62057109bbf60da8aaae90b83267d3d2db9e3a5677d271886e15b"
+  },
+  "next_action": "Send carried findings to same Claude author under standing cycle consent; no new allowance or raised ceiling."
+}

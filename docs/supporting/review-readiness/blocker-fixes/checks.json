@@ -1,0 +1,34 @@
+{
+  "checked_commit": "5558cf30b146a04291aeb2889268fce94cb28df4",
+  "result": "pass",
+  "commands": [
+    {
+      "command": "python3 -m unittest discover -s common/tests",
+      "exit_code": 0,
+      "tests": 128,
+      "log": "docs/supporting/codex-usage-feedback/dump/review-readiness/blocker-fixes/integration/common.log",
+      "sha256": "ca88b4df84b916f79c749b47cb201eb65024c104b69825e44b240daeba5cdcad"
+    },
+    {
+      "command": "python3 -m unittest discover -s claude/tests",
+      "exit_code": 0,
+      "tests": 72,
+      "log": "docs/supporting/codex-usage-feedback/dump/review-readiness/blocker-fixes/integration/claude.log",
+      "sha256": "637b050e99535523c3eb3b45be89a58d574586b18b2048ea3270b24aae7e2ed7"
+    },
+    {
+      "command": "python3 -m unittest discover -s codex/tests",
+      "exit_code": 0,
+      "tests": 255,
+      "log": "docs/supporting/codex-usage-feedback/dump/review-readiness/blocker-fixes/integration/codex.log",
+      "sha256": "8509c749b092dcf68890aa79d8ebdb2ac90a1fe726ceed5149d12b2e96dfd902"
+    }
+  ],
+  "files": {
+    "common/scripts/amc_check.py": "e0f86253582f5ca505d1b7d8ec39c9bb5b9f185db62dc8874712d0c78833a596",
+    "common/scripts/amc_readiness.py": "1d0604cc3472e667a1eff0101ec94d0ff18e228b540236d0469fe7c64f2aa3c7",
+    "common/tests/test_readiness.py": "98b4aab183a3559eb698577767a18463681bfcb6620d08bc05cb10bc273a042b",
+    "common/reference/readiness.md": "7d73c836d28467352bed297f6c66249f8a3acb42e830579da0b78cea68e1f16b",
+    "common/reference/stage-common.md": "9fd5f6208924bec97e985b25ce343c22444abc097d16d15595a92526ef51182c"
+  }
+}

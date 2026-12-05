@@ -1,0 +1,53 @@
+{
+  "subject": "RC-integration/codex",
+  "state": "ready under release-readiness-v1",
+  "raw_verdict": "ready",
+  "reviewed_source": "a0ed4af3c1e0ac7ed61429fa7b3acabeaa2a3aa5",
+  "product_candidate": "bfcac2d762d6afd8187abe6e2d75c15505a0a9b2",
+  "reviewer": {
+    "provider": "claude",
+    "model": "claude-opus-5-5",
+    "effort": "xhigh",
+    "session_id": "8f2a183b-991a-40ed-a8c9-b2049df7cce5"
+  },
+  "resolved": [
+    "L1-1",
+    "L1-2",
+    "L1-3"
+  ],
+  "policy_deferred": [
+    "L1-4",
+    "L2-1",
+    "L2-2",
+    "L2-3"
+  ],
+  "raw_blocking_effectively_deferred": [],
+  "laps_used": 2,
+  "lap_limit": 5,
+  "further_code_review_due": false,
+  "validation": {
+    "path": "docs/supporting/codex-usage-feedback/reviews/rc-integration/codex-lap-1/validation.json",
+    "sha256": "05e14bdb04c4a78f26526addaae5980fed5d81dfdbdf15ef247089354fb4e5fa",
+    "total_tests": 576
+  },
+  "package": {
+    "path": "docs/supporting/codex-usage-feedback/reviews/rc-integration/codex-lap-1/package-validation.json",
+    "sha256": "50b64a72e6c4a003de72665e83e3f37dea0ac8b8824f647b48080d3bce38f038",
+    "files": 96,
+    "hash": "2f0e3775509598cb1039a2cd690a6fce84945d8850654a3e156f0f2a7397fae9",
+    "source_denied_smoke": "passed current candidate"
+  },
+  "triage_sha256": "5b28d3a20cac99283ce118e9a732ee516508c89738ec496df2884d526cf9a5e6",
+  "remaining_gates": [
+    "Parent committed readiness validation and paired review disposition",
+    "Current-product native qualification remains declined/unverified; RC3 aggregate is not settled",
+    "R7 and owner acceptance"
+  ],
+  "limitations": [
+    "L1-4 interrupted cross-host continuation session recovery remains deferred.",
+    "L2-1 retained-index sidecar-less baseline incomplete coverage is latent behind unverified continuity.",
+    "L2-2 pre-existing qualified-from-standalone own-deletion gap remains untested.",
+    "L2-3 new malformed/hostile foreign revision option parsing can write a file after clean check; hash prevents false context but not filesystem side effect.",
+    "No normal native-generated full-commit-ID regression or individual owner acceptance claimed."
+  ]
+}

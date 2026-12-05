@@ -1,0 +1,46 @@
+{
+  "verdict": "not ready",
+  "resolved": [
+    {
+      "finding": 1,
+      "status": "NOT RESOLVED",
+      "evidence": "codex/scripts/amc_questions.py:80-85 still limits implicit subject discovery to docs, while codex/scripts/amc_run.py:219 supplies no explicit inputs for native questions, leaving subjects outside docs unbound."
+    },
+    {
+      "finding": 2,
+      "status": "RESOLVED",
+      "evidence": "codex/scripts/amc_run.py:222-225 retains null-selected native replies and raises Pending before returning a selectable label, covered by codex/tests/test_questions.py:179."
+    },
+    {
+      "finding": 3,
+      "status": "RESOLVED",
+      "evidence": "codex/scripts/amc_run.py:407-450 refreshes blocked wave decisions, and codex/scripts/amc_run.py:456-459 keeps invalidated gates incomplete, with subsequent-invocation coverage at codex/tests/test_iteration.py:343."
+    },
+    {
+      "finding": 4,
+      "status": "RESOLVED",
+      "evidence": "codex/scripts/amc_run.py:318-323 and codex/scripts/amc_run.py:353-356 preserve and restore scoped setup/wave envelopes, with received-answer interruption coverage at codex/tests/test_questions.py:201 and codex/tests/test_iteration.py:367."
+    },
+    {
+      "finding": 5,
+      "status": "RESOLVED",
+      "evidence": "codex/scripts/amc_manage.py:192-202 preserves presentation references, context and legacy identity when rebuilding setup provenance, verified by the supplied regression at codex/tests/test_questions.py:201."
+    }
+  ],
+  "findings": [
+    {
+      "severity": "BLOCKING",
+      "file": "codex/scripts/amc_questions.py",
+      "line": 84,
+      "problem": "L1-1 remains for native and legacy routes: implicit scope scans docs plus fixed legacy paths, so an actual subject such as design/selection.md or a product source file remains unbound. Changing that subject while an approval waits can still return scope_valid:true and an authorizing selection.",
+      "fix": "Extend the conservative scope for routes without explicit inputs to cover project subjects outside docs, preserving record-only exclusions, and add native and legacy subject-mutation regressions."
+    },
+    {
+      "severity": "BLOCKING",
+      "file": "codex/scripts/amc_manage.py",
+      "line": 222,
+      "problem": "A null setup selection is recorded and immediately followed by another execution-mode question. Consequently, a conditional response such as 'Approve one shot after changing X' never reaches a flow that resolves X before asking for authority again, contrary to codex/reference/host-codex.md:51-52.",
+      "fix": "After recording a null setup selection, pause and surface the raw change request for resolution before offering another mode question, with a conditional-answer regression."
+    }
+  ]
+}

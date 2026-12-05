@@ -1,0 +1,44 @@
+{
+  "state": "blocked",
+  "summary": "Step 2 is blocked before any code. The complete first RC2-code packet is over the ceiling, and the current plan's lap forecast is HIGH. Pinned starting HEAD is ef7094d7e19096a617dedae0861316272d0d2713. HEAD moved to deb7c432 during the run, but that commit only touched step-2 metadata.json and session-handoff.md, and every measured input is byte-identical at both commits.\n\nThe packet was measured with the review driver's own framing (assemble at 43341f47, the Codex-edition adapter's encoded() at 15a1252c, request_bytes.serialized at 2301159), with placeholders at full allowance sizes and the longest-safe request ids:\n- Logical packet S is 841,165 bytes; with the 12,000 reserve it is 853,165 against 600,000, over by 253,165.\n- The actual-request projection is 857,915 bytes.\n- The packet also cannot fit the 475,000-token context window, at lap 7's measured 3.699 bytes/token or at 3.0.\n\nCurrent-plan forecast (headroom against 600,000):\n- L1 857,915: over, HIGH.\n- L2 917,816: over, HIGH (983,162 if the repair's diff growth is counted).\n- L3 544,527: MEDIUM.\n- L4 593,537: HIGH, 6,463 headroom.\n- L5 642,546: over, HIGH.\n\nA single leaner packet does not fix this. Its leanest form, keeping only the new files and O2 complete, still measures 589,492 at L1 (HIGH) and about 649,392 at L2 (over), and it would drop the complete modified-file bodies.\n\nConcrete proposal, prepared but not adopted, reviewed or approved: split into RC2-code/transport (allocation 3) and RC2-code/host (allocation 2), sharing RC2-code's unchanged 5 laps.\n- Transport: L1 510,117 (LOW), L2 570,018 (MEDIUM), L3 407,859 (LOW).\n- Host, using a lossless change map in place of the full diff: L1 482,767 (LOW), L2 542,668 (MEDIUM; 575,341 if repair diff growth is counted, still MEDIUM).\n- Both children fit the context window.\n- The proposal names nine changed section-12 requirements, including two new ones: a 12,000-byte transport-surface allowance in the host packet, and the observer measured but not sent.\n\nUsage: Codex weekly is at 23%, with 92% admissible, so 5 cycles of 13 calls (65%) fit before the window resets. Claude weekly is at 6%.",
+  "files": [
+    "docs/supporting/claude-reviewer-continuity/rc2-code-estimate.json",
+    "docs/supporting/claude-reviewer-continuity/rc2-code-forecast.json",
+    "docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/engineering-handoff.md",
+    "docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/sizing-decision-proposal.md",
+    "docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/split-proposal-manifest.json",
+    "docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/measure_rc2_code.py",
+    "docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/build_outputs.py",
+    "docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/rc2-code-lap-1-instructions.draft.txt",
+    "docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/excerpts/parent-plan-rc2.md",
+    "docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/excerpts/amc-check-interfaces.md",
+    "docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/excerpts/amc-check-advisory-interfaces.md",
+    "docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/excerpts/rc1-continuity.json",
+    "docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/excerpts/rc2-protocol-observation.substituted.json",
+    "docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/excerpts/split/transport-plan.md",
+    "docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/excerpts/split/transport-parent-plan.md",
+    "docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/excerpts/split/transport-o1.json",
+    "docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/excerpts/split/host-parent-plan.md",
+    "docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/excerpts/split/host-o1-excerpt.json",
+    "docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/excerpts/split/host-amc-check-interfaces.md",
+    "docs/supporting/codex-usage-feedback/dump/rc2-implementation/step-2-attempt-1/ (private mirror, packets, measurement.json)"
+  ],
+  "checks": [
+    "Active plan and authority verified by sha256 (b6ee785a..., 80f9032d...); active-plan.json points at them",
+    "Every measured input is byte-identical at the pinned ef7094d7, at HEAD deb7c432 and in the working tree (asserted in the script); the two files changed since the pin are not inputs",
+    "Inventory sections sum exactly to S: 825,067 + 14,179 framing + 1,919 envelope = 841,165",
+    "Allowances match section 12 exactly: new files 10,000/60,000/78,000; growth 8,000/7,000/6,000/4,000/2,000/3,000; CHARTER +591 from applying the approved diff; receipt 25,000, counted once; diff bound 83,827 = 2x30,591 + 7,645 removed regions + 15,000; checks 10,000; reserve 12,000",
+    "O1: only the allowed 470-hash-map substitution (manifest sha256 plus 24 adapter-file hashes); schema excerpts counted once; O2 and both RC1 continuity blocks complete; the observer measured and included in the estimate",
+    "Recorded wc -c and sha256sum commands and their outputs in rc2-code-estimate.json",
+    "Reproducible: re-running measure_rc2_code.py and build_outputs.py gave byte-identical estimate, forecast, manifest and excerpts; both scripts compile",
+    "git status: only allowed new files; no product, plan, observer or O2 edits; no commits; foreign notes not read",
+    "No native model call, no observation, no quota refresh; read output kept under the 350,000-byte limit"
+  ],
+  "blockers": [
+    "Section 12 estimate gate fails: S 841,165 + 12,000 reserve = 853,165 > 600,000 (over by 253,165); the actual-request projection is 857,915 bytes",
+    "Current-plan forecast has HIGH laps: L1 and L2 over the ceiling, L4 at 6,463 headroom, L5 over",
+    "The complete packet also exceeds the 475,000 context window (P + B + 256,000) at 3.699 and at 3.0 bytes/token",
+    "Going on needs an owner decision on sizing-decision-proposal.md (split 3+2 with attributed excerpts), plus that amendment's review and approval; the active plan was not edited"
+  ],
+  "next_action": "Root: inspect and sign the estimate, forecast and handoff. Then ask the owner to decide on implementation/step-2-attempt-1/sizing-decision-proposal.md: adopt the measured RC2-code/transport + RC2-code/host split (allocations 3+2 of the unchanged 5 laps) as a plan amendment for review and approval, keep the plan and stay stopped, or choose another split. Step 3 and product code stay gated."
+}

@@ -1,0 +1,52 @@
+[
+  {
+    "pid": 106654,
+    "cwd": "~/Projects/project-t",
+    "comm": "firefox-bin",
+    "handles": [],
+    "executable": "/usr/lib/firefox/firefox-bin",
+    "children": "",
+    "wait_channel": "poll_schedule_timeout.constprop.0",
+    "start_ticks": "4326887"
+  },
+  {
+    "pid": 106659,
+    "cwd": "~/Projects/project-t",
+    "comm": "crashhelper",
+    "handles": [],
+    "executable": "/usr/lib/firefox/crashhelper",
+    "children": "",
+    "wait_channel": "poll_schedule_timeout.constprop.0",
+    "start_ticks": "4326889"
+  },
+  {
+    "pid": 106764,
+    "cwd": "~/Projects/project-t",
+    "comm": "forkserver",
+    "handles": [],
+    "executable": "/usr/lib/firefox/firefox-bin",
+    "children": "106767 106777 106786 106909 106930 110237 110468 126052 126745 131501 158387 361897 362385 363245 363251",
+    "wait_channel": "unix_stream_data_wait",
+    "start_ticks": "4326950"
+  },
+  {
+    "pid": 257401,
+    "cwd": "~/Projects/project-t",
+    "comm": "bash",
+    "handles": [],
+    "executable": "/bin/bash",
+    "children": "",
+    "wait_channel": "poll_schedule_timeout.constprop.0",
+    "start_ticks": "8751932"
+  },
+  {
+    "pid": 302488,
+    "cwd": "~/Projects/project-t",
+    "comm": "bash",
+    "handles": [],
+    "executable": "/bin/bash",
+    "children": "",
+    "wait_channel": "poll_schedule_timeout.constprop.0",
+    "start_ticks": "10527182"
+  }
+]

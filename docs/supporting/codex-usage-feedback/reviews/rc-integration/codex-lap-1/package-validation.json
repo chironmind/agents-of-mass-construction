@@ -1,0 +1,67 @@
+{
+  "source_product": "bfcac2d762d6afd8187abe6e2d75c15505a0a9b2",
+  "source_product_drift_check": "git diff --quiet bfcac2d762d6afd8187abe6e2d75c15505a0a9b2 -- common codex claude: exit0 before build",
+  "kind": "Repaired RC/codex current portable-package source-denied smoke; not native qualification",
+  "smoke_script": {
+    "path": "docs/supporting/codex-usage-feedback/resumption-2026-11-15/package-smoke.py",
+    "sha256": "36ae259bad07a344f918487edd29c5ddda96ac6cafdd00a198db54996e58da04"
+  },
+  "build_script": {
+    "path": "codex/scripts/amc_package.py",
+    "sha256": "7a449018e22776fa1f1a5d468e3a224b6452708f2e17c90d95ec6c0683479c0d"
+  },
+  "environment": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "TMPDIR": "~/Projects/amc-probes"
+  },
+  "commands": [
+    [
+      "python3",
+      "-B",
+      "codex/scripts/amc_package.py",
+      "--out",
+      "~/Projects/amc-probes/rc-package-bfcac2d7-4kagnqb2/bundle"
+    ],
+    [
+      "python3",
+      "-B",
+      "docs/supporting/codex-usage-feedback/resumption-2026-11-15/package-smoke.py",
+      "~/Projects/amc-probes/rc-package-bfcac2d7-4kagnqb2/bundle",
+      "~/Projects/amc"
+    ]
+  ],
+  "bundle": {
+    "path": "~/Projects/amc-probes/rc-package-bfcac2d7-4kagnqb2/bundle",
+    "files": 96,
+    "expected_hash": "2f0e3775509598cb1039a2cd690a6fce84945d8850654a3e156f0f2a7397fae9",
+    "actual_hash": "2f0e3775509598cb1039a2cd690a6fce84945d8850654a3e156f0f2a7397fae9",
+    "every_copied_file_hash_verified": true
+  },
+  "outcome": {
+    "state": "passed",
+    "bundle_hash": "2f0e3775509598cb1039a2cd690a6fce84945d8850654a3e156f0f2a7397fae9",
+    "active": "d0002",
+    "source_reads": "denied by audit hook",
+    "checks": [
+      "bundled imports",
+      "two deliverables",
+      "history preservation",
+      "static export",
+      "clean fixture"
+    ]
+  },
+  "build_exit_code": 0,
+  "smoke_exit_code": 0,
+  "smoke_invocations": 1,
+  "logs": {
+    "docs/supporting/codex-usage-feedback/dump/rc-codex-lap2-package/build.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/supporting/codex-usage-feedback/dump/rc-codex-lap2-package/build.stdout.log": "e32684eeee1b26ccb40dc0779af56b6c1672a899f730bcfd8d414315e5937703",
+    "docs/supporting/codex-usage-feedback/dump/rc-codex-lap2-package/smoke.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/supporting/codex-usage-feedback/dump/rc-codex-lap2-package/smoke.stdout.log": "3b0d93f5026b10342139e01664f99180fddc7c72466a3423c5d06bda06ab1fd4"
+  },
+  "limits": [
+    "Only the existing package-smoke.py was run once; no new tests or full-suite run.",
+    "No native/model calls, installation, AMC checkout Git mutations or product edits. Fixture-local Git only.",
+    "The declined current-product native qualification remains unrun; this offline smoke does not qualify a native route."
+  ]
+}

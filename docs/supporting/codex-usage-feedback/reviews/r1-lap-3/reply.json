@@ -1,0 +1,21 @@
+{
+  "verdict": "ready",
+  "resolved": [
+    {
+      "finding": 1,
+      "status": "RESOLVED",
+      "evidence": "codex/scripts/amc_questions.py:81-107 binds explicit subjects and implicit project inputs, while codex/scripts/amc_run.py:88 and :153 recompute their scope before asking and consuming the answer."
+    },
+    {
+      "finding": 2,
+      "status": "RESOLVED",
+      "evidence": "codex/scripts/amc_questions.py:84-99 includes tracked, ignored and untracked subjects outside docs while preserving record exclusions, with native and legacy mutation regressions at codex/tests/test_questions.py:162-180."
+    },
+    {
+      "finding": 3,
+      "status": "RESOLVED",
+      "evidence": "codex/scripts/amc_manage.py:219-225 records a null setup selection and pauses with the raw request and record path, with conditional-response coverage at codex/tests/test_questions.py:182-195."
+    }
+  ],
+  "findings": []
+}

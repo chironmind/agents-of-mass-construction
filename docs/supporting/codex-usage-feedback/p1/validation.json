@@ -1,0 +1,24 @@
+{
+  "command": "PYTHONDONTWRITEBYTECODE=1 timeout 180 python3 -m unittest discover -s codex/tests",
+  "result": "PASS",
+  "tests": 167,
+  "seconds": 37.922,
+  "log": "docs/supporting/codex-usage-feedback/dump/p1/codex-suite-reviewed.log",
+  "log_sha256": "b4601ce56b86a1c03c8c5f96cde507e1f01b5f917678e6ea31646afaf5d0d7b7",
+  "source_hashes": {
+    "codex/scripts/amc_manage.py": "f27799ca22bb9921825cac9b11175aa6afed117486cee69e6f5877d3d40f2c4b",
+    "codex/scripts/amc_run.py": "d02cb448f1a6578780814d2f4ccb4404707da63a5640fbffef151123ccf5d021",
+    "codex/scripts/amc_pbbm.py": "4dfb42a96f4cd65d3500cefcd29f7fd412f324745bbf282a5bdd64c90dec91af",
+    "codex/reference/host-codex.md": "372c65d591b5c3a28453e7d55310db57ecebfc8c60b02e70dab10d96aba21d15",
+    "codex/tests/test_runtime.py": "c1b03e71aef96d1160818e268140509a8eeb9ac9b4bbc9c89852bcbcc545e645",
+    "codex/tests/test_pbbm.py": "d8d7c62535b75a01c96c790f530ec772acd471c14c61e916aa0249ee58e7d1fd",
+    "codex/tests/test_iteration.py": "86b792e1b06b4c94ab6e7e01a2a462298ff514c60806463d55e7e35a495e8689",
+    "codex/scripts/amc_questions.py": "f57c8208646eae224cd630bf66b3149f4ebb9a655fb18c77aa502bf0053e84e0",
+    "codex/tests/test_questions.py": "f849b1c8b45336fad7439d3d2fe068cf092712370663e75f769c80dda871bc4d"
+  },
+  "diff_check": "PASS",
+  "common_and_claude": "Unchanged from P0/R0 baseline; earlier separate 79/69 passing suites reused",
+  "native_probe": "native-question-attempt-2.json",
+  "native_probe_sha256": "9aa6ead7270a9b42196212608ed35e5a9dbd482775d15490785486d365dcbe9d",
+  "scope": "Local P1 implementation validation; independent R1 and owner acceptance pending"
+}

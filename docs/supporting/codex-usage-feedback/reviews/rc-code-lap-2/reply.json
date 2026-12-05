@@ -1,0 +1,49 @@
+{
+  "verdict": "not ready",
+  "resolved": [
+    {
+      "finding": 1,
+      "status": "RESOLVED",
+      "evidence": "In codex/scripts/amc_review_session.py:297-303, the REVIEW SCOPE/DELIVERY lines are appended to the bundle and the caller's prompt is returned unchanged, and the tests (test_review_sessions.py:161) and native qualification (amc_review_session.py:562,573) record with the caller's original prompt file."
+    },
+    {
+      "finding": 2,
+      "status": "RESOLVED",
+      "evidence": "Session.packet (amc_review_session.py:288), recorded() (line 395) and amc_check.py:721 now hash immutable_review_text, and a changed immutable predecessor now calls replace() instead of raising; test_common_layer.py:102-106 and test_review_sessions.py:172 exercise appended Outcomes."
+    },
+    {
+      "finding": 3,
+      "status": "RESOLVED",
+      "evidence": "amc_review_session.py:198 accepts 'closed' as a settled state, and test_review_sessions.py:189-195 records a canonically admitted lap 2 after a ready lap 1."
+    },
+    {
+      "finding": 4,
+      "status": "RESOLVED",
+      "evidence": "For a confirmed-stopped invocation with no structured completion, recover_pending (amc_review_session.py:446-476) now restores the prior segment with replace_required=True or unlinks a first-lap index; test_review_sessions.py:268-299 covers timeout at the same unfinished lap, pre-send interruption and terminal failure."
+    },
+    {
+      "finding": 5,
+      "status": "RESOLVED",
+      "evidence": "When diff_paths changes, amc_review_session.py:232-233 calls replace(), and test_review_sessions.py:196-200 shows a non-continued replacement that carries REPLACEMENT BOUNDARY bodies."
+    },
+    {
+      "finding": 6,
+      "status": "RESOLVED",
+      "evidence": "Every continued changed boundary now carries 'new_body' alongside its unified diff (amc_review_session.py:266-270), and test_review_sessions.py:179 asserts it."
+    },
+    {
+      "finding": 7,
+      "status": "RESOLVED",
+      "evidence": "test_review_sessions.py now records with the caller's prompt, appends an Outcome before lap 2 (line 172), and covers ready follow-up, scope change (189-200), split-child keys and owned findings (202-217), and timeout recovery (268-290)."
+    }
+  ],
+  "findings": [
+    {
+      "severity": "BLOCKING",
+      "file": "codex/scripts/amc_review_session.py",
+      "line": 451,
+      "problem": "A session turn can complete natively and then fail validation after the call: extract's model/schema/permission checks, review()'s CLI/window admission check, or the claude_turn checks inside complete(). review() then leaves the index in recovery-needed, and recover_pending fails on every later dispatch, either as 'ambiguous' (a non-error result makes failed=False) or by re-raising from session.complete or validate_reply's CheckError, which the `except ValueError` at line 433 does not catch. Because review_selected runs recover_pending before routing, the subject is permanently blocked for both Claude and the Codex fallback, but the plan requires a failed turn that altered history to start a fresh complete segment for the same unfinished lap.",
+      "fix": "In recover_pending, when a stopped invocation has a definitive terminal result that fails extraction or continuity validation (ValueError/CheckError, not OSError), record its diagnostic and restore the previous segment with replace_required=True (or unlink a first-lap index) as in the incomplete case, keep recovery-needed only for genuinely ambiguous evidence, and add a test for a completed wrong-model or invalid-history turn."
+    }
+  ]
+}

@@ -1,0 +1,186 @@
+diff --git a/docs/supporting/codex-usage-feedback/claude-handoff.md b/docs/supporting/codex-usage-feedback/claude-handoff.md
+index 63113197..d4f31bb5 100644
+--- a/docs/supporting/codex-usage-feedback/claude-handoff.md
++++ b/docs/supporting/codex-usage-feedback/claude-handoff.md
+@@ -20,6 +20,8 @@ Required changes:
+   legacy intake. Preserve resume and RULE-16 revisions within one active deliverable.
+ - Implement both boundary hooks and C1's routing/recovery/usage-marker contracts, so
+   saved pending state cannot cross into a new deliverable.
++- Refuse transition while the source host has pending items; preserve them and allow
++  takeover only after recorded settlement. Unapplied-input records are non-pending.
+ - Update Artifact progress to show active/history identity and scoped pending decisions.
+   Preserve ArtifactData semantics and all Claude approval/clear behavior.
+ - Save selected designs to the scoped design root; retain legacy `docs/design/`.
+diff --git a/docs/supporting/codex-usage-feedback/contracts.md b/docs/supporting/codex-usage-feedback/contracts.md
+index b1d69fd2..cf65efd5 100644
+--- a/docs/supporting/codex-usage-feedback/contracts.md
++++ b/docs/supporting/codex-usage-feedback/contracts.md
+@@ -101,6 +101,12 @@ the recorded withdrawal against exact pending IDs/scope, preserves original reco
+ marks only those items resolved and revokes associated receipts. Common exposes it as
+ `deliverable-resolve --decision PATH`; this command never creates an answer. Re-run the
+ read hook before start. No stale revision or one-shot mode is carried into the new scope.
++Host transition must inspect the source host's boundary hook before changing active_host
++or any binding. Refuse takeover while any source item is pending, preserving its state
++and naming its answer/withdrawal resume command. Missing source adapter or unknown state
++also refuses. After settlement, both hooks must report clear before transfer. No implicit
++handover of pending intent occurs. P5/A11 test refusal in each direction with a pending
++revision, exact state retention, then successful takeover after settlement.
+ 
+ Routing applies equally to both skill entry points and the terminal controller:
+ 
+@@ -115,6 +121,10 @@ A differing idea while work is unfinished produces one recorded Resume / Revise
+ scope / Stop question carrying the exact new text. Resume retains it as unapplied input;
+ Revise appends an intake change or invokes RULE-16 for the active approved spec; Stop
+ preserves it and checkpoints. Never overwrite the original rough idea or discard text.
++Preserved refused-revision text and unapplied ideas are committed project-level
++`unapplied-input` records with `state: recorded`, not pending controller revisions or
++questions. Boundary hooks exclude them; the next intake may cite the record. They do
++not authorize work and cannot block the next start the routing table directs the user to.
+ `amc_run.py --argument` follows this routing before its done return. PBBM without a
+ revision still ends at done. Complete-deliverable specs cannot gain/reorder phases by
+ revision and accidentally inherit old phase-N closeouts. These routes require tests.
+@@ -200,11 +210,15 @@ one. Treat API-only token counting as unavailable without separate authorization
+ the serialized visible prompt and schema, reserve hidden host/tool context and output,
+ and retain method/version/input digest in the attempt. Provider counts remain authoritative.
+ 
+-Fallback profile for P0 qualification: maximum 200,000 UTF-8 bytes for full visible prompt
+-plus schema; estimate one token per byte; reserve 128,000 output tokens, 100,000 host tokens
+-and 100,000 safety tokens. Use only with a verified context window >= 1,000,000 tokens.
++Fallback profile for P0 qualification: estimate one token per UTF-8 byte for the full
++visible prompt plus schema; reserve 128,000 output tokens, 100,000 host tokens and
++100,000 safety tokens. Candidate visible budget is window minus those reserves: 672,000
++estimated tokens/bytes for the recorded 1,000,000-token window. This admits the successful
++361,671-byte planning packet while rejecting the original 2,329,382-byte overflow packet.
++Use this candidate only with a verified context window >= 1,000,000 tokens.
+ These are deliberately conservative estimates, not a tokenizer theorem or guaranteed fit.
+-The effective visible budget is min(200,000, window-output-host-safety). Smaller/unknown
++The effective visible budget is window-output-host-safety; there is no extra 200,000 cap.
++P0 records successful-packet sizes alongside that arithmetic. Smaller/unknown
+ windows need a reviewed qualified profile; do not assume all Claude models have 1M context.
+ P0 compares estimates with actual synthetic request usage, including high-entropy text,
+ and records the qualified version. A measured underestimate blocks this fallback.
+@@ -226,10 +240,10 @@ and code packets built from synthetic fixtures using the old assembler. Compare
+ real packet sizes/shapes locally (including this 361,671-byte plan packet and the prior
+ project-p failure/retry sizes); do not upload those live-project contents for this test.
+ Prove both unsafe-packet rejection and admission of routine previously successful work,
+-including an in-flight subject. If the candidate 200,000-byte fallback refuses routine
++including an in-flight subject. If the candidate arithmetic-based fallback refuses routine
+ packets and no qualified exact route admits them, P2 is blocked pending a reviewed and
+ maintainer-approved plan/profile revision. Do not ship a blanket regression or silently
+-force users to restart their existing reviews. The 200,000 value is provisional pending
++force users to restart their existing reviews. The candidate remains provisional pending
+ this gate, not an accepted limitation or a release promise.
+ 
+ If neither counter nor fallback is qualified, stop before review with a specific
+@@ -247,10 +261,21 @@ user decision naming parent, children, each starting lap, allocated remaining qu
+ every carried finding ID's single owning child. Resolved/accepted history is preserved.
+ Children plus their cross-part subject share the parent's remaining completed-lap budget;
+ their allocations cannot sum above it without explicit additional-lap authorization.
+-Cross-part review is a RULE-12 `change` subject for code (a `document` subject for a
+-document split), with its allocation recorded before dispatch. It checks integration
++Cross-part review is a RULE-12 `change` for code, `document` for document splits and
++`brief set` for brief-set splits, with its allocation recorded before dispatch. It checks integration
+ of the parts and cannot erase another child's open finding. Invalid or exhausted
+ allocations block dispatch; regression tests cover split after lap 2 and no orphaned IDs.
++P2 adds a shared committed split declaration linked to the user decision: parent subject,
++completed parent laps, each child/cross-part subject type, starting lap, allocated quota
++and owned finding IDs. Common admission and `cmd_review` validate it before dispatch or
++recording; the Codex wrapper still calls the common command. Both editions use that check.
++`_reviews` reports last effective lap = starting_lap + completed_child_laps - 1, alongside
++completed_child_laps, allocation, child_remaining and shared_parent_remaining; an unstarted
++child has no last lap. Unsplit legacy subjects keep their existing output. Counting
++completed siblings consumes the shared parent budget even if a local filename starts at
++lap 3. The shared stage procedure uses these budget fields, never directory length alone.
++Common tests cover brief-set splitting after lap 2, correct status and refusal to dispatch
++or record beyond either the child quota or shared remainder.
+ 
+ ## C4 — Sites ownership and data
+ 
+diff --git a/docs/supporting/codex-usage-feedback/plan.md b/docs/supporting/codex-usage-feedback/plan.md
+index 7f89393f..4400f51d 100644
+--- a/docs/supporting/codex-usage-feedback/plan.md
++++ b/docs/supporting/codex-usage-feedback/plan.md
+@@ -1,6 +1,6 @@
+ ---
+ type: plan
+-summary: Deliverable-scoped AMC cycles, usable Codex decisions, bounded Claude reviews and optional Sites; RULE-25 implementation plan awaiting review and maintainer approval.
++summary: Deliverable-scoped AMC cycles, usable Codex decisions, bounded Claude reviews and optional Sites; RULE-25 implementation plan with review outcomes recorded separately, awaiting maintainer approval.
+ status: draft
+ ---
+ 
+@@ -110,6 +110,8 @@ Owner: Codex. Depends on P0; serialized after P1 because tests/host guidance ove
+   canonical text remains in the packet. Do not summarize unique required evidence or drop
+   changed files/diffs/findings. Generated large manifests are split upstream into reviewable
+   subjects with an explicit dependency/coverage map, through the approved plan process.
++  Implement split declarations, common dispatch/record admission and status accounting
++  in the shared checker/procedure, including brief-set subjects; all three suites apply.
+ - Retain complete private raw packets and concise safe metadata. Categorize provider
+   `prompt_too_long` distinctly. Retry with changed preparation gets a fresh attempt within
+   the unfinished lap; unchanged overflow packets are not automatically resubmitted.
+@@ -178,7 +180,8 @@ Owner: Claude for `claude/`; Codex supplies [handoff](claude-handoff.md). Depend
+   progress artifact projection and design save paths. Preserve Artifact/ArtifactData,
+   Claude's approval/clear behavior, Codex reviewer and model bindings.
+ - Both hosts consume common context/status. Require takeover tests in both directions
+-  with legacy and nested projects and a pending revision. Preserve old source links.
++  with legacy and nested projects: a pending source revision refuses without changing
++  state, and takeover succeeds after that intent is answered/withdrawn. Preserve old links.
+ - Run all three suites independently. Integration must not disable old tests or silently
+   skip cross-edition tests. Required changes outside listed files update this plan first.
+ 
+@@ -239,7 +242,7 @@ not arbitrary new files. New files are named explicitly. Overlapping steps run s
+ |---|---|---|---|
+ | P0 | Maintainer/Codex; plan approval | Maintainer only: `common/CHARTER.md`, `codex/CHARTER.md`, `claude/CHARTER.md`; Codex: this work record and its ignored `dump/` | Baseline suites; capability/ownership snapshots |
+ | P1 | Codex; P0 | `codex/scripts/amc_questions.py` (new), `amc_manage.py`, `amc_run.py`, `amc_pbbm.py`; `codex/reference/host-codex.md`; `codex/tests/test_questions.py` (new), `test_runtime.py`, `test_pbbm.py`, `test_iteration.py` | C2 interaction/replay/permission tests; Codex suite |
+-| P2 | Codex; P0/P1 | `codex/scripts/amc_review_budget.py` (new), `amc_review.py`, `amc_state.py`, `amc_preflight.py`; `codex/codex-defaults.json`; `codex/reference/host-codex.md`; `codex/tests/test_review_budget.py` (new), `test_runtime.py`, `test_evidence.py`, `test_iteration.py` | C3 packet/metadata/failure tests; Codex suite |
++| P2 | Codex/common; P0/P1 | `common/scripts/amc_check.py`, `common/reference/stage-common.md`, `common/tests/test_amc_check.py`, `test_common_layer.py`; `codex/scripts/amc_review_budget.py` (new), `amc_review.py`, `amc_state.py`, `amc_preflight.py`; `codex/codex-defaults.json`; `codex/reference/host-codex.md`; `codex/tests/test_review_budget.py` (new), `test_runtime.py`, `test_evidence.py`, `test_iteration.py` | C3 packet/metadata/failure/split-status tests; all three suites |
+ | P3 | Codex/common; P0/P2 | `AGENTS.md` (hook contract); `common/scripts/amc_context.py` (new), `amc_check.py`; `common/GLOSSARY.md`; `common/reference/session.md`, `stage-common.md`, `settings.md`, `stages/*.md`; `common/templates/*.md`; `common/tests/test_deliverables.py` (new), `fixture_host/amc_host.py` (new), `test_amc_check.py`, `test_common_layer.py` | C1 lifecycle/transaction/path tests; common suite |
+ | P4 | Codex; P3 | `codex/scripts/amc_{core,paths,host,state,manage,run,pbbm,evidence,review,usage,audit,assets,preflight,package}.py`; `codex/skills/*/SKILL.md`; `codex/agents/*.md`; `codex/reference/host-codex.md`, `visuals.md`; `codex/templates/*.md`; `codex/GLOSSARY.md`, `README.md`; `codex/tests/test_{runtime,pbbm,evidence,iteration,shared_runtime,host_layer}.py` | PBBM B cycle; grant/transition/package tests |
+ | P5 | Claude; P3/P4 | `claude/scripts/amc_host.py`, `amc_statusline.py`; `claude/demo/audit.py`, `restart.py`; `claude/skills/*/SKILL.md`; `claude/agents/*.md`; `claude/reference/host-claude.md`; `claude/templates/*`; `claude/GLOSSARY.md`, `README.md`; `claude/tests/test_{host_layer,audit,usage,restart,amc_statusline}.py` | Claude suite; both takeover directions; all suites |
+@@ -252,7 +255,8 @@ No parallel waves are proposed because the existing shared files/tests overlap.
+ 
+ ## Review and approval state
+ 
+-Plan review: pending. Maintainer approval: pending. Implementation: not started.
++Plan review: [recorded outcomes](review-dispositions.md). Maintainer approval: pending.
++Implementation: not started.
+ Approval brief must name D1–D7, maintainer amendments, counting/hosting qualification
+ limits, both-vendor dependencies, exact reviewed revision and remaining findings.
+ Provide selectable Approve, Walk me through it and Request changes choices after review;
+diff --git a/docs/supporting/codex-usage-feedback/review-subjects.md b/docs/supporting/codex-usage-feedback/review-subjects.md
+index 2e1e93ff..d58f94c9 100644
+--- a/docs/supporting/codex-usage-feedback/review-subjects.md
++++ b/docs/supporting/codex-usage-feedback/review-subjects.md
+@@ -23,7 +23,7 @@ single remaining parent budget and explicit finding ownership, not fresh five-la
+ |---|---|---|---|---|
+ | R0 / document | Claude | P0 capability report, synthetic probe results, selected profile parameters, baseline fixture/packet inventory, qualification pass/fail evidence | Before P1; material profile/plan change also needs maintainer approval | 1–5 |
+ | R1 / change | Claude | P1 question helper and changed controller/relay/terminal/record functions; complete associated test changes and native question-schema evidence; C2 | Before P2 or separate P1 release consideration | 1–5 |
+-| R2 / change | Claude | P2 budget/assembler/preflight changes and tests; C3, R0 profile, successful/adversarial baseline admission and requalification evidence | Before P3 or P2 release consideration; regression blocks | 1–5 |
++| R2 / change | Claude | P2 budget/assembler/preflight changes, shared split declaration/admission/status/procedure and tests; C3, R0 profile, baseline admission and requalification evidence | Before P3 or P2 release consideration; all three suites pass and routine regression blocks | 1–5 |
+ | R3 / change | Claude | P3 resolver/shared command changes, shared procedure/template changes, fixture host and tests; C1 plus approved amendments | Before P4. Common/legacy suites must pass; no shared landing yet | 1–5 |
+ | R4 / change | Claude | P4 Codex caller/adaptor/authority/package changes and tests; C1, R3 API and required shared context; controller legacy/nested proofs | Before Claude's P5 implementation. Pending cross-edition qualification is explicit; no landing | 1–5 |
+ | R5 / change | Codex | P5 Claude adapter diff/full changed files, Claude-approved adapter plan and common API, tests and legacy/nested proofs | After Claude's separately reviewed/maintainer-approved adapter plan; before integration gate | 1–5 |
+diff --git a/docs/supporting/codex-usage-feedback/risks-and-validation.md b/docs/supporting/codex-usage-feedback/risks-and-validation.md
+index 23d42457..5afe3d65 100644
+--- a/docs/supporting/codex-usage-feedback/risks-and-validation.md
++++ b/docs/supporting/codex-usage-feedback/risks-and-validation.md
+@@ -35,16 +35,16 @@ stage or independent checker ran. Mitigations below are incorporated in the plan
+ | A8 | Existing no-index projects resume draft intake, revised spec and mid-wave build unchanged; completed ones can start nested B | P3–P5 |
+ | A9 | Corrupt/missing index paths, symlink escape, wrong main/index, active workers and interrupted transaction preserve work and refuse unsafe progress | P3–P5 |
+ | A10 | Same-text specs in A/B cannot share grants, pending decisions, markers, risk/review results or completion | P4/P5 |
+-| A11 | Both directions of host transition preserve ID, history, owner guidance and actual review attribution | P5 |
++| A11 | Both directions refuse while source-host pending state exists, preserving it exactly; after recorded settlement, transition preserves ID, history, owner guidance and actual review attribution | P5 |
+ | A12 | Optional Sites disabled/absent/failing permits workflow; successful projection shows source revision and scoped records | P6 |
+ | A13 | Interrupted Site creation reuses ID; out-of-order update cannot replace newer data; no private scratch or permission/recovery commands, paths, JSON or options appear in payload even under malicious model-supplied labels | P6 |
+ | A14 | Selected design export is complete, hashed, linked to its actual Site/version and decision; later hosted edits do not change it | P6 |
+ | A15 | Generated package resolves common context without the source checkout; all named actions/paths resolve | P7 |
+-| A16 | Boundary hooks detect saved pending questions/revisions/wave gates/chains, not only processes; answer or scoped recorded withdrawal resolves them before a new start | P3–P5 |
+-| A17 | Each C1 routing-table cell behaves identically in skills and terminal/PBBM entry points; complete specs cannot reopen, and a differing idea is preserved and receives Resume/Revise/Stop | P3–P5 |
++| A16 | Boundary hooks detect saved pending questions/revisions/wave gates/chains, not only processes; answer or scoped recorded withdrawal resolves them; non-pending unapplied-input records do not block start | P3–P5 |
++| A17 | Each C1 routing-table cell behaves identically in skills and terminal/PBBM entry points; complete specs cannot reopen, differing ideas receive Resume/Revise/Stop, and preserved text is a non-pending record the next intake can cite | P3–P5 |
+ | A18 | Recovery after changed HEAD/files offers explicit choices, archives original bytes, reserves abandoned IDs, refuses committed-start rollback and exposes status/resume instructions | P3–P5 |
+ | A19 | Representative baseline spec/plan/brief/code packets and in-flight reviews remain admissible; routine regression blocks P2 until a reviewed, approved revision | P0/P2 |
+-| A20 | Split after lap 2 assigns every carried ID exactly once and cannot allocate more than the parent's remaining budget without an actual extra-lap decision | P2 |
++| A20 | Code/document/brief-set splits after lap 2 assign every carried ID once; dispatch/recording enforce child/shared quotas and status reports effective lap plus remaining budgets rather than counting child files alone | P2 |
+ | A21 | P1 legacy/null v2 pending scopes invalidate after indexing; both usage readers distinguish indexed A/B markers while accepting legacy syntax | P4/P5 |
+ | A22 | Without successful hosted qualification, both `sites` settings reject; transition preserves dedicated Site bindings; disabled release still supports native/local/export behavior | P6 |
+ 

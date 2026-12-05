@@ -1,0 +1,20 @@
+{
+  "verdict": "not ready",
+  "resolved": [],
+  "findings": [
+    {
+      "severity": "BLOCKING",
+      "file": "codex/scripts/amc_host.py",
+      "line": 139,
+      "problem": "RI-1 \u2014 New R4/P5 integration interaction, inferred from the supplied code: a standalone Codex-host review can leave an unrecorded validated result, explicitly protected by amc_review.py:690-705, but _boundary_items inspects only controller, transition and brief state before returning clear. Transition or deliverable-start can therefore pass over unresolved review intent; after the next deliverable starts, amc_check.py:856-858 refuses its historical recording, stranding the result and violating C1's required pending-authority boundary, which makes this BLOCKING.",
+      "fix": "Include Codex-host review attempts and pending review-session completions in the boundary under review-dispatch serialization, preserve their import/recovery routes, and verify that an unrecorded result blocks takeover and next-deliverable start."
+    },
+    {
+      "severity": "MINOR",
+      "file": "claude/tests/test_takeover.py",
+      "line": null,
+      "problem": "RI-2 \u2014 The supplied real-command matrix demonstrates Codex pending revisions as source and inactive target in legacy projects, but its nested pending cases exercise Claude attempts; Codex's supplied nested transition test instead mocks both hooks clear. This new integration-validation gap leaves nested Codex pending-state refusal, preservation and inactive withdrawal unproven despite the recorded 567 passing tests; MINOR because the missing evidence alone establishes no additional runtime failure.",
+      "fix": "Supply executed Codex-owned real-command nested tests covering Codex pending intent as source and inactive target, unchanged refusal snapshots, scoped inactive withdrawal and subsequent successful takeover."
+    }
+  ]
+}

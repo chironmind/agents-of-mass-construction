@@ -1,0 +1,16 @@
+{
+  "verdict": "ready",
+  "resolved": [
+    {
+      "finding": 1,
+      "status": "RESOLVED",
+      "evidence": "review-schedule.diff applies cleanly at review-subjects.md:29-35 and :67-69. It changes the R3 row (review-subjects.md:32) to wait for R2 and, when continuity is adopted, RC1\u2013RC3 settlement, and it appends a paragraph with four rules: hash-bound activation only by an actual adoption decision, no activation from an inventory-only approval, the P2\u2192RC\u2192P3\u2013P7 serial order, and explicit-decision-only later deferral. plan.md:211-217 makes adoption bind and apply that patch, and requires the retained I driver to verify the original schedule plus the exact approved patch rather than disable its check."
+    },
+    {
+      "finding": 2,
+      "status": "RESOLVED",
+      "evidence": "r2-i-focused-inventory.json (lines ~263-272) now marks both usage-through-exhaustion records archived as the expired Nov-13 allowance and drops them from proposed_existing_inputs. The map adds resume-2026-11-14.json to additional_existing_records and inputs, and its required_at_actual_lap_2 item requires normal-policy-only admission and routing. plan.md:346-350 and r2-i-inventory-amendment.md:36-41 state the expiry and the no-override rule for I lap 2 and current RC work."
+    }
+  ],
+  "findings": []
+}

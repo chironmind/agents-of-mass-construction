@@ -1,0 +1,36 @@
+diff --git a/docs/supporting/codex-usage-feedback/review_plan.py b/docs/supporting/codex-usage-feedback/review_plan.py
+index 94cc750a..a133b075 100644
+--- a/docs/supporting/codex-usage-feedback/review_plan.py
++++ b/docs/supporting/codex-usage-feedback/review_plan.py
+@@ -56,23 +56,26 @@ def main():
+     if not args.name.replace('-', '').isalnum():
+         p.error('simple attempt name required')
+     r1 = args.name.startswith('r1-')
+-    extra_r0 = re.fullmatch(r'r0-lap-6(?:-attempt-[0-9]+)?', args.name) is not None
++    extra_match = re.fullmatch(r'r0-lap-([67])(?:-attempt-[0-9]+)?', args.name)
++    extra_r0 = extra_match is not None
+     extra_authority = None
+     if extra_r0:
+-        authority = WORK / 'p1/extra-review-question.md'
++        extra_lap = int(extra_match[1])
++        authority = WORK / ('p1/extra-review-question.md' if extra_lap == 6 else 'p1/sizing-repair-question.md')
+         relative = str(authority.relative_to(REPO))
+         committed = subprocess.check_output(['git', 'show', 'HEAD:' + relative], cwd=REPO)
+         blocks = re.findall(r'```amc-r0-extra-review\n(.*?)\n```', committed.decode(), re.S)
+-        expected = {'scope': 'codex-usage-feedback/R0-sizing-amendment', 'lap': 6,
++        expected = {'scope': 'codex-usage-feedback/R0-sizing-amendment', 'lap': extra_lap,
+                     'completed_laps_authorized': 1, 'packet_ceiling': 350000,
+                     'claude_weekly_max': 100, 'save_reserve_pct': 0}
+         if authority.read_bytes() != committed or len(blocks) != 1 or json.loads(blocks[0]) != expected:
+             raise ValueError('Extra R0 lap requires the exact committed maintainer decision')
+         completed = sum(json.loads(path.read_text()).get('state') == 'validated'
+-                        for path in (WORK / 'reviews').glob('r0-lap-6*/attempt.json'))
++                        for path in (WORK / 'reviews').glob(f'r0-lap-{extra_lap}*/attempt.json'))
+         if completed or relative not in args.input:
+             raise ValueError('Only one completed additional sizing lap is authorized; include its exact authority')
+-        if Path(args.instructions).resolve() != WORK / 'p1/r0-extra-sizing-instructions.txt':
++        expected_instructions = 'p1/r0-extra-sizing-instructions.txt' if extra_lap == 6 else 'p1/r0-lap-7-instructions.txt'
++        if Path(args.instructions).resolve() != WORK / expected_instructions:
+             raise ValueError('Extra R0 lap is for the sizing amendment only')
+         if not args.usage_decision or (REPO / args.usage_decision).resolve() != authority:
+             raise ValueError('Use the extra-lap decision for its scoped allowance')

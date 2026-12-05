@@ -1,0 +1,16 @@
+# RC2 native requalification after the selected transport repair
+
+Launch only after root signs the locally tested repair and writes transport-repair/implementation-validation.json. Verify its exact product hashes against HEAD before any model call. The previous PASS applies to 42fdc224; changed bound modules require the original N1-N7 again. Preserve that previous PASS and its detailed evidence under qualification-attempts/pre-transport-repair/ before replacing the canonical record. No new review, scope, ceiling or allowance.
+
+Run exactly the existing finite N1-N7 through the production Claude adapter, using these separated paths:
+- This folder's native_cases.py and n4_controlled.py. Their only changes from the successful prior work drivers are paths/import location. Do not run the old timing-dependent native_cases.py n4; use n4_controlled.py n4 directly.
+- Fixture ~/.local/share/amc/rc2-native-qualification-after-transport-repair/fixture.
+- Private case logs under docs/supporting/codex-usage-feedback/dump/rc2-native-qualification-after-transport-repair/work/.
+
+Sequence: setup once; gate n1 7 then n1 once; after PASS commit the actual qualification receipt in the fixture; gate n2 1 then n2; fix the synthetic arithmetic; gate n3 1 then n3; gate n4-controlled 2 then n4_controlled.py n4 (deterministic owned-process pause already demonstrated); gate n5 1 then n5; n6; n4_controlled.py n7. Inspect each result before proceeding. Exactly 12 native model threads maximum: N1 seven, N2 one, N3 one, N4 two, N5 one. N6/N7 launch none. N7 should derive actual IDs from manifests and report four accepted lap threads plus eight unattributed threads, each once. No implicit retries or repeats.
+
+All model/profile/controls/reserves/limits and case requirements remain unchanged. Native reasoning content stays opaque. Signal only verified owned helper/server processes, with the existing finally cleanup. Do not provoke tool use, compaction or overflow. Do not modify product code or broaden into an audit. A genuine failed case stops for root's triage; do not weaken its gate or rerun silently. No AMC Git mutation; fixture commits are allowed. Do not inspect or alter unrelated docs/supporting/claude-usage-feedback/.
+
+After all N1-N7 pass, produce the existing <=25000-byte canonical rc2-native-qualification.json at the new exact source, retaining all thread/turn IDs, native/admission counters, boundary proof and retained-file hashes. Keep detailed case evidence in this folder and raw streams private. Reuse the previous successful builder as a reference, but remove its historical extra N4-first-run assumption: this campaign runs only the controlled N4. Do not invent results, copy old native results onto changed hashes or drop required facts for size.
+
+Update only the narrowly verified claude/AGENTS.md qualification facts as necessary so their source/count/reference remains accurate, then run plugin validate/details and the frontmatter check. Code suites are reused only if their bound bytes remain unchanged. Save result.md and validation.json here with actual commands/case outcomes, exact source and receipt hashes, and the AGENTS change. Return; root signs, verifies and dispatches the existing final transport lap and first host lap. This author task includes no independent review and no further product fixes.

@@ -1,0 +1,60 @@
+{
+  "source_commit": "eced68599c1150ae52aa0868e490a577c2570ee7",
+  "python": "3.12.3",
+  "source_files": 128,
+  "source_manifest_sha256": "d80da9936d24832cf19690882cb363e35bdb44fe55510aeb151902a727b13085",
+  "started": 1794512792.6025307,
+  "suites": [
+    {
+      "edition": "common",
+      "command": [
+        "/usr/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "common/tests"
+      ],
+      "exit_code": 0,
+      "tests": 79,
+      "seconds": 1.116,
+      "passed": true,
+      "log_sha256": "8550ad99a82e86e36f1d14c58fa9f525c4513b139398b509a219919d5cf1f81a"
+    },
+    {
+      "edition": "claude",
+      "command": [
+        "/usr/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "claude/tests"
+      ],
+      "exit_code": 0,
+      "tests": 69,
+      "seconds": 5.178,
+      "passed": true,
+      "log_sha256": "e5cd9d7d19e1317fb8f279863c5d67e77728a8f1b8fdea5dac44cddce446c4a7"
+    },
+    {
+      "edition": "codex",
+      "command": [
+        "/usr/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "codex/tests"
+      ],
+      "exit_code": 0,
+      "tests": 138,
+      "seconds": 35.844,
+      "passed": true,
+      "log_sha256": "88629794a1e2a58693787ff1b99c762de0487263ae77ce5f2841d1a9c64638e3"
+    }
+  ],
+  "source_unchanged": true,
+  "finished": 1794512834.7519467,
+  "passed": true
+}

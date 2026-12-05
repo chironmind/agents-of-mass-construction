@@ -1,0 +1,35 @@
+{
+  "state": "PASS",
+  "check": "Both native author outputs replayed from the unchanged ready baseline through unique exact beforeimages; current candidates and proposal match byte for byte",
+  "metadata_sha256": "bfe256b46f9fc393d4cd35321249f45e23763682e7247879239807aac6acd7f1",
+  "base_sha256": "650e96548900be819c9b58cf21b2a5ded71ada5075bd9812512ae72adba726ac",
+  "attempts": [
+    {
+      "attempt": 1,
+      "metadata_sha256": "c53fa98d4decc04706c375d2672ae32acc7712c7eb1a1c30a5b131c71eda5b4b",
+      "source_revision": "c6c150bf6353a06c5ef31757219bb6b6f6b50b0a",
+      "native_output_sha256": "329105ac85983bbe7ae6db07c676b645b0c92c3252af8dbedbfecb38be4b5d59",
+      "native_tool_calls": [
+        "StructuredOutput"
+      ],
+      "state": "complete"
+    },
+    {
+      "attempt": 2,
+      "metadata_sha256": "bfe256b46f9fc393d4cd35321249f45e23763682e7247879239807aac6acd7f1",
+      "source_revision": "e554b13c8a0d8b09896dc5151d634448ceaf6e1d",
+      "native_output_sha256": "30efbb597a869fc277e516517b535f7ab6f89def4b30da54b6a9f36c3ee28ade",
+      "native_tool_calls": [
+        "StructuredOutput"
+      ],
+      "state": "complete"
+    }
+  ],
+  "outputs": {
+    "docs/supporting/claude-reviewer-continuity/astra-model-amendment/candidate-strict.md": "f37db3247d01ace0ceed4d12a65b58e06b8e1cc76b083c84302886bc3b736c39",
+    "docs/supporting/claude-reviewer-continuity/astra-model-amendment/candidate-validated-review.md": "ef47e18202f5cfeeb0f6fdf25ca3b979cd5afcb48aa9819d772c411090ca4f0d",
+    "docs/supporting/claude-reviewer-continuity/astra-model-amendment/proposal.md": "14a62fca908e69d040faf0e610855d941f8e74c09c93f7ffa0bad4ae28824256"
+  },
+  "product_edits": false,
+  "formal_review_laps": 0
+}

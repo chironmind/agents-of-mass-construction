@@ -1,0 +1,283 @@
+--- a/common/CHARTER.md
++++ b/common/CHARTER.md
+@@ -49,15 +49,19 @@
+ 
+ ## The stages
+ 
+-- **RULE-5 Intake.** The user is interviewed one question at a time, with options to pick
+-  from. Each question and answer is recorded word for word in the intake record, in
+-  `docs/supporting/`, with any secret replaced by a placeholder first (RULE-17). A design
+-  step (RULE-34), where the host has one, closes the interview, and its exchanges are
+-  recorded the same way.
+-- **RULE-6 Spec.** Goals, non-goals, constraints, the phases, the commands that check the
+-  code (tests, linting, type checks) and, optionally, the commands that check documents,
+-  and the decisions from intake, each pointing to the question it came from. The project's
+-  glossary starts here. The reviewer reviews the spec, and the user approves it.
++- **RULE-5 Intake.** Intake starts or resumes one deliverable in a continuing project.
++  The user is interviewed one question at a time, with options to pick from. Each question
++  and answer is recorded word for word in that deliverable's intake record, under its
++  resolved supporting directory (RULE-22), with any secret replaced by a placeholder
++  first (RULE-17). A design step (RULE-34), where the host has one, closes the interview,
++  and its exchanges are recorded the same way. After completion, the user's next intake
++  starts a new deliverable and may cite settled project decisions instead of asking them
++  again; the earlier deliverable's execution grants do not authorize the new one.
++- **RULE-6 Spec.** Each deliverable has its own spec: goals, non-goals, constraints, its
++  phases, the commands that check the code (tests, linting, type checks) and, optionally,
++  the commands that check documents, and its intake decisions, each pointing to the
++  question it came from. The project's glossary starts here and stays shared. The reviewer
++  reviews each deliverable's spec, and the user approves it.
+ - **RULE-7 Plan.** Written for the next phase only, when that phase starts. It splits the
+   phase into waves of briefs and says which can run in parallel. It ends with a table, one
+   line per brief: its wave, its title and the files it touches. A brief's files include
+@@ -86,6 +90,10 @@
+   branch, because changes that passed alone can break each other, and must pass before the
+   phase merges into main; the user approves the merge at a stop. A failure is fixed by a new
+   brief, added to the plan as a change under RULE-16 and built under RULE-9.
++  A nonempty approved spec on main and all its named phase closeouts on main establish
++  completion of that deliverable. Completion leaves the project open to a new intake;
++  it grants no authority for another deliverable or owner acceptance beyond recorded
++  decisions.
+ 
+ ## Rules
+ 
+@@ -146,19 +154,23 @@
+ - **RULE-15 Commits name their source.** A commit that implements a brief includes the
+   brief's path, so any line leads back through the brief and the phase closeout to the
+   decision behind it. Any other commit names its stage, and its phase when the stage
+-  repeats per phase.
+-- **RULE-16 Approved documents change in three ways.** A small correction keeps the
+-  meaning and is noted in the phase closeout. Any other change goes to the user as one plain
+-  question and is recorded in the phase closeout. A change to goals, non-goals or phases goes
+-  back through the spec stage, with its review and approval. The first two never start a
+-  new review lap.
++  repeats per phase. New indexed work also names its deliverable identity. Historical
++  commits are not rewritten.
++- **RULE-16 Approved documents change in three ways.** These changes apply within the
++  unfinished active deliverable. A small correction keeps the meaning and is noted in the
++  phase closeout. Any other change goes to the user as one plain question and is recorded
++  in the phase closeout. A change to goals, non-goals or phases goes back through the spec
++  stage, with its review and approval. The first two never start a new review lap.
++  New work after a deliverable completes starts a new intake and spec, with its own review
++  and approval; earlier execution approvals do not carry forward.
+ - **RULE-17 Secrets stay out.** Keys and tokens never go into commits, logs or
+   `docs/supporting/`. The reviewer checks for this in review.
+ - **RULE-18 Records are committed markdown,** laid out as in RULE-22. Raw review exchanges,
+-  and a decision record of every question, its options and the answer, are kept in
+-  `docs/supporting/`. After the demo project, the maintainer decides whether the plugin
+-  keeps the raw exchanges. Anything not committed is lost when the host clears old
+-  transcripts.
++  and a decision record of every question, its options and the answer, are kept in the
++  resolved supporting tree for their deliverable or project scope. Project-level attempt
++  indexes and private scratch stay shared; new indexed execution records name their
++  deliverable. After the demo project, the maintainer decides whether the plugin keeps
++  the raw exchanges. Anything not committed is lost when the host clears old transcripts.
+ - **RULE-19 Documents stay short and are written for agents.** They are terse, with no
+   prose written for human readers. Starting caps, checked by a script: spec 400 lines,
+   plan 300, brief 150, closeout 200. A cap is a limit, not a target. A draft over its cap is
+@@ -176,8 +188,11 @@
+ 
+ ## Where records live
+ 
+-- **RULE-22 The layout shows the order of the work.** A brief's folder tells you its phase
+-  and wave. Each edition adds its own host files (its addendum).
++- **RULE-22 The layout shows the order of the work.** The hierarchy is project, deliverable,
++  phase, wave, brief; one deliverable is active at a time. A brief's folder tells you its
++  deliverable, phase and wave. Each edition adds its own host files (its addendum).
++  Existing projects without an index retain their paths as implicit legacy `d0001`.
++  Read, status and resume do not initialize an index or move records. The legacy layout is:
+ 
+ ```
+ amc.json               the project's settings, committed (RULE-11, RULE-12, RULE-13)
+@@ -186,12 +201,12 @@
+   spec.md
+   GLOSSARY.md
+   PROPOSALS.md         the project's proposals list (RULE-24)
+-  KNOWN-ISSUES.md      the project's accepted limitations (RULE-36)
++  KNOWN-ISSUES.md      the project's recorded limitations (RULE-36)
+   risks.md             the risk report for the spec (RULE-29)
+   design/              the approved design, when the project has one (RULE-34)
+-  supporting/          the intake record, checker notes, logs, raw review exchanges, notes for AMC
++  supporting/          intake, decisions, gates, reviews, handoff, checker notes and logs
+     decisions/         one decision record per question the user answered (RULE-18)
+-    issue-candidates.md  limitations agents found, until the user decides each (RULE-36)
++    issue-candidates.md  findings triaged under RULE-36
+     temp/              scratch files, ignored by git, never a record
+   phase-1/
+     plan.md
+@@ -202,6 +217,43 @@
+     wave-2/
+       ...
+ ```
++
++  An explicit first intake in a project without prior records creates nested `d0001`.
++  An existing legacy deliverable keeps its layout through completion and revisions;
++  its explicit next intake registers legacy `d0001` and creates nested `d0002` together.
++  The committed `docs/deliverables.md` index gives immutable ascending identities and
++  layouts; its final entry is active. New records resolve below fixed indexed roots:
++
++```
++docs/
++  GLOSSARY.md, PROPOSALS.md, KNOWN-ISSUES.md  shared project context
++  deliverables.md                          identity, layout and active-deliverable index
++  supporting/
++    handoff.md                             pointer to the active scoped handoff
++    legacy-d0001-handoff.md                 exact legacy handoff snapshot when replaced
++    amc-notes.md, executions/, temp/        project notes, attempt index, private scratch
++    review-policy.md                       recorded project policy adoption, when present
++    project-decisions/, start-recovery/     project decisions and preserved start recovery
++  deliverables/
++    d0001-first-delivery/                   fixed <id>-<slug> root; legacy d0001 stays above
++      spec.md, risks.md, design/
++      supporting/                          intake, decisions, gates, reviews, handoff,
++                                           issue candidates, checker notes and logs
++      phase-1/                             plan, risks, closeout, wave-N briefs
++    d0002-next-feature/
++      ...
++```
++
++  Project settings, host sidecars, guidance, glossary, proposals, known issues, AMC notes,
++  policy adoption, lock, usage, attempt index and private evidence stay project-wide.
++  Every deliverable owns its intake, spec, risks, design, plans, briefs, closeouts,
++  decisions, gates, reviews, issue candidates and handoff. The project known-issues list
++  links the actual scoped or project-level provenance required by RULE-36, retaining
++  the distinction between policy deferral and an individual owner's acceptance.
++  Starting a deliverable preserves all earlier tracked bytes except the index, project
++  handoff pointer and marked AMC guidance section. Before replacing a legacy handoff,
++  preserve its exact bytes in the named snapshot and link it. Earlier authoritative
++  records are neither moved nor duplicated as the new deliverable's authority.
+ 
+ - **RULE-23 The supporting folder is for "why" questions.** Agents do not read it by
+   default, because its detail can distract or mislead the work. A subagent may look there
+@@ -261,12 +313,14 @@
+ - **RULE-27 Every stage starts in a fresh context.** Each stage reads what it needs from the
+   committed records, never from an earlier conversation. At the end of each stage the
+   session commits everything, so nothing a later stage needs is left uncommitted. How the
+-  next stage gets its fresh context is the host's (its addendum).
++  next stage gets its fresh context is the host's (its addendum). Each stage or wave
++  pins the active deliverable as well as its stage; its saved handoff states that identity.
+ - **RULE-28 Progress is visible.** Each project's progress shows the stages, phases, waves,
+   briefs, review laps, risks, token use, the document or question awaiting the user
+   (readable on a phone), the project's proposals and known issues, and what is happening
+   now. It comes from the committed records (frontmatter and git), and the host shows it as
+-  its addendum says.
++  its addendum says. It identifies the active deliverable and completed-deliverable
++  history. Hosted snapshots state the source revision and update time.
+ - **RULE-29 Risks are checked before review.** After a spec or a plan is drafted, and before
+   the reviewer's first lap, a subagent answers the plugin's risk questions by inspecting the
+   project and this machine. A fresh writer applies the mitigations the risk report
+@@ -289,14 +343,17 @@
+   RULE-3 fallback before stopping. This never extends a quota or waives usage reserves.
+   A stop saves the work: it commits the work in progress with a handoff note and gives the one-line command that
+   resumes it.
+-- **RULE-33 One command runs a phase.** Plan, briefs, build and merge run in order from one
+-  command, pausing only where RULE-13 says and for each stage's fresh context (RULE-27). A
+-  run lock keeps two runs from working at once.
+-  An interrupted run resumes where it stopped, from the committed records and per-brief
+-  markers; uncommitted work found at resume goes to the user, never discarded.
++- **RULE-33 One command runs a phase.** Plan, briefs, build and merge run in order for one
++  deliverable from one command, pausing only where RULE-13 says and for each stage's fresh
++  context (RULE-27). A project-wide run lock keeps two runs from working at once and pins
++  the deliverable. An interrupted run resumes where it stopped, from the committed records
++  and per-brief markers; uncommitted work found at resume goes to the user, never discarded.
++  After completion another deliverable starts only at the user's request, with earlier
++  pending intent answered or explicitly withdrawn; no invocation starts it automatically.
+ - **RULE-34 Design is optional.** An approved design, when the project has a user
+-  interface and the settings allow one, is saved in `docs/design/` with every file it needs;
+-  the spec records its choices as decisions, and the briefs that touch the interface use
++  interface and the settings allow one, is saved in the deliverable's resolved `design/`
++  directory with every source and asset it needs; the legacy layout keeps `docs/design/`.
++  The spec records its choices as decisions, and the briefs that touch the interface use
+   it. How a design is made or supplied is the host's (its addendum).
+ 
+ ## Not in v1
+--- a/codex/CHARTER.md
++++ b/codex/CHARTER.md
+@@ -21,16 +21,30 @@
+ - **RULE-13, RULE-33** Guided mode uses configured stops. A recorded one-shot grant after
+   spec approval covers named phases and local merges only. Changes to the spec, host or scope
+   revoke it; permissions, blockers and scope changes still require actual decisions.
+-  The walkthrough option explains a spec or plan without approving it.
+-- **RULE-16** A PBBM revision request is preserved verbatim and runs the spec first. After
+-  its review and actual approval, the same invocation continues under current execution scope.
++  The walkthrough option explains a spec or plan without approving it. New indexed grants
++  bind deliverable identity, spec hash, host, phases and the actual decision receipt.
++  Creating an index revokes unscoped legacy grants; grants never cross deliverables.
++- **RULE-16** A PBBM revision request is preserved verbatim and runs the unfinished active
++  deliverable's spec first. After its review and actual approval, the same invocation
++  continues under current execution scope. A request after completion is preserved and
++  directed to next-deliverable intake without reopening the completed spec.
+ - **RULE-18** Handoffs, decisions, review metadata and safe execution records are committed.
+   Private prompts, streams and diagnostics stay under ignored `docs/supporting/temp/`, retained
+   until archived and explicitly cleaned. Nothing required for resume goes into system temp.
+ - **RULE-27** Each stage and build wave has a fresh native thread. Individual stage commands
+   end with a committed handoff; PBBM continues automatically after normal approvals. No
+-  programmatic clear of the user's chat or implicit approval is claimed.
+-- **RULE-28** Native progress and inline approval briefs replace a hosted artifact page.
++  programmatic clear of the user's chat or implicit approval is claimed. Each stage or
++  wave and its handoff retain the pinned deliverable identity.
++- **RULE-28** Native progress and inline approval briefs remain the default. With recorded
++  project opt-in and presentation scope, native Sites tools may present committed progress
++  and deliverable designs, separately from product deployment. Progress identifies the
++  active deliverable, completed history, source revision and update time. New Sites start
++  owner-private; unavailable or failed hosting retains native progress and local design.
++  Hosted settings stay disabled until a separately owner-authorized synthetic private-Site
++  trial qualifies actual access, source export, version/update and resume behavior for the
++  tool/skill versions in use. Hosted presentation never answers a question or grants an
++  approval; the recorded question flow remains authoritative. Permission and recovery
++  details are excluded from the allowlisted projection of committed records.
+ - **RULE-31** Explicit available model IDs and effort bindings are recorded for workers,
+   orchestrators and reviewers. No model fallback is silent.
+ - **RULE-32** Native account windows and registered sessions supply usage. Unknown readings
+@@ -38,8 +52,14 @@
+ - **RULE-17, RULE-34** Native visuals are optional and off by default. Supplied designs,
+   image generation/editing and browser inspection are used only when available and authorized.
+   Capability checks, asset provenance and owner acceptance are separate evidence.
++  A selected hosted design saves its complete portable source/assets, content hashes,
++  Site/version, inspection record and actual user choice in the resolved design directory;
++  later Site edits cannot change that accepted snapshot.
+ - **RULE-33, RULE-35** Takeover is explicit at a saved boundary, rebinding future work and
+   preserving history and owner guidance. `amc-codex.json` holds host settings; `AGENTS.md`
+   points to project records. Archive exclusion uses the guarded Git and dirty inventory.
++  Controllers, worktrees and transitions retain the pinned active deliverable and refuse
++  a conflicting committed context. Host transfer settles saved pending intent on both
++  hosts before rebinding; the run lock remains project-wide.
+ - **RULE-37** Codex edits `codex/` and shared areas, reads Claude's edition, and leaves
+   changes to `claude/` to Claude. Installed bundles carry a generated common runtime.
+--- a/claude/CHARTER.md
++++ b/claude/CHARTER.md
+@@ -21,13 +21,22 @@
+   carries the run on in the fresh context, or by typing `/clear` before the next command.
+   At a stop that ends its stage, that approval is the stop's own answer; when it clears
+   context, an approved merge is done at the start of the next stage's context. Declining
+-  with text is a change request, and the stop is asked again after it.
++  with text is a change request, and the stop is asked again after it. Each stage and
++  saved handoff pin the active deliverable; clearing context does not change its scope.
+ - **RULE-22 Host files.** `CLAUDE.md` at the project root points to `AGENTS.md`;
+   `.claude/settings.json` holds the project's Claude Code settings (the clear-context
+-  option, deny rules).
++  option, deny rules). The shared deliverable context resolves intake, spec, phase,
++  review, decision, risk, design and handoff paths while preserving legacy records.
++- **RULE-5, RULE-6, RULE-16, RULE-33, RULE-35 Scope.** Intake, spec, revisions and phase
++  commands operate on the active deliverable. Explicit intake after completion starts the
++  next deliverable under the shared boundary checks, without carrying earlier execution
++  approvals forward. A host transfer preserves that identity and settles pending intent
++  on both hosts before rebinding; the run lock remains project-wide.
+ - **RULE-28 The progress page** is a private claude.ai artifact. It is opened at the start
+   of every run and updated after every step from the committed records. Where artifacts
+-  are not available, the orchestrator says so once and carries on without it.
++  are not available, the orchestrator says so once and carries on without it. The artifact
++  shows the active deliverable and completed history and labels its source revision/update
++  time; Claude's artifact and recorded approval behavior are retained.
+ - **RULE-31 Models.** Opus for writing the spec and plans and for the design, Sonnet for
+   writing other documents, checking and inspecting, and Sonnet or Opus for a builder as its
+   brief says, named by alias so new releases are picked up without a change. The session
+@@ -38,7 +47,8 @@
+ - **RULE-34 Design.** When the project has a user interface and the settings allow it,
+   intake offers a Claude Design artifact after the interview, before the spec. The user
+   changes it in the artifact or asks the session for changes. Saving the approved design
+-  keeps every file its pages load.
++  keeps every file its pages load in the resolved deliverable design directory; the
++  legacy layout keeps `docs/design/`.
+ - **RULE-35 The pointer file.** Project setup also writes a `CLAUDE.md` that points to
+   `AGENTS.md`, when it is missing; if one exists, the user is asked before a section is
+   added.

@@ -1,0 +1,261 @@
+diff --git a/codex/scripts/amc_preflight.py b/codex/scripts/amc_preflight.py
+index 68c87558..e4890c91 100644
+--- a/codex/scripts/amc_preflight.py
++++ b/codex/scripts/amc_preflight.py
+@@ -20,6 +20 @@ def review_budget_preflight(root):
+-    common=load_settings(root);config=settings(root)
+-    selected=review_policy.receipt('claude',common['review_fallback'],
+-        budget(root,'claude',1,common['usage']),budget(root,'codex',1,common['usage']))
+-    provider=selected['provider']
+-    if provider is None:return {'state':'stopped','selection':selected,'diagnostic':selected['reason']}
+-    binding=config['reviewer' if provider=='claude' else 'reviewer_fallback']
++    selected=None;run=Execution(root,'review-probe','budget-preflight')
+@@ -26,0 +22,8 @@ def review_budget_preflight(root):
++        common=load_settings(root);config=settings(root)
++        selected=review_policy.receipt('claude',common['review_fallback'],
++            budget(root,'claude',1,common['usage']),budget(root,'codex',1,common['usage']))
++        provider=selected['provider']
++        if provider is None:
++            run.update('stopped',selection=selected,diagnostic=selected['reason'])
++            return {'state':'stopped','selection':selected,'diagnostic':selected['reason']}
++        binding=config['reviewer' if provider=='claude' else 'reviewer_fallback']
+@@ -28 +31,2 @@ def review_budget_preflight(root):
+-    except (ValueError,OSError) as error:
++    except Exception as error:
++        run.update('failed',diagnostic='Review profile unqualified',exception_type=type(error).__name__)
+@@ -30 +34 @@ def review_budget_preflight(root):
+-                'selection':selected,'resume_command':qualification_command(root)}
++                'selection':selected,'attempt':getattr(error,'qualification_attempt',str(run.path)),'resume_command':qualification_command(root)}
+@@ -35,0 +40 @@ def review_budget_preflight(root):
++    run.update('qualified',receipt=receipt['receipt'])
+diff --git a/codex/scripts/amc_review.py b/codex/scripts/amc_review.py
+index 69bbd546..060e8a0b 100644
+--- a/codex/scripts/amc_review.py
++++ b/codex/scripts/amc_review.py
+@@ -71 +71 @@ def evidence(root, paths, base=None, head='HEAD', diff_paths=None):
+-        revisions = {'base': start, 'head': end}
++        revisions = {'base': start, 'head': end, 'diff_visible_bytes':len(sections[-1].encode())}
+@@ -103 +103,4 @@ def transport_error(stdout, stderr):
+-        stderr += '\n' + json.dumps({k:results[-1].get(k) for k in ('result','errors','error')})
++        payload=json.dumps({k:results[-1].get(k) for k in ('result','errors','error')})
++        if 'prompt_too_long' in payload or re.search(r'prompt (?:is )?too long|input length.*exceed|exceeds.*context',payload,re.I):
++            return 'Provider rejected prompt_too_long'
++        stderr += '\n' + payload
+@@ -198,0 +202 @@ def verify_submission(args, meta, core):
++        from amc_review_budget import serialize
+@@ -199,0 +204 @@ def verify_submission(args, meta, core):
++        dispatched=serialize(meta['provider'],(directory/'prompt.txt').read_text(),json.loads((COMMON_ROOT/'schemas/review.schema.json').read_text()))
+@@ -200,0 +206 @@ def verify_submission(args, meta, core):
++                or report.get('provider')!=meta['provider'] or report['packet_sha256']!=hashlib.sha256(dispatched).hexdigest()
+@@ -330 +336,3 @@ def invoke(command, prompt, cwd, env, timeout, execution, phase):
+-    if process.returncode:
++    structured_error=any(isinstance(item,dict) and item.get('type')=='result' and item.get('is_error') is True
++        for item in (json.loads(line) for line in output.splitlines() if line.strip().startswith('{')))
++    if process.returncode or structured_error:
+@@ -442 +450,3 @@ def review(root, prompt, paths, model, effort, base=None, head='HEAD', timeout=9
+-            admission=admit(root,'claude',{'model':model,'effort':effort},full,json.loads(schema),inputs,execution,executable)
++            diff_bytes=(revisions or {}).get('diff_visible_bytes',0)
++            components={'diff':diff_bytes,'instructions/schema':len(full.encode())-sum(i.get('visible_bytes',0) for i in inputs)-diff_bytes+len(json.dumps(json.loads(schema),ensure_ascii=False).encode())}
++            admission=admit(root,'claude',{'model':model,'effort':effort},full,json.loads(schema),inputs,execution,executable,sections=components)
+@@ -451,0 +462,7 @@ def review(root, prompt, paths, model, effort, base=None, head='HEAD', timeout=9
++        if admission:
++            init=next(json.loads(line) for line in stream.splitlines() if json.loads(line).get('subtype')=='init')
++            observed=metadata['modelUsage'][model].get('contextWindow')
++            if (init.get('claude_code_version')!=admission['binding']['cli_version'].split()[0]
++                    or type(observed) is not int or observed<admission['profile']['context_window']):
++                execution.update('unqualified',diagnostic='Review profile unqualified: dispatched CLI/window changed')
++                raise ValueError('Dispatched CLI/window differs from qualified admission')
+diff --git a/codex/scripts/amc_review_budget.py b/codex/scripts/amc_review_budget.py
+index e0e6bff3..b90cab73 100644
+--- a/codex/scripts/amc_review_budget.py
++++ b/codex/scripts/amc_review_budget.py
+@@ -120 +120 @@ def persist_receipt(root, path, execution):
+-def admit(root, provider, binding, full, schema, inputs, execution, executable=None):
++def admit(root, provider, binding, full, schema, inputs, execution, executable=None, sections=None):
+@@ -125,2 +125,4 @@ def admit(root, provider, binding, full, schema, inputs, execution, executable=N
+-    contributors.append({'source':'instructions/schema/diff/serialization',
+-        'visible_bytes':max(0,len(wire)-sum(i.get('visible_bytes',0) for i in inputs))})
++    schema_bytes=len(json.dumps(schema,ensure_ascii=False).encode())
++    sections=sections or {'instructions/schema':max(0,len(full.encode())-sum(i.get('visible_bytes',0) for i in inputs))+schema_bytes}
++    contributors.extend({'source':k,'visible_bytes':v} for k,v in sections.items())
++    contributors.append({'source':'JSON serialization overhead','visible_bytes':max(0,len(wire)-len(full.encode())-schema_bytes)})
+@@ -174,3 +175,0 @@ def _qualify(root, provider, binding, executable=None, timeout=180):
+-    identity=binding_record(root,provider,binding,executable)
+-    existing=qualified(root,identity)
+-    if existing:return existing
+@@ -178,2 +177 @@ def _qualify(root, provider, binding, executable=None, timeout=180):
+-    execution.update('prepared',qualification_binding=identity)
+-    schema=json.loads((COMMON_ROOT/'schemas/review.schema.json').read_text());rows=[];baseline=None
++    schema=json.loads((COMMON_ROOT/'schemas/review.schema.json').read_text());rows=[];baseline=None;baseline_visible=None
+@@ -181 +179,17 @@ def _qualify(root, provider, binding, executable=None, timeout=180):
+-        pending=qualified(root,identity,require_commit=False)
++        identity=binding_record(root,provider,binding,executable)
++        execution.update('prepared',qualification_binding=identity)
++        existing=qualified(root,identity);pending=existing or qualified(root,identity,require_commit=False)
++        if not pending and receipt_path(root,identity).exists():
++            raise ValueError('Invalid qualification receipt: restore its referenced evidence or explicitly archive the receipt and requalify; no probes dispatched')
++        native_profile=None
++        if provider=='codex':
++            from amc_review_codex import profile_for, qualify as native_qualify
++            native_profile=profile_for(root,**binding)
++            if native_profile and native_profile.get('native_cli','').rsplit('/',1)[-1]!=identity['cli_version'].split()[-1]:native_profile=None
++            if not native_profile:
++                usage=budget(root,provider,1,load_settings(root)['usage'])
++                if usage.startswith('stop:'):raise ValueError(usage)
++                if usage.startswith('unknown '):print('AMC review usage warning: '+usage,file=sys.stderr)
++                native_profile=native_qualify(root,**binding,forbidden=forbidden_review_sessions(root),timeout=timeout)
++        if existing:
++            execution.update('qualified',reused_receipt=existing['receipt']);return existing
+@@ -186,7 +199,0 @@ def _qualify(root, provider, binding, executable=None, timeout=180):
+-        native_profile=None
+-        if provider=='codex':
+-            from amc_review_codex import profile_for, qualify as native_qualify
+-            usage=budget(root,provider,1,load_settings(root)['usage'])
+-            if usage.startswith('stop:'):raise ValueError(usage)
+-            if usage.startswith('unknown '):print('AMC review usage warning: '+usage,file=sys.stderr)
+-            native_profile=profile_for(root,**binding) or native_qualify(root,**binding,forbidden=forbidden_review_sessions(root),timeout=timeout)
+@@ -215,2 +222,3 @@ def _qualify(root, provider, binding, executable=None, timeout=180):
+-                if meta['modelUsage'][binding['model']].get('maxOutputTokens',0)<identity['profile']['output_reserve']:
+-                    raise ValueError('Configured output reserve exceeds verified native output capacity')
++                output=meta['modelUsage'][binding['model']].get('maxOutputTokens')
++                if type(output) is not int or not 0<output<=identity['profile']['output_reserve']:
++                    raise ValueError('Native output capacity is unknown or exceeds the configured reserve')
+@@ -235 +243 @@ def _qualify(root, provider, binding, executable=None, timeout=180):
+-                baseline=peak
++                baseline=peak;baseline_visible=visible
+@@ -237 +245 @@ def _qualify(root, provider, binding, executable=None, timeout=180):
+-            if peak-baseline>visible:raise ValueError('Measured byte estimator underestimate')
++            if peak-baseline>visible-baseline_visible:raise ValueError('Measured byte estimator underestimate')
+@@ -243 +251 @@ def _qualify(root, provider, binding, executable=None, timeout=180):
+-        result={'state':'qualified','binding':identity,'baseline_host_schema_tokens':baseline,'probes':rows,
++        result={'state':'qualified','binding':identity,'baseline_host_schema_tokens':baseline,'baseline_visible_bytes':baseline_visible,'probes':rows,
+@@ -253,0 +262 @@ def _qualify(root, provider, binding, executable=None, timeout=180):
++        error.qualification_attempt=str(execution.path)
+diff --git a/codex/tests/test_evidence.py b/codex/tests/test_evidence.py
+index 59971b61..7ea364da 100644
+--- a/codex/tests/test_evidence.py
++++ b/codex/tests/test_evidence.py
+@@ -34 +34 @@ print(json.dumps({'type':'system','subtype':'init','tools':['StructuredOutput'],
+- 'model':'other' if mode.startswith('wrong-model') else 'claude-opus-5-5','session_id':'test-review'}),flush=True)
++ 'claude_code_version':'synthetic-test-cli','model':'other' if mode.startswith('wrong-model') else 'claude-opus-5-5','session_id':'test-review'}),flush=True)
+@@ -38,3 +38,4 @@ if mode=='malformed': print('not json',flush=True);sys.exit(0)
+-if mode=='prompt-too-long':
+- print(json.dumps({'type':'result','session_id':'test-review','is_error':True,'error':{'type':'prompt_too_long'},
+-  'usage':{'input_tokens':0,'output_tokens':0},'modelUsage':{}}),flush=True);sys.exit(1)
++if mode.startswith('prompt-too-long'):
++ print(json.dumps({'type':'result','session_id':'test-review','subtype':'success','is_error':True,
++  'result':'Prompt is too long · the request is ~1061402 tokens (limit 1000000)' if mode.endswith('zero') else 'prompt_too_long',
++  'usage':{'input_tokens':0,'output_tokens':0},'modelUsage':{}}),flush=True);sys.exit(0 if mode.endswith('zero') else 1)
+@@ -45 +46 @@ print(json.dumps({'type':'result','subtype':'success','is_error':False,'permissi
+- 'modelUsage':{'claude-opus-5-5':{}},'session_id':'test-review','usage':{'input_tokens':4,'output_tokens':2},
++ 'modelUsage':{'claude-opus-5-5':{'contextWindow':1000000,'maxOutputTokens':128000}},'session_id':'test-review','usage':{'input_tokens':4,'output_tokens':2},
+@@ -72,0 +74,7 @@ class DurableReview(EvidenceRepo):
++    def test_native_worded_overflow_with_zero_exit_is_retained(self):
++        with self.assertRaises(review.ReviewFailure) as caught:self.request('prompt-too-long-zero')
++        self.assertEqual(caught.exception.diagnostic,'Provider rejected prompt_too_long')
++        data=json.loads((Path(caught.exception.attempt_dir)/'manifest.json').read_text())
++        self.assertTrue(data['overflow_packet'])
++        with self.assertRaisesRegex(review.ReviewFailure,'Unchanged overflow'):self.request()
++
+diff --git a/codex/tests/test_review_budget.py b/codex/tests/test_review_budget.py
+index 96a05c4d..0f2393e0 100644
+--- a/codex/tests/test_review_budget.py
++++ b/codex/tests/test_review_budget.py
+@@ -99,10 +99,22 @@ class ReviewBudget(Repo):
+-        fixtures={'spec':'# Scope\nOne feature and explicit checks.\n','plan':'# Plan\nOne wave with a verification step.\n',
+-                  'brief-set':'# Brief A\nfiles: [a.py]\n# Brief B\nfiles: [b.py]\n',
+-                  'code':'def add(a, b):\n    return a + b\n'}
+-        for subject,text in fixtures.items():
+-            # Preserve the old assembler's FILE + numbered-lines packet shape as a compatibility input.
+-            old='FILE project/'+subject+'\n'+'\n'.join(f'{n}: {line}' for n,line in enumerate(text.splitlines(),1))
+-            self.assertTrue(self.admit(old)[0]['qualification'])
+-        self.assertTrue(self.admit('x'*361671)[0]['qualification'])
+-        for unsafe in (1_000_000,2_329_382):
+-            with self.assertRaisesRegex(budget.BudgetError,'exceeds budget'):self.admit('x'*unsafe)
++        executable=self.fake_claude()
++        with patch.object(usage,'budget',return_value='ok'),patch.object(review,'reviewer_cwd',return_value=(self.directory,os.environ.copy())):
++            budget.qualify(self.root,'claude',CLAUDE,executable=str(executable))
++        # Recorded packet classes: four routine shapes, successful 361671-byte plan,
++        # 1858019/2185433 near-window retries, and the original 2329382 overflow.
++        cases=[('spec',24000,3),('plan',361671,8),('brief-set',48000,12),('code',72000,8),
++               ('near-1',1858019,81),('near-2',2185433,81),('overflow',2329382,81)]
++        for label,target,count in cases:
++            paths=[f'fixtures/{label}-{n}.txt' for n in range(count)]
++            for n,path in enumerate(paths):self.write(path,f'# Synthetic {label} {n}\ndef add(a, b): return a + b\n# payload: \n')
++            initial,_,_=review.evidence(self.root,paths);padding=target-len(initial.encode())
++            for n,path in enumerate(paths):
++                length=padding//count+(n<padding%count);token=budget.digest(f'{label}-{n}'.encode())
++                text=(self.root/path).read_text().rstrip('\n')+(token*((length+63)//64))[:length]+'\n'
++                self.write(path,text)
++            self.commit();packet,_,_=review.evidence(self.root,paths)
++            self.assertEqual(len(packet.encode()),target)
++            for provider in ('claude','codex'):
++                with self.subTest(label=label,provider=provider):
++                    if label.startswith(('near','overflow')):
++                        with self.assertRaisesRegex(budget.BudgetError,'exceeds budget'):self.admit(packet,provider)
++                    else:self.assertTrue(self.admit(packet,provider)[0]['qualification'])
+@@ -153,0 +166,2 @@ class ReviewBudget(Repo):
++        with patch.object(native,'run',side_effect=AssertionError('invalid receipt must stop before probes')):
++            with self.assertRaisesRegex(ValueError,'Invalid qualification receipt'):self.qualify_native()
+@@ -176,0 +191,16 @@ class ReviewBudget(Repo):
++        records=list((self.root/'docs/supporting/temp/amc').glob('review-probe-budget-claude-*/manifest.json'))
++        self.assertEqual(json.loads(records[-1].read_text())['state'],'failed')
++
++    def test_stale_native_transport_cli_requalifies_even_with_valid_budget_receipt(self):
++        self.qualify_native();stale=dict(self.profile,native_cli='amc/old')
++        with patch.object(native,'profile_for',return_value=stale),patch.object(native,'qualify',return_value=self.profile) as requalify,\
++             patch.object(usage,'budget',return_value='ok'):
++            self.assertTrue(budget.qualify(self.root,'codex',BINDING));requalify.assert_called_once()
++
++    def test_protocol_and_settings_failures_return_structured_checkpoints(self):
++        import amc_preflight,amc_review_budget
++        with patch.object(amc_review_budget,'qualify',side_effect=RuntimeError('native protocol')),patch.object(usage,'budget',return_value='ok'):
++            result=amc_preflight.review_budget_preflight(self.root)
++            self.assertEqual(result['state'],'unqualified');self.assertTrue(Path(result['attempt']).is_dir())
++        self.write('amc.json','{"unknown": true}')
++        self.assertEqual(amc_preflight.review_budget_preflight(self.root)['state'],'unqualified')
+@@ -196 +226 @@ class ReviewBudget(Repo):
+-        script=FAKE.replace("'model':'other'", "'claude_code_version':'2.1.322','model':'other'")
++        script=FAKE.replace("'claude_code_version':'synthetic-test-cli'", "'claude_code_version':'2.1.322'")
+@@ -216 +246,2 @@ class ReviewBudget(Repo):
+-                       original.replace('100+len(prompt.encode())//4','100+len(prompt.encode())*4')):
++                       original.replace('100+len(prompt.encode())//4',"100+len(json.dumps({'prompt':prompt,'schema':json.loads(sys.argv[sys.argv.index('--json-schema')+1])},ensure_ascii=False).encode())*101//100"),
++                       original.replace("'maxOutputTokens':128000","'maxOutputTokens':128001")):
+@@ -221,0 +253,37 @@ class ReviewBudget(Repo):
++    def test_dispatched_claude_version_and_window_must_match_receipt(self):
++        executable=self.fake_claude();original=executable.read_text()
++        with patch.object(usage,'budget',return_value='ok'),patch.object(review,'reviewer_cwd',return_value=(self.directory,os.environ.copy())):
++            budget.qualify(self.root,'claude',CLAUDE,executable=str(executable))
++            for script in (original.replace("'claude_code_version':'2.1.322'","'claude_code_version':'changed'"),original.replace("'contextWindow':1000000","'contextWindow':1000")):
++                executable.write_text(script)
++                with self.assertRaisesRegex(review.ReviewFailure,'Dispatched CLI/window'):
++                    review.review(self.root,'Synthetic review',[],**CLAUDE,executable=str(executable))
++
++    def test_submission_recomputes_budget_from_dispatched_prompt_and_provider(self):
++        from types import SimpleNamespace
++        executable=self.fake_claude()
++        with patch.object(usage,'budget',return_value='ok'),patch.object(review,'reviewer_cwd',return_value=(self.directory,os.environ.copy())):
++            budget.qualify(self.root,'claude',CLAUDE,executable=str(executable))
++            _,meta,_=review.review_selected(self.root,'Synthetic review',['README.md'],subject='spec',executable=str(executable))
++        directory=Path(meta['attempt_dir']);manifest=json.loads((directory/'manifest.json').read_text())
++        args=SimpleNamespace(out=self.root/'docs/supporting/reviews/spec/lap-1.md',reply=directory/'reply.json',prompt=directory/'instructions.md')
++        review.verify_submission(args,meta,check)
++        for provider in ('codex','claude'):
++            modified=copy.deepcopy(meta);saved=copy.deepcopy(manifest)
++            wire=budget.serialize(provider,'forged different packet',self.schema)
++            report=modified['review_budget'];report.update(provider=provider,packet_sha256=budget.digest(wire))
++            saved['review_budget']=report
++            state.atomic_json(directory/'reply.meta.json',modified);state.atomic_json(directory/'manifest.json',saved)
++            (directory/'serialized-packet.json').write_bytes(wire)
++            with self.assertRaisesRegex(check.CheckError,'budget admission'):review.verify_submission(args,modified,check)
++
++    def test_diff_bytes_are_distinct_from_instructions_and_serialization(self):
++        self.write('change.py','print(1)\n');self.commit();base=self.git('rev-parse','HEAD')
++        self.write('change.py','print(2)\n');self.commit()
++        text,revisions,inputs=review.evidence(self.root,['change.py'],base,'HEAD',['change.py'])
++        self.qualify_native();run=Execution(self.root,'review','contributors')
++        report=budget.admit(self.root,'codex',BINDING,text,self.schema,inputs,run,
++            sections={'diff':revisions['diff_visible_bytes'],'instructions/schema':100})
++        counts={r.get('source'):r['visible_bytes'] for r in report['largest_contributors']}
++        self.assertGreater(counts['diff'],0);self.assertIn('JSON serialization overhead',counts)
++

@@ -1,0 +1,26 @@
+{
+  "verdict": "ready",
+  "resolved": [
+    {
+      "finding": 1,
+      "status": "RESOLVED",
+      "evidence": "common/scripts/amc_check.py:926 checks committed child history and original reviewer content, while common/scripts/amc_check.py:911 permits outcome and decision appendices without changing review identity."
+    },
+    {
+      "finding": 2,
+      "status": "RESOLVED",
+      "evidence": "common/scripts/amc_check.py:1075 requires valid spec authority across base/current/fix snapshots and nonempty change checks, while allowing omitted optional doc_checks."
+    },
+    {
+      "finding": 3,
+      "status": "RESOLVED",
+      "evidence": "common/scripts/amc_check.py:1111 includes applicable glossary and plan-proposal companions across snapshots in the checked document scope and required frontmatter commands."
+    },
+    {
+      "finding": 4,
+      "status": "RESOLVED",
+      "evidence": "common/scripts/amc_check.py:1289 pins source before dispatch, common/scripts/amc_check.py:791 verifies recording-time source consistency, and common/scripts/amc_check.py:1204 uses that preserved binding for checker-only follow-up coverage with null native revisions."
+    }
+  ],
+  "findings": []
+}

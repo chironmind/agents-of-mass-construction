@@ -1,0 +1,35 @@
+{
+ "type": "rc2-code work orchestration mechanism (lap 7): bound by sha256 in the owner adoption; work code, not product code, not a child-packet input",
+ "verified_by": "rc2_code_dispatch.mechanism: at admission (copied into admission.json and the execution manifest), at record and at settlement, against the committed bytes and the loaded files; measure_lap7.py --mode adopted at the entry gate",
+ "route": {
+  "provider": "codex",
+  "fixture": "docs/supporting/codex-usage-feedback/dump/reviewer-fallback/native-product-fixture-1",
+  "binding": {
+   "model": "gpt-6.1-sol",
+   "effort": "xhigh"
+  },
+  "guard_limit": 588000,
+  "reserve": 12000,
+  "ceiling": 600000
+ },
+ "files": {
+  "codex/scripts/amc_core.py": "5fb8a2765204feea59fcb863a461a617b56b0d052febcccfeb12966f1b7113c0",
+  "codex/scripts/amc_evidence.py": "c7c02f27cadddf46cef789ba4625de2a45bd208b61cf8371dec37be8ca5a3b47",
+  "codex/scripts/amc_package.py": "7a449018e22776fa1f1a5d468e3a224b6452708f2e17c90d95ec6c0683479c0d",
+  "codex/scripts/amc_paths.py": "27acd1676da0d9a96229f59d15a7810ca181883bcc0e9a32e4a0e9d6c96362bc",
+  "codex/scripts/amc_review.py": "6da42d8a03946929beb22bf549b991d6cea71aaaa89b02ea69a42704a7efa4c9",
+  "codex/scripts/amc_review_budget.py": "27cee5a60f90f7e6eb386d283ae21eaaa85472673b19126259a52390fa2b4b83",
+  "codex/scripts/amc_review_codex.py": "15a1252ca090331188fa38f2f9b74bafdd650e925e7a2a8b706026ab28140385",
+  "codex/scripts/amc_rpc.py": "b51cbb026674c70cadb997cbf7addf19c010458ef2881982647e40c8d3c352f9",
+  "codex/scripts/amc_state.py": "a0e9807859bae71b3fabb2db288570d16173ecb1dbe46e629d3bce7f0a32141b",
+  "codex/scripts/amc_usage.py": "fd0c0c3b1acf7193ca0f92d5e8d5e4f7eaeb994c5a0a75b6991196f5ed39e79d",
+  "common/scripts/amc_check.py": "f291cbfff2e6d0f164abb9d611b5a08f04f6430c6e0002a5f802f2f520d69ace",
+  "common/scripts/amc_review_policy.py": "9875a40657eb3cfcb8b0b63dffff637376360fa33fcd65893c83e92002da48a8",
+  "docs/supporting/claude-reviewer-continuity/native-entry-amendment/packet_lossless_amendment.py": "43341f47a067a50313143bce059e7a99b16371eae10f650b96f0a7cc08d9f274",
+  "docs/supporting/claude-reviewer-continuity/native-entry-amendment/request_bytes.py": "2301159847118ede125977bd8eef3c7391b727159c1e71fd8d562ec2a6b31183",
+  "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-7/rc2_code_dispatch.py": "7bdb7fdf79e577846b12884eefcf85d7d8adf53391e4ab350d033975d53b1654",
+  "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-7/rc2_code_review.py": "ff11fee60e3dfd9daa3bd36760de8783c803df90bbd877a18739ee710d4801e2",
+  "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-7/rc2_code_split.py": "516c632f835e9fe5739a2810cf1f318fa2a205bf94847991a91d5440cb7b7ccb",
+  "docs/supporting/codex-usage-feedback/review_ledger.py": "846be0829dd431b3dfd66501e66c684d33b12caaf354d2b7c248cad0869113f5"
+ }
+}

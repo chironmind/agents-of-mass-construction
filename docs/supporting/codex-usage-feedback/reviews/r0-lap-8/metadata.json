@@ -1,0 +1,141 @@
+{
+  "provider": "codex",
+  "model": "gpt-6.1-sol",
+  "effort": "xhigh",
+  "session_id": "01a1d2a7-3b1d-7f03-bcab-8bb6232487ca",
+  "native_cli": "amc/0.167.2",
+  "prompt_sha256": "c4e62ab64534fee8fb5a445c6d207fd6088219a22e1a4837e463b57b42faa22b",
+  "complete_packet_sha256": "245918ffdadfbb1fe92606f5290de89471ddb2430cb1f498b5db1383b514a3f2",
+  "visible_bytes": 128891,
+  "context_window": 475000,
+  "native_tokens": {
+    "totalTokens": 47980,
+    "inputTokens": 44753,
+    "cachedInputTokens": 0,
+    "cacheWriteInputTokens": 0,
+    "outputTokens": 3227,
+    "reasoningOutputTokens": 2951
+  },
+  "inputs": [
+    {
+      "path": "docs/supporting/codex-usage-feedback/reviews/r0-lap-7/reply.json",
+      "sha256": "4ea04825cd774a85f71cfcc62ec3f895c9e316c628a32d0041934bea288a7ba3",
+      "raw_bytes": 3792,
+      "section_bytes": 4036
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/p1/sizing-lap-7-fixes.diff",
+      "sha256": "cc1e9716a6bb0da9168ce2af0776bbf386155b511b49533e8a16b198a143bd2f",
+      "raw_bytes": 29654,
+      "section_bytes": 31974
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/p1/sizing-amendment.md",
+      "sha256": "d676281ee5c0412f64eb21d99c713137f47464c2ea1aafbd8482d7ce25183499",
+      "raw_bytes": 5723,
+      "section_bytes": 6118
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/p1/sizing-lap-7-dispositions.md",
+      "sha256": "3d9c2a75726471575e13f63389d8857728bc17f21ec14f9144a98fa504541c65",
+      "raw_bytes": 1792,
+      "section_bytes": 1968
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/p1/measure_sizing_repair.py",
+      "sha256": "4a4f690a3bcec1653966aa63f9befa87638b98ce73f496844a35faeb69e9aeea",
+      "raw_bytes": 4814,
+      "section_bytes": 5174
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/p1/sizing-projections.json",
+      "sha256": "27d89388f11443c719eae43007ee21422d76ac8c3e5e12f2177078ee208b6561",
+      "raw_bytes": 11445,
+      "section_bytes": 12975
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/p1/sizing-lap-7-validation.json",
+      "sha256": "5df5a4f0dc938b5bc63c6bd2000fcdfbd01e14710ec8e45334b25f27670f2bfa",
+      "raw_bytes": 959,
+      "section_bytes": 1167
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/p1/extra-review-question.md",
+      "sha256": "253928d42b727527e024b7ccbbd528a88ca5928198fb46a04c8b4ad262aa5edd",
+      "raw_bytes": 2633,
+      "section_bytes": 2881
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/p1/sizing-repair-question.md",
+      "sha256": "fd2aad7bea5dd015bda4d5a819b206abeccfb04b6fd7e2b0bccf16a1035f01a4",
+      "raw_bytes": 3907,
+      "section_bytes": 4204
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/p1/r1-usage-after-sizing-review.json",
+      "sha256": "b26bc558dc903e9231a42e16320db85ac44c76e48752aa721014e974c9c24256",
+      "raw_bytes": 520,
+      "section_bytes": 665
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/p1/dispatch-preflight.json",
+      "sha256": "6885201b74bb5dfe6e1fc6b50db6549faea2439bd65a323ad5031529b3918aeb",
+      "raw_bytes": 5824,
+      "section_bytes": 6589
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/review_plan.py",
+      "sha256": "74a02bf3fbb4cc019d3038d34146f8e5bb57915982814312f3926e12f9f37665",
+      "raw_bytes": 14260,
+      "section_bytes": 15328
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/review-subjects.md",
+      "sha256": "bd23082f4671e3fe98dbb5ba6205999bd88dcbb6ce37b9817bb12da73cebf116",
+      "raw_bytes": 5110,
+      "section_bytes": 5361
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/reviewer-fallback/bridge-question.md",
+      "sha256": "9b9b32014b1be1e87a4ff1efec2640c997a14b1a127998823707b465e26ce6dc",
+      "raw_bytes": 3527,
+      "section_bytes": 3796
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/reviewer-fallback/native_bridge.py",
+      "sha256": "b3cb585e7720959ea458c7422d6b585db24ed4489f72a666dddfe35687a2ccc2",
+      "raw_bytes": 14162,
+      "section_bytes": 15235
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/reviewer-fallback/qualification/profile.json",
+      "sha256": "c59c7a71141bad213c84aec1f5011299e4176b8c96c7e9c87e4a24b76e9008de",
+      "raw_bytes": 503,
+      "section_bytes": 648
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/reviewer-fallback/qualification/probe-1/metadata.json",
+      "sha256": "93f47c8f8106e84c9315d8d14072c61f93222f99c4668c5d83fdc93d7bcd0e7b",
+      "raw_bytes": 1118,
+      "section_bytes": 1332
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/reviewer-fallback/qualification/report.md",
+      "sha256": "58a63777060624ddf12ce802a828fd9cee27ca582261722e1512b7a4554c4a30",
+      "raw_bytes": 2920,
+      "section_bytes": 3166
+    }
+  ],
+  "revisions": {
+    "head": "811c728d6f4f5f3fc2d9b128e3d3bb72929f46f3"
+  },
+  "review_relationship": "same-vendor independent fresh session",
+  "authority": {
+    "path": "docs/supporting/codex-usage-feedback/reviewer-fallback/bridge-question.md",
+    "sha256": "9b9b32014b1be1e87a4ff1efec2640c997a14b1a127998823707b465e26ce6dc"
+  },
+  "usage_admission": "ok",
+  "source_edits": false,
+  "observed_tool_items": [],
+  "admission_method": "conservative UTF-8 bytes plus explicit reserves; not exact tokenization"
+}

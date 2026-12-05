@@ -1,0 +1,27 @@
+--- docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-7/candidate-proposal.md (marked part)
++++ docs/supporting/claude-reviewer-continuity/resumption-2026-11-15/rc2-code/candidate-proposal.md (marked part)
+@@ -12,2 +12,2 @@
+-- The split is declared in `lap-4b/rc2-code-split-declaration.json`, reviewed at lap 4 and pinned unchanged.
+-- It takes effect only when an owner decision (`sizing-amendment/decision.md`) and an adoption record (`sizing-amendment/adoption.json`) bind the sha256 of this text, the declaration, `selection.json` and `mechanism.json`.
++- The split is declared in `rc2-code/rc2-code-split-declaration.json`: lap 4b's, reviewed at lap 4, rebased to `d10bf7bd`.
++- It takes effect only when a decision (`resumption-2026-11-15/decision.md`) and an adoption record (`resumption-2026-11-15/adoption.json`) bind the sha256 of this text, the declaration, `selection.json` and `mechanism.json`.
+@@ -41 +41 @@
+-- **Mechanism.** `mechanism.json` binds the work route and, by sha256, the controller, `rc2_code_dispatch.py`, `rc2_code_split.py`, the guard, the assembler, the ledger and every producer module the route loads. Admission and the execution manifest carry it. Admission, record and settlement verify it against the committed and the loaded bytes.
++- **Mechanism.** `mechanism.json` binds the work route and, by sha256, the controller, `rc2_code_dispatch.py`, `rc2_code_split.py`, the guard and the assembler; the current readiness reader, run only in its own process; and the frozen producer package (source revision `f885d693`, its proof and identity, and every module the route loads, each equal there, frozen and loaded). Admission and the execution manifest carry it. Admission, record and settlement verify it against the committed and the loaded bytes.
+@@ -44,2 +44,2 @@
+-  2. `python3 -I -B -m unittest discover -s docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-7 -p test_lap7.py` passes;
+-  3. `python3 -I -B docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-7/measure_lap7.py --mode adopted --revision <adoption-commit>` shows every child's L1 fitting and no forecast lap HIGH. It reads every input from that commit, checks baseline trees and the mechanism, refuses differing working copies or an unverified adoption, and never falls back to draft. `--mode draft` is labelled DRAFT and cannot satisfy this gate;
++  2. `python3 -I -B -m unittest discover -s docs/supporting/claude-reviewer-continuity/resumption-2026-11-15/rc2-code -p test_rc2.py` passes;
++  3. `python3 -I -B docs/supporting/claude-reviewer-continuity/resumption-2026-11-15/rc2-code/measure_rc2.py --mode adopted --revision <adoption-commit>` shows every child's L1 fitting and no forecast lap HIGH. It reads every input from that commit, checks baseline trees and the mechanism, refuses differing working copies or an unverified adoption, and never falls back to draft. `--mode draft` is labelled DRAFT and cannot satisfy this gate;
+@@ -93 +93 @@
+-7. Dispatch in this order:
++7. Dispatch in this order (*ready* as in step 8):
+@@ -98 +98 @@
+-8. Settle when every child's last lap is ready at the final tree, with zero canonical open findings and identical inputs (`rc2_code_dispatch.gate`), all suites pass and N1–N7 PASS.
++8. Settle when every child's last lap is effectively ready (the current readiness reader's `gate_complete` and effective `ready`, after recorded triage; raw records unchanged) at the final tree with identical inputs (`rc2_code_dispatch.gate`), all suites pass and N1–N7 PASS.
+@@ -109 +109 @@
+-- a finding at D1;
++- a blocking finding at D1;
+@@ -118 +118 @@
+-- **Amendment review calls** are forecast separately from code cycles.
++- **Amendment review calls:** none (owner stop).

@@ -1,0 +1,329 @@
+{
+ "type": "rc2-code split proposal manifest (owner decision only; not adopted, not reviewed)",
+ "pinned_starting_head": "ef7094d7e19096a617dedae0861316272d0d2713",
+ "transport": {
+  "S_logical_packet_bytes": 494709,
+  "S_plus_reserve": 506709,
+  "actual_request_projection_including_reserve": 510117,
+  "framing_serialized": {
+   "instructions_notice_shared_table": 13622,
+   "envelope": 1879
+  },
+  "inventory": [
+   {
+    "path": "docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/excerpts/split/transport-plan.md",
+    "serialized_section_bytes": 89395,
+    "raw_bytes": 87746,
+    "kind": "measured",
+    "sha256": "de6facd04afa4380c995b3121d34f5c3af6f640038839a1260c831a9933bbed4"
+   },
+   {
+    "path": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/adoption.json",
+    "serialized_section_bytes": 1902,
+    "raw_bytes": 2082,
+    "kind": "measured",
+    "sha256": "80f9032d0dbd5e16ff0a781ea8c7235b5fc1a2a7b363c80609283681b22d8a0a"
+   },
+   {
+    "path": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/plan-review-validation.json",
+    "serialized_section_bytes": 1598,
+    "raw_bytes": 1712,
+    "kind": "measured",
+    "sha256": "1b1554d06e6df8438ea343a70ff22571b416cd80f92302ec78a6d51b4bc5e55e"
+   },
+   {
+    "path": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/allowance-decision.md",
+    "serialized_section_bytes": 2760,
+    "raw_bytes": 2632,
+    "kind": "measured",
+    "sha256": "31692f3feae64d2d62b4fb7452dd4df8da9025dd99fd29d231fb5c08fe627550"
+   },
+   {
+    "path": "docs/supporting/claude-reviewer-continuity/approval.json",
+    "serialized_section_bytes": 1749,
+    "raw_bytes": 1746,
+    "kind": "measured",
+    "sha256": "45bae0559c30fb9820e7734e9f79fae3dd1e1c13f9e4d8d11561f698cbbe68f0"
+   },
+   {
+    "path": "docs/supporting/codex-usage-feedback/reviewer-continuity/claude-handoff.md",
+    "serialized_section_bytes": 2605,
+    "raw_bytes": 2483,
+    "kind": "measured",
+    "sha256": "9f31c581c958d8586cbfd070025838b0b88eaa1a45d2a6b89d2e49c6eb9d3658"
+   },
+   {
+    "path": "docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/excerpts/split/transport-parent-plan.md",
+    "serialized_section_bytes": 10520,
+    "raw_bytes": 10170,
+    "kind": "measured",
+    "sha256": "509a830383061d7b98e2d6d92aada281ffca4e16c47d61966cb9610c813d4384"
+   },
+   {
+    "path": "docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/excerpts/rc1-continuity.json",
+    "serialized_section_bytes": 4626,
+    "raw_bytes": 7206,
+    "kind": "measured",
+    "sha256": "e48acbca271e523eaccfba1d1af23bd8960032379286ddf3da690b4908464e6e"
+   },
+   {
+    "path": "docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/excerpts/split/transport-o1.json",
+    "serialized_section_bytes": 102433,
+    "raw_bytes": 155987,
+    "kind": "measured",
+    "sha256": "5653550e0a619f34d5a94fc3ab1afa7ee97089cc337540b90b441cbb279c2efb"
+   },
+   {
+    "path": "docs/supporting/claude-reviewer-continuity/rc2-protocol-observation-2.json",
+    "serialized_section_bytes": 32220,
+    "raw_bytes": 42230,
+    "kind": "measured",
+    "sha256": "b75cd8d3b22fef8ecf672c3356397c144ba8da2c201a150f9a225f41c3f02a41"
+   },
+   {
+    "path": "docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/excerpts/amc-check-interfaces.md",
+    "serialized_section_bytes": 19188,
+    "raw_bytes": 18227,
+    "kind": "measured",
+    "sha256": "5d257f36fbf005acd6d872b92a108d06c3f8b67dff417dc558225eea13f923e1"
+   },
+   {
+    "path": "common/schemas/review.schema.json",
+    "serialized_section_bytes": 1772,
+    "raw_bytes": 1497,
+    "kind": "measured",
+    "sha256": "8d9c7263285738d8adc54716ee408d0ad892132116f22b7482afe0b61f5a8d9f"
+   },
+   {
+    "path": "claude/scripts/amc_codex_rpc.py",
+    "serialized_section_bytes": 10727,
+    "raw_bytes": 10000,
+    "kind": "new-file allowance",
+    "sha256": null
+   },
+   {
+    "path": "claude/scripts/amc_codex_review.py",
+    "serialized_section_bytes": 64392,
+    "raw_bytes": 60000,
+    "kind": "new-file allowance",
+    "sha256": null
+   },
+   {
+    "path": "claude/tests/test_codex_review.py",
+    "serialized_section_bytes": 84948,
+    "raw_bytes": 78000,
+    "kind": "new-file allowance",
+    "sha256": null
+   },
+   {
+    "path": "docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/excerpts/split/transport-sees-host-surface.txt",
+    "serialized_section_bytes": 11192,
+    "raw_bytes": 10371,
+    "kind": "integration surface (base quote + allowance placeholder)",
+    "sha256": null
+   },
+   {
+    "path": "docs/supporting/claude-reviewer-continuity/rc2-native-qualification.json",
+    "serialized_section_bytes": 26839,
+    "raw_bytes": 25000,
+    "kind": "receipt allowance",
+    "sha256": null
+   },
+   {
+    "path": "docs/supporting/claude-reviewer-continuity/rc2-code-check-results.txt",
+    "serialized_section_bytes": 10342,
+    "raw_bytes": 10000,
+    "kind": "shared check results allowance",
+    "sha256": null
+   }
+  ]
+ },
+ "host": {
+  "S_logical_packet_bytes": 467268,
+  "S_plus_reserve": 479268,
+  "actual_request_projection_including_reserve": 482767,
+  "framing_serialized": {
+   "instructions_notice_shared_table": 8927,
+   "envelope": 1907
+  },
+  "inventory": [
+   {
+    "path": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/lap-7/candidate.md",
+    "serialized_section_bytes": 118303,
+    "raw_bytes": 116142,
+    "kind": "measured",
+    "sha256": "b6ee785a30eded42e19deea71cc4096d6a8a89ddc37e005c05e70a71cebb737d"
+   },
+   {
+    "path": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/adoption.json",
+    "serialized_section_bytes": 1901,
+    "raw_bytes": 2082,
+    "kind": "measured",
+    "sha256": "80f9032d0dbd5e16ff0a781ea8c7235b5fc1a2a7b363c80609283681b22d8a0a"
+   },
+   {
+    "path": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/plan-review-validation.json",
+    "serialized_section_bytes": 1597,
+    "raw_bytes": 1712,
+    "kind": "measured",
+    "sha256": "1b1554d06e6df8438ea343a70ff22571b416cd80f92302ec78a6d51b4bc5e55e"
+   },
+   {
+    "path": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/allowance-decision.md",
+    "serialized_section_bytes": 2760,
+    "raw_bytes": 2632,
+    "kind": "measured",
+    "sha256": "31692f3feae64d2d62b4fb7452dd4df8da9025dd99fd29d231fb5c08fe627550"
+   },
+   {
+    "path": "docs/supporting/claude-reviewer-continuity/approval.json",
+    "serialized_section_bytes": 1792,
+    "raw_bytes": 1746,
+    "kind": "measured",
+    "sha256": "45bae0559c30fb9820e7734e9f79fae3dd1e1c13f9e4d8d11561f698cbbe68f0"
+   },
+   {
+    "path": "docs/supporting/codex-usage-feedback/reviewer-continuity/approval.json",
+    "serialized_section_bytes": 2073,
+    "raw_bytes": 2118,
+    "kind": "measured",
+    "sha256": "151e3d675787368007fa8f05eb1982ce79909a4df12931d4300c5788262cfc8c"
+   },
+   {
+    "path": "docs/supporting/codex-usage-feedback/reviewer-continuity/claude-handoff.md",
+    "serialized_section_bytes": 2605,
+    "raw_bytes": 2483,
+    "kind": "measured",
+    "sha256": "9f31c581c958d8586cbfd070025838b0b88eaa1a45d2a6b89d2e49c6eb9d3658"
+   },
+   {
+    "path": "docs/supporting/codex-usage-feedback/reviewer-continuity/claude-protected-wording.diff",
+    "serialized_section_bytes": 1332,
+    "raw_bytes": 1217,
+    "kind": "measured",
+    "sha256": "75441e90e5a0d4e4a6edcfc6e709bdd4b44fb740c9c3fd20bd15f98c990560bc"
+   },
+   {
+    "path": "docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/excerpts/split/host-parent-plan.md",
+    "serialized_section_bytes": 16544,
+    "raw_bytes": 16068,
+    "kind": "measured",
+    "sha256": "4453f14fb8aa88f11c9870211b00ef3b55c9adc83d95cf1088c0a471a7a81a5d"
+   },
+   {
+    "path": "docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/excerpts/rc1-continuity.json",
+    "serialized_section_bytes": 4800,
+    "raw_bytes": 7206,
+    "kind": "measured",
+    "sha256": "e48acbca271e523eaccfba1d1af23bd8960032379286ddf3da690b4908464e6e"
+   },
+   {
+    "path": "docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/excerpts/split/host-o1-excerpt.json",
+    "serialized_section_bytes": 14013,
+    "raw_bytes": 26024,
+    "kind": "measured",
+    "sha256": "332a574f8be52d46f7a186a9a923de69c2a0350b8fc4274000b8ef7a78524a6f"
+   },
+   {
+    "path": "docs/supporting/claude-reviewer-continuity/rc2-protocol-observation-2.json",
+    "serialized_section_bytes": 34426,
+    "raw_bytes": 42230,
+    "kind": "measured",
+    "sha256": "b75cd8d3b22fef8ecf672c3356397c144ba8da2c201a150f9a225f41c3f02a41"
+   },
+   {
+    "path": "docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/excerpts/split/host-amc-check-interfaces.md",
+    "serialized_section_bytes": 10492,
+    "raw_bytes": 9690,
+    "kind": "measured",
+    "sha256": "0e73e08d7e761e29f6d46107861d23e7d5c7d9c56b1a2c74c17deca187861f19"
+   },
+   {
+    "path": "common/schemas/review.schema.json",
+    "serialized_section_bytes": 1772,
+    "raw_bytes": 1497,
+    "kind": "measured",
+    "sha256": "8d9c7263285738d8adc54716ee408d0ad892132116f22b7482afe0b61f5a8d9f"
+   },
+   {
+    "path": "claude/CHARTER.md",
+    "serialized_section_bytes": 3345,
+    "raw_bytes": 3248,
+    "kind": "candidate body",
+    "sha256": null
+   },
+   {
+    "path": "claude/reference/host-claude.md",
+    "serialized_section_bytes": 29159,
+    "raw_bytes": 28151,
+    "kind": "candidate body",
+    "sha256": null
+   },
+   {
+    "path": "claude/scripts/amc_host.py",
+    "serialized_section_bytes": 35855,
+    "raw_bytes": 33435,
+    "kind": "candidate body",
+    "sha256": null
+   },
+   {
+    "path": "claude/tests/test_usage.py",
+    "serialized_section_bytes": 31622,
+    "raw_bytes": 29039,
+    "kind": "candidate body",
+    "sha256": null
+   },
+   {
+    "path": "claude/tests/test_host_layer.py",
+    "serialized_section_bytes": 10706,
+    "raw_bytes": 9854,
+    "kind": "candidate body",
+    "sha256": null
+   },
+   {
+    "path": "claude/GLOSSARY.md",
+    "serialized_section_bytes": 3655,
+    "raw_bytes": 3549,
+    "kind": "candidate body",
+    "sha256": null
+   },
+   {
+    "path": "claude/AGENTS.md",
+    "serialized_section_bytes": 20387,
+    "raw_bytes": 19824,
+    "kind": "candidate body",
+    "sha256": null
+   },
+   {
+    "path": "docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/excerpts/split/host-sees-transport-surface.txt",
+    "serialized_section_bytes": 12981,
+    "raw_bytes": 12000,
+    "kind": "integration surface (base quote + allowance placeholder)",
+    "sha256": null
+   },
+   {
+    "path": "docs/supporting/claude-reviewer-continuity/rc2-native-qualification.json",
+    "serialized_section_bytes": 26839,
+    "raw_bytes": 25000,
+    "kind": "receipt allowance",
+    "sha256": null
+   },
+   {
+    "path": "docs/supporting/claude-reviewer-continuity/rc2-code-lap-1.change-map.diff",
+    "serialized_section_bytes": 57133,
+    "raw_bytes": 53236,
+    "kind": "change-map bound: removed regions + 1 x growth + 15,000 (proposal)",
+    "sha256": null
+   },
+   {
+    "path": "docs/supporting/claude-reviewer-continuity/rc2-code-check-results.txt",
+    "serialized_section_bytes": 10342,
+    "raw_bytes": 10000,
+    "kind": "shared check results allowance",
+    "sha256": null
+   }
+  ]
+ },
+ "change_map_bound": 53236,
+ "diff_bound_current_plan": 83827
+}

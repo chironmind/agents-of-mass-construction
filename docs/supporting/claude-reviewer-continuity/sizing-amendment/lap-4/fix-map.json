@@ -1,0 +1,65 @@
+{
+ "type": "lap-3 to lap-4 fix map",
+ "reviewed_lap3_commit": "ed754fd8ff09f0ee28dc4f2384189b701b911079",
+ "lap3": {
+  "candidate-proposal.md": {
+   "sha256": "d3dd4adc7bf91f92b059f28de8fe082dd8bf08ed5ec468f61e34b95251b00d56",
+   "fate": "corrected: lap-4/candidate-proposal.md"
+  },
+  "estimate.json": {
+   "sha256": "f31f68c229d678d871203d9713732c9be4646f6b2bbf978b89acb5a2d6a310c9",
+   "fate": "regenerated: lap-4/estimate.json"
+  },
+  "fix-map.json": {
+   "sha256": "7da67b849c8aa87b7b8fcd5c6d825c3422bf41c69d0b3acdd94dbb3bb616eb70",
+   "fate": "regenerated: lap-4/fix-map.json"
+  },
+  "forecast.json": {
+   "sha256": "5d4a71dfbf49becfef866155d27ee1f24b5597b622914a425ce2cdf64b204136",
+   "fate": "regenerated: lap-4/forecast.json"
+  },
+  "manifest.json": {
+   "sha256": "c71afcea9873def91c9dbf3673b1c4b85f33f35d2554369c8ebeff936fa298fe",
+   "fate": "regenerated: lap-4/manifest.json"
+  },
+  "measure_lap3.py": {
+   "sha256": "f8ad7de3818508f95b853d6693b3b51dd5704befe1c572ae5c77376106975715",
+   "fate": "corrected: lap-4/measure_lap4.py (assembled per-lap packets, per-lap context)"
+  },
+  "rc2_code_split.py": {
+   "sha256": "0290c58bc1cccda7eb8a724f9349a35db325328a45564098f6abd3a6e05acd8f",
+   "fate": "corrected: lap-4/rc2_code_split.py (authority, derived inventory, persisted admission, dispatch chain)"
+  },
+  "responses.md": {
+   "sha256": "36a9cba52d661f65e0c0855968dee1488245e1639f958c1d5061c328f4a474f8",
+   "fate": "superseded: lap-4/responses.md"
+  },
+  "select_sources.py": {
+   "sha256": "5e14e6b2884ebc41ba6339e2815371293199e9b29912aa066f5f2818948af930",
+   "fate": "reused unchanged by pinned path"
+  },
+  "selection.json": {
+   "sha256": "446257861a7c1ba2e51b8058b51458962085188ada220e90dc4fab20311ef07f",
+   "fate": "corrected: lap-4/selection.json (records, per_lap, lap-4 paths)"
+  },
+  "test_lap3.py": {
+   "sha256": "1d4b2ca823d6b6e42f9eb06f0526dab53ad3c07aec495a4e011ae6d7a786e8a0",
+   "fate": "superseded: lap-4/test_lap4.py"
+  }
+ },
+ "lap4": {
+  "candidate-proposal.md": "7912342fae74173d16b2a08aa5938ab8cca7fed9c9823b547b22e25b65a8dc56",
+  "measure_lap4.py": "859ee454f159d90bf4fb340fa2f055bcbc27b817ae113b684deb0efe1410db05",
+  "rc2_code_split.py": "e7fb2352731549bb05ffbcb1ebb195c90aca95bf0c432844a980eabedf8a41f3",
+  "responses.md": "7e5ceff6c21431d058d6ac79127f04fc8fcd9bc035d274e6ea0bd6060bf804e2",
+  "selection.json": "cb03909134c8a11c2b2372d89fe88bb0c82b3c197c18f7d83d5e89eb5801b36c",
+  "test_lap4.py": "a5bfee8f31b2210caa90dfd96a6be120616f746a5bc1682d6ffeee7074db043e"
+ },
+ "findings": {
+  "L1-1": "L3-1",
+  "L2-1": "L3-2",
+  "L1-5": "L3-3",
+  "L2-3": "L3-3",
+  "L3-4": "L3-4"
+ }
+}

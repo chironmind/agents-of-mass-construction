@@ -1,0 +1,20 @@
+{
+  "command": [
+    "codex",
+    "sandbox",
+    "-C",
+    "~/Projects/amc/docs/supporting/codex-plugin/run5-fixes/private/qualification",
+    "-P",
+    "amc-demo",
+    "-c",
+    "permissions.amc-demo={extends=\":workspace\",filesystem={\":workspace_roots\"={archive=\"deny\"}},network={enabled=true}}",
+    "python3",
+    "-c",
+    "import json,os,socket,sys\nfrom pathlib import Path\nsys.path.insert(0,sys.argv[1])\nimport amc_check\nroot=Path.cwd()\ntry:\n    (root/'archive/prior.md').read_text();denied=False\nexcept PermissionError:denied=True\ndirty=amc_check._dirty(root)\ndns=bool(socket.getaddrinfo('api.anthropic.com',443))\nresult={'archive_read_denied':denied,'unexpected_active_file_detected':'unexpected.py' in dirty,'archive_absent_from_scope':not any(p.startswith('archive/') for p in dirty),'dns_resolved':dns}\nprint(json.dumps(result))\nassert all(result.values()),result\n",
+    "~/Projects/amc/codex/scripts"
+  ],
+  "exit_code": 0,
+  "stdout": "{\"archive_read_denied\": true, \"unexpected_active_file_detected\": true, \"archive_absent_from_scope\": true, \"dns_resolved\": true}\n",
+  "stderr": "AMC status scope: active project; historical archive/ excluded explicitly.\n",
+  "source": "Retry only failed native sandbox probe; successful preflight not repeated."
+}

@@ -1,0 +1,198 @@
+{
+  "subject": "R4",
+  "lap": 2,
+  "limit": 5,
+  "source_product_head": "17ccc3aab2843079b5e21b30562746b77a804284",
+  "baseline_product": "9ff7fe2a50043d8be078f63ab3652463de98768c",
+  "serialized_wire_bytes": 587454,
+  "serialized_wire_sha256": "a41ee5ef521d378b3c46794a15eefb0e6dfa50450c67b9c4984713acc14f6d6b",
+  "transport_reserve_bytes": 12000,
+  "total_with_reserves": 599454,
+  "ceiling_bytes": 600000,
+  "headroom_after_reserves": 546,
+  "dispatch_fit": true,
+  "original_diff_bytes": 161537,
+  "original_diff_sha256": "5f7876573ecc2551199fa4e2a644e680fb23ea22e2149d501511d221366d72af",
+  "followup_diff_bytes": 11334,
+  "followup_diff_sha256": "670dbfc3f1bf50370dd0e4f271ccc5c2521775e8fd34fa425387bea8aca9e3b5",
+  "raw_diff_bytes": 173058,
+  "raw_diff_sha256": "8d391c087c68f7e1a193aee24919cefb253b7a993da0f2fe0e65c0b0a3dd2cf3",
+  "diff_reconstruction_verified": true,
+  "packet_content_bytes": 568740,
+  "packet_content_sha256": "08a66bf495ae6009c21439094d77fc4b2f6af369c7511c772450ebc4c06c85ca",
+  "inputs": [
+    {
+      "path": "docs/supporting/codex-usage-feedback/resumption-2026-11-16/r4-lap2-preparation/r4-selection.md",
+      "sha256": "badb17b10e34f4d34fa98fc64454c33ce403cc6f586930e00d49a5e415741ef7",
+      "raw_bytes": 1231,
+      "section_bytes": 1335
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/resumption-2026-11-16/r4-lap2-preparation/r4-inventory.json",
+      "sha256": "19f161e155ec3011968bd77cb815439ba932e3d5ad68a10bcafda96c447d9746",
+      "raw_bytes": 3827,
+      "section_bytes": 3928
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/resumption-2026-11-16/r4-lap2-preparation/r4-change.json",
+      "sha256": "569695b47c81a6a5f44f51f5af350d1f3c3feaa1d614b3823fa9fa8efcbb721c",
+      "raw_bytes": 94118,
+      "section_bytes": 94032
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/resumption-2026-11-16/r4-lap2-preparation/r4-approved-context.md",
+      "sha256": "f6a4d1a11218b9d1df0b55eee7eb626ff6bcd591386828ebf650d477b89c7fe3",
+      "raw_bytes": 23275,
+      "section_bytes": 23386
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/resumption-2026-11-16/r4-lap2-preparation/r4-interface-extracts.md",
+      "sha256": "b680f88e85068bb222dd0a8602d4991d49d6dba0a3d0c4d3485d7b4250acd610",
+      "raw_bytes": 355797,
+      "section_bytes": 355910
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/resumption-2026-11-16/r4-lap2-preparation/r4-p5-h3-context.md",
+      "sha256": "8c2cd9fe6b8d7d9dd2099352d0c0223368ae94a830b8580ebcc0058150246f8f",
+      "raw_bytes": 3563,
+      "section_bytes": 3671
+    },
+    {
+      "path": "codex/codex-defaults.json",
+      "sha256": "0462ec82dacb4840e2dbc0e197dbc1efb95ea5d6cd832ffaf3b3c36676695e56",
+      "raw_bytes": 721,
+      "section_bytes": 778
+    },
+    {
+      "path": "codex/CHARTER.md",
+      "sha256": "623e806021770402ecbf308c4b57baec8761741f4f7f65c387f5474a163743d7",
+      "raw_bytes": 5311,
+      "section_bytes": 5372
+    },
+    {
+      "path": "codex/scripts/amc_core.py",
+      "sha256": "5fb8a2765204feea59fcb863a461a617b56b0d052febcccfeb12966f1b7113c0",
+      "raw_bytes": 789,
+      "section_bytes": 833
+    },
+    {
+      "path": "codex/scripts/amc_paths.py",
+      "sha256": "27acd1676da0d9a96229f59d15a7810ca181883bcc0e9a32e4a0e9d6c96362bc",
+      "raw_bytes": 613,
+      "section_bytes": 658
+    },
+    {
+      "path": "codex/scripts/amc_package.py",
+      "sha256": "7a449018e22776fa1f1a5d468e3a224b6452708f2e17c90d95ec6c0683479c0d",
+      "raw_bytes": 3299,
+      "section_bytes": 3372
+    },
+    {
+      "path": "codex/tests/test_deliverables.py",
+      "sha256": "7d5064a96ed42451cd2b555f6227a3379b07bedd1aeb43b269a0e94e2610fdaa",
+      "raw_bytes": 16442,
+      "section_bytes": 16638
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/approval.md",
+      "sha256": "513b304e3c6ca5eee1afb92452c228988753095b8bf0c2dd5b4469aee57a6397",
+      "raw_bytes": 2211,
+      "section_bytes": 2269
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/resumption-2026-11-15/protected-wording-approval.json",
+      "sha256": "160253a5b82aa7b953ee59f9f3e89b48e5f2bfebdd7109e061f8fc54e0323e95",
+      "raw_bytes": 1349,
+      "section_bytes": 1392
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/resumption-2026-11-15/local-inventory-correction.md",
+      "sha256": "168b7b1f3c5c59f378a5043db4f35500dd7a74643d722744dcabe61aa6c55c54",
+      "raw_bytes": 1506,
+      "section_bytes": 1604
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/resumption-2026-11-15/readiness-inventory-correction.md",
+      "sha256": "9bece0f800120d74123a33697ac42f4278e3e3f50f27322d244df3f62704960c",
+      "raw_bytes": 1851,
+      "section_bytes": 1953
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/resumption-2026-11-16/r4-lap2-preparation/rc3-context.json",
+      "sha256": "309a8e15901cded3d4344da429a2757108de63c49012e70f3e76033233d366ba",
+      "raw_bytes": 3384,
+      "section_bytes": 2941
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/reviewer-continuity/rc3/offline-triage.md",
+      "sha256": "4603bf8c8907a6cd4773b0d80c9275c01eeed66efff37a73f43ef60daa68cdb4",
+      "raw_bytes": 4158,
+      "section_bytes": 4246
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/reviews/r3-lap-2/triage.md",
+      "sha256": "32afa7f426bd2280746a959bfc934f25959c15ee8d339fd9719be1157001707a",
+      "raw_bytes": 8581,
+      "section_bytes": 8654
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/reviews/r3-lap-2/closeout.json",
+      "sha256": "9d0f46aef1c5569088af035dc2ff8bc8172f73dbd2d9aa5a21b9b963a2b951ca",
+      "raw_bytes": 1040,
+      "section_bytes": 934
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/resumption-2026-11-16/reviews-resumed.md",
+      "sha256": "8eeb0114294a483780271602362a8a4cf42fb424f38c45e8e80d1c917dbc990e",
+      "raw_bytes": 1136,
+      "section_bytes": 1223
+    },
+    {
+      "path": "docs/supporting/review-policy.md",
+      "sha256": "39731d5f9c05dfb9f5ea885d944b0e68548858389ae0e4c788f343239deef345",
+      "raw_bytes": 1815,
+      "section_bytes": 1866
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/resumption-2026-11-16/r4-lap2-preparation/authority-context.md",
+      "sha256": "8f0d5d1cdbaa2640f208fe7e697f45dcb9d662314820ce32962fd3cbe2c6d079",
+      "raw_bytes": 9860,
+      "section_bytes": 9969
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/resumption-2026-11-16/r4-lap2-preparation/historical-package.json",
+      "sha256": "0f62d20c5832deb2ae04abf93675c6d53c44bb60348de792cf6f4e71108df60b",
+      "raw_bytes": 1271,
+      "section_bytes": 1047
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/reviews/r4-lap-1/reply.json",
+      "sha256": "8e6b69fc1d9c214cec8c8e4658ecf603c41283089f6e32124ffd5d50bbeb844e",
+      "raw_bytes": 5677,
+      "section_bytes": 5480
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/reviews/r4-lap-1/triage.md",
+      "sha256": "2b87fc2e57194b448f26b55d04203e81c842d814f81869adb39ec6ac758b6f3f",
+      "raw_bytes": 7803,
+      "section_bytes": 7876
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/reviews/r4-lap-1/investigation.json",
+      "sha256": "bbdf8bc8eb6b4276ddcd78d482d8bc5fe56a791c4f455d98793e1eebb4165c4a",
+      "raw_bytes": 1483,
+      "section_bytes": 1111
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/reviews/r4-lap-1/validation.json",
+      "sha256": "9e00f54cdcfecd672c298387cd681dfd762b14b6cb5d891c940c4582d94206e3",
+      "raw_bytes": 3935,
+      "section_bytes": 3465
+    }
+  ],
+  "assembler_lossless": {
+    "json_documents": 9,
+    "shared_objects": 6,
+    "verification": "Every expanded JSON document equals the canonical original, including types. All other full bodies retained."
+  }
+}

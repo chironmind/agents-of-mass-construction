@@ -1,0 +1,20 @@
+{
+  "status": "owner-stopped-further-reviews",
+  "owner_instructions_verbatim": [
+    "Do not do another round of reviews after that, we've been burning through tokens and I don't understand why, can you list me the defects that have been flagged in each review round while we wait",
+    "It feels like we're in an infinite loop, are any of these defects realistic or is this a case that Claude is going to keep finding things? It's also ok to have known issues open, we don't have to fix every single thing"
+  ],
+  "execution_decision": "Do not launch any new independent review, including prepared but unsent lap7. Let the already-running Claude L6-1 correction finish, perform bounded local verification, record it as not independently re-reviewed, and stop the review loop.",
+  "at_instruction": {
+    "completed_independent_reviews": 6,
+    "allowance": 10,
+    "canonical_open": [
+      "L6-1"
+    ],
+    "all_22_earlier_finding_ids_resolved": true,
+    "author_session": "d09f4095-296f-428f-a3a3-d753a826102a",
+    "running_task": "RC2-sizing-lap7-author",
+    "independent_lap7_dispatched": false
+  },
+  "scope": "Overrides automatic follow-up review for this correction. General willingness to retain known issues is recorded; no specific unresolved defect is falsely marked accepted or independently resolved. Does not adopt the amendment or authorize product code, merge or publication."
+}

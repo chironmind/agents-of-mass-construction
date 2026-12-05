@@ -1,0 +1,741 @@
+{
+  "status": "pre-code-sizing-only; partition remains unapproved",
+  "source_revision": "4459a6f36b90db3cea3f83f9a7a9f6c348009bed",
+  "generator_sha256": "7df8a9295fe66f0e5477344e1726f7bd3fb06e72b1f57008d72905f7fea2d3a0",
+  "assembler_sha256": "dade9f12dfc99b54e44e63504aebb137ea85252263444714de449258452467a7",
+  "native_source_binding": {
+    "amc_review_codex.py": "e4bba5e9fc9a61554a26e00913305de0c5492fd5c9f5b415ee0e6bfd2057ad8a",
+    "amc_rpc.py": "b51cbb026674c70cadb997cbf7addf19c010458ef2881982647e40c8d3c352f9",
+    "amc_review.py": "2a3fe15ef6a32f9c9e45b3e3d90d58397854e46187915cba91fb37305918ee1f"
+  },
+  "qualified_ceiling": 600000,
+  "wire_reserve_each_lap": 12000,
+  "partition_authority_reserve_each_lap": 32000,
+  "later_fix_source_growth_each_lap": 32000,
+  "lap2_full_patch_growth": 32000,
+  "current_fix_diff": 32000,
+  "carried_findings_and_metadata": 40000,
+  "dispositions": 10000,
+  "formula_lap1": "serialized existing files + existing-file growth + new-file bodies + complete existing-file patch/manifest + validation + prior-component growth + wire reserve + applicable partition authority",
+  "formula_lap2": "lap1 + source growth + complete-patch growth + fix diff + carried findings/metadata + dispositions",
+  "formula_lap3_onward": "lap1 - original complete patch/manifest + accumulated source growth + current fix diff + carried findings/metadata + dispositions",
+  "subjects": {
+    "R2-unsplit": {
+      "known_existing_logical_bytes": 473845,
+      "existing_packet_sha256": "56bc1317dcc3fa5984e2a18c5f1bb343feb6b704ec079aaf7491fe1c7e03c824",
+      "existing_inputs": [
+        {
+          "path": "common/scripts/amc_check.py",
+          "sha256": "604b880641ee3d60d3793064fc493cfc4791ece439b61712c884242468d9b3a0",
+          "raw_bytes": 61114,
+          "section_bytes": 67767
+        },
+        {
+          "path": "common/reference/stage-common.md",
+          "sha256": "ebfda26fa5d24919f7cc63fe74931103a5ffaf21d955018ab5ee439a68774264",
+          "raw_bytes": 40030,
+          "section_bytes": 42749
+        },
+        {
+          "path": "common/tests/test_amc_check.py",
+          "sha256": "c6852ed6a154ca4f99149bc4f878ae5dd6f55ad417ca3d2ac3680b513029b4cf",
+          "raw_bytes": 56656,
+          "section_bytes": 62154
+        },
+        {
+          "path": "common/tests/test_common_layer.py",
+          "sha256": "be4d2d15498eb27e871eee0f51513a6006a27c285a765237d9dbba79ca4e4f92",
+          "raw_bytes": 3159,
+          "section_bytes": 3500
+        },
+        {
+          "path": "codex/scripts/amc_review.py",
+          "sha256": "2a3fe15ef6a32f9c9e45b3e3d90d58397854e46187915cba91fb37305918ee1f",
+          "raw_bytes": 37911,
+          "section_bytes": 41030
+        },
+        {
+          "path": "codex/scripts/amc_state.py",
+          "sha256": "2f97eda36fd59ebc243d60e1aef6349ad9461db987bdabcc43a376d9f0e6786e",
+          "raw_bytes": 10536,
+          "section_bytes": 11584
+        },
+        {
+          "path": "codex/scripts/amc_preflight.py",
+          "sha256": "e137f94d20e8ee1e6295cc27c732c8521dfad275ff44cb4e61774c4460fe015e",
+          "raw_bytes": 4906,
+          "section_bytes": 5264
+        },
+        {
+          "path": "codex/codex-defaults.json",
+          "sha256": "d071c3236070979083a5fd65ce2a4c8854f3ec8e5fb57c55deddb6662e0dfcf9",
+          "raw_bytes": 342,
+          "section_bytes": 439
+        },
+        {
+          "path": "codex/reference/host-codex.md",
+          "sha256": "d60e623ed99d75e5eca7a3e8ea7d548a74ec40cb29f22c6ce40e9df975692cc7",
+          "raw_bytes": 37576,
+          "section_bytes": 39997
+        },
+        {
+          "path": "codex/tests/test_runtime.py",
+          "sha256": "6595e407723f9cf8ff26a429702796586f2fcefa35610c2df141acf0e824aec3",
+          "raw_bytes": 27217,
+          "section_bytes": 28946
+        },
+        {
+          "path": "codex/tests/test_evidence.py",
+          "sha256": "273b1d9df2b30d360e396bb5f46a9f7fc647c78f030a7d62963d9d76e60d9b79",
+          "raw_bytes": 18623,
+          "section_bytes": 20058
+        },
+        {
+          "path": "codex/tests/test_iteration.py",
+          "sha256": "eb9d9af487f73fcf9c691b852d735f955d738cc08c6dcb8c951cf19f9e2cccec",
+          "raw_bytes": 36103,
+          "section_bytes": 38819
+        },
+        {
+          "path": "codex/scripts/amc_review_codex.py",
+          "sha256": "e4bba5e9fc9a61554a26e00913305de0c5492fd5c9f5b415ee0e6bfd2057ad8a",
+          "raw_bytes": 16995,
+          "section_bytes": 18380
+        },
+        {
+          "path": "codex/scripts/amc_evidence.py",
+          "sha256": "c7c02f27cadddf46cef789ba4625de2a45bd208b61cf8371dec37be8ca5a3b47",
+          "raw_bytes": 6958,
+          "section_bytes": 7654
+        },
+        {
+          "path": "codex/scripts/amc_usage.py",
+          "sha256": "99e9efc6933614d4d42940b5bce82174f76a06326ea4258d390e5a9e0e0eacde",
+          "raw_bytes": 19744,
+          "section_bytes": 21537
+        },
+        {
+          "path": "codex/scripts/amc_rpc.py",
+          "sha256": "b51cbb026674c70cadb997cbf7addf19c010458ef2881982647e40c8d3c352f9",
+          "raw_bytes": 6017,
+          "section_bytes": 6673
+        },
+        {
+          "path": "codex/scripts/amc_paths.py",
+          "sha256": "27acd1676da0d9a96229f59d15a7810ca181883bcc0e9a32e4a0e9d6c96362bc",
+          "raw_bytes": 613,
+          "section_bytes": 695
+        },
+        {
+          "path": "codex/scripts/amc_core.py",
+          "sha256": "5fb8a2765204feea59fcb863a461a617b56b0d052febcccfeb12966f1b7113c0",
+          "raw_bytes": 789,
+          "section_bytes": 902
+        },
+        {
+          "path": "common/scripts/amc_review_policy.py",
+          "sha256": "9875a40657eb3cfcb8b0b63dffff637376360fa33fcd65893c83e92002da48a8",
+          "raw_bytes": 2188,
+          "section_bytes": 2379
+        },
+        {
+          "path": "docs/supporting/codex-usage-feedback/p2/r2-authority-context.md",
+          "sha256": "ebeab1f1b7b3538b15ca42731abb2bb2390d01959d0158adccf1919b25642a99",
+          "raw_bytes": 12209,
+          "section_bytes": 12899
+        },
+        {
+          "path": "docs/supporting/codex-usage-feedback/review-subjects.md",
+          "sha256": "bd23082f4671e3fe98dbb5ba6205999bd88dcbb6ce37b9817bb12da73cebf116",
+          "raw_bytes": 5110,
+          "section_bytes": 5361
+        },
+        {
+          "path": "docs/supporting/codex-usage-feedback/approval.md",
+          "sha256": "513b304e3c6ca5eee1afb92452c228988753095b8bf0c2dd5b4469aee57a6397",
+          "raw_bytes": 2211,
+          "section_bytes": 2427
+        },
+        {
+          "path": "docs/supporting/codex-usage-feedback/p2/amendment-approval.md",
+          "sha256": "2c7210686988538db23241eff5890fa4486e1cbc55f62286cb2316ded781579a",
+          "raw_bytes": 1100,
+          "section_bytes": 1233
+        },
+        {
+          "path": "docs/supporting/codex-usage-feedback/p2/amendment-approval-question.json",
+          "sha256": "cf9d45863ba7745e54ee8c2ff147dd6078e2f7297f4ef2e3947733ae99211567",
+          "raw_bytes": 1455,
+          "section_bytes": 1603
+        },
+        {
+          "path": "docs/supporting/codex-usage-feedback/p2/review-closeout.md",
+          "sha256": "87c64a862f2a4f02216b7c51faa45bc287b1ecfc93319b20db9c4743d7ba7192",
+          "raw_bytes": 2731,
+          "section_bytes": 2949
+        },
+        {
+          "path": "docs/supporting/codex-usage-feedback/p2/review-validation.json",
+          "sha256": "d1c654902e49e15cc447af1d0c49a4957e5227000b96f1a6e80fb3d876fa1e1a",
+          "raw_bytes": 2024,
+          "section_bytes": 2282
+        },
+        {
+          "path": "docs/supporting/codex-usage-feedback/reviewer-fallback/qualification/product-probe-3.json",
+          "sha256": "153bd0de727645f7f0fa2a4d3a34461765eaf8816be126f455982c830530a2de",
+          "raw_bytes": 2676,
+          "section_bytes": 3041
+        },
+        {
+          "path": "docs/supporting/codex-usage-feedback/reviewer-fallback/qualification/product-probe-3-metadata.json",
+          "sha256": "da725bf7ba6a0bacf51bbd3abbd35a3daa0a4092513b2db151caf34b9c48b467",
+          "raw_bytes": 3906,
+          "section_bytes": 4551
+        }
+      ],
+      "allowances": {
+        "growth": 45000,
+        "new_files": 28000,
+        "diff": 53000,
+        "validation": 18000,
+        "dependency_growth": 0,
+        "laps": 5,
+        "partition_authority": 0
+      },
+      "projected_laps": {
+        "1": {
+          "bytes": 629845,
+          "headroom": -29845
+        },
+        "2": {
+          "bytes": 775845,
+          "headroom": -175845
+        },
+        "3": {
+          "bytes": 722845,
+          "headroom": -122845
+        },
+        "4": {
+          "bytes": 754845,
+          "headroom": -154845
+        },
+        "5": {
+          "bytes": 786845,
+          "headroom": -186845
+        }
+      },
+      "fits": false,
+      "largest_projected_bytes": 786845
+    },
+    "R2-A": {
+      "known_existing_logical_bytes": 305353,
+      "existing_packet_sha256": "794808a53615db236062ae4948fa01021a2f698a1756f5f11bc0baabc6db37db",
+      "existing_inputs": [
+        {
+          "path": "common/scripts/amc_check.py",
+          "sha256": "604b880641ee3d60d3793064fc493cfc4791ece439b61712c884242468d9b3a0",
+          "raw_bytes": 61114,
+          "section_bytes": 67767
+        },
+        {
+          "path": "common/reference/stage-common.md",
+          "sha256": "ebfda26fa5d24919f7cc63fe74931103a5ffaf21d955018ab5ee439a68774264",
+          "raw_bytes": 40030,
+          "section_bytes": 42749
+        },
+        {
+          "path": "common/tests/test_amc_check.py",
+          "sha256": "c6852ed6a154ca4f99149bc4f878ae5dd6f55ad417ca3d2ac3680b513029b4cf",
+          "raw_bytes": 56656,
+          "section_bytes": 62154
+        },
+        {
+          "path": "common/tests/test_common_layer.py",
+          "sha256": "be4d2d15498eb27e871eee0f51513a6006a27c285a765237d9dbba79ca4e4f92",
+          "raw_bytes": 3159,
+          "section_bytes": 3500
+        },
+        {
+          "path": "codex/scripts/amc_review.py",
+          "sha256": "2a3fe15ef6a32f9c9e45b3e3d90d58397854e46187915cba91fb37305918ee1f",
+          "raw_bytes": 37911,
+          "section_bytes": 41030
+        },
+        {
+          "path": "codex/scripts/amc_host.py",
+          "sha256": "5cb9789423c131ef1775df9abbbff1d7d348b733f37d55d0b5dcc2da9a0cd627",
+          "raw_bytes": 2973,
+          "section_bytes": 3302
+        },
+        {
+          "path": "claude/scripts/amc_host.py",
+          "sha256": "2d4c0455661b5158c1be5f8378015cecd830738824e25f1ceaa8916985cbe6c6",
+          "raw_bytes": 26435,
+          "section_bytes": 29243
+        },
+        {
+          "path": "common/scripts/amc_review_policy.py",
+          "sha256": "9875a40657eb3cfcb8b0b63dffff637376360fa33fcd65893c83e92002da48a8",
+          "raw_bytes": 2188,
+          "section_bytes": 2379
+        },
+        {
+          "path": "common/schemas/review.schema.json",
+          "sha256": "8d9c7263285738d8adc54716ee408d0ad892132116f22b7482afe0b61f5a8d9f",
+          "raw_bytes": 1497,
+          "section_bytes": 1678
+        },
+        {
+          "path": "docs/supporting/codex-usage-feedback/p2/r2-authority-context.md",
+          "sha256": "ebeab1f1b7b3538b15ca42731abb2bb2390d01959d0158adccf1919b25642a99",
+          "raw_bytes": 12209,
+          "section_bytes": 12899
+        },
+        {
+          "path": "docs/supporting/codex-usage-feedback/review-subjects.md",
+          "sha256": "bd23082f4671e3fe98dbb5ba6205999bd88dcbb6ce37b9817bb12da73cebf116",
+          "raw_bytes": 5110,
+          "section_bytes": 5361
+        },
+        {
+          "path": "docs/supporting/codex-usage-feedback/approval.md",
+          "sha256": "513b304e3c6ca5eee1afb92452c228988753095b8bf0c2dd5b4469aee57a6397",
+          "raw_bytes": 2211,
+          "section_bytes": 2427
+        },
+        {
+          "path": "docs/supporting/codex-usage-feedback/p2/amendment-approval.md",
+          "sha256": "2c7210686988538db23241eff5890fa4486e1cbc55f62286cb2316ded781579a",
+          "raw_bytes": 1100,
+          "section_bytes": 1233
+        },
+        {
+          "path": "docs/supporting/codex-usage-feedback/p2/amendment-approval-question.json",
+          "sha256": "cf9d45863ba7745e54ee8c2ff147dd6078e2f7297f4ef2e3947733ae99211567",
+          "raw_bytes": 1455,
+          "section_bytes": 1603
+        },
+        {
+          "path": "docs/supporting/codex-usage-feedback/p2/review-closeout.md",
+          "sha256": "87c64a862f2a4f02216b7c51faa45bc287b1ecfc93319b20db9c4743d7ba7192",
+          "raw_bytes": 2731,
+          "section_bytes": 2949
+        },
+        {
+          "path": "docs/supporting/codex-usage-feedback/p2/review-validation.json",
+          "sha256": "d1c654902e49e15cc447af1d0c49a4957e5227000b96f1a6e80fb3d876fa1e1a",
+          "raw_bytes": 2024,
+          "section_bytes": 2282
+        },
+        {
+          "path": "docs/supporting/codex-usage-feedback/reviewer-fallback/qualification/product-probe-3.json",
+          "sha256": "153bd0de727645f7f0fa2a4d3a34461765eaf8816be126f455982c830530a2de",
+          "raw_bytes": 2676,
+          "section_bytes": 3041
+        },
+        {
+          "path": "docs/supporting/codex-usage-feedback/reviewer-fallback/qualification/product-probe-3-metadata.json",
+          "sha256": "da725bf7ba6a0bacf51bbd3abbd35a3daa0a4092513b2db151caf34b9c48b467",
+          "raw_bytes": 3906,
+          "section_bytes": 4551
+        }
+      ],
+      "allowances": {
+        "growth": 27000,
+        "new_files": 0,
+        "diff": 35000,
+        "validation": 18000,
+        "dependency_growth": 0,
+        "laps": 3,
+        "partition_authority": 32000
+      },
+      "projected_laps": {
+        "1": {
+          "bytes": 429353,
+          "headroom": 170647
+        },
+        "2": {
+          "bytes": 575353,
+          "headroom": 24647
+        },
+        "3": {
+          "bytes": 540353,
+          "headroom": 59647
+        }
+      },
+      "fits": true,
+      "largest_projected_bytes": 575353
+    },
+    "R2-B": {
+      "known_existing_logical_bytes": 292828,
+      "existing_packet_sha256": "d19c2435e8aade4d9699064ca81a980f9426c1df83186d2e28373fdeb8bcf299",
+      "existing_inputs": [
+        {
+          "path": "codex/scripts/amc_review.py",
+          "sha256": "2a3fe15ef6a32f9c9e45b3e3d90d58397854e46187915cba91fb37305918ee1f",
+          "raw_bytes": 37911,
+          "section_bytes": 41030
+        },
+        {
+          "path": "codex/scripts/amc_state.py",
+          "sha256": "2f97eda36fd59ebc243d60e1aef6349ad9461db987bdabcc43a376d9f0e6786e",
+          "raw_bytes": 10536,
+          "section_bytes": 11584
+        },
+        {
+          "path": "codex/scripts/amc_preflight.py",
+          "sha256": "e137f94d20e8ee1e6295cc27c732c8521dfad275ff44cb4e61774c4460fe015e",
+          "raw_bytes": 4906,
+          "section_bytes": 5264
+        },
+        {
+          "path": "codex/codex-defaults.json",
+          "sha256": "d071c3236070979083a5fd65ce2a4c8854f3ec8e5fb57c55deddb6662e0dfcf9",
+          "raw_bytes": 342,
+          "section_bytes": 439
+        },
+        {
+          "path": "codex/reference/host-codex.md",
+          "sha256": "d60e623ed99d75e5eca7a3e8ea7d548a74ec40cb29f22c6ce40e9df975692cc7",
+          "raw_bytes": 37576,
+          "section_bytes": 39997
+        },
+        {
+          "path": "codex/tests/test_runtime.py",
+          "sha256": "6595e407723f9cf8ff26a429702796586f2fcefa35610c2df141acf0e824aec3",
+          "raw_bytes": 27217,
+          "section_bytes": 28946
+        },
+        {
+          "path": "codex/tests/test_evidence.py",
+          "sha256": "273b1d9df2b30d360e396bb5f46a9f7fc647c78f030a7d62963d9d76e60d9b79",
+          "raw_bytes": 18623,
+          "section_bytes": 20058
+        },
+        {
+          "path": "docs/supporting/codex-usage-feedback/p2/r2-b-common-context.md",
+          "sha256": "170700831329ee8abc55744cb3e6fb1eb9c078d7405607f46a2a2ed1104df754",
+          "raw_bytes": 36684,
+          "section_bytes": 39963
+        },
+        {
+          "path": "common/schemas/review.schema.json",
+          "sha256": "8d9c7263285738d8adc54716ee408d0ad892132116f22b7482afe0b61f5a8d9f",
+          "raw_bytes": 1497,
+          "section_bytes": 1678
+        },
+        {
+          "path": "codex/scripts/amc_review_codex.py",
+          "sha256": "e4bba5e9fc9a61554a26e00913305de0c5492fd5c9f5b415ee0e6bfd2057ad8a",
+          "raw_bytes": 16995,
+          "section_bytes": 18380
+        },
+        {
+          "path": "codex/scripts/amc_evidence.py",
+          "sha256": "c7c02f27cadddf46cef789ba4625de2a45bd208b61cf8371dec37be8ca5a3b47",
+          "raw_bytes": 6958,
+          "section_bytes": 7654
+        },
+        {
+          "path": "codex/scripts/amc_usage.py",
+          "sha256": "99e9efc6933614d4d42940b5bce82174f76a06326ea4258d390e5a9e0e0eacde",
+          "raw_bytes": 19744,
+          "section_bytes": 21537
+        },
+        {
+          "path": "codex/scripts/amc_rpc.py",
+          "sha256": "b51cbb026674c70cadb997cbf7addf19c010458ef2881982647e40c8d3c352f9",
+          "raw_bytes": 6017,
+          "section_bytes": 6673
+        },
+        {
+          "path": "codex/scripts/amc_paths.py",
+          "sha256": "27acd1676da0d9a96229f59d15a7810ca181883bcc0e9a32e4a0e9d6c96362bc",
+          "raw_bytes": 613,
+          "section_bytes": 695
+        },
+        {
+          "path": "codex/scripts/amc_core.py",
+          "sha256": "5fb8a2765204feea59fcb863a461a617b56b0d052febcccfeb12966f1b7113c0",
+          "raw_bytes": 789,
+          "section_bytes": 902
+        },
+        {
+          "path": "common/scripts/amc_review_policy.py",
+          "sha256": "9875a40657eb3cfcb8b0b63dffff637376360fa33fcd65893c83e92002da48a8",
+          "raw_bytes": 2188,
+          "section_bytes": 2379
+        },
+        {
+          "path": "docs/supporting/codex-usage-feedback/p2/r2-authority-context.md",
+          "sha256": "ebeab1f1b7b3538b15ca42731abb2bb2390d01959d0158adccf1919b25642a99",
+          "raw_bytes": 12209,
+          "section_bytes": 12899
+        },
+        {
+          "path": "docs/supporting/codex-usage-feedback/review-subjects.md",
+          "sha256": "bd23082f4671e3fe98dbb5ba6205999bd88dcbb6ce37b9817bb12da73cebf116",
+          "raw_bytes": 5110,
+          "section_bytes": 5361
+        },
+        {
+          "path": "docs/supporting/codex-usage-feedback/approval.md",
+          "sha256": "513b304e3c6ca5eee1afb92452c228988753095b8bf0c2dd5b4469aee57a6397",
+          "raw_bytes": 2211,
+          "section_bytes": 2427
+        },
+        {
+          "path": "docs/supporting/codex-usage-feedback/p2/amendment-approval.md",
+          "sha256": "2c7210686988538db23241eff5890fa4486e1cbc55f62286cb2316ded781579a",
+          "raw_bytes": 1100,
+          "section_bytes": 1233
+        },
+        {
+          "path": "docs/supporting/codex-usage-feedback/p2/amendment-approval-question.json",
+          "sha256": "cf9d45863ba7745e54ee8c2ff147dd6078e2f7297f4ef2e3947733ae99211567",
+          "raw_bytes": 1455,
+          "section_bytes": 1603
+        },
+        {
+          "path": "docs/supporting/codex-usage-feedback/p2/review-closeout.md",
+          "sha256": "87c64a862f2a4f02216b7c51faa45bc287b1ecfc93319b20db9c4743d7ba7192",
+          "raw_bytes": 2731,
+          "section_bytes": 2949
+        },
+        {
+          "path": "docs/supporting/codex-usage-feedback/p2/review-validation.json",
+          "sha256": "d1c654902e49e15cc447af1d0c49a4957e5227000b96f1a6e80fb3d876fa1e1a",
+          "raw_bytes": 2024,
+          "section_bytes": 2282
+        },
+        {
+          "path": "docs/supporting/codex-usage-feedback/reviewer-fallback/qualification/product-probe-3.json",
+          "sha256": "153bd0de727645f7f0fa2a4d3a34461765eaf8816be126f455982c830530a2de",
+          "raw_bytes": 2676,
+          "section_bytes": 3041
+        },
+        {
+          "path": "docs/supporting/codex-usage-feedback/reviewer-fallback/qualification/product-probe-3-metadata.json",
+          "sha256": "da725bf7ba6a0bacf51bbd3abbd35a3daa0a4092513b2db151caf34b9c48b467",
+          "raw_bytes": 3906,
+          "section_bytes": 4551
+        }
+      ],
+      "allowances": {
+        "growth": 18000,
+        "new_files": 28000,
+        "diff": 26000,
+        "validation": 18000,
+        "dependency_growth": 14000,
+        "laps": 3,
+        "partition_authority": 32000
+      },
+      "projected_laps": {
+        "1": {
+          "bytes": 440828,
+          "headroom": 159172
+        },
+        "2": {
+          "bytes": 586828,
+          "headroom": 13172
+        },
+        "3": {
+          "bytes": 560828,
+          "headroom": 39172
+        }
+      },
+      "fits": true,
+      "largest_projected_bytes": 586828
+    },
+    "R2-I": {
+      "known_existing_logical_bytes": 283253,
+      "existing_packet_sha256": "6d028eb5946a5837cd6b148f415293a1086f0ac0df5b3691b63d4f1b2b5b7e7a",
+      "existing_inputs": [
+        {
+          "path": "codex/tests/test_iteration.py",
+          "sha256": "eb9d9af487f73fcf9c691b852d735f955d738cc08c6dcb8c951cf19f9e2cccec",
+          "raw_bytes": 36103,
+          "section_bytes": 38819
+        },
+        {
+          "path": "common/scripts/amc_check.py",
+          "sha256": "604b880641ee3d60d3793064fc493cfc4791ece439b61712c884242468d9b3a0",
+          "raw_bytes": 61114,
+          "section_bytes": 67767
+        },
+        {
+          "path": "codex/scripts/amc_review.py",
+          "sha256": "2a3fe15ef6a32f9c9e45b3e3d90d58397854e46187915cba91fb37305918ee1f",
+          "raw_bytes": 37911,
+          "section_bytes": 41030
+        },
+        {
+          "path": "codex/scripts/amc_state.py",
+          "sha256": "2f97eda36fd59ebc243d60e1aef6349ad9461db987bdabcc43a376d9f0e6786e",
+          "raw_bytes": 10536,
+          "section_bytes": 11584
+        },
+        {
+          "path": "codex/scripts/amc_preflight.py",
+          "sha256": "e137f94d20e8ee1e6295cc27c732c8521dfad275ff44cb4e61774c4460fe015e",
+          "raw_bytes": 4906,
+          "section_bytes": 5264
+        },
+        {
+          "path": "codex/codex-defaults.json",
+          "sha256": "d071c3236070979083a5fd65ce2a4c8854f3ec8e5fb57c55deddb6662e0dfcf9",
+          "raw_bytes": 342,
+          "section_bytes": 439
+        },
+        {
+          "path": "codex/scripts/amc_host.py",
+          "sha256": "5cb9789423c131ef1775df9abbbff1d7d348b733f37d55d0b5dcc2da9a0cd627",
+          "raw_bytes": 2973,
+          "section_bytes": 3302
+        },
+        {
+          "path": "docs/supporting/codex-usage-feedback/p2/r2-i-claude-context.md",
+          "sha256": "caad0db8ad0074cecc242b68fbc610e32f27d2315c00a954bfb0fc29634417a1",
+          "raw_bytes": 7392,
+          "section_bytes": 8036
+        },
+        {
+          "path": "common/schemas/review.schema.json",
+          "sha256": "8d9c7263285738d8adc54716ee408d0ad892132116f22b7482afe0b61f5a8d9f",
+          "raw_bytes": 1497,
+          "section_bytes": 1678
+        },
+        {
+          "path": "codex/scripts/amc_review_codex.py",
+          "sha256": "e4bba5e9fc9a61554a26e00913305de0c5492fd5c9f5b415ee0e6bfd2057ad8a",
+          "raw_bytes": 16995,
+          "section_bytes": 18380
+        },
+        {
+          "path": "codex/scripts/amc_evidence.py",
+          "sha256": "c7c02f27cadddf46cef789ba4625de2a45bd208b61cf8371dec37be8ca5a3b47",
+          "raw_bytes": 6958,
+          "section_bytes": 7654
+        },
+        {
+          "path": "codex/scripts/amc_usage.py",
+          "sha256": "99e9efc6933614d4d42940b5bce82174f76a06326ea4258d390e5a9e0e0eacde",
+          "raw_bytes": 19744,
+          "section_bytes": 21537
+        },
+        {
+          "path": "codex/scripts/amc_rpc.py",
+          "sha256": "b51cbb026674c70cadb997cbf7addf19c010458ef2881982647e40c8d3c352f9",
+          "raw_bytes": 6017,
+          "section_bytes": 6673
+        },
+        {
+          "path": "codex/scripts/amc_paths.py",
+          "sha256": "27acd1676da0d9a96229f59d15a7810ca181883bcc0e9a32e4a0e9d6c96362bc",
+          "raw_bytes": 613,
+          "section_bytes": 695
+        },
+        {
+          "path": "codex/scripts/amc_core.py",
+          "sha256": "5fb8a2765204feea59fcb863a461a617b56b0d052febcccfeb12966f1b7113c0",
+          "raw_bytes": 789,
+          "section_bytes": 902
+        },
+        {
+          "path": "common/scripts/amc_review_policy.py",
+          "sha256": "9875a40657eb3cfcb8b0b63dffff637376360fa33fcd65893c83e92002da48a8",
+          "raw_bytes": 2188,
+          "section_bytes": 2379
+        },
+        {
+          "path": "docs/supporting/codex-usage-feedback/p2/r2-authority-context.md",
+          "sha256": "ebeab1f1b7b3538b15ca42731abb2bb2390d01959d0158adccf1919b25642a99",
+          "raw_bytes": 12209,
+          "section_bytes": 12899
+        },
+        {
+          "path": "docs/supporting/codex-usage-feedback/review-subjects.md",
+          "sha256": "bd23082f4671e3fe98dbb5ba6205999bd88dcbb6ce37b9817bb12da73cebf116",
+          "raw_bytes": 5110,
+          "section_bytes": 5361
+        },
+        {
+          "path": "docs/supporting/codex-usage-feedback/approval.md",
+          "sha256": "513b304e3c6ca5eee1afb92452c228988753095b8bf0c2dd5b4469aee57a6397",
+          "raw_bytes": 2211,
+          "section_bytes": 2427
+        },
+        {
+          "path": "docs/supporting/codex-usage-feedback/p2/amendment-approval.md",
+          "sha256": "2c7210686988538db23241eff5890fa4486e1cbc55f62286cb2316ded781579a",
+          "raw_bytes": 1100,
+          "section_bytes": 1233
+        },
+        {
+          "path": "docs/supporting/codex-usage-feedback/p2/amendment-approval-question.json",
+          "sha256": "cf9d45863ba7745e54ee8c2ff147dd6078e2f7297f4ef2e3947733ae99211567",
+          "raw_bytes": 1455,
+          "section_bytes": 1603
+        },
+        {
+          "path": "docs/supporting/codex-usage-feedback/p2/review-closeout.md",
+          "sha256": "87c64a862f2a4f02216b7c51faa45bc287b1ecfc93319b20db9c4743d7ba7192",
+          "raw_bytes": 2731,
+          "section_bytes": 2949
+        },
+        {
+          "path": "docs/supporting/codex-usage-feedback/p2/review-validation.json",
+          "sha256": "d1c654902e49e15cc447af1d0c49a4957e5227000b96f1a6e80fb3d876fa1e1a",
+          "raw_bytes": 2024,
+          "section_bytes": 2282
+        },
+        {
+          "path": "docs/supporting/codex-usage-feedback/reviewer-fallback/qualification/product-probe-3.json",
+          "sha256": "153bd0de727645f7f0fa2a4d3a34461765eaf8816be126f455982c830530a2de",
+          "raw_bytes": 2676,
+          "section_bytes": 3041
+        },
+        {
+          "path": "docs/supporting/codex-usage-feedback/reviewer-fallback/qualification/product-probe-3-metadata.json",
+          "sha256": "da725bf7ba6a0bacf51bbd3abbd35a3daa0a4092513b2db151caf34b9c48b467",
+          "raw_bytes": 3906,
+          "section_bytes": 4551
+        }
+      ],
+      "allowances": {
+        "growth": 16000,
+        "new_files": 0,
+        "diff": 24000,
+        "validation": 24000,
+        "dependency_growth": 45000,
+        "laps": 3,
+        "partition_authority": 32000
+      },
+      "projected_laps": {
+        "1": {
+          "bytes": 436253,
+          "headroom": 163747
+        },
+        "2": {
+          "bytes": 582253,
+          "headroom": 17747
+        },
+        "3": {
+          "bytes": 558253,
+          "headroom": 41747
+        }
+      },
+      "fits": true,
+      "largest_projected_bytes": 582253
+    }
+  },
+  "limits": [
+    "Unwritten code/diffs/validation are allowances, not measured actual implementation.",
+    "32,000-byte serialized fix increments exceed P1 first fix diff contribution (31,382 serialized bytes; 28,741 raw), but remain estimates, not guarantees.",
+    "Before each child implementation remeasure its now-current dependencies and retained proofs; stop if the plan no longer fits.",
+    "Before each actual review serialize the complete current packet; no truncation, scope omission or automatic ceiling increase.",
+    "Native usage/context/CLI/source binding qualification remains mandatory; no Claude profile is inferred.",
+    "R2-I reserves prior-component interface growth and requires full relevant code plus its complete integration test diff.",
+    "This does not authorize a partition, added laps, a review dispatch or product implementation."
+  ]
+}

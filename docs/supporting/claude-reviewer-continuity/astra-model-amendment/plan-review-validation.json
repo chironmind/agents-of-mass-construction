@@ -1,0 +1,43 @@
+{
+  "state": "PASS",
+  "verdict": "ready",
+  "candidate_path": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/lap-7/candidate.md",
+  "candidate_sha256": "b6ee785a30eded42e19deea71cc4096d6a8a89ddc37e005c05e70a71cebb737d",
+  "reviewed_source": "7a6157d6571c88a691bbf3ab1ce2c54d0a3c8906",
+  "cycle_laps_completed": 2,
+  "cycle_allowance": 10,
+  "remaining": 8,
+  "global_laps_completed": 7,
+  "global_limit": 15,
+  "finding_L6_1": "RESOLVED",
+  "open_findings": 0,
+  "reviewer": {
+    "provider": "codex",
+    "model": "gpt-6.1-sol",
+    "effort": "xhigh",
+    "session_id": "01a1dc3a-925a-7053-94a5-18b660f444ac"
+  },
+  "actual_request_bytes": 578454,
+  "with_reserve": 590454,
+  "final_native_context_tokens": 165545,
+  "review": {
+    "reply.json": {
+      "path": "docs/supporting/claude-reviewer-continuity/reviews/rc2-plan-lap-7/reply.json",
+      "sha256": "bea71c35ae3c6f2a324da774f228b1a671142e3a084d4058d2044270f24b198e"
+    },
+    "metadata.json": {
+      "path": "docs/supporting/claude-reviewer-continuity/reviews/rc2-plan-lap-7/metadata.json",
+      "sha256": "17f7784b4409fbd3cc8320d4432abb868a8068a1fb238472589d2a8fc2773303"
+    },
+    "prompt.md": {
+      "path": "docs/supporting/claude-reviewer-continuity/reviews/rc2-plan-lap-7/prompt.md",
+      "sha256": "905d17990b6b05eef9e3ecbd8d045b84263b34ad9dfbde51643ec9ba05e46270"
+    },
+    "review.md": {
+      "path": "docs/supporting/claude-reviewer-continuity/reviews/rc2-plan-lap-7/review.md",
+      "sha256": "57f26a1ac54a58e1750e6b3c0962a47b4a85a7e03aeee41bf85c9d230ffbcfce"
+    }
+  },
+  "product_sources_unchanged": true,
+  "scope": "Independent plan readiness only; next O2 and implementation sizing gates still required"
+}

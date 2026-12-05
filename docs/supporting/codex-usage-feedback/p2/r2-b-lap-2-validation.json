@@ -1,0 +1,54 @@
+{
+  "result": "PASS",
+  "scope": "R2-B lap 2 first repair pass; actual independent re-review remains due",
+  "files": {
+    "codex/scripts/amc_review_budget.py": "04dd76dc703e4191020eaf5b47361e0be61017751b7580b6f6c3ae0677f71d8e",
+    "codex/scripts/amc_review.py": "09beeaae2b440688a3c3a16f64282aa9e252728246ccf85b2f33ed022c190d46",
+    "codex/scripts/amc_state.py": "a0e9807859bae71b3fabb2db288570d16173ecb1dbe46e629d3bce7f0a32141b",
+    "codex/scripts/amc_preflight.py": "4fd99b01bf7919bab3fce56b873e16a0a0c5bfa16f0a96e25b01782333d31f4c",
+    "codex/codex-defaults.json": "ab3cd5f352cd5d1eb580919700a725699fbe78b3de51856cc84cffb17af43447",
+    "codex/reference/host-codex.md": "47a7b925ac666be17bfc594454b654a656b964fb8ff7f7d5672a65052756347b",
+    "codex/tests/test_review_budget.py": "f9c4453377436f00545b92f0078ab6c0ada4f0e0f15ed10720fc2eb768b054f3",
+    "codex/tests/test_runtime.py": "c880b2e242b0f3b198c70118a588fdab740944f3d4462a8c3c18c6fd27eeaf9c",
+    "codex/tests/test_evidence.py": "5f0a70b54e22c9887dd397383280b56d7ab10b60980bb9777917413e09682e50"
+  },
+  "checks": [
+    {
+      "suite": "common",
+      "tests": 106,
+      "result": "PASS",
+      "log": "docs/supporting/codex-usage-feedback/dump/p2-b/lap-2-common.log",
+      "sha256": "aa08dcd74a7011a194db5c61f95bf695083463ff77b00489d7a5d140bc30dacb"
+    },
+    {
+      "suite": "claude",
+      "tests": 69,
+      "result": "PASS",
+      "log": "docs/supporting/codex-usage-feedback/dump/p2-b/lap-2-claude.log",
+      "sha256": "ecacfde119615e302185593d335a82b1603e8cbd2186b5b388cd3ac04641a432"
+    },
+    {
+      "suite": "codex",
+      "tests": 221,
+      "result": "PASS",
+      "log": "docs/supporting/codex-usage-feedback/dump/p2-b/lap-2-codex.log",
+      "sha256": "e2c4f8daf72ef8346a816d36dc4e652cdf747b3abde4640b182b383512502fce"
+    }
+  ],
+  "focused_checks": {
+    "budget": 22,
+    "evidence": 22,
+    "limits": "Synthetic providers for unit tests; native requalification follows the signed source."
+  },
+  "native_overflow_evidence": {
+    "path": "docs/supporting/codex-usage-feedback/p2/claude-overflow-native-evidence.json",
+    "sha256": "b25dda0c8d6bf16de4040fab34fb84c472d6a471a1b0bb03db921cd6d14a6c67",
+    "version": "2.1.322"
+  },
+  "open_by_plan": [
+    "L1-7",
+    "L1-8"
+  ],
+  "remaining_review_laps": 2,
+  "failed_intermediate_tests": "Retained lap-2-budget-tests.log: missing-evidence assertion was placed before evidence removal; 1.01 counter initially measured prompt rather than serialized bytes. Corrected tests passed; no failed log replaced."
+}

@@ -1,0 +1,41 @@
+{
+  "verdict": "not ready",
+  "resolved": [],
+  "findings": [
+    {
+      "severity": "BLOCKING",
+      "file": "codex/scripts/amc_run.py",
+      "line": 646,
+      "problem": "Trigger: `amc_run.py --intake` is run without an idea. The intake-idea question (route_input 688) leaves the saved controller state as `running`. Lifecycle.start (693) is then interrupted, either with its journal left open and later resumed through `deliverable-recover`, or after its commit but before the save at 694-695. On the next run, pin_context (639-648) sees the new pin and calls `deliverable_boundary` without `controller_pid`. The hook (amc_host.py:107) reports the controller's own `running` state as a non-own `controller-recovery` item, and pin_context raises before `recover()` can run. Impact (inferred from the code path, not executed): the item's resume command is the same controller that refuses. resolve_deliverable_boundary (amc_host.py:148) will not withdraw `-recovery` kinds, and amc_manage.boundary (287) refuses `running`, so only a manual edit of `.git/amc-controller.json` gets out. Origin: new P4 controller-start and pin code. BLOCKING because C1 requires starts to be recoverable after interruption, and no supported route recovers here.",
+      "fix": "Have pin_context leave the controller's own `controller-recovery` item to recover() (or run recover() before the pin reset), and save the new pin with state `saved` as part of the controller-initiated start before any later step that can fail."
+    },
+    {
+      "severity": "BLOCKING",
+      "file": "codex/scripts/amc_host.py",
+      "line": 112,
+      "problem": "`_boundary_items` decides whether a saved `chain` is settled by checking the phase closeout of whichever deliverable HEAD resolves to now, and it ignores `chain['complete']`. Trigger: a chain from the previous deliverable is left with state `saved`. One way: a guided PBBM chain marked complete by chain_boundary after phase 1. Another: a PBBM run stopped and finished through guided stages or skills. `deliverable-start` sees this chain as clear because HEAD is still the old deliverable, but once the new index exists the same chain is reported as a pending `execution-chain`. Impact (inferred from the code path): after the documented `$amc:intake` / CLI next-deliverable start, the first Codex controller run raises at amc_run.py:646 and transitions refuse. The item's resume names that same refusing controller, so the user must hand-author a withdrawal for a chain that C1 explicitly says is not pending. Origin: new P4 hook. BLOCKING because it falsely refuses the supported repeated-deliverable flow.",
+      "fix": "Judge the chain against the deliverable pinned in the saved controller state, treat `complete: True` as settled, and clear the earlier chain when a deliverable start succeeds."
+    },
+    {
+      "severity": "MINOR",
+      "file": "codex/scripts/amc_run.py",
+      "line": 711,
+      "problem": "route_input returns `paused` after the routing question's Stop (711) or an invalid-scope answer (708), even though question() has just saved state `running`. Separately, resolve_deliverable_boundary (amc_host.py:150-154) pops a withdrawn question but leaves a saved `pending` state unchanged. amc_manage.boundary (287) still refuses `running` and `pending`. Result: the next run shows a false 'prior controller did not finish' prompt, and both stop-then-transfer and withdraw-then-transfer are refused until another controller turn clears the state. MINOR (inferred from the code path): nothing is lost, and a further controller run (for example PBBM pausing at its chain boundary) resets the state, although the hook reports the `running` case as a recovery item that cannot be withdrawn.",
+      "fix": "Save `state: 'saved'` before route_input's `paused` returns, and after a withdrawal that removes the last pending question."
+    },
+    {
+      "severity": "MINOR",
+      "file": "codex/scripts/amc_host.py",
+      "line": 99,
+      "problem": "Every Codex boundary item's `resume` is `amc_run.py --root R`, and none names the scoped `deliverable-resolve` withdrawal command, although C1 requires it for either host, including an inactive target. With Claude active, a pending Codex revision makes the transition refuse and point to that resume command, which itself refuses ('Use the transition command before a Codex run'), so the diagnostic is circular. MINOR (inferred from the code path): the C1 withdrawal itself works, as claude/tests/test_takeover.py shows, so this is a gap in the diagnostic contract.",
+      "fix": "Add the exact `python3 <common-root>/scripts/amc_check.py --host <codex-plugin-root> deliverable-resolve --root R --decision <project decision>` route to every withdrawable item's resume, and give it alone when Codex is the inactive host."
+    },
+    {
+      "severity": "MINOR",
+      "file": "codex/scripts/amc_assets.py",
+      "line": 126,
+      "problem": "finish() now publishes the visual record under `<deliverable-root>/supporting/visuals/`. The P4-edited reference/visuals.md still says the record goes under `docs/supporting/visuals/` and tells visual briefs to declare that directory (Builder file scope). A nested-deliverable visual brief that follows the reference would therefore fail its `diff`/stray file-scope check. MINOR (inferred from the code path): visuals are optional and off by default, the legacy base `docs` is unaffected, and the check fails closed.",
+      "fix": "Change visuals.md's record location and builder file-scope entry to `<deliverable-root>/supporting/visuals/`, matching the code (or deliberately keep the record project-wide in code)."
+    }
+  ]
+}

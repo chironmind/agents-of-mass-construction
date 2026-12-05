@@ -1,0 +1,41 @@
+{
+  "subject": "docs/supporting/review-readiness/reviews/readiness-implementation-lap-1",
+  "findings": [
+    {
+      "id": "L1-1",
+      "status": "fixed",
+      "review_sha256": "e9a1c69b9361dc2edabdd0752d6c2c97bf3c36c4bde8496a82fa1673557f9f93",
+      "fix_commit": "5558cf30b146a04291aeb2889268fce94cb28df4",
+      "checks": {
+        "path": "docs/supporting/review-readiness/blocker-fixes/checks.json",
+        "sha256": "a210805afee0d3e55e8893b716b70f073044f19424846eafb7eb427d25d6e701"
+      },
+      "work": {
+        "record": {
+          "path": "docs/supporting/review-readiness/blocker-fixes/work-authority.md",
+          "sha256": "a92ce48db4b0dd07d34e25e0f5142b1058a25cc28ec3f195903c840734118c8d"
+        },
+        "question": "I recommend implementing this policy first, then returning to the paused AMC work.\n1. Review the policy plan once, using the new triage rules. I\u2019ve added explicit orchestrator responsibility to the proposal.\n2. Implement it consistently across shared rules, checks, templates and both editions. Codex handles shared/Codex changes; Claude handles its edition.\n3. Run the regression checks and all three test suites, then one implementation review. I triage the feedback: release blockers and regressions get fixed; other findings are recorded for later.\n4. Return to the saved AMC checkpoint, retaining the completed work and its evidence.\nThat proposes two review calls for this new policy change\u2014one for its plan and one for its implementation. The stopped sizing-amendment review stays stopped. Any additional round would require a concrete decision from you.\nDecision needed: do you approve this implementation sequence, including those two reviews under the new triage policy?\nI\u2019m asking because AGENTS.md requires a reviewed, maintainer-approved plan for plugin changes, and your instruction stopping further reviews remains in force until you authorize this specific work.",
+        "answer": "Approved"
+      }
+    },
+    {
+      "id": "L1-2",
+      "status": "fixed",
+      "review_sha256": "e9a1c69b9361dc2edabdd0752d6c2c97bf3c36c4bde8496a82fa1673557f9f93",
+      "fix_commit": "5558cf30b146a04291aeb2889268fce94cb28df4",
+      "checks": {
+        "path": "docs/supporting/review-readiness/blocker-fixes/checks.json",
+        "sha256": "a210805afee0d3e55e8893b716b70f073044f19424846eafb7eb427d25d6e701"
+      },
+      "work": {
+        "record": {
+          "path": "docs/supporting/review-readiness/blocker-fixes/work-authority.md",
+          "sha256": "a92ce48db4b0dd07d34e25e0f5142b1058a25cc28ec3f195903c840734118c8d"
+        },
+        "question": "I recommend implementing this policy first, then returning to the paused AMC work.\n1. Review the policy plan once, using the new triage rules. I\u2019ve added explicit orchestrator responsibility to the proposal.\n2. Implement it consistently across shared rules, checks, templates and both editions. Codex handles shared/Codex changes; Claude handles its edition.\n3. Run the regression checks and all three test suites, then one implementation review. I triage the feedback: release blockers and regressions get fixed; other findings are recorded for later.\n4. Return to the saved AMC checkpoint, retaining the completed work and its evidence.\nThat proposes two review calls for this new policy change\u2014one for its plan and one for its implementation. The stopped sizing-amendment review stays stopped. Any additional round would require a concrete decision from you.\nDecision needed: do you approve this implementation sequence, including those two reviews under the new triage policy?\nI\u2019m asking because AGENTS.md requires a reviewed, maintainer-approved plan for plugin changes, and your instruction stopping further reviews remains in force until you authorize this specific work.",
+        "answer": "Approved"
+      }
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "state": "PASS",
+  "meaning": "Completed independent review validated; candidate NOT READY; carry all canonical open findings",
+  "cycle_lap": 6,
+  "allowance": 10,
+  "remaining": 4,
+  "verdict": "not ready",
+  "settled_ready": false,
+  "open_findings": [
+    [
+      "L6-1",
+      "BLOCKING",
+      "`docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-6/rc2_code_review.py:88` \u2014 An interruption after admit persists admission.json but before the first attempt.json save leaves an admitted, unsent lap unrecoverable through either entry path: dispatch calls admit again and rejects the existing admission, while resume requires the missing attempt. The recovery fixture fails only after attempt creation, leaving the promised admission boundary untested. **Fix:** Re-verify and reuse an existing admission when attempt.json is absent, and add an interruption fixture between admission persistence and the first attempt save."
+    ]
+  ],
+  "new_findings": 1,
+  "resolved_prior_findings": [
+    {
+      "finding": 1,
+      "status": "RESOLVED",
+      "evidence": "L2-1 is resolved by docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-6/rc2_code_dispatch.py:101, which re-derives the persisted admission and committed input binding."
+    },
+    {
+      "finding": 2,
+      "status": "RESOLVED",
+      "evidence": "L2-3 is resolved by docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-6/measure_lap6.py:115, which consumes verified adopted requirements within the complete inventories."
+    },
+    {
+      "finding": 3,
+      "status": "RESOLVED",
+      "evidence": "L3-2 is resolved by docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-6/rc2_code_dispatch.py:118, which matches the canonical sent prompt against the freshly assembled admission."
+    },
+    {
+      "finding": 4,
+      "status": "RESOLVED",
+      "evidence": "L4-2 is resolved by docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-6/rc2_code_dispatch.py:143, which verifies the persisted execution, guarded requests, session and native result."
+    },
+    {
+      "finding": 5,
+      "status": "RESOLVED",
+      "evidence": "L5-1 is resolved by docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-6/rc2_code_dispatch.py:274, which records only canonical files and checks their ledger digests against the verified bytes."
+    },
+    {
+      "finding": 6,
+      "status": "RESOLVED",
+      "evidence": "L5-2 is resolved by docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-6/rc2_code_dispatch.py:190, which validates the execution identity, complete profile, source binding and committed qualification receipt."
+    },
+    {
+      "finding": 7,
+      "status": "RESOLVED",
+      "evidence": "L5-3 is resolved by docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-6/rc2_code_dispatch.py:218, which compares complete request payloads against the qualified driver's contract."
+    },
+    {
+      "finding": 8,
+      "status": "RESOLVED",
+      "evidence": "L5-4 is resolved by docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-6/rc2_code_dispatch.py:151, which requires the execution manifest to carry the verified adoption-bound mechanism and admission."
+    },
+    {
+      "finding": 9,
+      "status": "RESOLVED",
+      "evidence": "L5-5's missing live sequence is resolved by docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-6/test_lap6.py:269, which exercises the real producers through send, canonical recording and final validation."
+    },
+    {
+      "finding": 10,
+      "status": "RESOLVED",
+      "evidence": "L5-6 is resolved by docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-6/test_lap6.py:627, which runs the proposal's current adopted-gate command with committed lap-6 bindings."
+    }
+  ],
+  "reviewer": {
+    "provider": "codex",
+    "session_id": "01a1dd85-975f-7242-a411-76659768fa9a",
+    "model": "gpt-6.1-sol",
+    "effort": "xhigh"
+  },
+  "reviewed_source": "87119af2796f50c3dcc24a8431c5352cdf187ed2",
+  "actual_request_bytes": 575125,
+  "total_with_reserve": 587125,
+  "final_native_context_tokens": 170458,
+  "bindings": {
+    "docs/supporting/claude-reviewer-continuity/reviews/rc2-sizing-plan-lap-6/reply.json": "939ecda0d684926b250771909b1314a72fda3e6b0b801845f7c1af8dd44cb10e",
+    "docs/supporting/claude-reviewer-continuity/reviews/rc2-sizing-plan-lap-6/metadata.json": "751c41f2727a1b6fe8a4366c65dfdf5d39d60cd2b65911b8c07b9f6cb551ecc5",
+    "docs/supporting/claude-reviewer-continuity/reviews/rc2-sizing-plan-lap-6/prompt.md": "68b9b265aa46dd272084e9770b109326e7789901f095b4dafb1934ffd4a23ba8",
+    "docs/supporting/claude-reviewer-continuity/reviews/rc2-sizing-plan-lap-6/review.md": "f6601d81f12cb72bd36cfd127c47db12b850e5fad285ff8d69b54dd712259848"
+  },
+  "next_action": "Send carried findings to same Claude author under standing cycle consent; no new allowance or raised ceiling."
+}

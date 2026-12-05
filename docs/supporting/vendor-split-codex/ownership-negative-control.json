@@ -1,0 +1,19 @@
+{
+  "command": [
+    "codex",
+    "sandbox",
+    "-P",
+    ":workspace",
+    "-C",
+    "~/Projects/amc/docs/supporting/vendor-split-codex/private/ownership-local-fixture",
+    "-c",
+    "projects={\"~/Projects/amc/docs/supporting/vendor-split-codex/private/ownership-local-fixture\"={trust_level=\"trusted\"}}",
+    "python3",
+    "-B",
+    "-c",
+    "from pathlib import Path;Path('claude/negative').write_text('control');print('unrestricted write succeeded')"
+  ],
+  "exit_code": 0,
+  "stdout": "unrestricted write succeeded\n",
+  "stderr": ""
+}

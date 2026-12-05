@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "receipt": {
+    "path": "docs/supporting/claude-reviewer-continuity/rc2-native-qualification.json",
+    "sha256": "16d67f8d36cd4c4d9b06860c88165ff07a21f66596a0c579609f90a009bc73c5"
+  },
+  "cases": {
+    "N1": "PASS",
+    "N2": "PASS",
+    "N3": "PASS",
+    "N4": "PASS",
+    "N5": "PASS",
+    "N6": "PASS",
+    "N7": "PASS"
+  },
+  "source_files": {
+    "claude/scripts/amc_codex_review.py": "0a0c1d41132c54cf26919f83d7d254134d174588f1861ed47a97f9e3fde396b4",
+    "claude/scripts/amc_codex_rpc.py": "d9e0e25273a78aec41aa33ec76e1c2908bcc297896c95a8d29933734863fb644",
+    "claude/scripts/amc_host.py": "05097fd23d8ce772da5887878217c03a1e3ec22d3fdc2698777c14d6182d3045",
+    "common/schemas/review.schema.json": "8d9c7263285738d8adc54716ee408d0ad892132116f22b7482afe0b61f5a8d9f"
+  },
+  "root_verification": "Exact public/source/receipt/native hashes, 14 distinct retained threads, every counter row and admission, recovery/no-send evidence and 5+9 exact-once attribution verified.",
+  "author_validation": {
+    "path": "docs/supporting/claude-reviewer-continuity/resumption-2026-11-15/qualification-completion/validation.json",
+    "sha256": "e8ab5f8356a52d4ec4545748d5346ba046a4a8ff568080bc40ce72ab45882d15"
+  }
+}

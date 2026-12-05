@@ -1,0 +1,6 @@
+interface:
+  display_name: "AMC pbbm"
+  short_description: "Continue plan, briefs, build and merge from the saved phase checkpoint."
+  default_prompt: "Use $amc:pbbm to continue plan, briefs, build and merge from the saved phase checkpoint."
+policy:
+  allow_implicit_invocation: false

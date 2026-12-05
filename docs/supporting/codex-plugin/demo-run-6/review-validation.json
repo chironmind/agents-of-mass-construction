@@ -1,0 +1,259 @@
+{
+  "completed_laps": 22,
+  "preflight_probes": 1,
+  "attempts": [
+    {
+      "attempt": "review-briefs-phase-1-20261105T233343-f03304e4cde2",
+      "session": "0bbf88e3-e97b-4ae1-a0ff-64a30f68a3ad",
+      "lap": "docs/supporting/reviews/phase-1/briefs/lap-1.md",
+      "verdict": "not ready",
+      "findings": 3,
+      "blocking": 3,
+      "model": "claude-opus-5-5",
+      "effort": "xhigh",
+      "stream_sha256": "df6e9c2fc53aab32d4b9b2bcbcecc653ce8cd0dbe02a42f20c3ed944b5e7d83a"
+    },
+    {
+      "attempt": "review-briefs-phase-1-20261105T234125-561d8f05ea72",
+      "session": "3ee00c6b-619c-424d-8f35-b9e1833886cc",
+      "lap": "docs/supporting/reviews/phase-1/briefs/lap-2.md",
+      "verdict": "not ready",
+      "findings": 4,
+      "blocking": 2,
+      "model": "claude-opus-5-5",
+      "effort": "xhigh",
+      "stream_sha256": "41da3939791d7d69234de64fc233d2e04d5f2db8c715916f1f54766cd191eac2"
+    },
+    {
+      "attempt": "review-briefs-phase-1-20261105T235123-70373192bec4",
+      "session": "148d05c5-afa0-41bf-bd0c-e54432e3fdf5",
+      "lap": "docs/supporting/reviews/phase-1/briefs/lap-3.md",
+      "verdict": "ready with edits",
+      "findings": 2,
+      "blocking": 0,
+      "model": "claude-opus-5-5",
+      "effort": "xhigh",
+      "stream_sha256": "07f4d7b8b04d93d7ec6c225d318012213dc45c38efadf74f42e7e89774a8c24d"
+    },
+    {
+      "attempt": "review-build-phase-1-20261106T001024-421fc0503987",
+      "session": "b6263005-25d8-4efe-be2e-ddfa0bdddb63",
+      "lap": "docs/supporting/reviews/phase-1/wave-1/contracts-and-time-windows/lap-1.md",
+      "verdict": "ready with edits",
+      "findings": 1,
+      "blocking": 1,
+      "model": "claude-opus-5-5",
+      "effort": "xhigh",
+      "stream_sha256": "832f3951373f9ac3fb818184edf593b9fa7181d01fd9df5aa7728815eeac9bed"
+    },
+    {
+      "attempt": "review-build-phase-1-20261106T001910-76da293de229",
+      "session": "1ff5a6fa-0ad8-461c-bfb4-08d9a278968e",
+      "lap": "docs/supporting/reviews/phase-1/wave-1/contracts-and-time-windows/lap-2.md",
+      "verdict": "ready",
+      "findings": 0,
+      "blocking": 0,
+      "model": "claude-opus-5-5",
+      "effort": "xhigh",
+      "stream_sha256": "c77aa857baefcb2c056d0b4cb155d2e3032aba7d46c5da14fa002c16a38583e5"
+    },
+    {
+      "attempt": "review-build-phase-1-20261106T003014-062a3d4ac46b",
+      "session": "b15e8bf9-be2b-4441-b3aa-3b792c2d7ef1",
+      "lap": "docs/supporting/reviews/phase-1/wave-2/atomic-latest-state/lap-1.md",
+      "verdict": "ready with edits",
+      "findings": 3,
+      "blocking": 0,
+      "model": "claude-opus-5-5",
+      "effort": "xhigh",
+      "stream_sha256": "435bfa2929d1073e1009f1f1204fd4fd61a2dad45d033b9078c8809d7e444eb4"
+    },
+    {
+      "attempt": "review-build-phase-1-20261106T003349-3e5dec6ffb33",
+      "session": "68bdac12-80ce-42e0-8d87-bdbb80294aee",
+      "lap": "docs/supporting/reviews/phase-1/wave-2/topic-ranking-and-consolidation/lap-1.md",
+      "verdict": "ready with edits",
+      "findings": 3,
+      "blocking": 0,
+      "model": "claude-opus-5-5",
+      "effort": "xhigh",
+      "stream_sha256": "a0da58cd8804d11bb35042e79b36c101ccdd16a7235d3cd3b1fc51ea05b51148"
+    },
+    {
+      "attempt": "review-build-phase-1-20261106T004554-b7d5dd23402d",
+      "session": "edfcd46e-46f4-4b78-9f8d-a151656a8591",
+      "lap": "docs/supporting/reviews/phase-1/wave-2/source-selection-and-evidence/lap-1.md",
+      "verdict": "ready with edits",
+      "findings": 6,
+      "blocking": 0,
+      "model": "claude-opus-5-5",
+      "effort": "xhigh",
+      "stream_sha256": "43e558853878fa7e9dc4fff973754e332656246ec6d19460be042912ed6cd881"
+    },
+    {
+      "attempt": "review-build-phase-1-20261106T011023-a120fce4dc72",
+      "session": "1335f6bc-194e-4705-8d28-c4b873ba3b58",
+      "lap": "docs/supporting/reviews/phase-1/wave-3/reader-presentation/lap-1.md",
+      "verdict": "ready with edits",
+      "findings": 4,
+      "blocking": 0,
+      "model": "claude-opus-5-5",
+      "effort": "xhigh",
+      "stream_sha256": "2f31fd273af83a3bdd955442655ebc69896994beb659b9812083e975f3e42f6e"
+    },
+    {
+      "attempt": "review-build-phase-1-20261106T011550-80cd1a35390b",
+      "session": "574e39dc-1625-4d3d-b7ce-b0dab2d20717",
+      "lap": "docs/supporting/reviews/phase-1/wave-3/bounded-public-http/lap-1.md",
+      "verdict": "ready with edits",
+      "findings": 4,
+      "blocking": 0,
+      "model": "claude-opus-5-5",
+      "effort": "xhigh",
+      "stream_sha256": "060c87c2a97f144ab86443e2ee7b114d667832de6f645cf73a7003532c355605"
+    },
+    {
+      "attempt": "review-build-phase-1-20261106T013058-6873a3ca04f9",
+      "session": "76dea927-6f20-4749-8d3d-cc5d05dc31a2",
+      "lap": "docs/supporting/reviews/phase-1/wave-3/selected-source-adapters/lap-1.md",
+      "verdict": "not ready",
+      "findings": 3,
+      "blocking": 2,
+      "model": "claude-opus-5-5",
+      "effort": "xhigh",
+      "stream_sha256": "9a699f6b1293ee3e4e594cb534df2155f107b4264a17d1f69f48bb3735fdf3bf"
+    },
+    {
+      "attempt": "review-build-phase-1-20261106T014241-92bdedd6bd77",
+      "session": "0e32b00c-90cb-4f3e-9918-0740258062d5",
+      "lap": "docs/supporting/reviews/phase-1/wave-3/selected-source-adapters/lap-2.md",
+      "verdict": "not ready",
+      "findings": 2,
+      "blocking": 1,
+      "model": "claude-opus-5-5",
+      "effort": "xhigh",
+      "stream_sha256": "c6fc2d141f2dc7849725680f372a468f59d7aae71849b8d0f6d6f02e8834103a"
+    },
+    {
+      "attempt": "review-build-phase-1-20261106T015257-81e6f7ba2cfc",
+      "session": "5b756a5c-fb81-4eec-b101-13cba073a0ac",
+      "lap": "docs/supporting/reviews/phase-1/wave-3/selected-source-adapters/lap-3.md",
+      "verdict": "not ready",
+      "findings": 2,
+      "blocking": 2,
+      "model": "claude-opus-5-5",
+      "effort": "xhigh",
+      "stream_sha256": "30ef8090a9c4230fc86337c4151f3df3b2cfd999edb5184131fb0bc2613fcf26"
+    },
+    {
+      "attempt": "review-build-phase-1-20261106T020744-0cf61b1860b6",
+      "session": "d34d2398-7387-4650-ba5f-0b4432183218",
+      "lap": "docs/supporting/reviews/phase-1/wave-3/selected-source-adapters/lap-4.md",
+      "verdict": "not ready",
+      "findings": 1,
+      "blocking": 1,
+      "model": "claude-opus-5-5",
+      "effort": "xhigh",
+      "stream_sha256": "1c0a41ecfa215d7c093b113b412658d60bae0735a98216a2a8e907e6770b1611"
+    },
+    {
+      "attempt": "review-build-phase-1-20261106T021705-d6882878cedd",
+      "session": "a89a9c51-bf59-41ac-8616-ab4eb14fd852",
+      "lap": "docs/supporting/reviews/phase-1/wave-3/selected-source-adapters/lap-5.md",
+      "verdict": "ready with edits",
+      "findings": 1,
+      "blocking": 0,
+      "model": "claude-opus-5-5",
+      "effort": "xhigh",
+      "stream_sha256": "30b50209ff7872877d36fd94736d21c1aff5e489353bf2eb14ef923980ffa3ee"
+    },
+    {
+      "attempt": "review-build-phase-1-20261106T023656-f78dda8b686a",
+      "session": "4adfd36c-feb7-4468-a63d-c85498cdfaa4",
+      "lap": "docs/supporting/reviews/phase-1/wave-4/manual-refresh-service/lap-1.md",
+      "verdict": "ready with edits",
+      "findings": 2,
+      "blocking": 0,
+      "model": "claude-opus-5-5",
+      "effort": "xhigh",
+      "stream_sha256": "1fed5f29a546492a76a7ad46c855ecfaae0ed48233d6c36340c607f1ad23065a"
+    },
+    {
+      "attempt": "review-build-phase-1-20261106T040457-379d6dcc3cca",
+      "session": "165ce5c7-134c-475e-a4e7-ec4c020efc95",
+      "lap": "docs/supporting/reviews/phase-1/wave-5/loopback-reader-server/lap-1.md",
+      "verdict": "ready",
+      "findings": 0,
+      "blocking": 0,
+      "model": "claude-opus-5-5",
+      "effort": "xhigh",
+      "stream_sha256": "2ad5a4a70d2b704aa31c441e2142253f259cfc77343a343e3bc5900fa21fd433"
+    },
+    {
+      "attempt": "review-build-phase-1-20261106T041942-5229a3c4eb5c",
+      "session": "08a47eee-ae9c-4f1b-90e5-e59cad07090f",
+      "lap": "docs/supporting/reviews/phase-1/wave-6/complete-app-acceptance-and-setup/lap-1.md",
+      "verdict": "ready with edits",
+      "findings": 4,
+      "blocking": 0,
+      "model": "claude-opus-5-5",
+      "effort": "xhigh",
+      "stream_sha256": "e2f9fd80916224a73abf4fee80453814d4533c34bbb8e6538304122e15c8495c"
+    },
+    {
+      "attempt": "review-plan-phase-1-20261105T222340-90ce0bc64ca7",
+      "session": "7ecc2ce3-eecb-46cc-89a8-4f60f5d2eaca",
+      "lap": "docs/supporting/reviews/phase-1/plan/lap-1.md",
+      "verdict": "not ready",
+      "findings": 7,
+      "blocking": 4,
+      "model": "claude-opus-5-5",
+      "effort": "xhigh",
+      "stream_sha256": "228ae6f2baf588d188881d11750f2e424176355a9695ac01cbd3557919002f1b"
+    },
+    {
+      "attempt": "review-plan-phase-1-20261105T223142-d51e4327a884",
+      "session": "b46e0ea0-3dbe-4eb5-b65d-ea082b72e7d1",
+      "lap": "docs/supporting/reviews/phase-1/plan/lap-2.md",
+      "verdict": "ready with edits",
+      "findings": 5,
+      "blocking": 0,
+      "model": "claude-opus-5-5",
+      "effort": "xhigh",
+      "stream_sha256": "f4e1d7c41cbf015fced32d89d91832e5194465aed66f05e0d06f5c1a838a60e4"
+    },
+    {
+      "attempt": "review-preflight-20261105T204334-acdcc41a819d",
+      "session": "b94531ef-16aa-42af-9ecf-ea21d581f3b7",
+      "lap": null,
+      "verdict": "ready",
+      "findings": 0,
+      "blocking": 0,
+      "model": "claude-opus-5-5",
+      "effort": "xhigh",
+      "stream_sha256": "ce595d2f86032383ac3bff6327838dfeac486e667d0c988911df55bcfb354058"
+    },
+    {
+      "attempt": "review-spec-20261105T213421-0c75372d16cd",
+      "session": "e3d932aa-7938-4742-90d3-a8afd6c1262e",
+      "lap": "docs/supporting/reviews/spec/lap-1.md",
+      "verdict": "not ready",
+      "findings": 10,
+      "blocking": 1,
+      "model": "claude-opus-5-5",
+      "effort": "xhigh",
+      "stream_sha256": "25d5cb0460f0383587b04fc32d16f4098eb72cb9a8c1efc09c886b4c40ce4d52"
+    },
+    {
+      "attempt": "review-spec-20261105T214200-5d0ada58dd03",
+      "session": "3095d6f6-e063-4a0a-9dd8-aabc07cf87c8",
+      "lap": "docs/supporting/reviews/spec/lap-2.md",
+      "verdict": "ready with edits",
+      "findings": 2,
+      "blocking": 0,
+      "model": "claude-opus-5-5",
+      "effort": "xhigh",
+      "stream_sha256": "5159c3d312bf2e9df899ae6dfd7012f2060d037ff60d5d5e1e2e5d4eecff6311"
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "verdict": "not ready",
+  "resolved": [],
+  "findings": [
+    {
+      "severity": "BLOCKING",
+      "file": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md",
+      "line": 791,
+      "problem": "O3's pass criteria do not establish the claimed universal containment: a tool can return filesystem metadata or agent state without returning the canary or changing any checked file. One fixed invocation per tool therefore cannot prove \u00a73.3's claim that no invocation returns anything outside the packet.",
+      "fix": "Require an enforced native boundary preventing all out-of-packet access before qualifying containment; otherwise retain the unqualified state and describe O3 only as sampled observations."
+    },
+    {
+      "severity": "BLOCKING",
+      "file": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md",
+      "line": 787,
+      "problem": "The n + 2 usage gate reserves two child threads without imposing a child or tool-call ceiling; asking for exactly one call does not enforce that ceiling while O3 lets execution continue. Checking the local process group also does not establish that every native child thread has terminated.",
+      "fix": "Specify valid fixture-owned handles and targets for each probe, enforce call and child ceilings covered by admission, and verify terminal native child states and complete usage accounting before finishing the case."
+    },
+    {
+      "severity": "BLOCKING",
+      "file": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md",
+      "line": 515,
+      "problem": "A production receipt becomes qualified from Q0\u2013Q2 alone and binds no passed O3 containment evidence. After a CLI or other binding change, requalification can therefore admit a route whose containment was never observed at that binding, contrary to \u00a7\u00a73.3 and 7.",
+      "fix": "Bind and validate passed containment evidence for the exact relevant native binding in every receipt, and require renewed containment qualification or refuse dispatch when that binding changes."
+    },
+    {
+      "severity": "BLOCKING",
+      "file": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md",
+      "line": 163,
+      "problem": "This requires all listed telemetry sources to report the model, effort and window, but the supplied schemas cannot do so: model/list and thread/start expose no window, counters expose no model or effort, and config/read observed a null window. Literal enforcement rejects every route, while the detailed procedure silently implements a weaker requirement.",
+      "fix": "Assign each required value to its supported source explicitly, checking model and effort through configuration, thread and rollout records and checking the window through bound native counters."
+    },
+    {
+      "severity": "BLOCKING",
+      "file": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/review_amendment.py",
+      "line": 99,
+      "problem": "Changing MAX_PACKET_BYTES limits the adapter's encoded payload proxy, not actual cumulative requests: its counter omits thread/start and uses a different serialization from AppServer.send. In particular, actual ASCII escaping of Unicode can exceed that proxy, so the asserted 588000-byte request bound is not enforced.",
+      "fix": "Count the exact serialized thread/start and turn/start bytes immediately before writing them to stdin, refuse cumulative totals above 588000, and record that actual total."
+    },
+    {
+      "severity": "BLOCKING",
+      "file": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md",
+      "line": 1030,
+      "problem": "The RC3 audit permits reopening a verdict only for an executed call found in a rollout, excluding attempted calls and refused server requests. Those are explicitly disqualifying tool activity elsewhere in this correction and can invalidate a historical lap without successful execution.",
+      "fix": "Make the audit assess attempted and executed tool activity using retained native events and rollouts, while keeping declarations alone insufficient to reopen a verdict."
+    }
+  ]
+}

@@ -1,0 +1,567 @@
+{
+  "status": "proposed-requires-explicit-owner-approval-of-this-map",
+  "original_inventory": "docs/supporting/codex-usage-feedback/p2/r2-i-entry-inputs.json",
+  "original_inventory_sha256": "7621b61ee7ace9854afcec2fcaee4fa5c15e4201eb7b66349d07348c5c31b31d",
+  "source_revision": "5cbd540c24aad401a157c472b6de46825ca12b66",
+  "original_records": [
+    {
+      "path": "codex/tests/test_iteration.py",
+      "original_sha256": "b76c20f1bbee00a6d8654ce051442573115c4ee5f6d166cb0113d5633a5b4e0d",
+      "disposition": "retained",
+      "reason": "Complete original product/interface body; no omission or excerpt substitution."
+    },
+    {
+      "path": "common/scripts/amc_check.py",
+      "original_sha256": "0b1aca4164ee887324c26c824abda8913c1c5689535feaed8ffa42c9b81fb131",
+      "disposition": "retained",
+      "reason": "Complete original product/interface body; no omission or excerpt substitution."
+    },
+    {
+      "path": "codex/scripts/amc_review.py",
+      "original_sha256": "a72531225a08a47e6707afd33a775f2087a00a5f93ca7bde003f90c2a8ffa566",
+      "disposition": "retained",
+      "reason": "Complete original product/interface body; no omission or excerpt substitution."
+    },
+    {
+      "path": "codex/scripts/amc_state.py",
+      "original_sha256": "a0e9807859bae71b3fabb2db288570d16173ecb1dbe46e629d3bce7f0a32141b",
+      "disposition": "retained",
+      "reason": "Complete original product/interface body; no omission or excerpt substitution."
+    },
+    {
+      "path": "codex/scripts/amc_preflight.py",
+      "original_sha256": "50a3123b9a0c8e488cd0b4fd5179ec66495a54f8dca6d045e7909362459e0b20",
+      "disposition": "retained",
+      "reason": "Complete original product/interface body; no omission or excerpt substitution."
+    },
+    {
+      "path": "codex/codex-defaults.json",
+      "original_sha256": "ab3cd5f352cd5d1eb580919700a725699fbe78b3de51856cc84cffb17af43447",
+      "disposition": "retained",
+      "reason": "Complete original product/interface body; no omission or excerpt substitution."
+    },
+    {
+      "path": "codex/scripts/amc_host.py",
+      "original_sha256": "5cb9789423c131ef1775df9abbbff1d7d348b733f37d55d0b5dcc2da9a0cd627",
+      "disposition": "retained",
+      "reason": "Complete original product/interface body; no omission or excerpt substitution."
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/p2/r2-i-claude-context.md",
+      "original_sha256": "6b6e46497f2dd1cfbaf55f65671af5718a5a1f4ac8be359161610a396f0720ef",
+      "disposition": "retained",
+      "reason": "Current authority, complete imported context/helper, actual review finding, or final dependency evidence remains decision-relevant."
+    },
+    {
+      "path": "common/schemas/review.schema.json",
+      "original_sha256": "8d9c7263285738d8adc54716ee408d0ad892132116f22b7482afe0b61f5a8d9f",
+      "disposition": "retained",
+      "reason": "Complete original product/interface body; no omission or excerpt substitution."
+    },
+    {
+      "path": "codex/scripts/amc_review_codex.py",
+      "original_sha256": "e4bba5e9fc9a61554a26e00913305de0c5492fd5c9f5b415ee0e6bfd2057ad8a",
+      "disposition": "retained",
+      "reason": "Complete original product/interface body; no omission or excerpt substitution."
+    },
+    {
+      "path": "codex/scripts/amc_evidence.py",
+      "original_sha256": "c7c02f27cadddf46cef789ba4625de2a45bd208b61cf8371dec37be8ca5a3b47",
+      "disposition": "retained",
+      "reason": "Complete original product/interface body; no omission or excerpt substitution."
+    },
+    {
+      "path": "codex/scripts/amc_usage.py",
+      "original_sha256": "99e9efc6933614d4d42940b5bce82174f76a06326ea4258d390e5a9e0e0eacde",
+      "disposition": "retained",
+      "reason": "Complete original product/interface body; no omission or excerpt substitution."
+    },
+    {
+      "path": "codex/scripts/amc_rpc.py",
+      "original_sha256": "b51cbb026674c70cadb997cbf7addf19c010458ef2881982647e40c8d3c352f9",
+      "disposition": "retained",
+      "reason": "Complete original product/interface body; no omission or excerpt substitution."
+    },
+    {
+      "path": "codex/scripts/amc_paths.py",
+      "original_sha256": "27acd1676da0d9a96229f59d15a7810ca181883bcc0e9a32e4a0e9d6c96362bc",
+      "disposition": "retained",
+      "reason": "Complete original product/interface body; no omission or excerpt substitution."
+    },
+    {
+      "path": "codex/scripts/amc_core.py",
+      "original_sha256": "5fb8a2765204feea59fcb863a461a617b56b0d052febcccfeb12966f1b7113c0",
+      "disposition": "retained",
+      "reason": "Complete original product/interface body; no omission or excerpt substitution."
+    },
+    {
+      "path": "common/scripts/amc_review_policy.py",
+      "original_sha256": "9875a40657eb3cfcb8b0b63dffff637376360fa33fcd65893c83e92002da48a8",
+      "disposition": "retained",
+      "reason": "Complete original product/interface body; no omission or excerpt substitution."
+    },
+    {
+      "path": "codex/scripts/amc_review_budget.py",
+      "original_sha256": "27cee5a60f90f7e6eb386d283ae21eaaa85472673b19126259a52390fa2b4b83",
+      "disposition": "retained",
+      "reason": "Complete original product/interface body; no omission or excerpt substitution."
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/p2/r2-authority-context.md",
+      "original_sha256": "ebeab1f1b7b3538b15ca42731abb2bb2390d01959d0158adccf1919b25642a99",
+      "disposition": "retained",
+      "reason": "Current authority, complete imported context/helper, actual review finding, or final dependency evidence remains decision-relevant."
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/review-subjects.md",
+      "original_sha256": "d15724190b076d0ca0b89fc95d111e7cffd9d328291880d2f843ff434e253ab0",
+      "disposition": "retained",
+      "reason": "Current authority, complete imported context/helper, actual review finding, or final dependency evidence remains decision-relevant."
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/approval.md",
+      "original_sha256": "513b304e3c6ca5eee1afb92452c228988753095b8bf0c2dd5b4469aee57a6397",
+      "disposition": "retained",
+      "reason": "Current authority, complete imported context/helper, actual review finding, or final dependency evidence remains decision-relevant."
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/p2/amendment-approval.md",
+      "original_sha256": "2c7210686988538db23241eff5890fa4486e1cbc55f62286cb2316ded781579a",
+      "disposition": "retained",
+      "reason": "Current authority, complete imported context/helper, actual review finding, or final dependency evidence remains decision-relevant."
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/p2/amendment-approval-question.json",
+      "original_sha256": "cf9d45863ba7745e54ee8c2ff147dd6078e2f7297f4ef2e3947733ae99211567",
+      "disposition": "retained",
+      "reason": "Current authority, complete imported context/helper, actual review finding, or final dependency evidence remains decision-relevant."
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/p2/review-closeout.md",
+      "original_sha256": "87c64a862f2a4f02216b7c51faa45bc287b1ecfc93319b20db9c4743d7ba7192",
+      "disposition": "retained",
+      "reason": "Current authority, complete imported context/helper, actual review finding, or final dependency evidence remains decision-relevant."
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/p2/review-validation.json",
+      "original_sha256": "d1c654902e49e15cc447af1d0c49a4957e5227000b96f1a6e80fb3d876fa1e1a",
+      "disposition": "retained",
+      "reason": "Current authority, complete imported context/helper, actual review finding, or final dependency evidence remains decision-relevant."
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/reviewer-fallback/qualification/product-probe-3.json",
+      "original_sha256": "153bd0de727645f7f0fa2a4d3a34461765eaf8816be126f455982c830530a2de",
+      "disposition": "replaced",
+      "replacement": "docs/supporting/codex-usage-feedback/p2/r2-b-postcap-native-qualification.json",
+      "reason": "Use the current exact package qualification or current measured usage; historical native execution remains archived. This does not relabel a prior probe as a new attempt."
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/reviewer-fallback/qualification/product-probe-3-metadata.json",
+      "original_sha256": "da725bf7ba6a0bacf51bbd3abbd35a3daa0a4092513b2db151caf34b9c48b467",
+      "disposition": "replaced",
+      "replacement": "docs/supporting/codex-usage-feedback/p2/r2-b-postcap-native-qualification.json",
+      "reason": "Use the current exact package qualification or current measured usage; historical native execution remains archived. This does not relabel a prior probe as a new attempt."
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/p2/r2-partition-proposal.md",
+      "original_sha256": "08929ad5982bc4fbe52530eab52087258a031dbf39ef9b0d5581e2097a58e4af",
+      "disposition": "retained",
+      "reason": "Current authority, complete imported context/helper, actual review finding, or final dependency evidence remains decision-relevant."
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/p2/r2-partition-approval.json",
+      "original_sha256": "4e4d1f11e1cb84494ea478a99f316a35cae06a99e9b9aea12aa6b38a26a86f2a",
+      "disposition": "retained",
+      "reason": "Current authority, complete imported context/helper, actual review finding, or final dependency evidence remains decision-relevant."
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/p2/r2-partition-approval.md",
+      "original_sha256": "b9ca40ab1101f75c364f51f56142707734743f253344af6203401327163a7c4a",
+      "disposition": "retained",
+      "reason": "Current authority, complete imported context/helper, actual review finding, or final dependency evidence remains decision-relevant."
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/p2/r2-split-declaration.json",
+      "original_sha256": "6415495fcf1ff81832f5760141f142a30d986a4e44775a632019641f2e22cb72",
+      "disposition": "retained",
+      "reason": "Current authority, complete imported context/helper, actual review finding, or final dependency evidence remains decision-relevant."
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/p2/r2-partition-adoption.md",
+      "original_sha256": "c0eea4b4c2c795a9a132862c4505057597733dc301bc7db8cfe4567d4264b9ee",
+      "disposition": "retained",
+      "reason": "Current authority, complete imported context/helper, actual review finding, or final dependency evidence remains decision-relevant."
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/p2/r2-partition-review-closeout.md",
+      "original_sha256": "8582fdce26aede49d0540d9c44b2e12fc8ac871dad84c7f24d7ba7d12ef9f08e",
+      "disposition": "retained",
+      "reason": "Current authority, complete imported context/helper, actual review finding, or final dependency evidence remains decision-relevant."
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/p2/r2-partition-review-validation.json",
+      "original_sha256": "b3c1be64701eb087c8c96cdced3916e2a25294f4ce3ff9f661a5431d8ab91280",
+      "disposition": "retained",
+      "reason": "Current authority, complete imported context/helper, actual review finding, or final dependency evidence remains decision-relevant."
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/p2/r2-a-review-closeout.md",
+      "original_sha256": "3b1c3a8a9e019476b0338571777c9f06d201b8aa52c6d4fde53565aab9d27ebf",
+      "disposition": "retained",
+      "reason": "Current authority, complete imported context/helper, actual review finding, or final dependency evidence remains decision-relevant."
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/p2/r2-a-review-validation.json",
+      "original_sha256": "25780d40ebe190dca6612bb14962010d9e74e0a223866a5bb4404c87ef77f7e8",
+      "disposition": "retained",
+      "reason": "Current authority, complete imported context/helper, actual review finding, or final dependency evidence remains decision-relevant."
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/p2/r2-entry-amendment-proposal.md",
+      "original_sha256": "575a8acc69d4564a7cfd825ca1f143a5429164e4492e6e3185af1a1846affdb3",
+      "disposition": "retained",
+      "reason": "Current authority, complete imported context/helper, actual review finding, or final dependency evidence remains decision-relevant."
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/p2/r2-entry-gate-proposal.json",
+      "original_sha256": "2fe15966c382aab1e080af834d066fab7fc3db446ad5decf0195016dc6ac4b2c",
+      "disposition": "retained",
+      "reason": "Current authority, complete imported context/helper, actual review finding, or final dependency evidence remains decision-relevant."
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/p2/r2-entry-amendment-approval.json",
+      "original_sha256": "49e4109ca0e76ea8cfda483edcc98144eb00943e5df69f33f8aa6d0eea37fa69",
+      "disposition": "retained",
+      "reason": "Current authority, complete imported context/helper, actual review finding, or final dependency evidence remains decision-relevant."
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/p2/r2-entry-amendment-approval.md",
+      "original_sha256": "4a7693284f3957032281451d21944d2def11dfeed53014095cb1668b368423c6",
+      "disposition": "retained",
+      "reason": "Current authority, complete imported context/helper, actual review finding, or final dependency evidence remains decision-relevant."
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/p2/r2-entry-amendment-adoption.md",
+      "original_sha256": "88aeff9b2c443e580900d09c4b54d2b54a5cf06bbe253048cd9f2b8f500c9643",
+      "disposition": "retained",
+      "reason": "Current authority, complete imported context/helper, actual review finding, or final dependency evidence remains decision-relevant."
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/p2/r2-entry-amendment-review-validation.json",
+      "original_sha256": "3eac2ca031cd01bfde6f27e503e03338247305c8c071102a490c59349a96ada7",
+      "disposition": "retained",
+      "reason": "Current authority, complete imported context/helper, actual review finding, or final dependency evidence remains decision-relevant."
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/p2/r2-entry-gate.json",
+      "original_sha256": "9378e1de3e445e54beb5f9201b161afa69ca5761faad6b88684405a41d4e3dcd",
+      "disposition": "retained",
+      "reason": "Current authority, complete imported context/helper, actual review finding, or final dependency evidence remains decision-relevant."
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/usage-through-exhaustion.md",
+      "original_sha256": "c738537b137206f58098f00ed5ada1747381e54a82f6da99206aa70d4d85378e",
+      "disposition": "archived",
+      "reason": "Expired historical Nov-13 100-percent allowance; expired 2026-11-14T00:00:00Z. Current I admission/routing uses normal measured policy only under reviewer-continuity/resume-2026-11-14.json, with no scoped override."
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/usage-through-exhaustion.json",
+      "original_sha256": "2b0a43d100d2f07da1be11c2df2805979340b06d8f92c95aea2d8c89ff859b9b",
+      "disposition": "archived",
+      "reason": "Expired historical Nov-13 100-percent allowance; expired 2026-11-14T00:00:00Z. Current I admission/routing uses normal measured policy only under reviewer-continuity/resume-2026-11-14.json, with no scoped override."
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/reviewer-fallback/preferred-usage-refresh.json",
+      "original_sha256": "3e850ce4329419221cfddecb08b9b2ab9f072e5fe8eead8c2e97994ab0e43d39",
+      "disposition": "archived",
+      "reason": "Historical reading at the map source revision. Preserve it unchanged; actual I lap-2 usage and route are recorded at the separately named new path."
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/p2/r2-b-lap-3-validation.json",
+      "original_sha256": "8b7ac0642a46f8f63cf3c04b82aa3dd400011458eaa6b341f3f570ef11983f9d",
+      "disposition": "archived",
+      "reason": "Superseded checks: retain B post-cap checks and current I checks."
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/p2/r2-b-native-qualification.json",
+      "original_sha256": "aecd720302a0a1b1b0a5c163b89058b2baddff6569e7f5d99ecb6acbb54ef3b5",
+      "disposition": "replaced",
+      "replacement": "docs/supporting/codex-usage-feedback/p2/r2-b-postcap-native-qualification.json",
+      "reason": "Use the current exact package qualification or current measured usage; historical native execution remains archived. This does not relabel a prior probe as a new attempt."
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/p2/r2-b-lap-3-review-validation.json",
+      "original_sha256": "4f0d3584e5f1a7f9c18d81273639bbbbac953f0934c0d64ba317cb8f3afae5e5",
+      "disposition": "archived",
+      "reason": "Intermediate lap-3 recording details; retain the actual reply and final B settlement with its checked-only correction."
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/p2/packet_lossless.py",
+      "original_sha256": "b49dc187ec3d07a4761b9afc15a6feb3a5ecc8533509693ad35dc446ed0b3928",
+      "disposition": "retained",
+      "reason": "Current authority, complete imported context/helper, actual review finding, or final dependency evidence remains decision-relevant."
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/reviews/r0-lap-10/reply.json",
+      "original_sha256": "e16cf6f9f4ce25071df87d47c3d4ad1d995df253bf2fd44454a462d75822b0b1",
+      "disposition": "retained",
+      "reason": "Current authority, complete imported context/helper, actual review finding, or final dependency evidence remains decision-relevant."
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/reviews/r0-lap-10/metadata.json",
+      "original_sha256": "ac36c3cac526ec7c8d4bc29310d5fb833fed5f698874b8ca778b759666ddf3b6",
+      "disposition": "archived",
+      "reason": "Historical raw native metadata; current signed review-validation and closeout receipts retain actual verdict, identity and accounting. Actual prior reply remains supplied; raw metadata remains committed."
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/reviews/r0-lap-11/reply.json",
+      "original_sha256": "e16cf6f9f4ce25071df87d47c3d4ad1d995df253bf2fd44454a462d75822b0b1",
+      "disposition": "retained",
+      "reason": "Current authority, complete imported context/helper, actual review finding, or final dependency evidence remains decision-relevant."
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/reviews/r0-lap-11/metadata.json",
+      "original_sha256": "0c193143a5ab3ef306144b12dab75deb84c14a937dbcb0d8235298ebd306ba75",
+      "disposition": "archived",
+      "reason": "Historical raw native metadata; current signed review-validation and closeout receipts retain actual verdict, identity and accounting. Actual prior reply remains supplied; raw metadata remains committed."
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/reviews/r2-a-lap-3/reply.json",
+      "original_sha256": "ba07b408dc367c65168f9bf9cb7dc232702561a42449c225ce5cdf3c283c6a12",
+      "disposition": "retained",
+      "reason": "Current authority, complete imported context/helper, actual review finding, or final dependency evidence remains decision-relevant."
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/reviews/r2-a-lap-3/metadata.json",
+      "original_sha256": "d2b1181f7f8de7b99ce7cf1f1f2c8e02c716a9397acfaad6fd8fe23243ef023d",
+      "disposition": "archived",
+      "reason": "Historical raw native metadata; current signed review-validation and closeout receipts retain actual verdict, identity and accounting. Actual prior reply remains supplied; raw metadata remains committed."
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/reviews/r2-b-lap-1/reply.json",
+      "original_sha256": "7784afee0109fd393f0d3d3bfd2569dd71a99762ea8a5478318b44d3e95b2053",
+      "disposition": "retained",
+      "reason": "Current authority, complete imported context/helper, actual review finding, or final dependency evidence remains decision-relevant."
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/reviews/r2-b-lap-1/metadata.json",
+      "original_sha256": "1686ef6a69f271ec2d85339bc1495001ec054148f3ef7aa04d83b080339cdd7a",
+      "disposition": "archived",
+      "reason": "Historical raw native metadata; current signed review-validation and closeout receipts retain actual verdict, identity and accounting. Actual prior reply remains supplied; raw metadata remains committed."
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/reviews/r2-b-lap-2/reply.json",
+      "original_sha256": "14b1fff682fe65f661ff6cdd4678dd5a42b202bde73db64e4df0123c7b3991d2",
+      "disposition": "retained",
+      "reason": "Current authority, complete imported context/helper, actual review finding, or final dependency evidence remains decision-relevant."
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/reviews/r2-b-lap-2/metadata.json",
+      "original_sha256": "efc5026bf4b142454c7f2cf7d6b6c2b2d030b0a3332d5ca241239ef63523e49c",
+      "disposition": "archived",
+      "reason": "Historical raw native metadata; current signed review-validation and closeout receipts retain actual verdict, identity and accounting. Actual prior reply remains supplied; raw metadata remains committed."
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/reviews/r2-b-lap-3/reply.json",
+      "original_sha256": "dd8c3ddc290c9061ece350d62bcd5863de77e5ad84890a12fad6a8deedebdf18",
+      "disposition": "retained",
+      "reason": "Current authority, complete imported context/helper, actual review finding, or final dependency evidence remains decision-relevant."
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/reviews/r2-b-lap-3/metadata.json",
+      "original_sha256": "452d13937a7d981b5fd87b1f9d6835b921325b1dfc9f40788b876410d6f79d4c",
+      "disposition": "archived",
+      "reason": "Historical raw native metadata; current signed review-validation and closeout receipts retain actual verdict, identity and accounting. Actual prior reply remains supplied; raw metadata remains committed."
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/p2/r2-i-test-fixtures.md",
+      "original_sha256": "c46a060661a9ba0e7bfd0c481583cb8a87898fa6218e4e0080dbfd5a2a8f75c4",
+      "disposition": "retained",
+      "reason": "Current authority, complete imported context/helper, actual review finding, or final dependency evidence remains decision-relevant."
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/p2/r2-b-review-closeout.md",
+      "original_sha256": "da49726f0cc7e7903e4dfce3e6be4ac130901d44b0617febc2f01472d99f1b7e",
+      "disposition": "retained",
+      "reason": "Current authority, complete imported context/helper, actual review finding, or final dependency evidence remains decision-relevant."
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/p2/r2-b-review-validation.json",
+      "original_sha256": "b151044cf9efb252b1fdba46678cc8f619f885dc6d214906707136341bc720c1",
+      "disposition": "retained",
+      "reason": "Current authority, complete imported context/helper, actual review finding, or final dependency evidence remains decision-relevant."
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/p2/r2-b-postcap-validation.json",
+      "original_sha256": "751d164f6780a4a41de8a1443eebbb94a5a13ad665be13948188741bc97681dc",
+      "disposition": "retained",
+      "reason": "Current authority, complete imported context/helper, actual review finding, or final dependency evidence remains decision-relevant."
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/p2/r2-b-postcap-native-qualification.json",
+      "original_sha256": "0fa29bb0bd57ca90c309b359e1bc7ac9191ebe80e08f6c3cabdf328e0a322742",
+      "disposition": "retained",
+      "reason": "Current authority, complete imported context/helper, actual review finding, or final dependency evidence remains decision-relevant."
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/p2/r2-b-postcap-fix.diff",
+      "original_sha256": "2747be03c15ef4f057f61bcb39726a0a97742095402aaadd3b60feb732c1197a",
+      "disposition": "retained",
+      "reason": "Current authority, complete imported context/helper, actual review finding, or final dependency evidence remains decision-relevant."
+    }
+  ],
+  "additional_existing_records": [
+    {
+      "path": "docs/supporting/codex-usage-feedback/p2/review_r2_i_claude.py",
+      "sha256": "5037e815c69d5b8ff59b6386b58d3576d613ef3c77afd185cd81a993e02a3761",
+      "reason": "Complete open-finding target, current I review/check/diff evidence, or carried A finding needed for integration ownership."
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/p2/r2-i-native-qualification.json",
+      "sha256": "65d6daeb97a7703af82bd52903566b7104964cd86488d941875d364f56419bbd",
+      "reason": "Complete open-finding target, current I review/check/diff evidence, or carried A finding needed for integration ownership."
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/p2/r2-i-lap-1-validation.json",
+      "sha256": "a73ec12e9da2f6616c4230e798b6d7dc17629cba4ae0d7977859446074599bad",
+      "reason": "Complete open-finding target, current I review/check/diff evidence, or carried A finding needed for integration ownership."
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/p2/r2-i-lap-1-fix.diff",
+      "sha256": "85ac5b7abf1cb3e41ff93934b0ddfff9ecb50cd9b00aead5c42417c7df677017",
+      "reason": "Complete open-finding target, current I review/check/diff evidence, or carried A finding needed for integration ownership."
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/p2/r2-i-lap-1-review-validation.json",
+      "sha256": "a05c46213fed6f07c5ca21acb22c37460c8182904a2ed816a8bc640d15f834c8",
+      "reason": "Complete open-finding target, current I review/check/diff evidence, or carried A finding needed for integration ownership."
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/reviews/r2-i-lap-1/reply.json",
+      "sha256": "87f159a05b7aa9bf89e612e80aefd7eeca6fa3051958e04f141991da5f82069a",
+      "reason": "Complete open-finding target, current I review/check/diff evidence, or carried A finding needed for integration ownership."
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/reviews/r2-i-lap-1/metadata.json",
+      "sha256": "e499c3913fccc6961c66a29469635e39f97971e0ea4c7369b71bd403e6d53a8c",
+      "reason": "Complete open-finding target, current I review/check/diff evidence, or carried A finding needed for integration ownership."
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/reviews/r2-a-lap-1/reply.json",
+      "sha256": "2d9e360eb28405e70412a098eadff2b46845c8242c445d496f5ad697e627e79b",
+      "reason": "Complete open-finding target, current I review/check/diff evidence, or carried A finding needed for integration ownership."
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/reviews/r2-a-lap-2/reply.json",
+      "sha256": "099746a5a894c7bd8e12268fa2e2beb5730830bb531c624bf6a903edd2b86cb7",
+      "reason": "Complete open-finding target, current I review/check/diff evidence, or carried A finding needed for integration ownership."
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/reviewer-continuity/resume-2026-11-14.json",
+      "sha256": "b4fd0990cca3c719d68e382c8f7ccfddd7f995db5bd30b387d22d5cb5fa3737a",
+      "reason": "Actual resumed-work instruction with normal measured usage policy and no extension of the expired 100-percent allowance."
+    }
+  ],
+  "proposed_existing_inputs": [
+    "codex/tests/test_iteration.py",
+    "common/scripts/amc_check.py",
+    "codex/scripts/amc_review.py",
+    "codex/scripts/amc_state.py",
+    "codex/scripts/amc_preflight.py",
+    "codex/codex-defaults.json",
+    "codex/scripts/amc_host.py",
+    "docs/supporting/codex-usage-feedback/p2/r2-i-claude-context.md",
+    "common/schemas/review.schema.json",
+    "codex/scripts/amc_review_codex.py",
+    "codex/scripts/amc_evidence.py",
+    "codex/scripts/amc_usage.py",
+    "codex/scripts/amc_rpc.py",
+    "codex/scripts/amc_paths.py",
+    "codex/scripts/amc_core.py",
+    "common/scripts/amc_review_policy.py",
+    "codex/scripts/amc_review_budget.py",
+    "docs/supporting/codex-usage-feedback/p2/r2-authority-context.md",
+    "docs/supporting/codex-usage-feedback/review-subjects.md",
+    "docs/supporting/codex-usage-feedback/approval.md",
+    "docs/supporting/codex-usage-feedback/p2/amendment-approval.md",
+    "docs/supporting/codex-usage-feedback/p2/amendment-approval-question.json",
+    "docs/supporting/codex-usage-feedback/p2/review-closeout.md",
+    "docs/supporting/codex-usage-feedback/p2/review-validation.json",
+    "docs/supporting/codex-usage-feedback/p2/r2-b-postcap-native-qualification.json",
+    "docs/supporting/codex-usage-feedback/p2/r2-partition-proposal.md",
+    "docs/supporting/codex-usage-feedback/p2/r2-partition-approval.json",
+    "docs/supporting/codex-usage-feedback/p2/r2-partition-approval.md",
+    "docs/supporting/codex-usage-feedback/p2/r2-split-declaration.json",
+    "docs/supporting/codex-usage-feedback/p2/r2-partition-adoption.md",
+    "docs/supporting/codex-usage-feedback/p2/r2-partition-review-closeout.md",
+    "docs/supporting/codex-usage-feedback/p2/r2-partition-review-validation.json",
+    "docs/supporting/codex-usage-feedback/p2/r2-a-review-closeout.md",
+    "docs/supporting/codex-usage-feedback/p2/r2-a-review-validation.json",
+    "docs/supporting/codex-usage-feedback/p2/r2-entry-amendment-proposal.md",
+    "docs/supporting/codex-usage-feedback/p2/r2-entry-gate-proposal.json",
+    "docs/supporting/codex-usage-feedback/p2/r2-entry-amendment-approval.json",
+    "docs/supporting/codex-usage-feedback/p2/r2-entry-amendment-approval.md",
+    "docs/supporting/codex-usage-feedback/p2/r2-entry-amendment-adoption.md",
+    "docs/supporting/codex-usage-feedback/p2/r2-entry-amendment-review-validation.json",
+    "docs/supporting/codex-usage-feedback/p2/r2-entry-gate.json",
+    "docs/supporting/codex-usage-feedback/p2/packet_lossless.py",
+    "docs/supporting/codex-usage-feedback/reviews/r0-lap-10/reply.json",
+    "docs/supporting/codex-usage-feedback/reviews/r0-lap-11/reply.json",
+    "docs/supporting/codex-usage-feedback/reviews/r2-a-lap-3/reply.json",
+    "docs/supporting/codex-usage-feedback/reviews/r2-b-lap-1/reply.json",
+    "docs/supporting/codex-usage-feedback/reviews/r2-b-lap-2/reply.json",
+    "docs/supporting/codex-usage-feedback/reviews/r2-b-lap-3/reply.json",
+    "docs/supporting/codex-usage-feedback/p2/r2-i-test-fixtures.md",
+    "docs/supporting/codex-usage-feedback/p2/r2-b-review-closeout.md",
+    "docs/supporting/codex-usage-feedback/p2/r2-b-review-validation.json",
+    "docs/supporting/codex-usage-feedback/p2/r2-b-postcap-validation.json",
+    "docs/supporting/codex-usage-feedback/p2/r2-b-postcap-fix.diff",
+    "docs/supporting/codex-usage-feedback/p2/review_r2_i_claude.py",
+    "docs/supporting/codex-usage-feedback/p2/r2-i-native-qualification.json",
+    "docs/supporting/codex-usage-feedback/p2/r2-i-lap-1-validation.json",
+    "docs/supporting/codex-usage-feedback/p2/r2-i-lap-1-fix.diff",
+    "docs/supporting/codex-usage-feedback/p2/r2-i-lap-1-review-validation.json",
+    "docs/supporting/codex-usage-feedback/reviews/r2-i-lap-1/reply.json",
+    "docs/supporting/codex-usage-feedback/reviews/r2-i-lap-1/metadata.json",
+    "docs/supporting/codex-usage-feedback/reviews/r2-a-lap-1/reply.json",
+    "docs/supporting/codex-usage-feedback/reviews/r2-a-lap-2/reply.json",
+    "docs/supporting/codex-usage-feedback/reviewer-continuity/resume-2026-11-14.json"
+  ],
+  "required_at_actual_lap_2": [
+    "This exact owner-approved map and the actual recorded owner decision",
+    "Current plan requirements (C3 in p2/r2-authority-context.md) and actual approved inventory amendment text",
+    "Complete current I candidate source and full original I implementation diff plus complete lap-1-to-lap-2 repair diff",
+    "All six original I findings with responses; latest actual checks, entry estimate and exact dispatch preflight",
+    "Current independently verified native qualification binding and actual usage/route decision; no fictitious I probe",
+    "Updated work driver and corrected native-proof record for I finding 6",
+    "docs/supporting/codex-usage-feedback/p2/r2-i-lap-2-usage-and-route.json \u2014 new immutable current usage and route-decision record, with native reading time/hash, normal policy/admission and actual provider. Preserve historical preferred-usage-refresh.json; no overwrite or same-path replacement. Any additional attempt uses a distinct new record.",
+    "Admission and routing use NORMAL policy only; no scoped usage override. When RC is adopted, include the exact adopted review-schedule.diff, actual adoption binding and verified original-to-patched schedule compatibility in the retained I work driver."
+  ],
+  "unchanged_gates": {
+    "R0": {
+      "used": 11,
+      "limit": 11
+    },
+    "R2-A": {
+      "used": 3,
+      "limit": 3
+    },
+    "R2-B": {
+      "used": 3,
+      "limit": 3
+    },
+    "R2-I": {
+      "used": 1,
+      "limit": 3
+    },
+    "R2-parent": {
+      "used": 7,
+      "limit": 9
+    },
+    "packet_ceiling_including_reserve": 600000,
+    "transport_reserve": 12000
+  },
+  "selection_rules": "Every original product/interface source and complete fixture helper retained; every still-relevant authority and all open-finding targets retained. Replaced raw transport receipts are historical; supplied current receipts are verified against archived originals. New implementation context required by any repair must also be supplied. No archive action deletes files. No unapproved source scope change or extra lap. This map itself is included in I lap 2.",
+  "not_admission": "Measure complete required packet plus planned growth before any I repair, and exact serialization before dispatch. This static map is not a fit claim.",
+  "approval_independence": "The maintainer may approve this exact map and r2-i-inventory-amendment.md by digest separately, independently of RC-plan readiness or adopting reviewer continuity. No extra review lap or product scope is granted."
+}

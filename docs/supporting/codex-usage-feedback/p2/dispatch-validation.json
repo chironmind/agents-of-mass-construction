@@ -1,0 +1,21 @@
+{
+  "result": "PASS",
+  "checks": [
+    "actual review-only approval and frozen proposal bindings",
+    "all eight historical replies and exact evidence hashes preserved; lap 9 admitted",
+    "skipped lap refused",
+    "declined authority refused",
+    "binding authority refused",
+    "exact serialization deterministic and within qualified ceiling",
+    "complete oversize packet refused",
+    "reviewed qualified native engine bindings unchanged",
+    "normal project usage settings unchanged in transport fixture"
+  ],
+  "driver_sha256": "eae276fa2c9213c501f7f4d64d48a91b0260e2895028fd8e8d37636b23e207af",
+  "native_source_binding": {
+    "amc_review_codex.py": "e4bba5e9fc9a61554a26e00913305de0c5492fd5c9f5b415ee0e6bfd2057ad8a",
+    "amc_rpc.py": "b51cbb026674c70cadb997cbf7addf19c010458ef2881982647e40c8d3c352f9",
+    "amc_review.py": "2a3fe15ef6a32f9c9e45b3e3d90d58397854e46187915cba91fb37305918ee1f"
+  },
+  "product_changes": false
+}

@@ -1,0 +1,23 @@
+{
+  "state": "PASS",
+  "subject": "RC-code",
+  "next_lap": 3,
+  "source_before_repair": "20dfcb2e",
+  "current_complete_packet": 594185,
+  "packet_sha256": "4fa77a13ea25abaa110da7746614469a4d38324dc2697ee9bd8047588c049234",
+  "all_open_findings": [
+    "L2-1"
+  ],
+  "related_local_reproduction": {
+    "log": "docs/supporting/codex-usage-feedback/dump/rc1-missing-initial-history-probe.log",
+    "sha256": "5fa3456e4bb6e13a4862afd59d81537afbd112bcd07272ec7630aa01d9994205",
+    "result": "Stopped initial invocation with no history file remains incorrectly ambiguous"
+  },
+  "planned_growth": {
+    "net_source_tests_and_complete_diff": 3500,
+    "responses_checks_refreshed_native_receipts": 1500
+  },
+  "projection": 599185,
+  "ceiling": 600000,
+  "limits": "Only L2-1 and related interrupted-turn recovery corrections. Resolved L1 findings are archived, not carried; latest canonical open wording and native receipt are mechanically verified. Exact complete packet must fit before dispatch. No cap, lap, scope or ownership increase."
+}

@@ -1,0 +1,233 @@
+--- a/codex/CHARTER.md
++++ b/codex/CHARTER.md
+@@ -81,9 +81,13 @@
+   diff check, document checks) must pass; accepting covers checker notes only.
+ - **RULE-12 Reviews stop.** At most five Claude laps per document, brief set or change by
+   default. From the third lap, a lap checks only the earlier findings and the fix's diff.
+-  Only a finding that would change behavior blocks, and laps stop when no blocking finding
+-  is open; a minor finding left open never starts a lap. Every open minor finding is then
+-  fixed before approval or merge, without another lap, and the checks run again. A minor
++  Only a finding that would change behavior blocks. Every open minor finding is fixed
++  before approval or merge, and the checks run again. While laps remain, minor fixes
++  also receive another Claude lap, including fixes of minor checker notes in the review
++  loop. Stop when findings are resolved or accepted and no follow-up review is due;
++  unused laps are not a target. After the lap limit, minor fixes receive checks without
++  an automatic extra lap; the outcome records, and any approval question covering those
++  edits states, that they were not re-reviewed by Claude. A minor
+   finding is left unfixed only by the user's recorded decision. A blocking finding still
+   open after the last lap comes to the user as one plain question: accept it as is, apply a
+   proposed fix, or run one more lap. This limit and RULE-11's are settings the user can
+--- a/codex/GLOSSARY.md
++++ b/codex/GLOSSARY.md
+@@ -16,7 +16,7 @@
+ | **Claude** | The reviewer. Required in v1. RULE-3. |
+ | **demo project** | The AI news reader, built with AMC in its own repository to show AMC in action. RULE-26. |
+ | **design artifact** | Saved user-supplied design under docs/design/, used by spec and interface briefs. No artifact is created by this edition. RULE-34. |
+-| **finding** | One point a Claude review raises. A *blocking* finding would change behavior and must be fixed, unless the user accepts it under RULE-12. A *minor* finding starts no lap; it is fixed before approval or merge, and is left unfixed only by the user's recorded decision. An open finding keeps a stable id across laps. RULE-12. |
++| **finding** | One point a Claude review raises. A *blocking* finding would change behavior and must be fixed, unless the user accepts it under RULE-12. A *minor* finding is fixed before approval or merge; fixes get another Claude lap while budget remains, or checks only after the limit. It is left unfixed only by the user's recorded decision. An open finding keeps a stable id across laps. RULE-12. |
+ | **gate record** | `docs/supporting/gates/<subject>.md`: every pre-review check of one subject, round by round, with the checker's notes word for word and any user decision on them. RULE-11, RULE-18. |
+ | **frontmatter** | The fields at the top of every document AMC writes: its type, a one-line summary and, where they apply, phase, wave and status. An agent reads it to decide whether a document is relevant before reading the rest. RULE-2. |
+ | **handoff note** | `docs/supporting/handoff.md`, written and committed when a run stops: what is done, what was in flight, what comes next. RULE-32. |
+--- a/codex/reference/stage-common.md
++++ b/codex/reference/stage-common.md
+@@ -18,12 +18,19 @@
+    `docs/supporting/handoff.md` exists and its `summary` names this stage (and phase), read
+    it. Don't redo a step whose result is committed: a draft, a gate round, a lap file, a
+    report, risk mitigations, a minor fix. Go on from the last lap file's `## Open findings`
+-   and any `## User decision` in it. A gate goes on from its gate record ("Pre-review
++   and every standing `## User decision` from all this subject's lap files, including
++   "accept as is" and "leave unfixed" decisions. Read only those decision sections,
++   not the earlier prompts/replies; preserve their scope and any later user reversal.
++   A later lap's NOT RESOLVED does not revoke an earlier acceptance. A gate goes on from its gate record ("Pre-review
+    gate"), instead of rerunning: read only its last `## Round` and any `## User decision`
+    after it (`grep -n '^## '` gives their lines), for the open notes, the checked commit
+    and the send-back count. That round stands while its work is unchanged (a document:
+    `git diff --quiet <the round's commit> -- <files>`; a change: its `Checked:` is the
+    worktree's HEAD); otherwise run the next round.
++   Read any `## Outcome` after the last lap's findings. Reuse its saved fix and gate
++   while their subject content is unchanged; if it records a follow-up lap due, run
++   that lap next, not the fix again. A saved minor fix alone does not finish review
++   while budget remains. Accepted findings stay accepted within the recorded scope.
+ 5. Resume decisions from `session.md` → "Resume" (RULE-33). Intake's kept record, decision,
+    side-note and handoff edits follow that section's recovery without a writer or document gate. Other edits
+    the user kept in the main checkout go to a fresh writer for the document they touch, with the decision,
+@@ -214,7 +221,9 @@
+    `review-briefs` or `review-change` in `<plugin-root>/templates/`), replacing every `<…>`
+    and keeping only the paragraph for this lap: lap 1, lap 2, or lap 3 and later. From lap
+    2, paste the previous lap file's `## Open findings` list verbatim where it asks. From lap
+-   3, the previous lap's commit is `git log -1 --format=%h -- <previous lap file>`; the
++   3, the previous lap's commit is `git log -1 --diff-filter=A --format=%H -- <previous lap file>`:
++   use the commit that added the lap, not a later outcome/decision append, so the diff
++   still includes its fixes. The
+    previous lap's reviewed commit is the `reviewed` field in its frontmatter. Write it to
+    a project-local directory from `amc_evidence.py --root <project> --label <subject>-lap-<k>`;
+    set `P="<returned-directory>/instructions.md"`. Each retry uses a fresh attempt directory.
+@@ -237,12 +246,20 @@
+    point to a committed version: `<stage>[ phase <N>]: review lap <k>, <verdict>` (RULE-15,
+    RULE-18). Commit them before dispatching another fix builder or starting the next lap;
+    a pending execution record must not become a false main-checkout stray change.
+-4. The lap file's `## Open findings` lists every finding still open, blocking and minor,
+-   each with a stable id kept across laps. Only `open_blocking` > 0 starts another lap; a
+-   minor finding never does (RULE-12).
++4. The lap file's `## Open findings` lists every finding still open at that review,
++   blocking and minor, each with a stable id kept across laps. The command's counts are
++   that historical reviewer state. Collect standing decisions from all this subject's
++   lap files as "Setup" step 4 says. Exclude IDs the user accepted as is or left unfixed
++   from fix tasks and lap triggers; do not relabel them as fixed. In later prompts include
++   those decisions alongside the unchanged Open findings list, so the reviewer can
++   report NOT RESOLVED honestly without repeatedly reopening an accepted limitation.
++   A new regression is a new finding. Below, `open_blocking` and `open_minor` mean the
++   remaining unaccepted findings. Blocking fixes use step 5; minor fixes use step 7
++   and also receive another lap while budget remains (RULE-12).
+ 5. `open_blocking` > 0 and k < `review_laps`: send every open finding, blocking first, with
+    the gate's open minor notes, to a fresh subagent to fix; then the gate (a recheck whose
+-   open notes are those findings and notes); then lap k+1.
++   open notes are those findings and notes); record the saved fix and due review in an
++   outcome (step 8), then lap k+1.
+ 6. `open_blocking` > 0 after `review_laps` laps: ask the user one plain question for the
+    first open blocking finding that has no decision: accept it as is, apply the proposed
+    fix, or run one more lap. Append `## User decision` to that lap file, with the question
+@@ -253,20 +270,52 @@
+    `open_minor` > 0 or the gate records under review have open minor notes (the subject's
+    own; for the brief set, `phase-<N>/briefs`, every brief's `phase-<N>/brief/<slug>`
+    record): a fresh writer (documents) or builder (a change) fixes every open minor finding
+-   of lap k, the last lap, and the gate's open minor notes, then the gate (a recheck); no
+-   lap follows (RULE-11, RULE-12). Commit a document fix as
++   of lap k, the last lap, and the gate's open minor notes, then the gate (a recheck)
++   (RULE-11, RULE-12). Commit a document fix as
+    `<stage>[ phase <N>]: fix minor findings of lap <k>`, with `--allow-empty` when its gate
+    round committed it; a builder's own commits start with the brief path (RULE-15). For each
+    minor finding the fixer could not fix, ask the user one plain question: leave it
+    unfixed, or one more attempt. Record the answer as in step 6, under `## User decision` in
+    lap k's file. An attempt goes to a fresh fixer, then the gate. A finding left unfixed
+-   gets a line in the known issues list ("Known issues").
+-8. The review is done when no finding is open: each blocking one resolved or accepted by
+-   the user, each minor one fixed or left by the user's recorded decision.
++   gets a line in the known issues list ("Known issues"). Record the saved fix and its
++   review coverage in an outcome (step 8) before continuing. After the fixes and decisions,
++   if k < `review_laps` and subject content changed, run lap k+1 and return to step 4.
++   This includes a fix for minor checker notes alone. Do not use another lap solely for
++   bookkeeping or an unchanged subject whose findings the user accepted. At or beyond
++   the limit, keep the existing checker-only minor-fix path; an extra lap needs the
++   user's explicit request. State which final edits were not re-reviewed by Claude.
++8. The review is done when no follow-up lap is due and every finding is accounted for:
++   each blocking one resolved or accepted by the user, each minor one fixed or left by
++   the user's recorded decision. A checker pass does not replace a follow-up lap due
++   under step 7. After each saved fix and at completion, append a dated `## Outcome`
++   section below the latest lap's existing sections. Preserve Claude's reply and
++   historical Open findings. Give each affected finding ID, its fix commit and gate or
++   later review evidence, or its user acceptance and known-issues entry. State laps used
++   and remaining, the relevant reviewed/fixed commits, and `follow-up review: due`,
++   `complete`, or `not performed: lap limit reached`. Gate-only fixes are checker-verified,
++   not Claude-confirmed. Append and commit each outcome in the main checkout in one
++   Bash call as `<stage>[ phase <N>]: outcome of lap <k> on <subject>`, before any merge,
++   question, dispatch or another builder's stray check. Resume from the latest outcome plus the lap,
++   gate and decisions; it is valid only while the recorded subject content is unchanged.
+ 
+ ## Approval (RULE-1, RULE-7, RULE-8, RULE-11, RULE-12, RULE-13, RULE-27, RULE-29)
+ 
+ When a stage file says to approve documents:
++- Only when asking an approval question (the spec, a configured stop, or the existing
++  spec-change approval question), prepare an inline approval brief. Run the usage gate
++  for one writer, take a snapshot as "Subagents" says, and dispatch a fresh writer on
++  `roles.writer` read-only. Give the exact current document revision, relevant input
++  paths, and the review/gate/mitigation facts below by path and line range. Request a
++  concise report with source line references: goals and non-goals, phases or work being
++  approved, important decisions, exact checks, mitigations, accepted limitations, current
++  review coverage and lap count, and what approval permits. The writer reads the full
++  document; the orchestrator reads only this bounded report. Explicitly forbid all file
++  writes, including the known-issues, proposals and AMC-notes files writers may normally
++  append to; return any such observations in the report for recording under the existing
++  procedures. Run `<check> stray --since
++  "$S0"` with no allowed paths after it returns; on changes, ask the user as a blocker.
++  Reuse a brief while that revision and its review facts are unchanged; refresh it after
++  an edit. No brief writer runs for a no-stop `approved after review` approval.
+ - At a stop (the stage's stop name is in `stops`; the spec is always a stop): stage
+   anything else the approval commit must include, then ask the user the stage file's
+   question ("Asking the user"), the approve option first.
+@@ -276,15 +325,37 @@
+   On `FAIL`, show the user that line and ask how to proceed. On `ok`, go on with the stage
+   file; once the stage has finished, the run ends (`session.md` → "Finishing a stage",
+   RULE-27).
+-- The question gives Claude's last verdict, the minor findings fixed after the last lap, any
++- Lead with current readiness, laps used out of the configured limit (plus any authorized
++  extras), and whether the current fixes have Claude review or only a checker pass.
++  Preserve the historical verdict separately; accepted findings are not fixed findings.
++  The question gives Claude's last verdict, the minor findings fixed after the last lap, any
+   the user left unfixed, and the minor checker notes still open on the documents approved
+   (the last round of each one's gate record, the risk report's included). If the risk check
+   applied mitigations, it lists each one, one line each: the risk, one line of evidence,
+   the change; then any the writer could not apply, and why. Take them from the report's
+   high and medium answers and the body of the `apply risk mitigations` commit. The user may
+   drop any mitigation.
+-- The question does not paste the document: it says the question includes the document summary, relevant choices and approval terms,
+-  with a path for full inspection. The mitigations need no other document.
++- Include the approval brief verbatim in the question and its saved decision record,
++  with document paths for optional full inspection. The mitigations need no other
++  document. Add `Walk through the document` alongside the existing approval options;
++  keep approval first, Request changes, and any stage-specific choices. Keep at most
++  four options; if all four are already needed, mention the walkthrough as a free-text
++  request in the question instead of dropping a choice. Unrelated scope/continuation
++  questions retain their existing choices.
++- A walkthrough answer is not approval. Under the same usage gate, snapshot and no-write
++  stray check, dispatch a fresh read-only writer with the same revision and the user's
++  requested sections/questions. Return only relevant excerpts or a concise explanation
++  with source links. If none were named, walk through the document's sections in order,
++  with a short explanation and source link for each in a bounded report. Explicitly
++  forbid all file writes, including the usual writer side-note files; return observations
++  in the report instead. The orchestrator does not ingest the entire document. In ordinary
++  chat show the report before asking for approval again; in the controller include it
++  in the relayed question. Record that report with the re-asked question. Stage the
++  walkthrough request/answer record for the eventual approval commit; if changes follow,
++  include it with their gate commit, or with the stopping checkpoint if the user stops.
++  Explanation alone changes no document and triggers no new gate or review. A request
++  to change the document follows the existing edits procedure below, then refreshes
++  the brief before approval. A stop follows "Stopping".
+ - No stop: run `<check> approve <documents> --message "<stage> phase <N>: approved after review"`.
+   With a valid one-shot grant, include `--body "Authorized by one-shot grant <grant.approval_record>"`.
+   On `FAIL`, ask the user (a blocker) with that line. Otherwise go on.
+--- a/codex/reference/stages/build.md
++++ b/codex/reference/stages/build.md
+@@ -22,10 +22,14 @@
+ - `gate`: from the gate record's last round, as `stage-common.md` → "Setup" step 4 says,
+   while its `Checked:` is the worktree's HEAD; otherwise, or with no round, step 4;
+ - `lap-<k>`: lap k, unless its lap file is committed; then act on its findings (step 5);
+-- `fixing`: when the gate record's last round has a blocking note open and no
++- `fixing`: first apply `stage-common.md` → "Setup" step 4: reuse an unchanged saved fix
++  and gate, run a due follow-up lap without repeating that fix, and carry standing
++  accepted-as-is/leave-unfixed decisions from all of this subject's lap files. Otherwise,
++  when the gate record's last round has a blocking note open and no
+   `## User decision` after it, a send-back: a fresh builder with that round's open notes,
+   then step 4. Otherwise a fresh builder with the open findings of the brief's last lap
+-  file, less those a `## User decision` leaves unfixed, and the gate's open minor notes,
++  file, less those any standing `## User decision` accepts as is or leaves unfixed,
++  and the gate's open minor notes,
+   then step 4. With neither, step 4;
+ - `merged`: the rest of step 6, from setting `status: merged`.
+ 
+@@ -65,8 +69,8 @@
+ 5. **Review.** Run Claude laps with `review-change`, the explicit worktree root and `--reviewed`.
+    Subject: `phase-<N>/wave-<M>/<S>`. Each fix and the minor fix go to a fresh builder in
+    the same worktree, with the gate's open minor notes, then the gate again (a recheck),
+-   then the next lap while a blocking finding is open; no lap follows a minor fix
+-   (RULE-12).
++   then the next lap within the remaining budget, including after a minor fix. At the
++   limit, use the shared exhaustion procedure; no automatic extra lap (RULE-12).
+ 6. **Merge.** Once no finding is open (`stage-common.md` → "Claude lap", step 8), run in the
+    main checkout
+    `git merge --no-ff amc/brief/phase-<N>/<S> -m "<B>: merge into phase <N>"`. On a
+--- a/codex/reference/host-codex.md
++++ b/codex/reference/host-codex.md
+@@ -14,7 +14,11 @@
+ In the controller, call `amc_ask_user` with one question and all options as strings. It
+ waits for a real answer, writes a verbatim decision record, and returns its path. Commit
+ that record with the work that acts on it. Include document summaries and approval terms
+-in the question; a file path alone is insufficient. Tell the user to enter `[SECRET:<name>]` placeholders. If an answer nevertheless contains a
++in the question; a file path alone is insufficient. Use `stage-common.md` → "Approval"
++for the inline brief and read-only walkthrough. In the controller, include the brief or
++walkthrough report in the relayed question text; in ordinary chat show it before the
++question and retain it in the decision record. A walkthrough answer is not approval.
++Tell the user to enter `[SECRET:<name>]` placeholders. If an answer nevertheless contains a
+ secret, replace it in the decision record before any commit; do not copy it into a prompt or log.
+ In ordinary Codex chat use its available user-question tool, or ask in chat and end the
+ turn awaiting the answer. Never infer a missing answer. Native permission questions remain

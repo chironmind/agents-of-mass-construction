@@ -1,0 +1,25 @@
+{
+  "status": "awaiting-actual-owner-decision",
+  "question": "Decision needed: do you approve the reviewed reviewer-continuity plan, including the exact charter/addendum wording, P2 evidence-inventory amendment and schedule change? Full approval means: finish P2, implement and qualify retained reviewers, then resume P3\u2013P7. Claude's final verdict is ready with zero findings. AMC's AGENTS.md requires maintainer approval of the plan and reserves charter changes to you. No higher packet limit or extra R0/R2 laps are requested.",
+  "options": [
+    "Approve full plan and exact changes (Recommended)",
+    "Approve P2 inventory only",
+    "Revise before implementation"
+  ],
+  "reviewed_source": "24f53fc4299de045ae3f5e8a12bf3c98c6cfa812",
+  "ready_review": "docs/supporting/codex-usage-feedback/reviews/rc-plan-lap-4/review.md",
+  "ready_review_sha256": "18f1ab4766adcbd6a730565bc0ccdf4238fad0dfe3dfb31ba187b4b6f9516d37",
+  "bindings": {
+    "plan.md": "c11274f855a0c5a11d5e09f07aff25d8f73806918596b13854685e208e114cb3",
+    "protected-wording.diff": "0a14e25c641f6994fb3d0b152669ea639a35a0b9eb7eef153196579b83cbfc3a",
+    "claude-protected-wording.diff": "75441e90e5a0d4e4a6edcfc6e709bdd4b44fb740c9c3fd20bd15f98c990560bc",
+    "claude-handoff.md": "9f31c581c958d8586cbfd070025838b0b88eaa1a45d2a6b89d2e49c6eb9d3658",
+    "review-schedule.diff": "be4e795779687fd4efc8caf6a84eadd3c53394917d3ecbd8f986dd40f96390cd",
+    "r2-i-focused-inventory.json": "e4b854f18f35c93b63f118eeb23d76fc5c39c80916ca452ae73c2be46b4abfcb",
+    "r2-i-inventory-amendment.md": "a43643e2529b1913a3825e8673599faaa2902edfccea58e3e61b6c46bbeccbe6",
+    "resume-2026-11-14.json": "b4fd0990cca3c719d68e382c8f7ccfddd7f995db5bd30b387d22d5cb5fa3737a"
+  },
+  "full_approval": "Approve this exact plan and proposed protected wording as maintainer authority; Codex may apply only common/Codex wording under RC1 gates, Claude applies its own approved wording under RC2 gates. Adopt exact schedule and I map/amendment. Preserve all pre-code estimates, native qualification, independent implementation review, vendor ownership and original R0/R2 limits.",
+  "inventory_only_approval": "Approve only the exact r2-i-focused-inventory.json and r2-i-inventory-amendment.md, under normal quota and existing entry gates; no RC plan/protected wording/schedule adoption.",
+  "not_authorized": "No new packet cap, extra R0/R2 lap, live-project migration, installation, push, publication or merge. No approval is inferred from this question file."
+}

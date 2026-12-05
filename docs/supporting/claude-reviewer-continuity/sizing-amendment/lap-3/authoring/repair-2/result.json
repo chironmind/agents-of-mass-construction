@@ -1,0 +1,19 @@
+{
+  "state": "ready",
+  "summary": "The \"Margins are thin\" sentence in `lap-3/candidate-proposal.md` is corrected using exact values from the current forecast. It now reads: \"HIGH starts below 20,000 bytes of headroom. Transport L2 (578,215) has 21,785 bytes of headroom below the 600,000 ceiling, so 1,785 above the HIGH threshold; context-limited (578,623), 21,377 of headroom, so 1,377 above HIGH. Host's conservative L2 (575,909) has 24,091 of headroom, so 4,091 above HIGH.\"\n\nRegenerating in draft mode left every measurement unchanged: transport L1 518,314, L2 578,215, L3 378,955; host L1 483,335, L2 543,236, conservative 575,909. All other figures shown in the proposal still match the regenerated forecast exactly. Only the proposal and the generated records changed; no source, test, selection, allowance or risk rule was touched, and the 20-test suite was not rerun, as you asked.",
+  "files": [
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-3/candidate-proposal.md (d3dd4adc7bf91f92\u2026)",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-3/estimate.json (f31f68c229d678d8\u2026)",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-3/forecast.json (5d4a71dfbf49becf\u2026)",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-3/manifest.json (c71afcea9873def9\u2026, unchanged)",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-3/fix-map.json (7da67b849c8aa87b\u2026)"
+  ],
+  "checks": [
+    "measure_lap3.py --mode draft regenerated estimate, forecast, manifest and fix-map; a second run was byte-identical",
+    "Measurements unchanged by the prose fix: transport S + 12,000 514,902, L1 518,314, L2 578,215 (context-limited 578,623), L3 378,955; host S + 12,000 479,952, L1 483,335, first lap after transport repairs 494,226, L2 543,236, conservative 575,909",
+    "All displayed figures checked against forecast.json, including the context final demands 403,504 / 435,350 and 394,048 / 423,540, and ceiling headroom 81,686 / 116,665",
+    "test_lap3.py and selection.json hashes unchanged (1d4b2ca8\u2026, 44625786\u2026); no tracked change outside lap-3; no model call, Git change, product edit or adoption"
+  ],
+  "blockers": [],
+  "next_action": "Root: sign the final lap-3 text and records, then assemble and measure the independent sizing lap-3 packet."
+}

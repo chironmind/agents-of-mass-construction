@@ -1,0 +1,80 @@
+{
+  "scope": "native backend protocol; fixture response, no owner authorization",
+  "requests": [
+    {
+      "method": "item/tool/requestUserInput",
+      "params": {
+        "threadId": "01a1d170-c985-74c2-98b0-c38668575fba",
+        "turnId": "01a1d170-c9b6-7c72-812f-4dff021d13ac",
+        "itemId": "call_c508c4a417e449d3b1cea83489ccb774",
+        "questions": [
+          {
+            "id": "synthetic_colour",
+            "header": "Colour",
+            "question": "Synthetic colour choice; no project authority",
+            "isOther": true,
+            "isSecret": false,
+            "options": [
+              {
+                "label": "Blue sample",
+                "description": "Synthetic blue choice"
+              },
+              {
+                "label": "Green sample",
+                "description": "Synthetic green choice"
+              }
+            ]
+          }
+        ],
+        "isBlocking": true,
+        "autoResolutionMs": null
+      },
+      "fixture_response": {
+        "answers": {
+          "synthetic_colour": {
+            "answers": [
+              "Blue sample"
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "messages": [
+    "PROBE_COMPLETE"
+  ],
+  "state": "passed",
+  "started": 1794515191.3717985,
+  "initialize": {
+    "userAgent": "amc/0.167.2 (Pop!_OS 24.4.0; x86_64) xterm-256color (amc; 0.2.0)",
+    "codexHome": "<codex-home>",
+    "platformFamily": "unix",
+    "platformOs": "linux"
+  },
+  "usage_admission": "ok",
+  "thread_id": "01a1d170-c985-74c2-98b0-c38668575fba",
+  "model": "gpt-6.1-sol",
+  "effort": "high",
+  "turn_status": "completed",
+  "finished": 1794515197.6671395,
+  "limitation": "Backend protocol verified; fixture selected label is not native UI click evidence",
+  "provenance": {
+    "source_commit": "de22b34a",
+    "scripts": [
+      {
+        "path": "docs/supporting/codex-usage-feedback/p0/probe_native_question.py",
+        "retained_revision": "925202da",
+        "sha256": "185509d52202b199485b54ffbeb819498073b65250f6fc7e0a4a8e47ef58ad08"
+      }
+    ],
+    "binding": "committed later with identity assumed: uncommitted at execution; no execution-time script hash",
+    "annotation_generator": {
+      "path": "docs/supporting/codex-usage-feedback/p0/enrich_provenance.py",
+      "sha256_at_execution": "c1825bf7bc3736e80ef7eabfbdc5d9de1d16c7e55c7dafa02535e3b2c2c141d4"
+    },
+    "annotation": "Updated after R0 lap 2; measurements and original private streams unchanged. Binding strength is stated per record, not inferred from a later commit."
+  },
+  "safe_record_redactions": {
+    "initialize.codexHome": "Absolute local locator replaced; original initialization response remains in ignored native-probe scratch"
+  }
+}

@@ -1,0 +1,131 @@
+--- 0.1.1/codex/reference/stages/intake.md
++++ reviewed/codex/reference/stages/intake.md
+@@ -18,7 +18,8 @@
+    nested settings-management command when they already exist. Independently check the
+    AMC guidance section in AGENTS.md and follow the host's Project files action if missing.
+ 3. If `docs/supporting/intake.md` already has entries, intake has started before. Ask the
+-   user whether to continue it from the next question number or to stop. Never overwrite it.
++   user whether to continue it from the next question number or to stop, unless the resume
++   procedure already obtained that keep/resume decision. Reuse that answer. Never overwrite it.
+ 4. Otherwise copy `<plugin-root>/templates/intake.md` to `docs/supporting/intake.md`
+    and replace `<project>` with the repository's name.
+ 5. The argument is the command's argument, as its entry point gives it.
+@@ -49,6 +50,18 @@
+   ```
+ 
+   Replace any key, token or other secret with `[SECRET:<name>]` before writing (RULE-17).
++  Save the Markdown to disk before asking the next question. Do not run `git add` or
++  `git commit` after individual answers: ordinary intake questions are an exception to
++  `stage-common.md` → "Commits". The on-disk record is the checkpoint between answers;
++  commit it at stage completion. A non-interview question during an ongoing intake
++  (for example a blocker) still commits the known intake work before asking, as "Commits"
++  says. Only a usage stop or a stop answer follows "Stopping"; a blocker question alone
++  does not end the stage. An ordinary chat turn awaiting an answer is not a stage handoff.
++  Before any planned context handoff while a question is pending, save the "Stopping"
++  checkpoint with that exact question. If the host forcibly ends the thread instead
++  (including the controller's non-terminal pending-answer path), preserve the on-disk
++  files and pending decision; recover them through `session.md` → "Resume". Do not claim
++  a checkpoint was committed when the host never returned control to the model.
+   Then update the progress page, with the activity "Intake: question <n> answered".
+ - Use one writer task to save each answer and update `docs/supporting/handoff.md` together.
+   The handoff is a current-state index of at most 80 lines linking the verbatim intake record,
+@@ -67,8 +80,15 @@
+ 
+ ## Finish
+ 
+-Set the intake record's frontmatter `status: open` to `status: done`, then commit
+-`docs/supporting/intake.md` and the controller decision records created during intake,
+-with any secrets replaced by placeholders, with the message `intake: record` (RULE-15, RULE-33). Tell the
+-user in one line how many questions were recorded. Then finish as `session.md` → "Finishing
+-a stage" says (RULE-27), with `$amc:spec` as the next command.
++Set the intake record's frontmatter `status: open` to `status: done`. In the same writer
++task, update the bounded handoff to name the completed intake and `$amc:spec` as the next
++command. Stage and commit `docs/supporting/intake.md`, `docs/supporting/handoff.md` and the
++decision records created during intake together, plus any allowed intake changes to
++`docs/PROPOSALS.md`, `docs/KNOWN-ISSUES.md`, `docs/supporting/amc-notes.md`, `docs/GLOSSARY.md`
++or other explicitly authorized intake files. Include only this stage's work, with any
++secrets replaced by placeholders,
++as `intake: record` (RULE-15, RULE-33). This also satisfies the final handoff commit in
++`session.md` → "Finishing a stage"; do not create another commit just for that handoff.
++Tell the user in one line how many questions were recorded. Then finish as `session.md` →
++"Finishing a stage" says (RULE-27), with `$amc:spec` as the next command, without a separate
++handoff commit. This includes the clean checkpoint, lock release and host outcome/continuation.
+--- 0.1.1/codex/reference/stage-common.md
++++ reviewed/codex/reference/stage-common.md
+@@ -24,8 +24,9 @@
+    and the send-back count. That round stands while its work is unchanged (a document:
+    `git diff --quiet <the round's commit> -- <files>`; a change: its `Checked:` is the
+    worktree's HEAD); otherwise run the next round.
+-5. Resume decisions from `session.md` → "Resume" (RULE-33): edits the user kept in the main
+-   checkout go to a fresh writer for the document they touch, with the decision,
++5. Resume decisions from `session.md` → "Resume" (RULE-33). Intake's kept record, decision,
++   side-note and handoff edits follow that section's recovery without a writer or document gate. Other edits
++   the user kept in the main checkout go to a fresh writer for the document they touch, with the decision,
+    then the pre-review gate, then a commit `<stage>[ phase <N>]: resume: <what>` with the
+    question and the answer in its body ("Commits"). Kept edits outside `docs/` → ask the
+    user (a blocker). A kept brief worktree: `stages/build.md` → "Markers". Never discard
+@@ -295,7 +296,9 @@
+ ## Asking the user (RULE-1, RULE-13)
+ 
+ Ask where a step says to ask the user; a blocker is a problem you cannot resolve yourself.
+-1. Commit as "Commits" says (its last point).
++1. For ordinary intake interview questions, save the question/answer record and handoff
++   to Markdown as `stages/intake.md` says; do not stage or commit each answer. Otherwise
++   commit as "Commits" says (its last point).
+ 2. Update the progress page ("Progress page") with the activity, `--question "<the question>"`
+    and one `--awaiting <path>` per document the user must read to decide: those the stage
+    file lists after `Awaiting:`, or the changed document for a RULE-16 change; none for
+@@ -328,8 +331,13 @@
+ - A milestone commit whose content a gate round already committed is made with
+   `--allow-empty`, keeping its subject and body.
+ - Everything a later "why" question could need is committed. Uncommitted work is lost.
+-- Before asking the user, commit your work, except what is staged for an approval commit:
+-  the `changes` object from `<check> dirty` in the main checkout shows nothing else (RULE-27).
++- Intake-only timing exception: write every answer to Markdown immediately and keep it
++  on disk between ordinary questions. Commit that work at completion, a saved stop/context
++  handoff, or before a non-interview question. Other stages' commit timing is unchanged.
++- Before asking the user, commit your work, except for ordinary intake interview questions
++  and what is staged for an approval commit. Intake's expected record, decision, side-note
++  and handoff edits remain unstaged between ordinary interview questions; other questions require the `changes` object
++  from `<check> dirty` in the main checkout to show nothing else (RULE-27).
+ 
+ ## Changes to approved documents (RULE-16)
+ 
+--- 0.1.1/codex/reference/session.md
++++ reviewed/codex/reference/session.md
+@@ -40,7 +40,12 @@
+ Use the host Ask action, one question at a time. Record every question, option, answer and
+ unsolicited steering verbatim with secrets replaced. Existing approvals remain valid within
+ their scope; never ask again just because context changed. Commit the decision with the
+-work it authorizes. Intake/settings, spec approval, configured stops, scope changes, usage,
++work it authorizes. Ordinary intake answers are written to Markdown immediately and
++committed together at intake completion, a saved stop/context handoff, or before a
++non-interview question, not before each next interview question. A chat turn awaiting an
++answer is not a context handoff. A planned context handoff with an unanswered question
++uses the stopping checkpoint; a host-forced end preserves working files for Resume below.
++Intake/settings, spec approval, configured stops, scope changes, usage,
+ dirty work, held locks, native permissions and unresolved blockers are the permitted stops.
+ 
+ ## Run lock (RULE-33)
+@@ -58,9 +63,19 @@
+ the Codex checker's status/stray scope in the project and every recorded brief worktree.
+ An explicitly configured historical archive exclusion is reported, not silently hidden. Uncommitted work
+ requires the user's keep/stop/stash decision; never discard it. The controller may provide
+-an already recorded keep decision. Preserved dirty documents go through the writer and
+-gate; preserved code returns to a fresh builder in its existing worktree. Scope changes
++an already recorded keep decision. Preserved dirty documents other than intake's kept
++record, decision, side-note and handoff edits go through the writer and gate; preserved
++code returns to a fresh builder in its existing worktree. Scope changes
+ still follow RULE-16. A pending question's durable answer is an input, not a new question.
++Within an ongoing intake stage, its expected record, decision, side-note and handoff edits are normal
++between questions; do not treat them as stray work or repeat a keep/stash question. After
++an actual interruption (including a controller pending-answer exit), preserve and inspect
++those saved files. After the keep/resume decision, commit those kept intake files unchanged
++as `intake: resume: <what>` with the recovery decision, without a fresh writer or pre-review
++gate: intake has no gate subject and its verbatim answers must not be rewritten. Reuse a
++controller-provided keep/resume decision; do not ask intake's continue/stop question again.
++Honor any already saved answer to the pending question and continue from the next
++unanswered question. Never invent an answer or claim an interrupted attempt committed work.
+ 
+ ## The loop (RULE-1, RULE-27, RULE-33)
+ 

@@ -1,0 +1,84 @@
+{
+  "scope": "Synthetic dynamic-tool protocol test; no owner authority or product work",
+  "requests": [],
+  "messages": [],
+  "state": "failed",
+  "started": 1794521375.0766675,
+  "source_revision": "9cfc7639736ce5437192e73946c622721900b302",
+  "execution_hashes": {
+    "docs/supporting/codex-usage-feedback/p1/probe_native_question.py": "08f843213138edaad225ccf1ea5f25ee7ce5a1553876f49ff2202b1cb7868b47",
+    "codex/scripts/amc_run.py": "d02cb448f1a6578780814d2f4ccb4404707da63a5640fbffef151123ccf5d021",
+    "codex/scripts/amc_questions.py": "f57c8208646eae224cd630bf66b3149f4ebb9a655fb18c77aa502bf0053e84e0",
+    "codex/scripts/amc_manage.py": "f27799ca22bb9921825cac9b11175aa6afed117486cee69e6f5877d3d40f2c4b",
+    "codex/scripts/amc_rpc.py": "b51cbb026674c70cadb997cbf7addf19c010458ef2881982647e40c8d3c352f9"
+  },
+  "dynamic_tool": {
+    "type": "function",
+    "name": "amc_ask_user",
+    "description": "Ask the real user one AMC decision. Include all relevant summaries and options. No secrets. Never answer on their behalf.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "question": {
+          "type": "string"
+        },
+        "options": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "choices": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              },
+              "description": {
+                "type": "string"
+              },
+              "aliases": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "id",
+              "label",
+              "description",
+              "aliases"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "question"
+      ],
+      "oneOf": [
+        {
+          "required": [
+            "choices"
+          ]
+        },
+        {
+          "required": [
+            "options"
+          ]
+        }
+      ],
+      "additionalProperties": false
+    }
+  },
+  "fixture_answer": "keep guided",
+  "binding": "Source and script hashes captured at execution; source may be uncommitted",
+  "error_type": "ProtocolError",
+  "finished": 1794521375.2295716
+}

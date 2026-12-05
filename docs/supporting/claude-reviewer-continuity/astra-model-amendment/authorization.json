@@ -1,0 +1,32 @@
+{
+  "status": "approved",
+  "subject": "RC2-plan",
+  "additional_lap": 6,
+  "new_limit": 15,
+  "review_cycle": {
+    "id": "astra-model-amendment",
+    "first_global_lap": 6,
+    "allowance": 10
+  },
+  "variant": "validated-review",
+  "review_binding": {
+    "model": "gpt-6.1-sol",
+    "effort": "xhigh"
+  },
+  "question_sha256": "0db4dbf8387e72295029f630dd5e7d03a473c77543d0007f4325be68df4c7087",
+  "candidate_sha256": "ef47e18202f5cfeeb0f6fdf25ca3b979cd5afcb48aa9819d772c411090ca4f0d",
+  "proposal_sha256": "14a62fca908e69d040faf0e610855d941f8e74c09c93f7ffa0bad4ae28824256",
+  "owner_decision_sha256": "31692f3feae64d2d62b4fb7452dd4df8da9025dd99fd29d231fb5c08fe627550",
+  "raw_owner_answer": "Let's double the allowance and keep going. Also the allowance should be reset every time we make an actual amendment to the plan as we're reviewing something fresh.",
+  "conditional_adoption": "Ready on the unchanged bound candidate and proposal; retain all existing downstream gates",
+  "amendment_bindings": {
+    "docs/supporting/claude-reviewer-continuity/astra-model-amendment/review_model.py": {
+      "before_sha256": "ac37b69a825843fc9c3e19e620e6eced85f4df71573736a2a161823f66374d2f",
+      "after_sha256": "fc5d27802062e5e09f094df83b859b9d47417ea858f9c888115cd27d9a42566e"
+    },
+    "docs/supporting/claude-reviewer-continuity/astra-model-amendment/review-instructions.txt": {
+      "before_sha256": "d1f0712c32687851e772fa588ec36e0c2df831bff940e71bb95669fe092ab06e",
+      "after_sha256": "616eecf81e1d9affc233197d8b940b1d005687f5c3f0f32dd6d857c078c2c786"
+    }
+  }
+}

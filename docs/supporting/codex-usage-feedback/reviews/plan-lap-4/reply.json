@@ -1,0 +1,24 @@
+{
+  "verdict": "ready with edits",
+  "resolved": [
+    {
+      "finding": 1,
+      "status": "RESOLVED",
+      "evidence": "contracts.md:102-109 permits scoped `deliverable-resolve --root PROJECT --decision PATH` withdrawal on an inactive host with a concrete `amc_check.py --host <plugin-root>` command consistent with the parser at amc_check.py:1071-1081, and contracts.md:110-123 inspects both hooks, names per-item settlement routes, accepts explicit source roots in both directions with corrected-root retry diagnostics, all tested via plan.md:184-186, claude-handoff.md:23-27 and A11 (risks-and-validation.md:38)."
+    },
+    {
+      "finding": 2,
+      "status": "RESOLVED",
+      "evidence": "contracts.md:291-302 gives a declared parent `status: split` with a derived aggregate_verdict/gate_complete over all child and cross-part reviews that the stage gate consumes instead of the preserved pre-split verdict, and refuses new parent laps at dispatch and recording, covered by plan.md:115, contracts.md:303-306 and A20 (risks-and-validation.md:47); a gap in the new completion rule is raised as a new finding."
+    }
+  ],
+  "findings": [
+    {
+      "severity": "MINOR",
+      "file": "docs/supporting/codex-usage-feedback/contracts.md",
+      "line": 294,
+      "problem": "Lines 294-298 finish a child or cross-part review only when every finding is reviewer-resolved or explicitly accepted, so RULE-12's post-limit path (CHARTER.md:100-104: minor fixes get checks without another lap and are recorded as not re-reviewed, and a final-lap blocking finding may get the user's apply-fix choice) leaves gate_complete false indefinitely; this is likely after a split because children get small quotas, and it forces false acceptance records for findings that were fixed.",
+      "fix": "Count a finding as settled when it is resolved, accepted, or fixed with passing checks after its child quota or shared remainder is exhausted (a blocking finding only after the user's recorded apply-fix choice), report those findings as not re-reviewed in the parent status, and add an exhausted-quota completion case to A20 and the common tests."
+    }
+  ]
+}

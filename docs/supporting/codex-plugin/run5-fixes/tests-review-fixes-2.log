@@ -1,0 +1,20 @@
+............................................................................................AMC status scope: active project; historical archive/ excluded explicitly.
+............................................
+----------------------------------------------------------------------
+Ran 136 tests in 10.683s
+
+OK
+Approve scope?
+Options: approve | stop
+{"verdict": "ready", "session": "synthetic", "model": "claude-opus-5-5", "effort": "xhigh", "reply": "~/Projects/amc/docs/supporting/codex-plugin/run5-fixes/private/test-scratch/tmpw9_282ea/docs/supporting/temp/amc/scratch-fixture-20261105T185215-a02a11d02a88/reply.json", "attempt": "~/Projects/amc/docs/supporting/codex-plugin/run5-fixes/private/test-scratch/tmpw9_282ea/docs/supporting/temp/amc/scratch-fixture-20261105T185215-a02a11d02a88", "record": null}
+resume: $amc:plan
+FAIL Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+FAIL New Claude laps require --meta from amc_review.py
+open_blocking=0 open_minor=0 verdict=ready written=~/Projects/amc/docs/supporting/codex-plugin/run5-fixes/private/test-scratch/tmpj75m43jr/lap-1.md
+The prior AMC controller did not finish. Verify its process and workers have stopped; preserve all work. Resume from saved records?
+Options: workers stopped; resume | stop
+The prior AMC controller did not finish. Verify its process and workers have stopped; preserve all work. Resume from saved records?
+Options: workers stopped; resume | stop
+resume: /amc:build
+resume: $amc:build
+resume: /amc:build

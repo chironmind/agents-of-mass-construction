@@ -1,0 +1,388 @@
+{
+  "state": "PASS",
+  "revision": "faf6d49f049903dbf0e45a5b50eda32b5cf1c170",
+  "sources": [
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/measure_rc2_code.py",
+      "sha256": "72f5daeaa645ade813a3cc47ecce4260ed40b79df8733023149d8d8f76f41e3b",
+      "ranges": [
+        [
+          10,
+          10
+        ],
+        [
+          11,
+          11
+        ],
+        [
+          13,
+          13
+        ],
+        [
+          14,
+          14
+        ],
+        [
+          15,
+          15
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          17
+        ],
+        [
+          19,
+          19
+        ],
+        [
+          23,
+          23
+        ],
+        [
+          24,
+          24
+        ],
+        [
+          25,
+          25
+        ],
+        [
+          26,
+          26
+        ],
+        [
+          27,
+          27
+        ],
+        [
+          28,
+          28
+        ],
+        [
+          29,
+          29
+        ],
+        [
+          32,
+          33
+        ],
+        [
+          36,
+          36
+        ],
+        [
+          39,
+          43
+        ],
+        [
+          46,
+          47
+        ],
+        [
+          59,
+          63
+        ],
+        [
+          66,
+          68
+        ],
+        [
+          77,
+          77
+        ],
+        [
+          85,
+          85
+        ],
+        [
+          86,
+          86
+        ],
+        [
+          88,
+          88
+        ],
+        [
+          89,
+          89
+        ],
+        [
+          99,
+          101
+        ],
+        [
+          102,
+          104
+        ],
+        [
+          105,
+          106
+        ],
+        [
+          107,
+          107
+        ],
+        [
+          110,
+          110
+        ],
+        [
+          114,
+          135
+        ],
+        [
+          138,
+          162
+        ],
+        [
+          223,
+          236
+        ],
+        [
+          239,
+          257
+        ],
+        [
+          310,
+          392
+        ],
+        [
+          416,
+          425
+        ],
+        [
+          428,
+          445
+        ]
+      ],
+      "omitted": [
+        {
+          "first": 1,
+          "last": 9,
+          "bytes": 525,
+          "sha256": "b9eaa3b614d245ad57c9d3aebf36c622badd975387831de5ee07fcf38dff6f4b"
+        },
+        {
+          "first": 12,
+          "last": 12,
+          "bytes": 1,
+          "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        },
+        {
+          "first": 18,
+          "last": 18,
+          "bytes": 67,
+          "sha256": "beec2ef0d33e196b49292012218fc7bd271707dab68d4b0c68298e2c7f4e262b"
+        },
+        {
+          "first": 20,
+          "last": 22,
+          "bytes": 215,
+          "sha256": "a98f298cca3e1501dae8f82227e76be80624bbb7588d5b989098d10a135be0df"
+        },
+        {
+          "first": 30,
+          "last": 31,
+          "bytes": 2,
+          "sha256": "75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070"
+        },
+        {
+          "first": 34,
+          "last": 35,
+          "bytes": 2,
+          "sha256": "75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070"
+        },
+        {
+          "first": 37,
+          "last": 38,
+          "bytes": 2,
+          "sha256": "75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070"
+        },
+        {
+          "first": 44,
+          "last": 45,
+          "bytes": 2,
+          "sha256": "75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070"
+        },
+        {
+          "first": 48,
+          "last": 58,
+          "bytes": 387,
+          "sha256": "be083733a4bf26fb82830bc84045f7791d5012691b4db9bc3638f26ffe745db6"
+        },
+        {
+          "first": 64,
+          "last": 65,
+          "bytes": 2,
+          "sha256": "75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070"
+        },
+        {
+          "first": 69,
+          "last": 76,
+          "bytes": 478,
+          "sha256": "0e214d864ad63fd8e1589e251cca3d2bf929a92a01af86cc7942ef000d4a1b30"
+        },
+        {
+          "first": 78,
+          "last": 84,
+          "bytes": 559,
+          "sha256": "7f0954e16b2fd00e6338240ee8b2e43c890797be1229acd686b97fdb71f8c6c6"
+        },
+        {
+          "first": 87,
+          "last": 87,
+          "bytes": 48,
+          "sha256": "f57f70a726b52faca5c006853d9bb62992c8eb1293ecf391be5634cd417aa68a"
+        },
+        {
+          "first": 90,
+          "last": 98,
+          "bytes": 740,
+          "sha256": "65bca3b7e35cd44bb0db987e39d76d1e704a46fb89375df88dcf0c61aecca908"
+        },
+        {
+          "first": 108,
+          "last": 109,
+          "bytes": 88,
+          "sha256": "9561494e7e45195378a6bea1067befd03f411f4a400f8562ad4247f59fccd1d8"
+        },
+        {
+          "first": 111,
+          "last": 113,
+          "bytes": 87,
+          "sha256": "501907f3fac7c4cc67bf74f4d95a0f6abf81e2de722dcd38349efc8bf3d16507"
+        },
+        {
+          "first": 136,
+          "last": 137,
+          "bytes": 2,
+          "sha256": "75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070"
+        },
+        {
+          "first": 163,
+          "last": 222,
+          "bytes": 3810,
+          "sha256": "8275286545b248a73118cc2817daaa88e8d32a7409f4bb75052567479b1e2a7e"
+        },
+        {
+          "first": 237,
+          "last": 238,
+          "bytes": 2,
+          "sha256": "75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070"
+        },
+        {
+          "first": 258,
+          "last": 309,
+          "bytes": 2791,
+          "sha256": "ea14d94b3a1b9ecd6ec5f14b67b21c298e11764abdf4972953e04483f6fe5629"
+        },
+        {
+          "first": 393,
+          "last": 415,
+          "bytes": 1618,
+          "sha256": "134a03432dfed138be503df98810cfda12ce4f00c9c524e29d2ec8f78ae85597"
+        },
+        {
+          "first": 426,
+          "last": 427,
+          "bytes": 2,
+          "sha256": "75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070"
+        },
+        {
+          "first": 446,
+          "last": 579,
+          "bytes": 9198,
+          "sha256": "4b4b0fe5dfb8ee427f19b535a7202dec6d459dabeccefd763d62256c8ae8083f"
+        }
+      ],
+      "scope": "Complete transitive same-module definition closure of EVERY s2 attribute referenced by current measure_lap6.py, including imports, values and functions. Unchanged original unsplit/split command entrypoints not reached by the corrected estimator are omitted. No selected definition is cut."
+    },
+    {
+      "source": "common/CHARTER.md",
+      "sha256": "bb9fcec12117e57514e0f034552927bfc0dc087433cf4f72f59941a8a96f69b0",
+      "ranges": [
+        [
+          19,
+          49
+        ],
+        [
+          106,
+          131
+        ],
+        [
+          225,
+          241
+        ],
+        [
+          263,
+          274
+        ]
+      ],
+      "omitted": [
+        {
+          "first": 1,
+          "last": 18,
+          "bytes": 991,
+          "sha256": "0c0e48d8f3c44efd81516433394eff67218356e795854cfc2d80c1e55852eb5e"
+        },
+        {
+          "first": 50,
+          "last": 105,
+          "bytes": 4367,
+          "sha256": "adf562707208e4c360afba677da733c1d8cb124deec1a0d77205e5b486fe352b"
+        },
+        {
+          "first": 132,
+          "last": 224,
+          "bytes": 5946,
+          "sha256": "a66e49c6414794f485cd2738c88b339bb70525d6da031cb9447a3e796cd550f2"
+        },
+        {
+          "first": 242,
+          "last": 262,
+          "bytes": 1614,
+          "sha256": "557dc7df2829181369a050bb88e91583dd3196b6deff0b6850e0aebd48323a13"
+        },
+        {
+          "first": 275,
+          "last": 303,
+          "bytes": 1707,
+          "sha256": "e8290c9cd6628d1e7eb5cd82ee3e0411945dc6f4d41ae49a076aee984b7095b7"
+        }
+      ],
+      "scope": "Complete applicable reviewer independence, review scope/budgets, user decisions, pre-v1 plan approval, vendor ownership, model and usage rules. Other unchanged product stage procedures do not govern this work-only findings/fix review."
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/excerpts/parent-plan-rc2.md",
+      "sha256": "599ea7275a32b07bead813f5a55a9e546b1ac1d04ca8bfa126097d90db780c62",
+      "ranges": [
+        [
+          1,
+          38
+        ],
+        [
+          192,
+          328
+        ]
+      ],
+      "omitted": [
+        {
+          "first": 39,
+          "last": 191,
+          "bytes": 11474,
+          "sha256": "2d35d96ee523e3237e300f7095ff61de8041200e2b0077d113efca5f776dce8d"
+        }
+      ],
+      "scope": "Unchanged parent outcomes, invariants, ownership, implementation inventory, review entry gates and required checks, including nested source attribution. Detailed unchanged product continuation protocol/session design supplied in earlier full reviews is outside these work-controller findings. Current amendment/proposal and every correction remain full."
+    }
+  ],
+  "bindings": {
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-6-estimator-context.md": "64e80e2ef9ef5417536dbcc34449714007d094365a94bdc2d627da97d1d4c51a",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-6-charter-context.md": "e1eed47c691f2a82525c8f10403cacfd66a7ddc488a70ede8e065e9e372ba683",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-6-parent-context.md": "d1d061fceb5ed16aea671075768e24245b2ae5c81eec97b384494be7e408bd3d"
+  }
+}

@@ -1,0 +1,26 @@
+......................................................................................./usr/lib/python3.12/unittest/case.py:589: ResourceWarning: unclosed file <_io.TextIOWrapper name=5 encoding='UTF-8'>
+  if method() is not None:
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.12/unittest/case.py:589: ResourceWarning: unclosed file <_io.TextIOWrapper name=6 encoding='UTF-8'>
+  if method() is not None:
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.AMC status scope: active project; historical archive/ excluded explicitly.
+............................................
+----------------------------------------------------------------------
+Ran 132 tests in 9.319s
+
+OK
+Approve scope?
+Options: approve | stop
+{"verdict": "ready", "session": "synthetic", "model": "claude-opus-5-5", "effort": "xhigh", "reply": "~/Projects/amc/docs/supporting/codex-plugin/run5-fixes/private/test-scratch/tmphl7a2r2b/docs/supporting/temp/amc/scratch-fixture-20261105T183637-685b7c9209cd/reply.json", "attempt": "~/Projects/amc/docs/supporting/codex-plugin/run5-fixes/private/test-scratch/tmphl7a2r2b/docs/supporting/temp/amc/scratch-fixture-20261105T183637-685b7c9209cd", "record": null}
+resume: $amc:plan
+FAIL Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+FAIL New Claude laps require --meta from amc_review.py
+open_blocking=0 open_minor=0 verdict=ready written=~/Projects/amc/docs/supporting/codex-plugin/run5-fixes/private/test-scratch/tmpbvsbd0zq/lap-1.md
+The prior AMC controller did not finish. Verify its process and workers have stopped; preserve all work. Resume from saved records?
+Options: workers stopped; resume | stop
+The prior AMC controller did not finish. Verify its process and workers have stopped; preserve all work. Resume from saved records?
+Options: workers stopped; resume | stop
+resume: /amc:build
+resume: $amc:build
+resume: /amc:build

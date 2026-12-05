@@ -1,0 +1,1781 @@
+diff --git a/AGENTS.md b/AGENTS.md
+index ba11a1a7..2547ad1a 100644
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -66,0 +67,14 @@ Each edition's own commands (validate, load, demo tools) are in its guide.
++
++## Deliverable boundary hooks (RULE-5, RULE-33)
++
++Shared `amc_context.py` resolves the fixed paths. Hosts implement read-only
++`deliverable_boundary(root, context)` returning `{"host": "<edition>", "pending": [...]}`;
++each pending item has nonempty `id`, `kind`, `record`, `resume` strings. Unknown or corrupt
++state refuses. `context --boundary` exposes this without activating the host.
++`resolve_deliverable_boundary(root, context, decision)` consumes an exact committed
++project withdrawal decision, preserves the saved intent and revokes its authority.
++It never grants permission or activates the host. Starts require the active hook; host
++transitions require both source and inactive-target hooks from explicit installations.
++An absent hook blocks the boundary until that edition adopts it. New native/model
++sessions are not needed to query either hook. See the lifecycle contract in
++`docs/supporting/codex-usage-feedback/contracts.md`.
+diff --git a/common/CHARTER.md b/common/CHARTER.md
+index e7fd84e5..40bb3d95 100644
+--- a/common/CHARTER.md
++++ b/common/CHARTER.md
+@@ -52,9 +52,13 @@ when the preferred provider cannot admit the review's usage.
+-- **RULE-5 Intake.** The user is interviewed one question at a time, with options to pick
+-  from. Each question and answer is recorded word for word in the intake record, in
+-  `docs/supporting/`, with any secret replaced by a placeholder first (RULE-17). A design
+-  step (RULE-34), where the host has one, closes the interview, and its exchanges are
+-  recorded the same way.
+-- **RULE-6 Spec.** Goals, non-goals, constraints, the phases, the commands that check the
+-  code (tests, linting, type checks) and, optionally, the commands that check documents,
+-  and the decisions from intake, each pointing to the question it came from. The project's
+-  glossary starts here. The reviewer reviews the spec, and the user approves it.
++- **RULE-5 Intake.** Intake starts or resumes one deliverable in a continuing project.
++  The user is interviewed one question at a time, with options to pick from. Each question
++  and answer is recorded word for word in that deliverable's intake record, under its
++  resolved supporting directory (RULE-22), with any secret replaced by a placeholder
++  first (RULE-17). A design step (RULE-34), where the host has one, closes the interview,
++  and its exchanges are recorded the same way. After completion, the user's next intake
++  starts a new deliverable and may cite settled project decisions instead of asking them
++  again; the earlier deliverable's execution grants do not authorize the new one.
++- **RULE-6 Spec.** Each deliverable has its own spec: goals, non-goals, constraints, its
++  phases, the commands that check the code (tests, linting, type checks) and, optionally,
++  the commands that check documents, and its intake decisions, each pointing to the
++  question it came from. The project's glossary starts here and stays shared. The reviewer
++  reviews each deliverable's spec, and the user approves it.
+@@ -88,0 +93,4 @@ when the preferred provider cannot admit the review's usage.
++  A nonempty approved spec on main and all its named phase closeouts on main establish
++  completion of that deliverable. Completion leaves the project open to a new intake;
++  it grants no authority for another deliverable or owner acceptance beyond recorded
++  decisions.
+@@ -149,6 +157,9 @@ when the preferred provider cannot admit the review's usage.
+-  repeats per phase.
+-- **RULE-16 Approved documents change in three ways.** A small correction keeps the
+-  meaning and is noted in the phase closeout. Any other change goes to the user as one plain
+-  question and is recorded in the phase closeout. A change to goals, non-goals or phases goes
+-  back through the spec stage, with its review and approval. The first two never start a
+-  new review lap.
++  repeats per phase. New indexed work also names its deliverable identity. Historical
++  commits are not rewritten.
++- **RULE-16 Approved documents change in three ways.** These changes apply within the
++  unfinished active deliverable. A small correction keeps the meaning and is noted in the
++  phase closeout. Any other change goes to the user as one plain question and is recorded
++  in the phase closeout. A change to goals, non-goals or phases goes back through the spec
++  stage, with its review and approval. The first two never start a new review lap.
++  New work after a deliverable completes starts a new intake and spec, with its own review
++  and approval; earlier execution approvals do not carry forward.
+@@ -158,4 +169,5 @@ when the preferred provider cannot admit the review's usage.
+-  and a decision record of every question, its options and the answer, are kept in
+-  `docs/supporting/`. After the demo project, the maintainer decides whether the plugin
+-  keeps the raw exchanges. Anything not committed is lost when the host clears old
+-  transcripts.
++  and a decision record of every question, its options and the answer, are kept in the
++  resolved supporting tree for their deliverable or project scope. Project-level attempt
++  indexes and private scratch stay shared; new indexed execution records name their
++  deliverable. After the demo project, the maintainer decides whether the plugin keeps
++  the raw exchanges. Anything not committed is lost when the host clears old transcripts.
+@@ -179,2 +191,5 @@ when the preferred provider cannot admit the review's usage.
+-- **RULE-22 The layout shows the order of the work.** A brief's folder tells you its phase
+-  and wave. Each edition adds its own host files (its addendum).
++- **RULE-22 The layout shows the order of the work.** The hierarchy is project, deliverable,
++  phase, wave, brief; one deliverable is active at a time. A brief's folder tells you its
++  deliverable, phase and wave. Each edition adds its own host files (its addendum).
++  Existing projects without an index retain their paths as implicit legacy `d0001`.
++  Read, status and resume do not initialize an index or move records. The legacy layout is:
+@@ -189 +204 @@ docs/
+-  KNOWN-ISSUES.md      the project's accepted limitations (RULE-36)
++  KNOWN-ISSUES.md      the project's recorded limitations (RULE-36)
+@@ -192 +207 @@ docs/
+-  supporting/          the intake record, checker notes, logs, raw review exchanges, notes for AMC
++  supporting/          intake, decisions, gates, reviews, handoff, checker notes and logs
+@@ -194 +209 @@ docs/
+-    issue-candidates.md  limitations agents found, until the user decides each (RULE-36)
++    issue-candidates.md  findings triaged under RULE-36
+@@ -205,0 +221,37 @@ docs/
++  An explicit first intake in a project without prior records creates nested `d0001`.
++  An existing legacy deliverable keeps its layout through completion and revisions;
++  its explicit next intake registers legacy `d0001` and creates nested `d0002` together.
++  The committed `docs/deliverables.md` index gives immutable ascending identities and
++  layouts; its final entry is active. New records resolve below fixed indexed roots:
++
++```
++docs/
++  GLOSSARY.md, PROPOSALS.md, KNOWN-ISSUES.md  shared project context
++  deliverables.md                          identity, layout and active-deliverable index
++  supporting/
++    handoff.md                             pointer to the active scoped handoff
++    legacy-d0001-handoff.md                 exact legacy handoff snapshot when replaced
++    amc-notes.md, executions/, temp/        project notes, attempt index, private scratch
++    review-policy.md                       recorded project policy adoption, when present
++    project-decisions/, start-recovery/     project decisions and preserved start recovery
++  deliverables/
++    d0001-first-delivery/                   fixed <id>-<slug> root; legacy d0001 stays above
++      spec.md, risks.md, design/
++      supporting/                          intake, decisions, gates, reviews, handoff,
++                                           issue candidates, checker notes and logs
++      phase-1/                             plan, risks, closeout, wave-N briefs
++    d0002-next-feature/
++      ...
++```
++
++  Project settings, host sidecars, guidance, glossary, proposals, known issues, AMC notes,
++  policy adoption, lock, usage, attempt index and private evidence stay project-wide.
++  Every deliverable owns its intake, spec, risks, design, plans, briefs, closeouts,
++  decisions, gates, reviews, issue candidates and handoff. The project known-issues list
++  links the actual scoped or project-level provenance required by RULE-36, retaining
++  the distinction between policy deferral and an individual owner's acceptance.
++  Starting a deliverable preserves all earlier tracked bytes except the index, project
++  handoff pointer and marked AMC guidance section. Before replacing a legacy handoff,
++  preserve its exact bytes in the named snapshot and link it. Earlier authoritative
++  records are neither moved nor duplicated as the new deliverable's authority.
++
+@@ -264 +316,2 @@ docs/
+-  next stage gets its fresh context is the host's (its addendum).
++  next stage gets its fresh context is the host's (its addendum). Each stage or wave
++  pins the active deliverable as well as its stage; its saved handoff states that identity.
+@@ -269 +322,2 @@ docs/
+-  its addendum says.
++  its addendum says. It identifies the active deliverable and completed-deliverable
++  history. Hosted snapshots state the source revision and update time.
+@@ -292,5 +346,7 @@ docs/
+-- **RULE-33 One command runs a phase.** Plan, briefs, build and merge run in order from one
+-  command, pausing only where RULE-13 says and for each stage's fresh context (RULE-27). A
+-  run lock keeps two runs from working at once.
+-  An interrupted run resumes where it stopped, from the committed records and per-brief
+-  markers; uncommitted work found at resume goes to the user, never discarded.
++- **RULE-33 One command runs a phase.** Plan, briefs, build and merge run in order for one
++  deliverable from one command, pausing only where RULE-13 says and for each stage's fresh
++  context (RULE-27). A project-wide run lock keeps two runs from working at once and pins
++  the deliverable. An interrupted run resumes where it stopped, from the committed records
++  and per-brief markers; uncommitted work found at resume goes to the user, never discarded.
++  After completion another deliverable starts only at the user's request, with earlier
++  pending intent answered or explicitly withdrawn; no invocation starts it automatically.
+@@ -298,2 +354,3 @@ docs/
+-  interface and the settings allow one, is saved in `docs/design/` with every file it needs;
+-  the spec records its choices as decisions, and the briefs that touch the interface use
++  interface and the settings allow one, is saved in the deliverable's resolved `design/`
++  directory with every source and asset it needs; the legacy layout keeps `docs/design/`.
++  The spec records its choices as decisions, and the briefs that touch the interface use
+diff --git a/common/GLOSSARY.md b/common/GLOSSARY.md
+index 9f01ce5a..9fcac054 100644
+--- a/common/GLOSSARY.md
++++ b/common/GLOSSARY.md
+@@ -65,0 +66,8 @@ Each term below means only this in AMC, in both editions. Where a term comes fro
++
++## Deliverable context
++
++A deliverable is one separately interviewed, specified and completed unit of work in a
++continuing project. The shared resolver supplies its stable ID, index hash, fixed paths
++and branch names. A legacy project without an index is implicitly d0001 and is read
++without migration. A new deliverable has a fresh intake/spec and independent phase
++numbering; prior approvals and execution grants never authorize its scope (RULE-5, RULE-22).
+diff --git a/common/reference/session.md b/common/reference/session.md
+index b02e8bed..2d7bff19 100644
+--- a/common/reference/session.md
++++ b/common/reference/session.md
+@@ -19,0 +20,18 @@ source files, and never drafts a document or writes code: subagents do (RULE-2,
++Resolve `<check> context --root <project root>` before choosing any record path.
++`<deliverable-root>` is its `base`: `docs` for an unindexed/registered legacy delivery,
++otherwise `docs/deliverables/<id>-<slug>`. `<branch-root>` is `amc` for legacy, otherwise
++`amc/<id>`; `<worktree-root>` is `<git-common-dir>/amc-worktrees` for legacy, otherwise
++`<git-common-dir>/amc-worktrees/<id>`. Substitute these values in every procedure,
++template and worker hand-in. Pin `id` and `index_hash` for the run; do not guess paths
++from phase numbers. A changed index or mismatch against main stops mutation and retains
++the saved work. Read-only context/status never creates or migrates an index (RULE-5, RULE-33).
++
++The spec, intake, design, risks, phase records, reviews, gates and decisions belong to
++this deliverable. Glossary, proposals, known issues, policy, settings, usage ledger,
++private execution store and run lock remain project-wide. Project setup, host transition,
++start recovery and withdrawal decisions use `docs/supporting/project-decisions/`.
++`docs/supporting/handoff.md` is the project entry pointer once indexed; resume from the
++resolved scoped handoff. Historical records retain their paths and authority; references
++to a previous deliverable give its ID and exact committed record, never imply approval
++of the new scope (RULE-18, RULE-22, RULE-23).
++
+@@ -120 +138 @@ Before the run's first stage:
+-   `.git/amc-worktrees/phase-<N>-<slug>` (slug: the brief's file name without `.md`), when
++   `<worktree-root>/phase-<N>-<slug>` (slug: the brief's file name without `.md`), when
+@@ -145,0 +164,3 @@ Before the run's first stage:
++   Exception: an explicit next-deliverable intake request after `done` follows
++   `stages/intake.md` → "Before the first question". Completion is not a permanent
++   project lockout. Do not reinterpret an ordinary resume as a new request.
+diff --git a/common/reference/settings.md b/common/reference/settings.md
+index e6321a65..49fab374 100644
+--- a/common/reference/settings.md
++++ b/common/reference/settings.md
+@@ -75,0 +76,7 @@ progress as its "Update" says, with the next command as the activity (RULE-28).
++
++## Deliverable settings scope (RULE-5, RULE-28)
++
++Settings and policy are project-wide. Starting another deliverable does not copy them or
++turn an earlier execution grant into a new one. Resolve the active intake/spec through
++`context`; record setup, boundary recovery and transition choices as project decisions.
++Host presentation settings stay in the host sidecar and cannot widen a workflow grant.
+diff --git a/common/reference/stage-common.md b/common/reference/stage-common.md
+index 6ebac162..1ea4dcc9 100644
+--- a/common/reference/stage-common.md
++++ b/common/reference/stage-common.md
+@@ -27 +27 @@ never silently reinterpret old reviews. Give the selected policy to every worker
+-   `docs/supporting/handoff.md` exists and its `summary` names this stage (and phase), read
++   `<deliverable-root>/supporting/handoff.md` exists and its `summary` names this stage (and phase), read
+@@ -66 +66 @@ never silently reinterpret old reviews. Give the selected policy to every worker
+-  docs/supporting/amc-notes.md docs/supporting/issue-candidates.md`, adding
++  docs/supporting/amc-notes.md <deliverable-root>/supporting/issue-candidates.md`, adding
+@@ -75 +75 @@ never silently reinterpret old reviews. Give the selected policy to every worker
+-  (RULE-34). Stages read the saved design in `docs/design/` when it exists.
++  (RULE-34). Stages read the saved design in `<deliverable-root>/design/` when it exists.
+@@ -115 +115 @@ rounds, each committed in the subject's gate record.
+-**Gate records.** `docs/supporting/gates/<subject>.md`, always in the project's main
++**Gate records.** `<deliverable-root>/supporting/gates/<subject>.md`, always in the project's main
+@@ -129 +129 @@ for, a resume edit. `send_backs` counts per revision.
+-     `doc_checks` from the frontmatter of `docs/spec.md` (in the spec stage, the draft's),
++     `doc_checks` from the frontmatter of `<deliverable-root>/spec.md` (in the spec stage, the draft's),
+@@ -230,2 +230,2 @@ only; `off`, never.
+-   `<common-root>/templates/risks.md`, the output path (`docs/risks.md` for the spec,
+-   `docs/phase-<N>/risks.md` for a plan), the spec and any plan, both glossaries,
++   `<common-root>/templates/risks.md`, the output path (`<deliverable-root>/risks.md` for the spec,
++   `<deliverable-root>/phase-<N>/risks.md` for a plan), the spec and any plan, both glossaries,
+@@ -291 +291 @@ Before either host dispatches any review, run `<check> review-admit --root <proj
+-3. Run `<check> review "$P.json" --prompt "$P" --meta "$P.meta.json" --out <project root>/docs/supporting/reviews/<subject>/lap-<k>.md --summary "<one line>" --lap <k> [--phase <N>] [--previous <previous lap file>] [--reviewed <sha>]`.
++3. Run `<check> review "$P.json" --prompt "$P" --meta "$P.meta.json" --out <project root>/<deliverable-root>/supporting/reviews/<subject>/lap-<k>.md --summary "<one line>" --lap <k> [--phase <N>] [--previous <previous lap file>] [--reviewed <sha>]`.
+@@ -348 +348 @@ limited to earlier findings and fix differences.
+-Commit `docs/supporting/reviews/splits/<parent>.json` with exactly: `version: 1`, `parent`,
++Commit `<deliverable-root>/supporting/reviews/splits/<parent>.json` with exactly: `version: 1`, `parent`,
+@@ -568 +568 @@ Ask where a step says to ask the user; a blocker is a problem you cannot resolve
+-  diff being the change's: subject `spec` for `docs/spec.md` and `docs/GLOSSARY.md`,
++  diff being the change's: subject `spec` for `<deliverable-root>/spec.md` and `docs/GLOSSARY.md`,
+@@ -577 +577 @@ Ask where a step says to ask the user; a blocker is a problem you cannot resolve
+-  plan needs a change to the approved `docs/spec.md` or to an existing entry of
++  plan needs a change to the approved `<deliverable-root>/spec.md` or to an existing entry of
+@@ -579 +579 @@ Ask where a step says to ask the user; a blocker is a problem you cannot resolve
+-  the change to `docs/supporting/phase-<N>-spec-change.md`: frontmatter `type: log` and
++  the change to `<deliverable-root>/supporting/phase-<N>-spec-change.md`: frontmatter `type: log` and
+@@ -585 +585 @@ Ask where a step says to ask the user; a blocker is a problem you cannot resolve
+-     `phase-<N>/spec-change`), with the plan, `docs/spec.md` and `docs/GLOSSARY.md` as the
++     `phase-<N>/spec-change`), with the plan, `<deliverable-root>/spec.md` and `docs/GLOSSARY.md` as the
+@@ -609 +609 @@ scheduling and resolution; preserve stable ID, trigger, impact, evidence and rec
+-  committed `docs/supporting/issue-candidates.md`, with source and attributed disposition.
++  committed `<deliverable-root>/supporting/issue-candidates.md`, with source and attributed disposition.
+@@ -661 +661 @@ On a usage gate `stop:`, or when the user's answer is to stop:
+-2. Write `docs/supporting/handoff.md`: frontmatter `type: log` and a one-line `summary`
++2. Write `<deliverable-root>/supporting/handoff.md`: frontmatter `type: log` and a one-line `summary`
+diff --git a/common/reference/stages/briefs.md b/common/reference/stages/briefs.md
+index 24b586f7..219d866a 100644
+--- a/common/reference/stages/briefs.md
++++ b/common/reference/stages/briefs.md
+@@ -7 +7 @@ Follow `<common-root>/reference/stage-common.md` throughout. N is the active pha
+-1. Switch to `amc/phase-<N>`. If that branch does not exist or its plan is not approved,
++1. Switch to `<branch-root>/phase-<N>`. If that branch does not exist or its plan is not approved,
+@@ -16,2 +16,2 @@ all in parallel, at once. Each writes
+-`docs/phase-<N>/wave-<M>/<kebab-case title>.md` from `<common-root>/templates/brief.md`.
+-Inputs: the plan, `docs/spec.md`, `docs/GLOSSARY.md`. Tell each writer:
++`<deliverable-root>/phase-<N>/wave-<M>/<kebab-case title>.md` from `<common-root>/templates/brief.md`.
++Inputs: the plan, `<deliverable-root>/spec.md`, `docs/GLOSSARY.md`. Tell each writer:
+@@ -30,2 +30,2 @@ Inputs: the plan, `docs/spec.md`, `docs/GLOSSARY.md`. Tell each writer:
+-- if `docs/design/` exists and `files` include a file the plan's User interface section
+-  says renders the interface, `## Context` lists `docs/design/` as an input (RULE-34);
++- if `<deliverable-root>/design/` exists and `files` include a file the plan's User interface section
++  says renders the interface, `## Context` lists `<deliverable-root>/design/` as an input (RULE-34);
+@@ -47 +47 @@ from its row:
+-   `docs/spec.md`, `docs/GLOSSARY.md` and every other brief of its wave. Extra checks:
++   `<deliverable-root>/spec.md`, `docs/GLOSSARY.md` and every other brief of its wave. Extra checks:
+@@ -52,2 +52,2 @@ from its row:
+-   - if `docs/design/` exists and its `files` include a file that renders the user
+-     interface, its Context names `docs/design/` (RULE-34).
++   - if `<deliverable-root>/design/` exists and its `files` include a file that renders the user
++     interface, its Context names `<deliverable-root>/design/` (RULE-34).
+diff --git a/common/reference/stages/build.md b/common/reference/stages/build.md
+index 5982224e..c0e00bde 100644
+--- a/common/reference/stages/build.md
++++ b/common/reference/stages/build.md
+@@ -7 +7 @@ Follow `<common-root>/reference/stage-common.md` throughout. N is the active pha
+-1. Switch to `amc/phase-<N>`. If that branch does not exist or its plan is not approved,
++1. Switch to `<branch-root>/phase-<N>`. If that branch does not exist or its plan is not approved,
+@@ -12 +12 @@ Follow `<common-root>/reference/stage-common.md` throughout. N is the active pha
+-3. Take `checks` from the frontmatter of `docs/spec.md`.
++3. Take `checks` from the frontmatter of `<deliverable-root>/spec.md`.
+@@ -42 +42 @@ path B and file name S (without `.md`):
+-   `git worktree add .git/amc-worktrees/phase-<N>-<S> -b amc/brief/phase-<N>/<S> amc/phase-<N>`.
++   `git worktree add <worktree-root>/phase-<N>-<S> -b <branch-root>/brief/phase-<N>/<S> <branch-root>/phase-<N>`.
+@@ -47 +47 @@ path B and file name S (without `.md`):
+-   `amc/phase-<N>` and the checks. Spawn every ready brief's builder in parallel, at once.
++   `<branch-root>/phase-<N>` and the checks. Spawn every ready brief's builder in parallel, at once.
+@@ -63 +63 @@ When a builder returns:
+-   gate record in the main checkout), using `diff B --base amc/phase-<N> --repo <worktree>`.
++   gate record in the main checkout), using `diff B --base <branch-root>/phase-<N> --repo <worktree>`.
+@@ -74 +74 @@ When a builder returns:
+-   `git merge --no-ff amc/brief/phase-<N>/<S> -m "<B>: merge into phase <N>"`. On a
++   `git merge --no-ff <branch-root>/brief/phase-<N>/<S> -m "<B>: merge into phase <N>"`. On a
+@@ -89,2 +89,2 @@ Before spawning any builder into an existing worktree (reused at step 1, a send-
+-selected blocker fix), run `git merge-base --is-ancestor amc/phase-<N> HEAD` in it. If that
+-fails, run `git merge --no-ff amc/phase-<N> -m "<B>: merge phase <N> before fix"` there.
++selected blocker fix), run `git merge-base --is-ancestor <branch-root>/phase-<N> HEAD` in it. If that
++fails, run `git merge --no-ff <branch-root>/phase-<N> -m "<B>: merge phase <N> before fix"` there.
+diff --git a/common/reference/stages/intake.md b/common/reference/stages/intake.md
+index 7a598cd1..5e9195f9 100644
+--- a/common/reference/stages/intake.md
++++ b/common/reference/stages/intake.md
+@@ -16,6 +16,20 @@ same Bash call as your first command: it marks intake in the transcript for toke
+-3. If `docs/supporting/intake.md` already has entries, intake has started before. Ask the
+-   user whether to continue it from the next question number or to stop, unless
+-   `session.md` → "Resume" already got that decision: then act on it. Never overwrite it.
+-4. Otherwise copy `<common-root>/templates/intake.md` to `docs/supporting/intake.md`
+-   and replace `<project>` with the repository's name.
+-5. The argument is the command's argument, as its entry point gives it.
++3. Resolve `context` and `status` before inspecting the intake. A completed delivery stays
++   complete. An explicit intake request with a new idea starts the next delivery; an empty
++   request asks for the idea first. For an unfinished intake with different new input,
++   offer Resume, Revise current scope, or Stop. Preserve the exact input and answer;
++   Resume/Stop leave the input in a project decision with `state: recorded`, not a pending
++   revision. Revise appends an intake change when intake is open, otherwise follows
++   RULE-16 for this unfinished deliverable. Identical saved input simply resumes.
++4. For an empty project or completed delivery, put the exact idea into a temporary input
++   file and run `<check> deliverable-start --root <project root> --title <short title>
++   --slug <stable-kebab-slug> --idea-file <file>`. This is the only initialization path;
++   do not hand-write an index or copy an old spec. It checks clean main, prior completion,
++   locks and the host's pending intent, reserves the ID and commits index/intake together.
++   On interruption use the returned `deliverable-recover` transaction, never start again.
++   Re-resolve context after success. For a legacy draft, continue the existing files.
++   Never replace or duplicate the rough idea already saved by the start transaction.
++   The start transaction acquires its own boundary lock: run it before the stage lock,
++   or release this session's idle stage lock first and reacquire after success. Never
++   release another run's lock. A pending journal or intent names the recovery/withdrawal
++   decision needed; do not erase it to get a clean boundary.
++5. The argument is the command's argument, as its entry point gives it. Before starting:
+@@ -28 +42,2 @@ same Bash call as your first command: it marks intake in the transcript for toke
+-   - Append it word for word as the first entry, under the heading `## Rough idea` (RULE-5).
++   - Preserve it word for word under `## Rough idea` (RULE-5). The transaction does this
++     once for new deliveries. Existing interview answers keep their numbering and bytes.
+@@ -77 +92 @@ host's design step as `<host>` → "Design" says; otherwise, or when the host ha
+-interview's are. An approved design is saved in `docs/design/` with every file it needs and
++interview's are. An approved design is saved in `<deliverable-root>/design/` with every file it needs and
+@@ -84 +99 @@ Set the intake record's frontmatter `status: open` to `status: done`, then commi
+-`docs/supporting/intake.md` together with every decision record and allowed side note this
++`<deliverable-root>/supporting/intake.md` together with every decision record and allowed side note this
+diff --git a/common/reference/stages/merge.md b/common/reference/stages/merge.md
+index a4bd6805..590a3370 100644
+--- a/common/reference/stages/merge.md
++++ b/common/reference/stages/merge.md
+@@ -7 +7 @@ Follow `<common-root>/reference/stage-common.md` throughout. N is the active pha
+-1. Switch to `amc/phase-<N>`. If that branch does not exist or its plan is not approved,
++1. Switch to `<branch-root>/phase-<N>`. If that branch does not exist or its plan is not approved,
+@@ -12,2 +12,2 @@ Follow `<common-root>/reference/stage-common.md` throughout. N is the active pha
+-3. Take `checks` and `merge` from the frontmatter of `docs/spec.md`.
+-4. Read `docs/supporting/issue-candidates.md` and `docs/KNOWN-ISSUES.md` when present, and
++3. Take `checks` and `merge` from the frontmatter of `<deliverable-root>/spec.md`.
++4. Read `<deliverable-root>/supporting/issue-candidates.md` and `docs/KNOWN-ISSUES.md` when present, and
+@@ -18 +18 @@ Follow `<common-root>/reference/stage-common.md` throughout. N is the active pha
+-Spawn the writer on `roles.writer` to write `docs/phase-<N>/closeout.md` from
++Spawn the writer on `roles.writer` to write `<deliverable-root>/phase-<N>/closeout.md` from
+@@ -22,5 +22,5 @@ it is redrafted so it covers every brief. Inputs:
+-- the phase's lap files under `docs/supporting/reviews/phase-<N>/` and gate records under
+-  `docs/supporting/gates/phase-<N>/`; for phase 1 also the notes from before the first
+-  phase: `docs/supporting/reviews/spec/` and the spec's gate records,
+-  `docs/supporting/gates/spec.md` and `docs/supporting/gates/spec/`;
+-- `docs/supporting/issue-candidates.md` and `docs/KNOWN-ISSUES.md` when present, and every
++- the phase's lap files under `<deliverable-root>/supporting/reviews/phase-<N>/` and gate records under
++  `<deliverable-root>/supporting/gates/phase-<N>/`; for phase 1 also the notes from before the first
++  phase: `<deliverable-root>/supporting/reviews/spec/` and the spec's gate records,
++  `<deliverable-root>/supporting/gates/spec.md` and `<deliverable-root>/supporting/gates/spec/`;
++- `<deliverable-root>/supporting/issue-candidates.md` and `docs/KNOWN-ISSUES.md` when present, and every
+@@ -28 +28 @@ it is redrafted so it covers every brief. Inputs:
+-- `git log --format='%h %s%n%b' main..amc/phase-<N>`, which holds the RULE-16 corrections
++- `git log --format='%h %s%n%b' main..<branch-root>/phase-<N>`, which holds the RULE-16 corrections
+@@ -30 +30 @@ it is redrafted so it covers every brief. Inputs:
+-  `git log --format='%h %s%n%b' main -- docs/spec.md docs/GLOSSARY.md docs/risks.md`. It runs
++  `git log --format='%h %s%n%b' main -- <deliverable-root>/spec.md docs/GLOSSARY.md <deliverable-root>/risks.md`. It runs
+@@ -40 +40 @@ records. `## Known issues` lists the lines the phase added to `docs/KNOWN-ISSUES
+-(`git log -p main..amc/phase-<N> -- docs/KNOWN-ISSUES.md`), each with its provenance record,
++(`git log -p main..<branch-root>/phase-<N> -- docs/KNOWN-ISSUES.md`), each with its provenance record,
+@@ -58 +58 @@ RULE-16. Preserve all rejected-line and triage history in supporting records (RU
+-Run every command in `checks` in the main checkout, on `amc/phase-<N>`. Changes that passed
++Run every command in `checks` in the main checkout, on `<branch-root>/phase-<N>`. Changes that passed
+@@ -62 +62 @@ alone can break each other.
+-  Awaiting: `docs/phase-<N>/plan.md`. On "add", append a row to the plan's table in a new
++  Awaiting: `<deliverable-root>/phase-<N>/plan.md`. On "add", append a row to the plan's table in a new
+@@ -79 +79 @@ closeout and phase changes, distinguishing policy deferral from individual accep
+-progress page. Awaiting: `docs/phase-<N>/closeout.md`. If `merge` is `pr`, say that
++progress page. Awaiting: `<deliverable-root>/phase-<N>/closeout.md`. If `merge` is `pr`, say that
+@@ -83 +83 @@ after the stage's last commit: the commits on `main` not yet pushed
+-(`git rev-list --count main..amc/phase-<N>`). The approval ends the stage: prepare the
++(`git rev-list --count main..<branch-root>/phase-<N>`). The approval ends the stage: prepare the
+@@ -98 +98 @@ same Bash call (`stage-common.md` → "Commits", RULE-1).
+-  `git merge --no-ff amc/phase-<N> -m "merge phase <N>: <how>"`, adding
++  `git merge --no-ff <branch-root>/phase-<N> -m "merge phase <N>: <how>"`, adding
+@@ -100,3 +100,3 @@ same Bash call (`stage-common.md` → "Commits", RULE-1).
+-- `pr`: `git push -u origin amc/phase-<N>`, then
+-  `gh pr create --base main --head amc/phase-<N> --title "Phase <N>: <name>" --body-file docs/phase-<N>/closeout.md`,
+-  then `gh pr merge --merge amc/phase-<N>`, adding `--body-file "$B"` at the stop, then
++- `pr`: `git push -u origin <branch-root>/phase-<N>`, then
++  `gh pr create --base main --head <branch-root>/phase-<N> --title "Phase <N>: <name>" --body-file <deliverable-root>/phase-<N>/closeout.md`,
++  then `gh pr merge --merge <branch-root>/phase-<N>`, adding `--body-file "$B"` at the stop, then
+diff --git a/common/reference/stages/plan.md b/common/reference/stages/plan.md
+index 16103a0d..3c2bef02 100644
+--- a/common/reference/stages/plan.md
++++ b/common/reference/stages/plan.md
+@@ -7 +7 @@ Follow `<common-root>/reference/stage-common.md` throughout. N is the active pha
+-If branch `amc/phase-<N>` exists, switch to it and continue from its committed records: with
++If branch `<branch-root>/phase-<N>` exists, switch to it and continue from its committed records: with
+@@ -9 +9 @@ a draft plan, from the review below. Otherwise, with a clean working tree (if it
+-clean, ask the user: a blocker), run `git switch -c amc/phase-<N> main`.
++clean, ask the user: a blocker), run `git switch -c <branch-root>/phase-<N> main`.
+@@ -13,3 +13,3 @@ clean, ask the user: a blocker), run `git switch -c amc/phase-<N> main`.
+-Spawn the writer on `roles.design_writer` to write `docs/phase-<N>/plan.md` from
+-`<common-root>/templates/plan.md`. Inputs: `docs/spec.md`, `docs/GLOSSARY.md`,
+-`docs/design/` when it exists, and for N > 1 the previous phase's `closeout.md`. Tell it,
++Spawn the writer on `roles.design_writer` to write `<deliverable-root>/phase-<N>/plan.md` from
++`<common-root>/templates/plan.md`. Inputs: `<deliverable-root>/spec.md`, `docs/GLOSSARY.md`,
++`<deliverable-root>/design/` when it exists, and for N > 1 the previous phase's `closeout.md`. Tell it,
+@@ -32 +32 @@ and every later writer of the plan (a send-back or selected blocker fix):
+-  `## User interface` names the screens of `docs/design/` this phase builds and the files
++  `## User interface` names the screens of `<deliverable-root>/design/` this phase builds and the files
+@@ -34 +34 @@ and every later writer of the plan (a send-back or selected blocker fix):
+-  never invents. Without `docs/design/`, the section gives the screens, their content,
++  never invents. Without `<deliverable-root>/design/`, the section gives the screens, their content,
+@@ -38 +38 @@ and every later writer of the plan (a send-back or selected blocker fix):
+-  message. It never edits `docs/spec.md` or an existing glossary entry: a change the plan
++  message. It never edits `<deliverable-root>/spec.md` or an existing glossary entry: a change the plan
+@@ -56,2 +56,2 @@ and every later writer of the plan (a send-back or selected blocker fix):
+-   `docs/phase-<N>/risks.md`.
+-3. Run review laps with `review-document`. Document: `docs/phase-<N>/plan.md`, and
++   `<deliverable-root>/phase-<N>/risks.md`.
++3. Run review laps with `review-document`. Document: `<deliverable-root>/phase-<N>/plan.md`, and
+@@ -59,2 +59,2 @@ and every later writer of the plan (a send-back or selected blocker fix):
+-   says `<document path>`. Inputs: `docs/spec.md`, `docs/GLOSSARY.md`, `docs/design/` when
+-   it exists, `docs/phase-<N>/risks.md` when it exists (the plan may cite it), and the
++   says `<document path>`. Inputs: `<deliverable-root>/spec.md`, `docs/GLOSSARY.md`, `<deliverable-root>/design/` when
++   it exists, `<deliverable-root>/phase-<N>/risks.md` when it exists (the plan may cite it), and the
+@@ -65 +65 @@ and every later writer of the plan (a send-back or selected blocker fix):
+-   `docs/design/` this phase builds, and any it lacks as a gap (without `docs/design/`: the
++   `<deliverable-root>/design/` this phase builds, and any it lacks as a gap (without `<deliverable-root>/design/`: the
+@@ -70 +70 @@ and every later writer of the plan (a send-back or selected blocker fix):
+-4. Approve `docs/phase-<N>/plan.md` on `amc/phase-<N>` as `stage-common.md` → "Approval"
++4. Approve `<deliverable-root>/phase-<N>/plan.md` on `<branch-root>/phase-<N>` as `stage-common.md` → "Approval"
+@@ -74 +74 @@ and every later writer of the plan (a send-back or selected blocker fix):
+-   Awaiting: `docs/phase-<N>/plan.md`, and the proposal when it exists. On approval, the
++   Awaiting: `<deliverable-root>/phase-<N>/plan.md`, and the proposal when it exists. On approval, the
+diff --git a/common/reference/stages/spec.md b/common/reference/stages/spec.md
+index ccff104e..228bdaa1 100644
+--- a/common/reference/stages/spec.md
++++ b/common/reference/stages/spec.md
+@@ -2,0 +3,5 @@
++Resolve the current deliverable as `session.md` → "Setup" says. A revision request
++cannot reopen a completed delivery: preserve it as recorded unapplied project input and
++point to `amc:intake` for a new delivery. With intake incomplete, preserve it as an intake
++change and finish intake first. RULE-16 revisions affect only the unfinished delivery.
++
+@@ -12 +17 @@ Follow `<common-root>/reference/stage-common.md` throughout. The spec has no pha
+-- `docs/supporting/intake.md` must be committed. If it is not, ask the user (a blocker):
++- `<deliverable-root>/supporting/intake.md` must be committed. If it is not, ask the user (a blocker):
+@@ -14 +19 @@ Follow `<common-root>/reference/stage-common.md` throughout. The spec has no pha
+-- If the run has a revision request (`amc:spec <request>`) and `docs/spec.md` has
++- If the run has a revision request (`amc:spec <request>`) and `<deliverable-root>/spec.md` has
+@@ -27,2 +32,2 @@ Follow `<common-root>/reference/stage-common.md` throughout. The spec has no pha
+-2. Spawn the writer on `roles.design_writer` to write `docs/spec.md` from
+-   `<common-root>/templates/spec.md`. Inputs: the intake record, `docs/design/` when it
++2. Spawn the writer on `roles.design_writer` to write `<deliverable-root>/spec.md` from
++   `<common-root>/templates/spec.md`. Inputs: the intake record, `<deliverable-root>/design/` when it
+@@ -32 +37 @@ Follow `<common-root>/reference/stage-common.md` throughout. The spec has no pha
+-   - each design choice in `docs/design/` the spec relies on is a decision, citing the
++   - each design choice in `<deliverable-root>/design/` the spec relies on is a decision, citing the
+@@ -42 +47 @@ Follow `<common-root>/reference/stage-common.md` throughout. The spec has no pha
+-1. Run the pre-review gate on `docs/spec.md` and `docs/GLOSSARY.md` (subject `spec`), with
++1. Run the pre-review gate on `<deliverable-root>/spec.md` and `docs/GLOSSARY.md` (subject `spec`), with
+@@ -45,4 +50,4 @@ Follow `<common-root>/reference/stage-common.md` throughout. The spec has no pha
+-   writing `docs/risks.md`.
+-3. Run review laps with `review-document`. Document: `docs/spec.md`. Inputs: the intake
+-   record, `docs/GLOSSARY.md`, `docs/design/`, `docs/risks.md` and the gate record
+-   `docs/supporting/gates/spec.md`, each when it exists: the spec may cite the risk report
++   writing `<deliverable-root>/risks.md`.
++3. Run review laps with `review-document`. Document: `<deliverable-root>/spec.md`. Inputs: the intake
++   record, `docs/GLOSSARY.md`, `<deliverable-root>/design/`, `<deliverable-root>/risks.md` and the gate record
++   `<deliverable-root>/supporting/gates/spec.md`, each when it exists: the spec may cite the risk report
+@@ -52 +57 @@ Follow `<common-root>/reference/stage-common.md` throughout. The spec has no pha
+-   intake question it came from (RULE-6); with `docs/design/`, its choices as decisions
++   intake question it came from (RULE-6); with `<deliverable-root>/design/`, its choices as decisions
+@@ -55 +60 @@ Follow `<common-root>/reference/stage-common.md` throughout. The spec has no pha
+-   documents are `docs/spec.md docs/GLOSSARY.md docs/PROPOSALS.md`, and
++   documents are `<deliverable-root>/spec.md docs/GLOSSARY.md docs/PROPOSALS.md`, and
+@@ -58,2 +63,2 @@ Follow `<common-root>/reference/stage-common.md` throughout. The spec has no pha
+-   known issues list unchanged in the same commit, `spec: approved by user`. The question: approve `docs/spec.md`, or request
+-   changes, with what "Approval" lists. Awaiting: `docs/spec.md`.
++   known issues list unchanged in the same commit, `spec: approved by user`. The question: approve `<deliverable-root>/spec.md`, or request
++   changes, with what "Approval" lists. Awaiting: `<deliverable-root>/spec.md`.
+diff --git a/common/scripts/amc_check.py b/common/scripts/amc_check.py
+index 18f9290b..35fa4d13 100644
+--- a/common/scripts/amc_check.py
++++ b/common/scripts/amc_check.py
+@@ -66,0 +67 @@ import amc_readiness as readiness_policy
++import amc_context
+@@ -74,0 +76 @@ REQUIRED = {
++    "deliverables": [],
+@@ -427 +429,3 @@ def cmd_decision(args):
+-    folder = Path(args.root).resolve() / DECISIONS
++    context = require_current_context(args.root)
++    folder = Path(args.root).resolve() / (amc_context.PROJECT_DECISIONS if getattr(args, 'project', False)
++                                        else context.paths['decisions'])
+@@ -482 +486 @@ def issue_provenance(root, base="main"):
+-        if not record.startswith("docs/supporting/") or not target.is_relative_to(root) or not target.is_file():
++        if not supporting_path(Source(root), record) or not target.is_relative_to(root) or not target.is_file():
+@@ -496,0 +501,5 @@ def issue_provenance(root, base="main"):
++        decision_roots = ['docs/supporting/decisions/', amc_context.PROJECT_DECISIONS + '/']
++        decision_roots += [c.paths['decisions'] + '/' for c in amc_context.contexts(Source(root))]
++        if not any(record.startswith(prefix) for prefix in decision_roots):
++            problems.append(f'{where}: owner answer must be in a project or deliverable decisions directory')
++            continue
+@@ -606 +615 @@ def review_limit(folder, base, through=None):
+-    subject = folder.as_posix().split('/docs/supporting/reviews/', 1)[-1]
++    subject = re.split(r'/docs/(?:deliverables/[^/]+/)?supporting/reviews/', folder.as_posix(), maxsplit=1)[-1]
+@@ -638 +647 @@ def validate_review_scope(meta, path, lap):
+-            or set(scope) - {'subject','lap','limit','authorizations','split','source_revision'}
++            or set(scope) - {'subject','lap','limit','authorizations','split','source_revision','deliverable'}
+@@ -644 +653,2 @@ def validate_review_scope(meta, path, lap):
+-    suffix = Path('docs/supporting/reviews') / scope['subject'] / f'lap-{lap}.md'
++    root, context = review_location(path)
++    suffix = Path(context.paths['reviews']) / scope['subject'] / f'lap-{lap}.md'
+@@ -646,0 +657,2 @@ def validate_review_scope(meta, path, lap):
++    if (context.layout == 'nested' or 'deliverable' in scope) and scope.get('deliverable') != context.id:
++        raise CheckError('Review scope must bind its deliverable')
+@@ -649 +661 @@ def validate_review_scope(meta, path, lap):
+-        _, members = _split_declarations(Source(root))
++        _, members = _split_declarations(Source(root, deliverable=context.id))
+@@ -657 +669 @@ def validate_review_scope(meta, path, lap):
+-        declaration = SPLIT_ROOT + member['parent'] + '.json'
++        declaration = context.paths['reviews'] + '/splits/' + member['parent'] + '.json'
+@@ -663 +675,2 @@ def validate_review_scope(meta, path, lap):
+-                    'split':{'parent':member['parent'], 'sha256':sha}, 'source_revision':source_revision}
++                    'split':{'parent':member['parent'], 'sha256':sha}, 'source_revision':source_revision,
++                    **({'deliverable':context.id} if 'deliverable' in scope else {})}
+@@ -841,3 +854,5 @@ def cmd_review(args):
+-    if '/docs/supporting/reviews/' in output:
+-        root, tail = output.rsplit('/docs/supporting/reviews/', 1)
+-        subject = str(Path(tail).parent)
++    if re.search(r'/docs/(?:deliverables/[^/]+/)?supporting/reviews/', output):
++        root, context = review_location(output)
++        if context.index_hash and require_current_context(root).id != context.id:
++            raise CheckError('Cannot append a review to an inactive deliverable')
++        subject = str(Path(output).parent.relative_to(root / context.paths['reviews']))
+@@ -919 +934 @@ class Source:
+-    def __init__(self, root, ref=None):
++    def __init__(self, root, ref=None, deliverable=None):
+@@ -920,0 +936,21 @@ class Source:
++        self.deliverable = deliverable
++
++    @property
++    def context(self):
++        try:
++            return amc_context.resolve(self, self.deliverable)
++        except (ValueError, OSError) as error:
++            raise CheckError(str(error)) from error
++
++    def _path(self, path):
++        try:
++            target = amc_context.safe_path(self.root, path)
++        except ValueError as error:
++            raise CheckError(str(error)) from error
++        if self.ref is not None:
++            parts = Path(path).parts
++            prefixes = [str(Path(*parts[:n])) for n in range(1, len(parts) + 1)]
++            entries = _git_run(self.root, ['ls-tree', self.ref, '--', *prefixes])
++            if any(line.startswith('120000 ') for line in entries.stdout.splitlines()):
++                raise CheckError('Committed deliverable path is a symlink: ' + path)
++        return target
+@@ -922,0 +959 @@ class Source:
++        target = self._path(path)
+@@ -924 +961 @@ class Source:
+-            return (self.root / path).is_file()
++            return target.is_file()
+@@ -927 +964,2 @@ class Source:
+-    def read(self, path):
++    def read_bytes(self, path):
++        target = self._path(path)
+@@ -929,2 +967,8 @@ class Source:
+-            return (self.root / path).read_text()
+-        return "\n".join(_git(self.root, "show", f"{self.ref}:{path}")) + "\n"
++            return target.read_bytes()
++        result = _git_run(self.root, ['show', f'{self.ref}:{path}'], text=False)
++        if result.returncode:
++            raise CheckError('Missing committed source: ' + path)
++        return result.stdout
++
++    def read(self, path):
++        return self.read_bytes(path).decode()
+@@ -932,0 +977 @@ class Source:
++        self._path(prefix)
+@@ -951,0 +997,92 @@ def _git_ok(root, *argv):
++def deliverable_context(root, ref=None, deliverable=None):
++    return Source(root, ref, deliverable).context
++
++
++def require_current_context(root, pin=None):
++    """Mutation guard: a worktree/controller cannot switch scope by reading new main."""
++    validate_deliverable_history(root, 'HEAD')
++    context = deliverable_context(root, 'HEAD')
++    main = deliverable_context(root, 'main')
++    if context.pin != main.pin or (pin is not None and pin != context.pin):
++        raise CheckError('Deliverable context changed; preserve this work and resume the active deliverable on main')
++    if deliverable_context(root).pin != context.pin:
++        raise CheckError('Deliverable index must be committed and unchanged before mutation')
++    return context
++
++
++def validate_deliverable_history(root, ref='main'):
++    """An index can append identities, but never erase or rename an old scope."""
++    previous = []
++    commits = _git_run(root, ['log', '--reverse', '--format=%H', ref, '--', amc_context.INDEX])
++    if commits.returncode:
++        raise CheckError('Cannot inspect deliverable index history')
++    for commit in commits.stdout.splitlines():
++        value, _ = amc_context.index(Source(root, commit))
++        entries = value['entries'] if value else []
++        identity = lambda e: (e['id'], e['layout'], e.get('slug'))
++        if len(entries) < len(previous) or any(identity(a) != identity(b) for a, b in zip(previous, entries)):
++            raise CheckError('Deliverable IDs, layouts and slugs are immutable; preserve the historical index')
++        previous = entries
++
++
++def deliverable_complete(root, context):
++    main = Source(root, 'main')
++    spec = main.frontmatter(context.paths['spec'])
++    phases = spec.get('phases') if spec else None
++    return bool(spec and spec.get('type') == 'spec' and spec.get('status') == 'approved'
++                and isinstance(phases, list) and phases and all(isinstance(p, str) and p.strip() for p in phases)
++                and all(main.exists(context.phase(n) + '/closeout.md') for n in range(1, len(phases) + 1)))
++
++
++def deliverable_states(root):
++    try:
++        contexts = amc_context.contexts(Source(root))
++    except ValueError as error:
++        raise CheckError(str(error)) from error
++    rows = [dict(c.as_dict(), complete=deliverable_complete(root, c), active=c == contexts[-1]) for c in contexts]
++    if any(not r['complete'] for r in rows[:-1]):
++        raise CheckError('A historical deliverable is not complete on main')
++    return rows
++
++
++def cmd_context(args):
++    context = deliverable_context(args.root, deliverable=args.deliverable)
++    result = (amc_context.Lifecycle(_Core(), args.root).boundary(context)
++              if args.boundary else context.as_dict())
++    print(json.dumps(result, indent=2))
++    return []
++
++
++def cmd_deliverables(args):
++    print(json.dumps(deliverable_states(args.root), indent=2))
++    return []
++
++
++def cmd_deliverable_start(args):
++    try:
++        result = amc_context.Lifecycle(_Core(), args.root).start(
++            args.title, args.slug, Path(args.idea_file).read_bytes().decode())
++    except (ValueError, OSError) as error:
++        raise CheckError(str(error)) from error
++    print(json.dumps(result, indent=2))
++    return []
++
++
++def cmd_deliverable_recover(args):
++    try:
++        result = amc_context.Lifecycle(_Core(), args.root).recover(args.transaction, args.decision)
++    except (ValueError, OSError) as error:
++        raise CheckError(str(error)) from error
++    print(json.dumps(result, indent=2))
++    return []
++
++
++def cmd_deliverable_resolve(args):
++    try:
++        result = amc_context.Lifecycle(_Core(), args.root).resolve_boundary(args.decision)
++    except (ValueError, OSError) as error:
++        raise CheckError(str(error)) from error
++    print(json.dumps(result, indent=2))
++    return []
++
++
+@@ -956,0 +1094,27 @@ SUBJECT_NAME = re.compile(r'[A-Za-z0-9_-]+(?:/[A-Za-z0-9_-]+)*')
++def review_root(src):
++    return src.context.paths['reviews'] + '/'
++
++
++def review_location(path):
++    match = re.fullmatch(r'(.*)/(docs/(?:deliverables/[^/]+/)?supporting/reviews)/(.+)/lap-[1-9][0-9]*\.md',
++                         Path(path).resolve().as_posix())
++    if not match:
++        raise CheckError('Review output must stay in the shared subject ledger')
++    root = Path(match[1])
++    try:
++        context = amc_context.context_for_path(Source(root), match[2] + '/' + match[3])
++    except ValueError as error:
++        raise CheckError(str(error)) from error
++    if context.paths['reviews'] != match[2]:
++        raise CheckError('Review output is not a canonical deliverable review root')
++    return root, context
++
++
++def supporting_path(src, path):
++    if not isinstance(path, str):
++        return False
++    if path.startswith('docs/supporting/'):
++        return True
++    return any(path.startswith(c.base + '/supporting/') for c in amc_context.contexts(src))
++
++
+@@ -958 +1122 @@ def _review_bytes(src, path):
+-    if not isinstance(path, str) or not path.startswith('docs/supporting/'):
++    if not supporting_path(src, path):
+@@ -1006 +1170 @@ def _split_child_laps(src, subject):
+-    rows = _subject_laps(src, subject);prefix = REVIEW_ROOT + subject + '/'
++    rows = _subject_laps(src, subject);prefix = review_root(src) + subject + '/'
+@@ -1047,2 +1211,2 @@ def _subject_laps(src, subject):
+-    for path in src.list(REVIEW_ROOT + subject):
+-        match = re.fullmatch(re.escape(REVIEW_ROOT + subject) + r'/lap-([1-9][0-9]*)\.md', path)
++    for path in src.list(review_root(src) + subject):
++        match = re.fullmatch(re.escape(review_root(src) + subject) + r'/lap-([1-9][0-9]*)\.md', path)
+@@ -1061 +1225 @@ def _split_declarations(src):
+-    paths = set(src.list(SPLIT_ROOT, '.json'))
++    paths = set(src.list((review_root(src) + 'splits/'), '.json'))
+@@ -1063,2 +1227,2 @@ def _split_declarations(src):
+-        history = {p for p in _git(src.root, 'log', '--format=', '--name-only', src.ref or 'HEAD', '--', SPLIT_ROOT)
+-                   if p.startswith(SPLIT_ROOT) and p.endswith('.json')}
++        history = {p for p in _git(src.root, 'log', '--format=', '--name-only', src.ref or 'HEAD', '--', (review_root(src) + 'splits/'))
++                   if p.startswith((review_root(src) + 'splits/')) and p.endswith('.json')}
+@@ -1073 +1237 @@ def _split_declarations(src):
+-                or d['parent'].split('/')[0] == 'splits' or path != SPLIT_ROOT + d['parent'] + '.json'
++                or d['parent'].split('/')[0] == 'splits' or path != (review_root(src) + 'splits/') + d['parent'] + '.json'
+@@ -1098 +1262 @@ def _split_declarations(src):
+-        old_outcomes = REVIEW_ROOT + d['parent'] + '/settlements.json'
++        old_outcomes = review_root(src) + d['parent'] + '/settlements.json'
+@@ -1148,3 +1312,4 @@ def _split_requirements(src, declaration, extra_ref=None):
+-    scope = declaration['scope'];current = Source(src.root, scope['source_ref']) if scope['source_ref'] else src
+-    sources = [Source(src.root, scope['base']), current]
+-    if extra_ref:sources.append(Source(src.root, extra_ref))
++    context = src.context
++    scope = declaration['scope'];current = Source(src.root, scope['source_ref'], context.id) if scope['source_ref'] else src
++    sources = [Source(src.root, scope['base'], context.id), current]
++    if extra_ref:sources.append(Source(src.root, extra_ref, context.id))
+@@ -1153 +1318 @@ def _split_requirements(src, declaration, extra_ref=None):
+-    commands, paths, patterns, documents = set(), {'docs/spec.md'}, set(), set()
++    commands, paths, patterns, documents = set(), {context.paths['spec']}, set(), set()
+@@ -1155 +1320 @@ def _split_requirements(src, declaration, extra_ref=None):
+-        if not source.exists('docs/spec.md'):
++        if not source.exists(context.paths['spec']):
+@@ -1158 +1323 @@ def _split_requirements(src, declaration, extra_ref=None):
+-            spec = parse_frontmatter_text(source.read('docs/spec.md'), 'docs/spec.md')
++            spec = parse_frontmatter_text(source.read(context.paths['spec']), context.paths['spec'])
+@@ -1161 +1326 @@ def _split_requirements(src, declaration, extra_ref=None):
+-        if spec.get('type') != 'spec' or check_fields('docs/spec.md', spec, {}):
++        if spec.get('type') != 'spec' or check_fields(context.paths['spec'], spec, {}):
+@@ -1171 +1336 @@ def _split_requirements(src, declaration, extra_ref=None):
+-            brief = 'docs/' + parent + '.md';fields = source.frontmatter(brief) or {}
++            brief = context.base + '/' + parent + '.md';fields = source.frontmatter(brief) or {}
+@@ -1181,2 +1346,2 @@ def _split_requirements(src, declaration, extra_ref=None):
+-                documents.update(n for n in source.list('docs/phase-' + phase[1])
+-                                 if re.fullmatch(r'docs/phase-' + phase[1] + r'/wave-[1-9][0-9]*/[^/]+\.md', n))
++                documents.update(n for n in source.list(context.base + '/phase-' + phase[1])
++                                 if re.fullmatch(re.escape(context.base) + '/phase-' + phase[1] + r'/wave-[1-9][0-9]*/[^/]+\.md', n))
+@@ -1184 +1349 @@ def _split_requirements(src, declaration, extra_ref=None):
+-                documents.add('docs/spec.md' if parent == 'spec' else 'docs/risks.md')
++                documents.add(context.paths['spec'] if parent == 'spec' else context.paths['risks'])
+@@ -1186,2 +1351,2 @@ def _split_requirements(src, declaration, extra_ref=None):
+-                documents.add('docs/supporting/phase-' + phase[1] + '-spec-change.md'
+-                              if phase[2] == 'spec-change' else 'docs/' + parent + '.md')
++                documents.add(context.base + '/supporting/phase-' + phase[1] + '-spec-change.md'
++                              if phase[2] == 'spec-change' else context.base + '/' + parent + '.md')
+@@ -1193 +1358 @@ def _split_requirements(src, declaration, extra_ref=None):
+-                proposal = 'docs/supporting/phase-' + phase[1] + '-spec-change.md'
++                proposal = context.base + '/supporting/phase-' + phase[1] + '-spec-change.md'
+@@ -1197 +1362 @@ def _split_requirements(src, declaration, extra_ref=None):
+-    if phase:paths.add('docs/phase-' + phase[1] + '/plan.md')
++    if phase:paths.add(context.base + '/phase-' + phase[1] + '/plan.md')
+@@ -1217 +1382 @@ def _split_requirements(src, declaration, extra_ref=None):
+-    optional = {'docs/phase-' + phase[1] + '/plan.md'} if phase else set()
++    optional = {context.base + '/phase-' + phase[1] + '/plan.md'} if phase else set()
+@@ -1262 +1427 @@ def _split_settlements(src, declaration, child, last, findings, exhausted):
+-    path = REVIEW_ROOT + subject + '/settlements.json'
++    path = review_root(src) + subject + '/settlements.json'
+@@ -1294,2 +1459,2 @@ def _split_settlements(src, declaration, child, last, findings, exhausted):
+-        own = REVIEW_ROOT + subject + '/triage.md'
+-        parent = REVIEW_ROOT + declaration['parent']
++        own = review_root(src) + subject + '/triage.md'
++        parent = review_root(src) + declaration['parent']
+@@ -1380 +1545 @@ def review_admission(root, subject, lap):
+-        return {'subject':subject, 'lap':lap}
++        return {'subject':subject, 'lap':lap, **({'deliverable':src.context.id} if src.context.index_hash else {})}
+@@ -1386 +1551 @@ def review_admission(root, subject, lap):
+-    previous = str((Path(root)/REVIEW_ROOT/previous_subject/f'lap-{lap-1}.md').resolve()) if lap > 1 else None
++    previous = str((Path(root)/review_root(src)/previous_subject/f'lap-{lap-1}.md').resolve()) if lap > 1 else None
+@@ -1391 +1556,2 @@ def review_admission(root, subject, lap):
+-                            'source_revision':source_revision}}
++                            'source_revision':source_revision,
++                            **({'deliverable':src.context.id} if src.context.index_hash else {})}}
+@@ -1403 +1569 @@ def _reviews(src, prefix):
+-        m = re.fullmatch(r"docs/supporting/reviews/(.+)/lap-(\d+)\.md", path)
++        m = re.fullmatch(re.escape(review_root(src)) + r"(.+)/lap-(\d+)\.md", path)
+@@ -1417 +1583 @@ def _reviews(src, prefix):
+-        if (REVIEW_ROOT + parent).startswith(prefix):
++        if (review_root(src) + parent).startswith(prefix):
+@@ -1439 +1605 @@ def _common_dir(root):
+-def _run_state(common, n, slug):
++def _run_state(common, n, slug, context=None):
+@@ -1443 +1609 @@ def _run_state(common, n, slug):
+-        data = json.loads((common / "amc-runs" / f"phase-{n}" / f"{slug}.json").read_text())
++        data = json.loads((common / (context.run_root if context else 'amc-runs') / f"phase-{n}" / f"{slug}.json").read_text())
+@@ -1450,3 +1616,4 @@ def _run_state(common, n, slug):
+-def _phase(root, n, name, current):
+-    branch = f"amc/phase-{n}"
+-    complete = _git_ok(root, "cat-file", "-e", f"main:docs/phase-{n}/closeout.md")
++def _phase(root, n, name, current, context=None):
++    context = context or deliverable_context(root)
++    branch = context.branch(n)
++    complete = _git_ok(root, "cat-file", "-e", f"main:{context.phase(n)}/closeout.md")
+@@ -1457 +1624 @@ def _phase(root, n, name, current):
+-        src = Source(root)
++        src = Source(root, deliverable=context.id)
+@@ -1459 +1626 @@ def _phase(root, n, name, current):
+-        src = Source(root, branch)
++        src = Source(root, branch, context.id)
+@@ -1461 +1628 @@ def _phase(root, n, name, current):
+-        src = Source(root, "main")
++        src = Source(root, "main", context.id)
+@@ -1464 +1631 @@ def _phase(root, n, name, current):
+-    base = f"docs/phase-{n}"
++    base = context.phase(n)
+@@ -1469 +1636 @@ def _phase(root, n, name, current):
+-    reviews = _reviews(src, f"docs/supporting/reviews/phase-{n}")
++    reviews = _reviews(src, f"{context.paths['reviews']}/phase-{n}")
+@@ -1487 +1654 @@ def _phase(root, n, name, current):
+-            "run": _run_state(common, n, m.group(2))})
++            "run": _run_state(common, n, m.group(2), context)})
+@@ -1603,0 +1771,8 @@ def project_status(root, activity=""):
++    pending_starts = amc_context.Lifecycle(_Core(), root).pending() if _common_dir(root) else []
++    if pending_starts:
++        # An interrupted index write may not yet have an intake. Its journal, not
++        # an empty-project reset, is the recovery authority.
++        try: work.context
++        except CheckError as error:
++            raise CheckError(str(error) + '; ' + pending_starts[0]['resume']) from error
++    context = work.context
+@@ -1605 +1780,2 @@ def project_status(root, activity=""):
+-    intake_path = "docs/supporting/intake.md"
++    head = _git_run(root, ["rev-parse", "--verify", "HEAD"])
++    intake_path = context.paths['intake']
+@@ -1607 +1783 @@ def project_status(root, activity=""):
+-    spec = work.frontmatter("docs/spec.md")
++    spec = work.frontmatter(context.paths['spec'])
+@@ -1615,0 +1792 @@ def project_status(root, activity=""):
++        "revision": head.stdout.strip() if head.returncode == 0 else None,  # HEAD; status also reads working-tree files.
+@@ -1619,3 +1796,5 @@ def project_status(root, activity=""):
+-        "risks": _risks(work.frontmatter("docs/risks.md")),
+-        "reviews": _reviews(work, "docs/supporting/reviews/spec"),
+-        "phases": [_phase(root, n, name, current) for n, name in enumerate(names, 1)],
++        "risks": _risks(work.frontmatter(context.paths['risks'])),
++        "reviews": _reviews(work, context.paths['reviews'] + '/spec'),
++        "phases": [_phase(root, n, name, current, context) for n, name in enumerate(names, 1)],
++        "deliverable": context.as_dict(), "deliverables": deliverable_states(root),
++        "start_blockers": pending_starts,
+@@ -1623,0 +1803,2 @@ def project_status(root, activity=""):
++    status['next_deliverable'] = (getattr(HOST_MODULE, 'COMMAND_PREFIX', 'amc:') + 'intake'
++                                  if status['stage'] == 'done' else None)
+@@ -1644,0 +1826 @@ def compact_status(status, root):
++    out.update({k: status[k] for k in ('deliverable', 'deliverables', 'next_deliverable', 'start_blockers') if k in status})
+@@ -1648,2 +1830,3 @@ def compact_status(status, root):
+-    if (Path(root) / "docs" / "supporting" / "handoff.md").is_file():
+-        out["handoff"] = "docs/supporting/handoff.md"
++    handoff = deliverable_context(root).paths['handoff']
++    if (Path(root) / handoff).is_file():
++        out["handoff"] = handoff
+@@ -1677,0 +1861 @@ def cmd_approve(args):
++    context = require_current_context(root)
+@@ -1678,0 +1863,4 @@ def cmd_approve(args):
++    if context.index_hash and any(not p.is_relative_to((root / context.base).resolve()) for p in paths):
++        raise CheckError('Approval paths must belong to the active deliverable')
++    if (root / context.paths['spec']).resolve() in paths and deliverable_complete(root, context):
++        raise CheckError('Completed deliverables cannot be reopened; request next-deliverable intake')
+@@ -1742 +1930,2 @@ def cmd_mark(args):
+-    folder = _require_common(args.root) / "amc-runs" / f"phase-{args.phase}"
++    context = require_current_context(args.root)
++    folder = _require_common(args.root) / context.run_root / f"phase-{args.phase}"
+@@ -1744,0 +1934,2 @@ def cmd_mark(args):
++    if context.index_hash:
++        data['deliverable'] = context.pin
+@@ -1770 +1961,3 @@ def cmd_stage(args):
+-    print(f"stage {args.name}" + (f" phase {args.phase}" if needs_phase else ""))
++    context = deliverable_context(args.root)
++    print(f"stage {args.name}" + (f" deliverable {context.id}" if context.index_hash else '')
++          + (f" phase {args.phase}" if needs_phase else ""))
+@@ -1778,0 +1972 @@ def cmd_lock(args):
++        context = require_current_context(args.root)
+@@ -1785 +1979,2 @@ def cmd_lock(args):
+-            f.write(json.dumps({"time": _now(), "what": args.what}) + "\n")
++            f.write(json.dumps({"time": _now(), "what": args.what,
++                                **({'deliverable':context.pin} if context.index_hash else {})}) + "\n")
+@@ -1807,0 +2003,18 @@ def main(argv=None):
++    p = sub.add_parser('context')
++    p.add_argument('--boundary', action='store_true', help='read this host\'s pending intent without changing it')
++    p.add_argument('--root', default='.')
++    p.add_argument('--deliverable')
++    p = sub.add_parser('deliverables')
++    p.add_argument('--root', default='.')
++    p = sub.add_parser('deliverable-start')
++    p.add_argument('--root', default='.')
++    p.add_argument('--title', required=True)
++    p.add_argument('--slug', required=True)
++    p.add_argument('--idea-file', required=True)
++    p = sub.add_parser('deliverable-recover')
++    p.add_argument('--root', default='.')
++    p.add_argument('--transaction', required=True)
++    p.add_argument('--decision')
++    p = sub.add_parser('deliverable-resolve')
++    p.add_argument('--root', default='.')
++    p.add_argument('--decision', required=True)
+@@ -1868,0 +2082 @@ def main(argv=None):
++    p.add_argument('--root', default='.')
+@@ -1879,0 +2094 @@ def main(argv=None):
++    p.add_argument('--project', action='store_true', help='record project-wide setup, transition or recovery intent')
+@@ -1897 +2112,4 @@ def main(argv=None):
+-                "decision": cmd_decision, "issues": cmd_issues, **host_commands}
++                "decision": cmd_decision, "issues": cmd_issues,
++                "context": cmd_context, "deliverables": cmd_deliverables,
++                "deliverable-start": cmd_deliverable_start, "deliverable-recover": cmd_deliverable_recover,
++                "deliverable-resolve": cmd_deliverable_resolve, **host_commands}
+@@ -1900 +2118 @@ def main(argv=None):
+-    except CheckError as e:
++    except (CheckError, amc_context.ContextError) as e:
+diff --git a/common/scripts/amc_context.py b/common/scripts/amc_context.py
+new file mode 100644
+index 00000000..2ae80d96
+--- /dev/null
++++ b/common/scripts/amc_context.py
+@@ -0,0 +1,510 @@
++"""Deliverable identities and fixed paths, using caller-supplied sources (RULE-5, RULE-22).
++
++No host imports or settings reads: a source supplies exists/read (and optionally
++read_bytes), so the CLI, imported checker and installed bundle share this resolver.
++"""
++from dataclasses import dataclass
++import hashlib
++import json
++from pathlib import Path
++import re
++
++INDEX = 'docs/deliverables.md'
++PROJECT_DECISIONS = 'docs/supporting/project-decisions'
++ID = re.compile(r'd[0-9]{4,}')
++SLUG = re.compile(r'[a-z0-9]+(?:-[a-z0-9]+)*')
++
++
++class ContextError(ValueError):
++    pass
++
++
++def safe_path(root, name):
++    if not isinstance(name, str) or not name or Path(name).is_absolute() or '..' in Path(name).parts:
++        raise ContextError('Expected a repository-relative deliverable path')
++    root = Path(root).resolve()
++    target = root / name
++    if not target.resolve().is_relative_to(root):
++        raise ContextError('Deliverable path escapes the repository: ' + name)
++    return target
++
++
++def _unique(pairs):
++    out = {}
++    for key, value in pairs:
++        if key in out:
++            raise ContextError('Duplicate deliverable index key: ' + key)
++        out[key] = value
++    return out
++
++
++def parse_index(text):
++    header = re.match(r'\A---\r?\n(.*?)\r?\n---(?:\r?\n|$)', text, re.S)
++    if not header or not re.search(r'^type: deliverables\s*$', header[1], re.M) or not re.search(r'^summary: \S.*$', header[1], re.M):
++        raise ContextError('Deliverable index needs type: deliverables and a summary')
++    blocks = re.findall(r'^```amc-deliverables\r?\n(.*?)\r?\n```\s*$', text, re.S | re.M)
++    if len(blocks) != 1 or text.count('```amc-deliverables') != 1:
++        raise ContextError('Deliverable index needs exactly one amc-deliverables block')
++    try:
++        value = json.loads(blocks[0], object_pairs_hook=_unique)
++    except ValueError as error:
++        raise ContextError('Invalid deliverable index JSON: ' + str(error)) from error
++    if (not isinstance(value, dict) or set(value) != {'version', 'active', 'entries'}
++            or type(value['version']) is not int or value['version'] != 1
++            or not isinstance(value['entries'], list) or not value['entries']):
++        raise ContextError('Unsupported or malformed deliverable index')
++    last = 0
++    for n, entry in enumerate(value['entries']):
++        if not isinstance(entry, dict) or not isinstance(entry.get('id'), str) or not ID.fullmatch(entry['id']):
++            raise ContextError('Invalid deliverable identity')
++        number = int(entry['id'][1:])
++        if number <= last:
++            raise ContextError('Deliverable IDs must be unique and strictly increasing')
++        last = number
++        if not isinstance(entry.get('title'), str) or not entry['title'].strip():
++            raise ContextError('Deliverable needs a title')
++        if entry.get('layout') == 'legacy':
++            if n != 0 or entry['id'] != 'd0001' or set(entry) != {'id', 'title', 'layout'}:
++                raise ContextError('Only the first entry d0001 may use legacy paths')
++        elif entry.get('layout') == 'nested':
++            slug = entry.get('slug')
++            if (set(entry) != {'id', 'title', 'layout', 'slug'} or not isinstance(slug, str)
++                    or len(slug) > 64 or not SLUG.fullmatch(slug)):
++                raise ContextError('Invalid nested deliverable slug or keys')
++        else:
++            raise ContextError('Unknown deliverable layout')
++    if value['active'] != value['entries'][-1]['id']:
++        raise ContextError('Active deliverable must be the final index entry')
++    return value
++
++
++def render_index(value):
++    text = ('---\ntype: deliverables\nsummary: Stable deliverable identities; completion is derived from main.\n---\n\n'
++            '# Deliverables\n\n```amc-deliverables\n' + json.dumps(value, ensure_ascii=False, indent=2) + '\n```\n')
++    parse_index(text)
++    return text
++
++
++@dataclass(frozen=True)
++class Context:
++    id: str
++    title: str
++    layout: str
++    slug: str | None = None
++    index_hash: str | None = None
++
++    @property
++    def base(self):
++        return 'docs' if self.layout == 'legacy' else f'docs/deliverables/{self.id}-{self.slug}'
++
++    @property
++    def paths(self):
++        names = {'spec':'spec.md', 'risks':'risks.md', 'design':'design',
++                 'intake':'supporting/intake.md', 'decisions':'supporting/decisions',
++                 'gates':'supporting/gates', 'reviews':'supporting/reviews',
++                 'issue_candidates':'supporting/issue-candidates.md', 'handoff':'supporting/handoff.md'}
++        return {key:self.base + '/' + name for key, name in names.items()}
++
++    def phase(self, number):
++        if type(number) is not int or number < 1:
++            raise ContextError('Phase must be a positive integer')
++        return f'{self.base}/phase-{number}'
++
++    def branch(self, number, brief=None):
++        self.phase(number)
++        prefix = 'amc' if self.layout == 'legacy' else 'amc/' + self.id
++        if brief is None:
++            return f'{prefix}/phase-{number}'
++        if not isinstance(brief, str) or not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9._-]*', brief):
++            raise ContextError('Invalid brief slug')
++        return f'{prefix}/brief/phase-{number}/{brief}'
++
++    @property
++    def run_root(self):
++        return 'amc-runs' + ('' if self.layout == 'legacy' else '/' + self.id)
++
++    @property
++    def pin(self):
++        return {'id':self.id, 'layout':self.layout, 'base':self.base, 'index_hash':self.index_hash}
++
++    def as_dict(self):
++        return {**self.pin, 'title':self.title, 'slug':self.slug, 'paths':self.paths,
++                'run_root':self.run_root, 'indexed':self.index_hash is not None}
++
++
++def index(source):
++    if not source.exists(INDEX):
++        return None, None
++    raw = source.read_bytes(INDEX) if hasattr(source, 'read_bytes') else source.read(INDEX).encode()
++    return parse_index(raw.decode()), hashlib.sha256(raw).hexdigest()
++
++
++def contexts(source):
++    value, digest = index(source)
++    if value is None:
++        return [Context('d0001', 'Initial delivery', 'legacy')]
++    result = [Context(**entry, index_hash=digest) for entry in value['entries']]
++    for context in result:
++        if context.layout == 'nested' and not source.exists(context.paths['intake']):
++            raise ContextError('Indexed intake is missing: ' + context.paths['intake'])
++    return result
++
++
++def resolve(source, deliverable=None):
++    all_contexts = contexts(source)
++    if deliverable is None:
++        return all_contexts[-1]
++    for context in all_contexts:
++        if context.id == deliverable:
++            return context
++    raise ContextError('Unknown deliverable: ' + str(deliverable))
++
++
++def context_for_path(source, path):
++    """Resolve historical decision/review provenance by its recorded path, not active ID."""
++    for context in reversed(contexts(source)):
++        if path.startswith(context.base + '/'):
++            return context
++    raise ContextError('Path does not belong to a known deliverable: ' + path)
++
++
++class Lifecycle:
++    """Start/recovery coordinator; the checker supplies Git and host boundary hooks.
++
++    Journal data is durable in Git's common directory. Only its explicitly bound
++    files may be written, resumed or restored (RULE-18, RULE-33).
++    """
++    def __init__(self, core, root):
++        self.core, self.root = core, Path(root).resolve()
++        self.common = core._require_common(self.root)
++        self.journals = self.common / 'amc-deliverable-starts'
++
++    def git(self, *args):
++        result = self.core._git_run(self.root, list(args))
++        if result.returncode:
++            raise ContextError(result.stderr.strip() or 'Git operation failed: ' + args[0])
++        return result.stdout.strip()
++
++    @staticmethod
++    def _write(path, raw):
++        import os
++        import tempfile
++        path.parent.mkdir(parents=True, exist_ok=True)
++        fd, name = tempfile.mkstemp(prefix='.' + path.name, dir=path.parent)
++        try:
++            with os.fdopen(fd, 'wb') as handle:
++                handle.write(raw); handle.flush(); os.fsync(handle.fileno())
++            os.replace(name, path)
++            fd = os.open(path.parent, os.O_RDONLY)
++            try: os.fsync(fd)
++            finally: os.close(fd)
++        finally:
++            if os.path.exists(name): os.unlink(name)
++
++    def save(self, journal):
++        self._write(self.journals / (journal['transaction'] + '.json'),
++                    (json.dumps(journal, ensure_ascii=False, indent=2) + '\n').encode())
++
++    def records(self):
++        rows = []
++        for path in sorted(self.journals.glob('*.json')):
++            try:
++                row = json.loads(path.read_text())
++                if (row['transaction'] != path.stem or not re.fullmatch(r'[a-f0-9]{32}', path.stem)
++                        or not ID.fullmatch(row['id'])
++                        or row['state'] not in ('open', 'abandoning', 'complete', 'abandoned')):
++                    raise ValueError('Invalid fields')
++            except (ValueError, KeyError, TypeError) as error:
++                raise ContextError('Malformed start journal: ' + str(path)) from error
++            rows.append(row)
++        return rows
++
++    def pending(self):
++        return [{'transaction':j['transaction'], 'deliverable':j['id'], 'state':j['state'],
++                 'resume':f'deliverable-recover --root {self.root} --transaction {j["transaction"]}'}
++                for j in self.records() if j['state'] in ('open', 'abandoning')]
++
++    def locked(self, controller=False):
++        import contextlib
++        import fcntl
++        import os
++        @contextlib.contextmanager
++        def hold():
++            with (self.common / 'amc-controller.lock').open('a') as mutex:
++                if not controller:
++                    try: fcntl.flock(mutex, fcntl.LOCK_EX | fcntl.LOCK_NB)
++                    except BlockingIOError:
++                        raise ContextError('A controller or host transition is running; resume it first') from None
++                lock = self.common / 'amc-run.lock'
++                try: fd = os.open(lock, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
++                except FileExistsError:
++                    raise ContextError('Project run lock is held; resume or recover its owner first') from None
++                try:
++                    with os.fdopen(fd, 'w') as handle:
++                        json.dump({'what':'deliverable boundary', 'pid':os.getpid()}, handle)
++                    yield
++                finally:
++                    lock.unlink()
++        return hold()
++
++    def boundary(self, context, controller=False):
++        import os
++        hook = self.core._hook('deliverable_boundary')
++        if hook is None:
++            raise ContextError('Host lacks deliverable_boundary; update this host before starting a deliverable')
++        value = context.as_dict()
++        if controller: value['controller_pid'] = os.getpid()
++        try: result = hook(self.root, value)
++        except (ValueError, OSError) as error:
++            raise ContextError('Host boundary cannot be read; preserve its state: ' + str(error)) from error
++        if (not isinstance(result, dict) or not isinstance(result.get('pending'), list)
++                or not isinstance(result.get('host'), str)):
++            raise ContextError('Host returned an invalid deliverable boundary')
++        for item in result['pending']:
++            if (not isinstance(item, dict) or set(item) != {'id','kind','record','resume'}
++                    or not all(isinstance(v, str) and v for v in item.values())):
++                raise ContextError('Host returned an invalid pending item')
++        return result
++
++    def _clean_main(self):
++        if self.git('branch', '--show-current') != 'main':
++            raise ContextError('Start a deliverable on clean main; preserve the current branch')
++        if self.git('status', '--porcelain'):
++            raise ContextError('Start requires clean main; preserve and commit existing work first')
++        for name in ('MERGE_HEAD', 'CHERRY_PICK_HEAD', 'REVERT_HEAD', 'rebase-merge', 'rebase-apply', 'sequencer'):
++            path = self.git('rev-parse', '--git-path', name)
++            if (self.root / path).exists():
++                raise ContextError('Finish the Git operation before starting a deliverable: ' + name)
++
++    def _next_id(self, entries):
++        numbers = [int(e['id'][1:]) for e in entries]
++        numbers += [int(j['id'][1:]) for j in self.records()]
++        source = self.core.Source(self.root, 'HEAD')
++        for path in source.list(PROJECT_DECISIONS):
++            for block in re.findall(r'```amc-deliverable-recovery\n(.*?)\n```', source.read(path), re.S):
++                try:
++                    value = json.loads(block)
++                    if ID.fullmatch(value['reserved_id']): numbers.append(int(value['reserved_id'][1:]))
++                except (ValueError, TypeError, KeyError):
++                    raise ContextError('Malformed reserved deliverable ID in ' + path) from None
++        return f'd{max(numbers, default=0) + 1:04d}'
++
++    def start(self, title, slug, idea, controller=False):
++        import base64
++        import uuid
++        if not isinstance(idea, str) or not idea.strip():
++            raise ContextError('An explicit new rough idea is required')
++        if not isinstance(title, str) or not title.strip() or '\n' in title:
++            raise ContextError('A nonempty one-line title is required')
++        with self.locked(controller):
++            if self.pending():
++                raise ContextError('A start needs recovery: ' + self.pending()[0]['resume'])
++            self._clean_main()
++            self.core.validate_deliverable_history(self.root)
++            source = self.core.Source(self.root, 'HEAD')
++            current = source.context
++            value, _ = index(source)
++            exists = any(source.exists(current.paths[k]) for k in ('intake', 'spec'))
++            if not value and not exists:
++                leftovers = source.list('docs')
++                if (source.exists('docs/risks.md') or source.list('docs/design') or
++                        any(re.match(r'docs/phase-[0-9]+/', p) or p.startswith('docs/supporting/reviews/') for p in leftovers)):
++                    raise ContextError('Incomplete legacy records cannot be treated as an empty project')
++            if (value or exists) and not self.core.deliverable_complete(self.root, current):
++                raise ContextError('The current deliverable is unfinished; resume it or revise its scope')
++            self.core.deliverable_states(self.root)
++            boundary = self.boundary(current, controller)
++            if boundary['pending']:
++                raise ContextError('Resolve pending intent before starting: ' + json.dumps(boundary['pending']))
++            entries = value['entries'] if value else ([{'id':'d0001', 'title':'Initial delivery', 'layout':'legacy'}] if exists else [])
++            ident = self._next_id(entries)
++            entry = {'id':ident, 'title':title, 'layout':'nested', 'slug':slug}
++            index_text = render_index({'version':1, 'active':ident, 'entries':entries + [entry]})
++            context = Context(**entry, index_hash=hashlib.sha256(index_text.encode()).hexdigest())
++            writes = {INDEX:index_text.encode(), context.paths['intake']:(
++                f'---\ntype: intake\nsummary: Intake for {ident}.\nstatus: open\nrough_idea_hash: {hashlib.sha256(idea.encode()).hexdigest()}\n---\n\n# Intake record\n\n'
++                '## Rough idea\n\n' + idea + ('\n' if not idea.endswith('\n') else '')).encode()}
++            pointer = 'docs/supporting/handoff.md'
++            old_pointer = safe_path(self.root, pointer)
++            snapshot = 'docs/supporting/legacy-d0001-handoff.md'
++            if not value and exists and old_pointer.exists():
++                if safe_path(self.root, snapshot).exists():
++                    raise ContextError('Legacy handoff snapshot already exists; reconcile before starting')
++                writes[snapshot] = old_pointer.read_bytes()
++            links = f'Active deliverable: `{ident}`. Intake: `{context.paths["intake"]}`.\n'
++            links += f'Current handoff: `{context.paths["handoff"]}`. Spec: `{context.paths["spec"]}`.\n'
++            if snapshot in writes or safe_path(self.root, snapshot).exists():
++                links += f'Original legacy handoff: `{snapshot}` (unchanged snapshot).\n'
++            writes[pointer] = ('---\ntype: log\nsummary: Active deliverable entry pointer.\n---\n\n' + links).encode()
++            writes[context.paths['handoff']] = (
++                f'---\ntype: log\nsummary: {ident} intake is open.\n---\n\n'
++                f'Deliverable: `{ident}`. Continue intake from `{context.paths["intake"]}`.\n').encode()
++            agents = safe_path(self.root, 'AGENTS.md')
++            if agents.exists():
++                text = agents.read_text()
++                a, b = '<!-- AMC:START -->', '<!-- AMC:END -->'
++                if a in text or b in text:
++                    if text.count(a) != 1 or text.count(b) != 1 or text.index(a) > text.index(b):
++                        raise ContextError('Malformed marked AMC guidance; preserve owner text and repair it first')
++                    replacement = (a + '\n## Built with AMC\n\n' + links +
++                        'Use the shared context/status commands for resolved paths and the next stage.\n'
++                        'Project glossary, proposals and known issues remain under `docs/`.\n' + b)
++                    start, end = text.index(a), text.index(b) + len(b)
++                    writes['AGENTS.md'] = (text[:start] + replacement + text[end:]).encode()
++            journal = {'version':1, 'transaction':uuid.uuid4().hex, 'id':ident, 'state':'open',
++                       'expected_head':self.git('rev-parse', 'HEAD'), 'prior_context':current.pin, 'files':{}}
++            for name, raw in writes.items():
++                target = safe_path(self.root, name)
++                if name not in (INDEX, pointer, 'AGENTS.md') and target.exists():
++                    raise ContextError('Start would overwrite an existing record: ' + name)
++                before = target.read_bytes() if target.exists() else None
++                journal['files'][name] = {'before':base64.b64encode(before).decode() if before is not None else None,
++                                         'after':base64.b64encode(raw).decode(), 'sha256':hashlib.sha256(raw).hexdigest()}
++            self.save(journal)
++            self._resume(journal)
++            return context.as_dict()
++
++    def _committed(self, journal):
++        marker = 'AMC-Deliverable-Transaction: ' + journal['transaction']
++        for commit in self.git('log', '--format=%H', '--fixed-strings', '--grep=' + marker, 'main').splitlines():
++            if marker not in self.git('show', '-s', '--format=%B', commit).splitlines(): continue
++            if self.git('show', '-s', '--format=%P', commit) != journal.get('resume_head', journal['expected_head']):
++                continue
++            if set(self.git('diff', '--name-only', commit + '^', commit).splitlines()) != set(journal['files']):
++                continue
++            source = self.core.Source(self.root, commit)
++            if all(source.exists(name) and hashlib.sha256(source.read_bytes(name)).hexdigest() == item['sha256']
++                   for name, item in journal['files'].items()):
++                journal.update(state='complete', commit=commit)
++                self.save(journal)
++                return True
++        return False
++
++    def _resume(self, journal):
++        import base64
++        if self._committed(journal): return
++        if self.git('branch', '--show-current') != 'main' or self.git('rev-parse', 'HEAD') != journal.get('resume_head', journal['expected_head']):
++            raise ContextError('Start HEAD changed; preserve files and reconcile the journal')
++        dirty = set(self.core._dirty(self.root))
++        if dirty - set(journal['files']):
++            raise ContextError('Unrelated dirty files prevent start recovery; preserve them')
++        for name, item in journal['files'].items():
++            before = base64.b64decode(item['before']) if item['before'] is not None else None
++            after = base64.b64decode(item['after'])
++            if hashlib.sha256(after).hexdigest() != item['sha256']:
++                raise ContextError('Start journal payload changed: ' + name)
++            target = safe_path(self.root, name)
++            found = target.read_bytes() if target.exists() else None
++            if found not in (before, after):
++                raise ContextError('Start file differs from both journaled versions; preserve it: ' + name)
++        for name, item in journal['files'].items():
++            self._write(safe_path(self.root, name), base64.b64decode(item['after']))
++        self.git('add', '--', *journal['files'])
++        self.git('commit', '--only', '-m', f'intake: start deliverable {journal["id"]}',
++                 '-m', 'AMC-Deliverable-Transaction: ' + journal['transaction'], '--', *journal['files'])
++        journal.update(state='complete', commit=self.git('rev-parse', 'HEAD'))
++        self.save(journal)
++
++    def decision(self, path, tag):
++        path = str(path)
++        if not path.startswith(PROJECT_DECISIONS + '/') or Path(path).suffix != '.md':
++            raise ContextError('Boundary decisions belong in ' + PROJECT_DECISIONS)
++        source = self.core.Source(self.root, 'HEAD')
++        raw = source.read_bytes(path)
++        if safe_path(self.root, path).read_bytes() != raw:
++            raise ContextError('Decision must be committed and unchanged')
++        text = raw.decode()
++        blocks = re.findall(r'```' + re.escape(tag) + r'\n(.*?)\n```', text, re.S)
++        if (len(blocks) != 1 or not re.search(r'^\*\*Asked:\*\* \S', text, re.M)
++                or not re.search(r'^\*\*Answer:\*\* \S', text, re.M)):
++            raise ContextError('Boundary decision needs the actual question, answer and one ' + tag + ' block')
++        try: value = json.loads(blocks[0])
++        except ValueError as error: raise ContextError('Invalid boundary decision JSON') from error
++        return value
++
++    def recover(self, transaction, decision=None):
++        import base64
++        if not re.fullmatch(r'[a-f0-9]{32}', transaction):
++            raise ContextError('Invalid start transaction')
++        with self.locked():
++            journal = next((j for j in self.records() if j['transaction'] == transaction), None)
++            if journal is None: raise ContextError('Unknown start transaction')
++            if journal['state'] in ('complete', 'abandoned') or self._committed(journal):
++                return {'state':journal['state'], 'deliverable':journal['id']}
++            if decision is None:
++                return {'state':journal['state'], 'transaction':transaction, 'reserved_id':journal['id'],
++                        'choices':['resume', 'abandon', 'stop'], 'decision_root':PROJECT_DECISIONS,
++                        'decision_tag':'amc-deliverable-recovery'}
++            value = self.decision(decision, 'amc-deliverable-recovery')
++            if (not isinstance(value, dict) or set(value) != {'transaction', 'reserved_id', 'action'}
++                    or value['transaction'] != transaction or value['reserved_id'] != journal['id']
++                    or value['action'] not in ('resume', 'abandon', 'stop')):
++                raise ContextError('Recovery decision does not bind this transaction and reserved ID')
++            if value['action'] == 'stop': return {'state':'stopped', 'transaction':transaction}
++            if self.git('branch', '--show-current') != 'main':
++                raise ContextError('Recover the start on main')
++            head = self.git('rev-parse', 'HEAD')
++            if head != journal.get('resume_head', journal['expected_head']):
++                changes = self.git('diff', '--name-only', journal.get('resume_head', journal['expected_head']), head).splitlines()
++                if set(changes) != {decision}:
++                    raise ContextError('HEAD changed beyond the recovery decision; reconcile before recovery')
++                journal['resume_head'] = head
++                self.save(journal)
++            if value['action'] == 'resume':
++                if journal['state'] == 'abandoning': raise ContextError('Finish the recorded abandonment; do not resume it')
++                prior = self.core.deliverable_context(self.root, journal['expected_head'])
++                if self.boundary(prior)['pending']:
++                    raise ContextError('Resolve pending host intent before resuming the interrupted start')
++                self._resume(journal)
++            else:
++                self._abandon(journal, decision)
++            return {'state':journal['state'], 'deliverable':journal['id']}
++
++    def _abandon(self, journal, decision):
++        import base64
++        if set(self.core._dirty(self.root)) - set(journal['files']):
++            raise ContextError('Unrelated dirty files must be preserved and reconciled first')
++        archive = f'docs/supporting/start-recovery/{journal["transaction"]}/journal.json'
++        if journal['state'] != 'abandoning':
++            snapshot = dict(journal, decision=decision, preserved={})
++            for name in journal['files']:
++                path = safe_path(self.root, name)
++                snapshot['preserved'][name] = base64.b64encode(path.read_bytes()).decode() if path.exists() else None
++            self._write(safe_path(self.root, archive), (json.dumps(snapshot, indent=2) + '\n').encode())
++            self.git('add', '--', archive)
++            self.git('commit', '--only', '-m', 'intake: preserve interrupted start ' + journal['transaction'], '--', archive)
++            journal.update(state='abandoning', resume_head=self.git('rev-parse', 'HEAD'), archive=archive)
++            self.save(journal)
++        snapshot = json.loads(self.core.Source(self.root, 'HEAD').read(archive))
++        for name, item in journal['files'].items():
++            target = safe_path(self.root, name)
++            found = target.read_bytes() if target.exists() else None
++            before = base64.b64decode(item['before']) if item['before'] is not None else None
++            after = base64.b64decode(item['after'])
++            saved = snapshot['preserved'][name]
++            preserved = base64.b64decode(saved) if saved is not None else None
++            if found not in (before, after) or (found == after and found != preserved):
++                raise ContextError('User-modified start file preserved; reconcile it before abandoning: ' + name)
++        for name, item in journal['files'].items():
++            path = safe_path(self.root, name)
++            if item['before'] is None:
++                path.unlink(missing_ok=True)
++            else:
++                self._write(path, base64.b64decode(item['before']))
++        # Restore only journal-owned index entries, including any staged interrupted write.
++        tracked = self.git('ls-files', '--', *journal['files']).splitlines()
++        stage = [name for name in journal['files'] if safe_path(self.root, name).exists() or name in tracked]
++        if stage:
++            self.git('add', '--', *stage)
++            if self.git('diff', '--cached', '--name-only', '--', *stage):
++                self.git('commit', '--only', '-m', 'intake: restore abandoned start ' + journal['transaction'], '--', *stage)
++        journal.update(state='abandoned', decision=decision)
++        self.save(journal)
++
++    def resolve_boundary(self, decision):
++        with self.locked():
++            context = self.core.deliverable_context(self.root, 'HEAD')
++            value = self.decision(decision, 'amc-deliverable-withdrawal')
++            hook = self.core._hook('resolve_deliverable_boundary')
++            if hook is None: raise ContextError('Host lacks resolve_deliverable_boundary')
++            return hook(self.root, context.as_dict(), dict(value, record=decision))
+diff --git a/common/scripts/amc_readiness.py b/common/scripts/amc_readiness.py
+index 5d2b9891..57586255 100644
+--- a/common/scripts/amc_readiness.py
++++ b/common/scripts/amc_readiness.py
+@@ -80 +80,4 @@ def _checked_resolution(core, src, item, source, action):
+-    fixed = core.Source(src.root, commit)
++    # Resolution records retain the deliverable of their source finding even after
++    # another deliverable becomes active. Project work records keep the work scope.
++    context = core.amc_context.context_for_path(src, source['path'])
++    fixed = core.Source(src.root, commit, context.id)
+@@ -83 +86 @@ def _checked_resolution(core, src, item, source, action):
+-        if fixed.exists('docs/spec.md'):
++        if fixed.exists(fixed.context.paths['spec']):
+@@ -245 +248,2 @@ def effective(core, src, review_path, triage_path=None, allowed_parent=None):
+-        subject = str(Path(review_path).parent).removeprefix(core.REVIEW_ROOT)
++        context = core.amc_context.context_for_path(src, review_path)
++        subject = str(Path(review_path).parent).removeprefix(context.paths['reviews'] + '/')
+diff --git a/common/templates/plan.md b/common/templates/plan.md
+index 4b5d4ff9..5480f5c6 100644
+--- a/common/templates/plan.md
++++ b/common/templates/plan.md
+@@ -15 +15 @@ ui: <yes if this phase builds or changes a user interface, else no>
+-<with ui: yes, the screens of docs/design/ this phase builds and the files that render them;
++<with ui: yes, the screens of <deliverable-root>/design/ this phase builds and the files that render them;
+@@ -17 +17 @@ each screen the phase needs that the design lacks: `Gap: <screen>` (RULE-34). Wi
+-docs/design/: the screens, their content, layout and interactions, and the files that render
++<deliverable-root>/design/: the screens, their content, layout and interactions, and the files that render
+diff --git a/common/templates/review-briefs.md b/common/templates/review-briefs.md
+index b9ce6be3..eac7d8c7 100644
+--- a/common/templates/review-briefs.md
++++ b/common/templates/review-briefs.md
+@@ -2,2 +2,2 @@ You are the adversarial reviewer (RULE-3) of the brief set for phase <N> of the
+-this repository. Read only: docs/phase-<N>/plan.md, every brief under docs/phase-<N>/wave-*/,
+-the frontmatter of docs/spec.md, and docs/GLOSSARY.md. Do not look anywhere else. Review the
++this repository. Read only: <deliverable-root>/phase-<N>/plan.md, every brief under <deliverable-root>/phase-<N>/wave-*/,
++the frontmatter of <deliverable-root>/spec.md, and docs/GLOSSARY.md. Do not look anywhere else. Review the
+@@ -57 +57 @@ that names a document by its role means its path in the first paragraph's list)
+-fix's diff, `git diff <previous lap's commit> -- docs/phase-<N>/wave-*`, and the named affected-boundary evidence. In
++fix's diff, `git diff <previous lap's commit> -- <deliverable-root>/phase-<N>/wave-*`, and the named affected-boundary evidence. In
+diff --git a/common/templates/review-document.md b/common/templates/review-document.md
+index 22692354..a72b651c 100644
+--- a/common/templates/review-document.md
++++ b/common/templates/review-document.md
+@@ -3 +3 @@ repository. Read only: <document path>, docs/GLOSSARY.md, <its inputs, e.g.
+-docs/supporting/intake.md or docs/spec.md>. Do not look anywhere else.
++<deliverable-root>/supporting/intake.md or <deliverable-root>/spec.md>. Do not look anywhere else.
+diff --git a/common/tests/fixture_host/scripts/amc_host.py b/common/tests/fixture_host/scripts/amc_host.py
+new file mode 100644
+index 00000000..e22ec106
+--- /dev/null
++++ b/common/tests/fixture_host/scripts/amc_host.py
+@@ -0,0 +1,8 @@
++"""Explicit neutral lifecycle boundary for common-only fixtures (RULE-21)."""
++
++def deliverable_boundary(root, context):
++    return {'host':'fixture', 'pending':[]}
++
++
++def resolve_deliverable_boundary(root, context, decision):
++    return {'host':'fixture', 'resolved':[], 'pending':[]}
+diff --git a/common/tests/test_amc_check.py b/common/tests/test_amc_check.py
+index 02fd60a4..64b3ff21 100644
+--- a/common/tests/test_amc_check.py
++++ b/common/tests/test_amc_check.py
+@@ -512,0 +513,17 @@ class StatusCommand(TempDir):
++    def test_revision_tracks_head_independently_of_working_tree(self):
++        self.assertIsNone(self.status()["revision"])  # No repository yet.
++        self.git("init", "-q", "-b", "main")
++        self.assertIsNone(self.status()["revision"])  # Unborn HEAD.
++        self.write("README.md", "First commit\n")
++        self.commit("first")
++        first = subprocess.check_output(["git", "-C", str(self.dir), "rev-parse", "HEAD"], text=True).strip()
++        self.assertEqual(self.status()["revision"], first)
++        self.write("README.md", "Uncommitted change\n")
++        self.assertEqual(self.status()["revision"], first)
++        self.commit("second")
++        second = subprocess.check_output(["git", "-C", str(self.dir), "rev-parse", "HEAD"], text=True).strip()
++        self.assertNotEqual(first, second)
++        self.assertEqual(self.status()["revision"], second)
++        self.git("checkout", "-q", "--detach", first)
++        self.assertEqual(self.status()["revision"], first)
++
+diff --git a/common/tests/test_deliverables.py b/common/tests/test_deliverables.py
+new file mode 100644
+index 00000000..ef8be129
+--- /dev/null
++++ b/common/tests/test_deliverables.py
+@@ -0,0 +1,230 @@
++"""Two delivery cycles, preserved legacy records and recoverable start transactions."""
++import base64
++import copy
++import json
++from pathlib import Path
++import subprocess
++import tempfile
++import unittest
++from unittest.mock import patch
++
++from test_amc_check import amc, FIXTURE, SPEC, run
++from amc_context import ContextError, Lifecycle, parse_index, render_index
++
++
++class Deliverables(unittest.TestCase):
++    def setUp(self):
++        self.tmp = tempfile.TemporaryDirectory(); self.addCleanup(self.tmp.cleanup)
++        self.root = Path(self.tmp.name)
++        self.git('init', '-q', '-b', 'main')
++        self.git('config', 'user.name', 'Fixture')
++        self.git('config', 'user.email', 'fixture@example.invalid')
++        self.git('config', 'commit.gpgsign', 'false')
++        self.write('README.md', 'Fixture\n'); self.commit()
++        amc.set_host(FIXTURE)
++        self.life = Lifecycle(amc._Core(), self.root)
++
++    def git(self, *args):
++        result = subprocess.run(['git', '-C', str(self.root), *args], capture_output=True, text=True)
++        if result.returncode: raise AssertionError(result.stderr)
++        return result.stdout.strip()
++
++    def write(self, name, text):
++        path = self.root / name; path.parent.mkdir(parents=True, exist_ok=True)
++        path.write_text(text); return path
++
++    def commit(self):
++        self.git('add', '.'); self.git('commit', '-qm', 'Fixture')
++
++    def finish(self, context):
++        self.write(context.paths['intake'], '---\ntype: intake\nsummary: Interview\nstatus: done\n---\n')
++        self.write(context.paths['spec'], SPEC.replace('status: draft', 'status: approved'))
++        for n in (1, 2):
++            self.write(context.phase(n) + '/closeout.md', f'---\ntype: closeout\nsummary: Done\nphase: {n}\n---\n')
++        self.commit()
++
++    def decision(self, journal, action):
++        path = 'docs/supporting/project-decisions/recovery-' + action + '.md'
++        data = {'transaction':journal['transaction'], 'reserved_id':journal['id'], 'action':action}
++        self.write(path, '---\ntype: log\nsummary: Actual fixture choice\n---\n\n**Asked:** Recover this start?\n\n'
++                   '**Answer:** ' + action + '\n\n```amc-deliverable-recovery\n' + json.dumps(data) + '\n```\n')
++        self.git('add', '--', path); self.git('commit', '--only', '-qm', 'Recovery decision', '--', path)
++        return path
++
++    def interrupt_start(self):
++        write = self.life._write
++        def interrupted(path, raw):
++            write(path, raw)
++            if path == self.root/'docs/deliverables.md': raise OSError('Injected write interruption')
++        with patch.object(self.life, '_write', side_effect=interrupted):
++            with self.assertRaisesRegex(OSError, 'Injected'):
++                self.life.start('First', 'first', 'Keep the exact rough idea.')
++        return self.life.records()[0]
++
++    def test_two_nested_deliverables_do_not_reuse_phase_records(self):
++        first = self.life.start('First', 'first', 'Initial idea\nsecond line')
++        a = amc.deliverable_context(self.root)
++        self.assertEqual(first['id'], 'd0001')
++        self.assertEqual(a.branch(1), 'amc/d0001/phase-1')
++        self.assertIn('Initial idea\nsecond line', (self.root/a.paths['intake']).read_text())
++        self.finish(a)
++        self.assertEqual(amc.project_status(self.root)['stage'], 'done')
++        before = {p:self.git('show', 'HEAD:' + p) for p in self.git('ls-files', '--', a.base).splitlines()}
++        self.life.start('Second', 'second', 'New scope')
++        b = amc.deliverable_context(self.root)
++        status = amc.project_status(self.root)
++        self.assertEqual((b.id, status['stage']), ('d0002', 'intake'))
++        self.assertIsNone(status['spec'])
++        self.assertNotEqual(a.paths['reviews'], b.paths['reviews'])
++        self.assertNotEqual(a.run_root, b.run_root)
++        self.assertEqual(amc.deliverable_context(self.root, deliverable=a.id).paths, a.paths)
++        for path, text in before.items(): self.assertEqual(self.git('show', 'HEAD:' + path), text)
++        self.assertEqual(self.git('status', '--porcelain'), '')
++
++    def test_review_status_and_compact_handoff_follow_selected_deliverable(self):
++        self.life.start('First','first','idea');a=amc.deliverable_context(self.root)
++        self.write(a.paths['reviews']+'/spec/lap-1.md','---\ntype: review\nsummary: First review\nverdict: ready\nlap: 1\n---\n')
++        self.commit();self.finish(a)
++        self.life.start('Second','second','idea');b=amc.deliverable_context(self.root)
++        self.write(b.paths['reviews']+'/spec/lap-1.md','---\ntype: review\nsummary: Second review\nverdict: not ready\nlap: 1\n---\n')
++        self.commit()
++        current=amc.project_status(self.root)
++        self.assertEqual(current['reviews']['spec'],{'laps':1,'verdict':'not ready'})
++        old=amc.Source(self.root,'HEAD',a.id)
++        self.assertEqual(amc._reviews(old,a.paths['reviews'])['spec']['verdict'],'ready')
++        self.assertEqual(amc.compact_status(current,self.root)['handoff'],b.paths['handoff'])
++
++    def test_nested_policy_deferral_remains_linked_after_next_delivery(self):
++        from test_readiness import Records
++        fixture=Records();fixture.dir=self.root;fixture.git=self.git;fixture.write=self.write
++        self.life.start('First','first','idea');a=amc.deliverable_context(self.root)
++        fixture.adopt()
++        path=fixture.review(path=a.paths['reviews']+'/spec/lap-1.md')
++        fixture.triage(path)
++        self.assertTrue(amc.review_readiness(self.root,path)['gate_complete'])
++        self.finish(a);self.life.start('Second','second','new scope')
++        self.assertTrue(amc.review_readiness(self.root,path)['gate_complete'])
++        self.assertEqual(amc.project_status(self.root)['reviews'],{})
++        self.assertEqual(amc.issue_provenance(self.root,'HEAD~1'),[])
++
++    def test_legacy_start_preserves_all_except_named_pointers(self):
++        legacy = amc.deliverable_context(self.root)
++        self.finish(legacy)
++        pointer = self.root/'docs/supporting/handoff.md'; pointer.write_bytes(b'Legacy handoff\r\nKeep bytes.\r\n')
++        self.write('AGENTS.md', 'Owner before\n<!-- AMC:START -->\nOld guidance\n<!-- AMC:END -->\nOwner after\n')
++        self.commit()
++        old = {name:(self.root/name).read_bytes() for name in self.git('ls-files').splitlines()}
++        self.life.start('Next', 'next', 'Second delivery')
++        self.assertEqual(amc.deliverable_context(self.root).id, 'd0002')
++        for name, raw in old.items():
++            if name not in ('AGENTS.md', 'docs/supporting/handoff.md'):
++                self.assertEqual((self.root/name).read_bytes(), raw)
++        self.assertEqual((self.root/'docs/supporting/legacy-d0001-handoff.md').read_bytes(), old['docs/supporting/handoff.md'])
++        guidance = (self.root/'AGENTS.md').read_text()
++        self.assertTrue(guidance.startswith('Owner before\n'))
++        self.assertTrue(guidance.endswith('Owner after\n'))
++        self.assertEqual(amc.deliverable_context(self.root, deliverable='d0001').layout, 'legacy')
++
++    def test_inspection_and_legacy_draft_resume_never_initialize(self):
++        self.write('docs/spec.md', SPEC); self.commit()
++        before = self.git('status', '--porcelain')
++        self.assertEqual(run('context', '--root', self.root)[0], 0)
++        amc.project_status(self.root)
++        self.assertEqual(self.git('status', '--porcelain'), before)
++        self.assertFalse((self.root/'docs/deliverables.md').exists())
++        with self.assertRaisesRegex(ContextError, 'unfinished'):
++            self.life.start('Next', 'next', 'new idea')
++
++    def test_committed_slug_rename_cannot_retarget_mutations(self):
++        self.life.start('First', 'first', 'idea')
++        path = self.root/'docs/deliverables.md'
++        value = parse_index(path.read_text()); value['entries'][0]['slug'] = 'renamed'
++        path.write_text(render_index(value))
++        self.write('docs/deliverables/d0001-renamed/supporting/intake.md', 'Renamed')
++        self.commit()
++        with self.assertRaisesRegex(amc.CheckError, 'immutable'):
++            amc.require_current_context(self.root)
++
++    def test_missing_hook_and_pending_intent_block_without_writes(self):
++        with patch.object(amc, '_hook', return_value=None):
++            with self.assertRaisesRegex(ContextError, 'lacks deliverable_boundary'):
++                self.life.start('First', 'first', 'idea')
++        with patch.object(self.life, 'boundary', return_value={'host':'fixture', 'pending':[
++                {'id':'q1', 'kind':'question', 'record':'saved', 'resume':'resume q1'}]}):
++            with self.assertRaisesRegex(ContextError, 'pending intent'):
++                self.life.start('First', 'first', 'idea')
++        self.assertEqual(self.git('status', '--porcelain'), '')
++        self.assertEqual(self.life.pending(), [])
++
++    def test_interrupted_write_resumes_same_id_with_actual_decision(self):
++        journal = self.interrupt_start()
++        self.assertEqual(self.life.recover(journal['transaction'])['choices'], ['resume', 'abandon', 'stop'])
++        with self.assertRaisesRegex(ContextError, 'needs recovery'):
++            self.life.start('Another', 'another', 'Do not allocate again')
++        decision = self.decision(journal, 'resume')
++        result = self.life.recover(journal['transaction'], decision)
++        self.assertEqual(result, {'state':'complete', 'deliverable':'d0001'})
++        self.assertEqual(len(self.life.records()), 1)
++        self.assertEqual(amc.deliverable_context(self.root).id, 'd0001')
++
++    def test_commit_before_journal_close_is_completed_bookkeeping(self):
++        save = self.life.save
++        def interrupted(journal):
++            if journal['state'] == 'complete': raise OSError('Injected receipt interruption')
++            save(journal)
++        with patch.object(self.life, 'save', side_effect=interrupted):
++            with self.assertRaises(OSError): self.life.start('First', 'first', 'idea')
++        head = self.git('rev-parse', 'HEAD')
++        journal = self.life.records()[0]
++        self.assertEqual(self.life.recover(journal['transaction'])['state'], 'complete')
++        self.assertEqual(self.git('rev-parse', 'HEAD'), head)
++
++    def test_abandon_preserves_bytes_and_reserves_the_id(self):
++        journal = self.interrupt_start()
++        raw = (self.root/'docs/deliverables.md').read_bytes()
++        self.life.recover(journal['transaction'], self.decision(journal, 'abandon'))
++        self.assertFalse((self.root/'docs/deliverables.md').exists())
++        archive = json.loads((self.root/f'docs/supporting/start-recovery/{journal["transaction"]}/journal.json').read_text())
++        self.assertEqual(base64.b64decode(archive['preserved']['docs/deliverables.md']), raw)
++        self.assertEqual(self.life.start('Next', 'next', 'Try again')['id'], 'd0002')
++
++    def test_modified_interrupted_file_is_never_overwritten_or_deleted(self):
++        journal = self.interrupt_start()
++        path = self.root/'docs/deliverables.md'; path.write_text('Owner edits to preserve\n')
++        decision = self.decision(journal, 'abandon')
++        with self.assertRaisesRegex(ContextError, 'User-modified'):
++            self.life.recover(journal['transaction'], decision)
++        self.assertEqual(path.read_text(), 'Owner edits to preserve\n')
++        self.assertEqual(self.life.records()[0]['state'], 'abandoning')
++
++    def test_stale_branch_cannot_mutate_new_deliverable(self):
++        self.life.start('First', 'first', 'idea'); self.finish(amc.deliverable_context(self.root))
++        self.git('branch', 'old-work')
++        self.life.start('Second', 'second', 'new idea')
++        self.git('switch', '-q', 'old-work')
++        with self.assertRaisesRegex(amc.CheckError, 'context changed'):
++            amc.require_current_context(self.root)
++
++    def test_symlink_escape_and_malformed_index_refuse(self):
++        outside = self.root.parent / (self.root.name + '-outside')
++        outside.mkdir(); self.addCleanup(outside.rmdir)
++        (self.root/'docs').symlink_to(outside, target_is_directory=True)
++        with self.assertRaisesRegex(amc.CheckError, 'escapes'):
++            amc.deliverable_context(self.root)
++        (self.root/'docs').unlink()
++        self.write('docs/deliverables.md', 'broken')
++        with self.assertRaises(amc.CheckError): amc.deliverable_context(self.root)
++
++    def test_invalid_index_entries_are_not_treated_as_empty(self):
++        value = {'version':1, 'active':'d0001', 'entries':[{'id':'d0001', 'title':'First', 'layout':'nested', 'slug':'first'}]}
++        invalid = []
++        for key, replacement in (('version', 2), ('active', 'd0002'), ('extra', True)):
++            item = copy.deepcopy(value); item[key] = replacement; invalid.append(item)
++        for slug in ('../escape', '/absolute', 'x'*65):
++            item = copy.deepcopy(value); item['entries'][0]['slug'] = slug; invalid.append(item)
++        duplicate = copy.deepcopy(value); duplicate['entries'].append(dict(duplicate['entries'][0], id='d00001')); duplicate['active']='d00001'; invalid.append(duplicate)
++        for item in invalid:
++            with self.subTest(item=item), self.assertRaises(ContextError): render_index(item)
++
++
++if __name__ == '__main__': unittest.main()

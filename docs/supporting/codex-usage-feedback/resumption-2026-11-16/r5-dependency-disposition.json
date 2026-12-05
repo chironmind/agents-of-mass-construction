@@ -1,0 +1,19 @@
+{
+  "actor": "orchestrator",
+  "dependency": "R5/P5",
+  "raw_R5_verdict": "not ready",
+  "R5_completed_laps": 1,
+  "I1-1": {
+    "state": "owning-vendor correction independently reviewed ready",
+    "fix_commit": "bad2b294231a898d5ac7c7ce17c421ae0a43a1dc",
+    "owning_subject": "R4/P4 H3",
+    "ready_record": "docs/supporting/codex-usage-feedback/reviews/r4-lap-2/closeout.json",
+    "current_product": "17ccc3aab2843079b5e21b30562746b77a804284",
+    "unchanged_Claude_acceptance_tests_since": "9833bc63",
+    "test_sha256": "632a7aab7f1cf458f9aaf4e2059d2508f8dbe559b5c425b0835851a7f57337e2",
+    "current_tests": 567
+  },
+  "I1-2": "original MINOR policy-deferred; no Claude-owned correction due",
+  "RI_admission": "component dependency satisfied by the actual owning-vendor ready review and unchanged acceptance tests, retaining raw R5 history; no new R5 lap or reviewer verdict created",
+  "limits": "No native product qualification, RC3 aggregate settlement, owner acceptance, installation or release is implied."
+}

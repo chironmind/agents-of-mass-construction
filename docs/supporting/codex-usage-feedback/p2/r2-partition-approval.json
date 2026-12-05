@@ -1,0 +1,47 @@
+{
+  "status": "approved-conditionally",
+  "answer": "- Approve conditional split",
+  "selected_option": "Approve conditional split (recommended)",
+  "question_path": "docs/supporting/codex-usage-feedback/p2/r2-partition-question.json",
+  "question_sha256": "4de8e146c1ba5fc195b4521178baf7b2ae4c1e3627602e1e4730627956dc615c",
+  "proposal_commit": "05aeef1f",
+  "R0_authorized_laps": [
+    10,
+    11
+  ],
+  "R0_lap_10_scope": "Full R2 partition proposal",
+  "R0_lap_11_scope": "Only resulting findings and fixes",
+  "additional_R0_laps": 0,
+  "conditional_R2_limit": 9,
+  "additional_R2_laps": 4,
+  "child_allocations": {
+    "R2-A": 3,
+    "R2-B": 3,
+    "R2-I": 3
+  },
+  "conditional_adoption": {
+    "independent_verdict": "ready",
+    "open_findings": 0,
+    "unchanged_bound_files": [
+      "r2-partition-proposal.md",
+      "r2-split-declaration-proposal.json",
+      "r2-review-schedule-proposal.diff"
+    ],
+    "entry_checks_required": true
+  },
+  "normal_usage_only": true,
+  "bindings": {
+    "r2-partition-proposal.md": "08929ad5982bc4fbe52530eab52087258a031dbf39ef9b0d5581e2097a58e4af",
+    "r2-split-declaration-proposal.json": "139a4431a872787cddc6089869b236a19e429da7c19389a4d40ad32a40c750d8",
+    "r2-review-schedule-proposal.diff": "334629bf74d22dbe03ea4034c82d4651255b4623a29d8ea40762ab923a534278",
+    "r2-entry-report.md": "1d8af68b1872c1d2d043c5aa89045c6366a0e8e30a2730881c9fbf2b190826a3",
+    "r2-entry-estimates.json": "69f2d0bf94b74b01641659a9bb4388dbe10ea57d06534cf90c794bf5e363e368",
+    "measure_entry.py": "7df8a9295fe66f0e5477344e1726f7bd3fb06e72b1f57008d72905f7fea2d3a0",
+    "capture_entry_context.py": "a781679a2e3cfca79d2f7e56c63e6975ab0fa0fb0b21a7d0ad72c3d5f1dda855"
+  },
+  "review_preparation_bindings": {
+    "r2-partition-review-inputs.json": "8cbd10dd0e957eb74b4c1ce92fd4cf11ba3aa6f73a32ca1f659d5dfecc385f71",
+    "r2-partition-review-instructions.txt": "5eb368fe9e464f417b49222469a3413017704e4816a635e98021b665c3c09d26"
+  },
+  "product_implementation_authorized_now": false
+}

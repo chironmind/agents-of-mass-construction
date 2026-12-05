@@ -1,0 +1,79 @@
+{
+ "type": "rc2-n1-fixture-correction-validation",
+ "summary": "N1-F1 bounded fixture correction, local only: each non-baseline Q1 case is now the identical baseline file followed by its original typed file; baseline and Q2 bodies unchanged byte for byte; qualify()'s growth predicate unchanged. Focused tests red on the old fixtures (5 of 5 typed cases) and green after; the three suites pass (common 128, claude 102, codex 255). No native, model or reviewer call; no Git mutation.",
+ "status": "locally-verified-pending-root-signing-and-qualification-attempt-2",
+ "triage": "docs/supporting/claude-reviewer-continuity/resumption-2026-11-15/qualification-attempts/attempt-1/orchestrator-triage.md (N1-F1)",
+ "checked_at_head": "59d88918c7240ace297a2f09086f08f7157e928c",
+ "edited_files": {
+  "claude/scripts/amc_codex_review.py": {
+   "before_sha256": "756f7182e5018c80152926d87d39acbab58ada38e7018ccc0b8bc1e306e4ed12",
+   "after_sha256": "0a0c1d41132c54cf26919f83d7d254134d174588f1861ed47a97f9e3fde396b4",
+   "change": "fixtures() only: docstring; the four row cases, hex and structured build `typed`; a Q1 case returns `typed` for baseline, else fixtures(\"baseline\") + typed; the Q2 return is unchanged"
+  },
+  "claude/tests/test_codex_review.py": {
+   "before_sha256": "60dacc1c2483afd86a62d45548f9559500f8c9f5d980d342b4377ef07fa62edf",
+   "after_sha256": "8500aacdeb6e5926cb4ef321cc56dc8dae12777d36a4327bc07fc8ffe88f9496",
+   "change": "new class Fixtures (2 tests); no existing test or fake scenario changed"
+  }
+ },
+ "red_green": {
+  "red": {
+   "command": "python3 -B -m unittest -v claude.tests.test_codex_review.Fixtures",
+   "sources": {"claude/scripts/amc_codex_review.py": "756f7182e5018c80152926d87d39acbab58ada38e7018ccc0b8bc1e306e4ed12", "claude/tests/test_codex_review.py": "8500aacdeb6e5926cb4ef321cc56dc8dae12777d36a4327bc07fc8ffe88f9496"},
+   "exit_code": 1, "tests": 2,
+   "outcome": "FAILED (failures=5): test_each_typed_case_is_the_baseline_then_its_original_payload failed for prose, code, hex, unicode and structured (first file was the typed file, not baseline.py); test_the_growth_predicate_still_refuses_excessive_growth ok",
+   "log": "docs/supporting/codex-usage-feedback/dump/rc2-n1-fixture-correction/red-focused.log",
+   "log_sha256": "4be5fef677eb88be883a2a5f4c38a9804ff433ed28a6a14a4fedaf6182e8e6d0"
+  },
+  "green": {
+   "command": "python3 -B -m unittest -v claude.tests.test_codex_review.Fixtures",
+   "exit_code": 0, "tests": 2, "outcome": "OK",
+   "log": "docs/supporting/codex-usage-feedback/dump/rc2-n1-fixture-correction/green-focused.log",
+   "log_sha256": "48454358d6d8f096888fbc1a99e278a6c0b402316fa47c30210de68eedee37bb"
+  },
+  "qualification_and_admission_classes": {
+   "command": "python3 -B -m unittest -v claude.tests.test_codex_review.Receipt claude.tests.test_codex_review.Admission",
+   "exit_code": 0, "tests": 4, "outcome": "OK",
+   "covers": "receipt validation; the six unchanged fake negative qualification scenarios (host input over 64,000, native input over P + B, a missed defect, a differing declared set, a tool-call record, a missing task_complete); the aggregate and context admission failures",
+   "log_sha256": "6c68e0c6dee23377b2fc9c51ece02878a7a5f44d326e2e3e1969754e97574ab4"
+  }
+ },
+ "focused_tests": {
+  "test_each_typed_case_is_the_baseline_then_its_original_payload": "CASES is still the six cases in order; the baseline case is exactly one file pinned to its original sha256; each other Q1 case is that identical baseline file first, then one typed file pinned to its original name and sha256, differing from the baseline; its rendering equals the baseline's rendering followed by exactly the typed file's (no ALIAS, no repeat); Q2 is exactly the two original defect files by sha256",
+  "test_the_growth_predicate_still_refuses_excessive_growth": "qualify() with cli, prelaunch and probe mocked: attempt 1's actual (bytes, final input) pairs fail with exactly 'hex: native input growth 2,101 exceeds serialized byte growth'; a byte growth below zero is floored at 0, so growth 1 fails; neither writes a receipt; growth equal to byte growth passes"
+ },
+ "commands": [
+  {"command": "python3 -m unittest discover -s common/tests", "exit_code": 0, "tests": 128, "result": "OK",
+   "log": "docs/supporting/codex-usage-feedback/dump/rc2-n1-fixture-correction/suite-common.log",
+   "log_sha256": "ecbaf49cccbab47588f27a27f0fda3886a43ee2b9f56ba14e6a241311f008901"},
+  {"command": "python3 -m unittest discover -s claude/tests", "exit_code": 0, "tests": 102, "result": "OK",
+   "log": "docs/supporting/codex-usage-feedback/dump/rc2-n1-fixture-correction/suite-claude.log",
+   "log_sha256": "e145f1a70b8d99d39295901231fbafe5800f6d626ab756bac9575905bb696711"},
+  {"command": "python3 -m unittest discover -s codex/tests", "exit_code": 0, "tests": 255, "result": "OK",
+   "note": "the runner prints 'Ran 255 tests' and 'OK' at log lines 52-54; the log's last line 'FAIL synthetic failure' is a Codex test's own stdout printed after the summary, not a test failure",
+   "log": "docs/supporting/codex-usage-feedback/dump/rc2-n1-fixture-correction/suite-codex.log",
+   "log_sha256": "931d4459e78dd4ffe88786415fba7c0d150fe333f6cf78abd83e6f7ac21b7c24"}
+ ],
+ "tests_total": 485,
+ "suite_environment": "each suite its own process, once, on the final source; TMPDIR and PYTHONPYCACHEPREFIX from the launcher under docs/supporting/codex-usage-feedback/dump/rc2-n1-fixture-correction/",
+ "offline_packet_bytes": {
+  "how": "the product's assemble, render_files, Q1 text and ack_request at the probe's two-chunk split, with a placeholder thread id; no model call",
+  "baseline_ack_request_bytes": 6223,
+  "baseline_equals_attempt_1": true,
+  "ack_byte_growth_over_baseline": {"prose": 5482, "code": 7571, "hex": 6099, "unicode": 6607, "structured": 9190},
+  "file": "docs/supporting/codex-usage-feedback/dump/rc2-n1-fixture-correction/offline-packet-bytes.json",
+  "file_sha256": "0d8c2180d2269ca39a20936d30d158e7531a704f88b48013cea5a3c4e332c7ac",
+  "limit": "byte counts only; the native token growth is unknown until qualification attempt 2"
+ },
+ "unchanged": [
+  "qualify()'s growth predicate and every probe() check (host input, P + B, peak with reserves, at least two chunks, Q1 ready, Q2 two BLOCKING defects)",
+  "the baseline body and the six typed and two defect bodies (pinned by sha256), Q1 and Q2 instructions, CASES and the number of cases",
+  "the profile, model, effort, window, reserves, ceiling, transport reserve, chunk limits, controls, transport, admission, seal, recheck, recording and recovery code",
+  "every existing test and fake scenario; common/, codex/, the charter, AGENTS.md and every other product file"
+ ],
+ "binding_note": "amc_codex_review.py's sha256 is part of the qualification binding, so attempt 1's binding no longer applies; attempt 1's record and private evidence stay as they are",
+ "raw_logs": "docs/supporting/codex-usage-feedback/dump/rc2-n1-fixture-correction/",
+ "not_done": "no native, model, reviewer or qualification call; no Git mutation; no other refactor or audit",
+ "remaining_blockers": [],
+ "next": ["root signs the candidate", "qualification attempt 2: N1-N7 at the signed binding"]
+}

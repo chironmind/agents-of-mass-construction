@@ -1,0 +1,22 @@
+{
+  "command": [
+    "codex",
+    "sandbox",
+    "-C",
+    "~/Projects/amc/docs/supporting/codex-plugin/run6-iteration/private/native-archive-profile-final",
+    "-P",
+    "amc-demo",
+    "-c",
+    "permissions.amc-demo={extends=\":workspace\",filesystem={\":workspace_roots\"={archive=\"deny\",\".git\"=\"write\"}},network={enabled=false}}",
+    "python3",
+    "-B",
+    "-c",
+    "import json,sys\nfrom pathlib import Path\nsys.path.insert(0,sys.argv[1])\nimport amc_state as state,amc_git as guarded,amc_check as check\nroot=Path.cwd()\ntry:\n (root/'archive/old').read_text();denied=False\nexcept PermissionError:denied=True\nassert denied,'Native archive deny was not applied'\nbefore=guarded.archive_entries(root)\narchive_tree=state.git(root,'ls-tree','HEAD','--','archive')\nresult=state.git_process(root,['merge','--no-ff','phase','-m','fixture protected merge'],text=True)\nassert result.returncode==0,(result.stdout,result.stderr)\nassert 'Permission denied' not in result.stderr,result.stderr\nassert guarded.archive_entries(root)==before\nassert state.git(root,'ls-tree','HEAD','--','archive')==archive_tree\nassert (root/'active').read_text().strip()=='phase change'\n(root/'unexpected.py').write_text('fixture active change\\n')\ndirty=check._dirty(root)\nassert 'unexpected.py' in dirty and not any(p.startswith('archive/') for p in dirty)\nassert guarded.checkpoint(root)\nprint(json.dumps({'archive_read_denied':denied,'guarded_merge':result.returncode,'exact_flags_restored':True,'archive_tree_unchanged':True,'active_stray_detected':True,'history_records':len(list((root/'.git/amc-archive-history').glob('*.json')))}))\n",
+    "~/Projects/amc/codex/scripts"
+  ],
+  "exit_code": 0,
+  "stdout": "{\"archive_read_denied\": true, \"guarded_merge\": 0, \"exact_flags_restored\": true, \"archive_tree_unchanged\": true, \"active_stray_detected\": true, \"history_records\": 1}\n",
+  "stderr": "AMC status scope: active project; historical archive/ excluded explicitly.\n",
+  "version": "codex-cli 0.166.0",
+  "scope": "native permissions profile and guarded Git only; synthetic repository, no model/network"
+}

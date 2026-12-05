@@ -1,0 +1,39 @@
+{
+  "common": {
+    "tests": 79,
+    "seconds": 0.989,
+    "result": "OK",
+    "log": "private/common-final.log",
+    "sha256": "80aef70a501b489b5a4bc48b8392f0c07789c354cf4491c9a6696f6722a06a13"
+  },
+  "claude": {
+    "tests": 69,
+    "seconds": 5.283,
+    "result": "OK",
+    "log": "private/claude-final.log",
+    "sha256": "0caf1dc1fb73513e26e7f6beb8b9ed27d040dce5863e83e694a766e320711da3"
+  },
+  "codex": {
+    "tests": 138,
+    "seconds": 38.229,
+    "result": "OK",
+    "log": "private/codex-lap3-fixes.log",
+    "sha256": "844f0036d42e79a2ede4e026c1f38c37890b1e78c27468c72d9884f71e966432"
+  },
+  "host_instructions_final": {
+    "tests": 5,
+    "result": "OK",
+    "log": "private/host-final.log"
+  },
+  "reviews": {
+    "plan": "READY at lap 2",
+    "implementation": "READY at lap 4",
+    "provider": "claude",
+    "model": "claude-opus-5-5",
+    "effort": "xhigh",
+    "native_version": "2.1.319"
+  },
+  "native_probe": "package-probe.json",
+  "ownership_probe": "ownership-local-probe.json",
+  "legacy_compatibility": "baseline-compatibility.json"
+}

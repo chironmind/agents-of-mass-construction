@@ -1,0 +1,7 @@
+[
+  [
+    "L2-1",
+    "BLOCKING",
+    "`codex/scripts/amc_review_session.py:451` \u2014 A session turn can complete natively and then fail validation after the call: extract's model/schema/permission checks, review()'s CLI/window admission check, or the claude_turn checks inside complete(). review() then leaves the index in recovery-needed, and recover_pending fails on every later dispatch, either as 'ambiguous' (a non-error result makes failed=False) or by re-raising from session.complete or validate_reply's CheckError, which the `except ValueError` at line 433 does not catch. Because review_selected runs recover_pending before routing, the subject is permanently blocked for both Claude and the Codex fallback, but the plan requires a failed turn that altered history to start a fresh complete segment for the same unfinished lap. **Fix:** In recover_pending, when a stopped invocation has a definitive terminal result that fails extraction or continuity validation (ValueError/CheckError, not OSError), record its diagnostic and restore the previous segment with replace_required=True (or unlink a first-lap index) as in the incomplete case, keep recovery-needed only for genuinely ambiguous evidence, and add a test for a completed wrong-model or invalid-history turn."
+  ]
+]

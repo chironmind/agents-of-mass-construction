@@ -1,0 +1,76 @@
+{
+  "verdict": "ready",
+  "resolved": [
+    {
+      "finding": 1,
+      "status": "RESOLVED",
+      "evidence": "plan.md:134-139 loads one core instance (the CLI `__main__` by real path, or one stable module key) and binds the host once; the host uses only the injected core, its Git hook goes through subprocess amc_state/amc_git, the settings overlay never calls effective load_settings, and a CLI/in-process test proves one binding and no re-entry."
+    },
+    {
+      "finding": 2,
+      "status": "RESOLVED",
+      "evidence": "plan.md:140-147 lists every read and write Git form common uses, sets archive handling for each, sends commit through amc_git protection, refuses other mutations when exclusion is on, and tests reads, staging, commit and unknown commands so no new caller gets through silently."
+    },
+    {
+      "finding": 3,
+      "status": "RESOLVED",
+      "evidence": "plan.md:46-50 and 148-153 replace direct `review` with the strict amc_review writer, require bundle hash, labelled inputs, model, effort, session and reviewed head, stage the sidecar first, roll back on failure, and run a pair-validation command before commit on both the CLI and host routes."
+    },
+    {
+      "finding": 4,
+      "status": "RESOLVED",
+      "evidence": "plan.md:154-157 makes the transition target an explicit CLI argument (never a guessed sibling), validates Claude's .claude-plugin/plugin.json and its common checker, gives an actionable error when the target is missing, and runs transition from the cache layout in tests."
+    },
+    {
+      "finding": 5,
+      "status": "RESOLVED",
+      "evidence": "plan.md:115-121 records the D24 question, options and answer verbatim; plan.md:72-73 and 158 apply continue-after-approval, with stop or rejection still ending the run; plan.md:121 has the adoption map cite it and a regression test pin the route."
+    },
+    {
+      "finding": 6,
+      "status": "RESOLVED",
+      "evidence": "plan.md:22-24 uses an explicit allowlist that excludes .package, tests and bytecode, and rejects any destination containing an input file; plan.md:159-160 checks that runtime module realpaths stay inside the installed cache."
+    },
+    {
+      "finding": 7,
+      "status": "RESOLVED",
+      "evidence": "plan.md:161-163 builds the package identity from both Codex and common runtime inputs, so changing a common input invalidates the saved preflight."
+    },
+    {
+      "finding": 8,
+      "status": "RESOLVED",
+      "evidence": "plan.md:164-165 tests runtime path tokens and removed paths in skills, agents, references, templates and script instructions in both source and built layouts; plan.md:54-56 updates every path caller."
+    },
+    {
+      "finding": 9,
+      "status": "RESOLVED",
+      "evidence": "plan.md:166-167 compares the complete Claude file set, ignored files included, plus content hashes against baseline, and redirects bytecode and scratch outside claude/."
+    },
+    {
+      "finding": 10,
+      "status": "RESOLVED",
+      "evidence": "plan.md:168-169 saves a project fixture created by the baseline before any edits, then runs status, raw and effective settings, dirty and a new strict lap against it with the new checker."
+    },
+    {
+      "finding": 11,
+      "status": "RESOLVED",
+      "evidence": "plan.md:170-171 states that baseline Codex's common keys exactly equal common/defaults.json and records this in the adoption map, which plan.md:112 delivers to Claude."
+    },
+    {
+      "finding": 12,
+      "status": "RESOLVED",
+      "evidence": "plan.md:172-173 records a root label, relative path and SHA256 for each bundle input, plus a package hash, and keeps absolute cache paths private."
+    },
+    {
+      "finding": 13,
+      "status": "RESOLVED",
+      "evidence": "plan.md:174-176 keeps raw transport streams in the ignored private/ directory and commits only inspected prompts plus structured metadata and replies, scanned for secrets with any redaction recorded."
+    },
+    {
+      "finding": 14,
+      "status": "RESOLVED",
+      "evidence": "plan.md:177-181 loads the fixture profile with a command-local trust override instead of writing user config, adds a negative control without the claude/ restriction, keeps the failed default-selection attempt, and makes no claim that default selection or session adoption was probed."
+    }
+  ],
+  "findings": []
+}

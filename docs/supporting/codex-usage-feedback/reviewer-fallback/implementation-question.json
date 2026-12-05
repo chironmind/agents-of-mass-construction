@@ -1,0 +1,21 @@
+{
+  "question": "Both reviews passed. Approve the reviewed fallback plan and let me apply its exact common/Codex charter wording on your behalf? It permits fresh independent same-vendor review when usage blocks the preferred vendor, with normal limits and one shared lap budget. RF1 coding follows packet qualification; Claude-owned changes stay with Claude. The separate 500,000-byte Claude ceiling remains pending.",
+  "options": [
+    "Approve plan and scoped charter edits (Recommended)",
+    "Approve plan; I will edit the charters",
+    "Keep the proposal pending"
+  ],
+  "answer": "approved",
+  "status": "approved",
+  "reviewed_source": "13e802259c71a8bd6c78868c351099a7d7056eae",
+  "plan_sha256": "34f166babc459426fba5b211ec0d2d371003fb61c343852ea73d509ce1505ca5",
+  "authority_proposal_sha256": "8f9d46b4a0fd9ba7382a54bfe7e788982b31237c9190d6e78cdaaafee7b27d62",
+  "approval_reason": "AGENTS.md requires maintainer plan approval and says only the maintainer changes charters/addenda; bridge-question.md expressly excludes those permissions. First option is a scoped owner exception for the exact common/Codex wording only.",
+  "question_receipt": {
+    "accepted": true,
+    "ask_side_reference": null,
+    "proposal_commit": "5479d9ab"
+  },
+  "answer_provenance": "Direct owning-chat free text responding to the final explicit plan-and-charter approval question; no option-click or reference-binding claim",
+  "approved_scope": "Reviewed fallback plan and exact common/Codex charter wording; normal usage, pre-coding packet qualification, vendor ownership and integration gates retained"
+}

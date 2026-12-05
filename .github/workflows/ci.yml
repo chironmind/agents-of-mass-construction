@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: checks
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out
+        uses: actions/checkout@v7
+      - name: Set up Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+      - name: Set TMPDIR
+        run: echo "TMPDIR=$RUNNER_TEMP" >> "$GITHUB_ENV"
+      - name: Install the CLIs
+        run: npm install -g @anthropic-ai/claude-code@2.1.333 @openai/codex@0.172.0
+      - name: Common tests
+        if: ${{ !cancelled() }}
+        run: python3 -m unittest discover -s common/tests
+      - name: Claude tests
+        if: ${{ !cancelled() }}
+        run: python3 -m unittest discover -s claude/tests
+      - name: Codex tests
+        if: ${{ !cancelled() }}
+        run: python3 -m unittest discover -s codex/tests
+      - name: Tools tests
+        if: ${{ !cancelled() }}
+        run: python3 -m unittest discover -s tools
+      - name: Backlog check
+        if: ${{ !cancelled() }}
+        run: python3 tools/backlog.py check
+      - name: Plugin validation
+        if: ${{ !cancelled() }}
+        run: claude plugin validate claude
+      - name: Leak check
+        if: ${{ !cancelled() }}
+        run: bash tools/leak-check.sh

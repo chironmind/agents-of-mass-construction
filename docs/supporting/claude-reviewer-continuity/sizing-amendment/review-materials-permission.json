@@ -1,0 +1,31 @@
+{
+  "status": "approved",
+  "owner_answer_verbatim": "Yea, please keep sending things without asking me",
+  "owner_question_verbatim": "May I send the prepared correction request and subsequent replies/corrections for this AMC sizing-amendment review cycle to Anthropic/Claude and OpenAI/Codex, including the necessary AMC plans, source excerpts, test evidence and reviewer findings? This authorizes exchanging review materials only; it does not approve implementation, merging or publication.",
+  "scope": {
+    "subject": "RC2-plan/sizing-amendment",
+    "destinations": [
+      "Anthropic/Claude",
+      "OpenAI/Codex"
+    ],
+    "materials": [
+      "necessary AMC plans",
+      "source excerpts",
+      "test evidence",
+      "reviewer findings",
+      "routine replies and corrections"
+    ],
+    "until": "this sizing-amendment review cycle settles or owner revokes consent",
+    "excludes": [
+      "product implementation approval",
+      "merge",
+      "publication",
+      "foreign owner notes",
+      "credentials",
+      "unrelated projects"
+    ]
+  },
+  "decision_path": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-2/authoring/launch-approval.json",
+  "decision_sha256": "2c09a6deb297dca4b88b00bdc79ad17c23b092e3c5af79155a54e054b4d74c65",
+  "instruction": "Do not request renewed permission for necessary sends, replies or corrections within this cycle. Retain exact payloads and audit records. This is consent for exchanging materials, not approval of an unreviewed amendment, product code, merge or publication."
+}

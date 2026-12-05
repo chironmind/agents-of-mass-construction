@@ -1,0 +1,266 @@
+{
+  "status": "PASS: RC2 effective review settlement at the verified product candidate",
+  "settled": true,
+  "verified_revision": "8993f036a48c7f1d9b0cfb1be55d64b08a66ace0",
+  "product_trees": {
+    "claude": "4607151d03cd2e78f0bb956cbb4b7c8c598de587",
+    "common": "97dcadb6be736916a12dc248611f4272b3b5ccb4",
+    "codex": "0da4ea15652c9e6c50c1fe1fd82bc1aab886d26b"
+  },
+  "controller_result": {
+    "settled": true,
+    "problems": [],
+    "children": {
+      "transport": {
+        "lap": 2,
+        "raw_verdict": "not ready",
+        "effective_verdict": "ready",
+        "gate_complete": true,
+        "open": [],
+        "deferred": [
+          "L1-3"
+        ],
+        "not_re_reviewed": [],
+        "accepted": [],
+        "resolved": []
+      },
+      "host": {
+        "lap": 1,
+        "raw_verdict": "ready",
+        "effective_verdict": "ready",
+        "gate_complete": true,
+        "open": [],
+        "deferred": [],
+        "not_re_reviewed": [],
+        "accepted": [],
+        "resolved": []
+      },
+      "docs": {
+        "lap": 1,
+        "raw_verdict": "ready",
+        "effective_verdict": "ready",
+        "gate_complete": true,
+        "open": [],
+        "deferred": [
+          "L1-1"
+        ],
+        "not_re_reviewed": [],
+        "accepted": [],
+        "resolved": []
+      }
+    }
+  },
+  "children": {
+    "transport": {
+      "lap": 2,
+      "limit": 2,
+      "unused": 0,
+      "reviewer_session": "01a1dfb8-7e86-7113-9fe9-62bef2377699",
+      "model": "gpt-6.1-sol",
+      "effort": "xhigh",
+      "candidate": {
+        "commit": "5a26b3f49e019661cec40cb909608818b4fc110c",
+        "trees": {
+          "claude": "4607151d03cd2e78f0bb956cbb4b7c8c598de587",
+          "common": "97dcadb6be736916a12dc248611f4272b3b5ccb4",
+          "codex": "0da4ea15652c9e6c50c1fe1fd82bc1aab886d26b"
+        }
+      },
+      "actual_request_bytes": 503163,
+      "readiness": {
+        "lap": 2,
+        "raw_verdict": "not ready",
+        "effective_verdict": "ready",
+        "gate_complete": true,
+        "open": [],
+        "deferred": [
+          "L1-3"
+        ],
+        "not_re_reviewed": [],
+        "accepted": [],
+        "resolved": []
+      },
+      "records": [
+        {
+          "path": "docs/supporting/claude-reviewer-continuity/reviews/rc2-code-transport-lap-2/review.md",
+          "sha256": "54b3660407850e74d8363048b31cee6b99c8b2382676cc658c2c2a3032d250b6"
+        },
+        {
+          "path": "docs/supporting/claude-reviewer-continuity/reviews/rc2-code-transport-lap-2/reply.json",
+          "sha256": "f68c0b2298902263632c30504970eb4769d6fe68e3bfad1ef517187471d128d3"
+        },
+        {
+          "path": "docs/supporting/claude-reviewer-continuity/reviews/rc2-code-transport-lap-2/metadata.json",
+          "sha256": "50d5b81e2cc257e6f9b22bf443ac2d49de5b38826bff342973af7c122e93048f"
+        },
+        {
+          "path": "docs/supporting/claude-reviewer-continuity/reviews/rc2-code-transport-lap-2/admission.json",
+          "sha256": "7ab6556d2ddab47ac02dd38b304e7f74a209310d55381e192e1c02b31a52aa97"
+        },
+        {
+          "path": "docs/supporting/claude-reviewer-continuity/reviews/rc2-code-transport-lap-2/attempt.json",
+          "sha256": "7cd3f79057afbc9a4537a6a0e6e16da43856d0835b2a17c16fb8665fed0cd523"
+        },
+        {
+          "path": "docs/supporting/claude-reviewer-continuity/reviews/rc2-code-transport-lap-2/triage.md",
+          "sha256": "0ab4bdbdd4a455de104a26befafe810da129a34794a5af3a7398b0882b156d6e"
+        }
+      ],
+      "ledger": {
+        "path": "docs/supporting/claude-reviewer-continuity/reviews/rc2-code-transport-ledger.json",
+        "sha256": "30ad0de9c5a949ae3ab254df2997c9e3a7ca2ca6fad15197e93c4b1510afca0a"
+      }
+    },
+    "host": {
+      "lap": 1,
+      "limit": 2,
+      "unused": 1,
+      "reviewer_session": "01a1dfc3-367f-7272-ba5d-5e59a1b1e29c",
+      "model": "gpt-6.1-sol",
+      "effort": "xhigh",
+      "candidate": {
+        "commit": "52ed1e30c8d57bf2765d76637c0c9ee6ed0d1538",
+        "trees": {
+          "claude": "4607151d03cd2e78f0bb956cbb4b7c8c598de587",
+          "common": "97dcadb6be736916a12dc248611f4272b3b5ccb4",
+          "codex": "0da4ea15652c9e6c50c1fe1fd82bc1aab886d26b"
+        }
+      },
+      "actual_request_bytes": 371056,
+      "readiness": {
+        "lap": 1,
+        "raw_verdict": "ready",
+        "effective_verdict": "ready",
+        "gate_complete": true,
+        "open": [],
+        "deferred": [],
+        "not_re_reviewed": [],
+        "accepted": [],
+        "resolved": []
+      },
+      "records": [
+        {
+          "path": "docs/supporting/claude-reviewer-continuity/reviews/rc2-code-host-lap-1/review.md",
+          "sha256": "56c4125a8db5c3dc577b75811bc5106295777b805d14ff480f5ea497a7fbc4e2"
+        },
+        {
+          "path": "docs/supporting/claude-reviewer-continuity/reviews/rc2-code-host-lap-1/reply.json",
+          "sha256": "e16cf6f9f4ce25071df87d47c3d4ad1d995df253bf2fd44454a462d75822b0b1"
+        },
+        {
+          "path": "docs/supporting/claude-reviewer-continuity/reviews/rc2-code-host-lap-1/metadata.json",
+          "sha256": "55ad73cf0cad4797dde6e15d5cb5ada98cb9568486d49bb4b06aa8b19d1332c4"
+        },
+        {
+          "path": "docs/supporting/claude-reviewer-continuity/reviews/rc2-code-host-lap-1/admission.json",
+          "sha256": "1f93902a3bb81bb57cd6bbedfc3b57009a1d2bb519247d8014763461b1c01254"
+        },
+        {
+          "path": "docs/supporting/claude-reviewer-continuity/reviews/rc2-code-host-lap-1/attempt.json",
+          "sha256": "84771f4345f4312e50eb93004698795f82edbedddd909c894bf211f3e15037dd"
+        }
+      ],
+      "ledger": {
+        "path": "docs/supporting/claude-reviewer-continuity/reviews/rc2-code-host-ledger.json",
+        "sha256": "e6767d6ecd1dcc2fd7cd9f0cfdcc551afbbb904566d60b12ec63e0203c72ae7c"
+      }
+    },
+    "docs": {
+      "lap": 1,
+      "limit": 1,
+      "unused": 0,
+      "reviewer_session": "01a1dfc7-4e16-7da2-a238-88b85bdafaf4",
+      "model": "gpt-6.1-sol",
+      "effort": "xhigh",
+      "candidate": {
+        "commit": "c40d60f92bccd56e1087f0bf526c73c3634b08a3",
+        "trees": {
+          "claude": "4607151d03cd2e78f0bb956cbb4b7c8c598de587",
+          "common": "97dcadb6be736916a12dc248611f4272b3b5ccb4",
+          "codex": "0da4ea15652c9e6c50c1fe1fd82bc1aab886d26b"
+        }
+      },
+      "actual_request_bytes": 290654,
+      "readiness": {
+        "lap": 1,
+        "raw_verdict": "ready",
+        "effective_verdict": "ready",
+        "gate_complete": true,
+        "open": [],
+        "deferred": [
+          "L1-1"
+        ],
+        "not_re_reviewed": [],
+        "accepted": [],
+        "resolved": []
+      },
+      "records": [
+        {
+          "path": "docs/supporting/claude-reviewer-continuity/reviews/rc2-code-docs-lap-1/review.md",
+          "sha256": "bc07e0de72cffd3db91feb56cca8e5a8e238e96a77cf7b159dc1f333dc26e15a"
+        },
+        {
+          "path": "docs/supporting/claude-reviewer-continuity/reviews/rc2-code-docs-lap-1/reply.json",
+          "sha256": "9b9c968b35c59582f7908f9e94b3cc73c6945ac97ca8ca39b2db861589491bf0"
+        },
+        {
+          "path": "docs/supporting/claude-reviewer-continuity/reviews/rc2-code-docs-lap-1/metadata.json",
+          "sha256": "9dbd93b16134e7fba262fa85fb906e7b709ba7ba38ed3d17cee8538e4f725551"
+        },
+        {
+          "path": "docs/supporting/claude-reviewer-continuity/reviews/rc2-code-docs-lap-1/admission.json",
+          "sha256": "46e5c3bbae82dcd1c6d056d99d80af92c712e4311e4100a34c699d22fbf23b6c"
+        },
+        {
+          "path": "docs/supporting/claude-reviewer-continuity/reviews/rc2-code-docs-lap-1/attempt.json",
+          "sha256": "f1abc2bd0c48f9f5c3a2c9f75c7f29cdc61e30f97846d5d76df6f9723f8f89b4"
+        },
+        {
+          "path": "docs/supporting/claude-reviewer-continuity/reviews/rc2-code-docs-lap-1/triage.md",
+          "sha256": "f553d11b16873f5853925f7c66041134ace9e51010fcc7e64b854bb52faedf2b"
+        }
+      ],
+      "ledger": {
+        "path": "docs/supporting/claude-reviewer-continuity/reviews/rc2-code-docs-ledger.json",
+        "sha256": "3fbebc285cc4701872967b29aa7d81d4e1b743d2168e7ab3b062f3ce929d7106"
+      }
+    }
+  },
+  "product_files": {
+    "claude/CHARTER.md": "e2d168e3d75112e355c837da9e2112f942b55086fd4df91bf03279167e4989b1",
+    "claude/scripts/amc_codex_rpc.py": "d9e0e25273a78aec41aa33ec76e1c2908bcc297896c95a8d29933734863fb644",
+    "claude/scripts/amc_codex_review.py": "c9a0b4eec85351400f2260b3b826bda78d6241f7a734ec33745cb7cd89fd1ff0",
+    "claude/scripts/amc_host.py": "05097fd23d8ce772da5887878217c03a1e3ec22d3fdc2698777c14d6182d3045",
+    "claude/tests/test_codex_review.py": "47c1fef7bbd4b2123c5f4a4fdceb4b304650495b665dab46e8044ee52c4e4b37",
+    "claude/tests/test_usage.py": "bc466e62a7063537c8353d7242584f73076a942fbe0c6462890b9294906ed1c7",
+    "claude/tests/test_host_layer.py": "0018d680c155ce129565881f47140cfdcbe28330d6f56431fbaee87cd6707444",
+    "claude/reference/host-claude.md": "952e9d200c0a70dd00045f5cfe160c7a4986bcd1102cff4388615b90caeb964d",
+    "claude/GLOSSARY.md": "763eae998f5a777fdd63c82f348420b6e58f06d40473f2d100ad0e1439fcd9f2",
+    "claude/AGENTS.md": "b5cbb3c19ba0fbbfd963c0bc9f5631bcc146b4ba73a45a3d04aa8b1db46d07ad"
+  },
+  "checks": {
+    "path": "docs/supporting/claude-reviewer-continuity/resumption-2026-11-15/review-preparation/repaired-final-candidate-checks.json",
+    "sha256": "d203898e0ca3d135c7bd26e8e9893cd36d0dab4adba4073d7ca033dd64fc8bce"
+  },
+  "tests": 488,
+  "native_qualification": {
+    "path": "docs/supporting/claude-reviewer-continuity/rc2-native-qualification.json",
+    "sha256": "23764b07019abed955e98bbd1f5cc7479f58d03e82b6154b654ac966232c3f7b"
+  },
+  "native_verification": {
+    "path": "docs/supporting/claude-reviewer-continuity/resumption-2026-11-15/review-preparation/repaired-native-qualification-verification.json",
+    "sha256": "da414e6d3ea280d2f3cf589690e664fb498acbf228b6b59c849f3ae336fcacd3"
+  },
+  "policy": {
+    "path": "docs/supporting/review-policy.md",
+    "sha256": "39731d5f9c05dfb9f5ea885d944b0e68548858389ae0e4c788f343239deef345"
+  },
+  "review_calls_used": 4,
+  "original_total_limit": 5,
+  "unused_laps": {
+    "transport": 0,
+    "host": 1,
+    "docs": 0
+  },
+  "limits": "Raw transport not-ready remains intact; its sole open raw item is policy-deferred. No individual owner acceptance is inferred. The next authorized step is RC2 closeout, then RC3 under its existing gates. No release, merge, installation or completed P3-P7 claim."
+}

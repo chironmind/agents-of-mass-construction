@@ -1,0 +1,43 @@
+{
+  "source_commit": "d10bf7bd79ff368f124f06242e336012120a8f74",
+  "proposal_only": true,
+  "pending_claude_patch": "docs/supporting/codex-usage-feedback/reviewer-continuity/claude-protected-wording.diff",
+  "pending_claude_patch_sha256": "75441e90e5a0d4e4a6edcfc6e709bdd4b44fb740c9c3fd20bd15f98c990560bc",
+  "proposal_sha256": "dd4b209fd331beb8b4174ae70e4bcca77d274fd179aa96883e3dc71bd1cfe3d4",
+  "live_sha256": {
+    "common/CHARTER.md": "728916b0cd11b7c7336bc1cd8f5144d7bb81501e5a54a26e72f768b00fb109cb",
+    "codex/CHARTER.md": "c784568747c3c41e80e657eac38270d13298b7a8071b29c6ed9e85a17750ae4f",
+    "claude/CHARTER.md": "bf6e3c728b76d68e17c47c203fe1c6d5557db352e4ff1eb31e44b03fd8f222d1"
+  },
+  "proposal_base_sha256": {
+    "common/CHARTER.md": "728916b0cd11b7c7336bc1cd8f5144d7bb81501e5a54a26e72f768b00fb109cb",
+    "codex/CHARTER.md": "c784568747c3c41e80e657eac38270d13298b7a8071b29c6ed9e85a17750ae4f",
+    "claude/CHARTER.md": "e2d168e3d75112e355c837da9e2112f942b55086fd4df91bf03279167e4989b1"
+  },
+  "proposed_sha256": {
+    "common/CHARTER.md": "158d6bd137b50565e3050f180804db000aabe46351262160ba0519a538373770",
+    "codex/CHARTER.md": "623e806021770402ecbf308c4b57baec8761741f4f7f65c387f5474a163743d7",
+    "claude/CHARTER.md": "0d331847ccd9667e9bd649d10b09392c2e0b02dc059bfd39fac40466052308b0"
+  },
+  "preserved_common_rules": [
+    3,
+    11,
+    12,
+    13,
+    25,
+    32,
+    36,
+    37
+  ],
+  "preserved_addendum_rules": {
+    "codex": [
+      3
+    ],
+    "claude": [
+      3
+    ]
+  },
+  "local_applicability": "PASS: pending Claude RC2 patch, then proposal, in ignored scratch copy",
+  "live_charters_unchanged": true,
+  "tests_reviews_commits": "none"
+}

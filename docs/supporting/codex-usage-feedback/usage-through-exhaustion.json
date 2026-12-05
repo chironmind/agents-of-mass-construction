@@ -1,0 +1,17 @@
+{
+  "status": "authorized",
+  "owner_message": "ok, let's burn through both of our token quota, I'll manually reset them tomorrow, don't worry about token budget until they run out",
+  "scope": "This ongoing AMC usage-feedback work, both Claude and Codex, through this run before the owner manually resets tomorrow",
+  "usage": {
+    "claude_five_hour_max": 100,
+    "claude_weekly_max": 100,
+    "codex_weekly_max": 100,
+    "default_spawn_pct": 0,
+    "default_lap_pct": 0,
+    "save_reserve_pct": 0
+  },
+  "expires_utc": "2026-11-14T00:00:00Z",
+  "stop": "Actual provider quota exhaustion/refusal; preserve evidence and use the other independently qualified provider if available. Never retry a known exhausted provider unchanged.",
+  "limits_unchanged": "Review-lap allocations, independent review, packet/context/output/host/safety limits, code ownership and approved implementation scope. No install, push, publication or merge.",
+  "mechanism": "Work-scoped override in ignored synthetic review fixture, restored after execution. No global/default/product usage-policy change. Preserve actual owner instruction plus normal/scoped admission."
+}

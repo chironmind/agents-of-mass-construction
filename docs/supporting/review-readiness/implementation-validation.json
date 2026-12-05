@@ -1,0 +1,64 @@
+{
+  "source_revision": "f7e6c6cb4b8a6b83939c186c5077bc3aab76d3e0",
+  "suites": {
+    "common": {
+      "command": "python3 -m unittest discover -s common/tests",
+      "tests": 122,
+      "exit_code": 0,
+      "log": "docs/supporting/codex-usage-feedback/dump/review-readiness/integration/common.log",
+      "sha256": "9c165985fcca467ed5140e41781b782d0e922a69af7eb45bdbbc9d703d7a576e",
+      "temporary_files": "ignored integration/runtime and integration/pycache"
+    },
+    "claude": {
+      "command": "python3 -m unittest discover -s claude/tests",
+      "tests": 72,
+      "exit_code": 0,
+      "log": "docs/supporting/codex-usage-feedback/dump/review-readiness/integration/claude.log",
+      "sha256": "76d2e3da197330471378c363f811cfe61672f514705ab8ee2fd566e76cd6a7b7",
+      "temporary_files": "ignored integration/runtime and integration/pycache"
+    },
+    "codex": {
+      "command": "python3 -m unittest discover -s codex/tests",
+      "tests": 255,
+      "exit_code": 0,
+      "log": "docs/supporting/codex-usage-feedback/dump/review-readiness/integration/codex.log",
+      "sha256": "279a6ebd0efc750ed83d91e78106ecf7df617b2865004379a0a695975d256d89",
+      "temporary_files": "ignored integration/runtime and integration/pycache"
+    }
+  },
+  "validation_limits": [
+    "No live Claude artifact visual acceptance is claimed.",
+    "No plugin install, merge, push or publication.",
+    "Native review uses the unchanged qualified frozen driver; this is not a fresh qualification of the changed runtime."
+  ],
+  "packaged-readiness": {
+    "effective_verdict": "ready",
+    "deferred_findings": 9,
+    "raw_verdict": "ready",
+    "sha256": "0ae76591fbb49097121e2d100d4722dca57ab8c4c1f39768c60aa4b80103f5a5"
+  },
+  "claude-readiness": {
+    "effective_verdict": "ready",
+    "deferred_findings": 9,
+    "raw_verdict": "ready",
+    "sha256": "0ae76591fbb49097121e2d100d4722dca57ab8c4c1f39768c60aa4b80103f5a5"
+  },
+  "author_triage": {
+    "validated": true,
+    "findings": 3,
+    "record": "docs/supporting/review-readiness/author-triage.md"
+  },
+  "known_issue_provenance": {
+    "command": "python3 -B common/scripts/amc_check.py issues --root . --base f885d693",
+    "exit_code": 0,
+    "active_entries": 12
+  },
+  "package": {
+    "hash": "e9097c89fe458d7886bbe524c5c12d0ff0102c9aac588f0b0a2ba715a9a2e40c",
+    "readiness_module_bundled": true,
+    "built_not_installed": true
+  },
+  "exact_approved_charter_patch": true,
+  "historical_work_ledger_unchanged": true,
+  "diff_check": "pass"
+}

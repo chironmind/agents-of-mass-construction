@@ -1,0 +1,29 @@
+{
+  "state": "ready",
+  "summary": "RC2 step 1b (O2) PASSED, its boundary included. It ran as one synthetic Codex app-server thread at codex-cli 0.167.2 (thread 01a1dc54-8739-78d3-9428-7716057b1da4) with four turns: preflight, ack-1, ack-2, final (verdict ready, 0 findings). No retry, no extra thread. The normal gate (budget --codex-laps 1) printed ok with codex_weekly 22.0% (native reading 23% before model use). Profile: config/read showed model gpt-6-astra, model_reasoning_effort xhigh and model_context_window 500000, all from sessionFlags, with all 22 controls effective. model_auto_compact_token_limit and its scope were null, recorded only. model/list lists gpt-6-astra with xhigh. The thread/start response showed gpt-6-astra/xhigh/openai and thread.environments exactly []. Every turn_context named gpt-6-astra/xhigh and every bound counter reported window 475000. Seal before any evidence: one additional_tools record at index 2, before the preflight task_complete at 17, declaring the same 10 tools as O1 (canonical tools sha256 f6aebfc1..., equal to O1's). All rollout record types were within step 1's allowlist. The bounded final recheck (10 s) found complete history for all four turns in both events and rollout, every task_complete about 0.002 s after its turn/completed, no tool item, server request or compaction, and the sealed prefix and declarations unchanged. The process group was closed only after acceptance, and the bytes after exit equal the accepted bytes (e4365944...). O1's retained rollout (15f4d778..., unchanged) has its declaration at record 2, before its first task_complete at 17. It was read read-only, with no other native session read. The 10 s waits never actually had to wait natively; eight dry runs against a private fake app-server exercised them and the fail-closed paths. With environments [], world_state shows no environment or filesystem entry, but the 10 tools remain declared. Engineering observation only: not qualification, not a receipt, not owner acceptance. Nothing was committed. The only cleanup was a bytecode cache my own checks created in probes/.",
+  "files": [
+    "docs/supporting/claude-reviewer-continuity/probes/observe_app_server.py (updated; sha256 b5e891180b590a3a4a6a2c24012e48162dfa88c8879132af6f20ea89490e35e2, 73,571 bytes; equals sha256 at run; previous b504d859...)",
+    "docs/supporting/claude-reviewer-continuity/rc2-protocol-observation-2.json (new; sha256 b75cd8d3b22fef8ecf672c3356397c144ba8da2c201a150f9a225f41c3f02a41, 42,230 bytes; names observation 1 by d135a829...)",
+    "docs/supporting/claude-reviewer-continuity/implementation/step-1b-attempt-1/engineering-handoff.md (new; sha256 b40a86c10ccc93d2d16aa21eeb798fafa43de88aeeb483cc86a831775ad0f19d, 8,219 bytes)",
+    "private, git-ignored: docs/supporting/codex-usage-feedback/dump/rc2-implementation/step-1b-attempt-1/work/ (o2 run, gate, schema dump and manifest, fake app-server, dry runs, checker, builder, private-manifest.txt)"
+  ],
+  "checks": [
+    "Active plan sha256 b6ee785a... and adoption 80f9032d... verified; read the complete plan; review gate 1b1554d0... read",
+    "codex-cli 0.167.2, Claude Code 2.1.325; codex login status exit 0 (ChatGPT)",
+    "App-server schema regenerated privately (no model use); manifest 23849d82... equals O1's (470 files, 4,654,630 bytes)",
+    "History checker run over O1's retained rollout: no fatal or pending items; altered copies (tool record, missing task_complete, foreign or missing turn) fail closed",
+    "8 dry runs against a private fake app-server (no model use): ok and 3 s-late final pass; 12 s-late final, tool item, server request, bytes appended on exit, environments null and 258,400 window each fail as required",
+    "Normal gate: python3 common/scripts/amc_check.py --host claude budget --codex-laps 1 -> ok, exit 0 (codex_weekly 22.0%, claude_weekly 6%; usage-log record appended)",
+    "Native account/rateLimits/read before model use: weekly 23%, ordinaryUsageAllowed true; per-turn usage checks 23%, ok",
+    "Admission before every turn: largest aggregate 16,321 <= 600,000 (incl. 12,000 reserve); largest context check 267,080 <= 475,000; chunk limit 160,000; chunks reconstruct the packet",
+    "Boundary condition 1: thread.environments exactly [] (true)",
+    "Boundary condition 2: one unchanged declared set, no tool item or server request, seal prefix, complete 4-turn history, every task_complete within 10 s, bytes after exit identical (true)",
+    "Boundary condition 3: O1 declaration (record 2) precedes its first task_complete (record 17) (true)",
+    "O2 failure conditions: profile available, all windows 475000, all turn_context gpt-6-astra/xhigh, no model/rerouted (none triggered)",
+    "~/.codex/config.toml sha256 unchanged across the run; reviewer directory empty after; native rollout re-hashed after the run: e4365944..., unchanged",
+    "Observer imports only the standard library; no codex/ or plugin import; public record and handoff contain no absolute paths, account ids, reasoning content or command prefixes",
+    "git diff: common/, claude/, codex/, .claude/, .codex/, astra-model-amendment/, reviews/, plan.md and approval.json unchanged; only the three allowed files changed or added"
+  ],
+  "blockers": [],
+  "next_action": "Orchestrator: inspect and sign the three changes. Then start step 2 (plan section 12) in a separate invocation: measure rc2-code-estimate.json (the complete first RC2-code packet, including rc2-protocol-observation-2.json at 42,230 bytes and the observer at 73,571 bytes) and record rc2-code-forecast.json, both before any product code. If the estimate does not fit 600,000 including the 12,000 reserve, take the existing leaner-packet or split decision to the owner. No product code until every plan gate passes."
+}

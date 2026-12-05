@@ -1,0 +1,1076 @@
+--- a/docs/supporting/codex-usage-feedback/reviewer-continuity/plan.md
++++ b/docs/supporting/codex-usage-feedback/reviewer-continuity/plan.md
+@@ -32,7 +32,7 @@
+ own session and receives its owned findings; siblings never share reviewer state. A
+ provider change, lost/unverifiable history, changed model/effort or incompatible runtime
+ binding starts a new session segment for the SAME subject and next lap, with a complete
+-bounded baseline. No budget reset or silent transfer of native history between vendors.
++scoped baseline. No budget reset or silent transfer of native history between vendors.
+ 
+ ## Evidence sent versus evidence retained
+ 
+@@ -59,7 +59,13 @@
+ head, new head, file before/after hashes, added/deleted/renamed paths and any changed
+ requirements. Include the full commit-to-commit diff for the reviewed subject, every
+ open finding/response, new check results and new supporting context. The builder cannot
+-choose only favorable hunks. Unchanged source stays in the verified session history.
++choose only favorable hunks. The evidence manifest covers EVERY previously delivered file
++or attributed excerpt, including unchanged interfaces, contracts and supporting context
++outside the implementation inventory. Record delivered revision/range/hash and current
++revision/range/hash; rehash against the new candidate. Resend a complete body or complete
++diff for every changed item, including boundary changes caused by another branch. Deleted
++or renamed context must be explicit. A missing before-image or inability to rehash stops
++continuation. Scope paths alone cannot prove that the retained evidence remains current. Unchanged source stays in the verified session history.
+ Changed requirements or scope must have their existing owner authority; a delta cannot
+ smuggle scope expansion into a correction lap. Missing necessary context stops review.
+ 
+@@ -74,14 +80,33 @@
+ identity and deliverable identity when C1 exists). Store the native session ID, provider,
+ model/effort, CLI/runtime/profile binding, independent-role exclusions, isolation proof,
+ baseline packet/hash/head, last validated lap/head/turn, retained-context observation and
+-state. Use existing project-level dispatch locks; no simultaneous turns or record races.
++state. Also bind a persistent native working directory outside every Git checkout, its
++empty-directory/isolation proof, private runtime location and native history location.
++A new Execution object or process must reattach to that exact directory and history;
++creating a fresh temporary cwd is not a resume. Qualify this restart through two distinct
++production Execution instances, not just two calls sharing a probe helper.
++
++Commit only safe checkpoint metadata (IDs, hashes, source heads, states and counters).
++Private prompt/reply bodies and runtime streams stay in ignored dump/; native provider
++history remains in its native storage outside Git. Canonical completed review evidence
++still follows existing committed audit rules. A clone, takeover or cleanup lacking native
++history starts a fresh segment with complete evidence; metadata alone cannot resume it.
++The candidate product/source identity is distinct from later checkpoint commits: allow
++only verified owned audit-record changes between them; any source/context change must
++enter the evidence manifest. Use existing project-level dispatch locks; no simultaneous
++turns or record races.
+ 
+ States: new, ready-for-turn, turn-prepared, turn-running, reply-validated, lap-recorded,
+ closed or recovery-needed. Persist the intended prompt/hash, expected prior native turn,
+ lap and source identity before dispatch. Native results must identify the same session
+ and a new native turn/result ID. Bind the resulting lap to that ID plus packet/reply and
+ prior-lap hashes. Reusing a session ID is valid; reusing a native result as another lap is
+-not. Old standalone metadata stays readable and is never rewritten into a synthetic chain.
++not. A Codex lap binds the ordered acknowledgement/control turn IDs followed by its final
++review turn ID; only the exact expected acknowledgements may intervene. No foreign turn
++is ignored because it lacks a review verdict. An incomplete chunk sequence alters history
++and requires a fresh segment unless a separately qualified chunk-resume procedure proves
++the exact acknowledged prefix and next input. This plan does not implement chunk resume.
++Old standalone metadata stays readable and is never rewritten into a synthetic chain.
+ 
+ Before resume, prove native history ends exactly at the last registered turn and contains
+ the expected baseline and ordered deltas. A saved ID alone is insufficient. Reject foreign
+@@ -89,6 +114,23 @@
+ missing before-images, compaction, unexpected tools, and author/orchestrator session IDs.
+ Reapply and verify model, effort, tool isolation and permission controls on every resume.
+ Do not use a provider's ambiguous “continue most recent” option.
++
++Claude qualification must inspect ONLY the known session's native transcript under its
++version-qualified `~/.claude/projects/<native-cwd-key>/<session-id>.jsonl` location.
++Bind each lap to the submitted user record and terminal assistant record's persisted IDs,
++parent/message chain, prompt/reply hashes, and the stream result UUID. Qualify their actual
++mapping; a stream UUID is not assumed to be a persisted history ID. Verify actual model
++and effort from that resumed invocation's supported native records/control response.
++A separate fresh `/effort status` process is not evidence for the resumed invocation.
++If the CLI version cannot prove history, model or effort, continuation is unavailable.
++
++Codex must start with the full production isolation controls: read-only sandbox,
++network disabled, approval never, no MCP, dynamicTools=[], selectedCapabilityRoots=[],
++allowProviderModelFallback=false and configured feature exclusions. Qualify supported
++session/thread reads proving those controls persist through resume and process restart;
++never infer persistence from the tiny probe, which omitted three start fields. Where the
++resume API cannot set a field, a supported read must prove the preserved value. Otherwise
++reject continuation and use a separately qualified fresh session.
+ 
+ An interrupted turn is not blindly resent. Inspect the exact saved native session:
+ if the expected turn completed with matching request and valid structured reply, register
+@@ -97,12 +139,15 @@
+ another model call. A failed/partial turn that altered history starts a fresh segment
+ with the next unfinished lap and carried findings after a new fitting baseline. Preserve
+ every failed attempt and explain the replacement. No automatic compaction: it can remove
+-required source. Stop before the context threshold and prepare a bounded replacement
++required source. Stop before the context threshold and prepare a complete replacement
+ baseline; if that cannot fit, use the existing explicit partition/owner-decision path.
+ 
+ ## Two budgets, qualified separately
+ 
+-Keep each provider's existing per-packet byte/resource cap. A packet may comprise several
++Keep each provider's existing per-packet byte/resource cap. This cap applies to the
++complete LAP, aggregating all acknowledgement chunks and framing plus its transport
++reserve. It is not a lifetime session-byte cap; lifetime bytes are diagnostic only.
++The independent context guard accounts for all retained history. A packet may comprise several
+ acknowledgement chunks; its aggregate still counts. A small resumed message is not an
+ independent fresh context and cannot be admitted using its byte count alone.
+ 
+@@ -111,7 +156,9 @@
+ qualified estimate plus the unchanged output/host/safety reserves. Do not use lifetime
+ cumulative billed input as context, omit cached tokens or double-count reasoning already
+ included in output. Account for repeated tool/schema/system framing through the qualified
+-method. Unknown, inconsistent or stale counters stop continuation. The prior native
++method. Unknown, inconsistent or stale counters stop continuation. Stale means not bound to
++the verified final native turn and history head, not simply old in wall-clock time.
++Counter observations must also match the exact transport/model/profile binding. The prior native
+ input plus all outputs generated after that observation may be used only after a finite
+ probe establishes it as an upper bound for the exact transport/model/counter version.
+ 
+@@ -120,10 +167,16 @@
+ message bytes, retained-context estimate, native observed context and output separately.
+ No fixed savings promise: native billing/account behavior is measured, not inferred from
+ small messages or cache hits. Usage bookkeeping becomes per-native-turn idempotent:
+-Claude resumed per-invocation totals are accumulated once when observed as such; Codex
+-cumulative totals use monotonic deduplication. Failed and probe turns retain attribution.
+-
+-Context loss or an unqualified continuation may fall back to a fresh bounded segment
++For the observed Claude version, `result.usage` is per invocation (including its
++`iterations`, when present); accumulate it exactly once keyed by session/result ID.
++`result.modelUsage` is cumulative across the session: use monotonic differences only
++when qualified, or ignore it for accumulation. Deduplicate assistant streaming snapshots
++by native message ID and never use intermediate `output_tokens` as final output. The
++probe's 4-token snapshot versus 229-token final result illustrates this distinction.
++Codex cumulative totals use monotonic deduplication. Qualify multi-iteration accounting
++without adding both iteration subtotals and their containing aggregate. Failed and probe turns retain attribution.
++
++Context loss or an unqualified continuation may fall back to a fresh complete segment
+ under the same provider if that fresh path remains qualified. A provider switch still
+ requires the existing usage-only fallback reason. Return to the preferred provider only
+ at a completed-lap boundary and with a full replacement baseline; do not transplant
+@@ -139,11 +192,25 @@
+ qualified. Maintainer approval covers exact proposed common/Codex protected wording;
+ Claude-owned wording/adapter is handed to Claude, never edited by Codex.
+ 
+-RC1 — Shared contract and Codex edition, after reviewed-plan approval and required
+-maintainer rule adoption. Add `codex/scripts/amc_review_session.py` for deterministic
++P2 prerequisite — After this reviewed plan and its concrete I inventory amendment receive
++maintainer approval, finish existing R2-I using the CURRENT qualified fresh-session route
++and its original two remaining laps. Measure the complete next packet before any I fix.
++No RC product implementation precedes P2 settlement; no RC runtime bytes enter the I
++candidate. P3 remains behind the original aggregate gate. If focused evidence cannot fit,
++save work and request one concrete revised proposal; do not start RC1 to evade this gate.
++
++RC1 — Shared contract and Codex edition, after P2 is settled, reviewed-plan approval and
++required maintainer rule adoption. Pin the settled P2 source as RC1's baseline and review
++all RC changes as RC-code; earlier A/B/I verdicts never cover new RC bytes. Add `codex/scripts/amc_review_session.py` for deterministic
+ session state/chain and context admission. Adapt both native transports and recording,
+ preflight/recovery/status, usage accounting, host procedure and review templates. Common
+ validation recognizes the new metadata chain but preserves old standalone records.
++New native-turn/chain requirements apply to continued laps only. Existing fresh Claude
++host records remain compliant while RC2 is pending; common adoption does not retroactively
++require identity fields the current host cannot emit. Continuation is disabled per host
++until its adapter qualifies. No new user setting: reuse is the default only for a matching
++qualified safe session; otherwise retain current qualified fresh-review behavior. Existing
++defaults/settings schema stay unchanged.
+ Missing host support must diagnose unavailable continuation and retain safe fresh-review
+ behavior, not declare a legacy record verified. Run all three suites separately.
+ 
+@@ -154,19 +221,19 @@
+ 
+ RC3 — Cross-host qualification and current-work adoption. Exercise both transports and
+ both host validation paths, replacement segments, provider switches, collisions and
+-recovery. Test built Codex package without source checkout. Once RC1 is independently
+-ready, a scoped local work-record bridge may use its qualified Codex-owned transports
+-before RC2 landing; this does not claim Claude-edition integration or release readiness.
+-Only after that gate may the original R2-I work resume with its original two laps.
++recovery. Test built Codex package without source checkout. Current work does not need a continuation bridge to finish P2. Any subsequent work-record
++continuation driver and ledger helper is itself part of RC-code and must be independently
++ready before formal use. Until then use the existing qualified fresh route; unavailable
++continuation must not block otherwise qualified fresh reviews or consume a completed lap.
+ 
+ ## Bounded implementation inventory
+ 
+ Codex/shared RC1: new `codex/scripts/amc_review_session.py` and
+ `codex/tests/test_review_sessions.py`; existing `codex/scripts/amc_review.py`,
+ `amc_review_codex.py`, `amc_review_budget.py`, `amc_preflight.py`, `amc_usage.py`,
+-`amc_state.py`, `amc_package.py`; `codex/reference/host-codex.md`, `codex/README.md`,
++`amc_state.py`, `amc_package.py`, `amc_host.py`, `amc_rpc.py`; `codex/reference/host-codex.md`, `codex/README.md`,
+ `codex/tests/test_review_budget.py`, `test_evidence.py`, `test_review_policy.py`,
+-`test_iteration.py`, `test_shared_runtime.py`; `common/scripts/amc_check.py`,
++`test_iteration.py`, `test_shared_runtime.py`, `test_host_layer.py`; `common/scripts/amc_check.py`,
+ `common/reference/stage-common.md`, `common/templates/review-document.md`,
+ `review-change.md`, `review-briefs.md`, `common/GLOSSARY.md`, and
+ `common/tests/test_amc_check.py`, `test_common_layer.py`. Shared reply JSON schema stays
+@@ -179,14 +246,22 @@
+ `claude/tests/test_host_layer.py`, `test_usage.py`; Claude may propose its own transport
+ module in its separately reviewed adapter plan. This is not permission for Codex edits.
+ This work's records and drivers live under `reviewer-continuity/`; private probes under
+-the existing ignored dump/fixture. No product import of work-record helpers.
++the existing ignored dump/fixture. No product import of work-record helpers. If used, the new work-only
++`reviewer-continuity/continuing_review.py` and `continuing_ledger.py` are explicitly in
++RC-code, including distinct (session, native turn) keys, restart and failed-attempt tests.
++They must not rewrite legacy ledger entries or reset any original subject allowance.
+ 
+ ## Review subjects and entry gates
+ 
+ RC-plan: new requested feature's plan, five default completed laps, reviewed by RULE-3.
+ This is not a fresh allocation for R0 or R2. RC-code: scoped RC1 implementation, five
+-completed laps. RC-integration: RC2/RC3 shared boundary and integration changes, five
+-completed laps; Claude's adapter plan/code have their own predeclared subjects in its
++completed laps. RC-integration: RC2/RC3 shared boundary and integration changes with separate author-vendor
++verdicts: RI-Codex reviews Codex-authored bytes, preferred reviewer Claude, five completed
++laps; RI-Claude reviews Claude-authored bytes, preferred reviewer Codex, five completed
++laps. Each route may use only RULE-3's existing usage fallback and independent reviewer;
++counts remain separate and both required verdicts must pass. These are predeclared subject
++budgets, not additional RC-code laps or a reset of exhausted findings. Each packet contains
++the complete relevant shared interfaces and the other side's evidence needed for its verdict; Claude's adapter plan/code have their own predeclared subjects in its
+ approved plan, never reset by splitting. All scopes include necessary full interfaces,
+ tests and actual qualification. All three suites pass before implementation review.
+ 
+@@ -206,28 +281,35 @@
+ 
+ ## Explicit amendment for the unfinished R2-I review
+ 
+-Once RC1 and its scoped local bridge are approved and qualified, replace only R2-I's
+-historically accumulated work-record inventory with a focused baseline. Preserve all
+-original product/interface source files and complete imported fixture helpers; all six
+-I findings verbatim; current C3/partition/owner authority; A/B final gate evidence, including
+-B's checked-only minor-fix disclosure; current checks/native qualification; and the full
+-I change. The inventory map must account for every old record as retained, replaced by
+-current authority/evidence, or archived history, with a concrete reason. It must not
+-classify a still-relevant requirement, source body or open finding as archival.
+-
+-Start a new verified I session segment at its next lap (2), because the old lap-1 session
+-was not created or qualified under this protocol. It receives the full focused baseline;
+-lap 3 may then receive a verified delta. R2-I remains 1/3 before that review, parent 7/9,
+-with all six findings still I-owned. A/B original verdicts and R0 11/11 stay unchanged.
+-Do not claim RC-code review resolved I's findings. RC changes overlapping an I finding
+-remain visible in I's eventual exact diff and disposition. Recompute the next I estimate
+-before any I-specific repairs. P3 remains behind the required I aggregate gate.
++The concrete `r2-i-focused-inventory.json` accounts for every original entry input and
++adds the records needed for the six current findings. Approval of this plan must explicitly
++include that exact inventory map and its digest. It changes evidence selection, not I's
++behavioral scope, owned findings, lap allowance or entry/dispatch gates. Include the map,
++actual approval record and required current evidence in I lap 2. No I repair or dispatch
++occurs before this approval and a fitting complete pre-repair estimate.
++
++Retain every original product/interface source body, complete imported fixture helper,
++all six I findings verbatim, current C3/partition/owner authority, A/B gate evidence and
++B's checked-only minor-fix disclosure, current checks/native qualification and complete I
++diff. Retain the work driver `p2/review_r2_i_claude.py` and its
++`p2/r2-i-native-qualification.json` proof because finding 6 owns their correction. The
++historically inaccurate proof remains visibly uncorrected until that I repair; do not use
++it as current route-qualification evidence. Use the actual B post-cap qualification for
++that purpose, refreshed against the exact current package binding before dispatch.
++
++I laps 2 and 3 use fresh qualified sessions; no retained-reviewer capability is assumed.
++Lap 2 reviews the complete I subject; lap 3 follows the existing findings/fix-only rule.
++R2-I remains 1/3 beforehand, parent 7/9. All six findings remain I-owned, A/B verdicts
++and R0 11/11 unchanged. RC-plan review judges this inventory/delivery amendment only; it
++cannot resolve I findings or grant another R0/R2 lap. RC-code starts on settled P2 source
++afterwards, and its complete diff includes every resulting RC change to earlier reviewed
++A/B/I files. No separate branch or premature local bridge is needed.
+ 
+ ## Required checks and delivery limits
+ 
+ Tests must cover: same-session distinct native turns; wrong subject/provider/root/head;
+ author contamination; unknown native history and unexpected tools; stale package/model;
+-complete delta coverage including rename/delete; missing requirements; duplicate/late
++complete delta coverage including rename/delete and changes to previously delivered external interfaces; missing requirements; duplicate/late
+ results; interruption before send, after provider completion and before canonical record;
+ resume after process restart; failed-turn replacement; missing archive; compaction and
+ context exhaustion with a tiny new message; cached/uncached input counters; no duplicate
+--- a/docs/supporting/codex-usage-feedback/reviewer-continuity/protected-wording.diff
++++ b/docs/supporting/codex-usage-feedback/reviewer-continuity/protected-wording.diff
+@@ -1,6 +1,6 @@
+ --- a/common/CHARTER.md
+ +++ b/common/CHARTER.md
+-@@ -34,11 +34,15 @@
++@@ -34,11 +34,16 @@
+    When that provider's measured usage gate or explicit quota refusal prevents a review,
+    a recorded project policy may select a fresh reviewer from the host's own provider.
+    The selected provider must pass its own usage, capability and packet/context checks.
+@@ -9,19 +9,20 @@
+ -  provider, model, effort, session and fallback reason. A provider switch preserves the
+ -  subject, lap count, findings and owner decisions. A reviewer remains required in v1;
+ -  if no configured reviewer is admitted, the plugin saves its work and stops.
+-+  Start a fresh read-only reviewer session for each subject. The same independent
+-+  reviewer may continue that subject's correction laps with verified retained evidence
+-+  and the complete changes since its last review. The orchestrator and authors never
+-+  review their own work. Each lap records the actual provider, model, effort, session,
+-+  native turn or result identity, evidence chain and fallback reason. A replacement
+-+  session receives a complete bounded baseline; it preserves the subject, lap count,
+-+  findings and owner decisions. Every turn checks the new packet and retained context.
+-+  Unknown or altered history cannot authorize an incremental review. A reviewer remains
+++  Each subject starts in a fresh read-only reviewer session with complete scoped evidence.
+++  That independent reviewer may continue correction laps with verified retained evidence
+++  and complete intervening changes. The orchestrator and authors never review their own
+++  work. Each lap records the actual provider, model, effort, session and fallback reason.
+++  Continued laps additionally bind native turn/result identities and the evidence chain.
+++  Every initial, replacement or provider-switch session receives complete scoped evidence.
+++  Replacement sessions and provider switches preserve subject, lap count, findings and
+++  owner decisions. Every continued turn checks its new packet and retained context;
+++  unknown or altered history cannot authorize an incremental review. A reviewer remains
+ +  required in v1; if no configured reviewer is admitted, save the work and stop.
+  - **RULE-4 The user** answers intake questions, chooses settings when the defaults don't
+    suit, and approves at the points in RULE-13.
+  
+-@@ -100,6 +104,9 @@
++@@ -100,6 +105,9 @@
+    diff check, document checks) must pass; accepting covers checker notes only.
+  - **RULE-12 Reviews stop.** At most five review laps per document, brief set or change by
+    default. From the third lap, a lap checks only the earlier findings and the fix's diff.
+@@ -33,7 +34,7 @@
+    another lap, a fix of minor findings or minor checker notes included, because fixing a
+ --- a/codex/CHARTER.md
+ +++ b/codex/CHARTER.md
+-@@ -8,10 +8,14 @@
++@@ -8,10 +8,16 @@
+    agents. In PBBM the visible chat relays real decisions; independent stage threads do the work.
+  - **RULE-3, RULE-12** Prefer Claude for independent review. Under the project fallback
+    policy, an independent fresh Codex reviewer may review when Claude usage is blocked.
+@@ -41,14 +42,16 @@
+ -  failed attempts included, retains durable evidence. Each route has native model/effort/
+ -  session binding and separate packet admission. Completed laps require validated
+ -  metadata and a verdict; switching provider never resets the subject's budget or findings.
+-+  Both routes independently review explicit tool-free evidence. A subject starts in a
+-+  fresh reviewer session; qualified correction turns resume that exact session with
+-+  verified history, complete deltas and necessary new context. Every attempt, including
+-+  failures, retains durable evidence. Native model/effort/session/turn bindings and
+-+  packet plus retained-context admission are checked for each turn. Completed laps
+-+  require validated metadata and a verdict. Replacement sessions and provider switches
+-+  preserve the subject's budget and findings; unavailable continuation uses a qualified
+-+  fresh baseline or checkpoints without claiming a completed review.
+++  Both routes independently review explicit tool-free evidence. Each subject starts in a
+++  fresh session with complete scoped evidence; qualified correction turns resume that
+++  exact session with verified history, complete deltas and necessary new context.
+++  Every attempt, including failures, retains durable evidence. Each route has native
+++  model/effort/session binding and packet admission; continued laps additionally bind
+++  native turns and evidence history and check retained-context admission on every turn.
+++  Completed laps require validated metadata and a verdict. Replacement sessions and
+++  provider switches receive complete scoped evidence and preserve the subject's budget
+++  and findings. Unavailable continuation uses a qualified fresh baseline or checkpoints
+++  without claiming a completed review.
+  - **RULE-13, RULE-33** Guided mode uses configured stops. A recorded one-shot grant after
+    spec approval covers named phases and local merges only. Changes to the spec, host or scope
+    revoke it; permissions, blockers and scope changes still require actual decisions.
+--- a/docs/supporting/codex-usage-feedback/reviewer-continuity/claude-handoff.md
++++ b/docs/supporting/codex-usage-feedback/reviewer-continuity/claude-handoff.md
+@@ -17,16 +17,21 @@
+ surface cannot expose the required controls/counters; propose and review its exact file
+ inventory before coding. Do not import Codex-edition source across the ownership boundary.
+ 
+-Proposed replacement for the Claude addendum's RULE-3 entry, for maintainer/Claude action:
++`claude-protected-wording.diff` is the exact proposed replacement against the current
++attributed `claude/CHARTER.md`, supplied in full in the review packet. It explicitly starts
++a fresh independent reviewer and requires complete evidence for every replacement.
++Only maintainer/Claude action may apply it; Codex has not modified that file.
+ 
+-> - **RULE-3, RULE-12 The reviewer** follows the common preferred-provider/fallback policy.
+->   Start an independent read-only reviewer per subject. Qualified correction turns may
+->   resume that exact session with verified history and complete deltas. Each lap binds
+->   its native turn/result, evidence and findings; both packet and retained-context limits
+->   apply. Replacement sessions preserve subject, findings and remaining laps.
++The existing `codex_lap_meta` helper uses `setdefault` for model/effort from the first
++`turn_context`. Bind each resumed result to its MATCHING native turn_context instead;
++prove turn IDs, model/effort and packet/reply chain for every lap. Do not relabel the first
++turn's values as evidence for later turns. New continued-lap requirements are gated on
++qualified adapter support; unchanged fresh-session legacy records remain valid during
++RC1/RC2 rollout. Inability to verify resume uses the qualified fresh path.
+ 
+ Keep artifacts, UI design, stage clear/approval behavior and edition offerings unchanged.
+ Plan this adapter separately, obtain an independent plan review and maintainer approval,
+ then implementation review. Common changes land only after both editions adapt and all
+-three suites plus cross-host cases pass. A local Codex work-record bridge is not evidence
+-that the Claude edition has adopted continuation or that the plugin is release-ready.
++three suites plus cross-host cases pass. Any later work-record driver is separately included in RC-code before formal use; it
++does not establish Claude-edition integration or release readiness. P2 finishes first
++using the existing fresh route, before any RC product implementation.
+--- /dev/null
++++ b/docs/supporting/codex-usage-feedback/reviewer-continuity/claude-protected-wording.diff
+@@ -0,0 +1,18 @@
++--- a/claude/CHARTER.md
+++++ b/claude/CHARTER.md
++@@ -7,7 +7,14 @@
++ 
++ - **RULE-1 The orchestrator** is one Claude Code session. Its subagents are the plugin's
++   agents, `amc:amc-*`.
++-- **RULE-3 The reviewer** is Codex, run read-only on each document, brief set or change.
+++- **RULE-3, RULE-12 The reviewer** prefers Codex under the common provider/fallback policy.
+++  Each document, brief set or change starts in a fresh independent read-only session with
+++  complete scoped evidence. Qualified correction turns may resume that exact session
+++  with verified history and complete deltas. Continued laps additionally bind native
+++  turns/results and evidence history and check packet plus retained-context limits.
+++  Replacement sessions and provider switches receive complete scoped evidence and
+++  preserve subject, findings and remaining laps. Unavailable continuation retains the
+++  qualified fresh-review route; existing standalone metadata remains valid.
++ - **RULE-13, RULE-27 One question at each stop.** Context can't be cleared
++   programmatically, so at the end of each stage the session commits everything and has the
++   user clear it: by approving the next step with plan mode's clear-context option, which
+--- /dev/null
++++ b/docs/supporting/codex-usage-feedback/reviewer-continuity/r2-i-focused-inventory.json
+@@ -0,0 +1,562 @@
++{
++  "status": "proposed-requires-explicit-owner-approval-of-this-map",
++  "original_inventory": "docs/supporting/codex-usage-feedback/p2/r2-i-entry-inputs.json",
++  "original_inventory_sha256": "7621b61ee7ace9854afcec2fcaee4fa5c15e4201eb7b66349d07348c5c31b31d",
++  "source_revision": "5cbd540c24aad401a157c472b6de46825ca12b66",
++  "original_records": [
++    {
++      "path": "codex/tests/test_iteration.py",
++      "original_sha256": "b76c20f1bbee00a6d8654ce051442573115c4ee5f6d166cb0113d5633a5b4e0d",
++      "disposition": "retained",
++      "reason": "Complete original product/interface body; no omission or excerpt substitution."
++    },
++    {
++      "path": "common/scripts/amc_check.py",
++      "original_sha256": "0b1aca4164ee887324c26c824abda8913c1c5689535feaed8ffa42c9b81fb131",
++      "disposition": "retained",
++      "reason": "Complete original product/interface body; no omission or excerpt substitution."
++    },
++    {
++      "path": "codex/scripts/amc_review.py",
++      "original_sha256": "a72531225a08a47e6707afd33a775f2087a00a5f93ca7bde003f90c2a8ffa566",
++      "disposition": "retained",
++      "reason": "Complete original product/interface body; no omission or excerpt substitution."
++    },
++    {
++      "path": "codex/scripts/amc_state.py",
++      "original_sha256": "a0e9807859bae71b3fabb2db288570d16173ecb1dbe46e629d3bce7f0a32141b",
++      "disposition": "retained",
++      "reason": "Complete original product/interface body; no omission or excerpt substitution."
++    },
++    {
++      "path": "codex/scripts/amc_preflight.py",
++      "original_sha256": "50a3123b9a0c8e488cd0b4fd5179ec66495a54f8dca6d045e7909362459e0b20",
++      "disposition": "retained",
++      "reason": "Complete original product/interface body; no omission or excerpt substitution."
++    },
++    {
++      "path": "codex/codex-defaults.json",
++      "original_sha256": "ab3cd5f352cd5d1eb580919700a725699fbe78b3de51856cc84cffb17af43447",
++      "disposition": "retained",
++      "reason": "Complete original product/interface body; no omission or excerpt substitution."
++    },
++    {
++      "path": "codex/scripts/amc_host.py",
++      "original_sha256": "5cb9789423c131ef1775df9abbbff1d7d348b733f37d55d0b5dcc2da9a0cd627",
++      "disposition": "retained",
++      "reason": "Complete original product/interface body; no omission or excerpt substitution."
++    },
++    {
++      "path": "docs/supporting/codex-usage-feedback/p2/r2-i-claude-context.md",
++      "original_sha256": "6b6e46497f2dd1cfbaf55f65671af5718a5a1f4ac8be359161610a396f0720ef",
++      "disposition": "retained",
++      "reason": "Current authority, complete imported context/helper, actual review finding, or final dependency evidence remains decision-relevant."
++    },
++    {
++      "path": "common/schemas/review.schema.json",
++      "original_sha256": "8d9c7263285738d8adc54716ee408d0ad892132116f22b7482afe0b61f5a8d9f",
++      "disposition": "retained",
++      "reason": "Complete original product/interface body; no omission or excerpt substitution."
++    },
++    {
++      "path": "codex/scripts/amc_review_codex.py",
++      "original_sha256": "e4bba5e9fc9a61554a26e00913305de0c5492fd5c9f5b415ee0e6bfd2057ad8a",
++      "disposition": "retained",
++      "reason": "Complete original product/interface body; no omission or excerpt substitution."
++    },
++    {
++      "path": "codex/scripts/amc_evidence.py",
++      "original_sha256": "c7c02f27cadddf46cef789ba4625de2a45bd208b61cf8371dec37be8ca5a3b47",
++      "disposition": "retained",
++      "reason": "Complete original product/interface body; no omission or excerpt substitution."
++    },
++    {
++      "path": "codex/scripts/amc_usage.py",
++      "original_sha256": "99e9efc6933614d4d42940b5bce82174f76a06326ea4258d390e5a9e0e0eacde",
++      "disposition": "retained",
++      "reason": "Complete original product/interface body; no omission or excerpt substitution."
++    },
++    {
++      "path": "codex/scripts/amc_rpc.py",
++      "original_sha256": "b51cbb026674c70cadb997cbf7addf19c010458ef2881982647e40c8d3c352f9",
++      "disposition": "retained",
++      "reason": "Complete original product/interface body; no omission or excerpt substitution."
++    },
++    {
++      "path": "codex/scripts/amc_paths.py",
++      "original_sha256": "27acd1676da0d9a96229f59d15a7810ca181883bcc0e9a32e4a0e9d6c96362bc",
++      "disposition": "retained",
++      "reason": "Complete original product/interface body; no omission or excerpt substitution."
++    },
++    {
++      "path": "codex/scripts/amc_core.py",
++      "original_sha256": "5fb8a2765204feea59fcb863a461a617b56b0d052febcccfeb12966f1b7113c0",
++      "disposition": "retained",
++      "reason": "Complete original product/interface body; no omission or excerpt substitution."
++    },
++    {
++      "path": "common/scripts/amc_review_policy.py",
++      "original_sha256": "9875a40657eb3cfcb8b0b63dffff637376360fa33fcd65893c83e92002da48a8",
++      "disposition": "retained",
++      "reason": "Complete original product/interface body; no omission or excerpt substitution."
++    },
++    {
++      "path": "codex/scripts/amc_review_budget.py",
++      "original_sha256": "27cee5a60f90f7e6eb386d283ae21eaaa85472673b19126259a52390fa2b4b83",
++      "disposition": "retained",
++      "reason": "Complete original product/interface body; no omission or excerpt substitution."
++    },
++    {
++      "path": "docs/supporting/codex-usage-feedback/p2/r2-authority-context.md",
++      "original_sha256": "ebeab1f1b7b3538b15ca42731abb2bb2390d01959d0158adccf1919b25642a99",
++      "disposition": "retained",
++      "reason": "Current authority, complete imported context/helper, actual review finding, or final dependency evidence remains decision-relevant."
++    },
++    {
++      "path": "docs/supporting/codex-usage-feedback/review-subjects.md",
++      "original_sha256": "d15724190b076d0ca0b89fc95d111e7cffd9d328291880d2f843ff434e253ab0",
++      "disposition": "retained",
++      "reason": "Current authority, complete imported context/helper, actual review finding, or final dependency evidence remains decision-relevant."
++    },
++    {
++      "path": "docs/supporting/codex-usage-feedback/approval.md",
++      "original_sha256": "513b304e3c6ca5eee1afb92452c228988753095b8bf0c2dd5b4469aee57a6397",
++      "disposition": "retained",
++      "reason": "Current authority, complete imported context/helper, actual review finding, or final dependency evidence remains decision-relevant."
++    },
++    {
++      "path": "docs/supporting/codex-usage-feedback/p2/amendment-approval.md",
++      "original_sha256": "2c7210686988538db23241eff5890fa4486e1cbc55f62286cb2316ded781579a",
++      "disposition": "retained",
++      "reason": "Current authority, complete imported context/helper, actual review finding, or final dependency evidence remains decision-relevant."
++    },
++    {
++      "path": "docs/supporting/codex-usage-feedback/p2/amendment-approval-question.json",
++      "original_sha256": "cf9d45863ba7745e54ee8c2ff147dd6078e2f7297f4ef2e3947733ae99211567",
++      "disposition": "retained",
++      "reason": "Current authority, complete imported context/helper, actual review finding, or final dependency evidence remains decision-relevant."
++    },
++    {
++      "path": "docs/supporting/codex-usage-feedback/p2/review-closeout.md",
++      "original_sha256": "87c64a862f2a4f02216b7c51faa45bc287b1ecfc93319b20db9c4743d7ba7192",
++      "disposition": "retained",
++      "reason": "Current authority, complete imported context/helper, actual review finding, or final dependency evidence remains decision-relevant."
++    },
++    {
++      "path": "docs/supporting/codex-usage-feedback/p2/review-validation.json",
++      "original_sha256": "d1c654902e49e15cc447af1d0c49a4957e5227000b96f1a6e80fb3d876fa1e1a",
++      "disposition": "retained",
++      "reason": "Current authority, complete imported context/helper, actual review finding, or final dependency evidence remains decision-relevant."
++    },
++    {
++      "path": "docs/supporting/codex-usage-feedback/reviewer-fallback/qualification/product-probe-3.json",
++      "original_sha256": "153bd0de727645f7f0fa2a4d3a34461765eaf8816be126f455982c830530a2de",
++      "disposition": "replaced",
++      "replacement": "docs/supporting/codex-usage-feedback/p2/r2-b-postcap-native-qualification.json",
++      "reason": "Use the current exact package qualification or current measured usage; historical native execution remains archived. This does not relabel a prior probe as a new attempt."
++    },
++    {
++      "path": "docs/supporting/codex-usage-feedback/reviewer-fallback/qualification/product-probe-3-metadata.json",
++      "original_sha256": "da725bf7ba6a0bacf51bbd3abbd35a3daa0a4092513b2db151caf34b9c48b467",
++      "disposition": "replaced",
++      "replacement": "docs/supporting/codex-usage-feedback/p2/r2-b-postcap-native-qualification.json",
++      "reason": "Use the current exact package qualification or current measured usage; historical native execution remains archived. This does not relabel a prior probe as a new attempt."
++    },
++    {
++      "path": "docs/supporting/codex-usage-feedback/p2/r2-partition-proposal.md",
++      "original_sha256": "08929ad5982bc4fbe52530eab52087258a031dbf39ef9b0d5581e2097a58e4af",
++      "disposition": "retained",
++      "reason": "Current authority, complete imported context/helper, actual review finding, or final dependency evidence remains decision-relevant."
++    },
++    {
++      "path": "docs/supporting/codex-usage-feedback/p2/r2-partition-approval.json",
++      "original_sha256": "4e4d1f11e1cb84494ea478a99f316a35cae06a99e9b9aea12aa6b38a26a86f2a",
++      "disposition": "retained",
++      "reason": "Current authority, complete imported context/helper, actual review finding, or final dependency evidence remains decision-relevant."
++    },
++    {
++      "path": "docs/supporting/codex-usage-feedback/p2/r2-partition-approval.md",
++      "original_sha256": "b9ca40ab1101f75c364f51f56142707734743f253344af6203401327163a7c4a",
++      "disposition": "retained",
++      "reason": "Current authority, complete imported context/helper, actual review finding, or final dependency evidence remains decision-relevant."
++    },
++    {
++      "path": "docs/supporting/codex-usage-feedback/p2/r2-split-declaration.json",
++      "original_sha256": "6415495fcf1ff81832f5760141f142a30d986a4e44775a632019641f2e22cb72",
++      "disposition": "retained",
++      "reason": "Current authority, complete imported context/helper, actual review finding, or final dependency evidence remains decision-relevant."
++    },
++    {
++      "path": "docs/supporting/codex-usage-feedback/p2/r2-partition-adoption.md",
++      "original_sha256": "c0eea4b4c2c795a9a132862c4505057597733dc301bc7db8cfe4567d4264b9ee",
++      "disposition": "retained",
++      "reason": "Current authority, complete imported context/helper, actual review finding, or final dependency evidence remains decision-relevant."
++    },
++    {
++      "path": "docs/supporting/codex-usage-feedback/p2/r2-partition-review-closeout.md",
++      "original_sha256": "8582fdce26aede49d0540d9c44b2e12fc8ac871dad84c7f24d7ba7d12ef9f08e",
++      "disposition": "retained",
++      "reason": "Current authority, complete imported context/helper, actual review finding, or final dependency evidence remains decision-relevant."
++    },
++    {
++      "path": "docs/supporting/codex-usage-feedback/p2/r2-partition-review-validation.json",
++      "original_sha256": "b3c1be64701eb087c8c96cdced3916e2a25294f4ce3ff9f661a5431d8ab91280",
++      "disposition": "retained",
++      "reason": "Current authority, complete imported context/helper, actual review finding, or final dependency evidence remains decision-relevant."
++    },
++    {
++      "path": "docs/supporting/codex-usage-feedback/p2/r2-a-review-closeout.md",
++      "original_sha256": "3b1c3a8a9e019476b0338571777c9f06d201b8aa52c6d4fde53565aab9d27ebf",
++      "disposition": "retained",
++      "reason": "Current authority, complete imported context/helper, actual review finding, or final dependency evidence remains decision-relevant."
++    },
++    {
++      "path": "docs/supporting/codex-usage-feedback/p2/r2-a-review-validation.json",
++      "original_sha256": "25780d40ebe190dca6612bb14962010d9e74e0a223866a5bb4404c87ef77f7e8",
++      "disposition": "retained",
++      "reason": "Current authority, complete imported context/helper, actual review finding, or final dependency evidence remains decision-relevant."
++    },
++    {
++      "path": "docs/supporting/codex-usage-feedback/p2/r2-entry-amendment-proposal.md",
++      "original_sha256": "575a8acc69d4564a7cfd825ca1f143a5429164e4492e6e3185af1a1846affdb3",
++      "disposition": "retained",
++      "reason": "Current authority, complete imported context/helper, actual review finding, or final dependency evidence remains decision-relevant."
++    },
++    {
++      "path": "docs/supporting/codex-usage-feedback/p2/r2-entry-gate-proposal.json",
++      "original_sha256": "2fe15966c382aab1e080af834d066fab7fc3db446ad5decf0195016dc6ac4b2c",
++      "disposition": "retained",
++      "reason": "Current authority, complete imported context/helper, actual review finding, or final dependency evidence remains decision-relevant."
++    },
++    {
++      "path": "docs/supporting/codex-usage-feedback/p2/r2-entry-amendment-approval.json",
++      "original_sha256": "49e4109ca0e76ea8cfda483edcc98144eb00943e5df69f33f8aa6d0eea37fa69",
++      "disposition": "retained",
++      "reason": "Current authority, complete imported context/helper, actual review finding, or final dependency evidence remains decision-relevant."
++    },
++    {
++      "path": "docs/supporting/codex-usage-feedback/p2/r2-entry-amendment-approval.md",
++      "original_sha256": "4a7693284f3957032281451d21944d2def11dfeed53014095cb1668b368423c6",
++      "disposition": "retained",
++      "reason": "Current authority, complete imported context/helper, actual review finding, or final dependency evidence remains decision-relevant."
++    },
++    {
++      "path": "docs/supporting/codex-usage-feedback/p2/r2-entry-amendment-adoption.md",
++      "original_sha256": "88aeff9b2c443e580900d09c4b54d2b54a5cf06bbe253048cd9f2b8f500c9643",
++      "disposition": "retained",
++      "reason": "Current authority, complete imported context/helper, actual review finding, or final dependency evidence remains decision-relevant."
++    },
++    {
++      "path": "docs/supporting/codex-usage-feedback/p2/r2-entry-amendment-review-validation.json",
++      "original_sha256": "3eac2ca031cd01bfde6f27e503e03338247305c8c071102a490c59349a96ada7",
++      "disposition": "retained",
++      "reason": "Current authority, complete imported context/helper, actual review finding, or final dependency evidence remains decision-relevant."
++    },
++    {
++      "path": "docs/supporting/codex-usage-feedback/p2/r2-entry-gate.json",
++      "original_sha256": "9378e1de3e445e54beb5f9201b161afa69ca5761faad6b88684405a41d4e3dcd",
++      "disposition": "retained",
++      "reason": "Current authority, complete imported context/helper, actual review finding, or final dependency evidence remains decision-relevant."
++    },
++    {
++      "path": "docs/supporting/codex-usage-feedback/usage-through-exhaustion.md",
++      "original_sha256": "c738537b137206f58098f00ed5ada1747381e54a82f6da99206aa70d4d85378e",
++      "disposition": "retained",
++      "reason": "Current authority, complete imported context/helper, actual review finding, or final dependency evidence remains decision-relevant."
++    },
++    {
++      "path": "docs/supporting/codex-usage-feedback/usage-through-exhaustion.json",
++      "original_sha256": "2b0a43d100d2f07da1be11c2df2805979340b06d8f92c95aea2d8c89ff859b9b",
++      "disposition": "retained",
++      "reason": "Current authority, complete imported context/helper, actual review finding, or final dependency evidence remains decision-relevant."
++    },
++    {
++      "path": "docs/supporting/codex-usage-feedback/reviewer-fallback/preferred-usage-refresh.json",
++      "original_sha256": "3e850ce4329419221cfddecb08b9b2ab9f072e5fe8eead8c2e97994ab0e43d39",
++      "disposition": "replaced",
++      "replacement": "docs/supporting/codex-usage-feedback/reviewer-fallback/preferred-usage-refresh.json",
++      "reason": "Use the current exact package qualification or current measured usage; historical native execution remains archived. This does not relabel a prior probe as a new attempt."
++    },
++    {
++      "path": "docs/supporting/codex-usage-feedback/p2/r2-b-lap-3-validation.json",
++      "original_sha256": "8b7ac0642a46f8f63cf3c04b82aa3dd400011458eaa6b341f3f570ef11983f9d",
++      "disposition": "archived",
++      "reason": "Superseded checks: retain B post-cap checks and current I checks."
++    },
++    {
++      "path": "docs/supporting/codex-usage-feedback/p2/r2-b-native-qualification.json",
++      "original_sha256": "aecd720302a0a1b1b0a5c163b89058b2baddff6569e7f5d99ecb6acbb54ef3b5",
++      "disposition": "replaced",
++      "replacement": "docs/supporting/codex-usage-feedback/p2/r2-b-postcap-native-qualification.json",
++      "reason": "Use the current exact package qualification or current measured usage; historical native execution remains archived. This does not relabel a prior probe as a new attempt."
++    },
++    {
++      "path": "docs/supporting/codex-usage-feedback/p2/r2-b-lap-3-review-validation.json",
++      "original_sha256": "4f0d3584e5f1a7f9c18d81273639bbbbac953f0934c0d64ba317cb8f3afae5e5",
++      "disposition": "archived",
++      "reason": "Intermediate lap-3 recording details; retain the actual reply and final B settlement with its checked-only correction."
++    },
++    {
++      "path": "docs/supporting/codex-usage-feedback/p2/packet_lossless.py",
++      "original_sha256": "b49dc187ec3d07a4761b9afc15a6feb3a5ecc8533509693ad35dc446ed0b3928",
++      "disposition": "retained",
++      "reason": "Current authority, complete imported context/helper, actual review finding, or final dependency evidence remains decision-relevant."
++    },
++    {
++      "path": "docs/supporting/codex-usage-feedback/reviews/r0-lap-10/reply.json",
++      "original_sha256": "e16cf6f9f4ce25071df87d47c3d4ad1d995df253bf2fd44454a462d75822b0b1",
++      "disposition": "retained",
++      "reason": "Current authority, complete imported context/helper, actual review finding, or final dependency evidence remains decision-relevant."
++    },
++    {
++      "path": "docs/supporting/codex-usage-feedback/reviews/r0-lap-10/metadata.json",
++      "original_sha256": "ac36c3cac526ec7c8d4bc29310d5fb833fed5f698874b8ca778b759666ddf3b6",
++      "disposition": "archived",
++      "reason": "Historical raw native metadata; current signed review-validation and closeout receipts retain actual verdict, identity and accounting. Actual prior reply remains supplied; raw metadata remains committed."
++    },
++    {
++      "path": "docs/supporting/codex-usage-feedback/reviews/r0-lap-11/reply.json",
++      "original_sha256": "e16cf6f9f4ce25071df87d47c3d4ad1d995df253bf2fd44454a462d75822b0b1",
++      "disposition": "retained",
++      "reason": "Current authority, complete imported context/helper, actual review finding, or final dependency evidence remains decision-relevant."
++    },
++    {
++      "path": "docs/supporting/codex-usage-feedback/reviews/r0-lap-11/metadata.json",
++      "original_sha256": "0c193143a5ab3ef306144b12dab75deb84c14a937dbcb0d8235298ebd306ba75",
++      "disposition": "archived",
++      "reason": "Historical raw native metadata; current signed review-validation and closeout receipts retain actual verdict, identity and accounting. Actual prior reply remains supplied; raw metadata remains committed."
++    },
++    {
++      "path": "docs/supporting/codex-usage-feedback/reviews/r2-a-lap-3/reply.json",
++      "original_sha256": "ba07b408dc367c65168f9bf9cb7dc232702561a42449c225ce5cdf3c283c6a12",
++      "disposition": "retained",
++      "reason": "Current authority, complete imported context/helper, actual review finding, or final dependency evidence remains decision-relevant."
++    },
++    {
++      "path": "docs/supporting/codex-usage-feedback/reviews/r2-a-lap-3/metadata.json",
++      "original_sha256": "d2b1181f7f8de7b99ce7cf1f1f2c8e02c716a9397acfaad6fd8fe23243ef023d",
++      "disposition": "archived",
++      "reason": "Historical raw native metadata; current signed review-validation and closeout receipts retain actual verdict, identity and accounting. Actual prior reply remains supplied; raw metadata remains committed."
++    },
++    {
++      "path": "docs/supporting/codex-usage-feedback/reviews/r2-b-lap-1/reply.json",
++      "original_sha256": "7784afee0109fd393f0d3d3bfd2569dd71a99762ea8a5478318b44d3e95b2053",
++      "disposition": "retained",
++      "reason": "Current authority, complete imported context/helper, actual review finding, or final dependency evidence remains decision-relevant."
++    },
++    {
++      "path": "docs/supporting/codex-usage-feedback/reviews/r2-b-lap-1/metadata.json",
++      "original_sha256": "1686ef6a69f271ec2d85339bc1495001ec054148f3ef7aa04d83b080339cdd7a",
++      "disposition": "archived",
++      "reason": "Historical raw native metadata; current signed review-validation and closeout receipts retain actual verdict, identity and accounting. Actual prior reply remains supplied; raw metadata remains committed."
++    },
++    {
++      "path": "docs/supporting/codex-usage-feedback/reviews/r2-b-lap-2/reply.json",
++      "original_sha256": "14b1fff682fe65f661ff6cdd4678dd5a42b202bde73db64e4df0123c7b3991d2",
++      "disposition": "retained",
++      "reason": "Current authority, complete imported context/helper, actual review finding, or final dependency evidence remains decision-relevant."
++    },
++    {
++      "path": "docs/supporting/codex-usage-feedback/reviews/r2-b-lap-2/metadata.json",
++      "original_sha256": "efc5026bf4b142454c7f2cf7d6b6c2b2d030b0a3332d5ca241239ef63523e49c",
++      "disposition": "archived",
++      "reason": "Historical raw native metadata; current signed review-validation and closeout receipts retain actual verdict, identity and accounting. Actual prior reply remains supplied; raw metadata remains committed."
++    },
++    {
++      "path": "docs/supporting/codex-usage-feedback/reviews/r2-b-lap-3/reply.json",
++      "original_sha256": "dd8c3ddc290c9061ece350d62bcd5863de77e5ad84890a12fad6a8deedebdf18",
++      "disposition": "retained",
++      "reason": "Current authority, complete imported context/helper, actual review finding, or final dependency evidence remains decision-relevant."
++    },
++    {
++      "path": "docs/supporting/codex-usage-feedback/reviews/r2-b-lap-3/metadata.json",
++      "original_sha256": "452d13937a7d981b5fd87b1f9d6835b921325b1dfc9f40788b876410d6f79d4c",
++      "disposition": "archived",
++      "reason": "Historical raw native metadata; current signed review-validation and closeout receipts retain actual verdict, identity and accounting. Actual prior reply remains supplied; raw metadata remains committed."
++    },
++    {
++      "path": "docs/supporting/codex-usage-feedback/p2/r2-i-test-fixtures.md",
++      "original_sha256": "c46a060661a9ba0e7bfd0c481583cb8a87898fa6218e4e0080dbfd5a2a8f75c4",
++      "disposition": "retained",
++      "reason": "Current authority, complete imported context/helper, actual review finding, or final dependency evidence remains decision-relevant."
++    },
++    {
++      "path": "docs/supporting/codex-usage-feedback/p2/r2-b-review-closeout.md",
++      "original_sha256": "da49726f0cc7e7903e4dfce3e6be4ac130901d44b0617febc2f01472d99f1b7e",
++      "disposition": "retained",
++      "reason": "Current authority, complete imported context/helper, actual review finding, or final dependency evidence remains decision-relevant."
++    },
++    {
++      "path": "docs/supporting/codex-usage-feedback/p2/r2-b-review-validation.json",
++      "original_sha256": "b151044cf9efb252b1fdba46678cc8f619f885dc6d214906707136341bc720c1",
++      "disposition": "retained",
++      "reason": "Current authority, complete imported context/helper, actual review finding, or final dependency evidence remains decision-relevant."
++    },
++    {
++      "path": "docs/supporting/codex-usage-feedback/p2/r2-b-postcap-validation.json",
++      "original_sha256": "751d164f6780a4a41de8a1443eebbb94a5a13ad665be13948188741bc97681dc",
++      "disposition": "retained",
++      "reason": "Current authority, complete imported context/helper, actual review finding, or final dependency evidence remains decision-relevant."
++    },
++    {
++      "path": "docs/supporting/codex-usage-feedback/p2/r2-b-postcap-native-qualification.json",
++      "original_sha256": "0fa29bb0bd57ca90c309b359e1bc7ac9191ebe80e08f6c3cabdf328e0a322742",
++      "disposition": "retained",
++      "reason": "Current authority, complete imported context/helper, actual review finding, or final dependency evidence remains decision-relevant."
++    },
++    {
++      "path": "docs/supporting/codex-usage-feedback/p2/r2-b-postcap-fix.diff",
++      "original_sha256": "2747be03c15ef4f057f61bcb39726a0a97742095402aaadd3b60feb732c1197a",
++      "disposition": "retained",
++      "reason": "Current authority, complete imported context/helper, actual review finding, or final dependency evidence remains decision-relevant."
++    }
++  ],
++  "additional_existing_records": [
++    {
++      "path": "docs/supporting/codex-usage-feedback/p2/review_r2_i_claude.py",
++      "sha256": "5037e815c69d5b8ff59b6386b58d3576d613ef3c77afd185cd81a993e02a3761",
++      "reason": "Complete open-finding target, current I review/check/diff evidence, or carried A finding needed for integration ownership."
++    },
++    {
++      "path": "docs/supporting/codex-usage-feedback/p2/r2-i-native-qualification.json",
++      "sha256": "65d6daeb97a7703af82bd52903566b7104964cd86488d941875d364f56419bbd",
++      "reason": "Complete open-finding target, current I review/check/diff evidence, or carried A finding needed for integration ownership."
++    },
++    {
++      "path": "docs/supporting/codex-usage-feedback/p2/r2-i-lap-1-validation.json",
++      "sha256": "a73ec12e9da2f6616c4230e798b6d7dc17629cba4ae0d7977859446074599bad",
++      "reason": "Complete open-finding target, current I review/check/diff evidence, or carried A finding needed for integration ownership."
++    },
++    {
++      "path": "docs/supporting/codex-usage-feedback/p2/r2-i-lap-1-fix.diff",
++      "sha256": "85ac5b7abf1cb3e41ff93934b0ddfff9ecb50cd9b00aead5c42417c7df677017",
++      "reason": "Complete open-finding target, current I review/check/diff evidence, or carried A finding needed for integration ownership."
++    },
++    {
++      "path": "docs/supporting/codex-usage-feedback/p2/r2-i-lap-1-review-validation.json",
++      "sha256": "a05c46213fed6f07c5ca21acb22c37460c8182904a2ed816a8bc640d15f834c8",
++      "reason": "Complete open-finding target, current I review/check/diff evidence, or carried A finding needed for integration ownership."
++    },
++    {
++      "path": "docs/supporting/codex-usage-feedback/reviews/r2-i-lap-1/reply.json",
++      "sha256": "87f159a05b7aa9bf89e612e80aefd7eeca6fa3051958e04f141991da5f82069a",
++      "reason": "Complete open-finding target, current I review/check/diff evidence, or carried A finding needed for integration ownership."
++    },
++    {
++      "path": "docs/supporting/codex-usage-feedback/reviews/r2-i-lap-1/metadata.json",
++      "sha256": "e499c3913fccc6961c66a29469635e39f97971e0ea4c7369b71bd403e6d53a8c",
++      "reason": "Complete open-finding target, current I review/check/diff evidence, or carried A finding needed for integration ownership."
++    },
++    {
++      "path": "docs/supporting/codex-usage-feedback/reviews/r2-a-lap-1/reply.json",
++      "sha256": "2d9e360eb28405e70412a098eadff2b46845c8242c445d496f5ad697e627e79b",
++      "reason": "Complete open-finding target, current I review/check/diff evidence, or carried A finding needed for integration ownership."
++    },
++    {
++      "path": "docs/supporting/codex-usage-feedback/reviews/r2-a-lap-2/reply.json",
++      "sha256": "099746a5a894c7bd8e12268fa2e2beb5730830bb531c624bf6a903edd2b86cb7",
++      "reason": "Complete open-finding target, current I review/check/diff evidence, or carried A finding needed for integration ownership."
++    }
++  ],
++  "proposed_existing_inputs": [
++    "codex/tests/test_iteration.py",
++    "common/scripts/amc_check.py",
++    "codex/scripts/amc_review.py",
++    "codex/scripts/amc_state.py",
++    "codex/scripts/amc_preflight.py",
++    "codex/codex-defaults.json",
++    "codex/scripts/amc_host.py",
++    "docs/supporting/codex-usage-feedback/p2/r2-i-claude-context.md",
++    "common/schemas/review.schema.json",
++    "codex/scripts/amc_review_codex.py",
++    "codex/scripts/amc_evidence.py",
++    "codex/scripts/amc_usage.py",
++    "codex/scripts/amc_rpc.py",
++    "codex/scripts/amc_paths.py",
++    "codex/scripts/amc_core.py",
++    "common/scripts/amc_review_policy.py",
++    "codex/scripts/amc_review_budget.py",
++    "docs/supporting/codex-usage-feedback/p2/r2-authority-context.md",
++    "docs/supporting/codex-usage-feedback/review-subjects.md",
++    "docs/supporting/codex-usage-feedback/approval.md",
++    "docs/supporting/codex-usage-feedback/p2/amendment-approval.md",
++    "docs/supporting/codex-usage-feedback/p2/amendment-approval-question.json",
++    "docs/supporting/codex-usage-feedback/p2/review-closeout.md",
++    "docs/supporting/codex-usage-feedback/p2/review-validation.json",
++    "docs/supporting/codex-usage-feedback/p2/r2-b-postcap-native-qualification.json",
++    "docs/supporting/codex-usage-feedback/p2/r2-partition-proposal.md",
++    "docs/supporting/codex-usage-feedback/p2/r2-partition-approval.json",
++    "docs/supporting/codex-usage-feedback/p2/r2-partition-approval.md",
++    "docs/supporting/codex-usage-feedback/p2/r2-split-declaration.json",
++    "docs/supporting/codex-usage-feedback/p2/r2-partition-adoption.md",
++    "docs/supporting/codex-usage-feedback/p2/r2-partition-review-closeout.md",
++    "docs/supporting/codex-usage-feedback/p2/r2-partition-review-validation.json",
++    "docs/supporting/codex-usage-feedback/p2/r2-a-review-closeout.md",
++    "docs/supporting/codex-usage-feedback/p2/r2-a-review-validation.json",
++    "docs/supporting/codex-usage-feedback/p2/r2-entry-amendment-proposal.md",
++    "docs/supporting/codex-usage-feedback/p2/r2-entry-gate-proposal.json",
++    "docs/supporting/codex-usage-feedback/p2/r2-entry-amendment-approval.json",
++    "docs/supporting/codex-usage-feedback/p2/r2-entry-amendment-approval.md",
++    "docs/supporting/codex-usage-feedback/p2/r2-entry-amendment-adoption.md",
++    "docs/supporting/codex-usage-feedback/p2/r2-entry-amendment-review-validation.json",
++    "docs/supporting/codex-usage-feedback/p2/r2-entry-gate.json",
++    "docs/supporting/codex-usage-feedback/usage-through-exhaustion.md",
++    "docs/supporting/codex-usage-feedback/usage-through-exhaustion.json",
++    "docs/supporting/codex-usage-feedback/reviewer-fallback/preferred-usage-refresh.json",
++    "docs/supporting/codex-usage-feedback/p2/packet_lossless.py",
++    "docs/supporting/codex-usage-feedback/reviews/r0-lap-10/reply.json",
++    "docs/supporting/codex-usage-feedback/reviews/r0-lap-11/reply.json",
++    "docs/supporting/codex-usage-feedback/reviews/r2-a-lap-3/reply.json",
++    "docs/supporting/codex-usage-feedback/reviews/r2-b-lap-1/reply.json",
++    "docs/supporting/codex-usage-feedback/reviews/r2-b-lap-2/reply.json",
++    "docs/supporting/codex-usage-feedback/reviews/r2-b-lap-3/reply.json",
++    "docs/supporting/codex-usage-feedback/p2/r2-i-test-fixtures.md",
++    "docs/supporting/codex-usage-feedback/p2/r2-b-review-closeout.md",
++    "docs/supporting/codex-usage-feedback/p2/r2-b-review-validation.json",
++    "docs/supporting/codex-usage-feedback/p2/r2-b-postcap-validation.json",
++    "docs/supporting/codex-usage-feedback/p2/r2-b-postcap-fix.diff",
++    "docs/supporting/codex-usage-feedback/p2/review_r2_i_claude.py",
++    "docs/supporting/codex-usage-feedback/p2/r2-i-native-qualification.json",
++    "docs/supporting/codex-usage-feedback/p2/r2-i-lap-1-validation.json",
++    "docs/supporting/codex-usage-feedback/p2/r2-i-lap-1-fix.diff",
++    "docs/supporting/codex-usage-feedback/p2/r2-i-lap-1-review-validation.json",
++    "docs/supporting/codex-usage-feedback/reviews/r2-i-lap-1/reply.json",
++    "docs/supporting/codex-usage-feedback/reviews/r2-i-lap-1/metadata.json",
++    "docs/supporting/codex-usage-feedback/reviews/r2-a-lap-1/reply.json",
++    "docs/supporting/codex-usage-feedback/reviews/r2-a-lap-2/reply.json"
++  ],
++  "required_at_actual_lap_2": [
++    "This exact owner-approved map and the actual recorded owner decision",
++    "Current plan requirements (C3 in p2/r2-authority-context.md) and actual approved inventory amendment text",
++    "Complete current I candidate source and full original I implementation diff plus complete lap-1-to-lap-2 repair diff",
++    "All six original I findings with responses; latest actual checks, entry estimate and exact dispatch preflight",
++    "Current independently verified native qualification binding and actual usage/route decision; no fictitious I probe",
++    "Updated work driver and corrected native-proof record for I finding 6"
++  ],
++  "unchanged_gates": {
++    "R0": {
++      "used": 11,
++      "limit": 11
++    },
++    "R2-A": {
++      "used": 3,
++      "limit": 3
++    },
++    "R2-B": {
++      "used": 3,
++      "limit": 3
++    },
++    "R2-I": {
++      "used": 1,
++      "limit": 3
++    },
++    "R2-parent": {
++      "used": 7,
++      "limit": 9
++    },
++    "packet_ceiling_including_reserve": 600000,
++    "transport_reserve": 12000
++  },
++  "selection_rules": "Every original product/interface source and complete fixture helper retained; every still-relevant authority and all open-finding targets retained. Replaced raw transport receipts are historical; supplied current receipts are verified against archived originals. New implementation context required by any repair must also be supplied. No archive action deletes files. No unapproved source scope change or extra lap. This map itself is included in I lap 2.",
++  "not_admission": "Measure complete required packet plus planned growth before any I repair, and exact serialization before dispatch. This static map is not a fit claim."
++}
+--- /dev/null
++++ b/docs/supporting/codex-usage-feedback/reviewer-continuity/r2-i-inventory-amendment.md
+@@ -0,0 +1,24 @@
++---
++type: supporting
++summary: Proposed evidence-selection amendment for the two remaining R2-I laps; exact map requires maintainer approval.
++---
++
++# Proposed R2-I evidence amendment
++
++The explicit owner decision will bind `r2-i-focused-inventory.json` and this text by hash.
++It replaces only the accumulated evidence selection for I with the map's required inputs.
++All 16 original product/interface bodies and complete imported test helpers remain; the
++six open I findings and their work-record targets remain. All current authority texts
++and A/B final gate evidence are retained. Only superseded checks and raw historical
++transport metadata are archived or replaced by verified current evidence. Nothing is
++deleted. The complete actual packet, including this amendment, map and owner decision,
++must fit 600,000 bytes including 12,000 reserve before repairs/dispatch as already required.
++
++I uses the existing qualified fresh-session route for laps 2 and 3. No RC product changes
++or continuation driver enter its candidate. No extra R0, R2 or RC-plan lap is granted.
++R0 remains 11/11; A/B/I remain 3/3/1 before the next I review and parent remains 7/9.
++The second I lap still reviews the complete subject; the third checks earlier findings
++and fix diff. Only after P2 settlement can RC implementation begin on that settled source.
++
++The original unapproved 672,000-byte work-ceiling proposal remains superseded. This is
++proposed authority, not an owner decision; actual approval must be recorded before I work.
+--- /dev/null
++++ b/docs/supporting/codex-usage-feedback/reviewer-continuity/lap-2-dispositions.md
+@@ -0,0 +1,85 @@
++---
++type: supporting
++summary: Proposed fixes for all 19 RC-plan lap-1 findings; resolution belongs to the independent reviewer.
++---
++
++# RC-plan lap-1 finding responses
++
++No finding is self-marked resolved. Canonical original reply remains unchanged.
++
++## L1-1
++
++Exact proposed RULE-3 now requires complete scoped evidence for initial, replacement and provider-switch sessions; explicit subject/lap/findings/owner preservation remains.
++
++## L1-2
++
++The manifest covers every previously delivered source/context file and excerpt, including interfaces outside subject paths; changed bodies/diffs are mandatory and inability to rehash stops continuation.
++
++## L1-3
++
++Resolved with simpler serialization than the suggested separate branch: finish P2 on its existing source before RC1 begins. RC-code reviews all later RC bytes from a pinned settled P2 baseline; no prior A/B/I verdict is reused for new RC bytes.
++
++## L1-4
++
++New native turn and chain requirements apply only to continued laps. Existing fresh Claude-host metadata remains compliant until its adapter qualifies.
++
++## L1-5
++
++Persistent outside-Git cwd, empty-directory proof and runtime/native-history binding are in the record; production qualification must restart via a separate Execution using that cwd.
++
++## L1-6
++
++Concrete r2-i-focused-inventory.json maps all 67 original entries. The exact map and amendment require recorded owner approval and inclusion in I lap 2; no original lap allowance changes.
++
++## L1-7
++
++Both finding-6 work targets are explicitly retained with their complete bodies; historical inaccuracy remains visible until the I-owned repair.
++
++## L1-8
++
++Premature P2 bridge removed. Any later continuing_review.py and continuing_ledger.py belong to RC-code and need independent readiness before formal use.
++
++## L1-9
++
++P2 now finishes first using the existing qualified fresh route; failed continuity qualification cannot strand its review. A non-fitting focused I packet still stops for a concrete decision.
++
++## L1-10
++
++Claude result.usage is the additive per-invocation source, keyed by native result ID; modelUsage is cumulative/ignored, message snapshots deduplicated and never treated as final output.
++
++## L1-11
++
++Qualification must start with all production controls and prove their persistence through supported native reads; no proof means fresh-only.
++
++## L1-12
++
++Named known-session native Claude transcript source and persisted user/assistant chain plus result mapping; resumed-invocation model and effort must be proven before continuation is available.
++
++## L1-13
++
++Codex lap binds ordered acknowledgement/control turns and final-review turn; unexpected turns rejected and incomplete chunk sequences require a fresh segment. No chunk-resume implementation inferred.
++
++## L1-14
++
++Counters bind verified native turn/history/profile rather than wall-clock age. The aggregate byte cap is per complete lap; lifetime bytes diagnostic and total-context guard separate.
++
++## L1-15
++
++Safe checkpoint metadata is committed, private bodies ignored and native history external. Missing history on clone/takeover/cleanup forces a complete fresh baseline.
++
++## L1-16
++
++No new setting/default: safe qualified matching sessions continue, otherwise fresh. amc_host.py, amc_rpc.py and test_host_layer.py added to inventory; defaults unchanged.
++
++## L1-17
++
++RC integration has separate RI-Codex and RI-Claude verdicts/budgets with each authoring vendor preferred cross-vendor reviewer under RULE-3; both must pass.
++
++## L1-18
++
++Claude handoff explicitly replaces first turn_context setdefault behavior with matching native-turn context.
++
++## L1-19
++
++Added exact Claude-owned proposed diff against current full claude/CHARTER.md; wording explicitly says fresh. Current full addendum is in lap-2 packet.
++

@@ -1,0 +1,30 @@
+{
+  "subject": "rc-integration/claude",
+  "limit": 5,
+  "completed": [
+    {
+      "lap": 1,
+      "provider": "codex",
+      "session_id": "01a1e3f7-ba15-79a2-8ec6-585b876b6f23",
+      "verdict": "not ready",
+      "evidence": {
+        "reply": {
+          "path": "reviews/rc-integration/claude-lap-1/reply.json",
+          "sha256": "a2301d6f5bfbf72f47d340934a7902a58899bb4734be35cea7dfa753696d2286"
+        },
+        "metadata": {
+          "path": "reviews/rc-integration/claude-lap-1/metadata.json",
+          "sha256": "c9250679f431338498f17b07cc43b7bc95f2cd4cf6ebd89be775355d099e4649"
+        },
+        "prompt": {
+          "path": "reviews/rc-integration/claude-lap-1/prompt.md",
+          "sha256": "727839fe062394c04936be162bfeb5141e84ad754f123bd052f509349e3ccbe3"
+        },
+        "record": {
+          "path": "reviews/rc-integration/claude-lap-1/review.md",
+          "sha256": "a4adb67c0748b83bc64e798bb5be5547f66af8ced3c87741620f3fb05e6e8fe4"
+        }
+      }
+    }
+  ]
+}

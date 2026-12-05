@@ -1,0 +1,182 @@
+{
+  "baseline_candidate": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/candidate-validated-review.md",
+  "baseline_sha256": "ef47e18202f5cfeeb0f6fdf25ca3b979cd5afcb48aa9819d772c411090ca4f0d",
+  "previous_global_lap": 6,
+  "complete_original_diff_bytes": 10509,
+  "complete_original_diff_sha256": "2fd4b76674f944b8b576cd715b309a06311ce05c85ed7a13c1bf65b1a61efc83",
+  "segments": [
+    {
+      "literal": "diff --git a/docs/supporting/claude-reviewer-continuity/astra-model-amendment/candidate-validated-review.md b/docs/supporting/claude-reviewer-continuity/astra-model-amendment/lap-7/candidate.md\nindex 08e4ec9a..0f17ca7f 100644\n--- a/docs/supporting/claude-reviewer-continuity/astra-model-amendment/candidate-validated-review.md\n+++ b/docs/supporting/claude-reviewer-continuity/astra-model-amendment/lap-7/candidate.md\n@@ -74,0 +75 @@ The parent plan is approved: `docs/supporting/codex-usage-feedback/reviewer-cont\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/lap-7/candidate.md",
+      "start": 75,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -157 +158 @@ User:\n-       - a verdict is accepted only after a complete recheck of the native events and rollout. Altered or unknown history fails it (\u00a76.5 step 11).\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/lap-7/candidate.md",
+      "start": 158,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -453 +454 @@ Everything runs under an exclusive non-blocking lock on `<git common dir>/amc-re\n-    - Validate the reply with `core.validate_reply`.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/lap-7/candidate.md",
+      "start": 454,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -455 +456,5 @@ Everything runs under an exclusive non-blocking lock on `<git common dir>/amc-re\n-    - The complete recheck. Otherwise the attempt fails and no reply is kept:\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/lap-7/candidate.md",
+      "start": 456,
+      "count": 5,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -458 +463 @@ Everything runs under an exclusive non-blocking lock on `<git common dir>/amc-re\n-      - every record belongs to this thread's known turns, and the rollout read at the seal is a byte prefix of the final one, so altered or unknown history fails;\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/lap-7/candidate.md",
+      "start": 463,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -459,0 +465 @@ Everything runs under an exclusive non-blocking lock on `<git common dir>/amc-re\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/lap-7/candidate.md",
+      "start": 465,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -478 +484 @@ If step 1 shows that the user-message echo is in neither the notifications nor t\n-  - `native: {turns: [{label, turn_id, request_bytes, wire_sha256, echo_sha256, reply_sha256, last, window}], aggregate_request_bytes, transport_reserve, final_context_tokens, controls_verified, item_types, declared_tools: {names, tools_sha256}, thread_environments: [], tool_activity: \"none\", guarantee: \"accepted-record\"}`, where `turns` begins with the `preflight` turn;\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/lap-7/candidate.md",
+      "start": 484,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -504 +510 @@ If step 1 shows that the user-message echo is in neither the notifications nor t\n-  - The preflight reply is exactly `{\"preflight\": \"ok\"}`, the seal recorded the receipt's exact declared set and an empty `thread_environments`, the recheck found no tool activity, and `reviewer_profile` equals the receipt's.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/lap-7/candidate.md",
+      "start": 510,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -537 +543 @@ If step 1 shows that the user-message echo is in neither the notifications nor t\n-  - Every process is gone and the final turn's completion is persisted, but the attempt is not validated: validate it once from the manifest, then print `import`.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/lap-7/candidate.md",
+      "start": 543,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -559 +565,2 @@ If step 1 shows that the user-message echo is in neither the notifications nor t\n-      - a seal-time rollout that is a byte prefix of the final one.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/lap-7/candidate.md",
+      "start": 565,
+      "count": 2,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -577 +584 @@ If step 1 shows that the user-message echo is in neither the notifications nor t\n-  - each thread's boundary result (the declarations found, and `thread.environments`), with the sha256 of its rollout at the seal and at the end;\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/lap-7/candidate.md",
+      "start": 584,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -720,0 +728,5 @@ The fake app-server is a Python script the test writes to a temporary folder and\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/lap-7/candidate.md",
+      "start": 728,
+      "count": 5,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -725 +737 @@ The fake app-server is a Python script the test writes to a temporary folder and\n-    - A Q1 or Q2 thread whose declared set differs from the others', or whose recheck finds tool activity or altered history, leaves the receipt not `qualified`, and `codex-qualify` prints `FAIL boundary: <why>`.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/lap-7/candidate.md",
+      "start": 737,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -744 +756 @@ The fake app-server is a Python script the test writes to a temporary folder and\n-    - Dead, with a persisted final completion: validated once.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/lap-7/candidate.md",
+      "start": 756,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -841,0 +854 @@ This is RC2's engineering qualification of the Claude edition's own fresh route:\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/lap-7/candidate.md",
+      "start": 854,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -845 +858 @@ This is RC2's engineering qualification of the Claude edition's own fresh route:\n-    - the rollout holds one declared set, unchanged from the preflight to the end, with no tool item and no server request, and its seal-time bytes are a prefix of its final bytes;\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/lap-7/candidate.md",
+      "start": 858,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -857 +870 @@ This is RC2's engineering qualification of the Claude edition's own fresh route:\n-- **N2.** A lap 1 of a synthetic subject of about 200,000 bytes, so that production chunking gives at least two evidence turns, through `codex-review` and the wrapper. The admission records are checked against the native counters, and every request must have kept C + B + R + 12,000 \u2264 600,000. The preflight turn and the seal pass, with the bound declared set and a `thread.environments` of `[]`, and the recheck finds no tool activity; every counter reports the window 475,000, and every `turn_context` names `gpt-6-astra` at `xhigh`, and `config/read` shows the 500,000 request.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/lap-7/candidate.md",
+      "start": 870,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -1066 +1079 @@ RC2 settles when both subjects have settled.\n-  - a thread whose exact declared tool set and empty environment selection are observed by every qualification thread and re-sealed by every dispatch before evidence, with any tool activity failing the attempt and a complete recheck before a verdict is accepted.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/lap-7/candidate.md",
+      "start": 1079,
+      "count": 1,
+      "prefix": "+"
+    }
+  ],
+  "source_inputs": {
+    "docs/supporting/claude-reviewer-continuity/astra-model-amendment/lap-7/candidate.md": {
+      "sha256": "b6ee785a30eded42e19deea71cc4096d6a8a89ddc37e005c05e70a71cebb737d",
+      "bytes": 116142,
+      "lines": 1151
+    }
+  },
+  "new_files_supplied_in_full": [
+    "docs/supporting/claude-reviewer-continuity/astra-model-amendment/review_followup.py",
+    "docs/supporting/claude-reviewer-continuity/astra-model-amendment/lap-7/responses.md"
+  ]
+}

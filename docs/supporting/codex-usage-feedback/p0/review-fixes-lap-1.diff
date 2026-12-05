@@ -1,0 +1,1259 @@
+Existing-file fix diff: 85850728..999d3835. New files are supplied in full as numbered FILE sections; every line in each following file is newly added.
+docs/supporting/codex-usage-feedback/p0/analyze_probes.py
+docs/supporting/codex-usage-feedback/p0/baseline-records.md
+docs/supporting/codex-usage-feedback/p0/enrich_provenance.py
+docs/supporting/codex-usage-feedback/p0/p1-entry-proposal.md
+docs/supporting/codex-usage-feedback/p0/p1-entry-question.md
+docs/supporting/codex-usage-feedback/p0/repair-validation.md
+docs/supporting/codex-usage-feedback/p0/review-dispositions.md
+docs/supporting/codex-usage-feedback/p0/sites-dependencies.json
+docs/supporting/codex-usage-feedback/p0/source-provenance.json
+
+diff --git a/docs/supporting/codex-usage-feedback/p0/capability-inventory.json b/docs/supporting/codex-usage-feedback/p0/capability-inventory.json
+index 2ab4706c..bad6ef1e 100644
+--- a/docs/supporting/codex-usage-feedback/p0/capability-inventory.json
++++ b/docs/supporting/codex-usage-feedback/p0/capability-inventory.json
+@@ -17,7 +17,7 @@
+     "call": {
+       "questions": [
+         {
+-          "title": "For AMC’s question-control check, please select either sample answer. This only tests the selectable-answer UI and makes no project decision.",
++          "title": "For AMC\u2019s question-control check, please select either sample answer. This only tests the selectable-answer UI and makes no project decision.",
+           "options": [
+             "Blue sample",
+             "Green sample"
+@@ -29,7 +29,19 @@
+       "accepted": true
+     },
+     "actual_user_answer": null,
+-    "state": "pending real response; preselection is not an answer"
++    "state": "Closed unanswered after the investigation; no authority inferred",
++    "answer_correlation": "No question ID or option ID accompanies ordinary user messages; a production relay must keep exactly one outstanding pending question and bind the actual response to it, not infer correlation by answer content.",
++    "usage_answer_observation": {
++      "raw": "Yes, extend the allowance",
++      "equals_displayed_option_label": false,
++      "displayed_labels": [
++        "Use remaining allowance for P0",
++        "Wait until 14 November, 07:00 UTC"
++      ],
++      "question_id_returned": false,
++      "option_id_returned": false,
++      "limit": "Colour and usage questions overlapped in this manual P0 investigation; interpretation followed explicit conversational context, not a demonstrated correlated UI protocol."
++    }
+   },
+   "official_sources": [
+     "https://learn.chatgpt.com/docs/app-server#mcp-tool-call-approvals-apps",
+@@ -43,5 +55,13 @@
+     "owning_chat_usage_answer": "Yes, extend the allowance",
+     "answer_provenance": "plain-text user message; no option ID or UI click proof",
+     "synthetic_colour_answer": null
++  },
++  "native_backend_limits": {
++    "cli": "0.167.2",
++    "schema": "EXPERIMENTAL",
++    "collaboration_mode_proved": "plan only",
++    "isOther": true,
++    "wire": "string array; free text indistinguishable from selected label",
++    "required_handling": "Zero or multiple answers cannot select a single authorizing option; preserve raw response and request one unambiguous answer."
+   }
+ }
+diff --git a/docs/supporting/codex-usage-feedback/p0/capture_fixtures.py b/docs/supporting/codex-usage-feedback/p0/capture_fixtures.py
+index 36d3c144..20255a2a 100644
+--- a/docs/supporting/codex-usage-feedback/p0/capture_fixtures.py
++++ b/docs/supporting/codex-usage-feedback/p0/capture_fixtures.py
+@@ -1,6 +1,8 @@
+ #!/usr/bin/env python3
+ """Retain synthetic legacy checkpoints and old-assembler packet sizes for P0."""
++import argparse
+ import hashlib
++import io
+ import json
+ import os
+ from pathlib import Path
+@@ -13,11 +15,29 @@ sys.path.insert(0, str(ROOT / 'codex/scripts'))
+ from amc_core import project_status
+ from amc_manage import initialize
+ from amc_review import evidence
++from amc_run import Controller, Pending
++from amc_pbbm import Relay
++from types import SimpleNamespace
++from unittest.mock import patch
+ 
+ 
+ def main():
+-    root = HERE.parent / 'dump/p0/legacy-fixture'
++    parser = argparse.ArgumentParser()
++    parser.add_argument('--attempt', default='expanded')
++    args = parser.parse_args()
++    assert args.attempt.replace('-', '').isalnum()
++    assert not subprocess.check_output(['git', 'diff', 'eced6859', '--', 'common', 'claude', 'codex'], cwd=ROOT)
++    root = HERE.parent / ('dump/p0/legacy-fixture-' + args.attempt)
+     root.mkdir(parents=True, exist_ok=False)
++    records = root.parent / ('baseline-decisions-' + args.attempt)
++    records.mkdir()
++    captured = []
++    def retain(label, source, producer):
++        target = records / label
++        target.write_bytes(source.read_bytes())
++        captured.append({'path': str(target.relative_to(ROOT)),
++                         'sha256': hashlib.sha256(target.read_bytes()).hexdigest(),
++                         'producer': producer})
+     def git(*args):
+         return subprocess.check_output(['git', '-C', str(root), *args], text=True, stderr=subprocess.PIPE).strip()
+     def write(name, text):
+@@ -53,6 +73,36 @@ def main():
+     brief = ('---\ntype: brief\nsummary: Synthetic sum.\nphase: 1\nwave: 1\nmodel: gpt-6.1-sol\n'
+              'effort: high\ndepends_on: []\nfiles: [sum.py]\ntest: "python3 -m unittest"\nstatus: approved\n---\n\n# Sum\n')
+     write('docs/phase-1/wave-1/sum.md', brief); checkpoint('mid-wave', 'build')
++    # Exercise baseline writers before any P1 runtime edit; these are fixture answers.
++    controller = Controller(root, output=lambda *a, **k: None)
++    with patch('sys.stdin.isatty', return_value=False):
++        try: controller.question('Synthetic baseline choice; no authority', ['approve', 'stop'])
++        except Pending: pass
++        else: raise AssertionError('Expected unanswered baseline controller state')
++    retain('controller-pending-v1.json', controller.path, 'baseline Controller.question')
++    pending = json.loads(controller.path.read_text())['pending']
++    relay_root = records / 'relay'; relay_root.mkdir()
++    envelope = {'id': pending['id'], 'answer': 'stop'}
++    (records / 'legacy-answer-envelope.json').write_text(json.dumps(envelope) + '\n')
++    captured.append({'path': str((records / 'legacy-answer-envelope.json').relative_to(ROOT)),
++                     'sha256': hashlib.sha256((records / 'legacy-answer-envelope.json').read_bytes()).hexdigest(),
++                     'producer': 'synthetic client serialization consumed by unchanged baseline Relay'})
++    relay = Relay(SimpleNamespace(path=relay_root), stdin=io.StringIO(json.dumps(envelope) + '\n'), stdout=io.StringIO())
++    try: assert relay.question(pending) == 'stop'
++    finally: relay.close()
++    retain('legacy-relay-events.jsonl', relay_root / 'events.jsonl', 'baseline Relay.question')
++    answered = Controller(root, input_fn=lambda q, o: 'stop', output=lambda *a, **k: None)
++    reply = answered.question('Synthetic answered baseline choice; no authority', ['approve', 'stop'])
++    retain('answered-decision-v1.md', root / reply['record'], 'baseline Controller.question and decision')
++    joined = Controller(root, input_fn=lambda q, o: o[0], output=lambda *a, **k: None)
++    response = joined._request('item/tool/requestUserInput', {'questions': [{
++        'id': 'synthetic-joined', 'question': 'Synthetic joined label; no authority',
++        'options': [{'label': 'Blue sample', 'description': 'Synthetic blue'},
++                    {'label': 'Green sample', 'description': 'Synthetic green'}]}]})
++    assert response['answers']['synthetic-joined']['answers'] == ['Blue sample — Synthetic blue']
++    retain('joined-label-decision-v1.md', root / joined.state['answers'][-1], 'baseline Controller._request joined label/description')
++    retain('controller-answered-v1.json', joined.path, 'baseline Controller after both answered decisions')
++    commit('retain synthetic baseline decisions')
+     base = git('rev-parse', 'HEAD')
+     write('sum.py', 'def total(values):\n    return sum(values)\n')
+     commit('synthetic code change')
+@@ -83,10 +133,14 @@ def main():
+     commit('synthetic closeout'); git('switch', '-q', 'main'); git('merge', '--ff-only', 'amc/phase-1')
+     status = project_status(root); assert status['stage'] == 'done'
+     snapshots.append({'label': 'completed-deliverable', 'head': git('rev-parse', 'HEAD'),
+-                      'stage': status['stage'], 'branch': status['branch']})
++                      'stage': status['stage'], 'branch': status['branch'],
++                      'files': {p: hashlib.sha256((root / p).read_bytes()).hexdigest() for p in git('ls-files').splitlines()}})
+     report = {'fixture_source': 'unchanged baseline runtime, synthetic records only',
+               'source_commit': subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip(),
++              'runtime_baseline': 'eced6859; common/claude/codex diff asserted empty',
++              'script_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+               'fixture': str(root.relative_to(ROOT)), 'checkpoints': snapshots, 'packets': packets,
++              'baseline_decision_records': captured,
+               'candidate_visible_budget': 672000,
+               'real_packet_comparison': [
+                   {'label': 'successful AMC plan', 'bytes': 361671, 'admitted': True},
+diff --git a/docs/supporting/codex-usage-feedback/p0/claude-probes-attempt-2.json b/docs/supporting/codex-usage-feedback/p0/claude-probes-attempt-2.json
+index 4b5de364..cfc1ddcd 100644
+--- a/docs/supporting/codex-usage-feedback/p0/claude-probes-attempt-2.json
++++ b/docs/supporting/codex-usage-feedback/p0/claude-probes-attempt-2.json
+@@ -58,7 +58,25 @@
+       },
+       "context_window": 1000000,
+       "max_output_tokens": 128000,
+-      "stream_sha256": "be7313cf94052842eb2da607cdbb6a78473e8cea14ab166158ebbf7bb3c5536a"
++      "stream_sha256": "be7313cf94052842eb2da607cdbb6a78473e8cea14ab166158ebbf7bb3c5536a",
++      "provenance": {
++        "source_commit": "de22b34a",
++        "scripts": [
++          {
++            "path": "docs/supporting/codex-usage-feedback/p0/probe_claude.py",
++            "retained_revision": "de22b34a",
++            "sha256": "a5119d683a91c91951af6ff0bafc2b3090173feaf9a146e81b9b1441afbdc4a8"
++          },
++          {
++            "path": "docs/supporting/codex-usage-feedback/p0/usage_scope.py",
++            "retained_revision": "de22b34a",
++            "sha256": "43dd70fe660966cebf294b6eeb93e38f3a7471abdf411839a82cb5ffdaca4ee0"
++          }
++        ],
++        "annotation": "Added after R0 lap 1 from Git-retained script bytes and the execution sequence; measurements and original raw streams unchanged. A script retained in a later commit was present uncommitted at execution."
++      },
++      "candidate_profile_sha256": "bc8c95ba5adeef87660eb48f2a1ab67e04a22fe7b91e2b58136d25567b5dd675",
++      "counter_method": "post-hoc per-request native usage; no pre-dispatch counter"
+     },
+     {
+       "case": "prose",
+@@ -116,7 +134,25 @@
+       },
+       "context_window": 1000000,
+       "max_output_tokens": 128000,
+-      "stream_sha256": "1ba68dcdf31e49729ad701f14e157d56bf347949c290ec04a7b04b4b50016701"
++      "stream_sha256": "1ba68dcdf31e49729ad701f14e157d56bf347949c290ec04a7b04b4b50016701",
++      "provenance": {
++        "source_commit": "de22b34a",
++        "scripts": [
++          {
++            "path": "docs/supporting/codex-usage-feedback/p0/probe_claude.py",
++            "retained_revision": "de22b34a",
++            "sha256": "a5119d683a91c91951af6ff0bafc2b3090173feaf9a146e81b9b1441afbdc4a8"
++          },
++          {
++            "path": "docs/supporting/codex-usage-feedback/p0/usage_scope.py",
++            "retained_revision": "de22b34a",
++            "sha256": "43dd70fe660966cebf294b6eeb93e38f3a7471abdf411839a82cb5ffdaca4ee0"
++          }
++        ],
++        "annotation": "Added after R0 lap 1 from Git-retained script bytes and the execution sequence; measurements and original raw streams unchanged. A script retained in a later commit was present uncommitted at execution."
++      },
++      "candidate_profile_sha256": "bc8c95ba5adeef87660eb48f2a1ab67e04a22fe7b91e2b58136d25567b5dd675",
++      "counter_method": "post-hoc per-request native usage; no pre-dispatch counter"
+     },
+     {
+       "case": "code",
+@@ -174,7 +210,25 @@
+       },
+       "context_window": 1000000,
+       "max_output_tokens": 128000,
+-      "stream_sha256": "5b6c85d5b730fc4d9299a81d6a1b8dc020e5f1a4f28c45841ca7bd8754659265"
++      "stream_sha256": "5b6c85d5b730fc4d9299a81d6a1b8dc020e5f1a4f28c45841ca7bd8754659265",
++      "provenance": {
++        "source_commit": "de22b34a",
++        "scripts": [
++          {
++            "path": "docs/supporting/codex-usage-feedback/p0/probe_claude.py",
++            "retained_revision": "de22b34a",
++            "sha256": "a5119d683a91c91951af6ff0bafc2b3090173feaf9a146e81b9b1441afbdc4a8"
++          },
++          {
++            "path": "docs/supporting/codex-usage-feedback/p0/usage_scope.py",
++            "retained_revision": "de22b34a",
++            "sha256": "43dd70fe660966cebf294b6eeb93e38f3a7471abdf411839a82cb5ffdaca4ee0"
++          }
++        ],
++        "annotation": "Added after R0 lap 1 from Git-retained script bytes and the execution sequence; measurements and original raw streams unchanged. A script retained in a later commit was present uncommitted at execution."
++      },
++      "candidate_profile_sha256": "bc8c95ba5adeef87660eb48f2a1ab67e04a22fe7b91e2b58136d25567b5dd675",
++      "counter_method": "post-hoc per-request native usage; no pre-dispatch counter"
+     },
+     {
+       "case": "hex",
+@@ -232,7 +286,25 @@
+       },
+       "context_window": 1000000,
+       "max_output_tokens": 128000,
+-      "stream_sha256": "0fa7d2274df4e3ed33f0ae4e68c80ecf20738c77011d9989cda99f69f3691813"
++      "stream_sha256": "0fa7d2274df4e3ed33f0ae4e68c80ecf20738c77011d9989cda99f69f3691813",
++      "provenance": {
++        "source_commit": "de22b34a",
++        "scripts": [
++          {
++            "path": "docs/supporting/codex-usage-feedback/p0/probe_claude.py",
++            "retained_revision": "de22b34a",
++            "sha256": "a5119d683a91c91951af6ff0bafc2b3090173feaf9a146e81b9b1441afbdc4a8"
++          },
++          {
++            "path": "docs/supporting/codex-usage-feedback/p0/usage_scope.py",
++            "retained_revision": "de22b34a",
++            "sha256": "43dd70fe660966cebf294b6eeb93e38f3a7471abdf411839a82cb5ffdaca4ee0"
++          }
++        ],
++        "annotation": "Added after R0 lap 1 from Git-retained script bytes and the execution sequence; measurements and original raw streams unchanged. A script retained in a later commit was present uncommitted at execution."
++      },
++      "candidate_profile_sha256": "bc8c95ba5adeef87660eb48f2a1ab67e04a22fe7b91e2b58136d25567b5dd675",
++      "counter_method": "post-hoc per-request native usage; no pre-dispatch counter"
+     },
+     {
+       "case": "unicode",
+@@ -290,7 +362,25 @@
+       },
+       "context_window": 1000000,
+       "max_output_tokens": 128000,
+-      "stream_sha256": "5a2c3cc6fe4ed3a67441fa18d21fdeebe2705cd4a0f41e8fa0d4dfe445f1f36c"
++      "stream_sha256": "5a2c3cc6fe4ed3a67441fa18d21fdeebe2705cd4a0f41e8fa0d4dfe445f1f36c",
++      "provenance": {
++        "source_commit": "de22b34a",
++        "scripts": [
++          {
++            "path": "docs/supporting/codex-usage-feedback/p0/probe_claude.py",
++            "retained_revision": "de22b34a",
++            "sha256": "a5119d683a91c91951af6ff0bafc2b3090173feaf9a146e81b9b1441afbdc4a8"
++          },
++          {
++            "path": "docs/supporting/codex-usage-feedback/p0/usage_scope.py",
++            "retained_revision": "de22b34a",
++            "sha256": "43dd70fe660966cebf294b6eeb93e38f3a7471abdf411839a82cb5ffdaca4ee0"
++          }
++        ],
++        "annotation": "Added after R0 lap 1 from Git-retained script bytes and the execution sequence; measurements and original raw streams unchanged. A script retained in a later commit was present uncommitted at execution."
++      },
++      "candidate_profile_sha256": "bc8c95ba5adeef87660eb48f2a1ab67e04a22fe7b91e2b58136d25567b5dd675",
++      "counter_method": "post-hoc per-request native usage; no pre-dispatch counter"
+     },
+     {
+       "case": "structured",
+@@ -348,7 +438,25 @@
+       },
+       "context_window": 1000000,
+       "max_output_tokens": 128000,
+-      "stream_sha256": "3024999b146e2d9baa0c17c415275afcf4a685324f3700e754d03e58c3b23d53"
++      "stream_sha256": "3024999b146e2d9baa0c17c415275afcf4a685324f3700e754d03e58c3b23d53",
++      "provenance": {
++        "source_commit": "de22b34a",
++        "scripts": [
++          {
++            "path": "docs/supporting/codex-usage-feedback/p0/probe_claude.py",
++            "retained_revision": "de22b34a",
++            "sha256": "a5119d683a91c91951af6ff0bafc2b3090173feaf9a146e81b9b1441afbdc4a8"
++          },
++          {
++            "path": "docs/supporting/codex-usage-feedback/p0/usage_scope.py",
++            "retained_revision": "de22b34a",
++            "sha256": "43dd70fe660966cebf294b6eeb93e38f3a7471abdf411839a82cb5ffdaca4ee0"
++          }
++        ],
++        "annotation": "Added after R0 lap 1 from Git-retained script bytes and the execution sequence; measurements and original raw streams unchanged. A script retained in a later commit was present uncommitted at execution."
++      },
++      "candidate_profile_sha256": "bc8c95ba5adeef87660eb48f2a1ab67e04a22fe7b91e2b58136d25567b5dd675",
++      "counter_method": "post-hoc per-request native usage; no pre-dispatch counter"
+     }
+   ],
+   "usage_exception": true,
+@@ -370,5 +478,23 @@
+     "host_reserve": 100000,
+     "safety_margin": 100000,
+     "visible_byte_estimate_budget": 672000
+-  }
++  },
++  "provenance": {
++    "source_commit": "de22b34a",
++    "scripts": [
++      {
++        "path": "docs/supporting/codex-usage-feedback/p0/probe_claude.py",
++        "retained_revision": "de22b34a",
++        "sha256": "a5119d683a91c91951af6ff0bafc2b3090173feaf9a146e81b9b1441afbdc4a8"
++      },
++      {
++        "path": "docs/supporting/codex-usage-feedback/p0/usage_scope.py",
++        "retained_revision": "de22b34a",
++        "sha256": "43dd70fe660966cebf294b6eeb93e38f3a7471abdf411839a82cb5ffdaca4ee0"
++      }
++    ],
++    "annotation": "Added after R0 lap 1 from Git-retained script bytes and the execution sequence; measurements and original raw streams unchanged. A script retained in a later commit was present uncommitted at execution."
++  },
++  "candidate_profile_sha256": "bc8c95ba5adeef87660eb48f2a1ab67e04a22fe7b91e2b58136d25567b5dd675",
++  "counter_method": "post-hoc per-request native usage; no pre-dispatch counter"
+ }
+diff --git a/docs/supporting/codex-usage-feedback/p0/claude-probes.json b/docs/supporting/codex-usage-feedback/p0/claude-probes.json
+index 76ae464f..95134d15 100644
+--- a/docs/supporting/codex-usage-feedback/p0/claude-probes.json
++++ b/docs/supporting/codex-usage-feedback/p0/claude-probes.json
+@@ -50,14 +50,24 @@
+       },
+       "context_window": 1000000,
+       "max_output_tokens": 128000,
+-      "stream_sha256": "91a266d2f5485354906a1c38a75a6a7fe402e3f387413919632bf6d891d8903e"
++      "stream_sha256": "91a266d2f5485354906a1c38a75a6a7fe402e3f387413919632bf6d891d8903e",
++      "provenance": {
++        "source_commit": "eced6859",
++        "scripts": [],
++        "annotation": "Added after R0 lap 1 from Git-retained script bytes and the execution sequence; measurements and original raw streams unchanged. A script retained in a later commit was present uncommitted at execution."
++      }
+     },
+     {
+       "case": "prose",
+       "visible_bytes": 4524,
+       "usage_admission": "stop: claude_10080 92.0% resets 1794639600",
+       "prompt_sha256": "b24cff97282b2df69b191749631089e0b1abbe4799a53befcfd5424b0edbc007",
+-      "state": "usage-stop"
++      "state": "usage-stop",
++      "provenance": {
++        "source_commit": "eced6859",
++        "scripts": [],
++        "annotation": "Added after R0 lap 1 from Git-retained script bytes and the execution sequence; measurements and original raw streams unchanged. A script retained in a later commit was present uncommitted at execution."
++      }
+     }
+   ],
+   "usage_exception": false,
+@@ -70,5 +80,12 @@
+     "unicode",
+     "structured"
+   ],
+-  "max_request_bytes": 8192
++  "max_request_bytes": 8192,
++  "provenance": {
++    "source_commit": "eced6859",
++    "scripts": [],
++    "annotation": "Added after R0 lap 1 from Git-retained script bytes and the execution sequence; measurements and original raw streams unchanged. A script retained in a later commit was present uncommitted at execution.",
++    "script_limit": "Initial stopped attempt did not retain its exact script bytes. The later c1705b69 script adds resume/metadata support and is not an exact execution binding. The fully measured attempt 2 has exact committed script bindings and supplies qualification evidence."
++  },
++  "counter_method": "post-hoc per-request native usage; no pre-dispatch counter"
+ }
+diff --git a/docs/supporting/codex-usage-feedback/p0/compatibility-failure.json b/docs/supporting/codex-usage-feedback/p0/compatibility-failure.json
+index f05355a6..00502893 100644
+--- a/docs/supporting/codex-usage-feedback/p0/compatibility-failure.json
++++ b/docs/supporting/codex-usage-feedback/p0/compatibility-failure.json
+@@ -12,5 +12,301 @@
+   "whole_file_deduplication_saves_inputs": 0,
+   "candidate_visible_bytes": 672000,
+   "candidate_rejects_successful_retry": true,
+-  "limits": "Observed counts are historical metadata, not a counter for new content; no revised profile qualified"
++  "limits": "Observed counts are historical metadata, not a counter for new content; no revised profile qualified",
++  "successful_retry_counters": {
++    "input_tokens": 2,
++    "cache_read_input_tokens": 0,
++    "cache_creation_input_tokens": 809069,
++    "output_tokens": 35863,
++    "input_total_including_cache": 809071,
++    "iterations": [
++      {
++        "input_tokens": 2,
++        "output_tokens": 35863,
++        "cache_read_input_tokens": 0,
++        "cache_creation_input_tokens": 809069,
++        "cache_creation": {
++          "ephemeral_5m_input_tokens": 0,
++          "ephemeral_1h_input_tokens": 809069
++        },
++        "type": "message"
++      }
++    ]
++  },
++  "comparison_packets": [
++    {
++      "subject": "plan-lap-1",
++      "state": "validated",
++      "visible_bytes": 361671,
++      "metadata_sha256": "f3333b66f18452b6f253485dc287f785ca53eb6e3a55f2a1e8882fa61bad3f0f",
++      "native_counters": {
++        "input_tokens": 2,
++        "cache_read_input_tokens": 0,
++        "cache_creation_input_tokens": 136724,
++        "output_tokens": 64248,
++        "input_total_including_cache": 136726,
++        "iterations": [
++          {
++            "input_tokens": 2,
++            "output_tokens": 64248,
++            "cache_read_input_tokens": 0,
++            "cache_creation_input_tokens": 136724,
++            "cache_creation": {
++              "ephemeral_5m_input_tokens": 0,
++              "ephemeral_1h_input_tokens": 136724
++            },
++            "type": "message"
++          }
++        ]
++      }
++    },
++    {
++      "subject": "plan-lap-2",
++      "state": "validated",
++      "visible_bytes": 185945,
++      "metadata_sha256": "7366d09ff9193559b96f8fc88403b9459b3b3233c57d219cd1e8f8ea333077a1",
++      "native_counters": {
++        "input_tokens": 2,
++        "cache_read_input_tokens": 2592,
++        "cache_creation_input_tokens": 68380,
++        "output_tokens": 42366,
++        "input_total_including_cache": 70974,
++        "iterations": [
++          {
++            "input_tokens": 2,
++            "output_tokens": 42366,
++            "cache_read_input_tokens": 2592,
++            "cache_creation_input_tokens": 68380,
++            "cache_creation": {
++              "ephemeral_5m_input_tokens": 0,
++              "ephemeral_1h_input_tokens": 68380
++            },
++            "type": "message"
++          }
++        ]
++      }
++    },
++    {
++      "subject": "plan-lap-3",
++      "state": "usage-stop",
++      "visible_bytes": 43088,
++      "native_counters": null,
++      "reason": "No native completed request recorded"
++    },
++    {
++      "subject": "plan-lap-3-attempt-2",
++      "state": "validated",
++      "visible_bytes": 43693,
++      "metadata_sha256": "f25b846b80e9f6aca7eaf46143119856887d932b28ea89dd285bf9fd65985a95",
++      "native_counters": {
++        "input_tokens": 2,
++        "cache_read_input_tokens": 2592,
++        "cache_creation_input_tokens": 16968,
++        "output_tokens": 29871,
++        "input_total_including_cache": 19562,
++        "iterations": [
++          {
++            "input_tokens": 2,
++            "output_tokens": 29871,
++            "cache_read_input_tokens": 2592,
++            "cache_creation_input_tokens": 16968,
++            "cache_creation": {
++              "ephemeral_5m_input_tokens": 0,
++              "ephemeral_1h_input_tokens": 16968
++            },
++            "type": "message"
++          }
++        ]
++      }
++    },
++    {
++      "subject": "plan-lap-4",
++      "state": "validated",
++      "visible_bytes": 33976,
++      "metadata_sha256": "9b473ca9504e22184d467ee0db135ad144dfc0bae820076bdd672c14694e6003",
++      "native_counters": {
++        "input_tokens": 2,
++        "cache_read_input_tokens": 2592,
++        "cache_creation_input_tokens": 12942,
++        "output_tokens": 20489,
++        "input_total_including_cache": 15536,
++        "iterations": [
++          {
++            "input_tokens": 2,
++            "output_tokens": 20489,
++            "cache_read_input_tokens": 2592,
++            "cache_creation_input_tokens": 12942,
++            "cache_creation": {
++              "ephemeral_5m_input_tokens": 0,
++              "ephemeral_1h_input_tokens": 12942
++            },
++            "type": "message"
++          }
++        ]
++      }
++    },
++    {
++      "subject": "plan-lap-5",
++      "state": "validated",
++      "visible_bytes": 25116,
++      "metadata_sha256": "919e1974de5ee8c8145e7b806e7121e3708efea38fcaeb32affee8266718b928",
++      "native_counters": {
++        "input_tokens": 2,
++        "cache_read_input_tokens": 2592,
++        "cache_creation_input_tokens": 9503,
++        "output_tokens": 12082,
++        "input_total_including_cache": 12097,
++        "iterations": [
++          {
++            "input_tokens": 2,
++            "output_tokens": 12082,
++            "cache_read_input_tokens": 2592,
++            "cache_creation_input_tokens": 9503,
++            "cache_creation": {
++              "ephemeral_5m_input_tokens": 0,
++              "ephemeral_1h_input_tokens": 9503
++            },
++            "type": "message"
++          }
++        ]
++      }
++    },
++    {
++      "subject": "r0-lap-1",
++      "state": "validated",
++      "visible_bytes": 219871,
++      "metadata_sha256": "ea4a42d47ae440b92ebe0362102ec2d405495574b6172d26892586e984043c19",
++      "native_counters": {
++        "input_tokens": 2,
++        "cache_read_input_tokens": 2592,
++        "cache_creation_input_tokens": 84402,
++        "output_tokens": 48026,
++        "input_total_including_cache": 86996,
++        "iterations": [
++          {
++            "input_tokens": 2,
++            "output_tokens": 48026,
++            "cache_read_input_tokens": 2592,
++            "cache_creation_input_tokens": 84402,
++            "cache_creation": {
++              "ephemeral_5m_input_tokens": 0,
++              "ephemeral_1h_input_tokens": 84402
++            },
++            "type": "message"
++          }
++        ]
++      }
++    },
++    {
++      "subject": "project-p failed-original",
++      "state": "failed",
++      "source_manifest": "~/Projects/project-p/docs/supporting/temp/amc/review-build-phase-1-20261110T124613-f504cbd37086/manifest.json",
++      "source_manifest_sha256": "ebb430bae7830e0d0199942a9c5e5ce987fb306f4865b641b6532fa3d221ddd6",
++      "bundle_bytes": 2329382,
++      "visible_bytes_including_schema": 2334478,
++      "native_counters": {
++        "input_tokens": 0,
++        "cache_read_input_tokens": 0,
++        "cache_creation_input_tokens": 0,
++        "output_tokens": 0,
++        "input_total_including_cache": null,
++        "iterations": []
++      },
++      "native_counter_limit": "Refused request; zero/absent usage counters are not its context size",
++      "provider_reported_context_tokens": 1061402,
++      "context_count_source": "Previously verified provider failure, also recorded in docs/supporting/amc-notes.md"
++    },
++    {
++      "subject": "project-p retry-lap-1",
++      "state": "validated",
++      "source_manifest": "~/Projects/project-p/docs/supporting/temp/amc/review-build-phase-1-20261111T005007-aab0a1bdbeed/manifest.json",
++      "source_manifest_sha256": "859da1ae198617ae234a5cdce1db0c31e43a0bf37c95eff56826ca371fa67b67",
++      "bundle_bytes": 1858019,
++      "visible_bytes_including_schema": 1864149,
++      "native_counters": {
++        "input_tokens": 2,
++        "cache_read_input_tokens": 0,
++        "cache_creation_input_tokens": 809069,
++        "output_tokens": 35863,
++        "input_total_including_cache": 809071,
++        "iterations": [
++          {
++            "input_tokens": 2,
++            "output_tokens": 35863,
++            "cache_read_input_tokens": 0,
++            "cache_creation_input_tokens": 809069,
++            "cache_creation": {
++              "ephemeral_5m_input_tokens": 0,
++              "ephemeral_1h_input_tokens": 809069
++            },
++            "type": "message"
++          }
++        ]
++      }
++    },
++    {
++      "subject": "project-p retry-lap-2",
++      "state": "validated",
++      "source_manifest": "~/Projects/project-p/docs/supporting/temp/amc/review-build-phase-1-20261111T011556-2904e3b0fbc9/manifest.json",
++      "source_manifest_sha256": "21b40f49698563927d471e4fe2f59475f769c4fc7e38679a4c389b9bfde60dd1",
++      "bundle_bytes": 2185433,
++      "visible_bytes_including_schema": 2195857,
++      "native_counters": {
++        "input_tokens": 2,
++        "cache_read_input_tokens": 2592,
++        "cache_creation_input_tokens": 953817,
++        "output_tokens": 25059,
++        "input_total_including_cache": 956411,
++        "iterations": [
++          {
++            "input_tokens": 2,
++            "output_tokens": 25059,
++            "cache_read_input_tokens": 2592,
++            "cache_creation_input_tokens": 953817,
++            "cache_creation": {
++              "ephemeral_5m_input_tokens": 0,
++              "ephemeral_1h_input_tokens": 953817
++            },
++            "type": "message"
++          }
++        ]
++      }
++    },
++    {
++      "subject": "project-p retry-lap-3",
++      "state": "validated",
++      "source_manifest": "~/Projects/project-p/docs/supporting/temp/amc/review-build-phase-1-20261111T012729-09dfb270b415/manifest.json",
++      "source_manifest_sha256": "2566e940486c977642c241944222380f872a0915644c40f830d99f672080ad54",
++      "bundle_bytes": 609428,
++      "visible_bytes_including_schema": 618227,
++      "native_counters": {
++        "input_tokens": 2,
++        "cache_read_input_tokens": 2592,
++        "cache_creation_input_tokens": 283456,
++        "output_tokens": 3664,
++        "input_total_including_cache": 286050,
++        "iterations": [
++          {
++            "input_tokens": 2,
++            "output_tokens": 3664,
++            "cache_read_input_tokens": 2592,
++            "cache_creation_input_tokens": 283456,
++            "cache_creation": {
++              "ephemeral_5m_input_tokens": 0,
++              "ephemeral_1h_input_tokens": 283456
++            },
++            "type": "message"
++          }
++        ]
++      }
++    }
++  ],
++  "arithmetic": {
++    "context_window": 1000000,
++    "successful_retry_input_total": 809071,
++    "output_reserve": 128000,
++    "remaining_for_host_and_safety": 62929,
++    "candidate_host_plus_safety": 200000,
++    "conclusion": "An exact counter alone cannot admit this request with the candidate reserves"
++  }
+ }
+diff --git a/docs/supporting/codex-usage-feedback/p0/fixtures-and-packets.json b/docs/supporting/codex-usage-feedback/p0/fixtures-and-packets.json
+index 44fbdb40..dc9f6274 100644
+--- a/docs/supporting/codex-usage-feedback/p0/fixtures-and-packets.json
++++ b/docs/supporting/codex-usage-feedback/p0/fixtures-and-packets.json
+@@ -1,11 +1,13 @@
+ {
+   "fixture_source": "unchanged baseline runtime, synthetic records only",
+-  "source_commit": "eced68599c1150ae52aa0868e490a577c2570ee7",
+-  "fixture": "docs/supporting/codex-usage-feedback/dump/p0/legacy-fixture",
++  "source_commit": "85850728ab236efab10d735fa0e3113599850325",
++  "runtime_baseline": "eced6859; common/claude/codex diff asserted empty",
++  "script_sha256": "afc65ed4df23ee0310631345126e2a8c2c94585c22488ae243538f594aa819b9",
++  "fixture": "docs/supporting/codex-usage-feedback/dump/p0/legacy-fixture-expanded",
+   "checkpoints": [
+     {
+       "label": "draft-intake",
+-      "head": "6cc3a3a4b670903b687aaa3477ded945bd1dd56e",
++      "head": "31b635c69a9dd9ddd4571958b160e24462f271de",
+       "stage": "intake",
+       "branch": "main",
+       "files": {
+@@ -19,7 +21,7 @@
+     },
+     {
+       "label": "approved-spec",
+-      "head": "3fb1ca2aee3799ab7f36bb204757403cb463c429",
++      "head": "66cb6e157eb48680b6cbd447ee8cb25e41d1ee9c",
+       "stage": "plan",
+       "branch": "main",
+       "files": {
+@@ -34,7 +36,7 @@
+     },
+     {
+       "label": "revised-spec-draft",
+-      "head": "9b64f7902ea9c6a214d5df8daf5f7f86a9446915",
++      "head": "04e25cbb4395722033def548f50f77b244d30d2d",
+       "stage": "spec",
+       "branch": "main",
+       "files": {
+@@ -49,7 +51,7 @@
+     },
+     {
+       "label": "mid-wave",
+-      "head": "af9a3c3f9db51355ad0859eb08cfb31bbf0a9269",
++      "head": "d54854ba58cd98b982a1a8df8649f9c4c9f105c4",
+       "stage": "build",
+       "branch": "amc/phase-1",
+       "files": {
+@@ -66,9 +68,24 @@
+     },
+     {
+       "label": "completed-deliverable",
+-      "head": "c9d98917d2fe137a471ac39300eee49e4ae4216d",
++      "head": "0fe2cfe96775e696841b71e9eb5008c6206600b4",
+       "stage": "done",
+-      "branch": "main"
++      "branch": "main",
++      "files": {
++        "README.md": "f7a891a88bbe140f3b29d2532cc7762ecc10292b676a6abcf84a11df00981395",
++        "amc-codex.json": "45c94009234f3105787423bbe89d0788b2c563dd9c3d63373756ec0cf91930fa",
++        "amc.json": "78a82ee56b7756cbc52e5dc7992aba84fe5ca0d701bf2675a489942e668eb5ee",
++        "docs/phase-1/closeout.md": "29c77aff28c38e4add54d296de8734d9a0520b5ca73b3913c7421fbc65fdfacc",
++        "docs/phase-1/plan.md": "a5673f77be3203515f510ac6dce14a8b88a00c9409d307c0ccc15823fa02915d",
++        "docs/phase-1/wave-1/sum.md": "dcc95a42fc3b90af9ed235ad07fa6bdbb288d4e9bf2cea20a7c26684e249decc",
++        "docs/spec.md": "4b401bb6e85addecb279b5f964c289a6d86cc70380e6149d2dae79c0863e6f28",
++        "docs/supporting/decisions/1794516131049673533.md": "fd2528cd1cd8a4a0e133ed37c5adc6e6d86e753906ffdad442fb67015ba6da05",
++        "docs/supporting/decisions/1794516131082099762.md": "6d65b754ea543ffb40a0a29c6596ea275d5668e7c941177de2d9292836ea8c9f",
++        "docs/supporting/intake.md": "5b82edd9facc6ddb49f537917366b5303ed86f2cf12e0d3319383018ad5c1a9b",
++        "docs/supporting/temp/.gitignore": "aae815b9313ef60fb99d51bec324f3de1cea5256d6bbf58a660578b3e2d5815c",
++        "docs/supporting/temp/README.md": "7909875cd96e6fd97c9e145b28ae318237454777ffe12e73c67a4502e12d70b6",
++        "sum.py": "3251dbf18617cd67c47707cb9bd1611dbac212ff0ee9814a75b8ce1f34b85aad"
++      }
+     }
+   ],
+   "packets": [
+@@ -78,13 +95,13 @@
+         {
+           "path": "docs/supporting/intake.md",
+           "source": "project",
+-          "revision": "b4192b1637ee7c0a60422cff66c426097d0babfd",
++          "revision": "04ebc8ad4954883b674f70b3521b92368a449792",
+           "hash": "5b82edd9facc6ddb49f537917366b5303ed86f2cf12e0d3319383018ad5c1a9b"
+         },
+         {
+           "path": "docs/spec.md",
+           "source": "project",
+-          "revision": "b4192b1637ee7c0a60422cff66c426097d0babfd",
++          "revision": "04ebc8ad4954883b674f70b3521b92368a449792",
+           "hash": "4b401bb6e85addecb279b5f964c289a6d86cc70380e6149d2dae79c0863e6f28"
+         }
+       ],
+@@ -100,13 +117,13 @@
+         {
+           "path": "docs/spec.md",
+           "source": "project",
+-          "revision": "b4192b1637ee7c0a60422cff66c426097d0babfd",
++          "revision": "04ebc8ad4954883b674f70b3521b92368a449792",
+           "hash": "4b401bb6e85addecb279b5f964c289a6d86cc70380e6149d2dae79c0863e6f28"
+         },
+         {
+           "path": "docs/phase-1/plan.md",
+           "source": "project",
+-          "revision": "b4192b1637ee7c0a60422cff66c426097d0babfd",
++          "revision": "04ebc8ad4954883b674f70b3521b92368a449792",
+           "hash": "a5673f77be3203515f510ac6dce14a8b88a00c9409d307c0ccc15823fa02915d"
+         }
+       ],
+@@ -122,19 +139,19 @@
+         {
+           "path": "docs/spec.md",
+           "source": "project",
+-          "revision": "b4192b1637ee7c0a60422cff66c426097d0babfd",
++          "revision": "04ebc8ad4954883b674f70b3521b92368a449792",
+           "hash": "4b401bb6e85addecb279b5f964c289a6d86cc70380e6149d2dae79c0863e6f28"
+         },
+         {
+           "path": "docs/phase-1/plan.md",
+           "source": "project",
+-          "revision": "b4192b1637ee7c0a60422cff66c426097d0babfd",
++          "revision": "04ebc8ad4954883b674f70b3521b92368a449792",
+           "hash": "a5673f77be3203515f510ac6dce14a8b88a00c9409d307c0ccc15823fa02915d"
+         },
+         {
+           "path": "docs/phase-1/wave-1/sum.md",
+           "source": "project",
+-          "revision": "b4192b1637ee7c0a60422cff66c426097d0babfd",
++          "revision": "04ebc8ad4954883b674f70b3521b92368a449792",
+           "hash": "c93c0f4508c543e58095ac463fac83abb832e7f4fb6e26e08429909f892a976c"
+         }
+       ],
+@@ -150,30 +167,62 @@
+         {
+           "path": "docs/spec.md",
+           "source": "project",
+-          "revision": "b4192b1637ee7c0a60422cff66c426097d0babfd",
++          "revision": "04ebc8ad4954883b674f70b3521b92368a449792",
+           "hash": "4b401bb6e85addecb279b5f964c289a6d86cc70380e6149d2dae79c0863e6f28"
+         },
+         {
+           "path": "docs/phase-1/wave-1/sum.md",
+           "source": "project",
+-          "revision": "b4192b1637ee7c0a60422cff66c426097d0babfd",
++          "revision": "04ebc8ad4954883b674f70b3521b92368a449792",
+           "hash": "c93c0f4508c543e58095ac463fac83abb832e7f4fb6e26e08429909f892a976c"
+         },
+         {
+           "path": "sum.py",
+           "source": "project",
+-          "revision": "b4192b1637ee7c0a60422cff66c426097d0babfd",
++          "revision": "04ebc8ad4954883b674f70b3521b92368a449792",
+           "hash": "3251dbf18617cd67c47707cb9bd1611dbac212ff0ee9814a75b8ce1f34b85aad"
+         }
+       ],
+       "revisions": {
+-        "base": "af9a3c3f9db51355ad0859eb08cfb31bbf0a9269",
+-        "head": "b4192b1637ee7c0a60422cff66c426097d0babfd"
++        "base": "c72e5bb277058fee87a638b9dee750cbdfaa8831",
++        "head": "04ebc8ad4954883b674f70b3521b92368a449792"
+       },
+       "bundle_bytes": 2340,
+       "visible_bytes": 4190,
+       "admitted_by_candidate": true,
+-      "packet_sha256": "1e6576562be14a1462c60d552b29725af4b8d3083f595dabffe3b55dfb81452a"
++      "packet_sha256": "137034cc50c418c2c50093ff6e6652fbe8d4899e5da4e703f778ec0c96fa6218"
++    }
++  ],
++  "baseline_decision_records": [
++    {
++      "path": "docs/supporting/codex-usage-feedback/dump/p0/baseline-decisions-expanded/controller-pending-v1.json",
++      "sha256": "17faf98faf32e700562337b8d3ccc2a20f9bcfa84ee1bb0ff464c5691ae2a9a8",
++      "producer": "baseline Controller.question"
++    },
++    {
++      "path": "docs/supporting/codex-usage-feedback/dump/p0/baseline-decisions-expanded/legacy-answer-envelope.json",
++      "sha256": "6d6413a6cced890f47ff545069530eff61439e5e358d4a74c2e2fe38935de8c1",
++      "producer": "synthetic client serialization consumed by unchanged baseline Relay"
++    },
++    {
++      "path": "docs/supporting/codex-usage-feedback/dump/p0/baseline-decisions-expanded/legacy-relay-events.jsonl",
++      "sha256": "565cfac091907e01f9d4868d0215ff08ae3ab63027886020a637579868746313",
++      "producer": "baseline Relay.question"
++    },
++    {
++      "path": "docs/supporting/codex-usage-feedback/dump/p0/baseline-decisions-expanded/answered-decision-v1.md",
++      "sha256": "fd2528cd1cd8a4a0e133ed37c5adc6e6d86e753906ffdad442fb67015ba6da05",
++      "producer": "baseline Controller.question and decision"
++    },
++    {
++      "path": "docs/supporting/codex-usage-feedback/dump/p0/baseline-decisions-expanded/joined-label-decision-v1.md",
++      "sha256": "6d65b754ea543ffb40a0a29c6596ea275d5668e7c941177de2d9292836ea8c9f",
++      "producer": "baseline Controller._request joined label/description"
++    },
++    {
++      "path": "docs/supporting/codex-usage-feedback/dump/p0/baseline-decisions-expanded/controller-answered-v1.json",
++      "sha256": "8a3fd4241373cb6f8fe1e32adfcb897323cd1d30b9ca8e7bcef50b7732586616",
++      "producer": "baseline Controller after both answered decisions"
+     }
+   ],
+   "candidate_visible_budget": 672000,
+diff --git a/docs/supporting/codex-usage-feedback/p0/native-question.json b/docs/supporting/codex-usage-feedback/p0/native-question.json
+index b9ea4df3..93e8d8ff 100644
+--- a/docs/supporting/codex-usage-feedback/p0/native-question.json
++++ b/docs/supporting/codex-usage-feedback/p0/native-question.json
+@@ -57,5 +57,16 @@
+   "effort": "high",
+   "turn_status": "completed",
+   "finished": 1794515197.6671395,
+-  "limitation": "Backend protocol verified; fixture selected label is not native UI click evidence"
++  "limitation": "Backend protocol verified; fixture selected label is not native UI click evidence",
++  "provenance": {
++    "source_commit": "de22b34a",
++    "scripts": [
++      {
++        "path": "docs/supporting/codex-usage-feedback/p0/probe_native_question.py",
++        "retained_revision": "925202da",
++        "sha256": "185509d52202b199485b54ffbeb819498073b65250f6fc7e0a4a8e47ef58ad08"
++      }
++    ],
++    "annotation": "Added after R0 lap 1 from Git-retained script bytes and the execution sequence; measurements and original raw streams unchanged. A script retained in a later commit was present uncommitted at execution."
++  }
+ }
+diff --git a/docs/supporting/codex-usage-feedback/p0/probe-analysis.json b/docs/supporting/codex-usage-feedback/p0/probe-analysis.json
+index 05c20eae..09ace8f9 100644
+--- a/docs/supporting/codex-usage-feedback/p0/probe-analysis.json
++++ b/docs/supporting/codex-usage-feedback/p0/probe-analysis.json
+@@ -1,4 +1,12 @@
+ {
++  "generator": "p0/analyze_probes.py",
++  "generator_sha256": "c7e6487628571bebb0ba1472ad27c860f09bbb5b4eac44621466af973d89dd86",
++  "input_sha256": "2160030a81610b28aedf62f972d90912b2cf6ba8037827302050ab68ccd9b4d0",
++  "counter_method": "per-request input_tokens + cache_read_input_tokens + cache_creation_input_tokens, each once; maximum across requests",
++  "predicates": {
++    "total_check": "actual_peak_input <= visible_bytes + host_reserve",
++    "marginal_check": "actual_peak_input - baseline_peak <= visible_bytes - baseline_visible_bytes"
++  },
+   "observations": [
+     {
+       "case": "baseline",
+@@ -6,7 +14,8 @@
+       "actual_peak_input": 3292,
+       "added_bytes": 0,
+       "added_tokens": 0,
+-      "estimate_check": true,
++      "total_check": true,
++      "marginal_check": true,
+       "context_window": 1000000,
+       "max_output_tokens": 128000
+     },
+@@ -16,7 +25,8 @@
+       "actual_peak_input": 4088,
+       "added_bytes": 2760,
+       "added_tokens": 796,
+-      "estimate_check": true,
++      "total_check": true,
++      "marginal_check": true,
+       "context_window": 1000000,
+       "max_output_tokens": 128000
+     },
+@@ -26,7 +36,8 @@
+       "actual_peak_input": 4289,
+       "added_bytes": 2100,
+       "added_tokens": 997,
+-      "estimate_check": true,
++      "total_check": true,
++      "marginal_check": true,
+       "context_window": 1000000,
+       "max_output_tokens": 128000
+     },
+@@ -36,7 +47,8 @@
+       "actual_peak_input": 5841,
+       "added_bytes": 3899,
+       "added_tokens": 2549,
+-      "estimate_check": true,
++      "total_check": true,
++      "marginal_check": true,
+       "context_window": 1000000,
+       "max_output_tokens": 128000
+     },
+@@ -46,7 +58,8 @@
+       "actual_peak_input": 4309,
+       "added_bytes": 2590,
+       "added_tokens": 1017,
+-      "estimate_check": true,
++      "total_check": true,
++      "marginal_check": true,
+       "context_window": 1000000,
+       "max_output_tokens": 128000
+     },
+@@ -56,7 +69,8 @@
+       "actual_peak_input": 4258,
+       "added_bytes": 1840,
+       "added_tokens": 966,
+-      "estimate_check": true,
++      "total_check": true,
++      "marginal_check": true,
+       "context_window": 1000000,
+       "max_output_tokens": 128000
+     }
+diff --git a/docs/supporting/codex-usage-feedback/p0/probe_questions.py b/docs/supporting/codex-usage-feedback/p0/probe_questions.py
+index 664ef0eb..79808e03 100644
+--- a/docs/supporting/codex-usage-feedback/p0/probe_questions.py
++++ b/docs/supporting/codex-usage-feedback/p0/probe_questions.py
+@@ -77,10 +77,10 @@ def main():
+         'scope': 'synthetic local transport only; not a native chat selection or project decision',
+         'terminal': {'raw_answer': 'keep guided', 'returned_type': 'string', 'preserved': True},
+         'relay': {'disconnected_question_preserved': True, 'same_id_resume': True,
+-                  'stale_id_rejected': True, 'raw_answer': answer, 'selected_option_id': None},
++                  'wrong_id_rejected': True, 'raw_answer': answer, 'selected_option_id': None},
+         'native_chat_ui_response': 'pending owning-conversation user answer',
+         'app_server_wire': 'generated native schemas inspected; no model-driven UI round trip claimed'}, indent=2) + '\n')
+-    print('PASS: actual terminal preserves raw answer; relay disconnect/resume keeps ID and rejects stale ID')
++    print('PASS: actual terminal preserves raw answer; relay disconnect/resume keeps ID and rejects unrelated ID')
+ 
+ 
+ if __name__ == '__main__':
+diff --git a/docs/supporting/codex-usage-feedback/p0/question-probes.json b/docs/supporting/codex-usage-feedback/p0/question-probes.json
+index 92a59611..76a8c9ec 100644
+--- a/docs/supporting/codex-usage-feedback/p0/question-probes.json
++++ b/docs/supporting/codex-usage-feedback/p0/question-probes.json
+@@ -8,10 +8,22 @@
+   "relay": {
+     "disconnected_question_preserved": true,
+     "same_id_resume": true,
+-    "stale_id_rejected": true,
+     "raw_answer": "Blue sample",
+-    "selected_option_id": null
++    "selected_option_id": null,
++    "wrong_id_rejected": true,
++    "limits": "Unrelated wrong-id only; no consumed, expired or duplicate-ID replay was tested"
+   },
+   "native_chat_ui_response": "pending owning-conversation user answer",
+-  "app_server_wire": "generated native schemas inspected; no model-driven UI round trip claimed"
++  "app_server_wire": "generated native schemas inspected; no model-driven UI round trip claimed",
++  "provenance": {
++    "source_commit": "eced6859",
++    "scripts": [
++      {
++        "path": "docs/supporting/codex-usage-feedback/p0/probe_questions.py",
++        "retained_revision": "c1705b69",
++        "sha256": "ab1cf1f9bf2559fe3e719dfb53b0cf5add5dc2f151562ed3f06f68e40423cb3f"
++      }
++    ],
++    "annotation": "Added after R0 lap 1 from Git-retained script bytes and the execution sequence; measurements and original raw streams unchanged. A script retained in a later commit was present uncommitted at execution."
++  }
+ }
+diff --git a/docs/supporting/codex-usage-feedback/p0/report.md b/docs/supporting/codex-usage-feedback/p0/report.md
+index 62794c3c..745d0d7d 100644
+--- a/docs/supporting/codex-usage-feedback/p0/report.md
++++ b/docs/supporting/codex-usage-feedback/p0/report.md
+@@ -1,13 +1,14 @@
+ ---
+ type: supporting
+-summary: P0 baselines, synthetic measurements and native question protocol checks complete; candidate review profile fails compatibility and R0 review remains pending.
++summary: P0 measurements complete; R0 lap 1 corrections prepared, with P1 sizing decision pending and P2 profile compatibility failed.
+ ---
+ 
+ # P0 capability and baseline report — 2026-11-12
+ 
+ Authority: [maintainer approval](../approval.md) of [plan.md](../plan.md), recorded in
+ `eced6859`. Work stays on `codex/deliverable-plan`. No runtime or protected charter/addendum
+-bytes changed. This report is **not yet independently reviewed** under R0. P1 has not started.
++bytes changed. R0 lap 1 returned **not ready**; its corrections await follow-up review.
++P1 has not started.
+ 
+ ## Baseline and retained compatibility fixtures
+ 
+@@ -32,6 +33,14 @@ and four full old-assembler smoke packets (spec, plan, brief set and code with s
+ Their complete prompt/schema sizes are 3,760, 3,777, 4,046 and 4,190 bytes. These small
+ fixtures establish shape and resumption baselines, not general large-packet qualification.
+ 
++The expanded capture asserts the current common/Claude/Codex runtime is identical to
++`eced6859` before invoking its actual writers. It additionally retains a v1 controller
++pending state, legacy answer envelope consumed by Relay, Relay event log, written answer
++and joined `label — description` decision, and answered controller state. Every artifact
++has a path/hash/producer in `baseline_decision_records`; [baseline-records.md](baseline-records.md)
++supplies their complete synthetic contents. The completed checkpoint now has
++all tracked file hashes. Earlier scratch and committed fixture inventories remain intact.
++
+ ## Questions: observed contracts and proof limits
+ 
+ The installed Codex CLI is `0.167.2`. Its native `generate-json-schema --experimental`
+@@ -44,14 +53,19 @@ also describes option-bearing questions; the local schemas establish this instal
+ The current AMC relay joins label and description into one answer string. The existing
+ terminal returns raw free text. [question-probes.json](question-probes.json) records an
+ actual PTY call preserving `keep guided`, and synthetic relay EOF/reconnect preserving the
+-pending ID while rejecting a stale answer. These tests do not create project authority.
++pending ID while rejecting an unrelated wrong ID. Consumed/expired/duplicate-ID replay
++was not tested by that probe. These tests do not create project authority.
+ The complete baseline suite also covers the existing controller recovery cases.
+ 
+ The owning conversation exposes `request_user_input_async` with string options. The
+ colour question remains unanswered; no preselected answer was inferred. A subsequent
+ real usage question had selectable options and received the owner's plain-text answer
+-`Yes, extend the allowance`, without an option ID or selection-provenance field. It
+-establishes text delivery, not a UI-click claim. The recorded P0 usage decision interprets
++`Yes, extend the allowance`, without a question ID, option ID or selection-provenance field. It
++establishes text delivery, not a UI-click claim. It does not equal either displayed option
++label; [usage-question.md](usage-question.md) preserves them. The colour and usage questions
++overlapped in this manual investigation, so content/context supplied attribution. P1 must
++instead keep one outstanding pending question per relay and bind the response to that
++record; ordinary incoming text cannot establish question correlation on its own. The recorded P0 usage decision interprets
+ that actual owner instruction; no synthetic response grants project authority.
+ 
+ [probe_native_question.py](probe_native_question.py) additionally exercised the installed
+@@ -60,12 +74,20 @@ app server in an isolated read-only protocol fixture. Exactly one native
+ label-only answer round-tripped successfully and the turn completed. Actual model/effort,
+ request and fixture response are in [native-question.json](native-question.json). No product
+ work was delegated and no shell/file/subagent action ran in that fixture. Native backend
+-protocol is verified; physical UI clicks are not. [capability-inventory.json](capability-inventory.json)
++protocol is verified only in `plan` collaboration mode on Codex `0.167.2`. The schema is
++EXPERIMENTAL; the actual request included `isOther: true`, and selected labels/free text
++are indistinguishable in its string-array response. Zero or multiple strings require
++explicit handling without selecting an authorizing option. Physical UI clicks and native
++question availability in default mode are not proved. [capability-inventory.json](capability-inventory.json)
+ records the original schema inspection; this live probe adds evidence to that checkpoint.
+ 
+ ## Counting route and provisional profile
+ 
+-Claude Code remains `2.1.322`; the observed model is `claude-opus-5-5` at `xhigh`.
++Claude Code remains `2.1.322`; the measured request observes model `claude-opus-5-5`.
++`xhigh` was requested through `--effort`/`CLAUDE_CODE_EFFORT_LEVEL` and confirmed by a
++separate `/effort status` call with identical flags. The measured request's wire metadata
++does not expose effort; all six synthetic calls report zero thinking tokens. This is
++configuration/status evidence, not an observed per-request effort field.
+ CLI help and the [official command reference](https://code.claude.com/docs/en/commands)
+ show current-context inspection, not a documented arbitrary pre-dispatch counter on this
+ route. Anthropic documents [message token counting](https://platform.claude.com/docs/en/build-with-claude/token-counting)
+@@ -78,12 +100,22 @@ isolated tool-free CLI. The first attempt completed its baseline, then normal ad
+ stopped at 92% weekly use. That historical stop remains in [claude-probes.json](claude-probes.json).
+ The owner explicitly extended the allowance in [usage-authorization.md](usage-authorization.md).
+ A fresh attempt then completed all six probes, preserving original and scoped admission
+-per request with the unchanged committed decision hash; five-hour/provider limits stayed
+-in force and persistent settings were not edited.
++per request with the unchanged committed decision hash. The first attempt-2 dispatch had
++unknown/stale five-hour and weekly readings; no fresh short-window check was possible.
++The normal host rule (`codex/reference/host-codex.md:176-186`, also supplied as source
++context) warns and continues on unknown windows. Later known short-window stops remain
++enforced and provider errors remain authoritative; unknown is not successful enforcement.
++Persistent settings were not edited.
+ 
+ [claude-probes-attempt-2.json](claude-probes-attempt-2.json) binds actual CLI, model, package,
+ profile, schema, session and raw stream hashes. [probe-wire-evidence.json](probe-wire-evidence.json)
+-retains native usage/result/isolation fields, without private reasoning text. Analysis uses
++retains native usage/result/isolation fields, without private reasoning text.
++Provenance annotations bind the execution source revision and retained script hashes;
++they were reconstructed after R0 lap 1 and explicitly say when a script was uncommitted
++at execution. Attempt 2 binds the exact committed probe/usage helper from `de22b34a`.
++The initial stopped attempt lacks exact script bytes and is historical only.
++[source-provenance.json](source-provenance.json) records an empty runtime diff against
++approved `91661b9b` and the retained CLI-help capture hash. Analysis uses
+ per-request input + cache-read + cache-create counters once, not cumulative session totals:
+ 
+ | Case | Visible bytes including schema | Peak actual input | Added tokens vs baseline |
+@@ -98,17 +130,23 @@ per-request input + cache-read + cache-create counters once, not cumulative sess
+ Every case reports a 1M window and 128k maximum output. Marginal input growth stays below
+ added UTF-8 bytes in these samples, and observed total input fits visible-byte estimate
+ plus the separate host reserve. Hidden CLI/schema context is not mistaken for visible
+-text. [probe-analysis.json](probe-analysis.json) records these empirical checks; they do
+-not establish a tokenizer theorem or qualify the profile against routine larger packets.
++text. [analyze_probes.py](analyze_probes.py), whose hash is recorded in
++[probe-analysis.json](probe-analysis.json), reproduces both predicates: total peak input
++<= visible bytes + host reserve, and marginal input growth <= marginal visible bytes.
++This does not claim total input <= visible bytes. These samples do not establish a
++tokenizer theorem or qualify the profile against routine larger packets.
+ 
+ The candidate profile remains 1 token per visible UTF-8 byte, 128k output reserve,
+ 100k host reserve and 100k safety margin: 672,000 visible bytes at a 1M window.
+ It admits the successful 361,671-byte AMC plan and rejects the 2,329,382-byte historical
+ overflow. **It also rejects project-p's successful 1,858,019-byte retry.** Historical
+-native metadata reports 809,071 input tokens for that completed request. All 81 input
++native metadata reports input 2 + cache read 0 + cache creation 809,069 = **809,071**
++input tokens for that completed request, plus 35,863 output tokens. All 81 input
+ file hashes are distinct, so whole-file deduplication does not fix this example.
+ [compatibility-failure.json](compatibility-failure.json) retains the locally inspected
+-source references and measurements; live-project contents were not uploaded or copied.
++source references, separate counters and locally recorded successful/failed packet sizes,
++including full prompt/schema bytes. Failed-request zero/absent usage is not a context-size
++measurement. Live-project contents were not uploaded or copied.
+ 
+ P0/C3's compatibility gate therefore fails. No profile was selected or qualified. P2
+ cannot land with this candidate. Raising a cap, changing estimation/reserves, accepting
+@@ -117,7 +155,10 @@ design and requires the prescribed review and maintainer decision. Completing th
+ probes alone cannot fix the known historical incompatibility. A revision must demonstrate
+ an admissible bounded route for routine and in-flight evidence while rejecting unsafe
+ requests; supported counting and explicitly reviewed partitioning are investigation paths,
+-not capabilities this report claims to have qualified.
++not capabilities this report claims to have qualified. An exact counter alone cannot
++fix the current arithmetic: 1,000,000 - 809,071 - 128,000 = **62,929** tokens for host
++plus safety, versus the candidate's 200,000. A revision must address reserves and/or
++reviewed partitioning as well as counting.
+ 
+ ## Sites
+ 
+@@ -126,6 +167,16 @@ hash are recorded. [sites-tools.json](sites-tools.json) retains eight exact adve
+ tool declarations. They bind saved versions to pushed source commits, distinguish saved
+ versions from deployments and provide owner-private deployment operations. The installed
+ skill describes local source preparation and archive packaging.
++[sites-dependencies.json](sites-dependencies.json) retains the exposed status, write-
++credential, general deploy and site-list declarations. `list_available_access_groups`
++is not exposed in this owning surface; its availability cannot be assumed.
++
++P6/C4 must treat advertised `source_repository_credential.token` (create/get/list and
++credential refresh) and `get_site.siwc_bypass_bearer_token` as credentials, excluding them
++from committed bindings, receipts, projection and exported design records. The tool/skill
++guidance publishes by default and can advertise publish-on-push; the approved AMC opt-in,
++private-trial and publication boundaries must govern any future invocation. No response
++containing actual credentials was requested for this inspection.
+ 
+ This is contract inspection only. No Site, credential, deployment, source upload or access
+ change was requested. Access/export/version/update/resume behavior still requires the
+@@ -134,11 +185,17 @@ owning conversation. P6's native/local fallback remains the planned default.
+ 
+ ## Next execution boundary
+ 
+-The finite local and native P0 checks are complete, with explicit limits above. Obtain
+-R0 Claude review of this report, probes, fixtures and selected-profile outcome before
+-P1. No profile is selected: the approved P0/C3 gate explicitly blocks P2 on a routine
+-regression. R0 must assess the evidence and its claimed P1 readiness without waiving
+-that gate or treating the failed profile as an accepted limitation.
++The finite local and native P0 checks are complete, with explicit limits above. R0 lap 1
++returned not ready; the first blocking finding requires an explicit P1 review-sizing
++basis because no qualified routine-packet profile exists. [p1-entry-proposal.md](p1-entry-proposal.md)
++inventories the complete planned R1 evidence: 344,472 estimated visible bytes with a
++proposed 350,000-byte ceiling. Both are below the historical 361,671-byte success and
++the provisional 672,000-byte estimate bound, without claiming qualification. Maintainer
++acceptance of this substitute basis is still pending; **P1 remains blocked**. R0 must
++confirm the repairs and any actual decision before implementation starts. No profile is
++selected: the approved P0/C3 gate explicitly blocks P2 on a routine regression. R0 must
++assess the evidence and its claimed P1 readiness without waiving that gate or treating
++the failed profile as an accepted limitation.
+ 
+ The protected amendments remain a maintainer action before affected lifecycle/Sites
+ steps. Implementation-plan approval is already recorded and need not be repeated.
+diff --git a/docs/supporting/codex-usage-feedback/p0/review-source-context.md b/docs/supporting/codex-usage-feedback/p0/review-source-context.md
+index 1f394db0..aa1ead41 100644
+--- a/docs/supporting/codex-usage-feedback/p0/review-source-context.md
++++ b/docs/supporting/codex-usage-feedback/p0/review-source-context.md
+@@ -216,3 +216,22 @@ Lines 259-279:
+ 278:
+ 279:
+ ```
++
++## codex/reference/host-codex.md
++
++Original lines 174-186:
++```text
++174: Controller: call `amc_usage` with provider `codex` for the actual worker batch or `claude`
++175: for a lap, and `count`. It refreshes native account windows and returns `decision` plus timestamped `windows`.
++176: Ordinary chat: run `python3 <plugin-root>/scripts/amc_usage.py --root <project> budget
++177: --provider <codex|claude> --count <n>`. Unknown/stale windows warn once per stage and continue;
++178: known budget failure stops and saves work. Claude windows come from completed review
++179: responses; no idle Claude session or guessed percentages are required. Use `amc_usage.py`
++180: for native usage; the old copied Claude transcript readers are removed.
++181: Report: `python3 <plugin-root>/scripts/amc_usage.py --root <project> report`. It keeps latest
++182: cumulative totals per registered session, with role/stage/model; no duplicate event charge.
++183: Older unregistered activity and detailed context-source estimates are explicitly unknown.
++184: The report includes unresolved aliases, unmeasured sessions and orchestrator coverage.
++185: Account refresh failures retain app-server stderr and report its path. Existing unknown-window
++186: policy remains unchanged; a warning is not evidence that a budget was successfully enforced.
++```

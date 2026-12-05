@@ -1,0 +1,30 @@
+{
+  "subject": "RC-integration/claude",
+  "lap": 1,
+  "method": "Bounded read-only source assessment; no new runtime reproduction, model call, test, product edit or commit.",
+  "product_candidate": "17ccc3aab2843079b5e21b30562746b77a804284",
+  "source_files": {
+    "claude/scripts/amc_codex_review.py": "21c7f43d2f970ca815d6b9f03fab838d9b0e66577192f12532e4fb810046e4db",
+    "claude/scripts/amc_host.py": "090d05387cd19e4129a5d0381a86632f1b372e65f2fdb30207f36331e5578b9c",
+    "codex/scripts/amc_host.py": "cd9559c4e4714a9ceee237f0c9927b526508e4e8f48af5ef050d97d1eb573321",
+    "codex/scripts/amc_review.py": "61c1e05d602ebe0754f96347e2c10569ed34eae0d7d624f054fea8c40fbf9b8d",
+    "common/scripts/amc_check.py": "4c237ccb81546618408277e1826709f7069852f2419c9fd43f91c4aaccb34aa2"
+  },
+  "raw_review": {
+    "path": "docs/supporting/codex-usage-feedback/reviews/rc-integration/claude-lap-1/review.md",
+    "sha256": "a4adb67c0748b83bc64e798bb5be5547f66af8ced3c87741620f3fb05e6e8fe4"
+  },
+  "L1-1": {
+    "entry": "Codex validated/unrecorded result is missed by Codex boundary and Claude Attempt.all-only admission/inspection; related RI/Codex investigation confirms that missing guard and duplicate-admission opportunity.",
+    "duplicate_precondition": "Two attempts complete for the same active deliverable, canonical subject and lap before either canonical result is recorded. This is not a failure of one ordinary single-result recording.",
+    "canonical_winner": "Existing canonical result is preserved. Claude inspect refuses lap already recorded; Claude verify calls admit, which rejects the losing lap as no longer next. Recording transactions do not adopt conflicting canonical bytes.",
+    "loser": "A validated Claude attempt remains review-result under pending_kind. Claude boundary reports it pending and the resolver accepts only review-attempt withdrawal, so the losing completed result is non-withdrawable and can persistently block start/takeover.",
+    "limits": "These additional losing-result consequences are code-path inference, not executed. No automatic settlement, native import, duplicate paid bill, lost canonical record or safe private-index edit is claimed."
+  },
+  "L1-2": {
+    "relationship": "Same unknown-state classification as original P5/R5 I1-2, already MINOR deferred.",
+    "source_fact": "Claude _boundary validates manifest state is a string, not supported membership; pending_kind falls through to review-attempt for unknown state without live process/final-result evidence.",
+    "limits": "Malformed/unsupported private state is required; no changed normal-state impact was established and no new runtime probe occurred."
+  },
+  "parent_disposition": "L1-1 raw BLOCKING retained, effective MINOR deferred under release-readiness-v1, explicitly including persistent losing-result progress blockade as well as duplicate cost. Ordinary single-result flow failure is not established and canonical winner survives. L1-2 original MINOR deferred. No owner-specific acceptance or required Claude implementation."
+}

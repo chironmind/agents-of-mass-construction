@@ -1,0 +1,68 @@
+{
+  "verdict": "not ready",
+  "resolved": [
+    {
+      "finding": 1,
+      "status": "RESOLVED",
+      "evidence": "L1-1 is resolved by docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/test_lap4b.py:206, which demonstrates work-ledger recording without canonical review_admission."
+    },
+    {
+      "finding": 2,
+      "status": "NOT RESOLVED",
+      "evidence": "L1-5 remains unresolved because docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/measure_lap4b.py:276 underestimates the mandatory earlier review records, invalidating the complete forecasts."
+    },
+    {
+      "finding": 3,
+      "status": "NOT RESOLVED",
+      "evidence": "L2-1 remains unresolved because docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/rc2_code_split.py:260 does not bind the supplied request archive to the qualified execution and returned native result."
+    },
+    {
+      "finding": 4,
+      "status": "NOT RESOLVED",
+      "evidence": "L2-3's adopted-input loading is implemented, but complete regeneration remains unmet at docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/measure_lap4b.py:276 because earlier review records are replaced with undersized placeholders."
+    },
+    {
+      "finding": 5,
+      "status": "RESOLVED",
+      "evidence": "L3-1 is resolved by docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/rc2_code_split.py:123, which derives required inputs from the committed adoption-bound selection without a caller-supplied required list."
+    },
+    {
+      "finding": 6,
+      "status": "NOT RESOLVED",
+      "evidence": "L3-2 remains unresolved because docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/rc2_code_split.py:212 accepts request files without verifying their qualified session or correspondence to the recorded reply."
+    },
+    {
+      "finding": 7,
+      "status": "NOT RESOLVED",
+      "evidence": "L3-3 remains unresolved because docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/measure_lap4b.py:276 omits most of the actual mandatory earlier review.md contents from the replacement L2 forecasts."
+    },
+    {
+      "finding": 8,
+      "status": "RESOLVED",
+      "evidence": "L3-4 is resolved by docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/measure_lap4b.py:306, which independently recomputes context-limited chunks and envelope overhead for each assembled lap and conservative variant."
+    }
+  ],
+  "findings": [
+    {
+      "severity": "BLOCKING",
+      "file": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/measure_lap4b.py",
+      "line": 276,
+      "problem": "The authoritative L2 inventory includes the complete earlier review.md, whose unchanged ReviewLedger/render_lap output embeds the entire L1 prompt; this line substitutes a 15,000-byte findings placeholder. The forecast therefore omits most of a mandatory previous packet and does not establish the claimed PASS within 600,000 bytes.",
+      "fix": "Retain full review history, bind a verified attributed findings-and-responses extract as the later-lap input, and regenerate and test the complete forecasts through the actual L1-record-to-L2 assembly path."
+    },
+    {
+      "severity": "BLOCKING",
+      "file": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/rc2_code_split.py",
+      "line": 260,
+      "problem": "The supplied request archive is never matched to the qualified execution, request threadId, or final native result associated with the recorded session and reply; successful fixtures even supply thread/start with empty params. The supplied work driver's guard proof is native.actual_request_bytes, which this path never checks, so a fabricated or relabelled archive can satisfy these checks.",
+      "fix": "Integrate recording with the qualified driver's persisted actual_request_bytes and native submission evidence, verify written requests and the returned result against the admitted session and packet, and add fixtures rejecting fabricated or relabelled archives."
+    },
+    {
+      "severity": "BLOCKING",
+      "file": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/measure_lap4b.py",
+      "line": 280,
+      "problem": "The active framing path still reads the lap-2 drafts, which give transport three laps and assign host the documentation files now owned by docs. Those prompts contradict the proposed 2+2+1 allocation and finding partition.",
+      "fix": "Add corrected lap-4b host and transport drafts, preserve the lap-2 prompts as history, update selection.json to use the new drafts, and regenerate the packets."
+    }
+  ]
+}

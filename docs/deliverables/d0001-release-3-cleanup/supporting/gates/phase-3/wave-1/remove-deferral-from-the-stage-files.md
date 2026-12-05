@@ -1,0 +1,67 @@
+---
+type: log
+summary: Pre-review gate of phase-3/wave-1/remove-deferral-from-the-stage-files: each round's checker notes, word for word (RULE-11).
+---
+
+# Gate: phase-3/wave-1/remove-deferral-from-the-stage-files
+
+## Round 1 (full, incomplete)
+
+- Checked: `f4de7522`
+- Send-backs: 0 of 2, revision: draft
+- Missing: the plan, the spec and the charter in full, and the six touched files end to end. The checker's own reply says it skimmed the plan, the spec and `CHARTER.md`, and read the six files through the diff, a grep and `merge.md` in part: ~/Projects/amc/.git/amc-worktrees/d0001/phase-3-remove-deferral-from-the-stage-files/docs/deliverables/d0001-release-3-cleanup/phase-3/plan.md, ~/Projects/amc/.git/amc-worktrees/d0001/phase-3-remove-deferral-from-the-stage-files/docs/deliverables/d0001-release-3-cleanup/spec.md, ~/Projects/amc/.git/amc-worktrees/d0001/phase-3-remove-deferral-from-the-stage-files/common/CHARTER.md, ~/Projects/amc/.git/amc-worktrees/d0001/phase-3-remove-deferral-from-the-stage-files/common/reference/settings.md, ~/Projects/amc/.git/amc-worktrees/d0001/phase-3-remove-deferral-from-the-stage-files/common/reference/stages/briefs.md, ~/Projects/amc/.git/amc-worktrees/d0001/phase-3-remove-deferral-from-the-stage-files/common/reference/stages/intake.md, ~/Projects/amc/.git/amc-worktrees/d0001/phase-3-remove-deferral-from-the-stage-files/common/reference/stages/merge.md, ~/Projects/amc/.git/amc-worktrees/d0001/phase-3-remove-deferral-from-the-stage-files/common/reference/stages/plan.md, ~/Projects/amc/.git/amc-worktrees/d0001/phase-3-remove-deferral-from-the-stage-files/common/reference/stages/spec.md
+- Commands (orchestrator, in the worktree at `f4de7522`, all pass): the brief's `test`, exactly as written (156 and 64 tests, OK; the leftover grep finds nothing and the four wording greps find their text); `python3 -m unittest discover -s common/tests` (156 tests, OK); `python3 -m unittest discover -s claude/tests` (64 tests, OK); `python3 -m unittest discover -s tools` (32 tests, OK); `claude plugin validate claude` (passed with warnings, exit 0); `python3 tools/backlog.py check` (61 entries, 0 errors); `amc_check.py diff <brief> --base amc/d0001/phase-3` (ok). The spec's checks ran with `TMPDIR` under `~/Projects/amc-probes/`. A first run of them, with `TMPDIR` inside the main checkout, failed one test, `test_amc_check.StatusCommand.test_revision_tracks_head_independently_of_working_tree` ("'1e554076…' is not None"): the test builds its project in `TMPDIR` and expects no git repository around it. That was the run's folder, not the change; the rerun passed.
+- Disposition (orchestrator, 2026-11-24): incomplete. Its note G1-1 stays open and goes to round 2, which settles it first. Round 2 runs as `full` with a fresh checker.
+
+The change matches the brief, with one minor gap. All six files were edited at the places the brief names. The leftover grep over them returns nothing. The new closeout, input and settings wording is in place. The `plan.md` spec-change paths and the headings other texts cite are untouched.
+
+I skimmed the plan, the spec and `CHARTER.md` rather than reading each in full. I read the model's `merge.md` only around the closeout section. I read the six stage and settings files through the diff, the grep and `merge.md` in part, not each end to end.
+
+read: W=~/Projects/amc/.git/amc-worktrees/d0001/phase-3-remove-deferral-from-the-stage-files; W/docs/deliverables/d0001-release-3-cleanup/phase-3/wave-1/remove-deferral-from-the-stage-files.md, W/docs/deliverables/d0001-release-3-cleanup/phase-3/plan.md, W/docs/deliverables/d0001-release-3-cleanup/spec.md, W/common/CHARTER.md, W/docs/GLOSSARY.md, diff, W/common/reference/settings.md, W/common/reference/stages/briefs.md, W/common/reference/stages/intake.md, W/common/reference/stages/merge.md, W/common/reference/stages/plan.md, W/common/reference/stages/spec.md
+
+notes:
+G1-1 [minor] common/reference/stages/merge.md:46 — Trigger: the closeout gate paragraph was rewritten. The brief says to delete only "silently deferred", "valid policy deferral", "adopted-policy triage evidence" and "triage history", and to keep the paragraph's other unrelated lines. The change also dropped the old sentence "Confirm no release blocker or required regression is silently deferred and required checks still pass." Consequence: the closeout checker's instructions no longer say to confirm that required checks still pass or that no required regression is left open. The checks stage and the closeout gate's own commands still run the checks, so the effect is narrower than a missing gate. Evidence: code path, the diff of that paragraph. The model text (`git show f7e6c6cb^:common/reference/stages/merge.md`) also has no such sentence, so the brief's "keep" instruction and its model disagree. Origin: new in this work. — Add a short sentence such as "Confirm required checks still pass and no required regression is left open." Or leave it as is, since the model also omits it.
+
+## Round 2 (full)
+
+- Checked: `f4de7522`
+- Send-backs: 0 of 2, revision: draft
+- Commands: as round 1, unchanged at `f4de7522`.
+- The paths in the reply below are absolute paths in the change's worktree. Its `read:` line holds every path of the task's `Must read:`, each read whole, as the task required. It settles round 1's G1-1 first (still open) and raises G2-1.
+- Disposition (orchestrator, 2026-11-24): G1-1 and G2-1 are minor, as the checker tags them, and are fixed now, not deferred, by the owner's standing answer at intake (`docs/deliverables/d0001-release-3-cleanup/supporting/decisions/20261122T175241Z-intake-minor-findings-fixed-now.md`). The session read the lines each names. G1-1: the brief (line 43) deletes only "silently deferred" and three other phrases from the gate paragraph and says "Keep the existing unrelated lines of the paragraph"; the phase branch's `merge.md` (lines 50-51) has "Confirm no release blocker or required regression is silently deferred and required checks still pass.", and the change drops it whole. G2-1: the change's `stages/plan.md:16` still says "(a send-back or selected blocker fix)"; the brief's Task removes the deferral wording from the six files, its `briefs.md` edit (line 40) says "Say "a fix", not "selected blocker fix"", and the model (`git show f7e6c6cb^:common/reference/stages/plan.md`, line 16) reads "(a send-back, a fix, the minor fix)". Origin: new functionality (this change) for G1-1; an existing text this change missed for G2-1. Both go to a fresh builder in the same worktree, word for word (send-back 1 of 2), then round 3 as a recheck. Neither gets a known-issues line.
+
+read: ~/Projects/amc/.git/amc-worktrees/d0001/phase-3-remove-deferral-from-the-stage-files/docs/deliverables/d0001-release-3-cleanup/phase-3/wave-1/remove-deferral-from-the-stage-files.md, ~/Projects/amc/.git/amc-worktrees/d0001/phase-3-remove-deferral-from-the-stage-files/docs/deliverables/d0001-release-3-cleanup/phase-3/plan.md, ~/Projects/amc/.git/amc-worktrees/d0001/phase-3-remove-deferral-from-the-stage-files/docs/deliverables/d0001-release-3-cleanup/spec.md, ~/Projects/amc/.git/amc-worktrees/d0001/phase-3-remove-deferral-from-the-stage-files/common/CHARTER.md, ~/Projects/amc/.git/amc-worktrees/d0001/phase-3-remove-deferral-from-the-stage-files/docs/GLOSSARY.md, diff, ~/Projects/amc/.git/amc-worktrees/d0001/phase-3-remove-deferral-from-the-stage-files/common/reference/settings.md, ~/Projects/amc/.git/amc-worktrees/d0001/phase-3-remove-deferral-from-the-stage-files/common/reference/stages/briefs.md, ~/Projects/amc/.git/amc-worktrees/d0001/phase-3-remove-deferral-from-the-stage-files/common/reference/stages/intake.md, ~/Projects/amc/.git/amc-worktrees/d0001/phase-3-remove-deferral-from-the-stage-files/common/reference/stages/merge.md, ~/Projects/amc/.git/amc-worktrees/d0001/phase-3-remove-deferral-from-the-stage-files/common/reference/stages/plan.md, ~/Projects/amc/.git/amc-worktrees/d0001/phase-3-remove-deferral-from-the-stage-files/common/reference/stages/spec.md
+
+notes:
+G1-1 [minor] open — `common/reference/stages/merge.md:47`. The brief says "Keep the existing unrelated lines of the paragraph". The sentence "Confirm no release blocker or required regression is silently deferred and required checks still pass" was dropped whole, though only "silently deferred" was named for deletion. The closeout checker is no longer told to confirm that required checks still pass or that no required regression is left open. Charter RULE-11 and RULE-12 both require required checks to pass. Evidence: code path, the diff of that paragraph. Origin: new in this work. The model text lacks the sentence, so the brief and its model disagree, but the brief's explicit keep instruction holds. Fix: keep the unrelated part, for example "Confirm required checks still pass and no required regression is left open."
+G2-1 [minor] `common/reference/stages/plan.md:16` — "every later writer of the plan (a send-back or selected blocker fix)" still carries the selected-blocker-fix wording. It implies that only selected blockers get a fix round, which contradicts the charter's rule that every finding is fixed. The grep leftover check passes because it does not match "selected". The brief's edit list does not name this line, but its Task says to remove every text that lets a finding be deferred. Evidence: code path, `plan.md:16`. The model text reads "(a send-back, a fix, the minor fix)" (`git show f7e6c6cb^:common/reference/stages/plan.md`, line 16). Origin: an existing limitation, missed by this change. Fix: change it to "(a send-back, a fix, the minor fix)".
+
+## Round 3 (recheck)
+
+- Checked: `50e5b1cb`
+- Send-backs: 1 of 2, revision: draft
+- Commands (orchestrator, in the worktree at `50e5b1cb`, all pass): the brief's `test`, exactly as written (156 and 64 tests, OK; the leftover grep finds nothing and the four wording greps find their text); `python3 -m unittest discover -s common/tests` (156 tests, OK); `python3 -m unittest discover -s claude/tests` (64 tests, OK); `python3 -m unittest discover -s tools` (32 tests, OK); `claude plugin validate claude` (passed with warnings, exit 0); `python3 tools/backlog.py check` (61 entries, 0 errors); `amc_check.py diff <brief> --base amc/d0001/phase-3` (ok). The spec's checks ran with `TMPDIR` under `~/Projects/amc-probes/`.
+- The fix (`50e5b1cb`, a fresh builder, after `34850285` merged the phase branch into the worktree) changes one line each of `common/reference/stages/merge.md` and `common/reference/stages/plan.md`; the recheck's diff was `git diff f4de7522..HEAD -- <the brief's six files>`. The builder's fix evidence, for both: no test can run for procedure wording; the code path, before and after, as the reply below quotes it.
+- Disposition (orchestrator, 2026-11-24): pass; G1-1 and G2-1 are resolved, no new note. The gate passes.
+
+G1-1 [minor] resolved (merge.md now says "Confirm required checks still pass and no required regression is left open.", and "silently deferred" is gone.)
+G2-1 [minor] resolved (plan.md:16 now reads "(a send-back, a fix, the minor fix)".)
+The diff adds no new note.
+
+pass
+
+## Round 4 (recheck)
+
+- Checked: `7048a09a`
+- Send-backs: 0 of 2, revision: blocker fix of lap 1
+- Commands (orchestrator, in the worktree at `7048a09a`, all pass): the brief's `test`, exactly as written (158 and 64 tests, OK; the leftover grep finds nothing and the four wording greps find their text); `python3 -m unittest discover -s common/tests` (158 tests, OK: the phase branch merged in at `d6a5ff2d` brings the templates brief's tests); `python3 -m unittest discover -s claude/tests` (64 tests, OK); `python3 -m unittest discover -s tools` (32 tests, OK); `claude plugin validate claude` (passed with warnings, exit 0); `python3 tools/backlog.py check` (61 entries, 0 errors); `amc_check.py diff <brief> --base amc/d0001/phase-3` (ok). The spec's checks ran with `TMPDIR` under `~/Projects/amc-probes/`.
+- The fix (`7048a09a`, a fresh builder, after `d6a5ff2d` merged the phase branch into the worktree) changes one sentence of `common/reference/stages/merge.md:47`; the recheck's diff was `git diff 50e5b1cb..HEAD -- <the brief's six files>`, with the rest of that paragraph as affected-boundary evidence. The builder's fix evidence: no test can show it; the code path, before "no required regression is left open", after "no required regression stays open without the user's recorded decision".
+- Disposition (orchestrator, 2026-11-24): pass; review finding L1-1 is resolved at the gate, no new note. The gate passes; lap 2 reviews the fix.
+
+L1-1 [blocking] resolved. The diff changes one sentence in ~/Projects/amc/.git/amc-worktrees/d0001/phase-3-remove-deferral-from-the-stage-files/common/reference/stages/merge.md:47. It now reads "Confirm required checks still pass and no required regression stays open without the user's recorded decision". The required checks are kept. A regression the user decided to leave open no longer blocks closeout.
+
+The rest of the paragraph is unchanged and agrees with the new sentence. That covers the `issues` route ("leave it open with a reason (a committed decision record, then `issues` and the check again)") and the scope-change sentence. It also matches brief line 43, which keeps these routes and the approved-document change rule.
+
+The other five files in the pathspec (intake.md, spec.md, plan.md, briefs.md, settings.md) show no diff. The diff has no other changes, so I raise no new note.
+
+pass

@@ -1,0 +1,11 @@
+{
+  "verdict": "ready",
+  "resolved": [
+    {
+      "finding": 1,
+      "status": "RESOLVED",
+      "evidence": "amc_run.py:234-237 now discards a saved one-shot chain before any dispatch when its grant_record differs from the current approval_record (or its same-record scope is complete), so 240-244 adopts the valid newer grant and 259-261 runs without setup, while 245-251 ends at the narrower subset; test_pbbm.py:165-172 asserts four phase-1 stages, no questions, and the retained newer record."
+    }
+  ],
+  "findings": []
+}

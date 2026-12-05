@@ -1,0 +1,24 @@
+{
+  "status": "pending",
+  "question": "Do you approve Claude implementing the independently ready RC2 adapter plan at 97289be9 (plan SHA256 cb678794ccc8cefe92b6cb60c42cf19f66e3f4af62426330f476fc440d97f758)? It replaces the Claude edition's review command with isolated, tool-free fresh Codex reviews, complete evidence and context checks, split-aware records, accurate usage and interruption recovery. Codex reviewer continuation and a Claude same-vendor reviewer route remain unavailable in that edition. Approval retains normal usage, the600000-byte ceiling including12000 reserve, pre-code observation/estimate/forecast gates and five RC2-code review laps; it does not authorize installation, push, merge or publication. The approved parent plan requires this separate adapter-plan approval before implementation.",
+  "options": [
+    "Approve Claude adapter plan (Recommended)",
+    "Request plan changes"
+  ],
+  "bindings": {
+    "plan_sha256": "cb678794ccc8cefe92b6cb60c42cf19f66e3f4af62426330f476fc440d97f758",
+    "reviewed_source": "97289be9e55f2643bf391299281dcd9388727f41",
+    "plan_review_validation_sha256": "1d35c1c4f90f7801363744c4de340ddb7ad997bad959473d0e8af92f1759d74a",
+    "ready_review_sha256": "849aa29b295cac7763245a3b5fbe35e847418a39b5ca5a8ad220fdab1faebb4e",
+    "parent_approval_sha256": "151e3d675787368007fa8f05eb1982ce79909a4df12931d4300c5788262cfc8c"
+  },
+  "requirement": {
+    "path": "docs/supporting/codex-usage-feedback/reviewer-continuity/plan.md",
+    "line": 239,
+    "quote": "Claude plans its adapter, obtains independent plan review and maintainer approval, then implements and independently reviews its changes."
+  },
+  "scope": "Claude-owned RC2 implementation of the exact reviewed plan, with all entry/review gates and existing inventory. No new allowance or scope for R0/R2/RC-code.",
+  "consequences": [
+    "Approve or reject this exact corrected RC2 plan by its digest once its independent Codex review settles. Approval accepts these consequences. (1) The Claude edition gets no reviewer continuation: every Codex lap stays a fresh session, and the owner's request to keep a reviewer alive until ready is not delivered in this edition. (2) The legacy `codex exec` lap and the `codex-meta` subcommand are retired. A Claude-owned `codex app-server` transport replaces them; the reviewer runs with no tools in an empty folder outside the repository, so every input must be named for each lap and the reviewer no longer sees the checkout. (3) Projects gain committed qualification receipts and lap metadata files. Each receipt costs about 7 synthetic Codex probe sessions, and is needed again whenever the CLI, model, effort, protocol schema or adapter changes. (4) New packet, context, usage and split-admission limits, and recovery that stops rather than guesses, can stop a lap that today would have been recorded. (5) No Claude same-vendor reviewer route is added."
+  ]
+}

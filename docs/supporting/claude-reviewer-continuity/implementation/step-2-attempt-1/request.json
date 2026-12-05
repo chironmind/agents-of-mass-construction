@@ -1,0 +1,30 @@
+{
+  "state": "prepared-no-native-call",
+  "stage": "RC2 step2 sizing and forecast only",
+  "session_id": "460e0361-d4ff-402b-a90e-a761ff4491d1",
+  "model": "claude-opus-5-5",
+  "effort": "xhigh",
+  "prompt_sha256": "518710afa47859a5ba3d85f7328eb88b7e188e948d7689f7b9a39e7b92d6559d",
+  "plan_path": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/lap-7/candidate.md",
+  "plan_sha256": "b6ee785a30eded42e19deea71cc4096d6a8a89ddc37e005c05e70a71cebb737d",
+  "adoption_sha256": "80f9032d0dbd5e16ff0a781ea8c7235b5fc1a2a7b363c80609283681b22d8a0a",
+  "review_gate_sha256": "1b1554d06e6df8438ea343a70ff22571b416cd80f92302ec78a6d51b4bc5e55e",
+  "o2_sha256": "b75cd8d3b22fef8ecf672c3356397c144ba8da2c201a150f9a225f41c3f02a41",
+  "o2_validation_sha256": "855a5b865acb0b35cb94a3e436d862510d09732ec55298b603bbdc4be4a8627c",
+  "private_evidence": "docs/supporting/codex-usage-feedback/dump/rc2-implementation/step-2-attempt-1",
+  "foreign_notes": {
+    "docs/supporting/claude-usage-feedback/changes.md": "9131f2b004accd90de3e9e893d28be02bdafe23d3e6c5f9785761dcc2d0c83d7",
+    "docs/supporting/claude-usage-feedback/interview.md": "ddcbb66ba40be33e867c46f4ab25f2ddd30de2cfa5d79005ec47c288518aca34"
+  },
+  "product_edits_allowed": false,
+  "native_codex_calls_allowed": 0,
+  "context_estimate": {
+    "fresh_session": true,
+    "prompt_bytes": 5401,
+    "full_named_source_bytes": 207646,
+    "additional_read_allowance": 350000,
+    "output_and_safety_reserve": 192000,
+    "limit": 1000000,
+    "total_conservative": 755047
+  }
+}

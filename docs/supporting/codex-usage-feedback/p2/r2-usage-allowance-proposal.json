@@ -1,0 +1,47 @@
+{
+  "status": "proposed-not-authorized",
+  "scope": "codex-usage-feedback/P2-remaining-native-reviews",
+  "provider": "codex",
+  "expires_at": 1794801535,
+  "expires_utc": "2026-11-16T03:58:55Z",
+  "weekly_max_pct": 100,
+  "weekly_saved_reserve_pct": 0,
+  "estimated_spawn_pct": 2,
+  "short_window": "Preserve normal cap, saved reserve and estimates exactly",
+  "preferred_provider": "Keep normal Claude usage admission and RULE-3 selection unchanged",
+  "subjects": {
+    "R2-B": {
+      "remaining_laps": 3
+    },
+    "R2-I": {
+      "remaining_laps": 3
+    }
+  },
+  "parent_total_laps": 9,
+  "parent_used": 3,
+  "qualification": "Finite source-bound native transport and six-case product qualification required for these subjects only; new binding must be qualified; preserve every attempt",
+  "stop_conditions": [
+    "Expiry or completion of P2, whichever comes first",
+    "Fresh projected native usage exceeds the scoped weekly limit or any unchanged short-window limit",
+    "Provider quota refusal",
+    "Any unchanged packet/context/qualification/review gate fails"
+  ],
+  "unchanged": {
+    "packet_ceiling_bytes": 600000,
+    "output_reserve_tokens": 128000,
+    "host_reserve_tokens": 64000,
+    "safety_margin_tokens": 64000,
+    "context_window_tokens": 475000
+  },
+  "execution_boundary": "Work-record wrappers and ignored synthetic fixture only. Record actual owner answer and committed authority; apply scoped settings only while executing the named work; restore fixture normal settings afterwards. Root/product defaults stay unchanged. Every request records normal and scoped admission. No effect on Claude usage settings or other work.",
+  "additional_review_laps": 0,
+  "additional_plan_reviews": 0,
+  "installation_publication_push_merge_authorized": false,
+  "candidate_revision": "53db250df9c2326f19c3f741921a1953333c3d2c",
+  "bindings": {
+    "docs/supporting/codex-usage-feedback/p2/r2-entry-gate.json": "9378e1de3e445e54beb5f9201b161afa69ca5761faad6b88684405a41d4e3dcd",
+    "docs/supporting/codex-usage-feedback/p2/r2-b-implementation-validation.json": "d127131e49ffa6ec8c6388752592b4f109172bf8c5043798ad84fe9d9a6430d4",
+    "docs/supporting/codex-usage-feedback/p2/r2-b-qualification-usage-stop.json": "bd92ff56dcbc2aa9d0ec5e358b2c665397c769543985d7bbcae40e04fa83c12e",
+    "docs/supporting/codex-usage-feedback/p2/r2-split-declaration.json": "6415495fcf1ff81832f5760141f142a30d986a4e44775a632019641f2e22cb72"
+  }
+}

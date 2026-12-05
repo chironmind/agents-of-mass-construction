@@ -1,0 +1,148 @@
+diff --git a/codex/reference/host-codex.md b/codex/reference/host-codex.md
+index 64fe0b5b..a3055533 100644
+--- a/codex/reference/host-codex.md
++++ b/codex/reference/host-codex.md
+@@ -26,7 +26,10 @@ Structured calls also require `inputs`: project-relative paths for the actual su
+ and every relevant input, including design documents and review records. Use `[]` only
+ when no additional subject exists. These files are hashed before asking and before
+ consuming the answer. Native and legacy calls without explicit paths conservatively
+-bind project documents, excluding decision, execution and temporary transport logs.
++bind active project files, including ignored and untracked subjects outside `docs/`.
++Git metadata, decision/execution/temporary transport logs and an explicitly excluded
++historical archive are outside this fallback. Opaque submodule or directory-link
++subjects require explicit file inputs rather than an incomplete implicit scope.
+ The shared normalizer rejects ambiguous mappings before asking. It waits for a real
+ answer, writes a verbatim decision record, and returns its path, selected option ID,
+ selection provenance and scope validity. Commit
+@@ -50,6 +53,9 @@ for the exact pending ID and scope; `scope_valid:false` or a null selection auth
+ nothing. Case and Unicode whitespace normalize; punctuation, conditions and undeclared
+ aliases do not. Unmatched text at an authorization question is a change request. Preserve it and resolve it before asking
+ for authority again. A walkthrough selection requests explanation, never approval.
++Execution setup records such a response and pauses with its raw wording and record
++path. Resolve that request in the owning conversation before invoking setup again;
++do not loop back to the mode menu automatically.
+ Number matching requires the exact numbered menu to have been shown. A replay returns
+ the stored receipt, not a new approval or instruction to perform its action again.
+ The scope binds the implicit legacy deliverable, spec, relevant document/configuration
+diff --git a/codex/scripts/amc_manage.py b/codex/scripts/amc_manage.py
+index 78ba13b2..541cba85 100644
+--- a/codex/scripts/amc_manage.py
++++ b/codex/scripts/amc_manage.py
+@@ -221,8 +221,8 @@ def execution_choice(root, prompt):
+                           provenance=provenance)
+         if choice not in [c['id'] for c in options]:
+             save_commit(root, [record], 'settings: record unclear execution choice')
+-            question = 'That answer did not select an offered execution mode. ' + question
+-            continue
++            raise ValueError('Execution setup paused: resolve the recorded change request before '
++                             'asking for a mode again. Answer: ' + answer + '\nRecord: ' + record)
+         if choice == 'stop':
+             save_commit(root, [record], 'settings: PBBM stopped by user')
+             return 'stop'
+diff --git a/codex/scripts/amc_questions.py b/codex/scripts/amc_questions.py
+index 609b47db..83456664 100644
+--- a/codex/scripts/amc_questions.py
++++ b/codex/scripts/amc_questions.py
+@@ -6,6 +6,7 @@ No semantic consent inference: conditions and conflicting selections remain free
+ import copy
+ import hashlib
+ import json
++import os
+ from pathlib import Path
+ import uuid
+ 
+@@ -78,11 +79,24 @@ def scope(root, kind, question, context=None, inputs=None):
+     names.update(str(p.relative_to(root)) for p in root.glob('docs/phase-*/*.md'))
+     names.update(str(p.relative_to(root)) for p in root.glob('docs/phase-*/wave-*/*.md'))
+     if inputs is None:
+-        # Native/legacy transports cannot name inputs: conservatively bind document
+-        # subjects, including designs and review records, but not transport/decision logs.
++        # Native/legacy transports cannot name inputs. Bind the whole active project,
++        # including ignored/untracked subjects, but never Git or transport/decision logs.
++        from amc_state import git_process, settings
+         excluded = ('docs/supporting/decisions/', 'docs/supporting/executions/', 'docs/supporting/temp/')
+-        names.update(str(p.relative_to(root)) for p in (root / 'docs').rglob('*')
+-                     if p.is_file() and not str(p.relative_to(root)).startswith(excluded))
++        if settings(root)['exclude_archives']: excluded += ('archive/',)
++        args = ['ls-files', '--cached', '--others', '-z',
++                *('--exclude=/' + prefix for prefix in excluded), '--', '.',
++                *(':(top,exclude)' + prefix.rstrip('/') for prefix in excluded)]
++        result = git_process(root, args)
++        if result.returncode:
++            raise ValueError('Cannot bind question project scope: ' + result.stderr.decode(errors='replace'))
++        for raw in result.stdout.split(b'\0'):
++            if not raw: continue
++            name = os.fsdecode(raw)
++            if name.startswith(excluded): continue
++            if (root / name).is_dir():
++                raise ValueError('Opaque project directory requires explicit question input files: ' + name)
++            names.add(name)
+     else:
+         if not isinstance(inputs, list):
+             raise ValueError('Question inputs must be explicit project-relative file paths')
+diff --git a/codex/tests/test_pbbm.py b/codex/tests/test_pbbm.py
+index 782c9840..04d8d714 100644
+--- a/codex/tests/test_pbbm.py
++++ b/codex/tests/test_pbbm.py
+@@ -229,9 +229,12 @@ class Chain(Repo):
+         self.assertEqual(self.calls,[])
+         self.assertEqual(path.read_text(),approved)
+ 
+-    def test_ambiguous_setup_is_recorded_verbatim_and_reasked(self):
+-        answers = iter(['perhaps, I have a question','stop'])
+-        self.assertEqual(manage.execution_choice(self.root,lambda q,o:{'answer':next(answers)}),'stop')
++    def test_ambiguous_setup_is_recorded_verbatim_and_pauses_for_resolution(self):
++        calls=[]
++        def answer(q,o):calls.append(q);return {'answer':'perhaps, I have a question'}
++        with self.assertRaisesRegex(ValueError,'resolve the recorded change request'):
++            manage.execution_choice(self.root,answer)
++        self.assertEqual(len(calls),1)
+         records = '\n'.join(p.read_text() for p in (self.root/'docs/supporting/decisions').glob('*.md'))
+         self.assertIn('**Answer:** perhaps, I have a question',records)
+         self.assertFalse(state.grant_valid(self.root,state.settings(self.root),1))
+diff --git a/codex/tests/test_questions.py b/codex/tests/test_questions.py
+index ea2e753c..89294058 100644
+--- a/codex/tests/test_questions.py
++++ b/codex/tests/test_questions.py
+@@ -159,6 +159,41 @@ class ControllerDecisions(Repo):
+                     {'label':'Approve','description':'Accept the design'}]}]})
+         self.assertIsNone(next(iter(controller.state['question_receipts'].values()))['choice'])
+ 
++    def test_native_and_legacy_scope_bind_subjects_outside_docs(self):
++        self.write('.gitignore', '/ignored/\n')
++        for native in (True,False):
++            for path in ('design/selection.md','src/product.py','ignored/subject.md'):
++                with self.subTest(native=native,path=path):
++                    self.write(path, 'original')
++                    def reply(*args):self.write(path, 'changed');return 'Approve'
++                    controller=self.controller(reply)
++                    if native:
++                        with self.assertRaisesRegex(run.Pending,'scope changed'):
++                            controller.request('item/tool/requestUserInput',{'questions':[
++                                {'id':'subject','question':'Approve subject?', 'options':[
++                                    {'label':'Approve','description':'Accept subject'}]}]})
++                        result=list(controller.state['question_receipts'].values())[-1]
++                    else:
++                        result=controller.question('Approve subject?',['Approve','Stop'])
++                    self.assertFalse(result['scope_valid'])
++                    self.assertIsNone(result['selected_option_id'])
++                    self.assertIn(path,result['provenance']['scope']['documents'])
++
++    def test_conditional_setup_surfaces_request_and_does_not_reprompt(self):
++        raw='Approve one shot after changing X'
++        calls=[]
++        def answer(q,o):calls.append(q);return {'answer':raw}
++        with self.assertRaises(ValueError) as error:
++            manage.execution_choice(self.root,answer)
++        self.assertIn(raw,str(error.exception))
++        self.assertEqual(len(calls),1)
++        record=next((self.root/'docs/supporting/decisions').glob('*.md'))
++        self.assertIn('**Answer:** '+raw,record.read_text())
++        self.assertIn('"selected_option_id": null',record.read_text())
++        self.assertIn(str(record.relative_to(self.root)),str(error.exception))
++        self.assertFalse(state.grant_valid(self.root,state.settings(self.root),1))
++        self.assertEqual(self.git('status','--porcelain'),'')
++
+     def test_input_paths_reject_escape_and_bind_missing_file_creation(self):
+         for path in ('../outside', '/tmp/other', 'docs'):
+             with self.subTest(path=path), self.assertRaises(ValueError):

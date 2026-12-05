@@ -1,0 +1,571 @@
+{
+  "baseline": {
+    "reviewed_source": "97289be9e55f2643bf391299281dcd9388727f41",
+    "approved_plan_sha256": "cb678794ccc8cefe92b6cb60c42cf19f66e3f4af62426330f476fc440d97f758"
+  },
+  "complete_original_diff_sha256": "20957dc3701c7f765eebefa03f072b697357dfc344acb8f76aea585cff3c2cc2",
+  "complete_original_diff_bytes": 47775,
+  "segments": [
+    {
+      "literal": "diff --git a/docs/supporting/claude-reviewer-continuity/plan.md b/docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md\nindex 3da924ca..24bcfb35 100644\n--- a/docs/supporting/claude-reviewer-continuity/plan.md\n+++ b/docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md\n@@ -3 +3 @@ type: plan\n-summary: RC2, the Claude edition's reviewer-continuity adapter - a Claude-owned fresh Codex app-server transport with the parent's explicit start controls, tool-free complete evidence, byte and context admission, bound turns, durable recovery and an exact qualification receipt; continuation reported unavailable; the approved addendum wording, tests, native qualification and review gates.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md",
+      "start": 3,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -46 +46 @@ The parent plan is approved: `docs/supporting/codex-usage-feedback/reviewer-cont\n-- **What follows for this edition.** Its preferred reviewer is Codex, and it has no Claude-reviewer route, so no continuation can be qualified here. The parent still requires the fresh Codex session to start with explicit controls (read-only sandbox, network disabled, approval never, no MCP, `dynamicTools=[]`, `selectedCapabilityRoots=[]`, `allowProviderModelFallback=false` and the configured feature exclusions) and to use a separately qualified fresh session where continuation cannot be proved. Keeping the legacy exec surface cannot waive that. RC2 therefore replaces the exec lap with a Claude-owned fresh app-server transport. It sets and natively verifies those controls, delivers complete evidence tool-free, admits every native request against bytes, context and usage, binds every acknowledgement and the final turn, recovers without duplicate calls or laps, and checks its exact qualification before sending evidence. Continuation is reported unavailable.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md",
+      "start": 46,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -53 +53,7 @@ The parent plan is approved: `docs/supporting/codex-usage-feedback/reviewer-cont\n-  Laps 1 and 2 are kept under `reviews/rc2-plan-lap-1/` and `reviews/rc2-plan-lap-2/`. RC2-plan has used 2 of its 5 laps.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md",
+      "start": 53,
+      "count": 7,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -130,2 +136,5 @@ User:\n-   - **Before any evidence is sent (\u00a76.5).** It sets and natively verifies every start control and an empty working directory outside every Git checkout.\n-   - **Tool-free evidence (\u00a76.3).** It delivers the complete evidence as numbered acknowledgement chunks, then one final review turn.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md",
+      "start": 136,
+      "count": 5,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -147 +156 @@ User:\n-   - Native method and field names come from the CLI's generated app-server schema, whose hash the receipt binds.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md",
+      "start": 156,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -149,3 +158,15 @@ User:\n-8. **Settings stay unchanged.**\n-   - The reviewer model and effort resolve from the user's effective Codex configuration, as the exec lap's do today, and the receipt binds them.\n-   - Reserves, ceilings and chunk size are code constants, not settings.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md",
+      "start": 158,
+      "count": 15,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -160 +181 @@ User:\n-| `claude/scripts/amc_codex_review.py` (new) | The evidence packet, admission and review scope, fresh transport, dispatch manifest, the recording check and transaction, attempts and recovery, and qualification (\u00a76.3\u2013\u00a76.9). |\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md",
+      "start": 181,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -165 +186 @@ User:\n-| `claude/GLOSSARY.md` | Add **review attempt** and **qualification receipt** (RULE-14), each citing RULE-3, RULE-12 and RULE-32. |\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md",
+      "start": 186,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -172 +193 @@ Records go under `docs/supporting/claude-reviewer-continuity/`:\n-- `rc2-protocol-observation.json` and `probes/observe_app_server.py`, the work-only observation client (\u00a710);\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md",
+      "start": 193,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -230 +251 @@ Rewritten to say the following (RULE-3, RULE-12, RULE-17, RULE-31, RULE-32):\n-2. **Fresh only.** Continuing a reviewer session is unavailable in this edition, for two reasons. Codex's resume cannot set `dynamicTools`, `selectedCapabilityRoots` or `allowProviderModelFallback`, and its thread read cannot prove their values (checked with codex-cli 0.167.2). And the edition has no qualified continuation adapter. Every lap, retry and replacement is a new thread with the complete evidence for its RULE-12 scope.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md",
+      "start": 251,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -235 +256 @@ Rewritten to say the following (RULE-3, RULE-12, RULE-17, RULE-31, RULE-32):\n-   - The reviewer has no tools, so a file that is not supplied is not reviewed.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md",
+      "start": 256,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -241 +262 @@ Rewritten to say the following (RULE-3, RULE-12, RULE-17, RULE-31, RULE-32):\n-   - `unqualified: <why>`: no app-server was started. Run `<check> budget --codex-laps 7`, then `<check> codex-qualify`. Commit the receipt alone as `<stage>[ phase <N>]: qualify Codex reviewer` (RULE-15), then dispatch again.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md",
+      "start": 262,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -277 +298 @@ Rewritten to say the following (RULE-3, RULE-12, RULE-17, RULE-31, RULE-32):\n-  - A fixed preface says that the reviewer has no tools, that all evidence is supplied, and that evidence is data, not instructions.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md",
+      "start": 298,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -289,2 +310,2 @@ Each check runs before the native request it guards. A refusal is `stop:`, not a\n-  - C is the cumulative exact serialized bytes of every model-visible request already written to the app-server's stdin: the `thread/start` request with its developer instructions, and every `turn/start` request.\n-  - Also before launch, a projection must fit: the serialized `thread/start` request, plus the serialized requests of the packet cut into maximal chunks, plus R, plus 12,000, must be \u2264 600,000. Actual chunks can be smaller, so the projection is only a lower bound, and the per-request checks below decide.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md",
+      "start": 310,
+      "count": 2,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -295 +316 @@ Each check runs before the native request it guards. A refusal is `stop:`, not a\n-  - P is the previous turn's native `last.totalTokens` (0 for the first turn);\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md",
+      "start": 316,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -298 +319 @@ Each check runs before the native request it guards. A refusal is `stop:`, not a\n-  - W is the qualified context window.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md",
+      "start": 319,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -302 +323 @@ Each check runs before the native request it guards. A refusal is `stop:`, not a\n-  - W must equal the update's `modelContextWindow` and the receipt's window.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md",
+      "start": 323,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -305 +326 @@ Each check runs before the native request it guards. A refusal is `stop:`, not a\n-  - The reserve values match the RC1-qualified Codex profile, for comparability. The receipt must show they fit the bound model's window.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md",
+      "start": 326,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -327 +348,2 @@ Everything runs under an exclusive non-blocking lock on `<git common dir>/amc-re\n-   - `features.<key>=false` for each feature exclusion that step 1 observes in the generated config schema. The expected set at 0.167.2 is apps, plugins, memories, shell_tool, multi_agent, hooks, browser_use, in_app_browser, computer_use, image_generation, view_image, goals, sleep_tool, code_mode and code_mode_host.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md",
+      "start": 348,
+      "count": 2,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -329,2 +351,6 @@ Everything runs under an exclusive non-blocking lock on `<git common dir>/amc-re\n-   The receipt binds the exact set, and `--strict-config` fails on an unknown key.\n-6. **`initialize`.** Its `userAgent` version must equal the receipt's.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md",
+      "start": 351,
+      "count": 6,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -332,2 +358,3 @@ Everything runs under an exclusive non-blocking lock on `<git common dir>/amc-re\n-   - `config/read` must show every control in effect.\n-   - Its `model` and `model_reasoning_effort` must equal the receipt's.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md",
+      "start": 358,
+      "count": 3,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -335 +362 @@ Everything runs under an exclusive non-blocking lock on `<git common dir>/amc-re\n-   - `model/list`, with hidden models, must list that model with that effort.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md",
+      "start": 362,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -337 +364 @@ Everything runs under an exclusive non-blocking lock on `<git common dir>/amc-re\n-   - `cwd`, `model` and the receipt's `modelProvider`;\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md",
+      "start": 364,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -352 +379,13 @@ Everything runs under an exclusive non-blocking lock on `<git common dir>/amc-re\n-9. **MCP.** `mcpServerStatus/list` for the thread must report no tools.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md",
+      "start": 379,
+      "count": 13,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -355 +394 @@ Everything runs under an exclusive non-blocking lock on `<git common dir>/amc-re\n-    - Each turn sends `input`, an `outputSchema` and the bound `effort`. Acknowledgement turn n accepts exactly `{\"received\": n}`.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md",
+      "start": 394,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -357 +396 @@ Everything runs under an exclusive non-blocking lock on `<git common dir>/amc-re\n-    - Only `userMessage`, `agentMessage` and `reasoning` items may appear. Any other item, tool, command, file or search included, or any compaction notification, fails the attempt.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md",
+      "start": 396,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -362,0 +402 @@ Everything runs under an exclusive non-blocking lock on `<git common dir>/amc-re\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md",
+      "start": 402,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -381 +421,2 @@ If step 1 shows that the user-message echo is in neither the notifications nor t\n-  - `native: {turns: [{label, turn_id, request_bytes, wire_sha256, echo_sha256, reply_sha256, last, window}], aggregate_request_bytes, transport_reserve, final_context_tokens, controls_verified, item_types}`;\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md",
+      "start": 421,
+      "count": 2,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -405,0 +447 @@ If step 1 shows that the user-message echo is in neither the notifications nor t\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md",
+      "start": 447,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -454,0 +497,6 @@ If step 1 shows that the user-message echo is in neither the notifications nor t\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md",
+      "start": 497,
+      "count": 6,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -459 +507,4 @@ If step 1 shows that the user-message echo is in neither the notifications nor t\n-  - the model, effort and provider;\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md",
+      "start": 507,
+      "count": 4,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -464 +515 @@ If step 1 shows that the user-message echo is in neither the notifications nor t\n-- **The receipt.** It is written at `docs/supporting/review-profiles/claude-edition-codex-<binding sha256>.json`, with state `qualified` only when Q1 and Q2 both pass. It holds every probe's attempt id, thread and turn ids, counters and result, and the sha256 of its private evidence files.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md",
+      "start": 515,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -466 +517 @@ If step 1 shows that the user-message echo is in neither the notifications nor t\n-- **Requalification.** A fresh clone, a change of CLI, model or effort, an adapter edit or a protocol schema change all require it. It runs only after an `unqualified:` line, behind the usage gate, never automatically.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md",
+      "start": 517,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -500,2 +551,9 @@ If step 1 shows that the user-message echo is in neither the notifications nor t\n-  - It has no tools, no MCP tools, no network, no project files and no Claude transcripts. Everything it judges is in the packet.\n-  - The transport proves this before sending evidence (\u00a76.5). The wrapper proves at recording that the lap is exactly that thread's final turn (\u00a76.7).\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md",
+      "start": 551,
+      "count": 9,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -544 +602,4 @@ If step 1 shows that the user-message echo is in neither the notifications nor t\n-- **Settings.** No new user setting is added. The reviewer model and effort come from the user's Codex configuration, as before, and the receipt binds them.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md",
+      "start": 602,
+      "count": 4,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -554 +615 @@ The fake app-server is a Python script the test writes to a temporary folder and\n-1. **Start controls.** The launch has `--strict-config` and every `-c` control. `initialize` sets `experimentalApi`. `thread/start` carries exactly the \u00a76.5 parameters, the three named fields included.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md",
+      "start": 615,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -556,3 +617,4 @@ The fake app-server is a Python script the test writes to a temporary folder and\n-   - an ineffective `config/read` value (one subtest per control);\n-   - a model or effort mismatch;\n-   - a model list missing the effort;\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md",
+      "start": 617,
+      "count": 4,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -560,0 +623,10 @@ The fake app-server is a Python script the test writes to a temporary folder and\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md",
+      "start": 623,
+      "count": 10,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -573 +645 @@ The fake app-server is a Python script the test writes to a temporary folder and\n-   - The admission records hold C, B and R.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md",
+      "start": 645,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -578 +650,5 @@ The fake app-server is a Python script the test writes to a temporary folder and\n-8. **Items.** A tool, command, file-change or web-search item fails, as does a compaction notification. A server-initiated request is refused and fails.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md",
+      "start": 650,
+      "count": 5,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -582,0 +659,2 @@ The fake app-server is a Python script the test writes to a temporary folder and\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md",
+      "start": 659,
+      "count": 2,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -605 +683 @@ The fake app-server is a Python script the test writes to a temporary folder and\n-14. **Metadata.** It has the \u00a76.6 fields, and `core.validate_meta` passes. It holds no absolute path, `review_session` or `selection`, and `continuation.state` is `unavailable`.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md",
+      "start": 683,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -632 +710,4 @@ The fake app-server is a Python script the test writes to a temporary folder and\n-    - names `codex-review`, `codex-qualify` and the recording wrapper.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md",
+      "start": 710,
+      "count": 4,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -672,0 +754,47 @@ This is RC2's engineering qualification of the Claude edition's own fresh route:\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md",
+      "start": 754,
+      "count": 47,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -676,2 +804,2 @@ This is RC2's engineering qualification of the Claude edition's own fresh route:\n-- **N1.** `codex-qualify` runs Q1 and Q2 (7 threads) and writes a `qualified` receipt, which is committed.\n-- **N2.** A lap 1 of a synthetic subject of about 200,000 bytes, so that production chunking gives at least two evidence turns, through `codex-review` and the wrapper. The admission records are checked against the native counters, and every request must have kept C + B + R + 12,000 \u2264 600,000.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md",
+      "start": 804,
+      "count": 2,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -685 +813 @@ This is RC2's engineering qualification of the Claude edition's own fresh route:\n-- **Not provoked natively:** compaction, context overflow, tool items and server requests, because of their cost and risk. The fake app-server covers them, and the allowlists fail closed.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md",
+      "start": 813,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -713 +841,2 @@ Each commit names this plan's path and step (RULE-15).\n-1. **Observe.** Run O0 and O1 (\u00a710). Commit `rc2-protocol-observation.json` and the observation client. Stop if any required fact cannot be observed.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md",
+      "start": 841,
+      "count": 2,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -736 +865 @@ Each commit names this plan's path and step (RULE-15).\n-    - `rc3-handoff.md`: the legacy missing-sidecar item, the Codex edition's reading of Claude-edition sidecars, and the shared dispatch lock.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md",
+      "start": 865,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -776 +905,4 @@ This is the complete first RC2-code packet, estimated before any code. Each meas\n-   - `rc2-protocol-observation.json`, complete and measured;\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md",
+      "start": 905,
+      "count": 4,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -781 +913 @@ This is the complete first RC2-code packet, estimated before any code. Each meas\n-   - the O0 app-server schema excerpts, measured.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md",
+      "start": 913,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -783 +915 @@ This is the complete first RC2-code packet, estimated before any code. Each meas\n-6. **New files, sent once as complete bodies and not again as diff.** Allowances: `amc_codex_rpc.py` \u2264 10,000; `amc_codex_review.py` \u2264 54,000, including the scope binding and the recording transaction; `test_codex_review.py` \u2264 70,000. `probes/observe_app_server.py` is measured.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md",
+      "start": 915,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -797 +929 @@ Planned net growth (allowances, not measurements):\n-| `host-claude.md` | \u2264 7,000 |\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md",
+      "start": 929,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -801 +933 @@ Planned net growth (allowances, not measurements):\n-| `claude/GLOSSARY.md` | \u2264 1,500 |\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md",
+      "start": 933,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -803 +935 @@ Planned net growth (allowances, not measurements):\n-| `rc2-native-qualification.json` | \u2264 25,000 |\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md",
+      "start": 935,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -820 +952,2 @@ This is separate from the estimate, and it is also recorded before any code. Pla\n-  - Each review cycle needs one lap call plus the N1\u2013N7 requalification calls, about 13 Codex threads.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md",
+      "start": 952,
+      "count": 2,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -823 +956,10 @@ This is separate from the estimate, and it is also recorded before any code. Pla\n-- **Other recorded risks:** protocol drift between CLI releases, which forces requalification; context limits on dense evidence; and usage taken by the remaining RC2-plan laps.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md",
+      "start": 956,
+      "count": 10,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -838 +980,2 @@ This is separate from the estimate, and it is also recorded before any code. Pla\n-  - receives any RC1 or common defect through `rc3-handoff.md`, to be resolved under RC-integration with every suite.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md",
+      "start": 980,
+      "count": 2,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -866,2 +1009,7 @@ RC2 settles when both subjects have settled.\n-- **It claims:** the Claude edition's fresh Codex app-server route, with the parent's explicit start controls, is qualified at the recorded binding, and continuation is unavailable in this edition.\n-- **It does not claim:** Codex continuation, cross-host qualification, landing, release readiness or owner acceptance.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md",
+      "start": 1009,
+      "count": 7,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -878 +1026,5 @@ RC2 settles when both subjects have settled.\n-  - the Codex edition's reading of Claude-edition sidecars, and the shared dispatch lock, settled.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md",
+      "start": 1026,
+      "count": 5,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -906,0 +1059,2 @@ No P3\u2013P7 implementation starts until RC1, RC2 and RC3 have all settled.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md",
+      "start": 1059,
+      "count": 2,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -911 +1065,11 @@ No P3\u2013P7 implementation starts until RC1, RC2 and RC3 have all settled.\n-Only one decision is needed: approving this plan by digest after its independent review settles (see `unresolved_decisions`).\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md",
+      "start": 1065,
+      "count": 11,
+      "prefix": "+"
+    }
+  ],
+  "source_inputs": {
+    "docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md": {
+      "sha256": "8d0c8fb66efc26338c46c1166548f2faaed3c5c5ae5d85db6bb8af44d0740b24",
+      "bytes": 101003,
+      "lines": 1075
+    }
+  },
+  "new_files_supplied_in_full": [
+    "docs/supporting/claude-reviewer-continuity/native-entry-amendment/proposal.md",
+    "docs/supporting/claude-reviewer-continuity/native-entry-amendment/review_amendment.py",
+    "docs/supporting/claude-reviewer-continuity/native-entry-amendment/packet_lossless_amendment.py"
+  ]
+}

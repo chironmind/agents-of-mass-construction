@@ -1,0 +1,54 @@
+---
+type: log
+summary: Phase 8 Codex handback for wave 4, including the twenty known-issue dispositions and the end checks.
+phase: 8
+---
+
+# Codex handback 1
+
+Start `b54b355cbf76ff66bd8bed42c857a65f9b3ace3e`. Implementation `42ab24b5fe15dff95fce1cdb473d2757de5a9cf8` and review corrections `4164472871a0c5bf45d74e43d58cc150d3b19faa` and `b894c9f78d5d2f127ed41fbc4dfd1bec96881173` on `amc/d0001/phase-8`. The three earlier waves were merged and the start checks passed. The baseline Codex suite passed all 307 tests. The plan reviewer returned ready on lap 3.
+
+## Dispositions for the wave 4 known-issues brief
+
+- KI 8 | RC3-LOCAL-2 | fixed | The Claude host's “Review lap” runs Codex and records its native UUID in the lap. NativeUsage.test_foreign_lap_usage_joins_exact_id_and_project_once covers committed lap discovery, removed brief worktrees, duplicate IDs, absent/wrong-project counters, an existing registration, and repeated report reads.
+- KI 42 | R6 L1-3 | fixed | Sites.test_renderer_change_versions_export_without_changing_source checks both template-only and renderer-only updates at an unchanged projection hash. The old directory and its bytes remain readable.
+- KI 44 | R6 L1-4 | fixed | Sites.test_cli_projects_saved_question_and_redacts_its_choices checks a curly-quoted /srv path with a space, /opt, an unquoted drive path with spaces and a UNC path across exported HTML, snapshot JSON and CLI projection.
+- KI 46 | R6 L1-5 | fixed | Sites.test_terminal_without_presentation_and_relay_result_during_question exercises absent tools and the PBBM result/answer frames. Sites.test_nested_portable_design_with_optional_site_binding saves nested assets under the deliverable with and without a binding. The existing namespaced SVG test covers both entry and asset.
+- KI 48 | R4 L1-1 | fixed | DeliverableRuntime.test_resume_after_start_committed_before_controller_rebind interrupts the real shared start after its commit, then resumes with the new pin, the same HEAD and no repeated idea question.
+- KI 50 | R4 L1-3 | fixed | DeliverableRuntime.test_routing_stop_saves_request_without_recovery_prompt records the actual Stop and unapplied idea, reloads the saved controller and recovers without asking about abandoned workers. The former withdrawal route was removed earlier.
+- KI 54 | R6 L1-3 | fixed | Same renderer and template regression as KI 42, Sites.test_renderer_change_versions_export_without_changing_source.
+- KI 56 | R6 L1-4 | fixed | Same projection and output checks as KI 44, Sites.test_cli_projects_saved_question_and_redacts_its_choices.
+- KI 58 | R6 L1-5 | fixed | Same terminal/relay framing, nested binding and SVG tests as KI 46 in codex/tests/test_sites.py.
+- KI 60 | R6 L2-1 | fixed | Sites.test_nested_portable_design_with_optional_site_binding accepts MathML and XLink namespaces, RDF resource identifiers, URLs in title, alt and aria-label attributes, visible URL text and an external navigation link. Its refusal cases exercise fetched URLs, executable navigation, redirects and network-bearing stylesheet instructions. The static syntax and remaining conservative limits are in codex/reference/sites.md.
+- KI 62 | R6 L2-2 | fixed | Sites.test_cli_projects_saved_question_and_redacts_its_choices exercises amc_sites.main with saved controller state. The CLI projects a valid decision, then only generic status after an input changes, without modifying controller bytes.
+- KI 64 | R6 L2-3 | fixed | Sites.test_nested_portable_design_with_optional_site_binding checks srcset, unquoted and uppercase attributes, SVG xlink, object data, poster and CSS imports against the supplied nested file set. Missing assets refuse before publication.
+- KI 66 | R4 L1-1 | fixed | Same post-commit interruption and restart as KI 48, DeliverableRuntime.test_resume_after_start_committed_before_controller_rebind.
+- KI 68 | R4 L1-3 | fixed | Same Stop/restart evidence as KI 50, DeliverableRuntime.test_routing_stop_saves_request_without_recovery_prompt.
+- KI 72 | R4 L2-1 | fixed | DeliverableRuntime.test_external_first_start_recovers_unpinned_interruption covers the current pre-intake equivalent. test_unpinned_first_start_keeps_live_state_and_declined_recovery verifies refusals, recovery consent and preservation of the old checkpoint.
+- KI 86 | RC integration Codex L1-4 | fixed | ProductionSession.test_foreign_lap_overtakes_pending_completion_without_resend preserves the committed foreign lap, private attempt and native completion, refuses a live attempt or invalid/dirty record, and records a fresh lap with all prior boundaries.
+- KI 88 | RC integration Codex L1-4 | fixed | Same overtaken-attempt recovery and evidence preservation as KI 86, ProductionSession.test_foreign_lap_overtakes_pending_completion_without_resend.
+- KI 90 | RC integration Codex L2-1 | fixed | The retained-index case in ProductionSession.test_foreign_lap_overtakes_pending_completion_without_resend records the sidecar-less foreign successor baseline with all three previous hashes null. test_metadata_free_record_refuses_before_dispatch_without_mutation covers the retired pre-metadata format.
+- KI 92 | RC integration Codex L2-2 | fixed | ProductionSession.test_standalone_deleted_input_needs_committed_matching_blob starts without an index, verifies the committed deletion and carries its prior hash/revision. Existing omissions, a mismatched digest, a symbolic revision, a blob in place of a commit and absent non-project evidence refuse.
+- KI 94 | RC integration Codex L2-3 | gone | d8541ee4 removed the foreign-sidecar revision/dispatch-head blob lookup. amc_review.prior_lap returns no revision or inputs for a Claude-edition lap. The current own-host deletion lookup and retained diff use amc_review_session.commit_id before using a stored revision as a Git argument.
+
+## Verification
+
+At implementation commit `42ab24b5`, all 315 Codex tests passed in 174.931 seconds with bytecode disabled and a disposable TMPDIR under ~/Projects/amc-probes. The renderer inventory and the 20-row handback check also passed.
+
+The archived deletion set equals the 222 tracked Python paths at start, 55,693 lines in total. The five folder counts were 115, 24, 4, 77 and 2 in handoff order. The handoff's NUL-delimited git rm staged that set in one operation. All three renderer calls pass metadata, including the usage-report test added during review. There are zero tracked Python files under docs/supporting. The diff in common, claude and tools is empty.
+
+Implementation review lap 1 returned ready with edits. The correction covers static content and data URLs, redaction of paths with spaces, real shared-renderer usage records, verification of the native sidecar on recovery, and persisted decline/disconnect/retry behavior. It also preserves accurate foreign identity in the recovered index. The first lap 2 process exited with status 143 before any structured reply. Its stream and native session history contained no completion, and its cwd had no live process. A fresh session completed lap 2 and confirmed all six corrections. It found one remaining false refusal for URLs in namespace declarations, RDF metadata and descriptive text attributes. Sixteen focused tests passed during these corrections. At the signed correction commit `41644728`, all 315 Codex tests passed in 144.322 seconds in a fresh disposable TMPDIR. The three metadata-bearing renderer calls, complete deletion set and all 20 disposition rows were verified again.
+
+All 12 Sites tests passed after correcting the handling of those inert URLs. At signed product commit `b894c9f7`, the full Codex suite passed all 315 tests in 162.800 seconds. The renderer, inventory, scope and handback checks passed at this commit. Claude reviewed this commit in implementation lap 3, verified the remaining correction and returned ready with zero open findings.
+
+The Git revision audit covered both Codex review modules. In amc_review_session.py, qualification reads a fixed HEAD path, packet preparation resolves HEAD and checks worktree status, and the qualification writer adds paths after the option separator. The continued diff validates the saved head. The deletion reader validates a full commit ID and its object type, checks ancestry, compares the prior blob bytes with the recorded hash, and checks for absence by literal path at HEAD. In amc_review.py the worktree, status and current HEAD queries use fixed arguments. The ordinary evidence diff resolves the caller's base and head and supplies its paths after the option separator.
+
+## unsettled:
+
+- Retained renderer calls are `ProductionSession.foreign_lap` in test_review_sessions.py and the existing metadata-bearing call in test_runtime.py. The three calls that omitted metadata are removed. The new NativeUsage fixture also calls the shared renderer with metadata to exercise the Claude edition's wire format. Five calls at start become three.
+- In test_review_sessions.py, replaced `test_legacy_lap_without_sidecar_is_readable_but_never_verified` with `test_metadata_free_record_refuses_before_dispatch_without_mutation`. Removed `test_native_quota_fallback_after_legacy_keeps_original_unsorted_packet` and `test_legacy_session_baseline_records_without_sidecar_or_native_resend`. Old identity sidecars remain readable. A pre-metadata lap now refuses before native dispatch under Q27.
+- Changed `test_native_quota_fallback_after_foreign_keeps_original_unsorted_packet`, `test_native_quota_fallback_does_not_allow_other_dirty_project_input` and `test_native_quota_fallback_does_not_allow_another_execution_record` to share the actual foreign-lap fixture. Added `test_foreign_lap_overtakes_pending_completion_without_resend` and `test_standalone_deleted_input_needs_committed_matching_blob`.
+- Extended `test_completed_canonical_record_survives_private_checkpoint_write_failure` to reject a tampered native sidecar during recovery and verify that the index stays byte-identical until the original sidecar is restored.
+- Added three DeliverableRuntime tests named in KI 50 and 72, one NativeUsage test named in KI 8, and four Sites tests named in KI 42, 44 and 46. The first focused run surfaced a test-only binding to the prior synthetic history. The corrected fixture binds the fresh synthetic session to its own history.
+- Changed `test_standard_svg_namespace_is_portable_as_asset_and_entry` to drop the old refusal for a default namespace URI. Its remote image and active fetch checks remain. Extended `test_nested_portable_design_with_optional_site_binding` with a MathML default namespace, RDF resource metadata and URLs in title, alt and aria-label attributes.
+- The start line numbers and counts match the handoff. All twenty rows are accounted for, including the six carried copies. Hosted Sites and live native continuation qualification were outside this handoff.

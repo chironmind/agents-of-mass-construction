@@ -1,0 +1,84 @@
+--- 0.1.1/codex/reference/stages/intake.md
++++ proposed/codex/reference/stages/intake.md
+@@ -49,6 +49,10 @@
+   ```
+ 
+   Replace any key, token or other secret with `[SECRET:<name>]` before writing (RULE-17).
++  Save the Markdown to disk before asking the next question. Do not run `git add` or
++  `git commit` after individual answers: ordinary intake questions are an exception to
++  `stage-common.md` → "Commits". The on-disk record is the checkpoint between answers;
++  commit it at stage completion. A deliberate stop or blocker still follows "Stopping".
+   Then update the progress page, with the activity "Intake: question <n> answered".
+ - Use one writer task to save each answer and update `docs/supporting/handoff.md` together.
+   The handoff is a current-state index of at most 80 lines linking the verbatim intake record,
+@@ -67,8 +71,11 @@
+ 
+ ## Finish
+ 
+-Set the intake record's frontmatter `status: open` to `status: done`, then commit
+-`docs/supporting/intake.md` and the controller decision records created during intake,
+-with any secrets replaced by placeholders, with the message `intake: record` (RULE-15, RULE-33). Tell the
+-user in one line how many questions were recorded. Then finish as `session.md` → "Finishing
+-a stage" says (RULE-27), with `$amc:spec` as the next command.
++Set the intake record's frontmatter `status: open` to `status: done`. In the same writer
++task, update the bounded handoff to name the completed intake and `$amc:spec` as the next
++command. Stage and commit `docs/supporting/intake.md`, `docs/supporting/handoff.md` and the
++decision records created during intake together, with any secrets replaced by placeholders,
++as `intake: record` (RULE-15, RULE-33). This also satisfies the final handoff commit in
++`session.md` → "Finishing a stage"; do not create another commit just for that handoff.
++Tell the user in one line how many questions were recorded, verify the clean checkpoint
++and release the lock as that section requires (RULE-27).
+--- 0.1.1/codex/reference/stage-common.md
++++ proposed/codex/reference/stage-common.md
+@@ -295,7 +295,9 @@
+ ## Asking the user (RULE-1, RULE-13)
+ 
+ Ask where a step says to ask the user; a blocker is a problem you cannot resolve yourself.
+-1. Commit as "Commits" says (its last point).
++1. For ordinary intake interview questions, save the question/answer record and handoff
++   to Markdown as `stages/intake.md` says; do not stage or commit each answer. Otherwise
++   commit as "Commits" says (its last point).
+ 2. Update the progress page ("Progress page") with the activity, `--question "<the question>"`
+    and one `--awaiting <path>` per document the user must read to decide: those the stage
+    file lists after `Awaiting:`, or the changed document for a RULE-16 change; none for
+@@ -327,9 +329,13 @@
+   or `git merge`.
+ - A milestone commit whose content a gate round already committed is made with
+   `--allow-empty`, keeping its subject and body.
+-- Everything a later "why" question could need is committed. Uncommitted work is lost.
+-- Before asking the user, commit your work, except what is staged for an approval commit:
+-  the `changes` object from `<check> dirty` in the main checkout shows nothing else (RULE-27).
++- Everything a later "why" question could need must be committed by the stage's saved
++  finish/stop. During intake, write every answer to Markdown immediately; chat history
++  alone is not a durable record.
++- Before asking the user, commit your work, except for ordinary intake interview questions
++  and what is staged for an approval commit. Intake's expected record, decision and handoff
++  edits remain unstaged until its finish/stop; other questions require the `changes` object
++  from `<check> dirty` in the main checkout to show nothing else (RULE-27).
+ 
+ ## Changes to approved documents (RULE-16)
+ 
+--- 0.1.1/codex/reference/session.md
++++ proposed/codex/reference/session.md
+@@ -40,7 +40,9 @@
+ Use the host Ask action, one question at a time. Record every question, option, answer and
+ unsolicited steering verbatim with secrets replaced. Existing approvals remain valid within
+ their scope; never ask again just because context changed. Commit the decision with the
+-work it authorizes. Intake/settings, spec approval, configured stops, scope changes, usage,
++work it authorizes. Ordinary intake answers are written to Markdown immediately and
++committed together at intake's finish/stop, not before each next interview question.
++Intake/settings, spec approval, configured stops, scope changes, usage,
+ dirty work, held locks, native permissions and unresolved blockers are the permitted stops.
+ 
+ ## Run lock (RULE-33)
+@@ -61,6 +63,10 @@
+ an already recorded keep decision. Preserved dirty documents go through the writer and
+ gate; preserved code returns to a fresh builder in its existing worktree. Scope changes
+ still follow RULE-16. A pending question's durable answer is an input, not a new question.
++Within an ongoing intake stage, its expected record, decision and handoff edits are normal
++between questions; do not treat them as stray work or repeat a keep/stash question. After
++an actual interruption, preserve and inspect those saved files under the resume policy
++above; reuse recorded answers rather than repeating the interview.
+ 
+ ## The loop (RULE-1, RULE-27, RULE-33)
+ 

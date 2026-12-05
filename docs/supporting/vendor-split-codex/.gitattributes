@@ -1,0 +1,5 @@
+# Exact captured diffs and numbered review inputs retain source whitespace.
+# Keep normal whitespace checking for source and authored work records.
+*.patch -whitespace
+lap4-context.md -whitespace
+reviews/**/prompt.md -whitespace

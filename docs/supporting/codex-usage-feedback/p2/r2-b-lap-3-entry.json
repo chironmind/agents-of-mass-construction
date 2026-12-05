@@ -1,0 +1,28 @@
+{
+  "result": "PASS",
+  "source_revision": "3c11206d",
+  "scope": "Final B findings/fix-only pass: all three open L1 findings and all six L2 findings; retain nine resolved L1 dispositions and check regressions.",
+  "base_with_transport": 560079,
+  "transport_reserve": 12000,
+  "allowances": {
+    "source_and_test_growth": 12000,
+    "complete_final_fix_diff": 18000,
+    "validation_qualification_dispositions_and_entry": 7000,
+    "work_driver_growth": 1000
+  },
+  "total_projection": 598079,
+  "ceiling": 600000,
+  "headroom": 1921,
+  "preparation": "RULE-12 lap 3 retains all prior findings/native metadata and all complete current source/context. Historical whole-component diffs are superseded by the exact final fix delta against reviewed 3c11206d. SOURCE bodies use complete numbered 25-line blocks; reconstruction must equal original text. Existing exact JSON value-sharing retained.",
+  "input_inventory": "docs/supporting/codex-usage-feedback/p2/r2-b-lap-3-inputs-planned.json",
+  "input_inventory_sha256": "fbc4a6cde3817eb49ea0840ece0eb66642d078a5d70cb1569622f04b4f23b15a",
+  "future_required": [
+    "r2-b-lap-3-entry.json",
+    "r2-b-lap-3-fix.diff",
+    "r2-b-lap-3-dispositions.md",
+    "r2-b-lap-3-validation.json",
+    "current source-bound native qualification proof"
+  ],
+  "unchanged": "600000 cap; all native context/reserves; B 2/3 completed and parent 5/9; no extra laps; full-cycle overage risk remains.",
+  "actual_dispatch": "Replace growth allowances with complete actual bytes; exact complete packet must fit before dispatch."
+}

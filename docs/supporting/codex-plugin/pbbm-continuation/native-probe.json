@@ -1,0 +1,48 @@
+[
+  {
+    "number": 1,
+    "questions": [
+      {
+        "threadId": "01a1ae4e-35a4-7ad2-8230-6317694e87a0",
+        "turnId": "01a1ae4e-35c7-7d92-b514-c65d92888db6",
+        "callId": "exec-b90cc933-833e-47fe-854d-5dd9b7efedca",
+        "namespace": null,
+        "tool": "amc_probe_question",
+        "arguments": {
+          "question": "Synthetic stage 1: continue?"
+        }
+      }
+    ],
+    "messages": [
+      "I\u2019ll call the synthetic probe once, then return the completion marker.\n",
+      "PROBE_COMPLETE"
+    ],
+    "thread": "01a1ae4e-35a4-7ad2-8230-6317694e87a0",
+    "model": "gpt-6.1-sol",
+    "effort": "high",
+    "outcome": "completed"
+  },
+  {
+    "number": 2,
+    "questions": [
+      {
+        "threadId": "01a1ae4e-4d22-7420-a5a7-fe9bff0aa6c4",
+        "turnId": "01a1ae4e-4d41-7693-ab51-f4fcd207f729",
+        "callId": "exec-44a44c57-f4ca-4cde-a599-c8f7e24edb40",
+        "namespace": null,
+        "tool": "amc_probe_question",
+        "arguments": {
+          "question": "Synthetic stage 2: continue?"
+        }
+      }
+    ],
+    "messages": [
+      "I\u2019ll call the probe tool once with the supplied question.\n",
+      "PROBE_COMPLETE"
+    ],
+    "thread": "01a1ae4e-4d22-7420-a5a7-fe9bff0aa6c4",
+    "model": "gpt-6.1-sol",
+    "effort": "high",
+    "outcome": "completed"
+  }
+]

@@ -1,0 +1,29 @@
+{
+  "result": "PASS",
+  "subject": "R2-I",
+  "gate_complete": true,
+  "reviewer_verdict": "ready",
+  "open_unsettled_findings": 0,
+  "reviewer_resolved_findings": 7,
+  "completed_child_laps": 3,
+  "allocated_child_laps": 3,
+  "completed_parent_laps": 9,
+  "parent_limit": 9,
+  "reviewed_source": "3d7679f4245ae773e096c3a984f7682ae327d8c0",
+  "final_product_source": "4021760d",
+  "native_session": "e8f8c5dc-f04d-4f8c-9e81-339fa0b74ce9",
+  "tests": {
+    "common": 106,
+    "claude": 69,
+    "codex": 234
+  },
+  "native_qualification": "Existing exact current package/CLI/model/profile receipt reverified and reused for test-only lap-3 fix; no repeated native qualification or I Codex qualification claimed.",
+  "evidence": {
+    "docs/supporting/codex-usage-feedback/reviews/r2-i-lap-3/reply.json": "79610b1b0b878d037a6a9b17326a43df11eb5e805105da3515f6f963f457ce7e",
+    "docs/supporting/codex-usage-feedback/reviews/r2-i-lap-3/metadata.json": "311e7a0838d4c5323731eac3bfe3d5fb0dde01cb8d5782deb1d3a7ded2ccfaa3",
+    "docs/supporting/codex-usage-feedback/reviews/r2-i-lap-3/prompt.md": "64c43b0dcdd4b46dcd8ba098807c10f9da459b6bb99b8b614b2544c745e3c640",
+    "docs/supporting/codex-usage-feedback/reviews/r2-i-lap-3/review.md": "47e4a46a376e4ea6c4c86eaf01b8417d7c6b8e46397ffe1d3a75510cb25c446d"
+  },
+  "validation_sha256": "29e806d810f6095074ee509ea94ec057528d86a2f00ce432d9d4740b1f72da2d",
+  "limits": "P2 integration ready; RC1 must pass its own entry gate before implementation. No installation, publication, push, merge or owner acceptance."
+}

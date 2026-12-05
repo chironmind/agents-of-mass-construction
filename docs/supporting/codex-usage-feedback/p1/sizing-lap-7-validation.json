@@ -1,0 +1,36 @@
+{
+  "state": "proposed-lap-7-fixes-not-reviewed-or-approved",
+  "amendment_sha256": "d676281ee5c0412f64eb21d99c713137f47464c2ea1aafbd8482d7ce25183499",
+  "fix_diff_sha256": "cc1e9716a6bb0da9168ce2af0776bbf386155b511b49533e8a16b198a143bd2f",
+  "r0_completed_laps": 7,
+  "r0_remaining_authorized_laps": 0,
+  "r1_completed_laps": 0,
+  "proposed_claude_ceiling": 500000,
+  "enforced_ceiling": 350000,
+  "actual_amended_packet_with_owner_proxy": 390395,
+  "later_authority_reserve": 32000,
+  "projections": {
+    "lap1": {
+      "bytes": 422395,
+      "headroom": 77605
+    },
+    "lap2": {
+      "bytes": 486395,
+      "headroom": 13605
+    },
+    "lap3": {
+      "bytes": 431198,
+      "headroom": 68802
+    },
+    "lap4": {
+      "bytes": 444198,
+      "headroom": 55802
+    },
+    "lap5": {
+      "bytes": 457198,
+      "headroom": 42802
+    }
+  },
+  "product_source": "Nine files still match c7b7d02f and 167-test validation",
+  "not_a_codex_profile": true
+}

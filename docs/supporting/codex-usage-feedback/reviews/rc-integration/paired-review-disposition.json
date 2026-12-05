@@ -1,0 +1,60 @@
+{
+  "actor": "orchestrator",
+  "scope": "Original RC integration paired CODE REVIEW dispositions only; no RC3 qualification or aggregate settlement.",
+  "product_candidate": "bfcac2d762d6afd8187abe6e2d75c15505a0a9b2",
+  "package_hash": "2f0e3775509598cb1039a2cd690a6fce84945d8850654a3e156f0f2a7397fae9",
+  "current_tests": 576,
+  "paired_code_review_dispositions_complete": true,
+  "subjects": {
+    "RC-integration/codex": {
+      "effective_state": "ready under release-readiness-v1",
+      "raw_verdict": "ready",
+      "laps_used": 2,
+      "lap_limit": 5,
+      "resolved": [
+        "L1-1",
+        "L1-2",
+        "L1-3"
+      ],
+      "deferred": [
+        "L1-4",
+        "L2-1",
+        "L2-2",
+        "L2-3"
+      ],
+      "closeout": {
+        "path": "docs/supporting/codex-usage-feedback/reviews/rc-integration/codex-lap-2/closeout.json",
+        "sha256": "915ba8d400ec511e3371560c84069357adcf464aaa293f1d0f1cb5eed6fdeec5"
+      }
+    },
+    "RC-integration/claude": {
+      "effective_state": "ready under release-readiness-v1",
+      "raw_verdict": "not ready",
+      "laps_used": 1,
+      "lap_limit": 5,
+      "deferred": [
+        "L1-1",
+        "L1-2"
+      ],
+      "reviewed_product": "17ccc3aab2843079b5e21b30562746b77a804284",
+      "current_source_attribution": "Claude product is unchanged at bfcac2d7 per current validation; new Codex/shared repair bytes are covered by RC-integration/codex lap2, not retroactively by this earlier verdict.",
+      "closeout": {
+        "path": "docs/supporting/codex-usage-feedback/reviews/rc-integration/claude-lap-1/closeout.json",
+        "sha256": "4a969aa22937d91f068785d3eaf6f26e7794236d5062dbacc1a963f2a1e5385d"
+      }
+    }
+  },
+  "further_code_review_due": false,
+  "current_product_native_qualification": "declined; unrun/unverified",
+  "RC3_aggregate_settled": false,
+  "aggregate_limit": "Current native qualification/other required aggregate evidence has not been supplied; paired effective code review does not waive, satisfy or restart the declined campaign.",
+  "remaining": [
+    "Parent committed readiness checks",
+    "R7 document review(s)",
+    "Owner acceptance and any separately authorized adoption/release decision"
+  ],
+  "authority_limits": [
+    "No qualification, installation, hosting, push, merge, release or individual minor acceptance inferred.",
+    "Raw not-ready/blocking histories remain unchanged; unused laps do not require another code review absent changed evidence."
+  ]
+}

@@ -1,0 +1,72 @@
+{
+ "type": "lap-2 to lap-3 fix map",
+ "reviewed_lap2_commit": "7a2f77d81a7950e41be5e0b1a58b3bf1769f59b6",
+ "lap2": {
+  "candidate-proposal.md": {
+   "sha256": "2580a9027cc112dc0e959a8c44ccc3082d9062ed86cb25bef26dbb2f43b9810b",
+   "fate": "corrected: lap-3/candidate-proposal.md"
+  },
+  "estimate.json": {
+   "sha256": "3ecdb556c3db19d1575f0332109e92c7b9efbfd9efeaed3e19221078ccceb163",
+   "fate": "regenerated: lap-3/estimate.json"
+  },
+  "forecast.json": {
+   "sha256": "5e87f823716e6f7e74bb82d5a64a3c21341a1e692189779cf5ceb32e05fecd2f",
+   "fate": "regenerated: lap-3/forecast.json"
+  },
+  "instructions-host.draft.txt": {
+   "sha256": "38bbc49c9d04f5519f11f17976a3f986097b643a240305f92bbe5adb76f65918",
+   "fate": "reused unchanged by pinned path"
+  },
+  "instructions-transport.draft.txt": {
+   "sha256": "65ee5b4cc3328f9451953d2058f30954761d994622f9bde69b901ffd41e1b29d",
+   "fate": "reused unchanged by pinned path"
+  },
+  "manifest.json": {
+   "sha256": "39728107f8829faab0bc6ac2d0f9c58ac25aa231f9894a8fc6cf233ed33be3be",
+   "fate": "regenerated: lap-3/manifest.json"
+  },
+  "measure_lap2.py": {
+   "sha256": "4d7ec0231fbb8b8489b1c76c74d8bf137ab212382e7fa487f6a86c9c2e4a2e54",
+   "fate": "superseded: lap-3/measure_lap3.py (+ select_sources.py)"
+  },
+  "rc2-code-split-declaration.draft.json": {
+   "sha256": "2358e7c215e6fb9e6eb41c449074b694506fddeb4235ddea646b686ae63fdaba",
+   "fate": "reused unchanged by pinned path"
+  },
+  "rc2_code_split.py": {
+   "sha256": "b66443e3055bd16ed19ba0ce5c56adc7ea882e35450243c6cebacde1716e3339",
+   "fate": "corrected: lap-3/rc2_code_split.py"
+  },
+  "responses.md": {
+   "sha256": "9ce89997560d8bb798f21c3290422c074ed0f9cff50d8f69d1663e47b44cee30",
+   "fate": "superseded: lap-3/responses.md"
+  },
+  "review-packet-projection.json": {
+   "sha256": "03012d0ab53f80a44df834c02242eb633e73b15ed59e15e188bac597ff78517b",
+   "fate": "history only (superseded projection)"
+  },
+  "selection.json": {
+   "sha256": "2175b29983cbca5910e17a382b27c0976b3f6b867726f35bd8f5e4bc297c71d0",
+   "fate": "corrected: lap-3/selection.json"
+  },
+  "test_rc2_code_split.py": {
+   "sha256": "1fd3e4de27432c68d9115ea32b11f93ff95a9096c9727b6791198528c66f1b81",
+   "fate": "superseded: lap-3/test_lap3.py"
+  }
+ },
+ "lap3": {
+  "candidate-proposal.md": "d3dd4adc7bf91f92b059f28de8fe082dd8bf08ed5ec468f61e34b95251b00d56",
+  "measure_lap3.py": "f8ad7de3818508f95b853d6693b3b51dd5704befe1c572ae5c77376106975715",
+  "rc2_code_split.py": "0290c58bc1cccda7eb8a724f9349a35db325328a45564098f6abd3a6e05acd8f",
+  "responses.md": "36a9cba52d661f65e0c0855968dee1488245e1639f958c1d5061c328f4a474f8",
+  "select_sources.py": "5e14e6b2884ebc41ba6339e2815371293199e9b29912aa066f5f2818948af930",
+  "selection.json": "446257861a7c1ba2e51b8058b51458962085188ada220e90dc4fab20311ef07f",
+  "test_lap3.py": "1d4b2ca823d6b6e42f9eb06f0526dab53ad3c07aec495a4e011ae6d7a786e8a0"
+ },
+ "findings": {
+  "L1-1": "L2-1",
+  "L1-3": "L2-2",
+  "L1-5": "L2-3"
+ }
+}

@@ -1,0 +1,47 @@
+{
+ "type": "rc2-sizing-plan lap-2 review packet projection (author proposal; the orchestrator measures the exact packet)",
+ "framing": "work driver assemble + encoded, sizing-amendment/instructions.txt as stand-in instructions",
+ "recommended": "A_supersede: lap-1 inputs, less the six superseded step-2 records (still immutable in git and in the lap-1 packet), plus every lap-2 file, the lap-1 reply and its validation",
+ "superseded_not_resent": {
+  "docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/sizing-decision-proposal.md": "1c49e06b8df701bd4bba23e62bc04cd45b0a1e3e0f0ff24449ecdaa6c68c057c",
+  "docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/split-proposal-manifest.json": "f28424d248ef68430b3a8bc1ec7b7caf892a7fccee16227b3316395e1639292e",
+  "docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/build_outputs.py": "8bbf819044099019d8d4447c0bb466d702cbc0d17ac9d9d658c614efe03732d9",
+  "docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/rc2-code-lap-1-instructions.draft.txt": "c063e058c7b9475569a878ba6f1fb1dbef19714b4289e6e555f862606e89a0a5",
+  "docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/excerpts/parent-plan-rc2.md": "599ea7275a32b07bead813f5a55a9e546b1ac1d04ca8bfa126097d90db780c62",
+  "docs/supporting/claude-reviewer-continuity/rc2-code-forecast.json": "10f562d2e5183461edcdda2bd0321e32a400ba57739981f404fec3251903e89d"
+ },
+ "allowances_added": {
+  "complete_fix_diff_or_change_map": 30000,
+  "author_evidence": 8192,
+  "controller_framing": 10000
+ },
+ "note_B": "B is measured once, against the previous version of this file; it is over 600,000 either way and is not recommended",
+ "entry_forecast": 584639,
+ "ceiling": 600000,
+ "results": {
+  "A_supersede": {
+   "inputs": 31,
+   "S": 519807,
+   "S_plus_reserve": 531807,
+   "projection": 535663,
+   "plus_allowances": 583855
+  },
+  "B_keep_all": {
+   "inputs": 37,
+   "S": 595621,
+   "S_plus_reserve": 607621,
+   "projection": 611712,
+   "plus_fix_diff_author_evidence_controller_allowances": 659904,
+   "lap2_serialized": 98969
+  }
+ },
+ "script": {
+  "path": "docs/supporting/codex-usage-feedback/dump/rc2-implementation/sizing-lap2-author/work/review_packet_projection.py",
+  "sha256": "81746f7420067dd30840a8ed8ad9ec6c577d54537523e5e37a1d8dea2e40b2b3"
+ },
+ "inputs_A": {
+  "count": 31,
+  "order": "lap-1 inputs order, then sorted lap-2 top-level files, then the lap-1 reply and validation",
+  "sha256_of_json_list": "9de6e4f2980304da99b1a9a215fcf0f24ee82201162e875c81eefd6f7d0adaca"
+ }
+}

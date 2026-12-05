@@ -1,0 +1,52 @@
+{
+  "product_candidate": "bfcac2d762d6afd8187abe6e2d75c15505a0a9b2",
+  "base": "17ccc3aab2843079b5e21b30562746b77a804284",
+  "result": "pass",
+  "suites": [
+    {
+      "suite": "common",
+      "tests": 149,
+      "seconds": 21.351,
+      "exit_code": 0,
+      "command": "PYTHONDONTWRITEBYTECODE=1 TMPDIR=~/Projects/amc-probes python3 -B -m unittest discover -s common/tests",
+      "log": "docs/supporting/codex-usage-feedback/dump/rc-integration-fixes/common-suite.log",
+      "sha256": "3ab38c2d5dc331cefcf102fa62d254ac67839a9b07fa58b1a2931a5621678d41"
+    },
+    {
+      "suite": "claude",
+      "tests": 137,
+      "seconds": 121.92,
+      "exit_code": 0,
+      "command": "PYTHONDONTWRITEBYTECODE=1 TMPDIR=~/Projects/amc-probes python3 -B -m unittest discover -s claude/tests",
+      "log": "docs/supporting/codex-usage-feedback/dump/rc-integration-fixes/claude-suite.log",
+      "sha256": "dc93fc529aff33840c9f8215a05590c858937c1996dfc263e3b6364be62ecd9a"
+    },
+    {
+      "suite": "codex",
+      "tests": 290,
+      "seconds": 198.753,
+      "exit_code": 0,
+      "command": "PYTHONDONTWRITEBYTECODE=1 TMPDIR=~/Projects/amc-probes python3 -B -m unittest discover -s codex/tests",
+      "log": "docs/supporting/codex-usage-feedback/dump/rc-integration-fixes/codex-suite.log",
+      "sha256": "f2bd529ce92d163565a0eae39618b67e3f76afb298d3f763c507b3ed507dce99"
+    }
+  ],
+  "total_tests": 576,
+  "files": {
+    "codex/scripts/amc_review.py": "b7d1fe3e4f355fc32c7e31ac11433c5d68cd513fea5908d5be0c474ea90f388d",
+    "codex/scripts/amc_review_session.py": "5299498b627c22384f2ed23a3e1fa0bb14e9857f650a73530c805776861c5b34",
+    "common/scripts/amc_check.py": "25cfa577fe7832926c224cbaef347be82b58fe47d4e0d06b87de60c3787ebdd2",
+    "codex/tests/test_review_sessions.py": "6715414d7cc91955c1e9b2559f7cf9aac20bb36400d5c071d438aae134a1fb56",
+    "common/tests/test_common_layer.py": "83af567a4e7f6d48f8005beafab739f3b952cfbb281080773976804aac1c45b4"
+  },
+  "full_fix_diff_sha256": "bb91a37626a068fd65d4d806909c9e82c7f75d459707b42e4ef9d2e7502ea36b",
+  "focused": {
+    "path": "docs/supporting/codex-usage-feedback/reviews/rc-integration/codex-lap-1/repair-validation.json",
+    "sha256": "e9ae4d57e6c5e701fe542dbb4bb550224bac04963c661e099c31f23cc90a3602",
+    "tests": 39
+  },
+  "claude_product_unchanged": true,
+  "native_qualification": "declined; no real model self-tests performed",
+  "independent_followup": "pending original RC-integration/codex lap2; tested fixes are not reviewer resolutions",
+  "package": "separate current-candidate offline receipt to follow"
+}

@@ -1,0 +1,112 @@
+{
+ "type": "rc2-product-implementation-validation",
+ "summary": "RC2 plan steps 3-7, local only: the approved addendum applied exactly; the fresh Codex app-server transport, host registration, recording wrapper, isolated-attempt usage attribution, docs and tests written. All three suites pass as separate processes (common 128, claude 100, codex 255); plugin validation and details pass; the diff stays inside the inventory and the host file's two sections. No model, reviewer or native probe was called; no Git mutation. Native qualification N1-N7 and independent review are pending.",
+ "status": "locally-verified-pending-native-qualification-and-review",
+ "plan": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/lap-7/candidate.md",
+ "plan_steps": "11 steps 3-7",
+ "author_session": "2f99ea5e-737b-4d36-8195-138af796feb3",
+ "continuation": "product-authoring/continuation-1 (the first run was stopped by the launcher timer during a transport-test rerun)",
+ "checked_at_head": "5b5a4a4ce5b3c2754b1e765b13affa5c89841cd9",
+ "pinned_base": "d10bf7bd79ff368f124f06242e336012120a8f74",
+ "tools": {"python": "3.12.3", "claude_code": "2.1.325 (Claude Code)", "codex_cli_version_only": "codex-cli 0.167.2"},
+ "step_1_gate": {
+  "o2_state": "PASS (rc2-protocol-observation-2.json)",
+  "baseline_reused": "docs/supporting/review-readiness/final-validation.json and blocker-fixes/checks.json: 455 tests (common 128, claude 72, codex 255) at 5558cf30; product trees at HEAD equal d10bf7bd (common 97dcadb6, codex 0da4ea15, claude f32c3ff4)",
+  "unbound_claude_review_search": "read-only grep of common/tests and codex/tests: no `review` run through --host with the Claude plugin root; the only Claude-host call is codex/tests/test_runtime.py `frontmatter`, and manage.transition reads only the Claude manifest and defaults.json; no conflict with the wrapper"
+ },
+ "step_3_addendum": {
+  "record": "product-authoring/addendum-applied.json",
+  "record_sha256": "25ec45e5f1de18a2fe4e0727e7d11c2f15740478693941af6c6feaf5d9bbdbb7",
+  "patch_sha256": "75441e90e5a0d4e4a6edcfc6e709bdd4b44fb740c9c3fd20bd15f98c990560bc",
+  "charter_after_sha256": "e2d168e3d75112e355c837da9e2112f942b55086fd4df91bf03279167e4989b1",
+  "signed_by_root": "632c9c9f",
+  "names_other_codex_reviewer_model": false
+ },
+ "construction_order": [
+  "claude/scripts/amc_codex_rpc.py",
+  "claude/scripts/amc_codex_review.py",
+  "claude/scripts/amc_host.py (registration, wrapper hook, reviewer_cwd, isolated-attempt selector, codex-meta removal)",
+  "claude/tests/test_codex_review.py (the fake app-server and tests 1-15)",
+  "claude/tests/test_usage.py (CodexMeta removed; test 16)",
+  "claude/reference/host-claude.md, claude/GLOSSARY.md, claude/AGENTS.md",
+  "claude/tests/test_host_layer.py (tests 17-20)",
+  "fixes driven by the test runs, then the host-surface restructure, then the two test corrections of continuation-1"
+ ],
+ "construction_order_note": "Plan step 4 says tests first. The transport modules were written before test_codex_review.py; the tests were written afterwards and drove fixes (attempt-id ordering among them).",
+ "commands": [
+  {"command": "python3 -m unittest discover -s common/tests", "exit_code": 0, "tests": 128, "result": "OK",
+   "log": "docs/supporting/codex-usage-feedback/dump/rc2-product-continue-1/logs/final-common.log",
+   "log_sha256": "438726848a853d86657f1cab317ce443c3df5e9db317222ef54bf7e5df0f4930"},
+  {"command": "python3 -m unittest discover -s claude/tests", "exit_code": 0, "tests": 100, "result": "OK",
+   "log": "docs/supporting/codex-usage-feedback/dump/rc2-product-continue-1/logs/final-claude.log",
+   "log_sha256": "a723c73c5e4a4c16cd2bf774292f7bce39787392ab3ff20f02949bbf4e0b2522"},
+  {"command": "python3 -m unittest discover -s codex/tests", "exit_code": 0, "tests": 255, "result": "OK",
+   "log": "docs/supporting/codex-usage-feedback/dump/rc2-product-continue-1/logs/final-codex.log",
+   "log_sha256": "f16d7c36727deee2ec4bb305e2a574181af702e6762a9b09243ba5c941d3fd72"},
+  {"command": "claude plugin validate claude", "exit_code": 0, "result": "Validation passed with warnings",
+   "warnings_known_distribution_only": ["author: no author information", "README_MISSING", "LICENSE_MISSING", "ICON_MISSING"],
+   "failures": [],
+   "log_sha256": "983113da16f6c9a32cded2e50f839c31e0e70b8c7275df3a108062933e8b7f46"},
+  {"command": "claude --plugin-dir claude plugin details amc", "exit_code": 0, "skills": 8, "agents": 5,
+   "log_sha256": "9e4a6b82d838e6837336ba61754f2ca7d359a06fc52d861a8de7ec243f28fa4b"},
+  {"command": "python3 -I docs/supporting/codex-usage-feedback/dump/rc2-product-continue-1/inventory_check.py", "exit_code": 0,
+   "script_sha256": "51e485903590d37bfa764da1bddcfdfd46f4eedb39835bd9ac92970aeb1c5ffa",
+   "outside_inventory": [], "common_or_codex_changed": [],
+   "host_file_sections_touched": ["## Review lap", "## Host-specific files"], "host_file_outside_two_sections": [],
+   "output_sha256": "8e6a71dcfb8c762c56504f1d199c3b467fb2959bb923d3c9f21855472319650c"},
+  {"command": "python3 -I docs/supporting/codex-usage-feedback/dump/rc2-product-continue-1/surface.py (committed select_sources.py rules from selection.json, over the working tree)",
+   "exit_code": 0, "script_sha256": "f1c102e53f33dad4fdd635cbdf355c2474198544f54e73cd542738db718d152b",
+   "select_sources_sha256": "5e14e6b2884ebc41ba6339e2815371293199e9b29912aa066f5f2818948af930",
+   "selection_json_sha256": "536fa7d77f29b9a5013a557836b678cdaa02c74a57165f3a9a1e17707d66b562",
+   "host_sees_transport_bytes": 15296, "host_sees_transport_allowance": 20000,
+   "transport_sees_host_bytes": 4756, "transport_sees_host_growth_allowance": 7000,
+   "output_sha256": "bbfd751088d60039d70ea7e17cfbdc7237995eac4579b2d069aa876b15b999b6",
+   "limit": "working-tree measurement, not the signed packet; root measures the actual packet"}
+ ],
+ "environment_for_suites": "each suite its own process; TMPDIR and PYTHONPYCACHEPREFIX under docs/supporting/codex-usage-feedback/dump/rc2-product-continue-1/; test reviewer bases under /tmp (the product refuses a reviewer directory inside any Git checkout), removed by cleanup; HOME, Codex sessions and the reviewer base point into temporary folders; nothing written to ~/.codex or ~/.local/share/amc",
+ "changed_files": {
+  "claude/CHARTER.md": {"sha256": "e2d168e3d75112e355c837da9e2112f942b55086fd4df91bf03279167e4989b1", "change": "approved patch only; committed by root at 632c9c9f"},
+  "claude/scripts/amc_codex_rpc.py": {"sha256": "d9e0e25273a78aec41aa33ec76e1c2908bcc297896c95a8d29933734863fb644", "bytes": 7824, "new": true},
+  "claude/scripts/amc_codex_review.py": {"sha256": "756f7182e5018c80152926d87d39acbab58ada38e7018ccc0b8bc1e306e4ed12", "bytes": 70700, "new": true},
+  "claude/scripts/amc_host.py": {"sha256": "05097fd23d8ce772da5887878217c03a1e3ec22d3fdc2698777c14d6182d3045", "bytes": 28691},
+  "claude/tests/test_codex_review.py": {"sha256": "60dacc1c2483afd86a62d45548f9559500f8c9f5d980d342b4377ef07fa62edf", "bytes": 59817, "new": true},
+  "claude/tests/test_usage.py": {"sha256": "bc466e62a7063537c8353d7242584f73076a942fbe0c6462890b9294906ed1c7", "bytes": 24782},
+  "claude/tests/test_host_layer.py": {"sha256": "0018d680c155ce129565881f47140cfdcbe28330d6f56431fbaee87cd6707444", "bytes": 11396},
+  "claude/reference/host-claude.md": {"sha256": "952e9d200c0a70dd00045f5cfe160c7a4986bcd1102cff4388615b90caeb964d", "bytes": 24097},
+  "claude/GLOSSARY.md": {"sha256": "763eae998f5a777fdd63c82f348420b6e58f06d40473f2d100ad0e1439fcd9f2", "bytes": 2625},
+  "claude/AGENTS.md": {"sha256": "ceed540613c6b41958b6b031ab9b8a0839869d475bc809145552d2b92ac2e076", "bytes": 17509}
+ },
+ "sizes_against_planning_allowances": {
+  "amc_codex_rpc.py": [7824, 10000],
+  "amc_codex_review.py": [70700, 60000],
+  "test_codex_review.py": [59817, 78000],
+  "transport_total": [138341, 148000],
+  "amc_host.py": [28691, 33435],
+  "test_usage.py": [24782, 29039],
+  "test_host_layer.py": [11396, 12121],
+  "host-claude.md": [24097, 28151],
+  "GLOSSARY.md": [2625, 3549],
+  "AGENTS.md": [17509, 20416],
+  "note": "[actual, planning allowance] in raw bytes; the review module exceeds its estimate while the transport total is within the combined allowance; per amended requirement A4 the gate decides on the regenerated forecast"
+ },
+ "continuation_1_corrections": [
+  "test 2: the 'no other model is tried' assertion ran after the log was cleared and checked nothing; it now asserts no thread/start for each model-list case",
+  "test 15: a later child lap after its committed predecessor was not exercised; test_a_later_child_lap (allocation 2) records child lap 4 after lap 3"
+ ],
+ "concerns_for_triage": [
+  "Intermittent: in one full test-module run of the first turn, two subtests of test 2 and the recovery test were refused before launch with 'the reviewer directory is not empty or lies inside a Git checkout'. Not reproduced in 1 full module run, 3 targeted runs and 2 full claude-suite runs since. Cause unknown and unverified; the message now names the failing reviewer directory and the git rev-parse result.",
+  "amc_codex_review.py is 70,700 bytes against its 60,000 planning estimate.",
+  "Choices beyond the plan's explicit text: the binding hashes the whole generated protocol schema (stricter than the methods used); the mid-dispatch usage check stops at reading + reserve >= maximum; a userAgent or feature-entry change found after launch prints FAIL, not unqualified; a failed qualification writes no receipt; attempt ids carry microseconds so they sort in creation order; select_codex_sessions gains an optional reviewer parameter, so the unchanged demo/audit.py also admits known isolated threads.",
+  "Contract strings (result lines, file names, attempt and receipt prefixes, receipt type) are named constants, and dispatch and qualify run threads through review_thread(); this keeps the host child's mechanical transport selection within its 20,000 bytes while still quoting the handlers, dispatch, record, qualify, finish and Attempt.",
+  "Not observed natively: the product developer instructions and packet preface ('Call no tool ...') differ from O2's observed text; every native failure mode was exercised only against the fake app-server.",
+  "Test-only: a dead no-op block remains in test_foreign_bytes_refusal_and_rendering_change; test 6 does not assert directly that the preflight counts in the projection."
+ ],
+ "remaining_blockers": [],
+ "pending": [
+  "root signs the candidate",
+  "native qualification N1-N7 (plan section 10 step 8) and rc2-native-qualification.json",
+  "the dated AGENTS.md Verified tool facts entry, after N1-N7",
+  "independent RC2-code review (transport, host, docs children)"
+ ],
+ "not_done": "no model, reviewer or native qualification call; no commit, stage, merge, install or publication; no configuration or limit change; no edit to common/, codex/, adopted controls, prior evidence or docs/supporting/claude-usage-feedback/"
+}

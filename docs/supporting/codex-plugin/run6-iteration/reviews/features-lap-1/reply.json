@@ -1,0 +1,69 @@
+{
+  "verdict": "not ready",
+  "resolved": [],
+  "findings": [
+    {
+      "severity": "BLOCKING",
+      "file": "codex/scripts/amc_assets.py",
+      "line": 75,
+      "problem": "The only committed visual record holds SHA-256s of the prompt and inspection plus a pointer into ignored docs/supporting/temp/amc; the exact request, effective prompt, inspection text, tool/surface/role and reference hashes never reach a committed supporting record (visuals.md:71 codifies this). This contradicts plan \u00a74 lines 66-68 and RULE-18/RULE-34, and a fresh clone, Claude's written-record review (visuals.md:78-80) or a cross-vendor resume cannot recover or check the prompt constraints.",
+      "fix": "Have finish() write the sanitized request, effective prompt and inspection text verbatim plus tool/surface/role, project-relative reference paths/hashes and response-metadata summary into docs/supporting/visuals/<id>.md (keeping only raw response bytes under temp), update visuals.md:71 accordingly, and add a test asserting the prompt text appears in the committed record."
+    },
+    {
+      "severity": "BLOCKING",
+      "file": "codex/reference/stage-common.md",
+      "line": 57,
+      "problem": "Every writer batch's stray check still allows docs/KNOWN-ISSUES.md (also listed as a writable side file in amc-writer.md:23), so an unprompted writer insertion \u2014 run 6's unapproved Contributors failure \u2014 passes without a blocker; no supplied procedure, check or test verifies that each new KNOWN-ISSUES line's `decision:` path is an existing owner decision covering that issue and location, although plan line 20 requires closeout to check this provenance and validation.md lists no such test.",
+      "fix": "Allow docs/KNOWN-ISSUES.md in a stray check only for the writer task that carries a committed owner-decision path, make the closeout checker (or <check>) verify every line added in the phase links an existing decision naming the same issue and location, and add a regression test for an unlinked insertion."
+    },
+    {
+      "severity": "MINOR",
+      "file": "codex/scripts/amc_assets.py",
+      "line": 59,
+      "problem": "Imported asset and visual-record (and any execution-record) names derive from the unpredictable run id, so a builder's brief cannot list them in `files` and `<check> diff <brief>` will likely fail the change unless directory entries are accepted; amc-builder.md also says never to touch the main checkout while amc_assets writes the attempt there (test_iteration.py:281) and carries no visuals procedure.",
+      "fix": "Add a test running the diff check on a builder visual import and either accept a brief-declared destination name/directory or document directory entries in briefs, and add the visuals exception/procedure to amc-builder.md."
+    },
+    {
+      "severity": "MINOR",
+      "file": "codex/scripts/amc_assets.py",
+      "line": 70,
+      "problem": "finish() writes directly to the final asset path, so a crash mid-write leaves a truncated image in docs/design/assets that the 'copying' retry then refuses (digest mismatch at line 63); fail() also accepts the 'copying' state, leaving an imported asset with no visual record.",
+      "fix": "Write to a temporary file in the same directory, fsync, then os.link into the unused target and unlink the temporary, and refuse fail() once an asset hash is recorded unless the target is absent."
+    },
+    {
+      "severity": "MINOR",
+      "file": "codex/reference/visuals.md",
+      "line": 62,
+      "problem": "There is no path for an output that inspection rejects (wrong content or a visible secret): finish() imports into docs/design/assets and fail() is documented for tool errors, so a rejected or secret-bearing output can enter the project tree contrary to plan resolution 9.",
+      "fix": "Add a reject action (or document fail() with the inspection as its diagnostic) that preserves the attempt privately without copying into docs/design/assets, and state in step 5 that only inspection-passed outputs are imported."
+    },
+    {
+      "severity": "MINOR",
+      "file": "codex/scripts/amc_audit.py",
+      "line": 51,
+      "problem": "In nearby(), one event (or session_meta) with a naive or unparseable timestamp raises ValueError, caught by the outer handler at line 59, silently dropping the whole session from unregistered discovery with no count, so figures like validation's 35 sessions can undercount without disclosure.",
+      "fix": "Handle timestamp errors per event (treat as unknown/out-of-window) and report skipped or unreadable rollout paths in the audit output, as already done for review manifests."
+    },
+    {
+      "severity": "MINOR",
+      "file": "codex/scripts/amc_audit.py",
+      "line": 46,
+      "problem": "Host-guardian labelling is a substring match on the serialized source, so any unregistered session whose source mentions 'guardian' (e.g. an agent path or nickname) is labelled a host guardian; the plan asks for exact identities rather than heuristics.",
+      "fix": "Match the exact observed guardian source structure from the run-6 rollouts, label everything else 'unregistered', and add a fixture with a non-guardian source containing the word."
+    },
+    {
+      "severity": "MINOR",
+      "file": "codex/tests/test_iteration.py",
+      "line": 170,
+      "problem": "test_status_and_audit_do_not_create_usage_files compares only the set of .git path names, so it would not detect an index or ledger rewrite (e.g. an opportunistic git-status index refresh in project_status), which is the read-only property claimed for $amc:status.",
+      "fix": "Also compare file bytes of .git/index and any existing ledger before and after, and ensure status Git calls use --no-optional-locks."
+    },
+    {
+      "severity": "MINOR",
+      "file": "docs/supporting/codex-plugin/run6-iteration/plan.md",
+      "line": 4,
+      "problem": "Plan frontmatter status still reads 'revised after plan lap 1' although lap 2 and lap 3 resolutions are appended and validation.md records plan lap 4 READY.",
+      "fix": "Update the status to state plan lap 4 READY with implementation authorized by the owner."
+    }
+  ]
+}

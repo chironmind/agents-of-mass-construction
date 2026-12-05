@@ -1,0 +1,20 @@
+{
+  "state": "FUNCTIONAL_CHECKS_PASS_EDITORIAL_CORRECTION_PENDING",
+  "source_snapshot": "current lap3 after repair-1",
+  "bindings": {
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-3/measure_lap3.py": "f8ad7de3818508f95b853d6693b3b51dd5704befe1c572ae5c77376106975715",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-3/fix-map.json": "68d7ccf20409e73ae6317d2e2d074c9ccf226640b20f35719bb7163fdba68233",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-3/select_sources.py": "5e14e6b2884ebc41ba6339e2815371293199e9b29912aa066f5f2818948af930",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-3/selection.json": "446257861a7c1ba2e51b8058b51458962085188ada220e90dc4fab20311ef07f",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-3/manifest.json": "c71afcea9873def91c9dbf3673b1c4b85f33f35d2554369c8ebeff936fa298fe",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-3/responses.md": "36a9cba52d661f65e0c0855968dee1488245e1639f958c1d5061c328f4a474f8",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-3/rc2_code_split.py": "0290c58bc1cccda7eb8a724f9349a35db325328a45564098f6abd3a6e05acd8f",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-3/forecast.json": "6614411ea5604cd3b48f92ad07ade9170840d18433bae69ad3b258e210db1c8f",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-3/candidate-proposal.md": "a9b0195b5aaf27015837ad776a82a95db557dfd8f8fcedb691db26e3f6e64a87",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-3/estimate.json": "144f99813e3e7033b1f10ac3d452cb1fb9d3a605d6ce892c27e7ca6f13bf193f",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-3/test_lap3.py": "1d4b2ca823d6b6e42f9eb06f0526dab53ad3c07aec495a4e011ae6d7a786e8a0"
+  },
+  "tests": 20,
+  "reproduction": "estimate, forecast, manifest and fix-map byte-identical",
+  "issue": "candidate-proposal line165 calls roughly21400/24100 bytes headroom the margin above HIGH. HIGH begins below20000 headroom, so margin above that threshold is only roughly1400/4100. Correct the label before independent review."
+}

@@ -1,0 +1,314 @@
+{
+  "state": "proposed-fix-not-reviewed-or-approved",
+  "source_revision": "f6121656e2e8cdab4daff1c31ce75c938ad57837",
+  "p1_product_checkpoint": "c7b7d02f",
+  "proposed_each_lap_ceiling": 500000,
+  "enforced_ceiling_unchanged": 350000,
+  "generator_sha256_at_execution": "4a4f690a3bcec1653966aa63f9befa87638b98ce73f496844a35faeb69e9aeea",
+  "assembler": "review_plan.py:assemble, also called by actual dispatch",
+  "driver_sha256": "74a02bf3fbb4cc019d3038d34146f8e5bb57915982814312f3926e12f9f37665",
+  "visible_bytes": 390395,
+  "byte_breakdown": {
+    "instructions": 1179,
+    "data_notice": 76,
+    "file_sections": 387576,
+    "section_separators": 66,
+    "final_newline": 1,
+    "schema": 1497
+  },
+  "complete_packet_sha256": "70032c37c3e20f32176063d775cae3b61666a20775dc7a6d4093b20b6a986811",
+  "extra_authority_rows": [
+    {
+      "path": "docs/supporting/codex-usage-feedback/p1/sizing-amendment.md",
+      "sha256": "d676281ee5c0412f64eb21d99c713137f47464c2ea1aafbd8482d7ce25183499",
+      "raw_bytes": 5723,
+      "section_bytes": 6118
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/p1/extra-review-question.md",
+      "sha256": "253928d42b727527e024b7ccbbd528a88ca5928198fb46a04c8b4ad262aa5edd",
+      "raw_bytes": 2633,
+      "section_bytes": 2881
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/reviews/r0-lap-6/reply.json",
+      "sha256": "cdce24c986816d8d18d730388791fcad8d79c70e6ce22439da4889141acd3e96",
+      "raw_bytes": 4572,
+      "section_bytes": 4796
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/p1/sizing-review-dispositions.md",
+      "sha256": "5129f12dd75d0039f19ff8a50575ba0d3f76d187f5233968218e845b145e483f",
+      "raw_bytes": 2735,
+      "section_bytes": 2896
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/p1/r1-usage-after-sizing-review.json",
+      "sha256": "b26bc558dc903e9231a42e16320db85ac44c76e48752aa721014e974c9c24256",
+      "raw_bytes": 520,
+      "section_bytes": 665
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/p1/sizing-repair-question.md",
+      "sha256": "fd2aad7bea5dd015bda4d5a819b206abeccfb04b6fd7e2b0bccf16a1035f01a4",
+      "raw_bytes": 3907,
+      "section_bytes": 4204
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/reviews/r0-lap-7/reply.json",
+      "sha256": "4ea04825cd774a85f71cfcc62ec3f895c9e316c628a32d0041934bea288a7ba3",
+      "raw_bytes": 3792,
+      "section_bytes": 4036
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/p1/sizing-lap-7-dispositions.md",
+      "sha256": "3d9c2a75726471575e13f63389d8857728bc17f21ec14f9144a98fa504541c65",
+      "raw_bytes": 1792,
+      "section_bytes": 1968
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/p1/owner-ceiling-decision-proxy.md",
+      "sha256": "59064d0761b4cdfd8baa720c6070b20526c21f000feeeffe1ba003234a57f88e",
+      "raw_bytes": 4157,
+      "section_bytes": 4492
+    }
+  ],
+  "input_rows": [
+    {
+      "path": "codex/scripts/amc_manage.py",
+      "sha256": "f27799ca22bb9921825cac9b11175aa6afed117486cee69e6f5877d3d40f2c4b",
+      "raw_bytes": 26795,
+      "section_bytes": 28904
+    },
+    {
+      "path": "codex/scripts/amc_run.py",
+      "sha256": "d02cb448f1a6578780814d2f4ccb4404707da63a5640fbffef151123ccf5d021",
+      "raw_bytes": 46397,
+      "section_bytes": 49783
+    },
+    {
+      "path": "codex/scripts/amc_pbbm.py",
+      "sha256": "4dfb42a96f4cd65d3500cefcd29f7fd412f324745bbf282a5bdd64c90dec91af",
+      "raw_bytes": 11639,
+      "section_bytes": 12706
+    },
+    {
+      "path": "codex/reference/host-codex.md",
+      "sha256": "372c65d591b5c3a28453e7d55310db57ecebfc8c60b02e70dab10d96aba21d15",
+      "raw_bytes": 32057,
+      "section_bytes": 34148
+    },
+    {
+      "path": "codex/tests/test_runtime.py",
+      "sha256": "c1b03e71aef96d1160818e268140509a8eeb9ac9b4bbc9c89852bcbcc545e645",
+      "raw_bytes": 27246,
+      "section_bytes": 28960
+    },
+    {
+      "path": "codex/tests/test_pbbm.py",
+      "sha256": "d8d7c62535b75a01c96c790f530ec772acd471c14c61e916aa0249ee58e7d1fd",
+      "raw_bytes": 19960,
+      "section_bytes": 21721
+    },
+    {
+      "path": "codex/tests/test_iteration.py",
+      "sha256": "86b792e1b06b4c94ab6e7e01a2a462298ff514c60806463d55e7e35a495e8689",
+      "raw_bytes": 33130,
+      "section_bytes": 35606
+    },
+    {
+      "path": "codex/scripts/amc_questions.py",
+      "sha256": "f57c8208646eae224cd630bf66b3149f4ebb9a655fb18c77aa502bf0053e84e0",
+      "raw_bytes": 10777,
+      "section_bytes": 11709
+    },
+    {
+      "path": "codex/tests/test_questions.py",
+      "sha256": "f849b1c8b45336fad7439d3d2fe068cf092712370663e75f769c80dda871bc4d",
+      "raw_bytes": 18375,
+      "section_bytes": 19886
+    },
+    {
+      "path": "codex/scripts/amc_state.py",
+      "sha256": "8dcccbfe03ccf6e13e72f851872e36494494ed8c694d747fc1fb096b6cf0069c",
+      "raw_bytes": 10515,
+      "section_bytes": 11563
+    },
+    {
+      "path": "codex/scripts/amc_evidence.py",
+      "sha256": "c7c02f27cadddf46cef789ba4625de2a45bd208b61cf8371dec37be8ca5a3b47",
+      "raw_bytes": 6958,
+      "section_bytes": 7654
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/p0/p1-authority-context.md",
+      "sha256": "09e371728846a24b9905924742cad65cbd472c93e7e067845c3e748f7dcc91a5",
+      "raw_bytes": 5775,
+      "section_bytes": 6158
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/p0/ToolRequestUserInputParams.json",
+      "sha256": "fda15b62e7446105b59c8ed85c908abed2a47db70653e57c92c47a2f204fa77a",
+      "raw_bytes": 2143,
+      "section_bytes": 2603
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/p0/ToolRequestUserInputResponse.json",
+      "sha256": "5073b245f741fa8ce62ec52e4dd1809b7831f9c4284c279a78abc9b171f8e3f2",
+      "raw_bytes": 793,
+      "section_bytes": 999
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/p0/p1-entry-decision.md",
+      "sha256": "c9d6614b819247b89efd71c42f1bdf39f98d933a7f29447ad4c05fa7f96fc25a",
+      "raw_bytes": 3420,
+      "section_bytes": 3688
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/reviews/r0-lap-5/reply.json",
+      "sha256": "53f8352a57f106f09f68fa5021651499cde102c702ef152e78c096ba5f03a611",
+      "raw_bytes": 616,
+      "section_bytes": 720
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/p1/implementation.md",
+      "sha256": "788d347406c558417f0d81e4affe190ca7ad08b78e9cb68d3cf37e71d26608a9",
+      "raw_bytes": 3199,
+      "section_bytes": 3452
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/p1/validation.json",
+      "sha256": "9e10b616ae4f59833bc7ec631acc1933d2b408a3e36f5026c82b2c387b667fd1",
+      "raw_bytes": 1642,
+      "section_bytes": 1789
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/p1/modified-existing.diff",
+      "sha256": "2b768774516a8675e107e3e41fef5fb17e71cd62b26c1962fe03523ab7e2b76f",
+      "raw_bytes": 50846,
+      "section_bytes": 54555
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/p1/new-files.json",
+      "sha256": "39b6ed0c63761fcbe078e23444b9d0e70a8733fd163c32bfbffbd2418ea812a9",
+      "raw_bytes": 524,
+      "section_bytes": 638
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/p1/probe_native_question.py",
+      "sha256": "fddb846c18b99dfba1f091e1146cf7c961421070ed3c94ffc3ea18dcbd0c072b",
+      "raw_bytes": 6616,
+      "section_bytes": 7112
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/p1/native-question.json",
+      "sha256": "915888c637612b15f12b4f674d3e98cfc9ef5b7a4bd48d6ad93470ec2c8fc437",
+      "raw_bytes": 2492,
+      "section_bytes": 2884
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/p1/native-question-attempt-2.json",
+      "sha256": "9aa6ead7270a9b42196212608ed35e5a9dbd482775d15490785486d365dcbe9d",
+      "raw_bytes": 7620,
+      "section_bytes": 8282
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/p1/sizing-amendment.md",
+      "sha256": "d676281ee5c0412f64eb21d99c713137f47464c2ea1aafbd8482d7ce25183499",
+      "raw_bytes": 5723,
+      "section_bytes": 6118
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/p1/extra-review-question.md",
+      "sha256": "253928d42b727527e024b7ccbbd528a88ca5928198fb46a04c8b4ad262aa5edd",
+      "raw_bytes": 2633,
+      "section_bytes": 2881
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/reviews/r0-lap-6/reply.json",
+      "sha256": "cdce24c986816d8d18d730388791fcad8d79c70e6ce22439da4889141acd3e96",
+      "raw_bytes": 4572,
+      "section_bytes": 4796
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/p1/sizing-review-dispositions.md",
+      "sha256": "5129f12dd75d0039f19ff8a50575ba0d3f76d187f5233968218e845b145e483f",
+      "raw_bytes": 2735,
+      "section_bytes": 2896
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/p1/r1-usage-after-sizing-review.json",
+      "sha256": "b26bc558dc903e9231a42e16320db85ac44c76e48752aa721014e974c9c24256",
+      "raw_bytes": 520,
+      "section_bytes": 665
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/p1/sizing-repair-question.md",
+      "sha256": "fd2aad7bea5dd015bda4d5a819b206abeccfb04b6fd7e2b0bccf16a1035f01a4",
+      "raw_bytes": 3907,
+      "section_bytes": 4204
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/reviews/r0-lap-7/reply.json",
+      "sha256": "4ea04825cd774a85f71cfcc62ec3f895c9e316c628a32d0041934bea288a7ba3",
+      "raw_bytes": 3792,
+      "section_bytes": 4036
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/p1/sizing-lap-7-dispositions.md",
+      "sha256": "3d9c2a75726471575e13f63389d8857728bc17f21ec14f9144a98fa504541c65",
+      "raw_bytes": 1792,
+      "section_bytes": 1968
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/p1/owner-ceiling-decision-proxy.md",
+      "sha256": "59064d0761b4cdfd8baa720c6070b20526c21f000feeeffe1ba003234a57f88e",
+      "raw_bytes": 4157,
+      "section_bytes": 4492
+    }
+  ],
+  "lap2_additional_allowances": {
+    "full_file_growth": 13000,
+    "complete_patch_growth": 13000,
+    "fix_diff": 13000,
+    "prior_findings": 15000,
+    "dispositions": 10000
+  },
+  "lap3_plus_removes_original_patch_and_manifest_bytes": 55197,
+  "lap3_plus_additional_allowances": {
+    "full_file_growth": 13000,
+    "fix_diff": 13000,
+    "prior_findings": 15000,
+    "dispositions": 10000
+  },
+  "later_authority_reserve_every_lap": 32000,
+  "lap3_through_5_formula": "amended lap1 - original patch/manifest + (N-1)*13000 full-file growth + 13000 fix diff + 25000 findings/dispositions + 32000 authority reserve",
+  "projections": {
+    "lap1": {
+      "bytes": 422395,
+      "headroom": 77605
+    },
+    "lap2": {
+      "bytes": 486395,
+      "headroom": 13605
+    },
+    "lap3": {
+      "bytes": 431198,
+      "headroom": 68802
+    },
+    "lap4": {
+      "bytes": 444198,
+      "headroom": 55802
+    },
+    "lap5": {
+      "bytes": 457198,
+      "headroom": 42802
+    }
+  },
+  "limits": [
+    "Final owner decision uses measured proxy bytes until actual wording exists; replace and remeasure before dispatch.",
+    "Fix impacts are planning allowances counted in all three representations, not per-file truncation limits.",
+    "Each next lap reprojects actual bytes; lap-3+ bound does not permit unlimited cumulative growth.",
+    "Lap-3+ full affected files are context for carried findings only, never a fresh broad review."
+  ]
+}

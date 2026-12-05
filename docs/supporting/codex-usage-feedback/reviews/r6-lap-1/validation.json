@@ -1,0 +1,72 @@
+{
+  "product_candidate": "068d66b7da4c974198de261a55d45622ab34e7ab",
+  "result": "pass",
+  "source_files": {
+    "codex/scripts/amc_sites.py": "88bb115f91c01f6742c4d4c81f8fe451f03b928fd919db053ff694129556a8aa",
+    "codex/reference/visuals.md": "e18d21817005c6f43f1c3f6ddfc19ff8481319133b0f0dedadc6db015ebce020",
+    "codex/reference/host-codex.md": "29cb95c5b6efc33ac7fc335bec5c6da976a65fa60edf94e33ff13234d29c3aa1",
+    "codex/tests/test_sites.py": "4c5f5f878d52f2528a999c2452b74e5ea73b1dc5e952a03d90e0fbdd98dbca79",
+    "codex/tests/test_iteration.py": "eadecc3081c6cb5d356521ce08f8176989d3826b1b4715139a2ad4491a897f79"
+  },
+  "suites": [
+    {
+      "suite": "common",
+      "command": "python3 -m unittest discover -s common/tests",
+      "exit_code": 0,
+      "tests": 148,
+      "seconds": 21.675,
+      "log": "docs/supporting/codex-usage-feedback/dump/r6-fixes/common-suite.log",
+      "sha256": "05dd04568cb713925d5ccf14c349bdb021935cc9963f2bdfc6ed5a3698cf3552"
+    },
+    {
+      "suite": "claude",
+      "command": "python3 -m unittest discover -s claude/tests",
+      "exit_code": 0,
+      "tests": 137,
+      "seconds": 121.373,
+      "log": "docs/supporting/codex-usage-feedback/dump/r6-fixes/claude-suite.log",
+      "sha256": "e4e15f38b8092f82f3c174ddc3b0975afbbe5568c42e3fd30a767fcd23c24e90"
+    },
+    {
+      "suite": "codex",
+      "command": "python3 -m unittest discover -s codex/tests",
+      "exit_code": 0,
+      "tests": 279,
+      "seconds": 193.366,
+      "log": "docs/supporting/codex-usage-feedback/dump/r6-fixes/codex-suite.log",
+      "sha256": "0079467e273854f4791cb4b555f36c08c917e424d72e686345a0425611833be6"
+    }
+  ],
+  "total_tests": 564,
+  "focused": {
+    "command": "PYTHONDONTWRITEBYTECODE=1 TMPDIR=~/Projects/amc-probes PYTHONPATH=codex/tests python3 -B -m unittest test_sites test_iteration.Assets",
+    "tests": 17,
+    "exit": 0,
+    "seconds": 3.811
+  },
+  "before": {
+    "tests": 2,
+    "exit": 1,
+    "errors": 2,
+    "failures": 1,
+    "explanation": "Both SVG asset/entry subcases fail network scan; real nested visual output fails cmd_diff under documented prefixes."
+  },
+  "focused_logs": {
+    "docs/supporting/codex-usage-feedback/dump/r6-fixes/before.log": "688f0e025bcf1a6fc6ba539d8e87deaa439a165df90c814a4f267a2d798c7702",
+    "docs/supporting/codex-usage-feedback/dump/r6-fixes/focused.log": "6025e78c4ead6967cf7b87055e59e1991c6791bc8d9881c2205267204c30c2cb"
+  },
+  "package": {
+    "files": 96,
+    "hash": "328dcd2677f5b53acdc6806c670376282893699f9caabf85ce1a363270ae1c6a",
+    "copied_file_hashes_verified": true,
+    "native_qualification": "not run; remains declined"
+  },
+  "limits": [
+    "Only exact default SVG xmlns declaration is exempted in markup files; unchanged external-resource and fetch/WebSocket rejection remains.",
+    "Inert JS URL strings, ordinary external links and additional namespace URIs can still be conservatively refused; no network dependency support added.",
+    "No MINOR findings implemented; parent owns full suites, triage, commits and independent follow-up.",
+    "No AMC checkout Git mutations, model/native calls, installs or downloads. Fixture Git only."
+  ],
+  "common_and_claude_changed": false,
+  "installation_merge_publication": false
+}

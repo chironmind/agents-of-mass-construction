@@ -1,0 +1,30 @@
+{
+  "subject": "ri/claude",
+  "limit": 5,
+  "completed": [
+    {
+      "lap": 1,
+      "provider": "claude",
+      "session_id": "43c73a4f-47e5-4a35-a8d5-e29f4495cb5d",
+      "verdict": "ready",
+      "evidence": {
+        "reply": {
+          "path": "reviews/ri/claude-lap-1/reply.json",
+          "sha256": "bfe5726bf02942e1a56147abff125093ecaac88d7e0c23ca4fa5ccfd6898411a"
+        },
+        "metadata": {
+          "path": "reviews/ri/claude-lap-1/metadata.json",
+          "sha256": "2837197190012c615f954a33d7885bd6ce767a358243defbc5944f43acd3e974"
+        },
+        "prompt": {
+          "path": "reviews/ri/claude-lap-1/prompt.md",
+          "sha256": "d364dd2d7c01d8aef5ff7881c85b3724192bee53c4f2570552a266fe316543a2"
+        },
+        "record": {
+          "path": "reviews/ri/claude-lap-1/review.md",
+          "sha256": "8bad1d56a2bf66f96c63a509fe7982db9632890f9f7b6796cf908b9e639f0fb6"
+        }
+      }
+    }
+  ]
+}

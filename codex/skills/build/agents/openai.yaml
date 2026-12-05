@@ -1,0 +1,6 @@
+interface:
+  display_name: "AMC build"
+  short_description: "Build approved briefs in isolated worktrees."
+  default_prompt: "Use $amc:build to build approved briefs in isolated worktrees."
+policy:
+  allow_implicit_invocation: false

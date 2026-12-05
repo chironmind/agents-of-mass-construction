@@ -1,0 +1,64 @@
+{
+  "verdict": "not ready",
+  "resolved": [
+    {
+      "finding": 1,
+      "status": "RESOLVED",
+      "evidence": "L2-1 is resolved by docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-6/rc2_code_dispatch.py:101, which re-derives the persisted admission and committed input binding."
+    },
+    {
+      "finding": 2,
+      "status": "RESOLVED",
+      "evidence": "L2-3 is resolved by docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-6/measure_lap6.py:115, which consumes verified adopted requirements within the complete inventories."
+    },
+    {
+      "finding": 3,
+      "status": "RESOLVED",
+      "evidence": "L3-2 is resolved by docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-6/rc2_code_dispatch.py:118, which matches the canonical sent prompt against the freshly assembled admission."
+    },
+    {
+      "finding": 4,
+      "status": "RESOLVED",
+      "evidence": "L4-2 is resolved by docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-6/rc2_code_dispatch.py:143, which verifies the persisted execution, guarded requests, session and native result."
+    },
+    {
+      "finding": 5,
+      "status": "RESOLVED",
+      "evidence": "L5-1 is resolved by docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-6/rc2_code_dispatch.py:274, which records only canonical files and checks their ledger digests against the verified bytes."
+    },
+    {
+      "finding": 6,
+      "status": "RESOLVED",
+      "evidence": "L5-2 is resolved by docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-6/rc2_code_dispatch.py:190, which validates the execution identity, complete profile, source binding and committed qualification receipt."
+    },
+    {
+      "finding": 7,
+      "status": "RESOLVED",
+      "evidence": "L5-3 is resolved by docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-6/rc2_code_dispatch.py:218, which compares complete request payloads against the qualified driver's contract."
+    },
+    {
+      "finding": 8,
+      "status": "RESOLVED",
+      "evidence": "L5-4 is resolved by docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-6/rc2_code_dispatch.py:151, which requires the execution manifest to carry the verified adoption-bound mechanism and admission."
+    },
+    {
+      "finding": 9,
+      "status": "RESOLVED",
+      "evidence": "L5-5's missing live sequence is resolved by docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-6/test_lap6.py:269, which exercises the real producers through send, canonical recording and final validation."
+    },
+    {
+      "finding": 10,
+      "status": "RESOLVED",
+      "evidence": "L5-6 is resolved by docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-6/test_lap6.py:627, which runs the proposal's current adopted-gate command with committed lap-6 bindings."
+    }
+  ],
+  "findings": [
+    {
+      "severity": "BLOCKING",
+      "file": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-6/rc2_code_review.py",
+      "line": 88,
+      "problem": "An interruption after admit persists admission.json but before the first attempt.json save leaves an admitted, unsent lap unrecoverable through either entry path: dispatch calls admit again and rejects the existing admission, while resume requires the missing attempt. The recovery fixture fails only after attempt creation, leaving the promised admission boundary untested.",
+      "fix": "Re-verify and reuse an existing admission when attempt.json is absent, and add an interruption fixture between admission persistence and the first attempt save."
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "verdict": "not ready",
+  "resolved": [],
+  "findings": [
+    {
+      "severity": "BLOCKING",
+      "file": "codex/scripts/amc_review.py",
+      "line": 148,
+      "problem": "Routed metadata does not bind the submitted instructions or validated native reply to the files supplied to record_lap. An edited or unrelated verdict can therefore be recorded with valid native metadata and subsequently pass verification.",
+      "fix": "Record adapter-generated instruction, packet and reply hashes, and verify their native-attempt bindings before rendering the canonical lap."
+    },
+    {
+      "severity": "BLOCKING",
+      "file": "codex/scripts/amc_review.py",
+      "line": 180,
+      "problem": "verify_lap does not compare the canonical directory and filename with the metadata's review_scope or frontmatter lap. Copying an unchanged valid pair into another subject's ledger passes verification and makes subject_scope count a review of the wrong subject.",
+      "fix": "Validate filename/frontmatter lap agreement and bind routed metadata's subject/lap to the canonical ledger path before counting or recording the pair."
+    },
+    {
+      "severity": "BLOCKING",
+      "file": "codex/scripts/amc_review.py",
+      "line": 186,
+      "problem": "Appendix verification checks only that appended bytes begin with Outcome or User decision, permitting a later appended Open findings section. common/scripts/amc_check.py:556 reads the last such section, so an otherwise hash-valid appendix can replace the carried findings with None.",
+      "fix": "Read carried findings from the immutable original record and reject appendices that redefine reviewer-owned sections."
+    },
+    {
+      "severity": "BLOCKING",
+      "file": "codex/scripts/amc_review.py",
+      "line": 414,
+      "problem": "The new ledger admission unconditionally refuses any lap beyond review_laps, and common recording also requires that fixed limit. This prevents the explicit owner-authorized extra lap retained by RULE-12 and stage-common.md's review procedure.",
+      "fix": "Account for validated subject-specific extra-lap decisions in dispatch and recording limits while preserving the existing completed-lap count."
+    },
+    {
+      "severity": "BLOCKING",
+      "file": "codex/scripts/amc_review_codex.py",
+      "line": 198,
+      "problem": "An account/rateLimits/read failure aborts the native attempt before budget can apply the existing unknown-window policy. This changes the approved behavior from warning and continuing on unavailable readings to stopping even when reviewer requests remain available.",
+      "fix": "Retain account-reading failures as unverified usage evidence and apply the existing budget policy before deciding whether to dispatch the turn."
+    },
+    {
+      "severity": "BLOCKING",
+      "file": "codex/scripts/amc_review.py",
+      "line": 503,
+      "problem": "First-use qualification records its native PID in a separate unscoped review-probe manifest, while the pending subject's manifest has no link to that probe. After helper death, subject_scope skips the probe and can redispatch without checking its potentially running native process.",
+      "fix": "Durably link qualification attempts to the pending subject and parent attempt, and inspect their recorded processes during retry admission."
+    },
+    {
+      "severity": "MINOR",
+      "file": "codex/scripts/amc_review.py",
+      "line": 434,
+      "problem": "The forbidden-session roles omit design_writer, although that role authors specs and plans. The recorded independence exclusions therefore omit a known author category.",
+      "fix": "Include design_writer when collecting forbidden reviewer sessions."
+    }
+  ]
+}

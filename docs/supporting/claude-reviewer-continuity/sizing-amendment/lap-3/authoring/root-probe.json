@@ -1,0 +1,9 @@
+{
+  "state": "REPRODUCED",
+  "source_sha256": "94435ffb99272816adc0d6690a97edf455be2e634071997d53ae9f5c696e9a6c",
+  "case": "Append a missing required root to the declared transport surface names and run the real measurement surface wrapper",
+  "actual": "surface returned successfully after silently filtering out the missing declared name",
+  "expected": "Reject missing declared root before producing an interface excerpt",
+  "pinned_revision": "155b84c04ecdbec27b53c27d4fd91d7510d4c75a",
+  "post_adoption_inspection": "PIN is always selection.json pinned_revision; no CLI revision/adopted mode is available. requirements() reads adoption only at that pre-adoption commit, and source() always takes lap3 files from working tree. A later committed owner adoption cannot be consumed without modifying the reviewed selection."
+}

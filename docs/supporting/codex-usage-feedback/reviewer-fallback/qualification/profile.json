@@ -1,0 +1,17 @@
+{
+  "state": "qualified",
+  "scope": "current-work small document bridge only",
+  "model": "gpt-6.1-sol",
+  "effort": "xhigh",
+  "cli_binding": "amc/0.167.2",
+  "context_window": 475000,
+  "visible_ceiling": 180000,
+  "reserves": {
+    "output": 128000,
+    "host": 64000,
+    "safety": 64000
+  },
+  "driver_sha256": "4d238b9fc454e104227fc72aaf13349520e45dda64e82e250c2dd6d83196af89",
+  "probe": "probe-2",
+  "probe_metadata_sha256": "69fa0a6e2ec397a24270f4c4cefc0154c04cc178d51f6d4189b6f099349c0e22"
+}

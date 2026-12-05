@@ -1,0 +1,26 @@
+{
+  "verdict": "ready",
+  "resolved": [
+    {
+      "finding": 1,
+      "status": "RESOLVED",
+      "evidence": "docs/supporting/claude-reviewer-continuity/plan.md:286 preserves the 12,000-byte reserve across cumulative requests and reserves capacity for the final turn."
+    },
+    {
+      "finding": 2,
+      "status": "RESOLVED",
+      "evidence": "docs/supporting/claude-reviewer-continuity/plan.md:316 obtains admission before dispatch, binds its scope in the manifest and metadata, and requires recording-time revalidation."
+    },
+    {
+      "finding": 3,
+      "status": "RESOLVED",
+      "evidence": "docs/supporting/claude-reviewer-continuity/plan.md:476 specifies isolated-attempt session selection, verified lap attribution and counting of qualification and failed threads while preserving legacy attribution."
+    },
+    {
+      "finding": 4,
+      "status": "RESOLVED",
+      "evidence": "docs/supporting/claude-reviewer-continuity/plan.md:407 defines durable recording intent and recovery that completes matching lap, sidecar and attempt-state writes exactly once under the shared lock."
+    }
+  ],
+  "findings": []
+}

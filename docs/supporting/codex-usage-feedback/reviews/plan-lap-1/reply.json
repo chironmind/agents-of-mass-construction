@@ -1,0 +1,125 @@
+{
+  "verdict": "not ready",
+  "resolved": [],
+  "findings": [
+    {
+      "severity": "BLOCKING",
+      "file": "docs/supporting/codex-usage-feedback/contracts.md",
+      "line": 72,
+      "problem": "deliverable-start only excludes a live controller, transition or worker, and no existing host hook lets common code see Codex controller state. Saved state from the prior deliverable (an incomplete PBBM `revision`, a one-shot chain or mode, a stage_pending question) therefore survives the start: amc_run.py:469-472 would then push that stale revision into B's spec stage, or C1 line 64's 'refuse disagreement' would block every later run with no way out.",
+      "fix": "Add a named host hook, implemented by both editions, that reports unresolved host decision state; make deliverable-start refuse while any prior-deliverable pending question, revision, wave gate or one-shot chain exists, and define how it is resolved: by answering it or by withdrawing it through a recorded user decision."
+    },
+    {
+      "severity": "BLOCKING",
+      "file": "docs/supporting/codex-usage-feedback/plan.md",
+      "line": 34,
+      "problem": "Routing is defined only for intake after completion. `amc:spec <request>` (spec.md:11-16) and PBBM `--revision` (amc_run.py:451-472) can still revise a complete deliverable, reopening it despite D1, and a replaced phase list is then judged complete by old phase-N closeouts. There is also no defined handling for the supplied idea when intake receives a new idea while the active deliverable is unfinished, or when `amc_run.py --argument` runs after status is done (it returns at lines 473-475).",
+      "fix": "Add to C1 a routing table covering intake, spec revision, PBBM `--revision` and the terminal controller in the no-index, open-intake, unfinished and complete states. It should refuse to revise a complete deliverable and point to next-deliverable intake, ask one recorded resume/revise/stop question for a new idea while work is unfinished, keep the supplied text verbatim, and be covered by acceptance tests."
+    },
+    {
+      "severity": "BLOCKING",
+      "file": "docs/supporting/codex-usage-feedback/plan.md",
+      "line": 204,
+      "problem": "P7 requires an 'initial complete subject' but never names the implementation review subjects or says when each is reviewed relative to the steps that depend on it (P1/P2 can be released separately; P3/P4 cannot merge before P5). A complete P3\u2013P5 diff plus the required full sources cannot fit C3's 200,000-byte fallback, so splits and their lap budgets would have to be improvised during implementation.",
+      "fix": "Add a table of implementation review subjects (one per step plus a P3\u2013P5 cross-edition integration subject) giving each subject's inputs, its review timing before dependent steps start, and its lap budget, so that any further split becomes a recorded plan amendment."
+    },
+    {
+      "severity": "BLOCKING",
+      "file": "docs/supporting/codex-usage-feedback/contracts.md",
+      "line": 154,
+      "problem": "C3 allows a review subject to be split and adds a 'cross-part review subject', but does not say how completed laps and carried open findings transfer when an existing subject is split, or which RULE-12 subject type (document, brief set or change) the cross-part review is. Each part could restart at lap 1, which resets the five-lap limit and orphans carried findings.",
+      "fix": "Specify that a split is recorded as a user decision naming each part's starting lap and assigning every carried finding ID to exactly one part, define the cross-part subject's type and lap count, and test that a split never silently increases the remaining laps."
+    },
+    {
+      "severity": "BLOCKING",
+      "file": "docs/supporting/codex-usage-feedback/contracts.md",
+      "line": 127,
+      "problem": "Any Claude Code version change invalidates qualification, and lines 145-146 then stop every review. Yet qualification exists only as a P0 development activity, and `review_budget` ships in codex-defaults.json. The CLI has already moved from 2.1.319 (host-codex.md:17) to 2.1.322 (plan.md:12), so routine CLI updates would halt reviews in every project until a new AMC release, with no requalification or resume path.",
+      "fix": "Define either a runtime requalification path (for example, preflight runs the synthetic qualification probe for the observed CLI version and records the result in a committed execution record) or an explicit version-compatibility rule, plus the diagnostic and resume command to show when requalification fails."
+    },
+    {
+      "severity": "BLOCKING",
+      "file": "docs/supporting/codex-usage-feedback/contracts.md",
+      "line": 136,
+      "problem": "The fallback admits at most 200,000 visible bytes, about 20% of a 1M window, while current laps supply complete source files (host-codex.md:136-137). Going by line counts, this plan review's own evidence (amc_check.py, amc_run.py, host-codex.md and others, all in full) already exceeds that limit, and A4\u2013A6 only prove rejection. P2 could therefore make laps that succeed today unreviewable, including in-flight subjects in existing projects, and nothing checks for this.",
+      "fix": "Add a P0/P2 acceptance check that runs representative baseline packets (spec, plan, brief-set and code laps from fixtures, plus recorded real packet sizes) against the qualified profile, and require a reviewed plan revision before P2 lands if routine packets would be refused."
+    },
+    {
+      "severity": "BLOCKING",
+      "file": "docs/supporting/codex-usage-feedback/contracts.md",
+      "line": 99,
+      "problem": "The v2 answer has no field saying whether the host returned a native ID or only a label, yet the controller must record `native-id` or `label-match`; in PBBM, the relay model writes both `answer` and `selected_option_id`. The 'contradictory attached text' test (line 107) needs semantic judgment that C2 otherwise forbids, so `approve` sent with 'after changing X' has no deterministic outcome.",
+      "fix": "For authorizing kinds, accept a selected ID only when the raw answer normalizes exactly to that option's label, ID, shown number or declared alias (anything else counts as a change request), and add a `selection_source` field that is recorded as provenance asserted by the relay, not as host authentication."
+    },
+    {
+      "severity": "BLOCKING",
+      "file": "docs/supporting/codex-usage-feedback/plan.md",
+      "line": 75,
+      "problem": "The plan does not say what ships if hosted qualification stays pending (no trial is authorized now, and P6's trial is separate). C4 line 165 lets any session that detects the tools publish after opt-in, so project data would go to Sites whose owner-private default and version/update behavior have not been verified.",
+      "fix": "State that until a recorded, owner-authorized hosted trial passes, settings validation rejects `sites` for both presentation settings (so the release ships only native progress, local design and portable export), and that a failed or unauthorized trial removes hosted publication from this release."
+    },
+    {
+      "severity": "BLOCKING",
+      "file": "docs/supporting/codex-usage-feedback/contracts.md",
+      "line": 170,
+      "problem": "'Pending question text approved for presentation' names no approver and no rule, and Codex permission questions embed the full host request JSON (amc_run.py:145-152), including commands and paths. An implementer could therefore publish them to a hosted Site.",
+      "fix": "Define a kind-based allowlist in C4 that publishes stage, approval and wave questions with their approval briefs after RULE-17 redaction and shows permission or recovery questions only as 'host decision pending', and add this to A13's payload test."
+    },
+    {
+      "severity": "BLOCKING",
+      "file": "docs/supporting/codex-usage-feedback/plan.md",
+      "line": 163,
+      "problem": "Claude's adapter plan gets only Codex review (also claude-handoff.md:12-13), with no maintainer approval before Claude starts implementing. This contradicts RULE-25 and AGENTS.md:44-45, which say 'the maintainer approves the plan'.",
+      "fix": "Require Claude's adapter plan to pass Codex RULE-12 review and receive recorded maintainer approval before any Claude implementation, and treat P5's file row as Codex's expectation, which Claude's approved plan may correct."
+    },
+    {
+      "severity": "BLOCKING",
+      "file": "docs/supporting/codex-usage-feedback/contracts.md",
+      "line": 81,
+      "problem": "'Unexpected HEAD/files stop for a decision' names no options, and the kept journal then blocks every later start with no step to close it (unlike the transition journal's explicit 'mark recovered', amc_state.py:176-177); status does not surface it either. Line 29's 'never reused' also does not say whether max(existing)+1 can reallocate an ID that was allocated but never committed.",
+      "fix": "Define the decision's options (resume as journaled, or abandon by preserving the files and explicitly closing the journal after a recorded decision), allocate IDs from max(committed index, any start journal)+1, and make status report an open start journal as a blocker with its resume command."
+    },
+    {
+      "severity": "MINOR",
+      "file": "docs/supporting/codex-usage-feedback/contracts.md",
+      "line": 17,
+      "problem": "'Legacy handoffs remain unchanged' conflicts with the start transaction turning `docs/supporting/handoff.md`, the legacy d0001 handoff, into the indexed project pointer (line 82). risks-and-validation.md:14 also requires 'every old tracked byte' to be kept, even though the AGENTS.md AMC section must change as well.",
+      "fix": "List the project-pointer files the start transaction may rewrite (the index, the handoff pointer and the AGENTS.md AMC section), and limit the byte-retention proof to all other legacy tracked files."
+    },
+    {
+      "severity": "MINOR",
+      "file": "docs/supporting/codex-usage-feedback/contracts.md",
+      "line": 15,
+      "problem": "C1 makes decisions deliverable-owned but does not say where project-level decisions go once a project is indexed (settings changes, the setup AGENTS.md question, host transition, lock/recovery), while legacy `docs/supporting/decisions/` belongs to d0001. `issues` (amc_check.py:476) also accepts only decision paths under `docs/supporting/`.",
+      "fix": "Add to C1 a location for project-level decisions that can be told apart from legacy d0001 records, and state which decision roots `issues` accepts for deliverable-scoped records."
+    },
+    {
+      "severity": "MINOR",
+      "file": "docs/supporting/codex-usage-feedback/contracts.md",
+      "line": 161,
+      "problem": "Site bindings are stored 'under host `bindings`', but in amc-codex.json `bindings` is keyed by host name and holds transition role and brief bindings (amc_manage.py:308-317). Site data would share a namespace that the transition code reads and rewrites.",
+      "fix": "Name a dedicated, closed sidecar key for Site bindings in C4 and state that host transition preserves it unchanged."
+    },
+    {
+      "severity": "MINOR",
+      "file": "docs/supporting/codex-usage-feedback/plan.md",
+      "line": 85,
+      "problem": "P1 implements C2 scopes that bind a deliverable (contracts.md:94-95) before P3 creates deliverable identity. The plan does not say how v2 pending questions and receipts created in P1 behave once an index exists.",
+      "fix": "State that P1 binds the implicit legacy `d0001` (or null), and that P4 tests that v2 pending questions created before indexing are invalidated after a deliverable starts."
+    },
+    {
+      "severity": "MINOR",
+      "file": "docs/supporting/codex-usage-feedback/contracts.md",
+      "line": 58,
+      "problem": "C1 adds the deliverable ID to branches, worktrees and run markers but not to the common `stage` transcript marker (amc_check.py:1045) that usage attribution parses. Usage for phase 1 of A and phase 1 of B would then merge, or each edition would invent its own format.",
+      "fix": "Define the `stage` marker format with deliverable identity in C1, and require both editions' usage readers to parse both the legacy and the new forms."
+    },
+    {
+      "severity": "MINOR",
+      "file": "docs/supporting/codex-usage-feedback/charter-proposal.md",
+      "line": 13,
+      "problem": "The amendments update RULE-34's path but not RULE-5's 'intake record, in `docs/supporting/`', and there is no RULE-36 row for `docs/supporting/issue-candidates.md`, even though C1 moves both of these for nested deliverables.",
+      "fix": "Add explicit RULE-5 and RULE-36 path amendments that match C1's nested locations."
+    }
+  ]
+}

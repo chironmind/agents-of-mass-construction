@@ -1,0 +1,30 @@
+{
+  "subject": "rc2-code-host",
+  "limit": 2,
+  "completed": [
+    {
+      "lap": 1,
+      "provider": "codex",
+      "session_id": "01a1dfc3-367f-7272-ba5d-5e59a1b1e29c",
+      "verdict": "ready",
+      "evidence": {
+        "reply": {
+          "path": "reviews/rc2-code-host-lap-1/reply.json",
+          "sha256": "e16cf6f9f4ce25071df87d47c3d4ad1d995df253bf2fd44454a462d75822b0b1"
+        },
+        "metadata": {
+          "path": "reviews/rc2-code-host-lap-1/metadata.json",
+          "sha256": "55ad73cf0cad4797dde6e15d5cb5ada98cb9568486d49bb4b06aa8b19d1332c4"
+        },
+        "prompt": {
+          "path": "reviews/rc2-code-host-lap-1/prompt.md",
+          "sha256": "8019ed0033d4f6f8d80c4b6349ca8e7c8f306432e81477545c21c0875f81ef78"
+        },
+        "record": {
+          "path": "reviews/rc2-code-host-lap-1/review.md",
+          "sha256": "56c4125a8db5c3dc577b75811bc5106295777b805d14ff480f5ea497a7fbc4e2"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,134 @@
+diff --git a/codex/reference/host-codex.md b/codex/reference/host-codex.md
+index 28f11472..90e9d366 100644
+--- a/codex/reference/host-codex.md
++++ b/codex/reference/host-codex.md
+@@ -511,8 +511,9 @@ and skipped. No API-key fallback or external publication is implicit.
+ 
+ For stage hand-ins, include `reference/visuals.md` whenever approved visual work applies.
+ Spec/plan writers read supplied designs and their evidence; brief writers declare the
+-visual directory prefixes and product asset destinations. Add only the assigned worker's
+-visual files to its allowed stray-check paths, as "Builder file scope" says. Designers
++resolved `<deliverable-root>/design/assets/`, `<deliverable-root>/supporting/visuals/`
++and project-wide `docs/supporting/executions/` prefixes, plus product asset destinations.
++Add only the assigned worker's visual files to its allowed stray-check paths, as "Builder file scope" says. Designers
+ are native design_writer roles. For a portable local design use `reference/sites.md`;
+ the user can iterate, select/save, or skip. A hosted URL alone cannot be a selected design.
+ At merge, tell the closeout writer to add a "Visual evidence" section naming supplied
+diff --git a/codex/reference/visuals.md b/codex/reference/visuals.md
+index 81cd7633..332eb38f 100644
+--- a/codex/reference/visuals.md
++++ b/codex/reference/visuals.md
+@@ -72,7 +72,7 @@ usage remains unknown unless the host exposes image-specific counters.
+ 6. Import the candidate with `amc_assets.py ... finish --attempt <directory> --asset
+    <native-output-file> --inspection <inspection.md> [--response <response.json>]`.
+    This copies a uniquely named asset under `<deliverable-root>/design/assets/` and writes a linked
+-   record under `docs/supporting/visuals/`. It cannot overwrite an existing image.
++   record under `<deliverable-root>/supporting/visuals/`. It cannot overwrite an existing image.
+    Inputs may already be in the attempt directory. Unparseable response metadata stays
+    intact as raw evidence, with unverified model/usage stated in the public record.
+    Resuming `finish` clears only this attempt's interrupted publication files before
+@@ -127,7 +127,7 @@ source's existence does not authorize exporting project contents to it.
+ 
+ ## Builder file scope
+ 
+-A visual brief declares directory entries `<deliverable-root>/design/assets/`, `docs/supporting/visuals/`
++A visual brief declares directory entries `<deliverable-root>/design/assets/`, `<deliverable-root>/supporting/visuals/`
+ and `docs/supporting/executions/` in its `files` list; the deterministic diff check accepts
+ these directory prefixes. Add the selected product asset destination when adoption needs
+ another path. Unique attempt-derived filenames cannot be predicted in a brief. Public
+diff --git a/codex/scripts/amc_sites.py b/codex/scripts/amc_sites.py
+index 474f5df7..d1eaaf72 100644
+--- a/codex/scripts/amc_sites.py
++++ b/codex/scripts/amc_sites.py
+@@ -266,7 +266,14 @@ def save_design(root, source, files, decision, inspection, site=None):
+     for name, raw in payload.items():
+         if Path(name).suffix.lower() not in ('.html','.htm','.svg','.css','.js','.mjs'): continue
+         text = raw.decode()
+-        if re.search(r'https?://|\b(?:fetch|WebSocket)\s*\(', text):
++        network_text = text
++        if Path(name).suffix.lower() in ('.html','.htm','.svg'):
++            # The standard SVG namespace identifies markup; it is not fetched.
++            # Exempt only this exact declaration, retaining all other URL/call scans
++            # and the unchanged portable-asset reference validation below.
++            network_text = re.sub(r'(\sxmlns\s*=\s*)([\"\'])http://www\.w3\.org/2000/svg\2',
++                                  r'\1\2\2', text)
++        if re.search(r'https?://|\b(?:fetch|WebSocket)\s*\(', network_text):
+             raise ValueError('Portable design cannot depend on a network resource: ' + name)
+         for quoted, url in re.findall(r'(?:src|href)\s*=\s*["\']([^"\']+)["\']|url\(\s*["\']?([^\s)"\']+)', text):
+             reference = (quoted or url).split('#')[0].split('?')[0]
+diff --git a/codex/tests/test_iteration.py b/codex/tests/test_iteration.py
+index 7262eaf9..3ea89332 100644
+--- a/codex/tests/test_iteration.py
++++ b/codex/tests/test_iteration.py
+@@ -6,6 +6,7 @@ import importlib.util
+ import json
+ import os
+ from pathlib import Path
++import re
+ import signal
+ import shlex
+ import subprocess
+@@ -538,6 +539,25 @@ class Assets(Repo):
+         state.git(target,'commit','-qm','fixture visual import')
+         self.assertEqual(check.cmd_diff(types.SimpleNamespace(brief=brief,repo=target,base='main',head='HEAD')),[])
+ 
++    def test_nested_visual_brief_declared_prefixes_cover_real_finish_outputs(self):
++        self.commit()
++        check.amc_context.Lifecycle(check._Core(),self.root).start('Visual','visual','Nested visual fixture')
++        ctx=state.context(self.root)
++        self.assertEqual(ctx.layout,'nested')
++        target=self.root/'.git/amc-worktrees/visual'
++        self.git('worktree','add','-b','visual',str(target),'HEAD')
++        attempt=assets.begin(target,'worker',target/'request.md',target/'prompt.md','fixture-tool','fixture','builder')
++        result=assets.finish(target,attempt,target/'fixture.png',target/'inspection.md')
++        self.assertTrue(result['record'].startswith(ctx.base+'/supporting/visuals/'))
++        procedure=(PACKAGE/'reference/visuals.md').read_text().split('## Builder file scope',1)[1].split('\n## ',1)[0]
++        declared=[path.replace('<deliverable-root>',ctx.base) for path in re.findall(r'`([^`]+/)`',procedure)]
++        self.assertEqual(len(declared),3)
++        brief=self.root/'nested-visual-brief.md'
++        brief.write_text(BRIEF.replace('files: [hello.py]','files: ['+', '.join(declared)+']'))
++        state.git(target,'add',result['asset'],result['record'],'docs/supporting/executions')
++        state.git(target,'commit','-qm','fixture nested visual import')
++        self.assertEqual(check.cmd_diff(types.SimpleNamespace(brief=brief,repo=target,base='main',head='HEAD')),[])
++
+     def test_interrupted_publish_has_no_partial_target_and_can_retry(self):
+         attempt=self.begin()
+         with patch.object(assets.os,'link',side_effect=OSError('fixture interruption before publish')):
+diff --git a/codex/tests/test_sites.py b/codex/tests/test_sites.py
+index 645c22a9..5e9ee657 100644
+--- a/codex/tests/test_sites.py
++++ b/codex/tests/test_sites.py
+@@ -78,6 +78,33 @@ class Sites(Repo):
+         self.assertNotIn('pending',controller.state)
+         self.assertNotIn('answers',controller.state)
+ 
++    def test_standard_svg_namespace_is_portable_as_asset_and_entry(self):
++        config=json.loads((self.root/'amc.json').read_text());config['design']='ask'
++        state.atomic_json(self.root/'amc.json',config);self.commit()
++        for entry in ('index.html','drawing.svg'):
++            with self.subTest(entry=entry), tempfile.TemporaryDirectory() as directory:
++                source=Path(directory)
++                svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><rect width="10" height="10"/></svg>'
++                (source/'drawing.svg').write_text(svg)
++                files=['drawing.svg']
++                if entry=='index.html':
++                    (source/entry).write_text('<img src="drawing.svg">');files.append(entry)
++                hashes={name:hashlib.sha256((source/name).read_bytes()).hexdigest() for name in files}
++                digest=hashlib.sha256(sites.encoded(hashes)).hexdigest()
++                decision='docs/supporting/decisions/select-svg.md'
++                self.write(decision,'---\ntype: log\nsummary: Selected portable SVG\n---\n\n**Asked:** Select this design?\n\n**Answer:** Select\n\n'
++                           '```amc-design-selection\n'+json.dumps({'deliverable':'d0001','source_hash':digest,'action':'select'})+'\n```\n')
++                self.commit()
++                inspection=source/'inspection.md';inspection.write_text('Inspected static SVG fixture; no native visual claim.')
++                saved=sites.save_design(self.root,source,files,decision,inspection)
++                self.assertEqual((self.root/saved['path']/'source/drawing.svg').read_text(),svg)
++                for rejected in ('<svg xmlns="https://remote.invalid/svg"/>',
++                                 '<svg xmlns="http://www.w3.org/2000/svg"><image href="http://www.w3.org/2000/svg"/></svg>',
++                                 '<svg xmlns="http://www.w3.org/2000/svg"><script>fetch("local")</script></svg>'):
++                    (source/'drawing.svg').write_text(rejected)
++                    with self.assertRaisesRegex(ValueError,'network resource'):
++                        sites.save_design(self.root,source,files,decision,inspection)
++
+     def test_design_selection_is_hashed_portable_and_never_overwritten(self):
+         config=json.loads((self.root/'amc.json').read_text());config['design']='ask'
+         state.atomic_json(self.root/'amc.json',config);self.commit()

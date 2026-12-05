@@ -1,0 +1,34 @@
+{
+ "window": {
+  "from": "2026-11-05T20:41:25+00:00",
+  "to": "2026-11-06T05:01:22+00:00"
+ },
+ "claude_code_versions": [
+  "2.1.316",
+  "2.1.317",
+  "2.1.318"
+ ],
+ "limit": "LIMIT: the transcript gives a step's new input only as one number. Input it does not record, arriving in a step that also has recorded items and below the 1.5 characters-per-token cap, cannot be told apart and lands in that step's categories. The exact lines are complete; the category split is an estimate, not proven complete. The unresolved total and the implied characters per token per category are the only checks.",
+ "groups": [],
+ "roles": {},
+ "total": {
+  "requests": 0,
+  "context_tokens": 0,
+  "exact": {
+   "fixed start": 0,
+   "own output": 0,
+   "new input": 0,
+   "after a drop": 0
+  },
+  "drops": 0,
+  "estimated_new_input": {},
+  "unresolved": 0,
+  "turns": {},
+  "start_context_avg": 0,
+  "largest_context": 0,
+  "chars_per_token": {
+   "recorded_new_input": null,
+   "by_category": {}
+  }
+ }
+}

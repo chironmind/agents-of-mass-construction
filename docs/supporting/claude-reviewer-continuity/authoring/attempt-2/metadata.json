@@ -1,0 +1,79 @@
+{
+  "role": "writer",
+  "purpose": "Same Claude author corrects RC2 draft; no product implementation or independent-review lap",
+  "requested_model": "claude-opus-5-5",
+  "requested_effort": "xhigh",
+  "permission_mode_requested": "plan",
+  "command": [
+    "claude",
+    "-p",
+    "--resume",
+    "7a09ed63-e515-4cbc-b400-30d5fa3e57d6",
+    "--model",
+    "claude-opus-5-5",
+    "--effort",
+    "xhigh",
+    "--safe-mode",
+    "--restricted",
+    "--tools",
+    "",
+    "--permission-mode",
+    "plan",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--json-schema",
+    "{\n  \"type\": \"object\",\n  \"additionalProperties\": false,\n  \"required\": [\n    \"base_sha256\",\n    \"edits\",\n    \"summary\",\n    \"unresolved_decisions\"\n  ],\n  \"properties\": {\n    \"base_sha256\": {\n      \"type\": \"string\"\n    },\n    \"edits\": {\n      \"type\": \"array\",\n      \"items\": {\n        \"type\": \"object\",\n        \"additionalProperties\": false,\n        \"required\": [\n          \"old\",\n          \"new\"\n        ],\n        \"properties\": {\n          \"old\": {\n            \"type\": \"string\"\n          },\n          \"new\": {\n            \"type\": \"string\"\n          }\n        }\n      }\n    },\n    \"summary\": {\n      \"type\": \"string\"\n    },\n    \"unresolved_decisions\": {\n      \"type\": \"array\",\n      \"items\": {\n        \"type\": \"string\"\n      }\n    }\n  }\n}\n"
+  ],
+  "started_at": 1794666759.0009093,
+  "source_revision": "1f671abf17607a2dc2eaa21152879a877ed3ebca",
+  "prompt_sha256": "0cf72a49f23c80e79b5eeb52f24e7090f76475b861631bff72529ad3fea69424",
+  "native_evidence": "docs/supporting/codex-usage-feedback/dump/rc2-author-fix-ab74cffe82164048a6f7058e89eb90a2",
+  "base_plan_sha256": "3573b69cf833f56feb7ddc8b6d4c7ed07aba1a3b0e3d6c6a0f42d840b11264f8",
+  "state": "complete",
+  "session_id": "7a09ed63-e515-4cbc-b400-30d5fa3e57d6",
+  "native_result_id": "a614aac7-4ec8-47b4-850f-cf1987308880",
+  "native_cli": "2.1.325",
+  "permission_mode_observed": "plan",
+  "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 199160,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 125986,
+    "output_tokens_details": {
+      "thinking_tokens": 98053
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 199160,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 4,
+        "output_tokens": 125986,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 199160,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 199160
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "native_output_sha256": "a036962e924be67ba02f88a55397b0d74723861c9b18f88c6dba8c5f9baf9755",
+  "plan_sha256": "48dc47dcdef28fe5b7f80f6ac79dcdb29535f7da47bddd22ace022bad76388d6",
+  "applied_edits": 26,
+  "finished_at": 1794667773.7886035
+}

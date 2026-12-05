@@ -1,0 +1,52 @@
+---
+type: log
+summary: Pre-review gate of phase-7/brief/write-the-barrier-sentences-into-the-stage-procedures-and-templates: each round's checker notes, word for word (RULE-11).
+---
+
+## Round 1 (full)
+
+- Checked: this commit
+- Send-backs: 0 of 2, revision: draft
+- Disposition (orchestrator, 2026-11-29): no blocking note. G1-1 and G1-2 are minor, as the checker tagged them, and are fixed now, not deferred: the owner's standing answer, `docs/deliverables/d0001-release-3-cleanup/supporting/decisions/20261122T175241Z-intake-minor-findings-fixed-now.md`. They go to a fresh writer as send-back 1. No severity is changed. On G1-2 the fix follows the approved plan, not the note's second suggestion: the plan's row 6 reads "Test: each quoted sentence is in its file (whitespace collapsed); TL passes", and its "Tests that pin what a row changes" gives `row 6, TL (:64-69)` as why the test file is in the row, so the `BarrierSentences` class is the draft writer's addition (the reply's 4a says so) and a brief does not widen its row. The fix writer is told to take the new class out of the brief, with its `## New names` lines, and to keep `common/tests/test_common_layer.py` in `files` for the existing test the plan names; that settles the note's "the task's required `BarrierSentences` test is not proven" by removing the requirement, and the note's other half (the old bullet's absence from `briefs.md`) is added to the `test`. Orchestrator evidence: the draft's `:46` reads "Last step, after the suites: run `git status --porcelain`; it lists only your seven files." (G1-1); its `test` line (`:10`) does not name `BarrierSentences`, and its `:44` and `:57-58` have the builder add that class (G1-2). The gate's commands passed (`frontmatter`, `caps`; the spec's `doc_checks` is empty). The `read:` line holds every path under the task's `Must read:`.
+
+Answers to the four readings (item 4):
+- 4a. The plan does not have row 6 add a test. Row 6's `Test:` line reads "each quoted sentence is in its file (whitespace collapsed); TL passes" (TL is `common/tests/test_common_layer.py`). The plan puts TL in the row's files because `TemplatesFollowReviewRules.test_review_templates` (`:64-69`) pins `review-change.md`. The `BarrierSentences` class is therefore the writer's addition. Nothing in the plan forbids it, since TL is in `files`. The plan's "Checks" point does say text-equality checks run in the brief's `test`, not in a suite (it names rows 1 and 4). The brief's `test` is what the plan requires here, and the new class is optional, which is the basis of note G1-2.
+- 4b. The plan fixes only "Waves 4" and the sentence. The placement after step 4's first sentence and before "A send-back" is the writer's reading. The plan supports it only loosely, and it is harmless.
+- 4c. The plan supports replacing the bullet. It cites `briefs.md:24` as the bullet's new wording, and the old bullet is a prefix of the new one.
+- 4d. The plan does not ask for the check. Its "Leftover check" applies to searches S1 to S5, and row 6 has none. The existing gate already checks the brief's files (`review-change.md:4` says the change has passed "the check that it changes only the brief's files"). After the builder commits, `git status --porcelain` prints nothing, so "lists only your seven files" is wrong, and the check is redundant. That is note G1-1.
+
+Checks that passed:
+- `wave`, title and `files` match row 6.
+- No creation overlaps another wave-3 brief. The other two create three `AgentReplies` methods in `claude/tests/test_host_layer.py` and nothing, respectively.
+- `depends_on`, `model`, `effort` and the 58-line length against the cap of 150 are fine.
+- The `test` is valid bash. Its `TMPDIR` folder is under `~/Projects/amc-probes/` and is removed last with the exit status kept. No sentence holds a real `@`.
+- All eight sentences match the plan word for word.
+- The cited paths and line ranges are right in this checkout, and the checkout and the plan agree on them.
+- The pinning tests listed are complete. I found none in `common/tests`, `claude/tests`, `tools` or `codex/tests` beyond those the brief lists.
+
+read: ~/Projects/amc/docs/deliverables/d0001-release-3-cleanup/phase-7/wave-3/write-the-barrier-sentences-into-the-stage-procedures-and-templates.md, ~/Projects/amc/docs/deliverables/d0001-release-3-cleanup/phase-7/plan.md, ~/Projects/amc/docs/deliverables/d0001-release-3-cleanup/spec.md, ~/Projects/amc/docs/GLOSSARY.md, ~/Projects/amc/docs/deliverables/d0001-release-3-cleanup/phase-7/wave-3/write-the-barrier-sentences-into-the-builder-and-checker-and-the-writers-glossary-rule.md, ~/Projects/amc/docs/deliverables/d0001-release-3-cleanup/phase-7/wave-3/cut-the-guides-to-instruction.md, ~/Projects/amc-release/common/CHARTER.md, ~/Projects/amc-release/claude/CHARTER.md, ~/Projects/amc-release/common/GLOSSARY.md, ~/Projects/amc-release/claude/GLOSSARY.md, ~/Projects/amc/docs/deliverables/d0001-release-3-cleanup/supporting/intake.md, ~/Projects/amc/docs/deliverables/d0001-release-3-cleanup/phase-7/wave-1/split-the-shared-stage-procedures-by-when-they-are-read.md, ~/Projects/amc/docs/deliverables/d0001-release-3-cleanup/phase-7/wave-2/remove-the-leftovers-and-older-project-steps-from-the-shared-texts.md, ~/Projects/amc/common/reference/stages/plan.md, ~/Projects/amc/common/reference/stages/briefs.md, ~/Projects/amc/common/reference/stages/spec.md, ~/Projects/amc/common/reference/stages/build.md, ~/Projects/amc/common/templates/brief.md, ~/Projects/amc/common/templates/review-change.md, ~/Projects/amc/common/tests/test_common_layer.py, ~/Projects/amc/claude/tests/test_host_layer.py, ~/Projects/amc/codex/tests/test_host_layer.py
+
+notes:
+G1-1 [minor] ~/Projects/amc/docs/deliverables/d0001-release-3-cleanup/phase-7/wave-3/write-the-barrier-sentences-into-the-stage-procedures-and-templates.md:46 — Trigger: the builder runs "git status --porcelain; it lists only your seven files" as its last step, after it has committed, as the build stage has it do (the report carries a `commits:` line). Consequence: the output is empty, so the instruction cannot be read as written; it passes vacuously, or the builder runs it before committing and it proves nothing the gate does not. Evidence: code path, `build.md` step 3 "Report" (`commits:`) and the gate's files check named in `review-change.md:4`. The plan does not ask for this check: row 6 has no S-search, and "Leftover check" applies to S1 to S5. Origin: new in this work. — Drop the step, or replace it with `git diff --name-only <phase branch>...HEAD` listing only the seven files.
+G1-2 [minor] ~/Projects/amc/docs/deliverables/d0001-release-3-cleanup/phase-7/wave-3/write-the-barrier-sentences-into-the-stage-procedures-and-templates.md:10 — Trigger: a build that adds the briefs.md bullet without removing the old "- `test` runs only what proves this task is done, not the whole suite;" bullet, or that omits the `BarrierSentences` class. Consequence: the `test` still passes, because it checks only that the eight sentences are present and the unittest suites pass whether or not the class exists. A duplicate `test` bullet in `briefs.md` contradicts the replace instruction at `:29-30`. The task's required `BarrierSentences` test is not proven. Evidence: code path, the `S` list in the `test` line. Origin: new in this work. — Add to the `test` a check that the old bullet text ("not the whole suite;") is absent from `briefs.md`, and a check that `common/tests/test_common_layer.py` holds `class BarrierSentences` and `test_each_barrier_sentence_is_in_its_file` (or `python3 -m unittest common.tests.test_common_layer.BarrierSentences` run from the repo root).
+
+## Round 2 (recheck)
+
+- Checked: this commit
+- Send-backs: 1 of 2, revision: draft
+- Disposition (orchestrator, 2026-11-29): pass; G1-1 and G1-2 are resolved and no new note is raised. G1-2's second half is resolved as round 1's disposition set out: the brief no longer has the builder add the `BarrierSentences` class, and `## New names` is `none`. The fix writer's own report, kept here: its first scripted edit cut the file at the wrong "## New names" (the string is also inside the `test` line), and it restored its own uncommitted edit with `git checkout -- <the brief>` and redid it; the brief is 55 lines; the summary no longer says "common-suite test". The gate's commands passed (`frontmatter`, `caps`), and the orchestrator decoded the `test` value with Python's `json.loads` and ran `bash -n -c` on the result: both pass. The writers' stray check for this batch passed.
+
+Both notes are resolved, and the diff adds no new notes.
+
+- G1-1 [minor] resolved. The `git status --porcelain` step is gone from the brief; `grep -n` finds no `porcelain` and no `seven files` in it.
+- G1-2 [minor] resolved.
+  - Old-bullet check: the `test` line now ends with `bad+=["briefs.md: old test bullet still there"]*("not the whole suite;" in t("common/reference/stages/briefs.md"))`. Decoded, the inner quotes are valid Python. The check fails the `test` while the old bullet is in `briefs.md`.
+  - String looked for: `not the whole suite;` is in today's `common/reference/stages/briefs.md` (line 24, the old bullet). The new bullet the brief has the builder write reads `not the whole suite: the tests ...`, with a colon, so it does not match.
+  - `BarrierSentences` dropped: the instruction to add the class is removed and `## New names` is `none`. This matches plan row 6 ("Test: each quoted sentence is in its file; TL passes"), which names `test_common_layer.py` only as TL `:64-69` in "Tests that pin what a row changes".
+  - Existing test and item 5: `TemplatesFollowReviewRules.test_review_templates` (`common/tests/test_common_layer.py:64-69`) checks that `release-readiness-v1`, `Project policy`, `triage`, `Under legacy` and `continued reviewer session` are absent from `review-change.md`. It also checks that the blocking sentence is present. Item 5's wording ("5. Code the change leaves without a caller, or adds where changing or removing existing code would do.") contains none of those absent strings and leaves the blocking sentence alone. The test therefore does not fail when item 5 is added after item 4.
+  - Instruction the builder acts on: the brief says to change the test only if item 5 makes it fail, which it does not. That instruction is actionable.
+  - Dropped names: the brief has no mention of `BarrierSentences`, `common-suite` or `porcelain`.
+
+read: diff
+
+pass

@@ -1,0 +1,18 @@
+{
+  "result": "PASS",
+  "subject": "R2-I",
+  "lap": 2,
+  "source_revision": "b198f311720a27686d22f63ae17542755e8c04e2",
+  "current_complete_required_inputs_with_reserve": 551942,
+  "transport_reserve": 12000,
+  "planned_source_driver_complete_fix_diff_and_qualification_growth": 36000,
+  "new_entry_validation_dispositions_and_immutable_usage_records": 6000,
+  "projection": 593942,
+  "ceiling": 600000,
+  "method": "Complete current approved input selection, actual approval and exact new instructions serialized through unchanged lossless builder. Actual approval documents are already measured, leaving 6000 of the former 12000 governance allowance for new entry/check/disposition/usage records. Full source/driver/diff/native-proof growth allowance stays 36000. Every actual required record must be included at dispatch; no self-reference in this entry estimate.",
+  "inventory_sha256": "8be18b62c7386e4fedb33a4c27d5a3e112dd760cc8ce2f536e42f8327ddff1bf",
+  "approval_sha256": "151e3d675787368007fa8f05eb1982ce79909a4df12931d4300c5788262cfc8c",
+  "original_counts": "A3 B3 I1 parent7/9; R0 11/11",
+  "risk": "No whole-cycle guarantee; next repair estimate and exact actual dispatch each must fit.",
+  "measured_current_files": 69
+}

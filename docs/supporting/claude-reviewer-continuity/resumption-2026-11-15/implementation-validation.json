@@ -1,0 +1,68 @@
+{
+  "status": "PASS: locally verified candidate; qualification and review pending",
+  "validated_parent": "5b5a4a4ce5b3c2754b1e765b13affa5c89841cd9",
+  "author_validation": {
+    "path": "docs/supporting/claude-reviewer-continuity/resumption-2026-11-15/product-authoring/continuation-1/validation.json",
+    "sha256": "df2c038352233220570e1d338146666964a7dbc1b27c2a3ada33b6d4f49bcee4"
+  },
+  "author_session": "2f99ea5e-737b-4d36-8195-138af796feb3",
+  "author_model": "claude-opus-5-5",
+  "product_files": {
+    "claude/CHARTER.md": "e2d168e3d75112e355c837da9e2112f942b55086fd4df91bf03279167e4989b1",
+    "claude/scripts/amc_codex_rpc.py": "d9e0e25273a78aec41aa33ec76e1c2908bcc297896c95a8d29933734863fb644",
+    "claude/scripts/amc_codex_review.py": "756f7182e5018c80152926d87d39acbab58ada38e7018ccc0b8bc1e306e4ed12",
+    "claude/scripts/amc_host.py": "05097fd23d8ce772da5887878217c03a1e3ec22d3fdc2698777c14d6182d3045",
+    "claude/tests/test_codex_review.py": "60dacc1c2483afd86a62d45548f9559500f8c9f5d980d342b4377ef07fa62edf",
+    "claude/tests/test_usage.py": "bc466e62a7063537c8353d7242584f73076a942fbe0c6462890b9294906ed1c7",
+    "claude/tests/test_host_layer.py": "0018d680c155ce129565881f47140cfdcbe28330d6f56431fbaee87cd6707444",
+    "claude/reference/host-claude.md": "952e9d200c0a70dd00045f5cfe160c7a4986bcd1102cff4388615b90caeb964d",
+    "claude/GLOSSARY.md": "763eae998f5a777fdd63c82f348420b6e58f06d40473f2d100ad0e1439fcd9f2",
+    "claude/AGENTS.md": "ceed540613c6b41958b6b031ab9b8a0839869d475bc809145552d2b92ac2e076"
+  },
+  "tests": 483,
+  "commands": [
+    {
+      "command": "python3 -m unittest discover -s common/tests",
+      "exit_code": 0,
+      "tests": 128
+    },
+    {
+      "command": "python3 -m unittest discover -s claude/tests",
+      "exit_code": 0,
+      "tests": 100
+    },
+    {
+      "command": "python3 -m unittest discover -s codex/tests",
+      "exit_code": 0,
+      "tests": 255
+    },
+    {
+      "command": "claude plugin validate claude",
+      "exit_code": 0
+    },
+    {
+      "command": "claude --plugin-dir claude plugin details amc",
+      "exit_code": 0
+    },
+    {
+      "command": "python3 -I docs/supporting/codex-usage-feedback/dump/rc2-product-continue-1/inventory_check.py",
+      "exit_code": 0
+    },
+    {
+      "command": "python3 -I docs/supporting/codex-usage-feedback/dump/rc2-product-continue-1/surface.py (committed select_sources.py rules from selection.json, over the working tree)",
+      "exit_code": 0
+    }
+  ],
+  "author_triage": "docs/supporting/claude-reviewer-continuity/resumption-2026-11-15/author-triage.md",
+  "nonblocking_author_observations": 6,
+  "product_edits_for_these_observations": 0,
+  "new_reviews": 0,
+  "remaining_code_review_allocations": {
+    "transport": 2,
+    "host": 2,
+    "docs": 1
+  },
+  "native_qualification": "N1-N7 pending; no qualification claimed for the new adapter",
+  "construction_order": "Tests were written after the new modules; exact author record retained and process deviation recorded as RC2-A6.",
+  "baseline_note": "455-test entry baseline was reused before code; the 483-test result applies to the exact final hashes above."
+}

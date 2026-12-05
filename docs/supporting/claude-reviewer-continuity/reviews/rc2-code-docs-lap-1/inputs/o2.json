@@ -1,0 +1,166 @@
+{
+ "excerpt_of": "docs/supporting/claude-reviewer-continuity/rc2-protocol-observation-2.json",
+ "revision": "be5142a1552895bbeb7a49c7e4d69c505e0ee7b1",
+ "sha256": "b75cd8d3b22fef8ecf672c3356397c144ba8da2c201a150f9a225f41c3f02a41",
+ "kept_complete": [
+  "identities",
+  "observer",
+  "boundary",
+  "o2.thread_start",
+  "limits"
+ ],
+ "omitted_blocks_sha256": {
+  "type": "b127b516b19bace76872ee2ccd001359f48bc9f7b4248ac0c56823f128694908",
+  "summary": "8a5154abbb620630517b994a0f6435abb9c57cc44a90b4814c8447c8e50919e0",
+  "state": "727e9bd17b077ba162e13ba877135cc6fbc6b30f83da0b34b3e20233f1cc885f",
+  "plan": "5f2ef9d3126e880b81e2ed07ce953499e3c10e9c968b38ea3c3c21d398279aae",
+  "plan_sha256": "4b672490104e1b3529b3e0a844f5c6126b01ce10e30089acc01addd634c919f9",
+  "plan_step": "27c85496061a6fada91f4a05aef15a3aa361b49e210375c8a92f400edc5a2587",
+  "authority": "ec90bb1c138c30ff699e108473f949898f56bdef4bc938e9720859d58a27e109",
+  "review_gate": "f8cd767493864bb30a614e7ca30dcb4cb74731d3c288f108cd65822424f24104",
+  "source_revision": "14018e9ac77f8e3b5cfc49c222eb53ea17c390fbe8f0599f523cce18516acbfa",
+  "observation_1": "b2bab0343a18386740538796687d902828ead6f1804f8f540095732acfedf1e9",
+  "budget_gate": "d6ce3944bb5ebbf1d6c5d930e991d1d0a82322747b68bee32d3c6c61f53c3f5d",
+  "login_status": "0663342636e4cf21b6a4969f031d465a2db3a59cc643dcbb7e24342695eed161",
+  "o2.probe": "c881d7f8b75b3a7a6d77a0849f4cc5e37f64ddabf38ed867420d6d644a047101",
+  "o2.initialize": "dfa560511d1f361deb9c62cdf9d28999576f68119a0f0c49cdbdaf11ae8d65d5",
+  "o2.config_read": "7d6bdfd31914cae541401aa8a8d4dc3d7905804d1b5ded0cd5c6bee3c57974c4",
+  "o2.experimental_feature_list": "4945b28908432ecae38e187704aee78fce474bb8f884767a8f66606fd10369c5",
+  "o2.model_list": "cfa000b52d1281b0f22ec10bb3f5e1eec71f1fe56d3bc9933b5fb288bc1d867d",
+  "o2.native_rate_limits_before_model_use": "e8467ec1df7961685f5f3beb4a3964a1c83376d8989461131056af55eaf565dd",
+  "o2.mcp_server_status": "72117cc03f2da2c1af6fb100ad403a9a8870e982ab85e523ae1c9fec770610d8",
+  "o2.seal": "200a1e022e29ab1b19597a62977cf2b007b1386bcac211e4f45e3859457e94d4",
+  "o2.world_state": "4185d22ad9a0e876ba9825714c12b422951de8ab45a43fc217e013272d06ed39",
+  "o2.turns": "3125d09d3bf934846126ab503befdaad7fb33a0aacf4ed84825a9a385a976cb3",
+  "o2.admissions": "6e23db64eae61b6e95e7d4ec5777a3103ffc3bd0fd1854da1da026492462eba4",
+  "o2.final_recheck": "9bcf8efabb17f825971ade5539ec8501e54633eadc88527df8fd06201572af31",
+  "o2.rollout": "36e98a4cf0cb864efc1fc3977a5de641f751c046edaf02d699b18cfa4aba51a6",
+  "o2.notifications": "1e0d415c2501a8a4e0056e78358aa7e178a732462a9f13468472361973dcc5ac",
+  "o1_order": "6599a9e1be5e91ad4a750cdf5ae496eda1d84bc8134a93fbb299eae7b8fd6593",
+  "o2_failure_conditions": "86afc485d71756d4c5bce3c7e906be033259cb6ea5d44a377aad2fbf03f8fe45",
+  "plan_checks": "06ea525490977de032578eb1ea863c96ed24220e7b58c13d301a1df98bf37744",
+  "non_blocking_observations": "8722468976bb64355b8d368b3ec0586febbbd460fb09e4c6683fa993a27ed76e",
+  "private_evidence": "ba93ca3f626323010a7dd38ef07caf9003d6f81d27bb1d6ce9f815443ee5bac0"
+ },
+ "record": {
+  "identities": {
+   "claude_code": "2.1.325 (Claude Code)",
+   "codex_cli": "codex-cli 0.167.2",
+   "initialize_userAgent_first_token": "amc_rc2_observer/0.167.2",
+   "initialize_userAgent_sha256": "01ad76cb2ee57b11a039e941b757d256a75920c942bc82ee78a45bdd3733c4cf",
+   "thread_cliVersion": "0.167.2",
+   "rollout_cli_version": "0.167.2",
+   "app_server_schema_manifest_sha256": "23849d8249c26ef0dd3443205538002a0b5abd833b410bc24644f207bc270791",
+   "app_server_schema": "470 files, 4,654,630 bytes; manifest equals O1's (same format), so the protocol schema is unchanged",
+   "review_schema_sha256": "8d9c7263285738d8adc54716ee408d0ad892132116f22b7482afe0b61f5a8d9f"
+  },
+  "observer": {
+   "path": "docs/supporting/claude-reviewer-continuity/probes/observe_app_server.py",
+   "sha256": "b5e891180b590a3a4a6a2c24012e48162dfa88c8879132af6f20ea89490e35e2",
+   "sha256_at_run": "b5e891180b590a3a4a6a2c24012e48162dfa88c8879132af6f20ea89490e35e2",
+   "bytes": 73571,
+   "previous_sha256": "b504d8598dfe491d56ff320fb0d50ac8ad2d219d758681c5b3d243beaf1250b4",
+   "stdlib_only": true,
+   "imports_from_codex_or_plugin": false,
+   "used_by_product": false,
+   "o2_additions": [
+    "the profile controls -c model=\"gpt-6-astra\", -c model_reasoning_effort=\"xhigh\", -c model_context_window=500000, after the 19 unchanged section 6.5 controls",
+    "environments: [] on thread/start and on every turn/start; the profile model and effort on every turn/start; the profile model, provider and effort on thread/start",
+    "the fixed preflight turn (text, schema, expected reply {\"preflight\": \"ok\"})",
+    "the rollout reads at thread.path only: the seal after the preflight, the per-turn turn_context/task_complete wait (10 s), the bounded final complete-history recheck (10 s), the post-exit re-read",
+    "a read-only check of O1's retained rollout (sha256 pinned) before launch",
+    "section 6.4 admission before every turn: aggregate bytes (C, B, R, 12,000 reserve, 600,000 ceiling), context (P + B + 256,000 <= 475,000), chunk limit, and a read-only usage check of the native weekly window",
+    "fail-closed handling: any non-allowlisted item or item notification, thread/compacted, model/rerouted or server request stops the process group; fixed request ids 9000-9004 make B and R exact before sending",
+    "the developer instructions, packet preface, fixture, acknowledgement and final texts are unchanged from O1"
+   ],
+   "dry_run": {
+    "how": "eight runs against a private fake app-server, no model use, before the native run",
+    "results": {
+     "ok": "pass",
+     "final task_complete 3 s late": "pass after the bounded wait, process group still open",
+     "final task_complete 12 s late": "FAIL: history incomplete 10 s after turn/completed",
+     "commandExecution item in ack-1": "FAIL closed: non-allowlisted item",
+     "server request item/tool/requestUserInput": "FAIL closed: refused",
+     "rollout bytes appended on exit": "FAIL: bytes after exit differ",
+     "thread.environments null": "FAIL before any turn",
+     "preflight window 258,400": "FAIL before any evidence"
+    },
+    "checker_on_o1": "the history checker over O1's retained rollout: no fatal or pending item; altered copies (tool record, missing task_complete, foreign or missing turn) fail"
+   }
+  },
+  "boundary": {
+   "result": "PASS",
+   "conditions": [
+    {
+     "condition": "thread/start accepts environments: [] and its response shows thread.environments exactly []",
+     "result": true
+    },
+    {
+     "condition": "one declared set, unchanged from the preflight to the end, no tool item and no server request, seal-time bytes a prefix of the final bytes, complete history for every turn in events and rollout, each task_complete within 10 s of its turn/completed, and bytes after exit equal to those at acceptance",
+     "result": true
+    },
+    {
+     "condition": "O1's declaration record precedes its first turn's task_complete",
+     "result": true
+    }
+   ]
+  },
+  "o2": {
+   "thread_start": {
+    "thread_id": "01a1dc54-8739-78d3-9428-7716057b1da4",
+    "request_id": 9000,
+    "request_bytes": 736,
+    "request_sha256": "1dda16ef4d6cfb9c08d57614226022cf812ddcfea39e05cc0be28e7bdde6ddcf",
+    "request_param_keys": [
+     "allowProviderModelFallback",
+     "approvalPolicy",
+     "config",
+     "cwd",
+     "developerInstructions",
+     "dynamicTools",
+     "environments",
+     "model",
+     "modelProvider",
+     "sandbox",
+     "selectedCapabilityRoots"
+    ],
+    "developer_instructions_sha256": "b50f98c02beb1c589a7ff366ae41b7366869795af08a51f259d4c757f1a8ec4b",
+    "model": "gpt-6-astra",
+    "reasoningEffort": "xhigh",
+    "modelProvider": "openai",
+    "thread_environments": [],
+    "approvalPolicy": "never",
+    "approvalsReviewer": "auto_review",
+    "sandbox": {
+     "networkAccess": false,
+     "type": "readOnly"
+    },
+    "multiAgentMode": "explicitRequestOnly",
+    "runtimeWorkspaceRoots": [],
+    "activePermissionProfile": null,
+    "instructionSources": [],
+    "thread_path": "<codex-sessions>/2026/11/14/rollout-2026-11-14T23-11-29-01a1dc54-8739-78d3-9428-7716057b1da4.jsonl",
+    "thread_cliVersion": "0.167.2",
+    "thread_parentThreadId": null,
+    "thread_ephemeral": false,
+    "thread_historyMode": "paginated",
+    "forbidden_ids_checked": 13,
+    "checks": {
+     "approvalPolicy_never": true,
+     "cwd_is_reviewer_dir": true,
+     "environments_exactly_empty": true,
+     "id_not_forbidden": true,
+     "model": true,
+     "modelProvider": true,
+     "no_forkedFromId": true,
+     "no_turns": true,
+     "reasoningEffort": true,
+     "sandbox_readOnly_no_network": true,
+     "thread_path_given": true
+    },
+    "response_echoes_start_only_fields": []
+   }
+  },
+  "limits": "Engineering observation of one synthetic thread under the normal measured usage policy, behind the recorded gate. Not an independent review, not qualification, not a receipt, not owner acceptance. It observes declarations and counters only: no tool was called or provoked, and no server request, compaction or overflow was provoked. It does not show that a declared tool cannot reach out-of-packet content, nor that 475,000 is the backend maximum. No product code, plan, charter, addendum or configuration changed; no quota changed; no continuation attempted."
+ }
+}

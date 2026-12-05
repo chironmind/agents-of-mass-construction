@@ -1,0 +1,36 @@
+{
+  "verdict": "ready",
+  "resolved": [
+    {
+      "finding": 1,
+      "status": "RESOLVED",
+      "evidence": "codex/scripts/amc_assets.py:89-91 capture() skips the copy when the target exists and os.path.samefile(source,target), it is used for inspection, response and error (lines 106-107, 148), and test_iteration.py:421-428 completes both fail and finish using the attempt's own error.log, inspection.md and response.json."
+    },
+    {
+      "finding": 2,
+      "status": "RESOLVED",
+      "evidence": "amc_assets.py:108-115 reads and validates response.json before run.update('copying') and publish at lines 116-118, catching ValueError/UnicodeError into an empty summary with an explicit raw-bytes/unverified note, and test_iteration.py:430-435 verifies non-JSON bytes survive with a complete public record."
+    },
+    {
+      "finding": 3,
+      "status": "RESOLVED",
+      "evidence": "amc_assets.py:65-68 and 72 name temporaries '.amc-<attempt output name>.' and delete only that prefix before the existence check, visuals.md:77-78 forbids staging leftovers, and test_iteration.py:437-447 removes own stale asset/record temporaries while preserving a foreign one."
+    },
+    {
+      "finding": 4,
+      "status": "RESOLVED",
+      "evidence": "stage-common.md:426-431 now requires the verbatim RULE-16 question/options/answer in a committed docs/supporting/decisions/<id>.md record with an **Answer:** section, committed before the issues check and linked from the known-issue line, stating that a private commit-body file is insufficient."
+    },
+    {
+      "finding": 5,
+      "status": "RESOLVED",
+      "evidence": "amc_check-review-excerpt.py:19-27 flags every added non-blank line not in the base, the template or a rendered summary/heading unless it is a valid dated six-part entry, lines 17-18 match issue/location with (?<!\\w)/(?!\\w) boundaries, and test_iteration.py:240-252 covers prose, alternate lists, the rendered template and 'UI' inside 'build'."
+    },
+    {
+      "finding": 6,
+      "status": "RESOLVED",
+      "evidence": "merge.md:20-21 adds issue-candidates.md, KNOWN-ISSUES.md and every linked decision record to the closeout writer's inputs (which the checker shares per lines 40-41), and lines 50-57 route an issues FAIL or semantic rejection to the owner's fix/defer/stop Known-issues question instead of a writer send-back."
+    }
+  ],
+  "findings": []
+}

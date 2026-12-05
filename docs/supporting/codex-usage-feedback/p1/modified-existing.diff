@@ -1,0 +1,750 @@
+diff --git a/codex/reference/host-codex.md b/codex/reference/host-codex.md
+index 15235b8e..ced21c59 100644
+--- a/codex/reference/host-codex.md
++++ b/codex/reference/host-codex.md
+@@ -18,8 +18,13 @@ Codex CLI 0.166.0 and Claude Code 2.1.319 were checked for stage B, 2026-11-06.
+ 
+ ## Ask (RULE-1, RULE-4, RULE-13)
+ 
+-In the controller, call `amc_ask_user` with one question and all options as strings. It
+-waits for a real answer, writes a verbatim decision record, and returns its path. Commit
++In the controller, call `amc_ask_user` with one question and structured `choices`, each
++`{id,label,description,aliases}`. IDs are stable meanings; labels are short human text
++(for example `keep-guided` / `Keep guided`), descriptions state the scope, and aliases
++are explicit alternatives. Legacy string `options` remain supported; never supply both.
++The shared normalizer rejects ambiguous mappings before asking. It waits for a real
++answer, writes a verbatim decision record, and returns its path, selected option ID,
++selection provenance and scope validity. Commit
+ that record with the work that acts on it. Include document summaries and approval terms
+ in the question; a file path alone is insufficient. Use `<common-root>/reference/stage-common.md` → "Approval"
+ for the inline brief and read-only walkthrough. In the controller, include the brief or
+@@ -28,9 +33,28 @@ question and retain it in the decision record. A walkthrough answer is not appro
+ Tell the user to enter `[SECRET:<name>]` placeholders. If an answer nevertheless contains a
+ secret, replace it in the decision record before any commit; do not copy it into a prompt or log.
+ In ordinary Codex chat use its available user-question tool, or ask in chat and end the
+-turn awaiting the answer. Never infer a missing answer. Native permission questions remain
++turn awaiting the answer. Use the question tool's `options` field for actual selectable
++labels when the surface supports every choice and can correlate its response. Keep all
++descriptions in the question record; do not silently omit choices to fit a tool limit.
++Otherwise show the complete numbered menu. Terminal questions display numbered labels.
++Never infer a missing answer. Native permission questions remain
+ under the host's normal policy and go to the user; one-shot does not waive them.
+ 
++The raw `answer` is evidence, not an approval token. Act only on a valid selected meaning
++for the exact pending ID and scope; `scope_valid:false` or a null selection authorizes
++nothing. Case and Unicode whitespace normalize; punctuation, conditions and undeclared
++aliases do not. Unmatched text at an authorization question is a change request. Preserve it and resolve it before asking
++for authority again. A walkthrough selection requests explanation, never approval.
++Number matching requires the exact numbered menu to have been shown. A replay returns
++the stored receipt, not a new approval or instruction to perform its action again.
++The scope binds the implicit legacy deliverable, spec, relevant document/configuration
++hashes and requested action; unrelated decision-only commits do not change that scope.
++Changed scope retains the response without authority and requires a refreshed question.
++An unscoped v1 pending question keeps its original text and labels, but is reissued with
++a fresh ID and current document scope; require a fresh response and retain its old ID as
++provenance. Never reuse an old unscoped answer for the new scope. A v2 pending question
++resumes with its saved ID only while that scope is unchanged.
++
+ ## Approval (RULE-1, RULE-13, RULE-27)
+ 
+ Ask normally and act on the actual answer here, using the common Approval procedure.
+@@ -247,22 +271,43 @@ this relay, or run a stage in it. After a normal stage approval the controller c
+    manifest; the controller state also points to the evidence directory. Private events,
+    pending question and manifest stay in `docs/supporting/temp/amc/`, never /tmp.
+ 3. Poll the same execution session at bounded intervals and relay meaningful `progress`
+-   events. A `question` has an ID, kind, full question/options and, for permissions, exact
+-   request context. Present it with the host's real user-question mechanism. Preserve
++   events. A version-2 `question` has an ID, kind, full question, structured choices,
++   display labels in `options`, document scope and, for permissions, exact request
++   context. Present its labels through the host tool's selectable `options`. Preserve
+    every option and the relevant details; a permission applies only to that request.
+    Await the actual reply; silence, model preference and an execution grant are not answers.
+    With an asynchronous question tool, keep the PTY alive while waiting. If the host
+    needs a turn end to collect input, retain the session handle and pending question for
+    the next turn, without claiming the chain completed.
+-4. Forward only that user's reply, word for word, as one JSON line
+-   `{"id":"<pending-id>","answer":"<actual reply>"}` using write-stdin on the same
+-   session. Escape JSON with a serializer, not shell interpolation. Do not translate a
+-   free-text answer into an approval token. Setup accepts explicit mode labels and asks
+-   again if ambiguous; records retain the raw answer and session/question provenance.
++4. Keep exactly one owning-chat question outstanding regardless of expected reply shape.
++   If the host exposes a tool-call/item reference when asking, retain it before consuming
++   an answer and send `{"id":"<pending-id>","presentation":"native","question_reference":"<actual reference>"}`.
++   Forward a referenced reply as `{"question_reference":"<actual reference>","response":<answer envelope>}`.
++   An unmatched or unbound supplied reference is no decision: retain it and use a supported
++   single-question fallback. Do not strip its reference to turn it into unreferenced
++   consent or match a truncated question echo. If the host cannot bind references, use
++   a numbered chat/terminal presentation that returns an actual unreferenced answer.
++   For a numbered fallback, show every `N. label` and description in the same order,
++   then send `{"id":"<pending-id>","presentation":"numbered"}` before the answer.
++   A bound native presentation requires its reference on every reply; a freshly displayed
++   numbered fallback clears that binding and requires a new actual response.
++   These presentation records assert the actual display; they are not host authentication.
++   Forward only the actual reply, word for word, using
++   `{"version":2,"id":"<pending-id>","answer":"<actual reply>","selected_option_id":null,"selection_source":"free-text"}`
++   for unmatched text, or the exact selected ID and observed `native-id`, `label-match`,
++   `number-match` or `alias-match`. A native label is `label-match`, not a native option ID.
++   Legacy `{"id":"<pending-id>","answer":"<actual reply>"}` is still accepted and normalized
++   against that pending question's stored choices. Use write-stdin on the same session
++   and a JSON serializer, not shell interpolation. Never rewrite conditional text into
++   an approval token. Setup accepts `Keep guided` / `keep guided` and declared aliases;
++   unclear text creates no grant. Records keep raw wording, descriptions, selection,
++   provenance and scope. Empty or multiple answers cannot select an option.
+    Request secret placeholders and redact an actual secret before forwarding/recording
+    as the existing Ask procedure requires. Never prequeue answers or replay a permission.
+    A `rejected` transport event repeats the same question ID without ending its stage.
+-   Correct the JSON wrapper and retransmit the actual reply; do not invent another answer.
++   Correct a proven framing error only for the actual current reply. Never remap a stale
++   question ID or strip a mismatched reference to make it fit; obtain a fresh correlated
++   response through a supported presentation. Do not invent another answer.
+ 5. Continue relaying through all authorized stages. Existing valid one-shot grants are
+    reused; otherwise the mode choice appears here once at setup or after a genuine scope
+    change. Guided PBBM covers the active phase with configured approvals; one-shot covers
+diff --git a/codex/scripts/amc_manage.py b/codex/scripts/amc_manage.py
+index e3cb10f9..e025e01f 100644
+--- a/codex/scripts/amc_manage.py
++++ b/codex/scripts/amc_manage.py
+@@ -10,6 +10,7 @@ import re
+ import sys
+ import time
+ import tempfile
++import amc_questions as questions
+ from pathlib import Path
+ from amc_paths import COMMON_ROOT, common_root
+ from amc_state import (PLUGIN_ROOT, SIDECAR, approved_spec, atomic_json, common_dir,
+@@ -91,9 +92,10 @@ def ask(question, options):
+         raise ValueError('Run this command in your terminal to make the recorded choice')
+     print(question)
+     print('Use [SECRET:<name>] placeholders; do not enter credentials or tokens.')
+-    for option in options:
+-        print('  ' + option)
+-    return input('Answer (exact option or your own words): ')
++    for number, option in enumerate(questions.choices(options), 1):
++        description = ' — ' + option['description'] if option['description'] else ''
++        print(f'  {number}. {option["label"]}{description}')
++    return input('Answer (number, label, or your own words): ')
+ 
+ 
+ def authorize(root, phases=None):
+@@ -123,17 +125,25 @@ def authorize(root, phases=None):
+     question = (f"Run phases {[(n,fields['phases'][n-1]) for n in phases]} of approved spec {grant['spec_hash']} in one-shot mode, "
+                 'including local merges into main, with no routine plan/brief/wave/merge stops? '
+                 'Scope changes, blockers and host permissions still require your decisions.')
+-    options = ['approve-one-shot', 'keep-guided']
++    options = questions.execution_choices(stop=False)
++    pending = questions.pending(question, options, questions.scope(root, 'setup', question), 'setup', numbered=True)
+     answer = ask(question, options)
++    envelope = questions.answer(pending, answer)
++    valid = pending['scope'] == questions.scope(root, 'setup', question)
++    choice = envelope['selected_option_id'] if valid else None
+     record = decision(root, question, options, answer,
+-                      dict(grant, choice='approve-one-shot') if answer == 'approve-one-shot' else None)
+-    if answer == 'approve-one-shot':
++                      dict(grant, choice='approve-one-shot') if choice == 'approve-one-shot' else None,
++                      provenance=questions.provenance(pending, envelope, valid))
++    if not valid or choice is None:
++        save_commit(root, [record], 'settings: record execution answer without authorization')
++        raise ValueError('Execution scope changed or answer did not select a mode; no grant created')
++    if choice == 'approve-one-shot':
+         config.update(mode='one-shot', grant=dict(grant, approval_record=record))
+     else:
+         config.update(mode='guided', grant=None)
+     atomic_json(root / SIDECAR, config)
+     save_commit(root, [record, SIDECAR], 'settings: execution mode chosen by user')
+-    if answer == 'approve-one-shot':
++    if choice == 'approve-one-shot':
+         receipt = common_dir(root) / 'amc-authorizations.json'
+         saved = json.loads(receipt.read_text()) if receipt.exists() else {}
+         saved[record] = hashlib.sha256((root / record).read_bytes()).hexdigest()
+@@ -161,10 +171,10 @@ def execution_choice(root, prompt):
+                  if not git(root, 'ls-tree', '--name-only', 'main', '--', f'docs/phase-{n}/closeout.md')]
+     if not remaining:
+         return 'done'
+-    options = (['approve-one-shot'] if fields['merge'] == 'local' else []) + ['keep-guided', 'stop']
+-    question = (f'PBBM for approved spec {before}. Choose approve-one-shot to run remaining phases '
++    options = questions.execution_choices(local=fields['merge'] == 'local')
++    question = (f'PBBM for approved spec {before}. Choose Approve one shot to run remaining phases '
+                 f'{[(n, fields["phases"][n-1]) for n in remaining]} including local merges with no routine '
+-                f'plan/brief/wave/merge stops, or keep-guided to complete phase {remaining[0]} with '
++                f'plan/brief/wave/merge stops, or Keep guided to complete phase {remaining[0]} with '
+                 'configured approvals in this same invocation. Scope changes, blockers and host permissions '
+                 'still need actual decisions. Choose stop to leave the work saved.')
+     if fields['merge'] != 'local':
+@@ -172,17 +182,29 @@ def execution_choice(root, prompt):
+                     'approvals, or stop? PR merge remains subject to its actual approval; one-shot PR '
+                     'execution is not supported.')
+     while True:
++        pending = questions.pending(question, options, questions.scope(root, 'setup', question), 'setup')
+         reply = prompt(question, options)
+         answer = reply['answer']
+-        provenance = reply.get('provenance')
+         if not isinstance(answer, str) or not answer.strip():
+             raise ValueError('No execution choice supplied')
+-        choice = {'one-shot': 'approve-one-shot', 'one shot': 'approve-one-shot',
+-                  'configured approvals': 'keep-guided', 'guided': 'keep-guided'}.get(
+-                      answer.strip().casefold(), answer.strip().casefold())
++        if reply.get('id'): pending['id'] = reply['id']
++        if reply.get('provenance', {}).get('numbered_menu_shown'): pending['numbered'] = True
++        envelope = questions.answer(pending, {k: reply[k] for k in
++                    ('version', 'id', 'answer', 'selected_option_id', 'selection_source')}
++                    if reply.get('version') == 2 else answer)
++        valid = reply.get('scope_valid', True) and pending['scope'] == questions.scope(root, 'setup', question)
++        choice = envelope['selected_option_id'] if valid else None
++        provenance = dict(reply.get('provenance') or {}, **questions.provenance(pending, envelope, valid))
+         # Recheck the state after the user took time to answer, before recording authority.
+-        clean(root)
+-        if (before != spec_hash(root) or before != main_spec_hash(root)
++        try:
++            clean(root)
++        except ValueError:
++            provenance['scope_valid'] = False
++            provenance['selected_option_id'] = None
++            record = decision(root, question, options, answer, provenance=provenance)
++            save_commit(root, [record], 'settings: retain execution answer after working-tree change')
++            raise
++        if (not valid or before != spec_hash(root) or before != main_spec_hash(root)
+                 or settings(root)['active_host'] != 'codex'
+                 or (common_dir(root) / 'amc-run.lock').exists()):
+             record = decision(root, question, options, answer, provenance=provenance)
+@@ -190,9 +212,9 @@ def execution_choice(root, prompt):
+             raise ValueError('Execution scope changed while awaiting the answer; no grant created')
+         grant = {'spec_hash': before, 'phases': remaining, 'merge': 'local', 'stops': []}
+         record = decision(root, question, options, answer,
+-                          dict(grant, choice='approve-one-shot') if choice == 'approve-one-shot' and choice in options else None,
++                          dict(grant, choice='approve-one-shot') if choice == 'approve-one-shot' else None,
+                           provenance=provenance)
+-        if choice not in options:
++        if choice not in [c['id'] for c in options]:
+             save_commit(root, [record], 'settings: record unclear execution choice')
+             question = 'That answer did not select an offered execution mode. ' + question
+             continue
+diff --git a/codex/scripts/amc_pbbm.py b/codex/scripts/amc_pbbm.py
+index 69112ecc..c5d3305d 100644
+--- a/codex/scripts/amc_pbbm.py
++++ b/codex/scripts/amc_pbbm.py
+@@ -8,6 +8,8 @@ import os
+ from pathlib import Path
+ import sys
+ import termios
++import hashlib
++import amc_questions as questions
+ 
+ from amc_evidence import Execution, IGNORE, owner, require_layout
+ from amc_manage import controller_lock, initialize
+@@ -34,6 +36,9 @@ class Relay:
+         self.execution = execution
+         self.stdin, self.stdout = stdin or sys.stdin, stdout or sys.stdout
+         self.session_id = session_id
++        self.pending_persist = lambda: None
++        self.receipts_path = execution.path / 'answer-receipts.json'
++        self.receipts = json.loads(self.receipts_path.read_text()) if self.receipts_path.exists() else {}
+         self.buffer = ''
+         self.terminal = None
+         self.log = (execution.path / 'events.jsonl').open('x', buffering=1)
+@@ -71,8 +76,24 @@ class Relay:
+             value, self.buffer = self.buffer, ''
+             self.emit('progress', text=value)
+ 
++    def set_pending_persist(self, callback):
++        self.pending_persist = callback
++
+     def question(self, pending):
++        questions.validate_pending(pending)
+         self.flush_progress()
++        identity = hashlib.sha256(json.dumps({k:v for k,v in pending.items()
++                    if k not in ('numbered', 'received', 'question_reference')}, sort_keys=True).encode()).hexdigest()
++        pending_path = self.execution.path / 'pending.json'
++        active = json.loads(pending_path.read_text()) if pending_path.exists() else None
++        if active and active['id'] != pending['id']:
++            raise Pending('Another relay question is pending; do not ask concurrently')
++        prior = self.receipts.get(pending['id'])
++        if prior:
++            if pending.get('kind') == 'permission' or prior['question_hash'] != identity:
++                raise Pending('Consumed question cannot authorize this request; obtain a fresh question')
++            self.emit('answer', **prior['answer'], relay_session=self.session_id, replayed=True)
++            return prior['answer'] if pending.get('version') == 2 else prior['answer']['answer']
+         atomic_json(self.execution.path / 'pending.json', pending)
+         while True:
+             self.emit('question', **pending)
+@@ -86,15 +107,50 @@ class Relay:
+             except ValueError:
+                 self.emit('rejected', id=pending['id'], reason='Invalid answer JSON; no decision inferred')
+                 continue
+-            if (not isinstance(answer, dict) or set(answer) != {'id', 'answer'}
+-                    or answer['id'] != pending['id'] or not isinstance(answer['answer'], str)
+-                    or not answer['answer'].strip()):
+-                self.emit('rejected', id=pending['id'], reason='Answer does not match this question; no decision inferred')
++            if (isinstance(answer, dict) and set(answer) == {'id', 'presentation'}
++                    and answer['id'] == pending['id'] and answer['presentation'] == 'numbered'
++                    and pending.get('version') == 2):
++                pending['numbered'] = True
++                pending.pop('question_reference', None)  # A fresh displayed fallback replaces native correlation.
++                self.pending_persist()
++                atomic_json(self.execution.path / 'pending.json', pending)
++                self.emit('presentation', id=pending['id'], numbered=True)
++                continue
++            if (isinstance(answer, dict) and set(answer) == {'id', 'presentation', 'question_reference'}
++                    and answer['id'] == pending['id'] and answer['presentation'] == 'native'
++                    and isinstance(answer['question_reference'], str) and answer['question_reference']):
++                if pending.get('question_reference') not in (None, answer['question_reference']):
++                    self.emit('rejected', id=pending['id'], reason='Ask reference changed; no decision inferred')
++                    continue
++                pending['question_reference'] = answer['question_reference']
++                pending['numbered'] = False
++                self.pending_persist()
++                atomic_json(pending_path, pending)
++                self.emit('presentation', id=pending['id'], question_reference=pending['question_reference'])
++                continue
++            if isinstance(answer, dict) and set(answer) == {'question_reference', 'response'}:
++                if not pending.get('question_reference') or answer['question_reference'] != pending['question_reference']:
++                    self.emit('rejected', id=pending['id'], reason='Unmatched ask reference; no decision inferred', response=answer)
++                    continue
++                answer = answer['response']
++            elif pending.get('question_reference'):
++                self.emit('rejected', id=pending['id'], reason='Bound ask reference required; no decision inferred', response=answer)
++                continue
++            try:
++                if not isinstance(answer, dict): raise ValueError('Answer must be an envelope')
++                envelope = questions.answer(pending, answer)
++            except (ValueError, TypeError) as error:
++                self.emit('rejected', id=pending['id'], reason=str(error) + '; no decision inferred', response=answer)
+                 continue
+             break
+-        self.emit('answer', id=pending['id'], answer=answer['answer'], relay_session=self.session_id)
++        if pending.get('version') == 2:
++            pending['received'] = envelope
++            self.pending_persist()  # Persist the real response before acknowledging its consumption.
++        self.receipts[pending['id']] = {'question_hash':identity, 'answer':envelope}
++        atomic_json(self.receipts_path, self.receipts)
++        self.emit('answer', **envelope, relay_session=self.session_id)
+         atomic_json(self.execution.path / 'pending.json', None)
+-        return answer['answer']
++        return envelope if pending.get('version') == 2 else envelope['answer']
+ 
+     def close(self):
+         self.flush_progress()
+diff --git a/codex/scripts/amc_run.py b/codex/scripts/amc_run.py
+index f41b1716..e009cb5f 100644
+--- a/codex/scripts/amc_run.py
++++ b/codex/scripts/amc_run.py
+@@ -7,6 +7,7 @@ import os
+ import re
+ import sys
+ import uuid
++import amc_questions as questions
+ from pathlib import Path
+ from amc_core import project_status
+ from amc_paths import COMMON_ROOT
+@@ -19,8 +20,11 @@ from amc_git import checkpoint as archive_checkpoint
+ 
+ ASK_TOOL = {'type':'function', 'name':'amc_ask_user',
+             'description':'Ask the real user one AMC decision. Include all relevant summaries and options. No secrets. Never answer on their behalf.',
+-            'inputSchema':{'type':'object','properties':{'question':{'type':'string'},'options':{'type':'array','items':{'type':'string'}}},
+-                           'required':['question','options'],'additionalProperties':False}}
++            'inputSchema':{'type':'object','properties':{'question':{'type':'string'},
++                           'options':{'type':'array','items':{'type':'string'}},
++                           'choices':{'type':'array','items':questions.CHOICE_SCHEMA}},
++                           'required':['question'], 'oneOf':[{'required':['choices']},{'required':['options']}],
++                           'additionalProperties':False}}
+ OUTCOME = {'type':'object','properties':{'status':{'type':'string','enum':['done','renew','paused','blocked']},
+                                        'summary':{'type':'string'}},'required':['status','summary'],'additionalProperties':False}
+ USAGE_TOOL = {'type':'function','name':'amc_usage','description':'Refresh account limits and check the actual worker/reviewer batch before dispatch.',
+@@ -78,39 +82,102 @@ class Controller:
+         atomic_json(self.path, self.state)
+ 
+     def question(self, question, options, durable=True, kind=None, context=None):
+-        pending = {'id':str(uuid.uuid4()), 'kind':kind or ('stage' if durable else 'recovery'),
+-                   'question':question,'options':options,'durable':durable, 'context':context}
+-        if pending['kind']=='wave':pending['record']=f'docs/supporting/decisions/wave-{pending["id"]}.md'
++        kind = kind or ('stage' if durable else 'recovery')
++        current_scope = questions.scope(self.root, kind, question, context)
++        offered = questions.choices(options)
++        old = self.state.get('pending') or {}
++        same = (old.get('question') == question and old.get('kind', 'stage') == kind
++                and old.get('context') == context
++                and questions.choices(old.get('choices', old.get('options', []))) == offered)
++        if old and not same:
++            if kind != 'recovery' or not self.state.get('recovery_required'):
++                raise Pending('Another question is pending; preserve it and resume that decision first')
++            self.state.setdefault('superseded_questions', []).append(old)
++        if same and old.get('version') == 2 and old['scope'] != current_scope:
++            self.state.setdefault('expired_questions', []).append(old)
++            self.state.update(pending=None, state='saved')
++            self.state.pop('stage_pending', None)
++            self.save()
++            raise Pending('Question scope changed; refresh the question from current records before asking again')
++        if same and kind != 'permission' and old.get('version') == 2:
++            pending = old
++        else:
++            pending = questions.pending(question, options, current_scope, kind,
++                        durable=durable, context=context,
++                        legacy_options=all(isinstance(o, str) for o in options))
++            if same and old and old.get('version') != 2:
++                pending['legacy_pending'] = old
++        if durable:
++            prefix = 'wave' if kind == 'wave' else 'question'
++            pending.setdefault('record', f'docs/supporting/decisions/{prefix}-{pending["id"]}.md')
+         self.state.update(state='pending', pending=pending)
+         self.save()
+-        if self.input_fn is not None:
+-            answer = (self.input_fn.question(pending) if hasattr(self.input_fn, 'question')
+-                      else self.input_fn(question, options))
+-        elif sys.stdin.isatty():
+-            answer = ask(question, options)
+-        else:
+-            self.output(question + '\nOptions: ' + ' | '.join(options))
+-            raise Pending('A real user answer is required. Run amc_run.py in your terminal to continue.')
+-        if not isinstance(answer, str) or not answer.strip():
+-            raise Pending('No answer supplied; decision remains pending')
+-        provenance = {'question_id':pending['id'], 'kind':pending['kind']}
+-        if context is not None: provenance['context'] = context
++        receipts = self.state.setdefault('question_receipts', {})
++        if pending['id'] in receipts and kind != 'permission':
++            receipt = receipts[pending['id']]
++            if receipt.get('record'):
++                from amc_evidence import inside
++                path = inside(self.root, receipt['record'])
++                if (not receipt['record'].startswith('docs/supporting/decisions/') or not path.is_file()
++                        or hashlib.sha256(path.read_bytes()).hexdigest() != receipt['record_sha256']):
++                    raise ValueError('Consumed decision record is missing or changed; no new action authorized')
++            self.state.update(pending=None, state='saved'); self.save()
++            return dict(receipt, replayed=True)
++        envelope = pending.get('received')
++        if envelope is None:
++            if self.input_fn is not None:
++                if hasattr(self.input_fn, 'set_pending_persist'):
++                    self.input_fn.set_pending_persist(self.save)
++                raw = (self.input_fn.question(pending) if hasattr(self.input_fn, 'question')
++                       else self.input_fn(question, pending['options']))
++            elif sys.stdin.isatty():
++                pending['numbered'] = True; self.save()
++                raw = ask(question, pending['choices'])
++            else:
++                self.output(question + '\nOptions: ' + ' | '.join(pending['options']))
++                raise Pending('A real user answer is required. Run amc_run.py in your terminal to continue.')
++            try:
++                envelope = questions.answer(pending, raw)
++            except (ValueError, TypeError) as error:
++                try: json.dumps(raw); retained = raw
++                except TypeError: retained = {'invalid_type': type(raw).__name__}
++                pending.setdefault('unapplied_answers', []).append(retained)
++                self.save()
++                raise Pending(str(error) + '; decision remains pending') from error
++            pending['received'] = envelope
++            self.save()  # Exact response survives interruption before a decision file is published.
++        try:
++            valid = pending['scope'] == questions.scope(self.root, kind, question, context)
++        except (OSError, ValueError):
++            valid = False
++        provenance = questions.provenance(pending, envelope, valid)
+         relay_session = getattr(self.input_fn, 'session_id', None)
+         if relay_session: provenance['relay_session'] = relay_session
+-        if pending['kind']=='wave':
+-            self.state['wave_gate']['received']={'question':question,'options':options,'answer':answer,
++        value = questions.selected_value(pending, envelope) if valid else None
++        raw_answer = envelope['answer']
++        if kind == 'wave':
++            self.state['wave_gate']['received']={'question':question,'options':pending['choices'],'answer':raw_answer,
+                                                'provenance':provenance,'record':pending['record']}
++            self.state['wave_gate']['received_choice'] = value
+             self.save()  # The real answer and destination survive a crash around file publication.
+-        record = decision(self.root, question, options, answer, provenance=provenance,record=pending.get('record')) if durable else None
+-        self.state.update(state='saved' if pending['kind']=='wave' else 'running', pending=None)
++        record = decision(self.root, question, pending['choices'], raw_answer, provenance=provenance,
++                          record=pending.get('record')) if durable else None
++        reply = dict(envelope, record=record, provenance=provenance, choice=value,
++                     scope_valid=valid, replayed=False)
++        if record: reply['record_sha256'] = hashlib.sha256((self.root / record).read_bytes()).hexdigest()
++        if not valid:
++            reply.update(selected_option_id=None, selection_source='free-text')
++        receipts[pending['id']] = reply
++        self.state.update(state='saved' if kind=='wave' else 'running', pending=None)
+         if record:
+-            self.answers.append(record)
+-            self.state.setdefault('answers', []).append(record)
+-        if pending['kind']=='wave':
+-            self.state['wave_gate']['response'] = {'answer':answer, 'record':record,
++            if record not in self.answers: self.answers.append(record)
++            if record not in self.state.setdefault('answers', []): self.state['answers'].append(record)
++        if kind == 'wave':
++            self.state['wave_gate']['response'] = {'answer':raw_answer, 'choice':value, 'record':record,
++                'scope_valid': valid,
+                 'sha256':hashlib.sha256((self.root/record).read_bytes()).hexdigest()}
+         self.save()
+-        return {'answer':answer,'record':record,'provenance':provenance}
++        return reply
+ 
+     def request(self, method, params):
+         try:
+@@ -132,24 +199,35 @@ class Controller:
+         if method == 'item/tool/call' and params.get('tool') == 'amc_ask_user':
+             args = params['arguments']
+             if isinstance(args,str): args=json.loads(args)
+-            answer = self.question(args['question'], args['options'])
++            if ('choices' in args) == ('options' in args):
++                raise ValueError('Provide choices or legacy options, not both')
++            answer = self.question(args['question'], args.get('choices', args.get('options')))
+             return {'success':True,'contentItems':[{'type':'inputText','text':json.dumps(answer)}]}
+         if method == 'item/tool/requestUserInput':
+             answers = {}
++            ids = [q.get('id') for q in params['questions']]
++            if any(not isinstance(i, str) or not i for i in ids) or len(set(ids)) != len(ids):
++                raise ValueError('Native question IDs must be nonempty and unique')
+             for q in params['questions']:
+-                labels = [o['label'] + ' — ' + o['description'] for o in q.get('options') or []]
+-                answers[q['id']] = {'answers':[self.question(q['question'], labels)['answer']]}
++                choices = [dict(id=f'option-{i}', label=o['label'], description=o['description'], aliases=[])
++                           for i, o in enumerate(q.get('options') or [], 1)]
++                reply = self.question(q['question'], choices, context={'native_question_id': q['id']})
++                if not reply['scope_valid']:
++                    raise Pending('Question scope changed; answer saved without authority. Ask from current records.')
++                selected = next((c['label'] for c in reply['provenance']['choices']
++                                 if c['id'] == reply['selected_option_id']), reply['answer'])
++                answers[q['id']] = {'answers':[selected]}
+             return {'answers':answers}
+         if method in ('item/commandExecution/requestApproval', 'item/fileChange/requestApproval'):
+             # Permissions are about this exact host request, never a blanket AMC grant.
+             answer = self.question('Host permission request: ' + json.dumps(params, ensure_ascii=False),
+                                    ['accept','decline','cancel'], durable=False, kind='permission',
+-                                   context={'method':method, 'params':params})['answer']
++                                   context={'method':method, 'params':params})['choice']
+             return {'decision':answer if answer in ('accept','decline','cancel') else 'cancel'}
+         if method == 'item/permissions/requestApproval':
+             answer = self.question('Host permissions: ' + json.dumps(params, ensure_ascii=False),
+                                    ['approve requested permissions for this turn','decline'], durable=False,
+-                                   kind='permission', context={'method':method, 'params':params})['answer']
++                                   kind='permission', context={'method':method, 'params':params})['choice']
+             return {'permissions':params['permissions'] if answer == 'approve requested permissions for this turn' else {}, 'scope':'turn'}
+         from amc_evidence import Execution
+         evidence = Execution(self.root,'host-request','unsupported',public=False)
+@@ -221,6 +299,10 @@ class Controller:
+             own=set(gate.get('records',[])) | {r.get('record') for r in (gate.get('received') or {},gate.get('response') or {})}
+             if set(_dirty(self.root)) <= own:dirty=''  # Validated/recovered by wave_gate, never swept into other work.
+         pending = self.state.get('pending')
++        if dirty and pending and pending.get('received') and pending.get('record'):
++            from amc_core import _dirty
++            if set(_dirty(self.root)) <= {pending['record']}:
++                dirty = ''  # The replayed decision writer checks the exact existing contents.
+         kind = pending.get('kind', 'stage' if pending.get('durable') else 'permission') if pending else None
+         if kind == 'stage':
+             self.state['stage_pending'] = pending
+@@ -228,25 +310,29 @@ class Controller:
+                 or (kind in ('stage','permission') and self.state.get('thread'))):
+             self.state['recovery_required'] = True
+             self.save()  # EOF at this question must not erase recovery or the original stage question.
+-            answer = self.question('The prior AMC controller did not finish. Verify its process and workers have stopped; preserve all work. Resume from saved records?', ['workers stopped; resume','stop'], durable=False)['answer']
++            answer = self.question('The prior AMC controller did not finish. Verify its process and workers have stopped; preserve all work. Resume from saved records?', ['workers stopped; resume','stop'], durable=False)['choice']
+             if answer != 'workers stopped; resume': raise Pending('Recovery not confirmed')
+             self.state['workers']={}
+             self.state['recovery_required'] = False
+         saved_stage = self.state.get('stage_pending')
+         if saved_stage:
+-            self.question(saved_stage['question'],saved_stage['options'])
++            self.state['pending'] = saved_stage
++            reply = self.question(saved_stage['question'], saved_stage.get('choices', saved_stage.get('options', [])),
++                                  context=saved_stage.get('context'))
+             self.state.pop('stage_pending', None)
++            if not reply['scope_valid']:
++                raise Pending('Saved answer has changed scope; obtain a fresh stage question')
+         else:
+             # Permission grants cannot be replayed into a new thread. The host will request again.
+             self.state['pending']=None
+         self.state.pop('control_pending', None)  # Legacy controls never grant a fresh request.
+         lock = self.directory / 'amc-run.lock'
+         if lock.exists():
+-            answer = self.question('An AMC stage lock remains: '+lock.read_text()+'. After verifying no stage is running, release it for this resume?', ['release verified stale lock','stop'], durable=False)['answer']
++            answer = self.question('An AMC stage lock remains: '+lock.read_text()+'. After verifying no stage is running, release it for this resume?', ['release verified stale lock','stop'], durable=False)['choice']
+             if answer != 'release verified stale lock': raise Pending('Held run lock preserved')
+             lock.unlink()
+         if dirty:
+-            answer = self.question('Saved working-tree changes require a decision.\n'+dirty+'\nKeep them for this stage to inspect and resume?', ['keep and resume','stop'],durable=False)['answer']
++            answer = self.question('Saved working-tree changes require a decision.\n'+dirty+'\nKeep them for this stage to inspect and resume?', ['keep and resume','stop'],durable=False)['choice']
+             if answer != 'keep and resume': raise Pending('Dirty work preserved')
+             self.state['kept_dirty']=True
+         self.save()
+@@ -265,7 +351,9 @@ class Controller:
+             received=gate['received']
+             path=decision(self.root,**received)
+             response=gate['response']={'answer':received['answer'],'record':path,
++                                      'scope_valid':received.get('provenance', {}).get('scope_valid', True),
+                                       'sha256':hashlib.sha256((self.root/path).read_bytes()).hexdigest()}
++            if 'received_choice' in gate: response['choice'] = gate['received_choice']
+             if path not in self.state.setdefault('answers',[]):self.state['answers'].append(path)
+             self.state.update(state='saved',pending=None);self.save()
+         if response and not (self.root/response['record']).exists():
+@@ -273,7 +361,12 @@ class Controller:
+             gate.pop('received',None);gate.pop('response',None);response=None
+             self.output('The prior wave answer survives in controller state, but its decision file is missing. Preserved it; asking again to create a valid record.')
+             self.save()
+-        while response is None or response['answer'].strip().lower() not in ('continue','stop'):
++        def meaning(value):
++            if value is None: return None
++            if 'choice' in value: return value['choice']
++            legacy = {'id': 'legacy-wave', 'question': 'Legacy wave decision', 'options': ['continue', 'stop']}
++            return questions.selected_label(legacy, questions.answer(legacy, value['answer']))
++        while meaning(response) not in ('continue','stop'):
+             next_work = f'wave {gate["next_wave"]}' if gate['next_wave'] else ('merge' if gate.get('continue_chain',True) else 'finish this build stage and save the merge handoff')
+             self.question(f'Phase {gate["phase"]} wave {gate["wave"]} is committed. Continue to {next_work}, or stop here?',
+                           ['continue','stop'], kind='wave', context={k:gate[k] for k in ('phase','wave','next_wave')})
+@@ -288,12 +381,17 @@ class Controller:
+         gate.update(complete=True, sha256=hashlib.sha256(contents).hexdigest())
+         self.state.update(state='saved',checkpoint=git(self.root,'rev-parse','HEAD'))
+         self.save()
+-        return response['answer'].strip().lower()
++        return meaning(response)
+ 
+     def save_wave_answer(self, gate, response):
+         path = response['record']
+         if hashlib.sha256((self.root/path).read_bytes()).hexdigest() != response['sha256']:
+             raise ValueError('Saved wave answer changed; preserve it and resolve the decision record')
++        if not response.get('scope_valid', True):
++            gate.update(complete=True, blocked='Question scope changed while waiting; answer retained without authority')
++            self.state.update(state='saved', checkpoint=git(self.root, 'rev-parse', 'HEAD'))
++            self.save(); self.output(gate['blocked'])
++            return False
+         # Reacquire the stage lock for this short checkpoint write; controller lock is already held.
+         lock = self.directory/'amc-run.lock'
+         try: handle = lock.open('x')
+@@ -309,6 +407,14 @@ class Controller:
+                         and git(self.root,'log','-1','--format=%B')==marker['message']
+                         and git(self.root,'show','HEAD:'+path)==(self.root/path).read_text().strip()):
+                     gate['expected_head']=head  # Recover exactly our decision-only commit.
++            if head != gate['expected_head']:
++                try:
++                    git(self.root, 'merge-base', '--is-ancestor', gate['expected_head'], head)
++                    changed_paths = set(git(self.root, 'diff', '--name-only', gate['expected_head'], head).splitlines())
++                    if changed_paths and all(p.startswith('docs/supporting/decisions/') and p.endswith('.md') for p in changed_paths):
++                        gate['expected_head'] = head  # Unrelated records do not change the document scope.
++                except ValueError:
++                    pass
+             from amc_core import _dirty
+             transaction=any((self.directory/name).exists() for name in
+                             ('MERGE_HEAD','CHERRY_PICK_HEAD','REVERT_HEAD','sequencer','rebase-apply','rebase-merge','index.lock'))
+diff --git a/codex/tests/test_iteration.py b/codex/tests/test_iteration.py
+index dc6347d4..b328cdc7 100644
+--- a/codex/tests/test_iteration.py
++++ b/codex/tests/test_iteration.py
+@@ -283,6 +283,24 @@ class Wave(Repo):
+         self.assertEqual(controller.wave_gate(),'continue')  # A later explicit invocation resumes.
+         self.assertIn(record,controller.state['answers'])
+ 
++    def test_wave_number_selection_preserves_raw_answer_and_continues(self):
++        controller=run.Controller(self.root,output=lambda *a,**k:None)
++        controller.state['wave_gate']={'phase':1,'wave':1,'next_wave':2,'complete':False}
++        with patch('sys.stdin.isatty',return_value=True), patch.object(run,'ask',return_value='1'):
++            self.assertEqual(controller.wave_gate(),'continue')
++        text=(self.root/controller.state['wave_gate']['response']['record']).read_text()
++        self.assertIn('**Answer:** 1',text)
++        self.assertIn('"selection_source": "number-match"',text)
++
++    def test_unrelated_record_commit_during_wave_question_preserves_scope(self):
++        def answer(*args):
++            self.write('docs/supporting/decisions/unrelated.md','Unrelated note\n');self.commit()
++            return 'continue'
++        controller=run.Controller(self.root,input_fn=answer,output=lambda *a,**k:None)
++        controller.state['wave_gate']={'phase':1,'wave':1,'next_wave':2,'complete':False}
++        self.assertEqual(controller.wave_gate(),'continue')
++        self.assertEqual(self.git('status','--porcelain'),'')
++
+     def test_wave_eof_keeps_question_and_resume_commits_real_answer(self):
+         class NoAnswer:
+             def __call__(self,*args):raise EOFError('fixture disconnect')
+diff --git a/codex/tests/test_pbbm.py b/codex/tests/test_pbbm.py
+index 2ba4ef90..782c9840 100644
+--- a/codex/tests/test_pbbm.py
++++ b/codex/tests/test_pbbm.py
+@@ -82,7 +82,7 @@ class Chain(Repo):
+ 
+     def answer(self, q, options):
+         self.questions.append((q, options))
+-        return 'keep-guided' if 'keep-guided' in options else 'approve'
++        return 'keep guided' if 'Keep guided' in options else 'approve'
+ 
+     def controller(self, **kwargs):
+         return run.Controller(self.root, server_factory=self.server(**kwargs),
+@@ -96,6 +96,9 @@ class Chain(Repo):
+         self.assertEqual(self.calls,[(s,1) for s in ('plan','briefs','build','merge')])
+         self.assertEqual(len(set(self.threads)),4)
+         self.assertEqual(len(self.questions),3)  # setup, plan, merge
++        records = '\n'.join(p.read_text() for p in (self.root/'docs/supporting/decisions').glob('*.md'))
++        self.assertIn('**Answer:** keep guided', records)
++        self.assertEqual(sum('Keep guided' in options for _, options in self.questions), 1)
+         self.assertEqual(self.git('status','--porcelain'),'')
+         self.assertEqual(check.project_status(self.root)['active_phase'],2)
+ 
+@@ -147,7 +150,7 @@ class Chain(Repo):
+         for stage in ('plan','briefs','build','merge'):self.advance(stage,1)
+         self.assertEqual(self.controller().run(pbbm=True),'done')
+         self.assertEqual(self.calls,[(s,2) for s in ('plan','briefs','build','merge')])
+-        self.assertIn('keep-guided',self.questions[0][1])
++        self.assertIn('Keep guided',self.questions[0][1])
+ 
+     def test_saved_guided_chain_reuses_new_valid_grant(self):
+         self.saved_chain();self.grant()
+@@ -160,7 +163,7 @@ class Chain(Repo):
+         for stage in ('plan','briefs','build','merge'):self.advance(stage,1)
+         self.assertEqual(self.controller().run(pbbm=True),'done')
+         self.assertEqual(self.calls[0],('plan',2))
+-        self.assertIn('keep-guided',self.questions[0][1])
++        self.assertIn('Keep guided',self.questions[0][1])
+ 
+     def test_newer_narrow_grant_replaces_old_one_shot_chain_without_setup(self):
+         self.grant(); self.saved_chain('one-shot',state.settings(self.root)['grant']['approval_record'])
+@@ -182,7 +185,7 @@ class Chain(Repo):
+ 
+     def test_explicit_stage_stop_does_not_continue(self):
+         controller = self.controller()
+-        controller.input_fn = lambda q,o: 'keep-guided' if 'keep-guided' in o else 'stop'
++        controller.input_fn = lambda q,o: 'keep guided' if 'Keep guided' in o else 'stop'
+         self.assertEqual(controller.run(pbbm=True),'paused')
+         self.assertEqual(self.calls,[('plan',1)])
+         self.assertEqual(check.project_status(self.root)['stage'],'plan')
+@@ -194,7 +197,7 @@ class Chain(Repo):
+     def test_revoked_grant_gets_in_chat_choice(self):
+         self.grant(); state.revoke(self.root)
+         self.assertEqual(self.controller().run(pbbm=True),'done')
+-        self.assertEqual(self.questions[0][1],['approve-one-shot','keep-guided','stop'])
++        self.assertEqual(self.questions[0][1],['Approve one shot','Keep guided','Stop'])
+         self.assertEqual(len(self.calls),4)
+ 
+     def test_dirty_recovery_defers_mode_until_clean_stage(self):
+@@ -202,12 +205,12 @@ class Chain(Repo):
+         controller = self.controller()
+         def reply(q, options):
+             self.questions.append((q,options))
+-            return 'keep and resume' if 'keep and resume' in options else ('keep-guided' if 'keep-guided' in options else 'approve')
++            return 'keep and resume' if 'keep and resume' in options else ('keep guided' if 'Keep guided' in options else 'approve')
+         controller.input_fn = reply
+         self.assertEqual(controller.run(pbbm=True),'done')
+         self.assertIn('Saved working-tree changes',self.questions[0][0])
+         self.assertIn('Approve synthetic plan',self.questions[1][0])
+-        self.assertIn('keep-guided',self.questions[2][1])
++        self.assertIn('Keep guided',self.questions[2][1])
+         self.assertEqual((self.root/'saved-work.md').read_text(),'Preserve this interrupted work')
+ 
+     def test_draft_spec_never_dispatches_stage(self):
+@@ -239,7 +242,7 @@ class Chain(Repo):
+         questions = []
+         def reply(q,o): questions.append(o);return {'answer':'stop'}
+         manage.execution_choice(self.root,reply)
+-        self.assertEqual(questions,[['keep-guided','stop']])
++        self.assertEqual([[c['id'] for c in offered] for offered in questions], [['keep-guided','stop']])
+ 
+     def test_old_setup_and_permission_answers_are_not_replayed(self):
+         for kind in ('setup','permission','recovery'):
+diff --git a/codex/tests/test_runtime.py b/codex/tests/test_runtime.py
+index 9565fa6c..320e5c36 100644
+--- a/codex/tests/test_runtime.py
++++ b/codex/tests/test_runtime.py
+@@ -196,8 +196,11 @@ class Controller(Repo):
+         controller=run.Controller(self.root)
+         with patch('sys.stdin.isatty',return_value=False),self.assertRaises(run.Pending):controller.question('Approve scope?',['approve','stop'])
+         self.assertEqual(json.loads(controller.path.read_text())['pending']['question'],'Approve scope?')
++        pending_id = controller.state['pending']['id']
+         resumed=run.Controller(self.root,input_fn=lambda q,o:'stop');resumed.recover()
+         text=(self.root/resumed.state['answers'][0]).read_text();self.assertIn('**Answer:** stop',text);self.assertIn('Approve scope?',text)
++        self.assertIn(pending_id, text)
++        self.assertEqual(resumed.state['question_receipts'][pending_id]['choice'], 'stop')
+     def test_permission_never_auto_approves(self):
+         controller=run.Controller(self.root,input_fn=lambda q,o:'something else')
+         self.assertEqual(controller.request('item/commandExecution/requestApproval',{'command':'x'}),{'decision':'cancel'})

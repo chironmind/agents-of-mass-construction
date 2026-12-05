@@ -1,0 +1,123 @@
+{
+  "subject": "RC-code",
+  "lap": 1,
+  "verdict": "not ready",
+  "open_finding_ids": [
+    "L1-1",
+    "L1-2",
+    "L1-3",
+    "L1-4",
+    "L1-5",
+    "L1-6",
+    "L1-7"
+  ],
+  "source_revision": "b32bf1bb64fd8c6f7fdf0869f9597c2b6adcec83",
+  "archive": {
+    "reply": {
+      "path": "reviews/rc-code-lap-1/reply.json",
+      "sha256": "f6e3b86b54abd335c2fd3c1470b058c7d39438e0390c31815da711ddbe952c16"
+    },
+    "metadata": {
+      "path": "reviews/rc-code-lap-1/metadata.json",
+      "sha256": "620e9d921999e726a0096d52716af15e4f8cc2088c0c2886f2c6d590e80e27b0"
+    },
+    "prompt": {
+      "path": "reviews/rc-code-lap-1/prompt.md",
+      "sha256": "51ca4b8924021f577fcf5d08fa2a5ce162446679ced67e370a650f89549a1073"
+    },
+    "record": {
+      "path": "reviews/rc-code-lap-1/review.md",
+      "sha256": "70ba34cc8b46448797934656e4ff2300d00ff959582112211c2d1004c7f65f77"
+    }
+  },
+  "native": {
+    "provider": "claude",
+    "session_id": "7cfd3fcc-e8fd-48c8-ae33-9ce32a95c0d9",
+    "model": "claude-opus-5-5",
+    "effort": "xhigh",
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 213164,
+      "cache_read_input_tokens": 2592,
+      "output_tokens": 65560,
+      "output_tokens_details": {
+        "thinking_tokens": 63365
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 213164,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 65560,
+          "cache_read_input_tokens": 2592,
+          "cache_creation_input_tokens": 213164,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 213164
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "isolation": "empty persistent cwd outside Git; safe-mode; restricted; no tools; strict empty MCP; managed policy/auth retained",
+    "selection": {
+      "provider": "claude",
+      "route": "preferred",
+      "reason": "ok",
+      "basis": {
+        "preferred": "claude",
+        "policy": "usage-only",
+        "preferred_usage": "ok",
+        "fallback_usage": "unknown codex_10080",
+        "quota_refusal": false
+      },
+      "policy_hash": "e2c7a88878ea0216d672297713839823ba195fb6130554eb30c604454729a947"
+    },
+    "submission": {
+      "attempt_id": "review-RC-code-lap-1-20261114T130645-666a8f2db83a",
+      "instructions_sha256": "3cc31b8785b4655a288336ae079c8eda34185776acc718df3cf274534e233e89",
+      "packet_sha256": "51ca4b8924021f577fcf5d08fa2a5ce162446679ced67e370a650f89549a1073",
+      "reply_sha256": "3555aee11ccdc7d6aaef6361ce67f645ad805683d4112eae92dee215869bd9b4"
+    }
+  },
+  "binding": {
+    "provider": "claude",
+    "binding": {
+      "model": "claude-opus-5-5",
+      "effort": "xhigh"
+    },
+    "profile": {
+      "version": 1,
+      "model": "claude-opus-5-5",
+      "context_window": 1000000,
+      "visible_input_budget": 672000,
+      "output_reserve": 128000,
+      "host_reserve": 100000,
+      "safety_margin": 100000,
+      "count_mode": "utf8-bytes-v1"
+    },
+    "cli_version": "2.1.325 (Claude Code)",
+    "package_hash": "21bc3b1529aeabf7d00046be4822ba74a35fc580cb21585f910adfce1b8aff96",
+    "counter_method_version": 2,
+    "schema_sha256": "8d9c7263285738d8adc54716ee408d0ad892132116f22b7482afe0b61f5a8d9f"
+  },
+  "qualification": {
+    "path": "docs/supporting/review-profiles/claude-8908e8a3ea1141cdd0151dfceb8b259166de9c8befd0d4d45c344ce7ddd93b0b.json",
+    "sha256": "1bb392025ec40258d79858928127b13cf5bbb7f158c867a844f923c5a419ec51"
+  },
+  "complete_work_packet": {
+    "total": 590554,
+    "ceiling": 600000,
+    "packet_sha256": "659149de9443b4037689a93ee1638a0e072ca4202ae06badc5700d9edf65b256"
+  }
+}

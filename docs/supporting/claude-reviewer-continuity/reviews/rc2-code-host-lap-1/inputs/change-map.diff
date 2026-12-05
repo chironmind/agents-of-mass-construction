@@ -1,0 +1,250 @@
+diff --git a/claude/scripts/amc_host.py b/claude/scripts/amc_host.py
+index e30b91db..470be35e 100644
+--- a/claude/scripts/amc_host.py
++++ b/claude/scripts/amc_host.py
+@@ -15,3 +15,4 @@ looks for:
+-    codex-meta --session ID --out FILE    a Codex review lap's metadata for `review --meta`: the
+-                                          provider, session, and the model and effort Codex's
+-                                          session file records (RULE-3, RULE-31)
++    codex-review --subject S --lap N --prompt P --dir D [--input F]... [--base B --head H --path F...]
++                                          one fresh Codex app-server review attempt (RULE-3, RULE-12)
++    codex-qualify                         the qualification receipt for that route (RULE-3, RULE-30)
++    review (wrapped)                      records a codex-review attempt once, with its sidecar
+@@ -19,0 +21,2 @@ looks for:
++The reviewer route lives in amc_codex_review.py and amc_codex_rpc.py; this module loads it.
++
+@@ -23,0 +27 @@ import datetime
++import importlib.util
+@@ -27,0 +32 @@ import subprocess
++import types
+@@ -58 +63,2 @@ def _usage_paths(args=None):
+-            "claude_usage": pick("claude_usage", "AMC_CLAUDE_USAGE", "~/.claude/amc-usage.json")}
++            "claude_usage": pick("claude_usage", "AMC_CLAUDE_USAGE", "~/.claude/amc-usage.json"),
++            "reviewer_cwd": pick("reviewer_cwd", "AMC_CLAUDE_REVIEWER_CWD", "~/.local/share/amc/claude-edition-reviewer-cwd")}
+@@ -264,2 +270,36 @@ def _codex_first_meta(path):
+-def select_codex_sessions(sessions, root, frm, to):
+-    """The file paths of this project's Codex sessions (cwd under the root) that started inside the window."""
++def _load(path):
++    try:
++        data = json.loads(Path(path).read_text())
++    except (OSError, ValueError):
++        return {}
++    return data if isinstance(data, dict) else {}
++
++
++def isolated_attempts(root):
++    """{attempt id: recorded thread id or None}: this project's known isolated review attempts, from
++    committed lap sidecars, committed qualification receipts and attempt manifests (§6.11)."""
++    root, found = Path(root), {}
++    for path in sorted((root / "docs/supporting/reviews").rglob("lap-*.meta.json")):
++        meta = _load(path)
++        if meta.get("transport") == _review.TRANSPORT:
++            found[(meta.get("dispatch") or {}).get("attempt_id")] = meta.get("session_id")
++    for path in sorted((root / _review.PROFILES).glob("claude-edition-codex-*.json")):
++        for probe in _load(path).get("probes") or []:
++            if isinstance(probe, dict):
++                found.setdefault(probe.get("attempt_id"), probe.get("thread_id"))
++    for path in sorted((root / _review.ATTEMPTS).glob("codex-review-*/manifest.json")):
++        m = _load(path)
++        found.setdefault(m.get("attempt_id"), (m.get("thread") or {}).get("id"))
++    found.pop(None, None)
++    return found
++
++
++def _isolated(cwd, base, known):
++    """The attempt id when `cwd` is exactly a known attempt's reviewer directory, else None."""
++    path = Path(cwd).resolve()
++    return path.name if base and path.parent == Path(base).resolve() and path.name in known else None
++
++
++def select_codex_sessions(sessions, root, frm, to, reviewer=None):
++    """The file paths of this project's Codex sessions that started inside the window: cwd under the
++    root, or exactly a known isolated attempt's reviewer directory (counted once either way)."""
+@@ -266,0 +307,2 @@ def select_codex_sessions(sessions, root, frm, to):
++    known = isolated_attempts(root)
++    base = reviewer or _usage_paths()["reviewer_cwd"]
+@@ -272,3 +314 @@ def select_codex_sessions(sessions, root, frm, to):
+-        try:
+-            Path(cwd).resolve().relative_to(root)
+-        except ValueError:
++        if not Path(cwd).resolve().is_relative_to(root) and not _isolated(cwd, base, known):
+@@ -282,3 +322,5 @@ def select_codex_sessions(sessions, root, frm, to):
+-def read_codex_sessions(sessions, root, frm, to):
+-    """This project's Codex sessions (cwd under the root) that started inside the window."""
+-    return [_read_codex(path) for path in select_codex_sessions(sessions, root, frm, to)]
++def read_codex_sessions(sessions, root, frm, to, reviewer=None):
++    """This project's Codex sessions that started inside the window, each with its isolated attempt."""
++    known, base = isolated_attempts(root), reviewer or _usage_paths()["reviewer_cwd"]
++    return [dict(s, attempt=_isolated(s["cwd"], base, known))
++            for s in map(_read_codex, select_codex_sessions(sessions, root, frm, to, reviewer))]
+@@ -298 +340 @@ def _lap_sessions(root):
+-    """{codex session id: (subject, lap)} from the lap files' frontmatter."""
++    """{codex session id: (subject, lap, the attempt its sidecar names or None)} from the lap files."""
+@@ -308 +350,2 @@ def _lap_sessions(root):
+-            found[fields["codex_session"]] = (path.parent.relative_to(base).as_posix(), int(m.group(1)))
++            attempt = (_load(path.with_suffix(".meta.json")).get("dispatch") or {}).get("attempt_id")
++            found[fields["codex_session"]] = (path.parent.relative_to(base).as_posix(), int(m.group(1)), attempt)
+@@ -338 +381 @@ def usage_report(root, paths, frm=None, to=None, now=None):
+-    for s in read_codex_sessions(paths["codex_sessions"], root, frm, to):
++    for s in read_codex_sessions(paths["codex_sessions"], root, frm, to, paths.get("reviewer_cwd")):
+@@ -343,2 +386,3 @@ def usage_report(root, paths, frm=None, to=None, now=None):
+-        if s["id"] in laps_by_session:
+-            entry["subject"], entry["lap"] = laps_by_session[s["id"]]
++        lap = laps_by_session.get(s["id"])
++        if lap and (s["attempt"] is None or lap[2] == s["attempt"]):  # an isolated lap's sidecar names its attempt
++            entry["subject"], entry["lap"] = lap[:2]
+@@ -523,32 +566,0 @@ def usage_status(root, paths=None):
+-def codex_lap_meta(sessions, session_id):
+-    """The model and effort a Codex lap actually ran with, from its session file: the first
+-    `turn_context` records them (checked 2026-11-06, Codex CLI 0.166.0). Never guessed."""
+-    if not re.fullmatch(r"[0-9a-f-]{8,}", session_id or ""):
+-        raise CheckError(f"--session must be a Codex thread id, got {session_id!r}")
+-    files = sorted(Path(sessions).rglob(f"rollout-*-{session_id}.jsonl"))
+-    if not files:
+-        raise CheckError(f"no Codex session file for {session_id} under {sessions}")
+-    meta = {"provider": "codex", "session_id": session_id}
+-    for d in _json_lines(files[-1]):
+-        payload = d.get("payload") if isinstance(d.get("payload"), dict) else {}
+-        if d.get("type") == "session_meta" and isinstance(payload.get("cli_version"), str):
+-            meta.setdefault("cli_version", payload["cli_version"])
+-        if d.get("type") == "turn_context":
+-            for key in ("model", "effort"):
+-                if isinstance(payload.get(key), str) and payload[key]:
+-                    meta.setdefault(key, payload[key])
+-        if "model" in meta and "effort" in meta and "cli_version" in meta:
+-            break
+-    missing = [k for k in ("model", "effort") if k not in meta]
+-    if missing:
+-        raise CheckError(f"{files[-1]}: the session file records no {' or '.join(missing)}")
+-    return meta
+-
+-
+-def cmd_codex_meta(args):
+-    meta = codex_lap_meta(_usage_paths(args)["codex_sessions"], args.session)
+-    Path(args.out).write_text(json.dumps(meta, indent=1) + "\n")
+-    print(args.out)
+-    return []
+-
+-
+@@ -556 +568,2 @@ def register(sub):
+-    """This host's subcommands, added to the common script's parser; returns name -> function."""
++    """This host's subcommands, added to the common script's parser; returns name -> function.
++    `review` is returned as the recording wrapper, which calls the common `cmd_review` (§6.7)."""
+@@ -563,0 +577 @@ def register(sub):
++    p.add_argument("--reviewer-cwd", help=argparse.SUPPRESS)
+@@ -573,5 +587,28 @@ def register(sub):
+-    p = sub.add_parser("codex-meta")
+-    p.add_argument("--session", required=True, help="the lap's Codex thread id")
+-    p.add_argument("--out", required=True)
+-    p.add_argument("--codex-sessions", help=argparse.SUPPRESS)
+-    return {"usage": cmd_usage, "budget": cmd_budget, "codex-meta": cmd_codex_meta}
++    for name in ("codex-qualify", "codex-review"):
++        p = sub.add_parser(name)
++        p.add_argument("--root", default=".")
++        for hidden in ("--codex-sessions", "--claude-usage", "--reviewer-cwd"):
++            p.add_argument(hidden, help=argparse.SUPPRESS)
++    p.add_argument("--subject", required=True)
++    p.add_argument("--lap", required=True, type=int)
++    p.add_argument("--prompt", required=True, help="the filled review prompt")
++    p.add_argument("--dir", required=True, help="the project root, or the brief's worktree for a change")
++    p.add_argument("--input", action="append", default=[], help="a file the prompt refers the reviewer to")
++    p.add_argument("--base")
++    p.add_argument("--head")
++    p.add_argument("--path", action="append", default=[], help="a brief file, for the diff")
++    return {"usage": cmd_usage, "budget": cmd_budget, "codex-review": _review.cmd_codex_review,
++            "codex-qualify": _review.cmd_codex_qualify, "review": _review.cmd_review_bound}
++
++
++def _load_review():
++    """The reviewer route's module, bound to the common checks and this module's usage readers."""
++    spec = importlib.util.spec_from_file_location("amc_codex_review", Path(__file__).with_name("amc_codex_review.py"))
++    module = importlib.util.module_from_spec(spec)
++    spec.loader.exec_module(module)
++    module.core = core  # noqa: F821
++    module.host = types.SimpleNamespace(_usage_paths=_usage_paths, read_windows=read_windows)
++    return module
++
++
++_review = _load_review()
+diff --git a/claude/tests/test_usage.py b/claude/tests/test_usage.py
+index 9c439d79..42d4a0eb 100644
+--- a/claude/tests/test_usage.py
++++ b/claude/tests/test_usage.py
+@@ -39 +39,2 @@ class TempDir(unittest.TestCase):
+-            "AMC_CLAUDE_USAGE": str(self.dir / ".empty-claude-usage.json")})
++            "AMC_CLAUDE_USAGE": str(self.dir / ".empty-claude-usage.json"),
++            "AMC_CLAUDE_REVIEWER_CWD": str(self.dir / ".empty-reviewers")})
+@@ -377,2 +378,2 @@ class BudgetCommand(UsageFixture):
+-class CodexMeta(TempDir):
+-    """D25 (RULE-31): a Codex lap's model and effort come from its session file, never a guess."""
++class IsolatedAttribution(UsageFixture):
++    """RC2 §6.11: isolated reviewer threads are counted once, by what this project knows of them (RULE-32)."""
+@@ -380,4 +381,24 @@ class CodexMeta(TempDir):
+-    def session(self, tid, rows):
+-        path = self.dir / "codex" / "2026" / "11" / "06" / f"rollout-2026-11-06T10-00-00-{tid}.jsonl"
+-        path.parent.mkdir(parents=True, exist_ok=True)
+-        path.write_text("".join(json.dumps(r) + "\n" for r in rows))
++    def test_mixed_legacy_and_isolated_threads(self):
++        base, reviews = self.dir / "reviewers", self.root / "docs/supporting/reviews/doc"
++        reviews.mkdir(parents=True)
++        for n, sid in ((1, "L1"), (2, "I1")):
++            (reviews / f"lap-{n}.md").write_text(f"---\ntype: review\nsummary: r\nlap: {n}\nverdict: ready\ncodex_session: {sid}\n---\n")
++        (reviews / "lap-2.meta.json").write_text(json.dumps({"provider": "codex", "session_id": "I1",
++                                                             "transport": "claude-app-server-v1", "dispatch": {"attempt_id": "A1"}}))
++        receipt = self.root / "docs/supporting/review-profiles/claude-edition-codex-x.json"
++        receipt.parent.mkdir(parents=True)
++        receipt.write_text(json.dumps({"probes": [{"attempt_id": "A3", "thread_id": "Q1"}]}))
++        attempts = self.root / "docs/supporting/temp/amc-claude"
++        for aid, thread in (("A2", {"id": "F1"}), ("A4", None), ("A5", {"id": "X1"})):
++            (attempts / f"codex-review-{aid}").mkdir(parents=True)
++            (attempts / f"codex-review-{aid}" / "manifest.json").write_text(json.dumps({"attempt_id": aid, "thread": thread}))
++        t = "2026-11-02T10:0{}:00Z"
++        for n, (tid, cwd, total) in enumerate((("L1", self.root, 100), ("I1", base / "A1", 200), ("F1", base / "A2", 300),
++                                               ("Q1", base / "A3", 400), ("N1", base / "A4", 500), ("X2", base / "A5", 600),
++                                               ("U1", base / "unknown", 700), ("F2", self.dir / "elsewhere", 800))):
++            self.codex_session(tid, cwd, t.format(n), total)
++        path = next(self.codex.rglob("rollout-*-I1.jsonl"))  # a multi-turn lap thread: three counters
++        rows = [json.loads(x) for x in path.read_text().splitlines()]
++        for total in (210, 220):
++            rows.append(json.loads(json.dumps(rows[1]).replace('"total_tokens": 200', f'"total_tokens": {total}')))
++        self.jl(path, rows)
+@@ -385,4 +406,6 @@ class CodexMeta(TempDir):
+-    def meta(self, tid):
+-        out = self.dir / "meta.json"
+-        code, text = run("codex-meta", "--session", tid, "--out", out, "--codex-sessions", self.dir / "codex")
+-        return code, text, (json.loads(out.read_text()) if out.exists() else None)
++        def usage():
++            code, out = run("usage", "--root", self.root, "--json", "--from", "2026-01-01T00:00:00Z", "--to", "2026-12-01T00:00:00Z",
++                            "--claude-projects", self.claude, "--codex-sessions", self.codex, "--reviewer-cwd", base)
++            self.assertEqual(code, 0, out)
++            d = json.loads(out)["codex"]
++            return [(e["subject"], e["lap"], e["session"], e["total"]) for e in d["laps"]], sorted(e["session"] for e in d["unattributed"])
+@@ -390,10 +413,10 @@ class CodexMeta(TempDir):
+-    def test_reads_the_turn_context(self):
+-        tid = "01a1b14f-cf80-7993-b5d2-2256a71cb214"
+-        self.session(tid, [{"type": "session_meta", "payload": {"id": tid, "cli_version": "0.166.0"}},
+-                           {"type": "turn_context", "payload": {"model": "gpt-x", "effort": "xhigh"}},
+-                           {"type": "turn_context", "payload": {"model": "later", "effort": "low"}}])
+-        code, _, meta = self.meta(tid)
+-        self.assertEqual(code, 0)
+-        self.assertEqual(meta, {"provider": "codex", "session_id": tid, "cli_version": "0.166.0",
+-                                "model": "gpt-x", "effort": "xhigh"})
+-        core.validate_meta(meta)
++        laps = [("doc", 1, "L1", 100), ("doc", 2, "I1", 220)]
++        self.assertEqual(usage(), (laps, ["F1", "N1", "Q1", "X2"]))
++        paths = {"claude_projects": self.claude, "codex_sessions": self.codex, "claude_usage": self.snap, "reviewer_cwd": base}
++        with mock.patch.object(amc, "_main_root_time", lambda root: amc._parse_time("2026-01-01T00:00:00Z")):
++            status = amc.usage_status(self.root, paths)["codex"]
++        self.assertEqual(([(e["subject"], e["lap"], e["session"], e["total"]) for e in status["laps"]], status["unattributed"]),
++                         (laps, 300 + 400 + 500 + 600))
++        import shutil
++        shutil.rmtree(attempts)
++        self.assertEqual(usage(), (laps, ["Q1"]))
+@@ -401,7 +423,0 @@ class CodexMeta(TempDir):
+-    def test_no_file_or_no_model_fails(self):
+-        tid = "01a1b14f-0000-7993-b5d2-2256a71cb214"
+-        self.assertEqual(self.meta(tid)[0], 1)
+-        self.session(tid, [{"type": "turn_context", "payload": {"effort": "xhigh"}}])
+-        code, text, meta = self.meta(tid)
+-        self.assertEqual((code, meta), (1, None))
+-        self.assertIn("records no model", text)

@@ -1,0 +1,38 @@
+{
+  "status": "approved",
+  "question": "May R1/P1 use the qualified native Codex route with a 600,000-byte ceiling, its existing five laps and normal usage limits? The complete packet measures 443,039 bytes; the largest five-lap projection is 551,039, including reserves. The sizing method and adapter passed independent reviews, but this combined native basis has not had a separate sizing review. Direct acceptance waives that additional review only. Alternatively, authorize one R0 lap 9 to review this amendment, or keep R1 stopped. Your earlier approval left R1\u2019s 350,000-byte ceiling in place. The proposal and hashes are saved at commit 9cae6c99 in p1/native-ceiling-question.md.",
+  "options": [
+    "Accept native R1 basis directly (Recommended)",
+    "Authorize one more sizing review",
+    "Keep R1 stopped"
+  ],
+  "answer": "proceed",
+  "bindings": {
+    "p1/native-review-basis.md": "9e8316327f2bd2c3aa6ece9ca09942a1d19975e739830f2370c1e4a5ac82e95c",
+    "p1/native-r1-inputs.json": "a717551bbe53fae23095cd50a0da882089b313857652ad4181774cec10f63cab",
+    "p1/native-r1-instructions.txt": "ed33bb8b8fa913da44e61bac826145f13cb51dd22ea26764da99b14081fd027a",
+    "p1/native-sizing-projections.json": "8bb0bac5af130d47b2200316d49b675d2006a5aac1f8e6762b8069b2de52d73f",
+    "p1/measure_native_basis.py": "beca01516d15cb76435d22d50c76c3415acc7a872811849c8a95a1a04a4b8078",
+    "reviewer-fallback/code-review-closeout.md": "8349be9c195ee786277147703b4b714ac40d96e7836af9f6ca712b0c2c8aefff"
+  },
+  "accepted_ceiling_until_answer": 350000,
+  "proposed_native_ceiling": 600000,
+  "r1_total_laps": 5,
+  "r1_completed_laps": 0,
+  "normal_usage_only": true,
+  "direct_acceptance_scope": "Bounded native R1 basis and explicit waiver of a separate sizing review for this combined amendment only; reuse independent R0 sizing and RF-code adapter evidence.",
+  "sizing_review_option_scope": "One additional R0 lap 9 on this combined native R1 sizing/transport amendment only, under the approved same-vendor policy and normal usage; no immediate R1 ceiling approval.",
+  "reason_for_question": "p0/p1-entry-decision.md caps R1 at 350000; reviewer-fallback/approval.md preserves separate sizing authority. The fallback plan requires a concrete reviewed amendment or an explicit owner exception.",
+  "question_receipt": {
+    "accepted": true,
+    "ask_side_reference": null,
+    "proposal_commit": "9cae6c99",
+    "answer_received": true
+  },
+  "selected_option": "Accept native R1 basis directly (Recommended)",
+  "effective_native_ceiling": 600000,
+  "separate_sizing_review_waived": true,
+  "answer_provenance": "Direct owning-chat free text after the explicit three-option clarification; no UI click or question-reference match claimed.",
+  "clarification_request": "Were there questions in there? Can you be explicit when you want me to make a decision, I'm not sure what you're asking here",
+  "clarified_question": "Yes\u2014there is **one decision awaiting you**. I should have stated it clearly.\n\n**May I proceed with an independent Codex review of the selectable-question changes, raising the review-packet limit from 350,000 to 600,000 bytes?**\n\nPlease choose:\n\n1. **Proceed \u2014 recommended.** Accept the measured sizing proposal directly. The code still receives independent review.\n2. **Review sizing first.** Authorize one additional review of the sizing proposal before proceeding.\n3. **Keep stopped.** Retain the existing limit.\n\nAll options preserve normal usage limits. I\u2019ll make future decision requests explicit like this."
+}

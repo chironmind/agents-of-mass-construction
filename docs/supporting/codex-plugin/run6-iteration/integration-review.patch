@@ -1,0 +1,696 @@
+--- a/codex/AGENTS.md
++++ b/codex/AGENTS.md
+@@ -16,3 +16,12 @@
+ experimental dynamic tools, subAgentActivity, account/rateLimits/read, skill cache paths,
+ review tool isolation and strict structured output. Never invent capability equivalents.
+ See README.md for installation and runtime commands. No global configuration changes.
++
++
++Codex 0.2 qualification (2026-11-06): app-server handshake and session metadata both name
++0.166.0 for the probed CLI; run 6 also has historical 0.167.0 sessions, a separate surface.
++Two native build threads proved the saved-wave renewal path with synthetic stage work.
++Ten relocated skills loaded. Interactive native image generation/import was exercised;
++app-server/subagent image tools and browser availability are not inferred. Per-surface
++capability evidence and native check versus owner acceptance follow reference/visuals.md.
++Run records: ../docs/supporting/codex-plugin/run6-iteration (development only).
+--- a/codex/PROPOSALS.md
++++ b/codex/PROPOSALS.md
+@@ -5,10 +5,12 @@
+ 
+ # Proposals
+ 
+-- 2026-11-04 — Native image generation and other optional OpenAI offerings — choose after the core demos.
+ - 2026-11-04 — Shared host-neutral core — extract only after the maintainer accepts both demos.
+ - 2026-11-05 — From the Claude edition's v1.5 (demo run 4) — run the Codex preflight as its own command; another command in the same call got it refused.
+ - 2026-11-05 — From v1.5 — keep a run out of the demo's `archive/`: the reset's deny rule binds Claude Code only, so a Codex-orchestrated run can read earlier runs' answers, specs and code.
+ - 2026-11-05 — From v1.5 — a full checker round ends with a `read:` line checked against its task's `Must read:`; an incomplete round is recorded and rerun once (run 4: 10 of 11 code rounds read only the diff and brief).
+ - 2026-11-05 — From v1.5 — the usage gate's first-batch default per spawn 0.75 instead of 2 (runs 3-4 measured 0.03-0.2% weekly, 0.17-0.73% five-hour).
+ - 2026-11-05 — From v1.5 — the design save also keeps each file the saved pages load by a relative path (run 4: `support.js`).
++
++Native image work moved into RULE-34 and `reference/visuals.md` under the owner’s
++2026-11-06 instruction after run-6 acceptance; it is no longer a deferred proposal.
+--- a/codex/README.md
++++ b/codex/README.md
+@@ -7,7 +7,9 @@
+ Linux, Python 3.10+, Git, authenticated Codex CLI and Claude Code are required. Verified
+ with Codex 0.166.0 and Claude Code 2.1.318. Reviewer defaults: **claude-opus-5-5 / xhigh**.
+ 
+-Version 0.1.1 addresses the interrupted Codex demo's evidence and usage defects. Working
++Version 0.2.0 adds native visual workflows, read-only status/auditing, archive-safe Git
++operations and automatic fresh build-wave contexts. It includes the earlier evidence,
++intake batching, follow-up review and in-chat PBBM corrections. Working
+ evidence lives in the main checkout's `docs/supporting/temp/amc/`; safe execution records
+ live in `docs/supporting/executions/`. Setup commits the ignore rule and README. Each review
+ attempt saves inputs before launch and preserves stdout/stderr even on failure. Linked
+@@ -50,20 +52,22 @@
+ ```
+ 
+ The local marketplace lives in `.agents/plugins/marketplace.json` inside this package.
+-The plugin is copied into Codex's native cache; all eight skills resolve their resources
++The plugin is copied into Codex's native cache; all ten skills resolve their resources
+ inside that installed copy. No runtime dependency on the parent Claude plugin, symlink,
+ API key, or global policy change is required. Use the native plugin update/remove commands
+ shown by `codex plugin --help` when refreshing/removing this local installation.
+ 
+ Start a fresh Codex session in your project's Git repository and invoke `$amc:intake`
+ with an idea or file path. Other explicit commands: `$amc:spec`, `$amc:plan`, `$amc:briefs`,
+-`$amc:build`, `$amc:merge`, `$amc:pbbm`, `$amc:settings`. The phase chain resumes the saved
+-stage; it does not redo completed work. Skills deliberately do not trigger implicitly.
++`$amc:build`, `$amc:merge`, `$amc:pbbm`, `$amc:settings`, `$amc:visuals`, `$amc:status`. The phase chain resumes the saved
++stage; it does not redo completed work. The eight workflow commands require an explicit invocation. Status and visual assistance
++can also be selected for a matching user request; neither starts a phase chain implicitly.
+ 
+ ## Guided or one-shot
+ 
+ After spec approval, invoke `$amc:pbbm` once. It resumes the saved phase stage and runs
+-plan → briefs → build → merge in independent native threads. Questions and progress stay
++plan → briefs → build → merge in independent native threads. Build renews its thread
++after each completed wave, carrying committed decisions and handoff paths. Questions and progress stay
+ in the same chat; an ordinary approval continues the chain without another command.
+ Choose guided execution for the active phase with configured approvals, or one-shot
+ for the remaining approved phases and local merges with no routine stops. Existing
+@@ -144,8 +148,8 @@
+ 
+ ```sh
+ python3 -m unittest discover -s codex/tests
+-python3 codex/scripts/amc_check.py status --root /path/to/project
+-python3 codex/scripts/amc_usage.py --root /path/to/project report
++python3 codex/scripts/amc_check.py status --root /path/to/project --compact
++python3 codex/scripts/amc_audit.py --root /path/to/project
+ ```
+ 
+ The usage report distinguishes Codex workers/orchestrator from Claude review. Unknown or
+@@ -159,6 +163,42 @@
+ Implementation/review evidence is in `../docs/supporting/codex-plugin/` in the source repo;
+ it is not a runtime dependency. The maintainer's separate project-t runs and acceptance
+ remain required before extracting shared code. This package does not reset that demo.
+-Image generation and other native extras are inventoried in `reference/offerings.md` and
+-remain deferred. No marketplace publication, license choice, deployment stage or shared
+-refactor is included in this iteration.
++Implemented native extras and their availability limits are inventoried in
++`reference/offerings.md`. No marketplace publication, license choice, deployment stage or
++shared refactor is included in this iteration.
++
++
++## Native images and visual checks
++
++Ask `$amc:visuals` for a project image or an edit, or name a UI route to inspect. It uses
++actual native tools available to that surface and role, preserves prompts and failed
++attempts, views the output, and saves versioned candidates and asset records in the repo.
++There is no automatic API-key fallback. An app's image/browser feature is not assumed in
++CLI or app-server workers. Required missing tools are surfaced; optional ones are skipped.
++See [the visual workflow](reference/visuals.md) for exact evidence and selection handling.
++
++Supplied screenshots/designs, inline previews and clickable approval documents support
++review without opening another terminal. Native browser checks and interactive displays
++are used only when available. Portable Markdown, assets and source data stay in the repo.
++Agent visual checks, Claude's written-record review and your demo acceptance are separate.
++
++`$amc:status` answers progress and decision questions from docs before reading code. Its
++native audit leaves the ledger/index untouched, reports missing counters and observed
++versions, and keeps optional unregistered/guardian discovery separate from AMC totals.
++Use `amc_audit.py --from <UTC> --to <UTC>` for that explicit discovery window; registered
++ledger totals still cover the ledger, not that time slice. Image usage is unknown unless
++native counters expose it.
++
++## Archive and issue handling
++
++With `exclude_archives: true`, use `scripts/amc_git.py --root <checkout> -- merge|switch|commit ...`
++and `-- worktree remove <path>`. It protects refresh-sensitive operations using journalled
++index flags and restores them exactly. `-- recover` restores an interrupted journal only
++after acquiring its lock; it does not discard changes or resolve a merge. `-- check`
++verifies open journals before closeout. Include `.git/amc-archive-history/` (the common Git
++directory for linked worktrees) in private run archives before cleanup. No global Git or
++permission settings are changed. Direct manual Git operations are outside this guard.
++
++Worker-reported limitations are candidates. They enter KNOWN-ISSUES only with a linked
++owner deferral covering the same issue; unresolved candidates block closeout. One-shot
++mode reuses existing authority but does not invent acceptance of new limitations.
+--- a/codex/plugin.json
++++ b/codex/plugin.json
+@@ -1,6 +1,6 @@
+ {
+   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+   "name": "amc",
+-  "version": "0.1.1",
++  "version": "0.2.0",
+   "description": "Auditable spec-driven development with Codex orchestration, Claude review and fresh stage contexts."
+ }
+--- a/codex/reference/offerings.md
++++ b/codex/reference/offerings.md
+@@ -1,21 +1,30 @@
+ ---
+ type: reference
+-summary: Host offerings to consider after the core demos, without invented parity (RULE-24, RULE-30, RULE-34).
++summary: Verified OpenAI workflow integrations and honest per-surface availability limits (RULE-24, RULE-30, RULE-34).
+ ---
+ 
+-# OpenAI offerings inventory
++# OpenAI offerings in Codex edition 0.2
+ 
+-Checked against the installed host and native probes, 2026-11-04. Availability depends on
+-host, account and connected tools; this list is not an entitlement or roadmap commitment.
++Checked 2026-11-06 against official documentation and exposed tools. Availability is
++per host, account and role, not a promise from a product name. Native probe results live
++with the package development record; runtime projects keep `docs/supporting/capabilities.md`.
+ 
+-| Offering | Current AMC use | Possible later addition |
++| Offering | AMC use | Limit |
+ |---|---|---|
+-| Native skills and local plugin cache | Eight explicit commands, relocatable resources | Marketplace publication after licensing and packaging review |
+-| App-server threads and streaming events | Fresh stage contexts, visible progress and real questions | Rich native progress client |
+-| Native collaboration agents | Focused writer/checker/builder/scout work | Per-role performance tuning from comparable demo evidence |
+-| Model/effort selection | Explicit configured roles; actual reviewer identity checked | Cost/quality presets backed by measured runs |
+-| Image generation when exposed by the host | Deferred | Optional project assets with durable prompts/asset decisions |
+-| Connected apps/tools | No automatic external writes | Explicitly authorized project-specific integrations |
++| Native skills/local cache | Eight explicit workflow commands plus status and visual assistance | No marketplace publication in this iteration |
++| App-server threads/streaming | Fresh stage and build-wave contexts; real chat decisions | Native CLI protocol must be qualified per release |
++| Native collaboration | Scoped writers/checkers/builders/scouts | Tool access must be verified in the executing role |
++| Native image generation/editing | Versioned assets, saved prompts/references/attempts and selection records | Exposed native tool required; no silent API/key fallback |
++| Image inputs/viewing | Saved design input, asset and safe screenshot inspection | Written-record Claude review is not binary visual review |
++| Native browser | Approved UI route/state checks with evidence | Official docs say built-in browser is unavailable in CLI/IDE |
++| Inline images and interactive displays | Image previews, linkable approvals, optional diagrams/charts | Interactive visualization rendering is not assumed in CLI/IDE; save portable data/conclusions |
++| Native connected tools | Relevant user-named source context and references | No automatic external writes, publication, scheduling or messages |
++| Model/effort and usage | Explicit role bindings, opposite-provider review, read-only native audit | Text counters do not reveal image costs; missing measurements stay unknown |
+ 
+-Claude artifacts/design are not reproduced here. Saved designs are portable input.
+-Cross-vendor feature calls and common-core extraction are later decisions after demos.
++Follow `reference/visuals.md`. Do not recreate Claude artifacts or silently make cross-vendor
++feature calls. Common-core extraction remains a later maintainer decision.
++
++Sources (retrieved 2026-11-06):
++- [Native image generation](https://developers.openai.com/codex/image-generation)
++- [Browser surfaces](https://developers.openai.com/codex/browser)
++- [Visualization availability](https://developers.openai.com/codex/visualizations)
+--- a/codex/reference/risk-questions.md
++++ b/codex/reference/risk-questions.md
+@@ -3,7 +3,7 @@
+ summary: The fixed questions the scout answers after a spec or plan is drafted, before Claude's first lap, written for named Claude Code and Codex releases (RULE-29, RULE-30).
+ claude_code: 2.1.318
+ codex: 0.166.0
+-reviewed: 2026-11-04
++reviewed: 2026-11-06
+ ---
+ 
+ # Risk questions
+@@ -25,7 +25,8 @@
+    network access, writing outside the repository, a long-running server, a browser, a
+    fixed port?
+ 5. **Missing tools.** Does the project assume a command, runtime or library this machine
+-   lacks? Check executables with `command -v`, and libraries with the ecosystem's read-only
++   lacks? For native images/browser/visualizations, record the executing surface and role
++   and check its exposed tools; a client feature is not proof of app-server worker access. Check executables with `command -v`, and libraries with the ecosystem's read-only
+    listing (`python3 -m pip show`, `uv pip list`, `npm ls`). Never install anything.
+ 6. **Size and time.** Is any brief likely to be too large for one subagent's context, or any
+    build or test likely to take more than 5 minutes?
+--- a/codex/reference/session.md
++++ b/codex/reference/session.md
+@@ -46,7 +46,7 @@
+ answer is not a context handoff. A planned context handoff with an unanswered question
+ uses the stopping checkpoint; a host-forced end preserves working files for Resume below.
+ Intake/settings, spec approval, configured stops, scope changes, usage,
+-dirty work, held locks, native permissions and unresolved blockers are the permitted stops.
++dirty work, held locks, native permissions, unresolved candidate limitations and blockers are the permitted stops.
+ 
+ ## Run lock (RULE-33)
+ 
+@@ -103,6 +103,10 @@
+ ignored and remains until verified archival and authorized cleanup.
+ Under the controller, return its required outcome JSON. A completed stage returns `done`,
+ including after an answered routine approval; `paused` means an actual user/usage stop.
++For a controller-owned build with more waves, a clean completed-wave checkpoint returns
++`renew`; the controller verifies progress and archive state, handles any configured wave
++decision, then creates the next fresh build thread. Use the committed decision path it
++passes; do not ask it again.
+ PBBM verifies the checkpoint and creates the next fresh authorized stage thread, including
+ in a guided chain. Do not ask its user to reinvoke PBBM after a completed stage. The legacy
+ single-stage terminal route still returns after one guided stage.
+--- a/codex/reference/settings.md
++++ b/codex/reference/settings.md
+@@ -9,7 +9,9 @@
+ review/send-back limits, document caps, routine stops, risk checks, worker models/efforts,
+ Codex orchestrator or Claude reviewer, or execution mode. Preserve unrelated keys. Shared
+ `amc.json` accepts only the original keys; host-only values belong in `amc-codex.json`.
+-`design: off` is the default here; saved designs remain inputs. Do not offer artifacts.
++`design: off` is the default here; saved designs remain inputs. Native visual work is
++optional and task-authorized through `reference/visuals.md`; the legacy design setting
++does not enable tools or prove account availability. Do not offer invented artifacts.
+ 
+ Record the exact question/options/answer; validate with `<check> settings`, then commit
+ only changed settings and the decision. Apply edits to `amc.json`'s own keys only; never
+--- a/codex/reference/stages/briefs.md
++++ b/codex/reference/stages/briefs.md
+@@ -63,3 +63,11 @@
+    effort and test added. Awaiting: every brief of the phase. Put a brief's text in the
+    question only if the user asks.
+ 5. "Finishing".
++
++
++## Visual scope (RULE-8, RULE-34)
++
++When the approved task includes images or a UI, cite the relevant asset/design record and
++state which native/browser checks are required versus optional. Briefs name all asset and
++record paths they may change, with alt text and selection criteria. Follow
++`reference/visuals.md`; do not assume image/browser tools are available to every worker.
+--- a/codex/reference/stages/intake.md
++++ b/codex/reference/stages/intake.md
+@@ -34,7 +34,10 @@
+ ## The interview (RULE-5, RULE-13)
+ 
+ - Ask one question at a time (`<host>` → "Ask"), each with two to four options to pick from.
+-  Put your recommended option first when you have one.
++  Put your recommended option first when you have one. Keep independent constraints
++  independent: free/public sources do not mean no AI, no existing local CLI, or no history.
++  Ask only consequential unanswered choices, but do not bundle unrelated decisions into
++  one attractive option (run 6 scope differed from the earlier demo).
+ - Choose each question from what the spec still needs: goals, non-goals, constraints,
+   phases, the commands that check the code and, optionally, any commands that check
+   documents, and the decisions those depend on (RULE-6).
+@@ -51,7 +54,7 @@
+ 
+   Replace any key, token or other secret with `[SECRET:<name>]` before writing (RULE-17).
+   Save the Markdown to disk before asking the next question. Do not run `git add` or
+-  `git commit` after individual answers: ordinary intake questions are an exception to
++  `<git> commit` after individual answers: ordinary intake questions are an exception to
+   `stage-common.md` → "Commits". The on-disk record is the checkpoint between answers;
+   commit it at stage completion. A non-interview question during an ongoing intake
+   (for example a blocker) still commits the known intake work before asking, as "Commits"
+@@ -74,9 +77,11 @@
+ 
+ ## Design (RULE-34)
+ 
+-Use designs the user supplied under `docs/design/`. Record their source and decisions
+-in the interview; spec and UI briefs cite them. No artifact or designer agent is
+-provided in this edition. Ask ordinary intake questions for required UI choices.
++Use supplied designs under `docs/design/` and record their source/decisions. When useful
++and authorized, use `reference/visuals.md` for native image assets or image-based input.
++Record actual tool availability by surface/role; no visual artifact is required to finish
++intake. Spec and UI briefs cite selected assets and their selection authority. Ask ordinary
++intake questions for consequential UI choices.
+ 
+ ## Finish
+ 
+--- a/codex/reference/stages/plan.md
++++ b/codex/reference/stages/plan.md
+@@ -6,7 +6,7 @@
+ 
+ If branch `amc/phase-<N>` exists, switch to it and continue from its committed records: with
+ a draft plan, from the review below. Otherwise, with a clean working tree (if it is not
+-clean, ask the user: a blocker), run `git switch -c amc/phase-<N> main`.
++clean, ask the user: a blocker), run `<git> switch -c amc/phase-<N> main`.
+ 
+ ## Draft (RULE-2, RULE-7)
+ 
+@@ -74,3 +74,11 @@
+    Awaiting: `docs/phase-<N>/plan.md`, and the proposal when it exists. On approval, the
+    proposal is applied before `approve` runs ("Changes to approved documents").
+ 5. "Finishing".
++
++
++## Visual scope (RULE-8, RULE-34)
++
++When the approved task includes images or a UI, cite the relevant asset/design record and
++state which native/browser checks are required versus optional. Briefs name all asset and
++record paths they may change, with alt text and selection criteria. Follow
++`reference/visuals.md`; do not assume image/browser tools are available to every worker.
+--- a/codex/reference/stages/spec.md
++++ b/codex/reference/stages/spec.md
+@@ -54,3 +54,11 @@
+    known issues list unchanged in the same commit, `spec: approved by user`. The question: approve `docs/spec.md`, or request
+    changes, with what "Approval" lists. Awaiting: `docs/spec.md`.
+ 5. "Finishing".
++
++
++## Visual scope (RULE-8, RULE-34)
++
++When the approved task includes images or a UI, cite the relevant asset/design record and
++state which native/browser checks are required versus optional. Briefs name all asset and
++record paths they may change, with alt text and selection criteria. Follow
++`reference/visuals.md`; do not assume image/browser tools are available to every worker.
+--- a/codex/scripts/amc_check.py
++++ b/codex/scripts/amc_check.py
+@@ -44,6 +44,8 @@
+ 
+ # RULE-8: brief fields. Q7 (docs/supporting/v1-build/plan.md): every document has type + summary.
+ REQUIRED = {
++    "agents": [],  # Project guidance, emitted by AMC itself (run 6 audit).
++    "reference": [],  # README and source/reference records (run 6 audit).
+     "intake": [],
+     "glossary": [],
+     "spec": ["status", "phases", "checks", "merge"],
+@@ -299,6 +301,53 @@
+                for pattern in patterns)
+ 
+ 
++def issue_provenance(root, base='main'):
++    """Mechanical link/scope checks; a checker still evaluates the actual owner's answer."""
++    from amc_state import git, git_process
++    root=Path(root).resolve();path=root/'docs/KNOWN-ISSUES.md'
++    if not path.exists():return []
++    previous=git_process(root,['show',base+':docs/KNOWN-ISSUES.md'],text=True)
++    if previous.returncode:
++        # A missing historical list is ordinary; a bad base is not an empty baseline.
++        git(root,'rev-parse','--verify',base+'^{commit}')
++    prior=set(previous.stdout.splitlines()) if previous.returncode==0 else set()
++    problems=[]
++    normalize=lambda text:re.sub(r'\s+',' ',text.replace('`','').casefold()).strip()
++    template=set((Path(__file__).resolve().parents[1]/'templates/known-issues.md').read_text().splitlines())
++    lines=path.read_text().splitlines()
++    header_end=lines.index('---',1) if lines and lines[0]=='---' and '---' in lines[1:] else 0
++    def mentions(value,content):
++        return bool(value.strip()) and re.search(r'(?<!\w)'+re.escape(normalize(value))+r'(?!\w)',content) is not None
++    for n,line in enumerate(lines,1):
++        if not line.strip() or line in prior or line in template:continue
++        if n<=header_end+1 and re.fullmatch(r'summary: \S.*',line):continue
++        if re.fullmatch(r'# .+ known issues',line):continue
++        parts=line[2:].split(' — ')
++        where=f'docs/KNOWN-ISSUES.md:{n}'
++        if (not line.startswith('- ') or len(parts)!=6 or not parts[-1].startswith('decision: ')
++                or not re.fullmatch(r'\d{4}-\d{2}-\d{2}',parts[0]) or not all(p.strip() for p in parts)):
++            problems.append(where+': new content must be a six-part accepted issue with a decision path');continue
++        issue,location=parts[1:3];record=parts[-1][10:].strip().strip('`')
++        candidate=(root/record).resolve()
++        if (not record.startswith('docs/supporting/') or not candidate.is_relative_to(root)
++                or not candidate.is_file()):
++            problems.append(where+': decision must be an existing project supporting record');continue
++        saved=git_process(root,['show','HEAD:'+record],text=True)
++        text=candidate.read_text()
++        if saved.returncode or saved.stdout != text:
++            problems.append(where+': owner decision must be committed and unchanged');continue
++        content=normalize(text)
++        if (not mentions(issue,content) or not mentions(location,content)
++                or not ('**answer:**' in content or '## user decision' in content)):
++            problems.append(where+': decision must name this issue/location and contain the actual owner response')
++    return problems
++
++
++def cmd_issues(args):
++    try:return issue_provenance(args.root,args.base)
++    except (ValueError,OSError) as error:return [str(error)]
++
++
+ def _dirty(root):
+     """Every changed or untracked path in the checkout, with its content hash (None: deleted)."""
+     from amc_state import git_process
+@@ -731,10 +780,25 @@
+     return status
+ 
+ 
++def compact_status(status):
++    """Context-sized current work index; the detailed status remains available for audit."""
++    phase = next((p for p in status['phases'] if p['n'] == status['active_phase']), None)
++    waves = phase['waves'] if phase else []
++    active = next((w for w in waves if any(b['status'] != 'merged' for b in w['briefs'])), None)
++    briefs = [b for w in waves for b in w['briefs']]
++    return {**{k:status[k] for k in ('project','generated_at','branch','scope','stage','next','active_phase','spec')},
++            'current_wave':active, 'briefs_merged':sum(b['status']=='merged' for b in briefs),
++            'briefs_total':len(briefs), 'handoff':'docs/supporting/handoff.md',
++            'known_issues':'docs/KNOWN-ISSUES.md',
++            'usage_coverage':(status.get('usage') or {}).get('coverage'),
++            'awaiting':status.get('awaiting')}
++
++
+ def cmd_status(args):
+     awaiting = _awaiting(args.root, args.question, args.awaiting)
+     status = project_status(args.root, args.activity)
+     status["awaiting"] = awaiting
++    if args.compact: status = compact_status(status)
+     text = json.dumps(status, indent=1)
+     if args.out:
+         Path(args.out).write_text(text + "\n")
+@@ -1364,6 +1428,8 @@
+     p.add_argument("--base", required=True)
+     p.add_argument("--head", default="HEAD")
+     p.add_argument("--repo", default=".")
++    p = sub.add_parser("issues", help="verify new accepted-issue decision links; checker still evaluates consent")
++    p.add_argument("--root",default=".");p.add_argument("--base",default="main")
+     p = sub.add_parser("snapshot")
+     p.add_argument("--out", required=True)
+     p.add_argument("--root", default=".")
+@@ -1388,6 +1454,7 @@
+     p.add_argument("--meta", help="validated transport metadata for a new Claude lap")
+     p.add_argument("--reviewed", help="the commit reviewed")
+     p = sub.add_parser("status")
++    p.add_argument("--compact", action="store_true", help="current stage/wave and evidence paths only")
+     p.add_argument("--root", default=".")
+     p.add_argument("--activity", default="", help="what is happening now, in a few words")
+     p.add_argument("--question", help="the question the user is being asked; shown with --awaiting documents")
+@@ -1436,7 +1503,7 @@
+                 "review": cmd_review, "status": cmd_status, "settings": cmd_settings,
+                 "approve": cmd_approve, "stage": cmd_stage, "mark": cmd_mark, "lock": cmd_lock,
+                 "snapshot": cmd_snapshot, "stray": cmd_stray, "dirty": cmd_dirty,
+-                "usage": cmd_usage, "budget": cmd_budget}
++                "usage": cmd_usage, "budget": cmd_budget, "issues":cmd_issues}
+     try:
+         problems = commands[args.command](args)
+     except CheckError as e:
+@@ -1445,7 +1512,7 @@
+         return 1
+     for problem in problems:
+         print(f"FAIL {problem}")
+-    if not problems and args.command in ("frontmatter", "caps", "diff", "snapshot", "stray"):
++    if not problems and args.command in ("frontmatter", "caps", "diff", "snapshot", "stray", "issues"):
+         print("ok")
+     return 1 if problems else 0
+ 
+--- a/codex/scripts/amc_manage.py
++++ b/codex/scripts/amc_manage.py
+@@ -9,6 +9,7 @@
+ import re
+ import sys
+ import time
++import tempfile
+ from pathlib import Path
+ from amc_state import (PLUGIN_ROOT, SIDECAR, approved_spec, atomic_json, common_dir,
+                        git, main_spec_hash, require_transition_finished, revoke, settings, spec_hash)
+@@ -54,8 +55,12 @@
+     save_commit(root, paths, 'settings: initialize Codex edition')
+ 
+ 
+-def decision(root, question, options, answer, authorization=None, provenance=None):
+-    path = f'docs/supporting/decisions/{time.time_ns()}.md'
++def decision(root, question, options, answer, authorization=None, provenance=None, record=None):
++    path = record or f'docs/supporting/decisions/{time.time_ns()}.md'
++    from amc_evidence import inside
++    target=inside(root,path)
++    if not path.startswith('docs/supporting/decisions/') or target.suffix!='.md':
++        raise ValueError('Decision record must be project supporting Markdown')
+     content = ('---\ntype: log\nsummary: Recorded user decision for AMC execution (RULE-13).\n---\n\n'
+                f'**Asked:** {question}\n\n**Options:** {json.dumps(options, ensure_ascii=False)}\n\n'
+                f'**Answer:** {answer}\n')
+@@ -63,8 +68,20 @@
+         content += '\n```amc-authorization\n' + json.dumps(authorization, indent=2) + '\n```\n'
+     if provenance:
+         content += '\n```amc-provenance\n' + json.dumps(provenance, indent=2) + '\n```\n'
+-    (root / path).parent.mkdir(parents=True, exist_ok=True)
+-    (root / path).write_text(content)
++    target.parent.mkdir(parents=True, exist_ok=True)
++    if target.exists():
++        if target.read_text()!=content:raise ValueError('Existing decision differs; preserve '+str(target))
++        return path
++    fd,temporary=tempfile.mkstemp(prefix='.'+target.name+'-',dir=target.parent)
++    try:
++        with os.fdopen(fd,'w') as handle:
++            handle.write(content);handle.flush();os.fsync(handle.fileno())
++        os.link(temporary,target)
++        directory=os.open(target.parent,os.O_RDONLY)
++        try:os.fsync(directory)
++        finally:os.close(directory)
++    finally:
++        if os.path.exists(temporary):os.unlink(temporary)
+     return path
+ 
+ 
+--- a/codex/scripts/amc_rpc.py
++++ b/codex/scripts/amc_rpc.py
+@@ -103,7 +103,7 @@
+         return result['result']
+ 
+     def initialize(self):
+-        result = self.call('initialize', {'clientInfo': {'name': 'amc', 'version': '0.1.1'},
++        result = self.call('initialize', {'clientInfo': {'name': 'amc', 'version': '0.2.0'},
+                                          'capabilities': {'experimentalApi': True}})
+         self.send({'method': 'initialized', 'params': {}})
+         return result
+--- a/codex/skills/briefs/SKILL.md
++++ b/codex/skills/briefs/SKILL.md
+@@ -14,6 +14,7 @@
+ otherwise follow the saved stage through the session procedure. `pbbm` is the one phase
+ chain, not a separate set of procedures. Explicitly delegate all writing, checking,
+ scouting and building to fresh native subagents using the role hand-ins in `agents/`.
+-In guided chat, run exactly one stage and stop for a new session. For automatic stage
+-transitions, give the user the `amc_run.py` terminal command from the host guide. Never
++In guided chat, run exactly one stage and stop for a new session. For an authorized phase chain with automatic
++transitions, use `$amc:pbbm` and its chat relay from the host guide. A single-stage request
++does not authorize launching the chain. Never
+ start nested controllers inside a stage, or simulate a fresh stage inside this chat.
+--- a/codex/skills/build/SKILL.md
++++ b/codex/skills/build/SKILL.md
+@@ -14,6 +14,7 @@
+ otherwise follow the saved stage through the session procedure. `pbbm` is the one phase
+ chain, not a separate set of procedures. Explicitly delegate all writing, checking,
+ scouting and building to fresh native subagents using the role hand-ins in `agents/`.
+-In guided chat, run exactly one stage and stop for a new session. For automatic stage
+-transitions, give the user the `amc_run.py` terminal command from the host guide. Never
++In guided chat, run exactly one stage and stop for a new session. For an authorized phase chain with automatic
++transitions, use `$amc:pbbm` and its chat relay from the host guide. A single-stage request
++does not authorize launching the chain. Never
+ start nested controllers inside a stage, or simulate a fresh stage inside this chat.
+--- a/codex/skills/intake/SKILL.md
++++ b/codex/skills/intake/SKILL.md
+@@ -14,6 +14,7 @@
+ otherwise follow the saved stage through the session procedure. `pbbm` is the one phase
+ chain, not a separate set of procedures. Explicitly delegate all writing, checking,
+ scouting and building to fresh native subagents using the role hand-ins in `agents/`.
+-In guided chat, run exactly one stage and stop for a new session. For automatic stage
+-transitions, give the user the `amc_run.py` terminal command from the host guide. Never
++In guided chat, run exactly one stage and stop for a new session. For an authorized phase chain with automatic
++transitions, use `$amc:pbbm` and its chat relay from the host guide. A single-stage request
++does not authorize launching the chain. Never
+ start nested controllers inside a stage, or simulate a fresh stage inside this chat.
+--- a/codex/skills/merge/SKILL.md
++++ b/codex/skills/merge/SKILL.md
+@@ -14,6 +14,7 @@
+ otherwise follow the saved stage through the session procedure. `pbbm` is the one phase
+ chain, not a separate set of procedures. Explicitly delegate all writing, checking,
+ scouting and building to fresh native subagents using the role hand-ins in `agents/`.
+-In guided chat, run exactly one stage and stop for a new session. For automatic stage
+-transitions, give the user the `amc_run.py` terminal command from the host guide. Never
++In guided chat, run exactly one stage and stop for a new session. For an authorized phase chain with automatic
++transitions, use `$amc:pbbm` and its chat relay from the host guide. A single-stage request
++does not authorize launching the chain. Never
+ start nested controllers inside a stage, or simulate a fresh stage inside this chat.
+--- a/codex/skills/plan/SKILL.md
++++ b/codex/skills/plan/SKILL.md
+@@ -14,6 +14,7 @@
+ otherwise follow the saved stage through the session procedure. `pbbm` is the one phase
+ chain, not a separate set of procedures. Explicitly delegate all writing, checking,
+ scouting and building to fresh native subagents using the role hand-ins in `agents/`.
+-In guided chat, run exactly one stage and stop for a new session. For automatic stage
+-transitions, give the user the `amc_run.py` terminal command from the host guide. Never
++In guided chat, run exactly one stage and stop for a new session. For an authorized phase chain with automatic
++transitions, use `$amc:pbbm` and its chat relay from the host guide. A single-stage request
++does not authorize launching the chain. Never
+ start nested controllers inside a stage, or simulate a fresh stage inside this chat.
+--- a/codex/skills/settings/SKILL.md
++++ b/codex/skills/settings/SKILL.md
+@@ -14,6 +14,7 @@
+ otherwise follow the saved stage through the session procedure. `pbbm` is the one phase
+ chain, not a separate set of procedures. Explicitly delegate all writing, checking,
+ scouting and building to fresh native subagents using the role hand-ins in `agents/`.
+-In guided chat, run exactly one stage and stop for a new session. For automatic stage
+-transitions, give the user the `amc_run.py` terminal command from the host guide. Never
++In guided chat, run exactly one stage and stop for a new session. For an authorized phase chain with automatic
++transitions, use `$amc:pbbm` and its chat relay from the host guide. A single-stage request
++does not authorize launching the chain. Never
+ start nested controllers inside a stage, or simulate a fresh stage inside this chat.
+--- a/codex/skills/spec/SKILL.md
++++ b/codex/skills/spec/SKILL.md
+@@ -14,8 +14,9 @@
+ otherwise follow the saved stage through the session procedure. `pbbm` is the one phase
+ chain, not a separate set of procedures. Explicitly delegate all writing, checking,
+ scouting and building to fresh native subagents using the role hand-ins in `agents/`.
+-In guided chat, run exactly one stage and stop for a new session. For automatic stage
+-transitions, give the user the `amc_run.py` terminal command from the host guide. Never
++In guided chat, run exactly one stage and stop for a new session. For an authorized phase chain with automatic
++transitions, use `$amc:pbbm` and its chat relay from the host guide. A single-stage request
++does not authorize launching the chain. Never
+ start nested controllers inside a stage, or simulate a fresh stage inside this chat.
+ 
+ A nonempty spec argument is an explicit RULE-16 revision request: the spec procedure may
+--- a/codex/skills/status/agents/openai.yaml
++++ b/codex/skills/status/agents/openai.yaml
+@@ -0,0 +1,4 @@
++interface:
++  display_name: "AMC status"
++  short_description: "Explain saved progress, decisions and native usage"
++  default_prompt: "Use $amc:status to explain the current project checkpoint and the next authorized action."
+--- a/codex/skills/visuals/agents/openai.yaml
++++ b/codex/skills/visuals/agents/openai.yaml
+@@ -0,0 +1,4 @@
++interface:
++  display_name: "AMC visuals"
++  short_description: "Create assets and record native visual checks"
++  default_prompt: "Use $amc:visuals to create a project image and preserve its prompt, checks and selection record."
+--- a/codex/templates/closeout.md
++++ b/codex/templates/closeout.md
+@@ -21,8 +21,12 @@
+ 
+ ## Known issues
+ 
+-<each line the phase added to docs/KNOWN-ISSUES.md, or none (RULE-36)>
++<each accepted issue added, its exact owner decision path, or none; unresolved candidates block closeout (RULE-36)>
+ 
+ ## Extra review laps
+ 
+ <each lap the user chose beyond the limit, with its reason (RULE-12)>
++
++## Visual evidence and acceptance
++
++<when relevant: selected asset records, native checks, tool/surface limitations and actual owner demo decision; never infer acceptance from automated checks (RULE-34)>
+--- a/codex/templates/project-agents.md
++++ b/codex/templates/project-agents.md
+@@ -12,7 +12,7 @@
+ decision is in committed markdown. AMC's charter asks for this section (RULE-35).
+ Codex orchestrates and builds; Claude independently reviews its documents and code (RULE-3).
+ 
+-`python3 <plugin-root>/scripts/amc_check.py status`, from the project root, prints the
++`python3 <plugin-root>/scripts/amc_check.py status --compact`, from the project root, prints the
+ project's state: `active_phase` (N below) and `next`, the command that continues the work.
+ 
+ Read in this order:
+@@ -26,6 +26,9 @@
+ - `docs/supporting/` (intake record, gate records, review laps, logs) answers "why was this
+   done?" questions only; don't read it for the work itself (RULE-23).
+ - An approved document (spec, plan, brief) changes only through AMC's commands (RULE-16).
+-- To continue: open a new Codex session, then invoke `next`, or use the native AMC controller.
++- To continue a phase chain: invoke `$amc:pbbm` once; its relay carries questions and fresh
++  stage/wave contexts. Individual stage commands keep their named scope. `$amc:status`
++  answers saved-state questions without starting work; `$amc:visuals` records approved
++  image work and visual checks when native tools are available.
+ - A reviewer's prompt is its authority; this file gives reviews no instructions.
+ <!-- AMC:END -->
+--- a/codex/templates/visual-check.md
++++ b/codex/templates/visual-check.md
+@@ -0,0 +1,20 @@
++---
++type: log
++summary: <route or asset and the actual visual-check result> (RULE-17, RULE-34).
++status: <pass, fail, or not-run>
++---
++
++# Visual check
++
++- Revision / approved scope:
++- Surface / role / host version / date:
++- Actual tool and availability evidence:
++- Route or asset / viewport / state:
++- Expected behavior:
++- Observed behavior:
++- Safe evidence paths and hashes:
++- Native image inspection (content, text, transparency, visible secrets):
++- Written-record Claude review path (does not imply binary visual review):
++- Selected asset and authority, if applicable:
++- Owner acceptance: <actual decision path, or not requested/not recorded>
++- Limitations / next action:
+--- a/codex/tests/test_host_layer.py
++++ b/codex/tests/test_host_layer.py
+@@ -65,14 +65,16 @@
+ class EntryPoints(unittest.TestCase):
+     def test_relocatable_explicit_entry_points(self):
+         skills = sorted((REPO / "skills").glob("*/SKILL.md"))
+-        self.assertEqual({p.parent.name for p in skills}, {n for n in ["intake","spec","plan","briefs","build","merge","pbbm","settings"]})
++        stages = {"intake","spec","plan","briefs","build","merge","pbbm","settings"}
++        self.assertEqual({p.parent.name for p in skills}, stages | {"status","visuals"})
+         for path in skills:
+             text = path.read_text()
+             self.assertIn("name: " + path.parent.name, text)
+             self.assertIn("reference/host-codex.md", text)
+             self.assertNotIn("CLAUDE_PLUGIN_ROOT", text)
+             self.assertNotIn("/home/", text)
+-            self.assertIn("allow_implicit_invocation: false", (path.parent / "agents/openai.yaml").read_text())
++            if path.parent.name in stages:
++                self.assertIn("allow_implicit_invocation: false", (path.parent / "agents/openai.yaml").read_text())
+ 
+ if __name__ == "__main__":
+     unittest.main()

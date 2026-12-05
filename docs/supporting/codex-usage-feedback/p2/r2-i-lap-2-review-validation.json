@@ -1,0 +1,23 @@
+{
+  "result": "PASS",
+  "meaning": "Completed review validated; one minor finding remains",
+  "verdict": "ready with edits",
+  "source_revision": "d49113bc1cb3c662229707706ecbde11cab1c319",
+  "session_id": "284871fb-69e3-4cee-b982-4d09fb61de51",
+  "resolved_original_findings": 6,
+  "open_findings": [
+    "L2-1"
+  ],
+  "severity": "MINOR",
+  "completed_I_laps": 2,
+  "remaining_I_laps": 1,
+  "parent_completed": 8,
+  "parent_limit": 9,
+  "evidence": {
+    "reviews/r2-i-lap-2/reply.json": "b50b2e51abd4450e6df0c78cb368e3f024df5422737480257ea0c7dc3c6be079",
+    "reviews/r2-i-lap-2/metadata.json": "a6bf49870797589f54a8d08265c1b778c0369ca7461780ce843038fe9b5f4199",
+    "reviews/r2-i-lap-2/prompt.md": "07858d9d8fae58b69f35dbcb2e775ee7c92aa10a23ebbfca8d4141a546a71cac",
+    "reviews/r2-i-lap-2/review.md": "08ac93f74102b900f18275b27a1e0a9108696ddf9cc01c08b80b1986be2f1274"
+  },
+  "exact_packet_bytes_including_reserve": 599376
+}

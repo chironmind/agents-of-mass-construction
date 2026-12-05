@@ -1,0 +1,88 @@
+{
+  "verdict": "ready with edits",
+  "resolved": [
+    {
+      "finding": 1,
+      "status": "RESOLVED",
+      "evidence": "plan.md:117-121 adds a nonblocking flock in the per-worktree Git dir that the child process inherits, an fsynced journal written before any flag change, lock-gated recovery, before and after listings, no merge abort or index.lock removal, and retention of failed journals."
+    },
+    {
+      "finding": 2,
+      "status": "RESOLVED",
+      "evidence": "plan.md:122-125 requires a check for open journals in every worktree and a comparison against a start-of-run archive flag snapshot during recovery, at every stage or wave checkpoint, and at closeout, and it blocks on unexpected manual toggles."
+    },
+    {
+      "finding": 3,
+      "status": "RESOLVED",
+      "evidence": "plan.md:126-131 asks the configured wave stop before renewal and commits the answer, which the controller verifies and passes on by path, maps a stop to paused, and defines progress as every brief in the current wave merged with the brief set, later waves and spec authority unchanged."
+    },
+    {
+      "finding": 4,
+      "status": "RESOLVED",
+      "evidence": "plan.md:132-138 records capability by surface and role, gives in-stage generation and inspection to scoped writer, builder or checker subagents, fails closed on unknown host permission methods with saved evidence, and limits qualification claims to the surface and role actually tested, which matches the owner's narrowing."
+    },
+    {
+      "finding": 5,
+      "status": "RESOLVED",
+      "evidence": "plan.md:139-141 lists amendments to RULE-13, RULE-27, RULE-34 and RULE-36 plus the edition/date line, and requires new resources and scripts to cite rule IDs."
+    },
+    {
+      "finding": 6,
+      "status": "RESOLVED",
+      "evidence": "plan.md:142-144 records candidates when found, blocks closeout while any is open, asks once even under a one-shot grant, and makes the checker match issue, location and disposition before a prior decision is reused."
+    },
+    {
+      "finding": 7,
+      "status": "RESOLVED",
+      "evidence": "plan.md:145-147 makes unregistered discovery opt-in with an exact cwd and UTC window, keeps those sessions out of AMC totals, requires before and after HEAD, status, flag and AMC-state snapshots for project-t reads, and forbids read-only reporting from creating ledger or lock files."
+    },
+    {
+      "finding": 8,
+      "status": "RESOLVED",
+      "evidence": "plan.md:148-152 limits flag toggling to the observed merge case and to switch or commit cases a fixture reproduces, compares archive tree and index identities before mutation, supports explicit abort and continue, and keeps a check-only path."
+    },
+    {
+      "finding": 9,
+      "status": "RESOLVED",
+      "evidence": "plan.md:153-158 follows the owner's supporting/temp direction, adds sanitizing before capture, synthetic test screens, native inspection before any commit, exclusion of raw secret-bearing screenshots, and reference-only connector sources."
+    },
+    {
+      "finding": 10,
+      "status": "RESOLVED",
+      "evidence": "plan.md:159-164 separates candidate, selected, record-reviewed, natively inspected and owner-accepted asset states, says plainly that text-only Claude does not review binaries, runs usage checks before image batches, and reports image usage as unknown when no counters exist."
+    },
+    {
+      "finding": 11,
+      "status": "RESOLVED",
+      "evidence": "plan.md:165-168 stamps every probe and review with versions, refreshes the risk-question release fields, requires requalification after a version change, and treats run 6's 0.167.0 sessions as historical evidence only."
+    },
+    {
+      "finding": 12,
+      "status": "RESOLVED",
+      "evidence": "plan.md:169-171 sets five laps per subject, requires READY on the final changes with no open findings, and at the cap requires disclosure plus one concrete owner decision."
+    }
+  ],
+  "findings": [
+    {
+      "severity": "MINOR",
+      "file": "docs/supporting/codex-plugin/run6-iteration/plan.md",
+      "line": 118,
+      "problem": "Git does not close descriptors it inherits. A detached auto gc or maintenance run, or a hook process, started by a wrapped commit or merge can therefore keep the inherited flock after the direct Git child exits. Because acquisition is nonblocking, the next wrapper operation and recovery would then fail as though a live owner still held the lock.",
+      "fix": "Run wrapped commands with per-invocation `-c gc.autoDetach=false -c maintenance.autoDetach=false` (not a global config change) so auto-maintenance finishes while the lock is held, and add a fixture in which auto-maintenance triggers after a wrapped commit."
+    },
+    {
+      "severity": "MINOR",
+      "file": "docs/supporting/codex-plugin/run6-iteration/plan.md",
+      "line": 121,
+      "problem": "Failed journals are kept in the per-worktree Git dir. `git worktree remove` and prune delete that directory, and line 130 requires brief worktrees to be gone before renewal, so recovery evidence from builder worktrees is lost.",
+      "fix": "Before a worktree is removed, have the controller copy its closed or failed journals and listings to a run-level location outside the per-worktree Git dir, and block removal while any journal is open."
+    },
+    {
+      "severity": "MINOR",
+      "file": "docs/supporting/codex-plugin/run6-iteration/plan.md",
+      "line": 167,
+      "problem": "The CLI on PATH reports 0.166.0, which is older than run 6's 0.167.0 sessions, so more than one Codex install probably exists. A PATH `--version` stamp could therefore name the wrong binary for an interactive or app-server probe.",
+      "fix": "Stamp each probe with the resolved executable path and the version reported by the running surface itself (app-server handshake or session metadata), and qualify any mismatch as a separate surface."
+    }
+  ]
+}

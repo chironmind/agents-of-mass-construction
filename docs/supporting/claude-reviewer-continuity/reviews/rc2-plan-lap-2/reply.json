@@ -1,0 +1,65 @@
+{
+  "verdict": "not ready",
+  "resolved": [
+    {
+      "finding": 1,
+      "status": "RESOLVED",
+      "evidence": "docs/supporting/claude-reviewer-continuity/plan.md:314 replaces checkout-based exec with an isolated fresh transport and explicit native start controls."
+    },
+    {
+      "finding": 2,
+      "status": "RESOLVED",
+      "evidence": "docs/supporting/claude-reviewer-continuity/plan.md:290 defines per-turn context admission with native counters and output, host and safety reserves, backed by Q1 qualification."
+    },
+    {
+      "finding": 3,
+      "status": "RESOLVED",
+      "evidence": "docs/supporting/claude-reviewer-continuity/plan.md:359 introduces an immutable dispatch manifest, native request echoes and recording-time prompt/reply verification."
+    },
+    {
+      "finding": 4,
+      "status": "RESOLVED",
+      "evidence": "docs/supporting/claude-reviewer-continuity/plan.md:401 requires inspection of existing attempts, waiting for live processes and importing persisted completed results before replacement."
+    },
+    {
+      "finding": 5,
+      "status": "RESOLVED",
+      "evidence": "docs/supporting/claude-reviewer-continuity/plan.md:422 specifies the exact qualification binding and requires its committed receipt and private evidence to validate before dispatch."
+    },
+    {
+      "finding": 6,
+      "status": "RESOLVED",
+      "evidence": "docs/supporting/claude-reviewer-continuity/plan.md:733 requires a separate pre-code full-cycle forecast while retaining measurement gates before repairs and dispatch."
+    }
+  ],
+  "findings": [
+    {
+      "severity": "BLOCKING",
+      "file": "docs/supporting/claude-reviewer-continuity/plan.md",
+      "line": 289,
+      "problem": "The runtime aggregate guard permits 600,000 wire bytes without preserving the additional 12,000-byte transport reserve. Chunk framing and repeated schemas can therefore consume the reserve despite the logical-packet precheck, violating the approved complete-lap ceiling.",
+      "fix": "Require cumulative serialized request bytes plus 12,000 to remain at most 600,000 before every turn, including the final control turn."
+    },
+    {
+      "severity": "BLOCKING",
+      "file": "docs/supporting/claude-reviewer-continuity/plan.md",
+      "line": 367,
+      "problem": "The metadata inventory omits review_scope, including the admitted split identity and source_revision. Common cmd_review explicitly requires that scope for split children, so the proposed adapter can spend a review call and then fail to record every declared split review.",
+      "fix": "Obtain review_admission before dispatch, bind its returned review_scope in the dispatch manifest and metadata, and revalidate it when recording."
+    },
+    {
+      "severity": "BLOCKING",
+      "file": "docs/supporting/claude-reviewer-continuity/plan.md",
+      "line": 442,
+      "problem": "Existing select_codex_sessions excludes every session whose native cwd is outside the project, before lap attribution occurs. The new isolated reviewer directories therefore prevent successful laps, failed attempts and qualification threads from appearing in the claimed usage totals.",
+      "fix": "Plan the bounded amc_host.py usage-selector adaptation that admits verified attempt thread IDs and their matching isolated native directories while preserving legacy attribution."
+    },
+    {
+      "severity": "BLOCKING",
+      "file": "docs/supporting/claude-reviewer-continuity/plan.md",
+      "line": 393,
+      "problem": "Recording writes the canonical lap before its sidecar and recorded attempt state, but recovery treats any existing lap as already recorded. An interruption between those writes leaves an incomplete canonical record that cannot be reconciled through the proposed import path.",
+      "fix": "Record under the shared lock with durable transaction intent and recovery that verifies and completes matching lap, sidecar and attempt-state writes exactly once."
+    }
+  ]
+}

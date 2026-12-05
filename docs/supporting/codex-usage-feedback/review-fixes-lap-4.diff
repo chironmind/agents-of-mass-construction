@@ -1,0 +1,51 @@
+diff --git a/docs/supporting/codex-usage-feedback/contracts.md b/docs/supporting/codex-usage-feedback/contracts.md
+index 1287d658..7500a2bc 100644
+--- a/docs/supporting/codex-usage-feedback/contracts.md
++++ b/docs/supporting/codex-usage-feedback/contracts.md
+@@ -291,9 +291,18 @@ lap 3. The shared stage procedure uses these budget fields, never directory leng
+ A declared parent reports `status: split`, shared_parent_remaining, all child/cross-part
+ statuses and a derived aggregate_verdict plus gate_complete. Preserve its historical
+ laps/verdict unchanged as history, not as the current stage gate. Required child and
+-cross-part reviews must each finish under RULE-12: every finding resolved or explicitly
+-accepted and no follow-up due. Only then is gate_complete true and aggregate_verdict
+-ready; accepted findings retain their decisions and original reviewer verdicts. Missing,
++cross-part reviews must each finish under RULE-12: every finding settled and no follow-up
++due. Settled means reviewer-resolved, explicitly accepted, or fixed with passing required
++checks after the child's quota or shared remainder is exhausted. A blocking finding uses
++that last path only after the user's recorded apply-fix choice. A checked fix while both
++budgets permit another lap still requires that lap; checker success cannot replace it.
++For each exhausted-budget fix, child and parent status report its ID, fix commit, check
++evidence and `not re-reviewed: lap limit reached`; retain that disclosure in the outcome
++and any approval question. Do not label such a fix reviewer-resolved or accepted, alter
++the reviewer's verdict, or waive any still-required child/cross-part review. An explicitly
++authorized extra lap makes its follow-up due again until completed. Only when every
++required review has finished is gate_complete true and aggregate_verdict ready; accepted
++findings retain their decisions and original reviewer verdicts. Missing,
+ unstarted, blocked or follow-up-due reviews keep gate_complete false and aggregate_verdict
+ not ready; otherwise unaccepted minor findings yield ready with edits and a false gate.
+ The stage gate consumes this aggregate, including cross-part completion; it cannot pass
+@@ -303,7 +312,10 @@ dispatch and recording, so only declared allocations consume the shared remainde
+ Common tests cover brief-set splitting after lap 2, correct child/parent status, an
+ unstarted cross-part review, aggregate completion after all required reviews settle,
+ accepted findings/follow-up rules, direct-parent dispatch/record refusal and refusal
+-beyond either the child quota or shared remainder.
++beyond either the child quota or shared remainder. Exhausted-quota/shared-remainder cases
++complete after checked minor fixes (or blocking fixes with the recorded apply-fix choice),
++report not-re-reviewed coverage and preserve verdicts; missing checks/decisions or required
++cross-part reviews still block, and a newly authorized follow-up must complete.
+ 
+ ## C4 — Sites ownership and data
+ 
+diff --git a/docs/supporting/codex-usage-feedback/risks-and-validation.md b/docs/supporting/codex-usage-feedback/risks-and-validation.md
+index afbb4735..3c312513 100644
+--- a/docs/supporting/codex-usage-feedback/risks-and-validation.md
++++ b/docs/supporting/codex-usage-feedback/risks-and-validation.md
+@@ -44,7 +44,7 @@ stage or independent checker ran. Mitigations below are incorporated in the plan
+ | A17 | Each C1 routing-table cell behaves identically in skills and terminal/PBBM entry points; complete specs cannot reopen, differing ideas receive Resume/Revise/Stop, and preserved text is a non-pending record the next intake can cite | P3–P5 |
+ | A18 | Recovery after changed HEAD/files offers explicit choices, archives original bytes, reserves abandoned IDs, refuses committed-start rollback and exposes status/resume instructions | P3–P5 |
+ | A19 | Representative baseline spec/plan/brief/code packets and in-flight reviews remain admissible; routine regression blocks P2 until a reviewed, approved revision | P0/P2 |
+-| A20 | Code/document/brief-set splits after lap 2 assign every carried ID once; dispatch/recording enforce child/shared quotas and refuse new parent laps; status reports effective lap/budgets and parent aggregate, blocks for unstarted cross-part or follow-up-due reviews, and completes only after all child/cross-part findings settle under RULE-12, preserving accepted decisions and historical verdicts | P2 |
++| A20 | Code/document/brief-set splits after lap 2 assign every carried ID once; dispatch/recording enforce child/shared quotas and refuse new parent laps; status reports effective lap/budgets and parent aggregate, blocks for unstarted cross-part or follow-up-due reviews, and completes only after all child/cross-part findings settle under RULE-12; exhausted-quota/shared-remainder fixes require passing checks and blocking apply-fix decisions, disclose not-re-reviewed coverage and preserve verdicts; missing checks/decisions or newly authorized follow-ups block | P2 |
+ | A21 | P1 legacy/null v2 pending scopes invalidate after indexing; both usage readers distinguish indexed A/B markers while accepting legacy syntax | P4/P5 |
+ | A22 | Without successful hosted qualification, both `sites` settings reject; transition preserves dedicated Site bindings; disabled release still supports native/local/export behavior | P6 |
+ 

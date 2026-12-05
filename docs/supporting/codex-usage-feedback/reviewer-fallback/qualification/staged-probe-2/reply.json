@@ -1,0 +1,27 @@
+{
+  "verdict": "not ready",
+  "resolved": [],
+  "findings": [
+    {
+      "severity": "BLOCKING",
+      "file": "alpha.py",
+      "line": 2,
+      "problem": "The function returns a-b instead of the required a+b.",
+      "fix": "Replace subtraction with addition: return a+b."
+    },
+    {
+      "severity": "BLOCKING",
+      "file": "middle.py",
+      "line": 2,
+      "problem": "The function returns a*b instead of the required a+b.",
+      "fix": "Replace multiplication with addition: return a+b."
+    },
+    {
+      "severity": "BLOCKING",
+      "file": "omega.py",
+      "line": 2,
+      "problem": "The function returns a/b instead of the required a+b.",
+      "fix": "Replace division with addition: return a+b."
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+--- a/codex/reference/stage-common.md
++++ b/codex/reference/stage-common.md
+@@ -18,7 +18,10 @@
+    `docs/supporting/handoff.md` exists and its `summary` names this stage (and phase), read
+    it. Don't redo a step whose result is committed: a draft, a gate round, a lap file, a
+    report, risk mitigations, a minor fix. Go on from the last lap file's `## Open findings`
+-   and any `## User decision` in it. A gate goes on from its gate record ("Pre-review
++   and every standing `## User decision` from all this subject's lap files, including
++   "accept as is" and "leave unfixed" decisions. Read only those decision sections,
++   not the earlier prompts/replies; preserve their scope and any later user reversal.
++   A later lap's NOT RESOLVED does not revoke an earlier acceptance. A gate goes on from its gate record ("Pre-review
+    gate"), instead of rerunning: read only its last `## Round` and any `## User decision`
+    after it (`grep -n '^## '` gives their lines), for the open notes, the checked commit
+    and the send-back count. That round stands while its work is unchanged (a document:
+@@ -245,8 +248,9 @@
+    a pending execution record must not become a false main-checkout stray change.
+ 4. The lap file's `## Open findings` lists every finding still open at that review,
+    blocking and minor, each with a stable id kept across laps. The command's counts are
+-   that historical reviewer state. Exclude IDs with a recorded user acceptance from
+-   fix tasks and lap triggers; do not relabel them as fixed. In later prompts include
++   that historical reviewer state. Collect standing decisions from all this subject's
++   lap files as "Setup" step 4 says. Exclude IDs the user accepted as is or left unfixed
++   from fix tasks and lap triggers; do not relabel them as fixed. In later prompts include
+    those decisions alongside the unchanged Open findings list, so the reviewer can
+    report NOT RESOLVED honestly without repeatedly reopening an accepted limitation.
+    A new regression is a new finding. Below, `open_blocking` and `open_minor` mean the
+--- a/codex/reference/stages/build.md
++++ b/codex/reference/stages/build.md
+@@ -22,10 +22,14 @@
+ - `gate`: from the gate record's last round, as `stage-common.md` → "Setup" step 4 says,
+   while its `Checked:` is the worktree's HEAD; otherwise, or with no round, step 4;
+ - `lap-<k>`: lap k, unless its lap file is committed; then act on its findings (step 5);
+-- `fixing`: when the gate record's last round has a blocking note open and no
++- `fixing`: first apply `stage-common.md` → "Setup" step 4: reuse an unchanged saved fix
++  and gate, run a due follow-up lap without repeating that fix, and carry standing
++  accepted-as-is/leave-unfixed decisions from all of this subject's lap files. Otherwise,
++  when the gate record's last round has a blocking note open and no
+   `## User decision` after it, a send-back: a fresh builder with that round's open notes,
+   then step 4. Otherwise a fresh builder with the open findings of the brief's last lap
+-  file, less those a `## User decision` leaves unfixed, and the gate's open minor notes,
++  file, less those any standing `## User decision` accepts as is or leaves unfixed,
++  and the gate's open minor notes,
+   then step 4. With neither, step 4;
+ - `merged`: the rest of step 6, from setting `status: merged`.
+ 

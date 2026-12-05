@@ -1,0 +1,41 @@
+{
+  "verdict": "not ready",
+  "resolved": [],
+  "findings": [
+    {
+      "severity": "BLOCKING",
+      "file": "docs/supporting/codex-usage-feedback/p1/sizing-amendment.md",
+      "line": 31,
+      "problem": "The 7,000-byte estimate for this amendment, the owner ceiling decision and the R0 lap-6 outcome is contradicted by supplied bytes: this amendment alone is roughly 4.8 KB once numbered, the comparable p1-entry-decision.md measured 3,690, and this lap's reply plus any post-lap fixes add more, so these records likely consume the entire 10,000-byte allocation. The 3,000-byte growth reserve also ignores that lap 2 repeats each fix in the full changed files, the complete modified-existing diff and the fix diff, so the 398,197-byte / 1,803-byte lap-2 projection is not credible and a second overflow, with R0's lap budget exhausted, is foreseeable.",
+      "fix": "Replace the 7,000-byte guess with measured sizes (the existing amendment and extra-review record, this lap's reply and any disposition record, and p1-entry-decision.md as a proxy for the owner decision), add an explicit lap-2 growth model counting each fix byte in full files, complete diff and fix diff, and present lap-1, lap-2 and lap-3+ projections with non-negative headroom under the proposed ceiling, or propose a correspondingly sized ceiling, before the owner decision."
+    },
+    {
+      "severity": "MINOR",
+      "file": "docs/supporting/codex-usage-feedback/p1/packet-preflight.json",
+      "line": 152,
+      "problem": "The six unchanged context inputs have the same SHA-256 and raw bytes as p1-packet-estimate.json but 1\u20138 fewer numbered bytes each (32,677 vs 32,711), and the assembly cites review_plan.py framing rather than the amc_review.evidence assembler used for the approved estimate. That means the measured packet may differ from what the R1 driver dispatches, and the 192,832\u2192211,842 comparison crosses serializers. The preflight also omits the pinned source revision and the instruction/marker/schema bytes, so the 2,631-byte remainder after 355,566 input bytes can only be derived by subtraction.",
+      "fix": "Record the exact assembler/driver that will dispatch R1, the pinned checkpoint revision and separate instruction, marker and schema byte counts, then re-measure and hash through that dispatch path so inputs plus wrapper reconcile exactly to visible_bytes."
+    },
+    {
+      "severity": "MINOR",
+      "file": "docs/supporting/codex-usage-feedback/p1/sizing-amendment.md",
+      "line": 45,
+      "problem": "The basis cites the 361,671-byte plan review as the observed success, but compatibility-failure.json:201-210 records a validated r0-lap-2 packet of 389,765 visible bytes (155,885 input and 53,534 output tokens) on the R0 route, which is the nearest and largest observed success below the proposed ceiling.",
+      "fix": "Cite the 389,765-byte R0 lap-2 success and its native counters as the primary observed basis (400,000 is 10,235 bytes above it), keeping the existing statements that this is not profile qualification."
+    },
+    {
+      "severity": "MINOR",
+      "file": "docs/supporting/codex-usage-feedback/p1/sizing-amendment.md",
+      "line": 71,
+      "problem": "The last cached weekly reading (93%, usage-check.json:12) already exceeds the 92% level at which normal admission stopped P0 (report.md:122-123), while the normal rule warns and continues on unknown windows (report.md:128-130). The amendment does not tell the owner that approving the ceiling does not clear R1 usage admission.",
+      "fix": "State in the amendment and the owner ceiling question that R1 under normal gates is expected to stop on a fresh weekly reading until the recorded 1794639600 reset, and that any dispatch under unknown readings would rely on the warn-and-continue rule rather than confirmed headroom."
+    },
+    {
+      "severity": "MINOR",
+      "file": "docs/supporting/codex-usage-feedback/p1/sizing-amendment.md",
+      "line": 68,
+      "problem": "Minors are to be fixed after this final authorized lap, but the amendment does not require the owner ceiling decision to bind the exact post-fix amendment bytes or to disclose that those edits are unreviewed, even though review-subjects.md:11-13 requires a follow-up lap or a recorded user decision for fixes.",
+      "fix": "Require the ceiling question and its record to bind the final amendment SHA-256 and the lap-6 fix diff, label those edits as unreviewed by R0, and record the owner's answer as the decision that accepts them or authorizes a follow-up lap."
+    }
+  ]
+}

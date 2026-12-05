@@ -1,0 +1,90 @@
+{
+  "common": {
+    "files": 35,
+    "removed": [],
+    "changed": [],
+    "ignored_preexisting_unbaselined": [
+      {
+        "path": "common/scripts/__pycache__/amc_check.cpython-312.pyc",
+        "sha256": "747fd9bce215ec07ccaafba6e548cfe9505f93dd1dd4570f846ade126d2e3224",
+        "mtime": 1793977604.9761477,
+        "predates_baseline": true,
+        "ctime_predates_baseline": true
+      },
+      {
+        "path": "common/tests/__pycache__/test_amc_check.cpython-312.pyc",
+        "sha256": "d2c8aeadd6fa0b4db8dd28444ea15f4c53c345bdc099cd0f27b3d8a019e86322",
+        "mtime": 1793977625.035425,
+        "predates_baseline": true,
+        "ctime_predates_baseline": true
+      },
+      {
+        "path": "common/tests/__pycache__/test_common_layer.cpython-312.pyc",
+        "sha256": "f9da40ebb82fbef02e12d16fb4c5e13a2acd721cb3297379dfdfe0994d74f512",
+        "mtime": 1793977542.8238277,
+        "predates_baseline": true,
+        "ctime_predates_baseline": true
+      }
+    ],
+    "baseline_source_unchanged": true,
+    "limit": "Initial baseline omitted existing bytecode; its before-hashes are unavailable. All omitted files predate this task by mtime/ctime; no bytecode was written by stage B."
+  },
+  "claude": {
+    "files": 39,
+    "removed": [],
+    "changed": [],
+    "ignored_preexisting_unbaselined": [
+      {
+        "path": "claude/demo/__pycache__/audit.cpython-312.pyc",
+        "sha256": "203ab080389bad095f0305198468c076b37d5e31b69eead0454339c851aa2fed",
+        "mtime": 1793975024.3940234,
+        "predates_baseline": true,
+        "ctime_predates_baseline": true
+      },
+      {
+        "path": "claude/scripts/__pycache__/amc_host.cpython-312.pyc",
+        "sha256": "1fe5a946579bb14dac84fabb38fefc278020af9e7450afaf9dc051dee088051f",
+        "mtime": 1793976760.7597091,
+        "predates_baseline": true,
+        "ctime_predates_baseline": true
+      },
+      {
+        "path": "claude/tests/__pycache__/test_amc_statusline.cpython-312.pyc",
+        "sha256": "30c840300ce7cfa7d1289998e489b560d8fda89d8793461880c03d7bee1bb0be",
+        "mtime": 1793975199.7003965,
+        "predates_baseline": true,
+        "ctime_predates_baseline": true
+      },
+      {
+        "path": "claude/tests/__pycache__/test_audit.cpython-312.pyc",
+        "sha256": "1f9644a98fc8c03e04296f43267e349b4d6464e92558c9e30934a37446500272",
+        "mtime": 1793975158.8314683,
+        "predates_baseline": true,
+        "ctime_predates_baseline": true
+      },
+      {
+        "path": "claude/tests/__pycache__/test_host_layer.cpython-312.pyc",
+        "sha256": "e3efd8bf21180f6d937525868514d9fa19844c4eca68af68ffd45a18d09d37d6",
+        "mtime": 1793977302.239468,
+        "predates_baseline": true,
+        "ctime_predates_baseline": true
+      },
+      {
+        "path": "claude/tests/__pycache__/test_restart.cpython-312.pyc",
+        "sha256": "9a3d9e1a5d4bca69e308f87402fea480d70a00dde1689eb03ea6bdfa3f7bd542",
+        "mtime": 1793975158.838605,
+        "predates_baseline": true,
+        "ctime_predates_baseline": true
+      },
+      {
+        "path": "claude/tests/__pycache__/test_usage.cpython-312.pyc",
+        "sha256": "4b6b4fefa42fdd5ad2071c6c7a77e11245d30456f04d794b8e2d82e42907c478",
+        "mtime": 1793976799.0435915,
+        "predates_baseline": true,
+        "ctime_predates_baseline": true
+      }
+    ],
+    "baseline_source_unchanged": true,
+    "limit": "Initial baseline omitted existing bytecode; its before-hashes are unavailable. All omitted files predate this task by mtime/ctime; no bytecode was written by stage B."
+  }
+}

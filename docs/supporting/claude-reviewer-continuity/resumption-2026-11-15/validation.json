@@ -1,0 +1,85 @@
+{
+ "state": "PASS (local preparation)",
+ "meaning": "Local tests, deterministic regeneration, the draft forecast, a read-only route check and a simulated adopted entry gate passed. No native model, reviewer or qualification call. No adoption, review verdict, finding acceptance or product code.",
+ "pinned_revision": "d10bf7bd79ff368f124f06242e336012120a8f74",
+ "head_at_finish": "a5ee65f6162f7b07f69b6dfbcff7998f3aaca7a0",
+ "head_note": "a5ee65f6 landed during preparation; it only adds docs/supporting/codex-usage-feedback/resumption-2026-11-15/ records. No packet input, mechanism file or product tree changed.",
+ "tests": {
+  "command": "python3 -I -B -m unittest discover -s docs/supporting/claude-reviewer-continuity/resumption-2026-11-15/rc2-code -p test_rc2.py",
+  "result": "29 passed, exit 0",
+  "composition": "24 lap-7 tests adapted (successor paths, frozen producers, effective-readiness gate); 5 new: rebased declaration, frozen producer binding/refusals, deferred MINOR settles without another lap, unresolved blocker and invalid deferral still block, reader runs in its own process at HEAD",
+  "log_sha256": "30e23008b7a4fec19db19c1cdba886e3723e88c3adae974dc183048e14c29f43"
+ },
+ "forecast": {
+  "command": "python3 -I -B docs/supporting/claude-reviewer-continuity/resumption-2026-11-15/rc2-code/measure_rc2.py --mode draft",
+  "gate": "PASS",
+  "label": "DRAFT; adopted mode remains the entry gate",
+  "transport_L2": {
+   "total": 578466,
+   "context_limited": 579282,
+   "above_HIGH": 718,
+   "risk": "MEDIUM"
+  },
+  "first_run": "FAIL: transport-L2 context-limited 580,999 (999 inside HIGH); +4,296 encoded over lap 7: charter 1,747, rebased requirements 1,015, split helper 966, selection 497, declaration 71. Only resumption-authored text was then shortened; no evidence, reserve, allowance or threshold changed.",
+  "log_sha256": "14ce2fa42b8d565e621f7f4730d3fbca07021928af341abbd94431bc3a86279a"
+ },
+ "adopted_gate_simulation": {
+  "where": "ignored scratch repo from git archive d10bf7bd plus the successor files; decision.draft.md committed as decision.md; adoption.draft.json committed with status adopted",
+  "command": "measure_rc2.py --mode adopted --revision <simulated adoption commit>",
+  "gate": "PASS",
+  "transport_L2_context_limited": 576916,
+  "above_HIGH": 3084,
+  "product_trees_equal_pinned_base": true
+ },
+ "route": {
+  "producer_identity": "4dbbee7b84c95699b3394a58aed6e0c0a9c78de495d6366fd9359def3b5fc70d",
+  "producers_equal_at_source_revision": true,
+  "producer_modules_loaded_from_frozen": true,
+  "live_reader_not_loaded": true,
+  "mechanism_record_equals_current_binding": true,
+  "receipt": {
+   "path": "docs/supporting/review-profiles/codex-72fea0a2bfe2a92eb88b0aff58c8a104375132e24f2cf4967a801a866f22c74a.json",
+   "sha256": "7de266a9bcf31160ae22c76528580d59f57e2b01f16bf0cd259285c242ef0eed",
+   "committed_in_fixture": true,
+   "cli_version": "codex-cli 0.167.2",
+   "package_hash": "4dbbee7b84c95699b3394a58aed6e0c0a9c78de495d6366fd9359def3b5fc70d"
+  },
+  "profile_source_binding_is_frozen_driver": true,
+  "usage_settings_equal_repository": true,
+  "product_trees_equal_selection_at_head": true
+ },
+ "route_note": "Receipt matched via binding_record with a scratch stub printing the root-verified \"codex-cli 0.167.2\"; the real CLI was not run.",
+ "unchanged": {
+  "tracked_files": "no tracked file modified (git diff --quiet HEAD)",
+  "lap7_lap4b_originals": "read only",
+  "raw_review_history": "unchanged",
+  "foreign_untracked": "docs/supporting/claude-usage-feedback/ not read, edited or staged",
+  "not_authored_here": [
+   "docs/supporting/claude-reviewer-continuity/resumption-2026-11-15/launch_product_author.py",
+   "docs/supporting/claude-reviewer-continuity/resumption-2026-11-15/product-authoring/handoff.md"
+  ]
+ },
+ "files": {
+  "docs/supporting/claude-reviewer-continuity/resumption-2026-11-15/adoption.draft.json": "63024ac059ebce8eda4824f98f3a5413cede46143667e1688ed24a6e0d68235e",
+  "docs/supporting/claude-reviewer-continuity/resumption-2026-11-15/amended-requirements.md": "081b61ff9d979008529d4b93699e78ee67e3ac345d533267c7764fad993fd349",
+  "docs/supporting/claude-reviewer-continuity/resumption-2026-11-15/decision.draft.md": "534613e2c09b0c4642539a632aead51123b89b84b5757e0850b062fb1823ff8a",
+  "docs/supporting/claude-reviewer-continuity/resumption-2026-11-15/rc2-code/candidate-proposal.md": "63a69d9c930b52f172001a6e5e373d8b91ac3c33fbeeae96806dfbac4803d5d5",
+  "docs/supporting/claude-reviewer-continuity/resumption-2026-11-15/rc2-code/estimate.json": "7f00d4a0856af68e0162b09c3d425dcc2d55916594df90c7f6aad65f43c3f85d",
+  "docs/supporting/claude-reviewer-continuity/resumption-2026-11-15/rc2-code/fix-map.json": "c65fdee74c6b4103bbdb1a111cb35d1283762991913a3c3f998d3bdfac0735f5",
+  "docs/supporting/claude-reviewer-continuity/resumption-2026-11-15/rc2-code/forecast.json": "e3cf5fb169956fdaf8197b442747f235bab00d75820a868fc98e63a53fc42c92",
+  "docs/supporting/claude-reviewer-continuity/resumption-2026-11-15/rc2-code/instructions-docs.draft.txt": "ecaa19af1276aa8cd07a87af2922c3a5c5fdec17967b050ca369eae0554e46a8",
+  "docs/supporting/claude-reviewer-continuity/resumption-2026-11-15/rc2-code/instructions-host.draft.txt": "0f823a14da70f14ddf7a8a52d5e2dfad74287b04a0ce5e9e1680e3d737b664f9",
+  "docs/supporting/claude-reviewer-continuity/resumption-2026-11-15/rc2-code/instructions-transport.draft.txt": "8b686cb180e09e1b94a767bff72fd6aa3d4a8b42ec2ffa3a7067434e81592916",
+  "docs/supporting/claude-reviewer-continuity/resumption-2026-11-15/rc2-code/manifest.json": "6c0b5e4592ebb2aeba032bd264ee806719ba0fc41f6bcca05bb4faf1eecdfd2b",
+  "docs/supporting/claude-reviewer-continuity/resumption-2026-11-15/rc2-code/measure_rc2.py": "3c0d08dfeb82f02e039cfaa19b78e3e128c2b0d637cd5c43035a14d82b2b4f56",
+  "docs/supporting/claude-reviewer-continuity/resumption-2026-11-15/rc2-code/mechanism.json": "2c148308e8a17bcde036f79397d0631a32964ab2b92344c0e057f92eee33f3ed",
+  "docs/supporting/claude-reviewer-continuity/resumption-2026-11-15/rc2-code/rc2-code-split-declaration.json": "9ab0c80f60ac3ce29099e9a4d4375383665db0a4bedddf5e8621b0f19aa8f084",
+  "docs/supporting/claude-reviewer-continuity/resumption-2026-11-15/rc2-code/rc2_code_dispatch.py": "38b28c87b66e063941cefbabee0332b2efb7dfe6f9ac832e1e4c24c2ada0c7e0",
+  "docs/supporting/claude-reviewer-continuity/resumption-2026-11-15/rc2-code/rc2_code_review.py": "ec13b53b25a66d404144a7e5d408a85bd99ec21efb702573afc4cb5e70da5064",
+  "docs/supporting/claude-reviewer-continuity/resumption-2026-11-15/rc2-code/rc2_code_split.py": "bb4ba5b641b62441c426773d846bcafbe2a72596fc1720c4d9bc2fdc4dddbe41",
+  "docs/supporting/claude-reviewer-continuity/resumption-2026-11-15/rc2-code/selection.json": "536fa7d77f29b9a5013a557836b678cdaa02c74a57165f3a9a1e17707d66b562",
+  "docs/supporting/claude-reviewer-continuity/resumption-2026-11-15/rc2-code/test_rc2.py": "ea4cf1894676f127cd139beb36aeec46207b0dc0c179a21f4d260e0432c76f02",
+  "docs/supporting/claude-reviewer-continuity/resumption-2026-11-15/rebase_inputs.py": "1e031fe8a9fc291ec30a071282b83cf4022c30b40e37e25e8b6110e6dfce1be8",
+  "docs/supporting/claude-reviewer-continuity/resumption-2026-11-15/requirements-delta.diff": "2665638773cc55408cb34ee94da9d244515b75f167da5c88617b49b6cf466f3c"
+ }
+}

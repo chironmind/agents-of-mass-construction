@@ -1,0 +1,23 @@
+{
+  "passed": true,
+  "calls": [
+    {
+      "name": "lap-1",
+      "returncode": 0,
+      "stdout": "open_blocking=0 open_minor=1 verdict=ready with edits written=~/Projects/amc/docs/supporting/codex-plugin/review-followup/private/outcome-fixture/lap-1.md\n",
+      "stderr": ""
+    },
+    {
+      "name": "lap-2-carried",
+      "returncode": 0,
+      "stdout": "open_blocking=0 open_minor=1 verdict=ready with edits written=~/Projects/amc/docs/supporting/codex-plugin/review-followup/private/outcome-fixture/lap-2-carried.md\n",
+      "stderr": ""
+    },
+    {
+      "name": "lap-2-resolved",
+      "returncode": 0,
+      "stdout": "open_blocking=0 open_minor=0 verdict=ready written=~/Projects/amc/docs/supporting/codex-plugin/review-followup/private/outcome-fixture/lap-2-resolved.md\n",
+      "stderr": ""
+    }
+  ]
+}

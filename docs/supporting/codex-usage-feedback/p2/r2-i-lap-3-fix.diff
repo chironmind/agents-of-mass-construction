@@ -1,0 +1,9 @@
+diff --git a/codex/tests/test_iteration.py b/codex/tests/test_iteration.py
+index 5c63b316..7262eaf9 100644
+--- a/codex/tests/test_iteration.py
++++ b/codex/tests/test_iteration.py
+@@ -712 +712 @@ class ReviewIntegration(unittest.TestCase):
+-        self.assertNotIn('UNRESOLVED',current.read_text())
++        self.assertEqual(check.read_open_findings(current),[])
+@@ -716,0 +717 @@ class ReviewIntegration(unittest.TestCase):
++            self.assertEqual(status['open_findings'],[]);self.assertTrue(status['gate_complete'])

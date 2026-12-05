@@ -1,0 +1,44 @@
+{
+  "verdict": "ready with edits",
+  "resolved": [
+    {
+      "finding": 1,
+      "status": "RESOLVED",
+      "evidence": "codex/reference/stages/intake.md:56-59 now commits known intake work before a non-interview question and limits Stopping to a usage stop or stop answer, matching stage-common.md:334-340 and stage-common.md:315-317."
+    },
+    {
+      "finding": 2,
+      "status": "RESOLVED",
+      "evidence": "amc_run.py:57-59 with amc_rpc.py:75-77 and amc_run.py:271-273 confirm the model never regains control after an unanswered Ask, so intake.md:60-64 and session.md:46-47,71-77 correctly route that exit through the controller's existing pending re-ask and dirty keep (amc_run.py:168-180,196) without promising an unreachable commit."
+    },
+    {
+      "finding": 3,
+      "status": "RESOLVED",
+      "evidence": "codex/reference/session.md:72-75 commits kept intake files unchanged as `intake: resume: <what>` without writer or gate and reuses the keep decision, with intake.md:20-22 skipping the duplicate continue/stop question and stage-common.md:27-28 pointing to this exception."
+    },
+    {
+      "finding": 4,
+      "status": "RESOLVED",
+      "evidence": "codex/reference/stages/intake.md:85-89 commits PROPOSALS, KNOWN-ISSUES, amc-notes, GLOSSARY and other authorized intake files with the record as `intake: record`, limited to this stage's work."
+    },
+    {
+      "finding": 5,
+      "status": "RESOLVED",
+      "evidence": "codex/reference/stages/intake.md:90-94 again finishes via session.md 'Finishing a stage' with `$amc:spec`, covering clean checkpoint, lock release and host outcome/continuation without a second handoff commit."
+    },
+    {
+      "finding": 6,
+      "status": "RESOLVED",
+      "evidence": "codex/reference/stage-common.md:333 restores 'Uncommitted work is lost' and stage-common.md:334-336 adds the deferral as an explicitly intake-only exception, leaving other stages' timing unchanged."
+    }
+  ],
+  "findings": [
+    {
+      "severity": "MINOR",
+      "file": "codex/reference/session.md",
+      "line": 66,
+      "problem": "Lines 66-67 exempt only 'intake's verbatim records' from writer and gate, yet lines 69-74 list record, decision, side-note and handoff edits and commit them unchanged; stage-common.md:27-31 likewise says only 'kept intake records' skip the writer and gate. A kept handoff.md or side note (not verbatim) therefore gets two conflicting instructions or goes to a gate with no intake subject.",
+      "fix": "Replace 'intake's verbatim records' at session.md:66-67 and 'Kept intake records' at stage-common.md:27 with 'intake's kept record, decision, side-note and handoff edits' so all of them are committed unchanged as `intake: resume: <what>`."
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "verdict": "ready",
+  "resolved": [
+    {
+      "finding": 1,
+      "status": "NOT RESOLVED",
+      "evidence": "Deferred by triage as MINOR (raw BLOCKING) and unchanged: codex/scripts/amc_run.py:639-650 pin_context still calls deliverable_boundary without controller_pid, and codex/scripts/amc_host.py:107-108 still reports a stale running state as a non-withdrawable controller-recovery item; the partial-write interruption windows remain untested."
+    },
+    {
+      "finding": 2,
+      "status": "RESOLVED",
+      "evidence": "codex/scripts/amc_host.py:110-125 now treats chain complete:true as settled. It resolves a pinned origin on main by its saved ID, checks id/layout/base, ignores the appended index_hash, and still refuses malformed or unknown origins. codex/tests/test_deliverables.py:29-80 proves the explicit-complete and unmarked-closed-phase flows through a normal next start and controller pause, plus pending for an unfinished origin and refusal for d9999, mismatched-base and {id:null} origins, without changing the private state."
+    },
+    {
+      "finding": 3,
+      "status": "NOT RESOLVED",
+      "evidence": "Deferred by triage and unchanged: route_input's paused returns (codex/scripts/amc_run.py:~705-711) still leave the state as running, and codex/scripts/amc_host.py:161-165 still pops a withdrawn question without resetting a saved pending state."
+    },
+    {
+      "finding": 4,
+      "status": "NOT RESOLVED",
+      "evidence": "Deferred by triage and unchanged: codex/scripts/amc_host.py:99 still gives only amc_run.py as every item's resume and does not name the deliverable-resolve withdrawal command for an inactive Codex host."
+    },
+    {
+      "finding": 5,
+      "status": "RESOLVED",
+      "evidence": "The carried R6 delta changes codex/reference/visuals.md step 6 and Builder file scope (lines ~75, ~130), and the host-codex.md hand-in, to `<deliverable-root>/supporting/visuals/`, matching codex/scripts/amc_assets.py:126. codex/tests/test_iteration.py:542-559 extracts exactly three declared prefixes from the reference and passes the real nested finish outputs through cmd_diff."
+    }
+  ],
+  "findings": [
+    {
+      "severity": "MINOR",
+      "file": "codex/scripts/amc_host.py",
+      "line": 115,
+      "problem": "Trigger and impact (inferred from the code; the indexed branch with no origin is untested): a legacy project upgraded from a pre-P4 edition keeps a saved chain with no `deliverable` pin (for example a stopped PBBM), finishes its phases through single-stage skills, then starts the next deliverable via `$amc:intake`/`deliverable-start`. Before the index exists the hook judges that chain against the legacy HEAD and reports it clear, so the start succeeds; once the index exists, line 115 marks the same chain unscoped and pending, so the first controller/PBBM run raises at amc_run.py:646 and transitions refuse, the same L1-2 symptom for unpinned state (origin: incomplete earlier fix). It is MINOR because it needs pre-P4 state plus a finish done only through skills, nothing is lost, the execution-chain item can be withdrawn through deliverable-resolve, and any P4 controller run before the start pins the state.",
+      "fix": "When the saved state has no origin pin and main's index begins with the registered legacy d0001 entry, judge the chain against that legacy context, because an unpinned controller predates indexing and can only have used legacy paths; otherwise keep refusing, and add tests for settled and unsettled unpinned chains across a skill-driven start."
+    }
+  ]
+}

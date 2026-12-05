@@ -1,0 +1,22 @@
+{
+  "state": "PASS",
+  "kind": "Offline import of already completed native result; no repeat call",
+  "reason": "The request named a preflight file but did not include its digest in tool-less model input. Claude truthfully returned NOT-COMPUTED instead of inventing a hash. The original runner stopped before applying edits. Raw output and failed dispatch metadata are preserved unchanged.",
+  "native_base_echo": "NOT-COMPUTED: candidate digest is bound in docs/supporting/claude-reviewer-continuity/native-entry-amendment/preflight.json; this tool-less session cannot hash the candidate, so the orchestrator must verify these edits against that bound digest",
+  "verified_input_candidate_sha256": "8d0c8fb66efc26338c46c1166548f2faaed3c5c5ae5d85db6bb8af44d0740b24",
+  "verification": [
+    "Native init/model/plan permission/StructuredOutput-only tools/no MCP and successful result validated",
+    "Every supplied input hash and prompt hash still matches signed preflight",
+    "Every sequential beforeimage occurs exactly once in the bound full candidate",
+    "Original approved plan and all product source unchanged",
+    "Exact native edits applied; only trailing whitespace normalized in returned Markdown"
+  ],
+  "native_result_id": "2be0e494-4d8e-43e5-94ff-78e8dc3751e5",
+  "native_output_sha256": "885b371d03cae6d32f7e11f8a341e3d5e5b0e283b05e2c1ce52c74dcc9b89f80",
+  "raw_result_sha256": "673c2874220b600060122ff83d2c00e789c27b576ed897823b0209615ab07f47",
+  "failed_dispatch_metadata_sha256": "36cdeefef18e9edc5926a2defa82e610f7480d6f058600320a24f5168ba51ae5",
+  "candidate_sha256": "650e96548900be819c9b58cf21b2a5ded71ada5075bd9812512ae72adba726ac",
+  "proposal_sha256": "a8dafa9e3d517fcd498239a58f7d1481a68ac64a3eaade50177d7e3b216d5e2d",
+  "applied_edits": 51,
+  "imported_at": 1794689589.6234813
+}

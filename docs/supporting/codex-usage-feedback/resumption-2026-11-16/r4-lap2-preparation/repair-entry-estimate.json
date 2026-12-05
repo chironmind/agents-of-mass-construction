@@ -1,0 +1,19 @@
+{
+  "subject": "R4",
+  "lap": 2,
+  "limit": 5,
+  "baseline_product": "9ff7fe2a50043d8be078f63ab3652463de98768c",
+  "latest_product": "068d66b7da4c974198de261a55d45622ab34e7ab",
+  "measured_current_inputs_bytes": 565773,
+  "planned_growth": {
+    "complete_source_and_diff_correction_plus_R6_overlap": 10000,
+    "triage_validation_and_instruction_growth": 12000
+  },
+  "transport_reserve": 12000,
+  "estimate_total": 599773,
+  "ceiling": 600000,
+  "state": "fits",
+  "scope": "R4 L1-2 settled old-chain correction. L1-1 interrupted post-commit controller recovery is retained as an investigated defensive limitation. L1-3/L1-4 deferred. L1-5 duplicate corrected by R6 L1-2; source delta and passing evidence carried. No new subject or native qualification.",
+  "selection": "Current R3 complete triage and source-bound ready closeout retained. Historical duplicate raw P5/R3 reviews, superseded validation detail and ledger metadata stay archived; exact relevant P5/H3 dispositions, unchanged acceptance tests and historical package facts remain supplied.",
+  "growth_basis": "One bounded host hook change and two focused chain regressions, plus actual R6 guidance/test overlap:10000 bytes reserved for complete source and encoded diff growth.12000 further reserved for all five triage rows, current validation and instructions."
+}

@@ -1,0 +1,25 @@
+{
+  "source": "Native Claude /usage command; no product content or formal review",
+  "native_output_sha256": "2d5d366868fb56cf0f438f0db38195b496ef616ea03a13b1242bf795ebc7affa",
+  "observed_at": 1794608292.6647146,
+  "observed_lines": [
+    "Current session: 13% used \u00b7 resets Nov 14, 12:40am (Europe/London)",
+    "Current week (all models): 95% used \u00b7 resets Nov 14, 7am (Europe/London)"
+  ],
+  "readings": [
+    [
+      300,
+      13,
+      1794616800.0
+    ],
+    [
+      10080,
+      95,
+      1794639600.0
+    ]
+  ],
+  "normal_admission": "stop: claude_10080 95% resets 1794639600.0",
+  "usage_extension": false,
+  "raw_evidence": "docs/supporting/codex-usage-feedback/dump/reviewer-fallback/claude-usage-refresh-1794608290944093803",
+  "unreported_reset_windows": []
+}

@@ -1,0 +1,42 @@
+{
+  "state": "NEEDS_CORRECTION",
+  "meaning": "Native author completed; root reproduced an acceptance bug and found inconsistent stale-candidate scheduling. Do not dispatch independent lap2 yet.",
+  "session_id": "460e0361-d4ff-402b-a90e-a761ff4491d1",
+  "metadata_sha256": "bae1676f1da6354864d574a5add8c7cda0b4098adc788093965cdb87657fc551",
+  "result_sha256": "b80d4b668ec3fa04cbe2f64badab45f35c62f357125d484645c6b48e60f00ca7",
+  "bindings": {
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-2/candidate-proposal.md": "fa265c2ace93ec90307a4c6de9023336b07fe1af5c7b396284e9ba61d33e4798",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-2/estimate.json": "e7891c361c8703adbd5ac85cd808097352010f6b2f3d0c2c8dfa83e6776cf1d7",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-2/forecast.json": "1dd7dd307ef57fd7c897d0d4691dd7347c32566b710c8a6c2907d2c394dc3599",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-2/instructions-host.draft.txt": "38bbc49c9d04f5519f11f17976a3f986097b643a240305f92bbe5adb76f65918",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-2/instructions-transport.draft.txt": "65ee5b4cc3328f9451953d2058f30954761d994622f9bde69b901ffd41e1b29d",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-2/manifest.json": "04d2e999648520ffc4d1a3276365227d744ab35e8c6e6310055cf8e019a5115b",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-2/measure_lap2.py": "7b91ae68c1eb7481566e23930b5ae0d0fc20ac15f4d7eab680802081527c5248",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-2/rc2-code-split-declaration.draft.json": "2358e7c215e6fb9e6eb41c449074b694506fddeb4235ddea646b686ae63fdaba",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-2/rc2_code_split.py": "16a9f9a10f97c774dc23fc673e5e0d4491c0f179efa1d2ffa0365623876a9bdf",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-2/responses.md": "e94f26eb717072f5ecd93f78cf0e6214449eb8ad1a45939189f9d6e4201b2649",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-2/review-packet-projection.json": "f5c94fd56856681d94aa41b8b9bf6a446f8fc8716de568abeb97cac2d23ac311",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-2/selection.json": "2175b29983cbca5910e17a382b27c0976b3f6b867726f35bd8f5e4bc297c71d0",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-2/test_rc2_code_split.py": "469f6b8d0e43814980bcd88eee2e60212e26fb151301f12cf72e4e41dfaac2da"
+  },
+  "root_findings": [
+    {
+      "id": "ROOT-1",
+      "problem": "gate accepts a raw ready verdict while canonical carried findings remain open",
+      "proof": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-2-root-probe.json",
+      "proof_sha256": "44910776945ae57c1cf81caba48272f9da55d053196fd4cfcb396a04b86bbaf9"
+    },
+    {
+      "id": "ROOT-2",
+      "problem": "A5 affected-child scheduling ignores changed candidate trees and its test-only third-lap example conflicts with the full-tree gate",
+      "file": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-2/candidate-proposal.md",
+      "sections": [
+        "A5 step5",
+        "Lap economy"
+      ]
+    }
+  ],
+  "original_inputs_unchanged": true,
+  "foreign_notes_unchanged": true,
+  "next": "Resume the same author with prepared repair-1 prompt under standing cycle consent."
+}

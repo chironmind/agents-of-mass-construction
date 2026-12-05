@@ -1,0 +1,36 @@
+{
+  "verdict": "ready",
+  "resolved": [
+    {
+      "finding": 1,
+      "status": "RESOLVED",
+      "evidence": "codex/scripts/amc_run.py:460-462 now saves before_spec_hash with the pending revision, and lines 532-544 turn a `done` with an unchanged spec hash into a saved pause with the revision still incomplete, marking it complete only for a changed spec that is approved and committed on main; codex/tests/test_shared_runtime.py:168-199 tests the stopped case, the unchanged-done case and the changed-approved case that continues in the same invocation."
+    },
+    {
+      "finding": 2,
+      "status": "RESOLVED",
+      "evidence": "codex/reference/host-codex.md:197-200 and codex/skills/pbbm/SKILL.md:15-17 now require any secret to be replaced with `[SECRET:<name>]`, with all other words kept, before the request is recorded or passed as --revision."
+    },
+    {
+      "finding": 3,
+      "status": "RESOLVED",
+      "evidence": "codex/scripts/amc_review.py:137-140 removes both partial outputs and raises core.CheckError on OSError or ValueError, which includes JSONDecodeError; codex/tests/test_shared_runtime.py:79-89 runs the real CLI with missing and malformed metadata and asserts a FAIL line, no traceback and no partial pair."
+    },
+    {
+      "finding": 4,
+      "status": "RESOLVED",
+      "evidence": "codex/tests/test_runtime.py:121-137 builds a target with a valid manifest and defaults whose checker rejects the transition, then asserts the failed journal containing the rejection diagnostic, the retained run lock, the changed amc.json and a dirty working tree."
+    },
+    {
+      "finding": 5,
+      "status": "RESOLVED",
+      "evidence": "codex/reference/host-codex.md:271-272 now names AGENTS.md as the pointer file and `settings: initialize Codex edition` as the commit message, and refers to \"Host-specific files\"."
+    },
+    {
+      "finding": 6,
+      "status": "RESOLVED",
+      "evidence": "codex/reference/host-codex.md:326-332 now states which operations the wrapper journals, then says separately that merge, switch and commit-all use the journal while ordinary staged and --only commits use a check-only path."
+    }
+  ],
+  "findings": []
+}

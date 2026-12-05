@@ -1,0 +1,41 @@
+{
+  "verdict": "not ready",
+  "resolved": [],
+  "findings": [
+    {
+      "severity": "BLOCKING",
+      "file": "common/scripts/amc_check.py",
+      "line": 1863,
+      "problem": "Workflow: spec approval (and RULE-16 spec re-approval) of any indexed deliverable, including the first deliverable of every new project, because first intake now creates nested d0001. Trigger and evidence: common/reference/stages/spec.md:59-62 tells the session to run `<check> approve <deliverable-root>/spec.md docs/GLOSSARY.md docs/PROPOSALS.md [docs/KNOWN-ISSUES.md]`. The new guard at amc_check.py:1863-1864 raises 'Approval paths must belong to the active deliverable' for any path outside `docs/deliverables/<id>-<slug>/` whenever `context.index_hash` is set, so the command fails before any edit or commit. Impact: no nested spec can be approved through the documented procedure, so plan/PBBM cannot start for any new deliverable. Origin: newly added functionality; legacy no-index approval is unaffected. No test covers it: test_deliverables writes approved specs directly and ApproveCommand is legacy-only, so a confirming nested approve test still needs to be run. Severity: BLOCKING because it prevents the next authorised stage in the normal supported workflow.",
+      "fix": "Apply the active-deliverable containment check only to status-bearing documents being approved, allow the fixed project-wide companions (docs/GLOSSARY.md, docs/PROPOSALS.md, docs/KNOWN-ISSUES.md) to be committed unchanged, and add a nested spec-approval test using spec.md's exact document list."
+    },
+    {
+      "severity": "BLOCKING",
+      "file": "common/reference/stages/plan.md",
+      "line": 58,
+      "problem": "Incomplete H2 fix. stage-common.md:577-585 and _split_requirements (amc_check.py:1351,1358) now place the spec-change proposal at `<deliverable-root>/supporting/phase-<N>-spec-change.md`, but plan.md:52 (gate trigger) and plan.md:58 (review documents, 'once it exists') still name `docs/supporting/phase-<N>-spec-change.md`. Trigger: in a nested deliverable's plan stage the writer produces a scoped proposal, which the literal plan procedure leaves out of the plan review lap. After a registered legacy d0001 that had a phase-N proposal, the historical `docs/supporting/phase-<N>-spec-change.md` exists and is given to the reviewer as the new deliverable's proposal. Impact: changes to the approved spec/glossary are applied at plan approval without the required independent review, or are reviewed against a different deliverable's record (cross-deliverable leakage through colliding phase numbers). Origin: incomplete earlier fix (H2) in new nested functionality; legacy paths resolve the same as before. Severity: BLOCKING because required review coverage of approved-document changes is lost or misbound in a normal plan workflow, and P3/H2's agreed path-scoping is not met.",
+      "fix": "Replace both plan.md occurrences with `<deliverable-root>/supporting/phase-<N>-spec-change.md` and add a common test that fails on deliverable-owned `docs/supporting/` paths left unscoped in the stage procedures."
+    },
+    {
+      "severity": "MINOR",
+      "file": "common/scripts/amc_readiness.py",
+      "line": 254,
+      "problem": "Owner-acceptance receipts bind only `{subject, id, action}` (amc_readiness.py:254-255; amc_check.py:1260 for parent acceptances and 1478-1479 for split children). `_bound_review_record` accepts a decision record anywhere in any deliverable's or the project's supporting tree. Each deliverable restarts subjects (`spec`, `phase-1/plan`) and IDs (`L1-1`), so a d0002 settlements.json citing d0001's committed acceptance of `spec` L1-1 validates and clears d0002's finding. Impact: a prior deliverable's owner decision can settle a new deliverable's blocker, contrary to RULE-5/RULE-16 non-carry-forward. Severity: MINOR because it needs an incorrectly authored receipt rather than a normal workflow, making it a defensive binding gap. Origin: new functionality; subject/ID pairs were unique within a project before repeated deliverables.",
+      "fix": "For indexed reviews, require the bound acceptance record to lie under the reviewed subject's own deliverable decisions root (or include the deliverable ID in the bound payload), keeping existing legacy payloads valid."
+    },
+    {
+      "severity": "MINOR",
+      "file": "common/scripts/amc_context.py",
+      "line": 349,
+      "problem": "Every deliverable-start replaces the whole marked AGENTS.md section (amc_context.py:342-353) with generic text: deliverable links plus 'Use the shared context/status commands...'. The new text names no command prefix, plugin/common root or continuation command. In a new project this happens in the same intake run, right after Project setup wrote the edition template's section (session.md:75-87); Project setup later sees the markers and never restores it. Impact: RULE-35 requires the section to tell any agent which command continues the work, and that guidance is lost for every indexed project. Uncertainty: the edition project-agents.md templates were not supplied, so the lost content is unverified; if they are the only place the continuation command appears, the orchestrator may treat this as a regression. Origin: new functionality.",
+      "fix": "Preserve the existing marked section and insert or replace only a separately delimited active-deliverable sub-block inside it."
+    },
+    {
+      "severity": "MINOR",
+      "file": "common/scripts/amc_context.py",
+      "line": 418,
+      "problem": "Recovery and withdrawal decisions are checked only for an Asked line, an Answer line and one fenced JSON block (amc_context.py:418-420). The executed `action`/withdrawal comes only from the JSON and is not bound to the recorded answer, unlike `_review_decision`'s exact question/answer binding, so a block saying 'abandon' under an Answer of 'Stop' is executed. The documented `<check> decision [--project]` also cannot produce such a record: it writes no fence, and while an interrupted start's files are in the working tree, require_current_context (amc_check.py:429) refuses with 'Indexed intake is missing' or 'index must be committed and unchanged'. Trigger: any interrupted start or pending-intent withdrawal. Impact: recovery depends on an undocumented hand-written record, and a mis-authored block acts against the owner's answer. Abandon still archives the bytes first, and the tests prove recovery with hand-written fixtures, so MINOR. Origin: new functionality.",
+      "fix": "Bind the fenced action to an exact recorded answer label, as _review_decision does, and provide a supported project-decision writer for recovery/withdrawal records that works while the interrupted start's journal files are present."
+    }
+  ]
+}

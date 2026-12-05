@@ -1,0 +1,26 @@
+{
+  "state": "approved-for-scoped-launch",
+  "prepared_revision": "b4f6b8ea",
+  "action": "independent native Codex plan review of Claude-authored sizing amendment, lap1/10",
+  "destination": "OpenAI via native Codex, gpt-6.1-sol/xhigh",
+  "payload": "Exact sizing-amendment/inputs.json and instructions.txt, framed by review_sizing.py and recorded in preflight.json; approved base plan, sizing evidence, split proposal and relevant AMC source.",
+  "logical_packet_bytes": 486255,
+  "packet_with_reserve": 498255,
+  "packet_sha256": "89a7df828eed2448a57648005d5886f22be42107a1a637d7dc0b4ca72fc5c721",
+  "preflight_sha256": "13aca8f0a3f2717c1d141d7849ad9c87fed6562ac2de39a0e45821fc04f95088",
+  "automatic_review": "rejected",
+  "automatic_review_reason": "This review command would transmit the private sizing-amendment packet to the Codex/Sol review service; prior general review authorization does not clearly approve this specific sensitive payload and destination.",
+  "native_session_started": false,
+  "completed_laps": 0,
+  "allowance": 10,
+  "owner_question_verbatim": "May I send the prepared 498 KB review packet—AMC’s plan, sizing records, split proposal and relevant source—to OpenAI through native Codex (Sol/xhigh) for independent review? The exact packet is signed at b4f6b8ea. This approves review only; product code remains gated.",
+  "options": [
+    "Approve sending the Codex review packet (Recommended)",
+    "Keep the packet local"
+  ],
+  "owner_answer": "Yes please proceed",
+  "no_workaround_attempted": true,
+  "next_action": "Verify the unchanged packet and qualified native route under normal usage, then launch review_sizing.py review once.",
+  "clarifying_question_verbatim": "The immediate decision is simply: may I send the prepared review packet to OpenAI/Codex?",
+  "approval_scope": "The exact prepared Codex review packet and destination described in this record. Plan review only; no active-plan adoption or product code."
+}

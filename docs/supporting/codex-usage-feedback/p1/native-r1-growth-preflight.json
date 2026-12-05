@@ -1,0 +1,30 @@
+{
+  "state": "approved-native-basis-actual-authority-measured",
+  "lap1_preflight": "native-r1-lap-1-preflight.json",
+  "lap1_preflight_sha256": "3229814bc21f063a5de526526c45614a9f75b46125136c8125bcb418567b73dd",
+  "logical_visible_bytes": 450504,
+  "decision_proxy_replaced": true,
+  "projections": {
+    "1": {
+      "bytes": 494504,
+      "headroom": 105496
+    },
+    "2": {
+      "bytes": 558504,
+      "headroom": 41496
+    },
+    "3": {
+      "bytes": 502409,
+      "headroom": 97591
+    },
+    "4": {
+      "bytes": 515409,
+      "headroom": 84591
+    },
+    "5": {
+      "bytes": 528409,
+      "headroom": 71591
+    }
+  },
+  "method": "Same approved 32000 authority, 12000 wire envelopes and cumulative growth method; actual next packets remeasured in full."
+}

@@ -1,0 +1,76 @@
+{
+  "verdict": "not ready",
+  "resolved": [],
+  "findings": [
+    {
+      "severity": "BLOCKING",
+      "file": "docs/supporting/codex-plugin/run5-fixes/plan.md",
+      "line": 39,
+      "problem": "Putting helper working directories under docs/supporting/temp/amc/ places the Claude reviewer's cwd inside the project's Git worktree. When that happens, Claude Code adds repository state to the reviewer's context automatically: this lap, run from run5-fixes/private/reviews/plan-lap-1/cwd, received the branch, git status and recent commit subjects. That breaks the explicit-inputs isolation in host-codex.md:62-63, and --safe-mode/--restricted do not stop it.",
+      "fix": "Keep the reviewer's execution directory empty and outside any Git worktree, in a durable per-attempt location that is never deleted automatically (or launch with GIT_CEILING_DIRECTORIES so the repository cannot be discovered); keep only inputs, streams and manifests under temp/amc; and add a test that `git rev-parse --is-inside-work-tree` fails from the reviewer cwd under the helper's environment."
+    },
+    {
+      "severity": "BLOCKING",
+      "file": "docs/supporting/codex-plugin/run5-fixes/plan.md",
+      "line": 41,
+      "problem": "Reviews run with `--root <project-or-worktree>` (host-codex.md:52). If temp/amc and executions/ resolve from --root, evidence from code-review attempts lands in a linked builder worktree, and `git worktree remove` deletes ignored files there. An execution record committed in that worktree would also fall outside the brief's allowed files under RULE-9.",
+      "fix": "Resolve both the evidence root and the execution-record root from the main worktree (via `git rev-parse --git-common-dir`), record the reviewed worktree and branch in the manifest, have only the orchestrator commit execution records in its own checkout, and add a test that attempt evidence survives `git worktree remove`."
+    },
+    {
+      "severity": "BLOCKING",
+      "file": "docs/supporting/codex-plugin/run5-fixes/plan.md",
+      "line": 40,
+      "problem": "\"Narrow local ignore rules\" is not specified. If it means .git/info/exclude, then a fresh clone with the private archive restored (the acceptance case at report.md:88-90) shows raw prompts and provider streams as untracked files, which a later `git add` would commit or a stray check would flag (RULE-17).",
+      "fix": "Ship a tracked `docs/supporting/temp/.gitignore` that ignores everything except itself and README.md, create it before any evidence is written, and test with `git check-ignore` plus an empty `git status --porcelain` in a fresh clone after restoring evidence."
+    },
+    {
+      "severity": "BLOCKING",
+      "file": "docs/supporting/codex-plugin/run5-fixes/plan.md",
+      "line": 53,
+      "problem": "The dump relocation names no repository, source or destination. The report places the dump at the demo project's `dump/amc/spec/` (report.md:79, 168). That is outside the scope declared at plan.md:10-11, and it is part of the saved checkpoint that the attempt-3 recovery test reuses (report.md:216-219).",
+      "fix": "State the exact absolute source path, destination path and repository; add that path to the scope statement; move it only after the ignore rule exists; hash every file before and after the move, cross-checked against archive-manifest.json where captured; and record the relocation without running cleanup on it."
+    },
+    {
+      "severity": "BLOCKING",
+      "file": "docs/supporting/codex-plugin/run5-fixes/plan.md",
+      "line": 77,
+      "problem": "Alias registration requires the parent UUID, but host-codex.md:36-37 says guided chat may not expose the orchestrator's thread ID, and \"require a confirmed ID\" names no way to confirm it. The guided-chat case that lost all 35 registrations could again resolve nothing. The report's required test of the actual host's spawn return shape (report.md:123) is missing.",
+      "fix": "Add a bounded live probe in Codex 0.166.0 guided chat that spawns one trivial worker and records the spawn return shape and any exposed parent/thread ID; define the confirmation mechanism from that result without adding a user question outside RULE-13; and add a test that entries with no confirmed parent report as unresolved, not zero."
+    },
+    {
+      "severity": "BLOCKING",
+      "file": "docs/supporting/codex-plugin/run5-fixes/plan.md",
+      "line": 121,
+      "problem": "Validation lists test topics without expected results, and it drops required cases: launch failure (report.md:71), the helper itself killed after the started manifest (plan.md:62-63), fresh-session recovery from a new checkout plus the archive (report.md:88-90), path traversal, symlink and 0600/0700 checks (plan.md:47), and an unreadable archive/ rather than one that is merely excluded (report.md:167-171). Section 4 has no acceptance check at all.",
+      "fix": "Add an acceptance table that maps each requirement in sections 1-5 to a named test and its expected observable result, including those cases; for section 4, add a static check that stage procedures use one writer per answered question and a bounded handoff index, and list the token comparison (report.md:145-147) as a remaining live-demo check."
+    },
+    {
+      "severity": "MINOR",
+      "file": "docs/supporting/codex-plugin/run5-fixes/plan.md",
+      "line": 9,
+      "problem": "The baseline is \"the current v1.5-build checkout\" with no commit SHA, and no executable check proves that the original Claude plugin and charter are unchanged or that edits stayed in scope.",
+      "fix": "Record the baseline commit SHA in the plan and add a final `git diff --name-only <baseline>..HEAD` allowlist check (codex/ plus this work's records and any explicitly named paths), saving its output with the test results."
+    },
+    {
+      "severity": "MINOR",
+      "file": "docs/supporting/codex-plugin/run5-fixes/plan.md",
+      "line": 130,
+      "problem": "The version bump and installation come after the final review, and \"verify installed hashes\" names no reference, so the installed package could differ from the reviewed patch.",
+      "fix": "Include the version bump in the final reviewed commit and verify each installed file's SHA-256 against that commit's codex/ contents, recording both in the installation provenance."
+    },
+    {
+      "severity": "MINOR",
+      "file": "docs/supporting/codex-plugin/run5-fixes/plan.md",
+      "line": 128,
+      "problem": "The live preflight does not say which host, profile, cwd or network route it runs under. The report notes that an observer's success does not prove the demo environment (report.md:201-204).",
+      "fix": "Record the exact host, profile, cwd and network route the live probe used, and list verification under the project-t demo profile as a remaining live-demo check unless the probe runs there."
+    },
+    {
+      "severity": "MINOR",
+      "file": "docs/supporting/codex-plugin/run5-fixes/plan.md",
+      "line": 135,
+      "problem": "RULE-20 requires each fix to name where the problem happened, and charter lines 3-4 require each new rule or script to name the rule it serves; the plan requires neither.",
+      "fix": "Require each change's commit message or record to cite the run-5 report section it fixes and the RULE id it serves."
+    }
+  ]
+}

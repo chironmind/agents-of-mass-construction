@@ -1,0 +1,9 @@
+{
+  "original_actual_bytes_with_reserve": 611743,
+  "original_complete_diff": "docs/supporting/codex-usage-feedback/dump/p2-b/I-lap-2-full-json-diff-before-sharing.diff",
+  "original_complete_diff_sha256": "d3805c112bef9ccfacdbb580d6c9bc5597a91e841c884e6a6e70ad4da4ded97f",
+  "representation": "Full code unified diff plus complete qualification JSON before/after. Existing typed JSON value sharing reuses the original B receipt and current I receipt rather than duplicating them inside textual diff. Every original/current JSON value and type was compared; no source, finding, native field or authority is omitted.",
+  "component_changes": "None from representation change; work driver supports a new immutable usage record for the delayed dispatch and requires the complete qualification change input.",
+  "completed_review_laps_added": 0,
+  "ceiling": 600000
+}

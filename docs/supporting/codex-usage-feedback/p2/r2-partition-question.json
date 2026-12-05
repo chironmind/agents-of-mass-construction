@@ -1,0 +1,51 @@
+{
+  "status": "pending-owner-decision",
+  "question": "Approve the measured three-part P2 plan with nine total implementation-review laps (four more than the current five), and allow the two unused plan-review laps to check it? This permits a full partition review at R0 lap 10 and findings/fixes only at lap 11. Coding starts only if independent plan review is ready with no open findings, the bound plan/declaration/schedule patch remain unchanged, and each implementation-entry check passes. If the review changes the plan, I will return it for approval. Normal usage limits and existing ownership/landing gates remain.",
+  "options": [
+    "Approve conditional split (recommended)",
+    "Review proposal only"
+  ],
+  "answer": null,
+  "current_R2_limit": 5,
+  "proposed_R2_limit": 9,
+  "additional_R2_laps": 4,
+  "child_allocations": {
+    "R2-A": 3,
+    "R2-B": 3,
+    "R2-I": 3
+  },
+  "repurpose_existing_R0_laps": [
+    10,
+    11
+  ],
+  "R0_lap_10_scope": "Full R2 partition proposal",
+  "R0_lap_11_scope": "Only resulting findings and fixes",
+  "additional_R0_laps": 0,
+  "conditional_adoption": {
+    "independent_verdict": "ready",
+    "open_findings": 0,
+    "unchanged_bound_files": [
+      "r2-partition-proposal.md",
+      "r2-split-declaration-proposal.json",
+      "r2-review-schedule-proposal.diff"
+    ],
+    "entry_checks_required": true
+  },
+  "normal_usage_only": true,
+  "schedule_before_sha256": "bd23082f4671e3fe98dbb5ba6205999bd88dcbb6ce37b9817bb12da73cebf116",
+  "schedule_after_sha256": "1498119d8437fbce96687e18b5fe2da2241bd768ea679f8fa67cd28bdabd7591",
+  "bindings": {
+    "r2-partition-proposal.md": "08929ad5982bc4fbe52530eab52087258a031dbf39ef9b0d5581e2097a58e4af",
+    "r2-split-declaration-proposal.json": "139a4431a872787cddc6089869b236a19e429da7c19389a4d40ad32a40c750d8",
+    "r2-review-schedule-proposal.diff": "334629bf74d22dbe03ea4034c82d4651255b4623a29d8ea40762ab923a534278",
+    "r2-entry-report.md": "1d8af68b1872c1d2d043c5aa89045c6366a0e8e30a2730881c9fbf2b190826a3",
+    "r2-entry-estimates.json": "69f2d0bf94b74b01641659a9bb4388dbe10ea57d06534cf90c794bf5e363e368",
+    "measure_entry.py": "7df8a9295fe66f0e5477344e1726f7bd3fb06e72b1f57008d72905f7fea2d3a0",
+    "capture_entry_context.py": "a781679a2e3cfca79d2f7e56c63e6975ab0fa0fb0b21a7d0ad72c3d5f1dda855"
+  },
+  "scope": "Review-only option broadens the two unused R0 laps but grants no R2 budget increase or conditional implementation adoption. Neither option permits installation, publication, push, merge, quota extension or Claude-owned edits.",
+  "review_preparation_bindings": {
+    "r2-partition-review-inputs.json": "8cbd10dd0e957eb74b4c1ce92fd4cf11ba3aa6f73a32ca1f659d5dfecc385f71",
+    "r2-partition-review-instructions.txt": "5eb368fe9e464f417b49222469a3413017704e4816a635e98021b665c3c09d26"
+  }
+}

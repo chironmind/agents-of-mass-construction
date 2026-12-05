@@ -1,0 +1,545 @@
+<title>{{project}} progress</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<!-- AMC progress page. Published once per project; Claude Code writes the
+     project's state to the db document state/current at each stage start and end, each
+     question, each wave start and end and each lap verdict, and this page redraws live.
+     Shipped with the plugin: publish it unchanged except {{project}}. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=JetBrains+Mono:wght@400;500&family=Source+Sans+3:wght@400;600&display=swap">
+<style>
+/* Layout: a signal-box board - header, a "now" strip, the question awaiting the user, one
+   line of stations per phase, the active phase's wave board beside the review and risk
+   panels, then the usage windows, the proposals list and the known issues. */
+:root {
+  --bg: #eef1f4; --surface: #ffffff; --wash: #e5eaef; --ink: #16202b; --muted: #5a6877; --line: #c9d1da;
+  --accent: #c25e00; --ok: #2c7a4b; --info: #2b62a8; --bad: #b3261e;
+  --display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0f151c; --surface: #17202a; --wash: #1f2a36; --ink: #e3e9ef; --muted: #93a1b0; --line: #2d3946;
+  --accent: #f0932b; --ok: #4cbb7a; --info: #6aa8ea; --bad: #ef6b5f; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0f151c; --surface: #17202a; --wash: #1f2a36; --ink: #e3e9ef; --muted: #93a1b0; --line: #2d3946;
+  --accent: #f0932b; --ok: #4cbb7a; --info: #6aa8ea; --bad: #ef6b5f; color-scheme: dark }
+body { background: var(--bg); color: var(--ink); font: 400 15px/1.5 var(--body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 20px 40px; }
+main { max-width: 1080px; margin: 0 auto; display: grid; gap: 22px; }
+main > * { min-width: 0; }
+h1, h2, h3 { font-family: var(--display); font-weight: 700; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(30px, 6vw, 44px); line-height: 1; letter-spacing: .01em; }
+h2 { font-size: 15px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+h3 { font-size: 19px; }
+.mono { font-family: var(--mono); font-size: 13px; }
+[hidden] { display: none !important; }
+.muted { color: var(--muted); }
+p { margin: 0; }
+header { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: end; justify-content: space-between; }
+header .lede { margin: 6px 0 0; max-width: 62ch; color: var(--muted); }
+.meta { display: grid; gap: 4px; justify-items: end; text-align: right; }
+.label { font-family: var(--display); font-weight: 600; text-transform: uppercase;
+  letter-spacing: .08em; font-size: 13px; color: var(--muted); }
+.next { font-family: var(--mono); font-size: 15px; color: var(--accent); font-weight: 500; }
+.strip { display: flex; gap: 10px; align-items: center; padding: 10px 14px; border-left: 3px solid var(--accent);
+  background: var(--surface); }
+.strip .pulse { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); flex: none; }
+
+/* Awaiting you */
+.await { display: grid; gap: 12px; padding: 14px 16px; background: var(--surface);
+  border: 2px solid var(--accent); border-radius: 8px; }
+.await .head { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; }
+.await h2 { color: var(--accent); }
+.await.idle { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; padding: 8px 14px;
+  background: transparent; border: 1px dashed var(--line); }
+.await.idle h2 { color: var(--muted); }
+.await .q { font-size: 17px; line-height: 1.45; }
+.docs { display: grid; gap: 8px; }
+.doc { border: 1px solid var(--line); border-radius: 6px; background: var(--bg); min-width: 0; }
+.doc > summary { display: flex; flex-wrap: wrap; gap: 2px 12px; align-items: baseline; padding: 8px 12px;
+  cursor: pointer; background: var(--wash); border-radius: 5px; }
+.doc[open] > summary { border-bottom: 1px solid var(--line); border-radius: 5px 5px 0 0; }
+.doc > summary .path { overflow-wrap: anywhere; font-weight: 500; }
+.doc .md { padding: 12px 14px 16px; }
+summary:focus-visible, a:focus-visible { outline: 2px solid var(--info); outline-offset: 2px; }
+
+/* Rendered markdown */
+.md { display: grid; gap: .65em; min-width: 0; max-width: 78ch; overflow-wrap: break-word; }
+.md > * { margin: 0; min-width: 0; }
+.md h1, .md h2, .md h3, .md h4, .md h5, .md h6 { font-family: var(--display); font-weight: 700;
+  text-transform: none; letter-spacing: .005em; color: var(--ink); margin: .5em 0 0; line-height: 1.15; }
+.md > :first-child { margin-top: 0; }
+.md h1 { font-size: 26px; } .md h2 { font-size: 21px; } .md h3 { font-size: 18px; }
+.md h4, .md h5, .md h6 { font-size: 16px; }
+.md ul, .md ol { padding-left: 1.4em; display: grid; gap: .25em; }
+.md li > ul, .md li > ol { margin-top: .25em; }
+.md code { font-family: var(--mono); font-size: .86em; background: var(--wash); padding: .05em .35em;
+  border-radius: 3px; overflow-wrap: anywhere; }
+.md pre { background: var(--wash); padding: 10px 12px; border-radius: 4px; overflow-x: auto; max-width: 100%; }
+.md pre code { background: none; padding: 0; font-size: 13px; overflow-wrap: normal; }
+.md blockquote { border-left: 3px solid var(--line); padding-left: 12px; color: var(--muted); }
+.md hr { border: 0; border-top: 1px solid var(--line); width: 100%; }
+.md a { color: var(--info); }
+.md .tablewrap table { border-collapse: collapse; font-size: 14px; }
+.md th, .md td { border: 1px solid var(--line); padding: 4px 8px; text-align: left; vertical-align: top; }
+.md th { background: var(--wash); font-weight: 600; }
+pre.plain { white-space: pre-wrap; overflow-wrap: anywhere; font: 13px/1.5 var(--mono); margin: 0; }
+
+/* The line */
+.lines { display: grid; gap: 18px; }
+.line { display: grid; grid-template-columns: minmax(110px, 160px) 1fr; gap: 12px; align-items: start; }
+.line > div:first-child { min-width: 0; }
+.line .psum { grid-column: 1 / -1; color: var(--muted); font-size: 14px; max-width: 78ch; overflow-wrap: anywhere; }
+.track { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); }
+.st { position: relative; display: grid; justify-items: center; gap: 4px; text-align: center; min-width: 0; }
+.st:not(:first-child)::before { content: ""; position: absolute; top: 9px; right: 50%; width: 100%;
+  height: 2px; background: var(--line); }
+.st.done::before, .st.now::before { background: var(--ok); }
+.dot { position: relative; width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--line);
+  background: var(--bg); box-sizing: border-box; }
+.st.done .dot { background: var(--ok); border-color: var(--ok); }
+.st.now .dot { background: var(--accent); border-color: var(--accent);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent) 22%, transparent); }
+.st .name { font-family: var(--display); font-weight: 600; font-size: 16px; }
+.st .sub { font-size: 12.5px; color: var(--muted); overflow-wrap: anywhere; }
+.st.now .name { color: var(--accent); }
+
+/* Board, reviews, risks */
+.grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 22px; align-items: start; }
+.panel { display: grid; gap: 12px; min-width: 0; }
+.waves { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+.wave { display: grid; gap: 10px; align-content: start; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px;
+  display: grid; gap: 8px; }
+.card .t { font-weight: 600; line-height: 1.3; overflow-wrap: anywhere; }
+.row { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; }
+.chip { font-family: var(--mono); font-size: 12px; padding: 1px 8px; border-radius: 999px;
+  border: 1px solid currentColor; white-space: nowrap; }
+.c-ok { color: var(--ok); } .c-info { color: var(--info); } .c-bad { color: var(--bad); }
+.c-acc { color: var(--accent); } .c-mute { color: var(--muted); }
+.tablewrap { overflow-x: auto; max-width: 100%; }
+table.data { width: 100%; border-collapse: collapse; font-size: 14px; }
+.data th, .data td { padding: 6px 0; border-bottom: 1px solid var(--line); vertical-align: top; text-align: left; }
+.data tr > * + * { padding-left: 10px; text-align: right; }
+.data thead th { font-family: var(--display); font-weight: 600; text-transform: uppercase; letter-spacing: .08em;
+  font-size: 12.5px; color: var(--muted); }
+.data .subj { overflow-wrap: anywhere; }
+.note { padding: 12px 14px; background: var(--surface); border: 1px dashed var(--line); color: var(--muted); }
+
+/* Usage windows */
+.meters { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px 18px; }
+.meter { display: grid; gap: 5px; padding: 10px 12px; background: var(--surface); border: 1px solid var(--line);
+  border-radius: 6px; }
+.meter-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.meter .pct { font-family: var(--mono); font-size: 18px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.meter .pct.none { font-size: 13px; color: var(--muted); }
+.bar { height: 8px; border-radius: 4px; background: var(--wash); overflow: hidden; }
+.bar > span { display: block; height: 100%; background: var(--info); border-radius: 4px; }
+.bar > span.mid { background: var(--accent); }
+.bar > span.hi { background: var(--bad); }
+.meter .sub { font-size: 12.5px; color: var(--muted); }
+
+/* Proposals and known issues */
+.props { list-style: none; margin: 0; padding: 0; display: grid; }
+.props li { display: grid; grid-template-columns: 11ch minmax(0, 1fr); gap: 2px 14px; padding: 8px 0;
+  border-bottom: 1px solid var(--line); }
+.props .date { padding-top: 2px; font-variant-numeric: tabular-nums; }
+.props .idea { font-weight: 600; }
+.props .why { color: var(--muted); }
+.props .text { display: grid; gap: 1px; min-width: 0; overflow-wrap: anywhere; }
+
+footer { font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px 18px; }
+@media (prefers-reduced-motion: no-preference) {
+  .st.now .dot, .strip .pulse { animation: pulse 2.2s ease-in-out infinite; }
+  @keyframes pulse { 50% { opacity: .55; } }
+}
+@media (max-width: 720px) {
+  .grid { grid-template-columns: 1fr; }
+  .line { grid-template-columns: 1fr; gap: 8px; }
+  .meta { justify-items: start; text-align: left; }
+  .await { padding: 12px; }
+  .doc .md { padding: 10px 10px 14px; }
+}
+@media (max-width: 480px) {
+  .props li { grid-template-columns: 1fr; }
+}
+</style>
+
+<main>
+  <header>
+    <div>
+      <div class="label">AMC project</div>
+      <h1 id="project">{{project}}</h1>
+      <div class="label" id="scope" hidden></div>
+      <p class="lede" id="lede">Waiting for the first update from Claude Code.</p>
+    </div>
+    <div class="meta">
+      <div class="label">Next command</div>
+      <div class="next" id="next">/amc:intake</div>
+      <div class="muted" id="next-more" hidden></div>
+      <div class="muted" id="updated">Not updated yet</div>
+    </div>
+  </header>
+  <div class="strip"><span class="pulse" aria-hidden="true"></span><span id="activity">This page fills in once /amc:intake records its first step.</span></div>
+  <div class="note" id="note" hidden></div>
+  <section class="await idle" id="await" aria-labelledby="h-await">
+    <div class="head"><h2 id="h-await">Awaiting you</h2></div>
+    <div id="await-body" class="panel"><span class="muted">Nothing right now.</span></div>
+  </section>
+  <section class="panel" aria-labelledby="h-lines"><h2 id="h-lines">The line</h2><div class="lines" id="lines"></div></section>
+  <section class="panel" id="deliverables-panel" aria-labelledby="h-del" hidden><h2 id="h-del">Deliverables</h2><div class="panel" id="deliverables"></div></section>
+  <div class="grid">
+    <section class="panel" aria-labelledby="h-board"><h2 id="h-board">Briefs</h2><div id="board"></div></section>
+    <div class="panel">
+      <section class="panel" aria-labelledby="h-rev"><h2 id="h-rev">Codex reviews</h2><div class="tablewrap" id="reviews"></div></section>
+      <section class="panel" aria-labelledby="h-risk"><h2 id="h-risk">Risks</h2><div id="risks"></div></section>
+    </div>
+  </div>
+  <section class="panel" aria-labelledby="h-use">
+    <h2 id="h-use">Usage windows</h2>
+    <div class="meters" id="meters"></div>
+  </section>
+  <section class="panel" aria-labelledby="h-prop"><h2 id="h-prop">Proposals <span id="prop-count"></span></h2><div id="proposals"></div></section>
+  <section class="panel" aria-labelledby="h-known"><h2 id="h-known">Known issues <span id="known-count"></span></h2><div id="known"></div></section>
+  <footer><span id="branch"></span><span id="stamp"></span><span>Updated by Claude Code at each stage, wave, review lap and question</span></footer>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.1.6/purify.min.js"></script>
+<script>
+(function () {
+  const STAGES = ["plan", "briefs", "build", "merge"];
+  const WINDOWS = [["claude_five_hour", "Claude 5-hour"], ["claude_weekly", "Claude weekly"], ["codex_weekly", "Codex weekly"]];
+  const VERDICT = { "ready": "c-ok", "ready with edits": "c-info", "not ready": "c-bad" };
+  const STATUS = { merged: "c-ok", approved: "c-info", draft: "c-mute" };
+  let state = null, usage = null, awaitKey;
+
+  const arr = v => Array.isArray(v) ? v : [];
+  const obj = v => v && typeof v === "object" && !Array.isArray(v) ? v : null;
+  const num = v => { const n = Number(v); return isFinite(n) ? n : 0; };
+  // The page shows the review's verdict as the reviewer gave it.
+  function verdictText(r) { return r.verdict || "?"; }
+  const verdictClass = r => VERDICT[r.verdict];
+
+  function el(tag, cls, text) {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text !== undefined && text !== null) e.textContent = String(text);
+    return e;
+  }
+  function chip(text, cls) { return el("span", "chip " + (cls || "c-mute"), text); }
+  function fill(id, nodes) { const box = document.getElementById(id); box.replaceChildren(...nodes); }
+  function ago(iso) {
+    const s = Math.max(0, (Date.now() - Date.parse(iso)) / 1000);
+    if (!isFinite(s)) return "";
+    if (s < 60) return "just now";
+    if (s < 3600) return Math.round(s / 60) + " min ago";
+    if (s < 86400) return Math.round(s / 3600) + " h ago";
+    return Math.round(s / 86400) + " d ago";
+  }
+  function note(text) { const n = document.getElementById("note"); n.textContent = text || ""; n.hidden = !text; }
+
+  // Older snapshots lack newer keys; the db document itself is frozen, so copy.
+  function norm(raw) {
+    const s = Object.assign({}, raw);
+    s.intake = obj(s.intake) || {};
+    s.phases = arr(s.phases).map(obj).filter(Boolean).map(p => Object.assign({}, p, {
+      waves: arr(p.waves).map(obj).filter(Boolean).map(w => Object.assign({}, w, { briefs: arr(w.briefs).map(obj).filter(Boolean) })),
+    }));
+    s.awaiting = obj(s.awaiting);
+    s.usage = obj(s.usage);
+    s.proposals = arr(s.proposals).map(obj).filter(Boolean);
+    s.known_issues = arr(s.known_issues).map(obj).filter(Boolean);
+    return s;
+  }
+
+  // Markdown from the project's documents, sanitized; plain text if a library did not load.
+  function md(target, text, breaks) {
+    const M = window.marked, P = window.DOMPurify;
+    let html = null;
+    if (M && typeof M.parse === "function" && P && typeof P.sanitize === "function") {
+      try { html = P.sanitize(M.parse(text, { gfm: true, breaks: breaks, async: false }), { USE_PROFILES: { html: true } }); }
+      catch (e) { html = null; }
+    }
+    if (html === null) { target.replaceChildren(el("pre", "plain", text)); return; }
+    const tpl = document.createElement("template");
+    tpl.innerHTML = html;
+    for (const t of tpl.content.querySelectorAll("table")) { const w = el("div", "tablewrap"); t.replaceWith(w); w.append(t); }
+    for (const a of tpl.content.querySelectorAll("a[href]")) {
+      if (/^https?:/i.test(a.getAttribute("href"))) { a.target = "_blank"; a.rel = "noopener"; }
+      else a.removeAttribute("href");
+    }
+    target.replaceChildren(tpl.content);
+  }
+  function stripFront(text) {
+    const m = /^---\r?\n[\s\S]*?\r?\n---\r?\n?/.exec(text);
+    return (m ? text.slice(m[0].length) : text).trim();
+  }
+
+  function renderAwaiting(s) {
+    const a = s.awaiting;
+    const key = JSON.stringify(a);
+    if (key === awaitKey) return;  // unchanged: keep open documents and scroll positions
+    awaitKey = key;
+    const box = document.getElementById("await");
+    const q = a && typeof a.question === "string" ? a.question.trim() : "";
+    const docs = arr(a && a.documents).map(obj).filter(Boolean);
+    if (!q && !docs.length) {
+      box.className = "await idle";
+      fill("await-body", [el("span", "muted", "Nothing right now.")]);
+      return;
+    }
+    box.className = "await";
+    const nodes = [];
+    if (q) { const qd = el("div", "q md"); md(qd, q, true); nodes.push(qd); }
+    nodes.push(el("p", "muted", "Answer in your Claude Code session."));
+    if (docs.length) {
+      const list = el("div", "docs");
+      list.append(el("div", "label", docs.length === 1 ? "Read before you answer" : docs.length + " documents to read before you answer"));
+      for (const d of docs) {
+        const text = typeof d.markdown === "string" ? stripFront(d.markdown) : "";
+        const det = el("details", "doc"), sum = el("summary"), body = el("div", "md");
+        det.open = docs.length === 1;
+        sum.append(el("span", "mono path", d.path || "document"),
+          el("span", "muted", text ? text.split("\n").length + " lines" : "text not included"));
+        if (text) md(body, text, false);
+        else body.append(el("p", "muted", "This update did not include the document's text."));
+        det.append(sum, body);
+        list.append(det);
+      }
+      nodes.push(list);
+    }
+    fill("await-body", nodes);
+  }
+
+  function station(name, sub, mode) {
+    const s = el("div", "st " + mode);
+    s.append(el("span", "dot"), el("span", "name", name));
+    if (sub) s.append(el("span", "sub", sub));
+    return s;
+  }
+  function line(label, sublabel, stations) {
+    const row = el("div", "line"), head = el("div");
+    head.append(el("h3", "", label));
+    if (sublabel) head.append(el("div", "muted", sublabel));
+    const track = el("div", "track");
+    track.style.setProperty("--n", stations.length);
+    track.append(...stations);
+    row.append(head, track);
+    return row;
+  }
+
+  function renderLines(s) {
+    const rows = [];
+    const intakeMode = s.intake.committed ? "done" : (s.stage === "intake" ? "now" : "");
+    const specOk = s.spec && s.spec.status === "approved";
+    const specMode = specOk ? "done" : (s.stage === "spec" ? "now" : "");
+    const nq = num(s.intake.questions);
+    rows.push(line("Project", null, [
+      station("Intake", nq + " question" + (nq === 1 ? "" : "s"), intakeMode),
+      station("Spec", s.spec ? s.spec.status : "not started", specMode),
+    ]));
+    for (const p of s.phases) {
+      const briefs = p.waves.flatMap(w => w.briefs);
+      const merged = briefs.filter(b => b.status === "merged").length;
+      const subs = {
+        plan: p.plan ? p.plan.status : "", briefs: briefs.length ? briefs.length + " briefs" : "",
+        build: briefs.length ? merged + "/" + briefs.length + " merged" : "", merge: p.closeout ? "closeout written" : "",
+      };
+      const at = p.n === s.active_phase ? STAGES.indexOf(s.stage) : -1;
+      const row = line("Phase " + p.n, p.name, STAGES.map((st, i) => station(
+        st[0].toUpperCase() + st.slice(1), subs[st],
+        p.complete ? "done" : at < 0 ? "" : i < at ? "done" : i === at ? "now" : "")));
+      if (p.plan && p.plan.summary) row.append(el("p", "psum", p.plan.summary));
+      rows.push(row);
+    }
+    if (!s.phases.length) rows.push(el("p", "muted", "Phases appear here once the spec names them."));
+    fill("lines", rows);
+  }
+
+  function focusPhase(s) {
+    return s.phases.find(p => p.n === s.active_phase) || s.phases.filter(p => p.waves.length).pop() || null;
+  }
+
+  function renderBoard(s) {
+    const p = focusPhase(s);
+    if (!p || !p.waves.length) { fill("board", [el("p", "muted", "Briefs appear here once a phase's plan is split into them.")]); return; }
+    const head = el("p", "muted", "Phase " + p.n + " · " + p.name);
+    const waves = el("div", "waves");
+    for (const w of p.waves) {
+      const col = el("div", "wave");
+      col.append(el("div", "label", "Wave " + w.wave));
+      for (const b of w.briefs) {
+        const card = el("div", "card"), row = el("div", "row");
+        row.append(chip(b.status || "unknown", STATUS[b.status]));
+        if (b.model) row.append(el("span", "mono muted", b.model + (b.effort ? " · " + b.effort : "")));
+        if (b.laps) row.append(chip(b.laps + (b.laps === 1 ? " lap" : " laps") + (b.verdict ? " · " + verdictText(b) : ""), verdictClass(b)));
+        card.append(el("div", "t", b.title || b.slug), row);
+        col.append(card);
+      }
+      waves.append(col);
+    }
+    fill("board", [head, waves]);
+  }
+
+  function renderReviews(s) {
+    const rows = Object.entries(obj(s.reviews) || {});
+    for (const p of s.phases) rows.push(...Object.entries(obj(p.reviews) || {}));
+    if (!rows.length) { fill("reviews", [el("p", "muted", "No Codex review laps yet.")]); return; }
+    const table = el("table", "data"), body = el("tbody");
+    for (const [subject, v] of rows) {
+      const r = obj(v) || {}, tr = el("tr"), a = el("td", "mono subj", subject), b = el("td");
+      b.append(chip((r.laps ?? "?") + (r.laps === 1 ? " lap" : " laps") + " · " + verdictText(r), verdictClass(r)));
+      tr.append(a, b); body.append(tr);
+    }
+    table.append(body);
+    fill("reviews", [table]);
+  }
+
+  function renderRisks(s) {
+    const groups = [];
+    const add = (label, h) => {
+      if (!obj(h)) return;
+      const row = el("div", "row");
+      row.append(el("span", "label", label),
+        chip((h.high ?? "?") + " high", h.high ? "c-bad" : "c-mute"),
+        chip((h.medium ?? "?") + " medium", h.medium ? "c-acc" : "c-mute"),
+        chip((h.low ?? "?") + " low", "c-mute"));
+      groups.push(row);
+    };
+    add("Spec", s.risks);
+    for (const p of s.phases) add("Phase " + p.n, p.risks);
+    fill("risks", groups.length ? groups : [el("p", "muted", "The risk check runs after a spec or plan is drafted, before review.")]);
+  }
+
+  function toDate(v) {
+    if (v === null || v === undefined || v === "") return null;
+    if (typeof v === "number" || /^\d+(\.\d+)?$/.test(String(v))) {
+      const n = Number(v);
+      return new Date(n < 1e12 ? n * 1000 : n);  // epoch seconds (milliseconds if that large)
+    }
+    const t = Date.parse(v);
+    return isFinite(t) ? new Date(t) : null;
+  }
+  function resets(d) {
+    const m = Math.round((d.getTime() - Date.now()) / 60000);
+    if (!isFinite(m)) return "Reset time unknown";
+    const at = d.toLocaleString([], { weekday: "short", hour: "2-digit", minute: "2-digit" });
+    if (m <= 0) return "Reset due " + at;
+    if (m < 60) return "Resets in " + m + " min · " + at;
+    const h = Math.floor(m / 60);
+    if (h < 48) return "Resets in " + h + " h" + (m % 60 ? " " + (m % 60) + " min" : "") + " · " + at;
+    return "Resets in " + Math.floor(h / 24) + " d" + (h % 24 ? " " + (h % 24) + " h" : "") + " · " + at;
+  }
+  function meter(label, w) {
+    const r = obj(w), raw = r ? r.pct : null;
+    const pct = raw === null || raw === undefined || raw === "" || !isFinite(Number(raw)) ? null : Number(raw);
+    const box = el("div", "meter"), top = el("div", "meter-top");
+    top.append(el("span", "label", label),
+      el("span", pct === null ? "pct none" : "pct", pct === null ? "unknown" : (pct < 10 ? pct.toFixed(1).replace(/\.0$/, "") : Math.round(pct)) + "%"));
+    const bar = el("div", "bar"), f = el("span", pct === null ? "" : pct >= 90 ? "hi" : pct >= 75 ? "mid" : "");
+    f.style.width = (pct === null ? 0 : Math.max(0, Math.min(100, pct))) + "%";
+    bar.append(f);
+    bar.setAttribute("role", "meter"); bar.setAttribute("aria-label", label + " window used");
+    bar.setAttribute("aria-valuemin", "0"); bar.setAttribute("aria-valuemax", "100");
+    if (pct !== null) bar.setAttribute("aria-valuenow", String(pct));
+    const d = r ? toDate(r.resets_at) : null;
+    box.append(top, bar, el("div", "sub", pct === null ? "No reading yet" : d ? resets(d) : "Reset time unknown"));
+    return box;
+  }
+  function renderMeters(u) {
+    const ws = obj(u && u.windows) || {};
+    fill("meters", WINDOWS.map(([k, label]) => meter(label, ws[k])));
+  }
+
+  function renderUsage(s) { usage = s.usage; renderMeters(usage); }
+
+  function renderProposals(s) {
+    const list = s.proposals;
+    document.getElementById("prop-count").textContent = list.length ? "(" + list.length + ")" : "";
+    if (!list.length) { fill("proposals", [el("p", "muted", "No proposals yet. Ideas nobody has agreed to build go in docs/PROPOSALS.md.")]); return; }
+    const ul = el("ul", "props");
+    for (const p of list) {
+      const li = el("li"), t = el("div", "text");
+      t.append(el("span", "idea", p.idea || ""));
+      if (p.why) t.append(el("span", "why", p.why));
+      li.append(el("span", "mono muted date", p.date || "undated"), t);
+      ul.append(li);
+    }
+    fill("proposals", [ul]);
+  }
+
+  function renderKnown(s) {
+    const list = s.known_issues;
+    document.getElementById("known-count").textContent = list.length ? "(" + list.length + ")" : "";
+    if (!list.length) { fill("known", [el("p", "muted", "No known issues. An issue the user decided to leave open goes in docs/KNOWN-ISSUES.md.")]); return; }
+    const ul = el("ul", "props");
+    for (const k of list) {
+      const li = el("li"), t = el("div", "text");
+      t.append(el("span", "idea", k.issue || ""));
+      const detail = [k.where, k.why && "not now: " + k.why, k.when && "fix when: " + k.when].filter(Boolean).join(" · ");
+      if (detail) t.append(el("span", "why", detail));
+      li.append(el("span", "mono muted date", k.date || "undated"), t);
+      ul.append(li);
+    }
+    fill("known", [ul]);
+  }
+
+  // The active deliverable and the finished ones. Before the first deliverable there is none,
+  // and the panel stays hidden.
+  function renderDeliverables(s) {
+    const dv = obj(s.deliverable);
+    const scope = document.getElementById("scope"), more = document.getElementById("next-more");
+    scope.hidden = !dv;
+    scope.textContent = dv ? "Deliverable " + (dv.id || "?") + (dv.title ? " · " + dv.title : "") : "";
+    more.hidden = !(s.stage === "done" && s.next_deliverable);
+    more.textContent = more.hidden ? "" : "Next deliverable: " + s.next_deliverable + " <idea>";
+    document.getElementById("deliverables-panel").hidden = !dv;
+    const rows = (dv ? arr(s.deliverables).map(obj).filter(Boolean) : []).map(d => {
+      const row = el("div", "row");
+      row.append(chip(String(d.id || "?"), d.active ? "c-acc" : d.complete ? "c-ok" : "c-mute"), el("span", "", String(d.title || "")),
+        el("span", "muted", d.complete ? "complete" : d.active ? "in progress" : "not complete"));
+      return row;
+    });
+    fill("deliverables", rows);
+  }
+
+  function render() {
+    if (!state) return;
+    const s = norm(state);
+    document.getElementById("project").textContent = s.project || "AMC project";
+    document.getElementById("lede").textContent = (s.spec && s.spec.summary) || "Intake in progress: the spec is written once the interview ends.";
+    document.getElementById("next").textContent = s.next || "All phases done";
+    document.getElementById("activity").textContent = s.activity || (s.stage ? "Stage: " + s.stage : "");
+    document.getElementById("branch").textContent = s.branch ? "Branch " + s.branch : "";
+    // The update time, and the source revision once status carries one (the plan's H1).
+    document.getElementById("stamp").textContent = (s.revision ? "Revision " + String(s.revision).slice(0, 12) + " · " : "") +
+      (s.generated_at ? "updated " + new Date(s.generated_at).toLocaleString() : "");
+    tick();
+    for (const f of [renderDeliverables, renderAwaiting, renderLines, renderBoard, renderReviews, renderRisks, renderUsage, renderProposals, renderKnown]) {
+      try { f(s); } catch (e) { console.error("progress page:", f.name, e); }
+    }
+  }
+  function tick() {
+    if (state && state.generated_at) document.getElementById("updated").textContent = "Updated " + ago(state.generated_at);
+    if (usage) renderMeters(usage);
+  }
+  setInterval(tick, 30000);
+  renderMeters(null); renderProposals({ proposals: [] }); renderKnown({ known_issues: [] });
+
+  async function start() {
+    const c = window.claude;
+    if (!c || typeof c.use !== "function") { note("Open this page on claude.ai to see the project's live progress."); return; }
+    const db = await c.use("db");
+    if (!db) { note("Live progress isn't available in this view. Open the page on claude.ai while signed in."); return; }
+    let timer = setTimeout(() => note(state ? "Showing the last saved state; live updates can't be reached yet." : "Can't reach the project data yet. It appears once Claude Code writes the first update."), 10000);
+    db.doc("state/current").onSnapshot(snap => {
+      if (!snap.metadata.fromCache) { clearTimeout(timer); note(""); }
+      if (snap.exists) { state = snap.data(); render(); }
+    }, () => { clearTimeout(timer); note("Live updates stopped. Reload the page to reconnect."); });
+  }
+  start();
+})();
+</script>

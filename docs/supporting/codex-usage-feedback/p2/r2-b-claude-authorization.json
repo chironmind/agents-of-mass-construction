@@ -1,0 +1,32 @@
+{
+  "status": "authorized-for-one-requested-Claude-review",
+  "owner_message": "Feel free to send this to Claude for review",
+  "context": "Reply to the saved R2-B implementation checkpoint and explicit notice that both normal usage gates stop.",
+  "scope": "R2-B implementation lap 1 of its existing three; required finite Claude profile qualification",
+  "interpretation": "The instruction selects Claude for this review despite the just-reported weekly gate. It does not approve the pending six-review Codex allowance.",
+  "execution_bounds_selected_by_orchestrator": {
+    "provider": "claude",
+    "model": "claude-opus-5-5",
+    "effort": "xhigh",
+    "claude_weekly_max": 100,
+    "save_reserve_pct": 3,
+    "default_lap_pct": 1,
+    "claude_five_hour_max": 90,
+    "expires_at": 1794639600,
+    "expires_utc": "2026-11-14T07:00:00Z",
+    "formal_reviews": 1,
+    "qualification": "At most one finite six-case product qualification run; reuse a completed bound receipt if present"
+  },
+  "unchanged": [
+    "600000-byte complete-packet ceiling including 12000-byte transport reserve",
+    "All context/output/host/safety reserves",
+    "Normal short-window limits and 3% saved reserve",
+    "No Codex allowance; no extra R0 or R2 laps",
+    "No product/root settings changes, installation, push, publication or merge"
+  ],
+  "mechanism": "Temporary ignored fixture usage override during the authorized command only; restore original bytes in finally. Record normal/scoped usage with the actual native result.",
+  "bindings": {
+    "docs/supporting/codex-usage-feedback/p2/r2-b-implementation-validation.json": "d127131e49ffa6ec8c6388752592b4f109172bf8c5043798ad84fe9d9a6430d4",
+    "docs/supporting/codex-usage-feedback/p2/r2-entry-gate.json": "9378e1de3e445e54beb5f9201b161afa69ca5761faad6b88684405a41d4e3dcd"
+  }
+}

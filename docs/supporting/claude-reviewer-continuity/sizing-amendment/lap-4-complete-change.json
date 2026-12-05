@@ -1,0 +1,2952 @@
+{
+  "format": "complete-code-diff-and-lossless-json-before-images",
+  "baseline_review_commit": "ed754fd8ff09f0ee28dc4f2384189b701b911079",
+  "instructions": "All lap3 files remain immutable. For source, prose, tests and new files, segments are the COMPLETE zero-context before/after diff: every removed line and header is literal; source segments are exact added lines from the supplied full current file, prefix +, 1-based start/count. For changed existing JSON files, json_changes instead supplies the ENTIRE original typed value plus its exact serialization, paired with the FULL current JSON in this same packet. Compare every member; nothing is omitted or summarized. Each original JSON byte stream was reconstructed and matched before_sha256; both full states are present. JSON whitespace normalization matches the packet framing. The aggregate raw git diff hash covers ALL file changes including those JSON files.",
+  "file_mapping": [
+    {
+      "before": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-3/candidate-proposal.md",
+      "before_sha256": "d3dd4adc7bf91f92b059f28de8fe082dd8bf08ed5ec468f61e34b95251b00d56",
+      "after": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/candidate-proposal.md",
+      "after_sha256": "1ff3faa27e83beede65ea89b7d60c60009131b1bb010e4f4b383c2031e64f8a8"
+    },
+    {
+      "before": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-3/estimate.json",
+      "before_sha256": "f31f68c229d678d871203d9713732c9be4646f6b2bbf978b89acb5a2d6a310c9",
+      "after": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/estimate.json",
+      "after_sha256": "006dd050209472da8e0e971cfb103c3ec1ee304f638a93bcdda29791ebfebf8e"
+    },
+    {
+      "before": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-3/fix-map.json",
+      "before_sha256": "7da67b849c8aa87b7b8fcd5c6d825c3422bf41c69d0b3acdd94dbb3bb616eb70",
+      "after": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/fix-map.json",
+      "after_sha256": "4ef9cdff1bf469ddfad48b29fb03ebb1b2af23c4af5d99fc6731db2783c3daac"
+    },
+    {
+      "before": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-3/forecast.json",
+      "before_sha256": "5d4a71dfbf49becfef866155d27ee1f24b5597b622914a425ce2cdf64b204136",
+      "after": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/forecast.json",
+      "after_sha256": "46960fdc4bfbc784f0f0b6af7f11c2429a9a094276a3a929675919957d63ffeb"
+    },
+    {
+      "before": null,
+      "before_sha256": null,
+      "after": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/instructions-docs.draft.txt",
+      "after_sha256": "882af23f34cfd20bade5c1f9c065aadc9736dc52499be8ac8071e10d6284b412"
+    },
+    {
+      "before": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-3/manifest.json",
+      "before_sha256": "c71afcea9873def91c9dbf3673b1c4b85f33f35d2554369c8ebeff936fa298fe",
+      "after": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/manifest.json",
+      "after_sha256": "df450b502f124d64b85216b1fe3f2ee5efc06c1efcfd986adad0d832b98b3e2d"
+    },
+    {
+      "before": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-3/measure_lap3.py",
+      "before_sha256": "f8ad7de3818508f95b853d6693b3b51dd5704befe1c572ae5c77376106975715",
+      "after": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/measure_lap4b.py",
+      "after_sha256": "36f6a5902b5783f630e2a0c383faffd6be4c4a21dea2cc07be87caebd649067f"
+    },
+    {
+      "before": null,
+      "before_sha256": null,
+      "after": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/rc2-code-split-declaration.json",
+      "after_sha256": "4a574da928f18a29800c8ca320bb06cc753a23bab0ea052bf84cbccc59d9018b"
+    },
+    {
+      "before": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-3/rc2_code_split.py",
+      "before_sha256": "0290c58bc1cccda7eb8a724f9349a35db325328a45564098f6abd3a6e05acd8f",
+      "after": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/rc2_code_split.py",
+      "after_sha256": "75317352866ea75f05598a126dd3361e021229ca67232049762155d745fcb075"
+    },
+    {
+      "before": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-3/responses.md",
+      "before_sha256": "36a9cba52d661f65e0c0855968dee1488245e1639f958c1d5061c328f4a474f8",
+      "after": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/responses.md",
+      "after_sha256": "c38f1b4843ebf1ac5db80122e4b46802f6f74b130507aaf1477836e8e527d48c"
+    },
+    {
+      "before": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-3/selection.json",
+      "before_sha256": "446257861a7c1ba2e51b8058b51458962085188ada220e90dc4fab20311ef07f",
+      "after": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/selection.json",
+      "after_sha256": "e76664ad0d6fba9a9946f6156d7a742df08313dc3ab7d7c0fa13ef325fbccc67"
+    },
+    {
+      "before": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-3/test_lap3.py",
+      "before_sha256": "1d4b2ca823d6b6e42f9eb06f0526dab53ad3c07aec495a4e011ae6d7a786e8a0",
+      "after": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/test_lap4b.py",
+      "after_sha256": "eddb900b4cfcab784c66be00f952f3dd57432c10bb25e8ea1b7762614d3a9d23"
+    }
+  ],
+  "segments": [
+    {
+      "literal": "diff --git a/docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-3/candidate-proposal.md b/docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/candidate-proposal.md\nindex b5b9bad5..f7e4e2ce 100644\n--- a/docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-3/candidate-proposal.md\n+++ b/docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/candidate-proposal.md\n@@ -7 +7 @@ status: proposal\n-# RC2-code split: corrected proposal (sizing amendment, lap 3)\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/candidate-proposal.md",
+      "start": 7,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -10 +10 @@ status: proposal\n-- **Corrects:** lap-2's candidate (signed at `7a2f77d8`) for the open findings L1-1, L1-3 and L1-5, restated as L2-1, L2-2 and L2-3. See `responses.md` and `fix-map.json`.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/candidate-proposal.md",
+      "start": 10,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -15 +15 @@ status: proposal\n-- **Pinned at:** `155b84c0`.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/candidate-proposal.md",
+      "start": 15,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -20,8 +20,11 @@ status: proposal\n-**A1. Subjects and authority.**\n-- RC2-code is split into two children:\n-  - `RC2-code/transport`: subject `rc2-code-transport`, allocation 3;\n-  - `RC2-code/host`: subject `rc2-code-host`, allocation 2, the `cross_part` child.\n-- The split is declared in `rc2-code-split-declaration.draft.json`. It takes effect only when two records bind this text's, the declaration's and `selection.json`'s sha256:\n-  - an owner decision, `sizing-amendment/decision.md`;\n-  - an adoption record, `sizing-amendment/adoption.json`.\n-- The 3+2 allocation is the unchanged five-lap budget. Nothing resets and no lap is added. Allocations are fixed once a child's ledger exists.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/candidate-proposal.md",
+      "start": 20,
+      "count": 11,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -40,3 +43,4 @@ status: proposal\n-- **Authoritative binding.** Before dispatch, `rc2_code_split.bind` records from git, at one commit:\n-  - the candidate: the commit, the whole `claude/` tree, and `common/` and `codex/` trees equal to the pinned base;\n-  - the complete packet-input manifest: the path, sha256 and bytes of every input, each committed there.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/candidate-proposal.md",
+      "start": 43,
+      "count": 4,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -44,3 +48,9 @@ status: proposal\n-  It refuses a missing commit, an uncommitted input or a required input left out (`selection.json` `fixed` and `generated`).\n-- **Lap metadata.** `work_review_scope` holds the admitted scope (parent, parent limit, child, subject, lap, limit, `cross_part`, declaration sha256) and that binding, and `revisions.head` equals the bound commit.\n-- **Recording and settlement recompute.** `record` and `gate` recompute the binding from git and refuse any difference, such as a fabricated commit, a stale or altered input, or a nonexistent path. They never trust a caller's or the metadata's values.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/candidate-proposal.md",
+      "start": 48,
+      "count": 9,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -53,2 +63,2 @@ status: proposal\n-  2. `test_lap3.py` passes;\n-  3. `measure_lap3.py --mode adopted --revision <adoption commit>` shows every child's L1 fitting and no forecast lap HIGH. It reads every input from that commit, checks baseline trees separately, refuses differing working copies or an unverified adoption, and never falls back to draft. `--mode draft` is labelled DRAFT and cannot satisfy this gate;\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/candidate-proposal.md",
+      "start": 63,
+      "count": 2,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -58,11 +68,5 @@ status: proposal\n-**A3. Ownership and the cross-part review.**\n-- **Transport owns:**\n-  - files: `amc_codex_rpc.py`, `amc_codex_review.py` and `test_codex_review.py`;\n-  - behaviour: plan \u00a73, \u00a76.2\u2013\u00a76.9 (the wrapper and recording transaction included), \u00a77 (product) and tests 1\u201315;\n-  - every finding on those, except integration findings.\n-- **Host owns:**\n-  - files: the seven modified files and `rc2-native-qualification.json`;\n-  - behaviour: \u00a76.1, \u00a76.10, \u00a76.11, \u00a78 and tests 16\u201320.\n-- **Host is `cross_part`.** It performs the independent review of every agreement between the parts:\n-  - `register` and the handlers;\n-  - the manifest, sidecar and receipt fields against the usage reader;\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/candidate-proposal.md",
+      "start": 68,
+      "count": 5,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -71,4 +75,3 @@ status: proposal\n-  - test 19;\n-  - the glossary terms;\n-  - the receipt N1\u2013N7 at the exact candidate binding.\n-- **Integration findings.** Host owns every integration finding, even when the fix changes transport code. An integration finding is one about an agreement between the parts or their joint native evidence.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/candidate-proposal.md",
+      "start": 75,
+      "count": 3,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -77,0 +81 @@ status: proposal\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/candidate-proposal.md",
+      "start": 81,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -86,2 +90,3 @@ status: proposal\n-  - **Transport sees host:** `register`, `_usage_paths` and `read_windows` (at the pin: 20 definitions, `SNAPSHOT_MAX_AGE` included), plus the 7,000-byte growth allowance.\n-  - **Host sees transport:** the referenced and token roots, within 20,000 bytes.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/candidate-proposal.md",
+      "start": 90,
+      "count": 3,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -100,21 +105,13 @@ status: proposal\n-**A5. Candidate, repair and review sequence.** The candidate's identity is the whole `claude/` tree. Each cycle k runs these steps:\n-1. **Freeze** candidate C_k as a commit, and record its trees.\n-2. **Refresh** the selections, the change map, each child's check results and each child's evidence digests.\n-3. **Check.** All three suites pass separately, `claude plugin validate` and `plugin details` show 8 skills and 5 agents, and the inventory check passes.\n-4. **Requalify.** Every repair reruns these checks and N1\u2013N7 at C_k before the next lap.\n-5. **Find stale laps.** A child's earlier lap is stale when C_k's `claude/` tree differs from the tree it reviewed, or when any of its evidence digests differ.\n-   - So every product change, in either child's files, tests included, makes every earlier ready lap stale.\n-   - Each stale child needs a follow-up lap.\n-6. **Measure** each packet to be dispatched. If it does not fit, stop.\n-7. **Dispatch in this order.**\n-   - Transport reviews alone while it is not ready and has at least two laps left.\n-   - Host's first lap runs at the first candidate where transport is ready, or where transport has one lap left.\n-   - At that candidate, both children review the same tree.\n-   - After any repair, both children review the new tree.\n-8. **Settle** when all of these hold at one final tree:\n-   - each child's last lap is ready;\n-   - each has zero canonical open findings (`read_open_findings` of its last `review.md`, enforced by `rc2_code_split.gate`);\n-   - each reviewed that tree and its final packet's evidence digests;\n-   - the three suites pass;\n-   - N1\u2013N7 PASS at that binding.\n-9. **Stop for one plain owner question (RULE-12)** if a needed follow-up lap does not exist, if the shared budget is spent, or if a packet does not fit. A ready lap is never carried across a changed tree or changed evidence, and laps are never added.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/candidate-proposal.md",
+      "start": 105,
+      "count": 13,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -122 +119 @@ status: proposal\n-**Settling paths within 3+2.** T is transport and H is host. Each repair makes a new tree, and each Q is a 12-call requalification.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/candidate-proposal.md",
+      "start": 119,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -124 +121 @@ status: proposal\n-| Path | Laps | Codex calls |\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/candidate-proposal.md",
+      "start": 121,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -126,5 +123,3 @@ status: proposal\n-| C1: T1 ready, then H1 ready | 2 | Q + 2 = 14 |\n-| C1: T1 ready, H1 not; C2: T2 and H2 ready | 4 | Q + 2 + Q + 2 = 28 |\n-| C1: T1 not; C2: T2 ready, then H1 ready | 3 | Q + 1 + Q + 2 = 27 |\n-| C1: T1 not; C2: T2 ready, H1 not; C3: T3 and H2 ready | 5 | Q + 1 + Q + 2 + Q + 2 = 41 |\n-| C1: T1 not; C2: T2 not; C3: T3 and H1 ready | 4 | Q + 1 + Q + 1 + Q + 2 = 40 |\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/candidate-proposal.md",
+      "start": 123,
+      "count": 3,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -132 +127,7 @@ status: proposal\n-**When a repair cannot settle.** Any further repair after the last laps of these paths cannot settle within the allocation, because it makes the tree stale for a child with no lap left. This holds even for a test-only or minor fix after the lap limit. Such a repair goes to the owner as one plain question.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/candidate-proposal.md",
+      "start": 127,
+      "count": 7,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -154 +155 @@ These are \u00a712 only:\n-All figures come from `measure_lap3.py --mode draft`, which is labelled DRAFT: it ran at the pin, with no adoption committed. Before code, the gate needs `--mode adopted --revision <adoption commit>`. Each child's packet is exactly `selection.json`'s fixed and generated inputs, `selection.json` and the real selector outputs included. These are forecasts, not admissions; each dispatch measures its exact packet.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/candidate-proposal.md",
+      "start": 155,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -156,4 +157,9 @@ All figures come from `measure_lap3.py --mode draft`, which is labelled DRAFT: i\n-| Child | S + 12,000 | L1 (lower-bound projection) | L2 | L3 |\n-|---|---|---|---|---|\n-| transport (allocation 3) | 514,902 | 518,314, LOW, headroom 81,686 | 578,215, MEDIUM, headroom 21,785 | 378,955, LOW |\n-| host (allocation 2, cross_part) | 479,952 | 483,335, LOW, headroom 116,665 | 543,236, MEDIUM | \u2014 |\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/candidate-proposal.md",
+      "start": 157,
+      "count": 9,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -161,5 +167 @@ All figures come from `measure_lap3.py --mode draft`, which is labelled DRAFT: i\n-Notes on the table:\n-- **Host L2, conservative.** Counting the change map's growth from a repair gives 575,909, MEDIUM, headroom 24,091.\n-- **Host's first lap after transport repairs:** 494,226, LOW.\n-- **Context-limited chunking** adds 408 bytes per extra chunk: transport L2 becomes 578,623, still MEDIUM.\n-- **Margins are thin.** HIGH starts below 20,000 bytes of headroom. Transport L2 (578,215) has 21,785 bytes of headroom below the 600,000 ceiling, so 1,785 above the HIGH threshold; context-limited (578,623), 21,377 of headroom, so 1,377 above HIGH. Host's conservative L2 (575,909) has 24,091 of headroom, so 4,091 above HIGH.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/candidate-proposal.md",
+      "start": 167,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -167 +169,4 @@ Notes on the table:\n-**Context window.** At 475,000, the final demand is:\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/candidate-proposal.md",
+      "start": 169,
+      "count": 4,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -169,4 +174 @@ Notes on the table:\n-| Child | At 3.699 bytes/token | At 3.0 bytes/token | Result |\n-|---|---|---|---|\n-| transport | 403,504 | 435,350 | fits |\n-| host | 394,048 | 423,540 | fits |\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/candidate-proposal.md",
+      "start": 174,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -174,6 +176,6 @@ Notes on the table:\n-**Refinements used to stay out of HIGH.** All are attributed in `selection.json`, and each omitted range is quoted complete in the other child:\n-- transport no longer quotes plan lines 1\u20136, the \u00a74 records list (235\u2013248), \u00a77 \"In this work\" (634\u2013645), \u00a711, or lines 1034\u20131071, nor O1's `exec_surface`, `continuation` and `matches_rc1_schema_facts`;\n-- host no longer quotes \u00a73 item 3's transport-mechanism bullets (152\u2013167);\n-- neither quotes \u00a710 step 1 (818\u2013866), the completed and signed pre-code definitions, whose outcomes are the supplied records;\n-- host quotes only the review subparser and register merge of `main()`;\n-- the prose in `selection.json` is compressed.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/candidate-proposal.md",
+      "start": 176,
+      "count": 6,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -182,3 +184,3 @@ Notes on the table:\n-- The last numeric reading is O2's 23%; the sizing reviews recorded none.\n-- Three calls since leave 65 admissible under the strict gate.\n-- Worst case is 8 amendment-review calls plus 53 code calls, 61 in total, with 4 to spare.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/candidate-proposal.md",
+      "start": 184,
+      "count": 3,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -187,2 +189,2 @@ Notes on the table:\n-- `python3 -I -B docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-3/measure_lap3.py --mode draft`\n-- `python3 -I -B -m unittest discover -s docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-3 -p test_lap3.py`\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/candidate-proposal.md",
+      "start": 189,
+      "count": 2,
+      "prefix": "+"
+    },
+    {
+      "literal": "diff --git a/docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/instructions-docs.draft.txt b/docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/instructions-docs.draft.txt\nnew file mode 100644\nindex 00000000..17371cc3\n--- /dev/null\n+++ b/docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/instructions-docs.draft.txt\n@@ -0,0 +1,7 @@\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/instructions-docs.draft.txt",
+      "start": 1,
+      "count": 7,
+      "prefix": "+"
+    },
+    {
+      "literal": "diff --git a/docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-3/measure_lap3.py b/docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/measure_lap4b.py\nindex 3d868bb1..e2d79751 100644\n--- a/docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-3/measure_lap3.py\n+++ b/docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/measure_lap4b.py\n@@ -1 +1 @@\n-\"\"\"Work-only RC2-code split sizing, lap-3 correction. No model call, no quota refresh, no product edit.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/measure_lap4b.py",
+      "start": 1,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -3,2 +3,2 @@\n-  python3 -I -B measure_lap3.py --mode draft   [--revision R]   # before adoption, labelled draft\n-  python3 -I -B measure_lap3.py --mode adopted --revision R     # R = the committed adoption commit\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/measure_lap4b.py",
+      "start": 3,
+      "count": 2,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -6,7 +6,6 @@\n-Draft: R defaults to selection.json's pinned_revision; this correction's own files come from the\n-working tree; requirements are the proposal's marked part; adoption and decision are allowances.\n-Adopted: every input, selection.json and the lap-3 files are read from R; working copies must equal\n-R; rc2_code_split.adopted must verify the adoption record and every binding; nothing falls back to\n-draft. Baseline trees are checked separately from R. Each child's packet is exactly selection.json's\n-fixed plus generated inputs; surfaces resolve every declared root and consumer reference or stop.\n-Writes estimate.json, forecast.json, manifest.json and fix-map.json to --out (default: here).\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/measure_lap4b.py",
+      "start": 6,
+      "count": 6,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -20 +19 @@ REPO = HERE.parents[4]\n-sys.path.insert(0, str(HERE))\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/measure_lap4b.py",
+      "start": 19,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -25,2 +24,2 @@ OWN = 'docs/supporting/claude-reviewer-continuity/'\n-LAP3, LAP2 = OWN + 'sizing-amendment/lap-3/', OWN + 'sizing-amendment/lap-2/'\n-WORK = REPO / 'docs/supporting/codex-usage-feedback/dump/rc2-implementation/sizing-lap3-author/work'\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/measure_lap4b.py",
+      "start": 24,
+      "count": 2,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -30,2 +29,3 @@ sha, cycled = s2.sha, s2.cycled\n-CEILING, RESERVE, FACTOR = 600000, 12000, round(84948 / 78000, 4)\n-REPAIR, FINDINGS, REFRESH, FIX_DIFF = 30000, 15000, 10000, 2 * 30000 + 15000\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/measure_lap4b.py",
+      "start": 29,
+      "count": 3,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -33 +33 @@ GENERATED_ONLY = ('estimate.json', 'forecast.json', 'manifest.json', 'fix-map.js\n-CTX = {}                                        # root, revision, mode, selection, adoption\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/measure_lap4b.py",
+      "start": 33,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -37,2 +37 @@ def read(path):\n-    \"\"\"Committed bytes at the measurement revision; draft mode takes this correction from the working tree.\"\"\"\n-    if CTX['mode'] == 'draft' and path.startswith(LAP3):\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/measure_lap4b.py",
+      "start": 37,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -44 +43 @@ def present(path):\n-    if CTX['mode'] == 'draft' and path.startswith(LAP3):\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/measure_lap4b.py",
+      "start": 43,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -53,2 +52 @@ def configure(root, revision, mode, adoption_path=None, allow_synthetic=False):\n-    working_sel = (root / LAP3 / 'selection.json').read_bytes()\n-    pinned = json.loads(working_sel)['pinned_revision']\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/measure_lap4b.py",
+      "start": 52,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -60 +58 @@ def configure(root, revision, mode, adoption_path=None, allow_synthetic=False):\n-        for p in sorted(q.relative_to(root).as_posix() for q in (root / LAP3).iterdir() if q.is_file() and q.name not in GENERATED_ONLY):\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/measure_lap4b.py",
+      "start": 58,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -63,2 +61,2 @@ def configure(root, revision, mode, adoption_path=None, allow_synthetic=False):\n-    SEL = json.loads(read(LAP3 + 'selection.json'))\n-    CTX['sel'] = SEL\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/measure_lap4b.py",
+      "start": 61,
+      "count": 2,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -66 +64 @@ def configure(root, revision, mode, adoption_path=None, allow_synthetic=False):\n-    if trees != SEL['product_trees']:\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/measure_lap4b.py",
+      "start": 64,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -68 +66 @@ def configure(root, revision, mode, adoption_path=None, allow_synthetic=False):\n-    if sha(read(SEL['plan']['path'])) != SEL['plan']['sha256']:\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/measure_lap4b.py",
+      "start": 66,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -70 +68 @@ def configure(root, revision, mode, adoption_path=None, allow_synthetic=False):\n-    al = SEL['both']['allowances']\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/measure_lap4b.py",
+      "start": 68,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -73,3 +71,2 @@ def configure(root, revision, mode, adoption_path=None, allow_synthetic=False):\n-        a = split.adopted(root, rev, path, allow_synthetic=allow_synthetic)\n-        if not a:\n-            raise ValueError(f'adopted mode: no committed adoption record at {path}')\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/measure_lap4b.py",
+      "start": 71,
+      "count": 2,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -78,2 +75,2 @@ def configure(root, revision, mode, adoption_path=None, allow_synthetic=False):\n-        want = {'selection': LAP3 + 'selection.json', 'proposal': SEL['both']['requirements']['draft'],\n-                'declaration': LAP2 + 'rc2-code-split-declaration.draft.json', 'base_plan': SEL['plan']['path']}\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/measure_lap4b.py",
+      "start": 75,
+      "count": 2,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -83 +80,2 @@ def configure(root, revision, mode, adoption_path=None, allow_synthetic=False):\n-        CTX['adoption'] = dict(a, decision=binds['decision']['path'])\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/measure_lap4b.py",
+      "start": 80,
+      "count": 2,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -86 +84,2 @@ def configure(root, revision, mode, adoption_path=None, allow_synthetic=False):\n-    s2.head_bytes = read                        # the step-2 framing helpers read the same revision\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/measure_lap4b.py",
+      "start": 84,
+      "count": 2,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -92 +91 @@ def ser(raw):\n-    return math.ceil(raw * FACTOR)\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/measure_lap4b.py",
+      "start": 91,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -97 +96 @@ def risk(total):\n-    return room, 'HIGH' if room < 20000 else 'MEDIUM' if room < 60000 else 'LOW'\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/measure_lap4b.py",
+      "start": 96,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -127,3 +126,22 @@ def interfaces(names):\n-def surface(name):\n-    \"\"\"Resolve every declared root and consumer reference before selecting; refuse what does not resolve.\"\"\"\n-    S, s = CTX['sel'], CTX['sel'][name]['surface']\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/measure_lap4b.py",
+      "start": 126,
+      "count": 22,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -169 +187,2 @@ def surface(name):\n-def build(name, work):\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/measure_lap4b.py",
+      "start": 187,
+      "count": 2,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -171,2 +190,5 @@ def build(name, work):\n-    inputs = S['inputs_dir'].replace('<subject>', c['subject']).replace('<n>', '1')\n-    mirror = work / 'mirror' / name\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/measure_lap4b.py",
+      "start": 190,
+      "count": 5,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -175 +197 @@ def build(name, work):\n-    files, rows, info = {}, [], {}\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/measure_lap4b.py",
+      "start": 197,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -186,0 +209 @@ def build(name, work):\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/measure_lap4b.py",
+      "start": 209,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -188 +211,3 @@ def build(name, work):\n-    put(s2.SCHEMA, read(s2.SCHEMA), 'measured', evidence=False, row=False)   # mirror copy for the outputSchema\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/measure_lap4b.py",
+      "start": 211,
+      "count": 3,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -189,0 +215 @@ def build(name, work):\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/measure_lap4b.py",
+      "start": 215,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -193 +219 @@ def build(name, work):\n-            put(p, cycled(seeds['test' if '/tests/' in p else 'py'], s2.NEW[p]), 'allowance placeholder (not yet written)', s2.NEW[p])\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/measure_lap4b.py",
+      "start": 219,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -198,2 +224,3 @@ def build(name, work):\n-            body = s2.apply_diff(base, diff) if p == 'claude/CHARTER.md' else base + cycled(\n-                seeds['test' if '/tests/' in p else 'py' if p.endswith('.py') else 'md'], s2.GROWTH[p])\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/measure_lap4b.py",
+      "start": 224,
+      "count": 3,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -204 +231 @@ def build(name, work):\n-    omit = c.get('parent_omit') or [(1, 75, 'host'), (190, 303, 'host'), (304, 330, 'R2-I amendment; no RC2 relevance'), (331, 350, 'host')]\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/measure_lap4b.py",
+      "start": 231,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -206 +233 @@ def build(name, work):\n-    if name == 'transport':\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/measure_lap4b.py",
+      "start": 233,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -216,0 +244 @@ def build(name, work):\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/measure_lap4b.py",
+      "start": 244,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -217,0 +246 @@ def build(name, work):\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/measure_lap4b.py",
+      "start": 246,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -219,2 +248,4 @@ def build(name, work):\n-        growth = dict(s2.GROWTH, **{'claude/CHARTER.md': len(s2.apply_diff(read('claude/CHARTER.md').decode(), diff).encode()) - len(read('claude/CHARTER.md'))})\n-        bound = sum(r['bytes'] for r in s2.removed_regions()) + sum(growth.values()) + s2.HUNK_ALLOWANCE\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/measure_lap4b.py",
+      "start": 248,
+      "count": 4,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -222,5 +253,8 @@ def build(name, work):\n-                                       'diff --git a/claude/scripts/amc_host.py b/claude/scripts/amc_host.py\\n'), 'allowance placeholder', bound)\n-    text, kind, allowance, reports = surface(name)\n-    g['host-surface.txt' if name == 'transport' else 'transport-surface.txt'] = (text, kind, allowance)\n-    info['surface'] = [{k: r[k] for k in ('path', 'revision', 'blob_sha256', 'roots', 'selected', 'deeper', 'bytes')} for r in reports or []]\n-    g['check-results.txt'] = (cycled('test_case (claude.tests.Case.test_case) ... ok\\n', c['checks']['allowance']), 'allowance placeholder', c['checks']['allowance'])\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/measure_lap4b.py",
+      "start": 253,
+      "count": 8,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -239,3 +273,8 @@ def build(name, work):\n-            put(inputs + fname, *g[fname])\n-    draft = read(al['instructions']['draft'].replace('<child>', name)).decode()\n-    assert len(draft.encode()) <= al['instructions']['bytes']\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/measure_lap4b.py",
+      "start": 273,
+      "count": 8,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -243,6 +282,7 @@ def build(name, work):\n-    put(inputs + 'instructions.txt', ins, 'allowance placeholder (framing)', al['instructions']['bytes'], evidence=False)\n-    (work / f'instructions-{name}.txt').write_text(ins)\n-    required = set(c['fixed']) | {inputs + f for f in c['generated']}\n-    assert required == {r['path'] for r in rows} and len(rows) == len(required), 'inventory differs from required inputs'\n-    fr, prompt = s2.framing(mirror, list(files), str(work / f'instructions-{name}.txt'))\n-    (work / f'packet-{name}.txt').write_text(prompt)\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/measure_lap4b.py",
+      "start": 282,
+      "count": 7,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -255,3 +295,2 @@ def build(name, work):\n-def context(fr, ratio, host=9178, ack=150):\n-    a = fr['actual_request_projection']\n-    remaining, p, n = sum(a['chunk_wire_bytes']), host, 0\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/measure_lap4b.py",
+      "start": 295,
+      "count": 2,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -263,2 +302,2 @@ def context(fr, ratio, host=9178, ack=150):\n-    return {'bytes_per_token': ratio, 'result': 'fits' if p + a['final_R'] + 256000 <= 475000 else 'stop',\n-            'context_limited_chunks': n, 'final_demand': round(p + a['final_R'] + 256000), 'window': 475000}\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/measure_lap4b.py",
+      "start": 302,
+      "count": 2,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -267,27 +306,14 @@ def context(fr, ratio, host=9178, ack=150):\n-def forecast(name, fr, rows, laps, diff_growth):\n-    l1 = fr['actual_request_projection']['total']\n-    frame = fr['head_encoded_bytes'] + fr['envelope_bytes'] + (l1 - fr['S_logical_packet_bytes'] - RESERVE)\n-    ctx = [context(fr, round(578454 / (165545 - 9178), 3)), context(fr, 3.0)]\n-    extra = max(max(c.get('context_limited_chunks', 0) for c in ctx) - fr['actual_request_projection']['maximal_chunks'], 0)\n-    out = []\n-    for n in range(1, laps + 1):\n-        if n == 1:\n-            parts = {'measured_lower_bound_projection': l1}\n-        elif n == 2:\n-            parts = {'L1': l1, 'repair_findings_refresh': ser(REPAIR + FINDINGS + REFRESH)}\n-        else:\n-            parts = {'framing': frame, 'every_earlier_finding': ser(FINDINGS * (n - 1)), 'complete_fix_diff': ser(FIX_DIFF),\n-                     'owned_current_bodies': sum(r['serialized_bytes'] for r in rows if r['path'] in s2.NEW),\n-                     'cumulative_repair_growth': ser(REPAIR * (n - 1)),\n-                     'checks': next(r['serialized_bytes'] for r in rows if r['path'].endswith('check-results.txt')), 'transport_reserve': RESERVE}\n-        total = sum(parts.values()); room, level = risk(total)\n-        row = {'lap': f'L{n}', 'total': total, 'headroom': room, 'risk': level, 'parts': parts,\n-               'context_limited_chunk_forecast': {'extra_chunks': extra, 'per_chunk_envelope': 408, 'total': total + extra * 408,\n-                                                  'risk': risk(total + extra * 408)[1]}}\n-        if n == 2 and diff_growth:\n-            cons = total + ser(diff_growth)\n-            row['conservative_with_diff_growth'] = {'raw': diff_growth, 'total': cons, 'headroom': risk(cons)[0], 'risk': risk(cons)[1]}\n-        if n == 1 and name == 'host':\n-            row['first_lap_after_transport_repairs'] = {'total': total + ser(REFRESH), 'risk': risk(total + ser(REFRESH))[1]}\n-        out.append(row)\n-    return {'subject': CTX['sel'][name]['subject'], 'laps': out, 'context': ctx}\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/measure_lap4b.py",
+      "start": 306,
+      "count": 14,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -298 +324 @@ def coverage():\n-    seen = {i for a, b in S['transport']['plan_quote'] + S['host']['plan_quote'] for i in range(a, b + 1)}\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/measure_lap4b.py",
+      "start": 324,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -300 +326 @@ def coverage():\n-    par = {i for a, b in S['transport']['parent_quote'] + S['host']['parent_quote'] for i in range(a, b + 1)}\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/measure_lap4b.py",
+      "start": 326,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -305 +331,6 @@ def coverage():\n-def run(root=REPO, revision=None, mode='draft', adoption_path=None, allow_synthetic=False, out=HERE, work=WORK):\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/measure_lap4b.py",
+      "start": 331,
+      "count": 6,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -312,14 +343,18 @@ def run(root=REPO, revision=None, mode='draft', adoption_path=None, allow_synthe\n-    est, fc, man = {}, {}, {}\n-    for name, laps, dg in (('transport', 3, 0), ('host', 2, REPAIR)):\n-        fr, rows, info = build(name, work)\n-        l1 = fr['actual_request_projection']['total']\n-        est[name] = {'subject': CTX['sel'][name]['subject'], 'S': fr['S_logical_packet_bytes'], 'S_plus_reserve': fr['S_plus_reserve'],\n-                     'lower_bound_projection': l1, 'headroom': CEILING - l1, 'risk': risk(l1)[1],\n-                     'framing': {'instructions_notice_shared_table': fr['head_encoded_bytes'], 'envelope': fr['envelope_bytes'],\n-                                 'requests': fr['actual_request_projection']}, **info,\n-                     'inventory': [{k: v for k, v in r.items() if k != 'sha256' or not r['kind'].startswith('allowance')} for r in rows]}\n-        fc[name] = forecast(name, fr, rows, laps, dg)\n-        man[name] = dict({r['path']: r['sha256'] for r in rows}, **{'<packet>': fr['prompt_sha256']})\n-    mine = sorted(p.name for p in (CTX['root'] / LAP3).iterdir() if p.is_file() and p.name not in GENERATED_ONLY)\n-    common = {'mode': CTX['mode'], 'label': 'DRAFT: pre-adoption; lap-3 files from the working tree' if CTX['mode'] == 'draft'\n-              else 'ADOPTED: every input from the adoption commit', 'measurement_revision': CTX['rev'],\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/measure_lap4b.py",
+      "start": 343,
+      "count": 18,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -327,3 +362,11 @@ def run(root=REPO, revision=None, mode='draft', adoption_path=None, allow_synthe\n-              'selection_sha256': sha(read(LAP3 + 'selection.json')), 'lap3_files': {n: sha(read(LAP3 + n)) for n in mine}}\n-    (out / 'estimate.json').write_text(json.dumps({'type': 'rc2-code split estimate (lap-3 correction; proposal only)', **common,\n-        'children': est, 'limits': 'Allowances are not measurements; lower-bound projections use maximal chunks; adopted mode is required before code.'}, indent=1) + '\\n')\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/measure_lap4b.py",
+      "start": 362,
+      "count": 11,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -331,7 +374,6 @@ def run(root=REPO, revision=None, mode='draft', adoption_path=None, allow_synthe\n-             'last_numeric_reading': {'pct': 23, 'source': 'O2 native reading before O2 model use; sizing laps 1-2 recorded only unknown codex_10080'},\n-             'calls_after_reading': {'O2 thread': 1, 'rc2-sizing-plan lap 1': 1, 'rc2-sizing-plan lap 2': 1},\n-             'planning_start_pct': 26, 'admissible_calls_now': 65,\n-             'amendment_review_calls': {'planned': 1, 'worst_case_remaining_cycle_laps': 8},\n-             'code_calls_worst_case': {'C1 qualification + T1': 13, 'C2 requalification + T2 + H1': 14, 'C3 requalification + T3 + H2': 14,\n-                                       'fix after the lap limit: requalification, then owner decision': 12, 'total': 53},\n-             'worst_case_total': 61, 'spare_at_planning_value': 4,\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/measure_lap4b.py",
+      "start": 374,
+      "count": 6,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -339,18 +381,18 @@ def run(root=REPO, revision=None, mode='draft', adoption_path=None, allow_synthe\n-    (out / 'forecast.json').write_text(json.dumps({'type': 'rc2-code split forecast (lap-3 correction; forecasts, not admissions)', **common,\n-        'rules': {'L1': 'measured lower-bound projection (maximal chunks)', 'L2': f'L1 + 55,000 x {FACTOR}',\n-                  'L3': 'RULE-12 findings-and-fix scope per plan section 12', 'risk': 'LOW >= 60,000; MEDIUM 20,000-59,999; HIGH < 20,000'},\n-        'children': fc, 'usage': usage}, indent=1) + '\\n')\n-    (out / 'manifest.json').write_text(json.dumps({'type': 'child packet inputs by sha256 (reproduce with this script)', 'mode': CTX['mode'],\n-        'measurement_revision': CTX['rev'], 'work': str(work), 'children': man}, indent=1).replace(str(REPO) + '/', '') + '\\n')\n-    lap2 = {p.name: sha(p.read_bytes()) for p in sorted((REPO / LAP2).iterdir()) if p.is_file()} if CTX['root'] == REPO else {}\n-    fate = {'rc2_code_split.py': 'corrected: lap-3/rc2_code_split.py', 'test_rc2_code_split.py': 'superseded: lap-3/test_lap3.py',\n-            'selection.json': 'corrected: lap-3/selection.json', 'measure_lap2.py': 'superseded: lap-3/measure_lap3.py (+ select_sources.py)',\n-            'candidate-proposal.md': 'corrected: lap-3/candidate-proposal.md', 'responses.md': 'superseded: lap-3/responses.md',\n-            'estimate.json': 'regenerated: lap-3/estimate.json', 'forecast.json': 'regenerated: lap-3/forecast.json',\n-            'manifest.json': 'regenerated: lap-3/manifest.json', 'review-packet-projection.json': 'history only (superseded projection)',\n-            'rc2-code-split-declaration.draft.json': 'reused unchanged by pinned path', 'instructions-host.draft.txt': 'reused unchanged by pinned path',\n-            'instructions-transport.draft.txt': 'reused unchanged by pinned path'}\n-    (out / 'fix-map.json').write_text(json.dumps({'type': 'lap-2 to lap-3 fix map', 'reviewed_lap2_commit': '7a2f77d81a7950e41be5e0b1a58b3bf1769f59b6',\n-        'lap2': {n: {'sha256': h, 'fate': fate.get(n, 'history only')} for n, h in lap2.items()}, 'lap3': common['lap3_files'],\n-        'findings': {'L1-1': 'L2-1', 'L1-3': 'L2-2', 'L1-5': 'L2-3'}}, indent=1) + '\\n')\n-    return est, fc\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/measure_lap4b.py",
+      "start": 381,
+      "count": 18,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -364,4 +406,4 @@ def main(argv=None):\n-    est, fc = run(revision=args.revision, mode=args.mode)\n-    print(json.dumps({'mode': CTX['mode'], 'revision': CTX['rev'], **{n: (est[n]['S_plus_reserve'], est[n]['lower_bound_projection'], est[n]['risk'],\n-        est[n]['requirements']['mode'], [(r['lap'], r['total'], r['risk'], r.get('conservative_with_diff_growth', {}).get('total')) for r in fc[n]['laps']],\n-        [(c['result'], c.get('final_demand')) for c in fc[n]['context']]) for n in est}}))\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/measure_lap4b.py",
+      "start": 406,
+      "count": 4,
+      "prefix": "+"
+    },
+    {
+      "literal": "diff --git a/docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/rc2-code-split-declaration.json b/docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/rc2-code-split-declaration.json\nnew file mode 100644\nindex 00000000..bfa94a39\n--- /dev/null\n+++ b/docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/rc2-code-split-declaration.json\n@@ -0,0 +1,78 @@\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/rc2-code-split-declaration.json",
+      "start": 1,
+      "count": 78,
+      "prefix": "+"
+    },
+    {
+      "literal": "diff --git a/docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-3/rc2_code_split.py b/docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/rc2_code_split.py\nindex 60b9e018..2f65b05e 100644\n--- a/docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-3/rc2_code_split.py\n+++ b/docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/rc2_code_split.py\n@@ -3,5 +3,9 @@\n-Before dispatch, bind() records the committed candidate (commit, whole claude/ tree, pinned common/\n-and codex/ trees) and the complete packet-input manifest from git. record() and gate() never trust\n-metadata: they recompute every binding from git and compare. Acceptance needs each child's last lap\n-ready, with zero canonical open findings, at the final tree and byte-identical inputs, within the\n-shared five laps 3+2. Adoption records are verified against their committed bindings.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/rc2_code_split.py",
+      "start": 3,
+      "count": 9,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -9 +13 @@ shared five laps 3+2. Adoption records are verified against their committed bind\n-import hashlib, json, subprocess, sys\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/rc2_code_split.py",
+      "start": 13,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -16 +19,0 @@ from review_ledger import ReviewLedger  # noqa: E402  (work-record ledger, used\n-# The common open-findings reader as loaded by the ledger's cmd_review; common code is not changed.\n@@ -19,2 +22,4 @@ read_open_findings = ReviewLedger.record.__globals__['cmd_review'].__globals__['\n-LAP2 = 'docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-2/'\n-DECLARATION = ROOT / LAP2 / 'rc2-code-split-declaration.draft.json'\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/rc2_code_split.py",
+      "start": 22,
+      "count": 4,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -45,2 +50 @@ def committed(root, rev, path):\n-def load(path=DECLARATION):\n-    raw = Path(path).read_bytes()\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/rc2_code_split.py",
+      "start": 50,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -51,2 +55,4 @@ def load(path=DECLARATION):\n-    if sum(k['allocation'] for k in kids) != d['parent_limit'] or any(k['allocation'] < 1 for k in kids):\n-        raise ValueError('Allocations must exactly share the parent limit')\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/rc2_code_split.py",
+      "start": 55,
+      "count": 4,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -64,101 +70,2 @@ def load(path=DECLARATION):\n-def child(d, name):\n-    return next(k for k in d['children'] if k['id'] == name)\n-\n-\n-def ledgers(base, d):\n-    return {k['id']: ReviewLedger(base, k['subject'], k['allocation']) for k in d['children']}\n-\n-\n-def candidate(root, rev, d):\n-    commit = git(root, 'rev-parse', '--verify', '--quiet', f'{rev}^{{commit}}').decode().strip()\n-    trees = {p: git(root, 'rev-parse', f'{commit}:{p}').decode().strip() for p in ('claude', 'common', 'codex')}\n-    if {p: trees[p] for p in ('common', 'codex')} != d['pinned_base']['trees']:\n-        raise ValueError('common/ or codex/ differs from the pinned base; RC2 changes neither')\n-    return {'commit': commit, 'trees': trees}\n-\n-\n-def bind(root, d, rev, inputs, required):\n-    \"\"\"The authoritative binding: candidate plus every packet input's committed bytes at one commit.\"\"\"\n-    if len(inputs) != len(set(inputs)):\n-        raise ValueError('Duplicate packet input')\n-    omitted = sorted(set(required) - set(inputs))\n-    if omitted:\n-        raise ValueError('Packet omits required inputs: ' + ', '.join(omitted))\n-    cand = candidate(root, rev, d)\n-    rows = [{'path': p, 'sha256': sha(b), 'bytes': len(b)} for p in inputs for b in [committed(root, cand['commit'], p)]]\n-    return {'candidate': cand, 'inputs': rows,\n-            'manifest_sha256': sha(json.dumps(rows, sort_keys=True, separators=(',', ':')).encode())}\n-\n-\n-def verify(root, d, binding, required):\n-    \"\"\"Recompute from git; a fabricated commit, stale or missing input or altered digest fails.\"\"\"\n-    try:\n-        again = bind(root, d, binding['candidate']['commit'], [r['path'] for r in binding['inputs']], required)\n-    except (KeyError, TypeError) as error:\n-        raise ValueError('Malformed binding') from error\n-    if again != binding:\n-        raise ValueError('Binding differs from the committed candidate and inputs')\n-    return again\n-\n-\n-def scope(base, d, name, lap):\n-    books = ledgers(base, d)\n-    if sum(len(b.read()) for b in books.values()) >= d['parent_limit']:\n-        raise ValueError('Shared RC2-code budget exhausted; owner decision')\n-    k = child(d, name)\n-    if lap != len(books[name].read()) + 1 or lap > k['allocation']:\n-        raise ValueError('Child lap must be next within its allocation')\n-    return {'parent': d['parent'], 'parent_limit': d['parent_limit'], 'child': name, 'subject': k['subject'],\n-            'lap': lap, 'limit': k['allocation'], 'cross_part': k['cross_part'], 'declaration_sha256': d['sha256']}\n-\n-\n-def admit(root, base, d, name, lap, rev, inputs, required):\n-    \"\"\"Before dispatch: budget, allocation, no unregistered result, then the git binding.\"\"\"\n-    s = scope(base, d, name, lap)\n-    ledgers(base, d)[name].admit(lap)\n-    return dict(s, binding=bind(root, d, rev, inputs, required))\n-\n-\n-def record(root, base, d, name, lap, reply, meta, prompt, out, required):\n-    want = scope(base, d, name, lap)\n-    m = json.loads(Path(meta).read_text())\n-    got = m.get('work_review_scope') or {}\n-    if {k: got.get(k) for k in want} != want or 'binding' not in got:\n-        raise ValueError('Lap metadata must bind the admitted child scope and its binding')\n-    binding = verify(root, d, got['binding'], required)\n-    if (m.get('revisions') or {}).get('head') != binding['candidate']['commit']:\n-        raise ValueError('Reviewed head differs from the bound candidate commit')\n-    for other, book in ledgers(base, d).items():\n-        if other != name and any(e['session_id'] == m['session_id'] for e in book.read()):\n-            raise ValueError('A native session cannot count in two children')\n-    return ledgers(base, d)[name].record(lap, reply, meta, prompt, out)\n-\n-\n-def gate(root, base, d, final_rev, inputs, required):\n-    \"\"\"inputs/required: {child: [paths]}. Everything else is recomputed from git and the ledgers.\"\"\"\n-    problems = []\n-    for name, book in ledgers(base, d).items():\n-        final = bind(root, d, final_rev, inputs[name], required[name])\n-        entries = book.read()\n-        left = child(d, name)['allocation'] - len(entries)\n-        why = None\n-        if not entries or entries[-1]['verdict'] != 'ready':\n-            why = 'not ready'\n-        else:\n-            still = read_open_findings(Path(base) / entries[-1]['evidence']['record']['path'])\n-            meta = json.loads((Path(base) / entries[-1]['evidence']['metadata']['path']).read_text())\n-            try:\n-                reviewed = verify(root, d, meta['work_review_scope']['binding'], required[name])\n-            except (ValueError, KeyError) as error:\n-                reviewed, why = None, f'recorded binding fails: {error}'\n-            if why:\n-                pass\n-            elif still:\n-                why = 'open findings ' + ', '.join(f[0] for f in still)\n-            elif reviewed['candidate']['trees'] != final['candidate']['trees']:\n-                why = 'ready lap reviewed another candidate'\n-            elif reviewed['inputs'] != final['inputs']:\n-                why = 'ready lap reviewed other evidence'\n-        if why:\n-            problems.append(f'{name}: {why}; ' + ('next lap within allocation' if left else 'owner decision'))\n-    return problems\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/rc2_code_split.py",
+      "start": 70,
+      "count": 2,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -189,0 +97,212 @@ def adopted(root, rev, adoption_path, allow_synthetic=False):\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/rc2_code_split.py",
+      "start": 97,
+      "count": 212,
+      "prefix": "+"
+    },
+    {
+      "literal": "diff --git a/docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-3/responses.md b/docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/responses.md\nindex c5d88ff8..84025044 100644\n--- a/docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-3/responses.md\n+++ b/docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/responses.md\n@@ -3 +3 @@ type: review-responses\n-summary: Lap-3 author responses to the six canonical open findings after rc2-sizing-plan lap 2.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/responses.md",
+      "start": 3,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -7 +7 @@ status: draft\n-# Responses to rc2-sizing-plan lap 2\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/responses.md",
+      "start": 7,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -9 +9 @@ status: draft\n-This is the same cycle, lap 2 of 10, with nothing reset. L1-2, L1-4 and L1-6 were resolved at lap 2. Lap-1 finding texts are verbatim in `reviews/rc2-sizing-plan-lap-1/reply.json`. `fix-map.json` maps every lap-2 file to its fate.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/responses.md",
+      "start": 9,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -13 +13 @@ This is the same cycle, lap 2 of 10, with nothing reset. L1-2, L1-4 and L1-6 wer\n-**Lap-2 status, verbatim:** L1-1 remains unresolved: the work ledger avoids canonical admission, but sizing-amendment/lap-2/rc2_code_split.py:85 checks only the presence of candidate and evidence fields without verifying their source bindings.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/responses.md",
+      "start": 13,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -15,7 +15 @@ This is the same cycle, lap 2 of 10, with nothing reset. L1-2, L1-4 and L1-6 wer\n-**Fix:** See L2-1.\n-\n-## L1-3 (BLOCKING), carried\n-\n-**Lap-2 status, verbatim:** L1-3 remains unresolved because sizing-amendment/lap-2/measure_lap2.py:47 excludes module-level contract values and does not implement the declared candidate-reference and contract-token selections.\n-\n-**Fix:** See L2-2.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/responses.md",
+      "start": 15,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -25 +19 @@ This is the same cycle, lap 2 of 10, with nothing reset. L1-2, L1-4 and L1-6 wer\n-**Lap-2 status, verbatim:** L1-5 remains unresolved because sizing-amendment/lap-2/measure_lap2.py:98 always synthesizes the requirements placeholder, and its inventories omit the authoritative selection.json.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/responses.md",
+      "start": 19,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -27 +21 @@ This is the same cycle, lap 2 of 10, with nothing reset. L1-2, L1-4 and L1-6 wer\n-**Fix:** See L2-3.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/responses.md",
+      "start": 21,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -29 +23 @@ This is the same cycle, lap 2 of 10, with nothing reset. L1-2, L1-4 and L1-6 wer\n-## L2-1 (BLOCKING) `rc2_code_split.py`:85\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/responses.md",
+      "start": 23,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -31 +25 @@ This is the same cycle, lap 2 of 10, with nothing reset. L1-2, L1-4 and L1-6 wer\n-**Problem:** record() accepts arbitrary candidate and evidence values, while gate() compares them only against caller-supplied dictionaries; neither verifies the committed snapshot or packet inputs. The acceptance fixtures consequently pass with no candidate commit and nonexistent evidence, so they do not establish A2's authoritative source binding.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/responses.md",
+      "start": 25,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -33 +27 @@ This is the same cycle, lap 2 of 10, with nothing reset. L1-2, L1-4 and L1-6 wer\n-**Requested fix:** Bind the committed candidate and complete input manifest before dispatch, verify those bindings at recording and settlement, and add rejection fixtures for missing or mismatched commits and stale or omitted inputs.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/responses.md",
+      "start": 27,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -35 +29 @@ This is the same cycle, lap 2 of 10, with nothing reset. L1-2, L1-4 and L1-6 wer\n-**Fix:** `rc2_code_split.bind` binds the candidate (commit, whole `claude/` tree, pinned `common/` and `codex/` trees) and every packet input's committed path, sha256 and bytes at one commit. The required inputs are `selection.json` `fixed` plus `generated`. `record` and `gate` recompute this from git and never trust metadata. `gate` takes only the final revision and the input lists. Real temporary git fixtures in `test_lap3.py` refuse: a missing or fabricated commit; an altered digest; a nonexistent evidence path; an omitted required input; a reviewed head other than the bound commit; stale inputs; a changed tree; and a changed `common/` tree. A metadata-only commit still settles. Zero canonical open findings and the 3+2 accounting are kept.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/responses.md",
+      "start": 29,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -37 +31 @@ This is the same cycle, lap 2 of 10, with nothing reset. L1-2, L1-4 and L1-6 wer\n-## L2-2 (BLOCKING) `measure_lap2.py`:47\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/responses.md",
+      "start": 31,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -39 +33 @@ This is the same cycle, lap 2 of 10, with nothing reset. L1-2, L1-4 and L1-6 wer\n-**Problem:** The selector includes only functions/classes and direct-call dependencies; its generated host selection already omits SNAPSHOT_MAX_AGE, which the supplied read_windows body uses. It also never executes the declared candidate-reference/contract-token rules, leaving shared constants, paths and record definitions outside the promised complete interface selection.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/responses.md",
+      "start": 33,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -41 +35 @@ This is the same cycle, lap 2 of 10, with nothing reset. L1-2, L1-4 and L1-6 wer\n-**Requested fix:** Implement the declared candidate selectors with the required module-level contract values and dependency context, and test successful selection plus omission and over-allowance failures.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/responses.md",
+      "start": 35,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -43 +37 @@ This is the same cycle, lap 2 of 10, with nothing reset. L1-2, L1-4 and L1-6 wer\n-**Fix:** `select_sources.py` runs the declared rules on committed source: declared names, the other part's `mod.X` and from-import references, and string-constant contract tokens. It quotes complete direct function references and the transitive closure of module-level values, imports and classes; deeper bodies are named by range. A missing root, an unquoted read or an over-allowance selection is refused. On current source the host selection includes `SNAPSHOT_MAX_AGE` (20 definitions). The synthetic git fixture proves references, tokens, omission and over-allowance refusal.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/responses.md",
+      "start": 37,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -45 +39 @@ This is the same cycle, lap 2 of 10, with nothing reset. L1-2, L1-4 and L1-6 wer\n-## L2-3 (BLOCKING) `measure_lap2.py`:98\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/responses.md",
+      "start": 39,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -47 +41 @@ This is the same cycle, lap 2 of 10, with nothing reset. L1-2, L1-4 and L1-6 wer\n-**Problem:** Regeneration always pads the draft requirements instead of reading the adopted amended-requirements.md, so A2's post-adoption replacement gate cannot be performed as specified. Both child inventories also omit selection.json despite A4 making it authoritative, leaving part of the governing amended contract unestimated and unavailable to the child reviewers.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/responses.md",
+      "start": 41,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -49 +43 @@ This is the same cycle, lap 2 of 10, with nothing reset. L1-2, L1-4 and L1-6 wer\n-**Requested fix:** Include selection.json in both inventories and consume the committed adopted requirements instead of their placeholder, verify their adoption bindings, and regenerate the complete estimates and forecasts before code.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/responses.md",
+      "start": 43,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -51 +45 @@ This is the same cycle, lap 2 of 10, with nothing reset. L1-2, L1-4 and L1-6 wer\n-**Fix:** Both packets now include `selection.json`. Requirements are no longer padded. Draft mode uses the proposal's exact marked part. Adopted mode uses the committed `amended-requirements.md`, after `rc2_code_split.adopted` verifies the adoption record's sha256 bindings for the requirements, declaration, selection, proposal, decision and base plan, and that the requirements equal the reviewed text. Fixture records are refused outside tests. A synthetic git fixture shows adopted, draft, tampered and drifted cases. The estimates are regenerated, and the refinement above keeps both children MEDIUM.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/responses.md",
+      "start": 45,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -53 +47 @@ This is the same cycle, lap 2 of 10, with nothing reset. L1-2, L1-4 and L1-6 wer\n-## Author corrections before lap 3 (root integration checks)\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/responses.md",
+      "start": 47,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -55,14 +49 @@ This is the same cycle, lap 2 of 10, with nothing reset. L1-2, L1-4 and L1-6 wer\n-**ROOT3-1. The surface wrapper silently dropped names** (`authoring/root-probe.json`).\n-- **The fix.** `measure_lap3.surface` now resolves every declared root and every consumer reference first, partitioned by module through `select_sources.references_by_module` and the `modules` map in `selection.json`. It refuses:\n-  - an unresolved or misattributed name, such as `amc_codex_rpc.cmd_codex_review`;\n-  - a partly written surface;\n-  - an absent module that is not a declared `not_yet_written` file;\n-  - roots or references to a source that does not exist yet;\n-  - a selection over its allowance.\n-- **Placeholders.** Only the plan \u00a74 new files, all absent together and only in pre-code estimation, are placeholders.\n-- **Tests,** through the actual wrapper:\n-  - real draft coverage, `SNAPSHOT_MAX_AGE` included;\n-  - the root's exact probe, `required_but_missing_root_probe`, refused;\n-  - a synthetic valid partition;\n-  - unresolved and misattributed references;\n-  - absent modules and over-allowance.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/responses.md",
+      "start": 49,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -70,10 +51,15 @@ This is the same cycle, lap 2 of 10, with nothing reset. L1-2, L1-4 and L1-6 wer\n-**ROOT3-2. No post-adoption entry existed.**\n-- **The fix.** `measure_lap3.py --mode adopted --revision R` reads every input, `selection.json` and the lap-3 files from commit R, without editing the reviewed selection.\n-  - Baseline trees are checked separately from R.\n-  - Working lap-3 copies must equal R.\n-  - `rc2_code_split.adopted` and the binding paths (selection, proposal, declaration, base plan; requirements and decision beside the record) must verify.\n-  - It refuses a missing revision, a missing adoption, a synthetic record and any mismatch, and never falls back to draft.\n-- **Draft mode** is labelled DRAFT.\n-- **Synthetic records** are allowed only with an explicit test-only path and output, never the real estimates.\n-- **Tests.** A later-commit git fixture (baseline trees archived from the pin, lap-3 files, synthetic adoption under `fixture-only/`) runs the actual `run()`. It builds both complete child packets in adopted mode, and refuses no adoption, a wrong digest, the wrong file, a missing revision, a working-copy edit and a synthetic record outside test mode. On the real repository, `--mode adopted` without a revision, and at HEAD with differing working copies, both refuse.\n-- **Forecast.** Further attributed excerpt refinements keep both children MEDIUM. All 20 tests pass.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/responses.md",
+      "start": 51,
+      "count": 15,
+      "prefix": "+"
+    },
+    {
+      "literal": "diff --git a/docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-3/test_lap3.py b/docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/test_lap4b.py\nindex 4a196bf5..96e9abd0 100644\n--- a/docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-3/test_lap3.py\n+++ b/docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/test_lap4b.py\n@@ -1 +1 @@\n-\"\"\"Offline lap-3 checks: git-bound admission, selection rules and adoption mode. No model call.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/test_lap4b.py",
+      "start": 1,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -3 +3 @@\n-python3 -I -B -m unittest discover -s docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-3 -p test_lap3.py\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/test_lap4b.py",
+      "start": 3,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -6 +6 @@ Real temporary git fixtures live under the private work folder; the AMC reposito\n-import copy, json, subprocess, sys, tempfile, unittest\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/test_lap4b.py",
+      "start": 6,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -11,3 +11,3 @@ HERE = Path(__file__).resolve().parent\n-sys.path.insert(0, str(HERE))\n-import rc2_code_split as split  # noqa: E402\n-import select_sources as sel    # noqa: E402\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/test_lap4b.py",
+      "start": 11,
+      "count": 3,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -16 +16 @@ ROOT = split.ROOT\n-WORK = ROOT / 'docs/supporting/codex-usage-feedback/dump/rc2-implementation/sizing-lap3-author/work'\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/test_lap4b.py",
+      "start": 16,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -17,0 +18,2 @@ GIT = ['git', '-c', 'user.name=fixture', '-c', 'user.email=fixture@example.inval\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/test_lap4b.py",
+      "start": 18,
+      "count": 2,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -25 +27 @@ class Repo:\n-    def commit(self, files, message='fixture'):\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/test_lap4b.py",
+      "start": 27,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -29 +31 @@ class Repo:\n-        subprocess.run(GIT + ['commit', '-qm', message], cwd=self.root, check=True)\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/test_lap4b.py",
+      "start": 31,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -34,3 +36 @@ class Fixture(unittest.TestCase):\n-    T_REQ = ['claude/scripts/amc_codex_review.py', 'docs/work/inputs/plan.md']\n-    H_REQ = ['claude/scripts/amc_host.py', 'docs/work/inputs/plan.md']\n-\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/test_lap4b.py",
+      "start": 36,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -40,3 +40,3 @@ class Fixture(unittest.TestCase):\n-        self.repo = Repo(Path(self.tmp.name) / 'repo')\n-        self.c1 = self.repo.commit({'claude/scripts/amc_codex_review.py': 'X = 1\\n', 'claude/scripts/amc_host.py': 'Y = 2\\n',\n-                                    'common/c.txt': 'c\\n', 'codex/x.txt': 'x\\n', 'docs/work/inputs/plan.md': 'plan\\n',\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/test_lap4b.py",
+      "start": 40,
+      "count": 3,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -45,6 +45,14 @@ class Fixture(unittest.TestCase):\n-        raw['pinned_base']['trees'] = {p: subprocess.check_output(['git', 'rev-parse', f'{self.c1}:{p}'], cwd=self.repo.root,\n-                                                                  text=True).strip() for p in ('common', 'codex')}\n-        self.decl = Path(self.tmp.name) / 'declaration.json'; self.decl.write_text(json.dumps(raw))\n-        self.d = split.load(self.decl)\n-        self.base = self.repo.root / 'docs/work'\n-        self.req = {'transport': self.T_REQ, 'host': self.H_REQ}\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/test_lap4b.py",
+      "start": 45,
+      "count": 14,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -56,4 +64,2 @@ class Fixture(unittest.TestCase):\n-    def carried(self, name, lap):\n-        if lap == 1:\n-            return []\n-        return split.read_open_findings(self.base / 'reviews' / f'rc2-code-{name}-lap-{lap - 1}' / 'review.md')\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/test_lap4b.py",
+      "start": 64,
+      "count": 2,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -61 +67,25 @@ class Fixture(unittest.TestCase):\n-    def lap(self, name, lap, verdict='ready', rev=None, resolve=(), raw_resolved=None, binding=None, head=None, session=None):\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/test_lap4b.py",
+      "start": 67,
+      "count": 25,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -62,0 +93,2 @@ class Fixture(unittest.TestCase):\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/test_lap4b.py",
+      "start": 93,
+      "count": 2,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -64,2 +96,4 @@ class Fixture(unittest.TestCase):\n-        folder = self.base / 'reviews' / f'rc2-code-{name}-lap-{lap}'; folder.mkdir(parents=True)\n-        bound = binding or split.bind(self.repo.root, self.d, rev or self.c1, self.req[name], self.req[name])\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/test_lap4b.py",
+      "start": 96,
+      "count": 4,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -67,2 +101 @@ class Fixture(unittest.TestCase):\n-            {'finding': i, 'status': 'RESOLVED' if f[0] in resolve else 'NOT RESOLVED', 'evidence': f'{f[0]} at claude/x.py:1'}\n-            for i, f in enumerate(carried, 1)]\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/test_lap4b.py",
+      "start": 101,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -70,0 +104 @@ class Fixture(unittest.TestCase):\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/test_lap4b.py",
+      "start": 104,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -72,2 +106,2 @@ class Fixture(unittest.TestCase):\n-                'revisions': {'head': head or bound['candidate']['commit']},\n-                'work_review_scope': dict(split.scope(self.base, self.d, name, lap), binding=bound)}\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/test_lap4b.py",
+      "start": 106,
+      "count": 2,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -75,3 +109,6 @@ class Fixture(unittest.TestCase):\n-        (folder / 'prompt.md').write_text('fixture prompt\\n')\n-        return split.record(self.repo.root, self.base, self.d, name, lap, folder / 'reply.json', folder / 'metadata.json',\n-                            folder / 'prompt.md', folder / 'review.md', self.req[name])\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/test_lap4b.py",
+      "start": 109,
+      "count": 6,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -79,2 +116,2 @@ class Fixture(unittest.TestCase):\n-    def gate(self, rev):\n-        return split.gate(self.repo.root, self.base, self.d, rev, self.req, self.req)\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/test_lap4b.py",
+      "start": 116,
+      "count": 2,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -83,9 +120,10 @@ class Fixture(unittest.TestCase):\n-class Binding(Fixture):\n-    def test_bound_laps_settle_and_metadata_commits_carry(self):\n-        self.lap('transport', 1); self.lap('host', 1)\n-        self.assertEqual(self.gate(self.c1), [])\n-        later = self.repo.commit({'docs/work/notes.md': 'metadata only\\n'})\n-        self.assertEqual(self.gate(later), [])\n-\n-    def test_missing_or_fabricated_commit_refused(self):\n-        for rev in ('0' * 40, 'nosuchref'):\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/test_lap4b.py",
+      "start": 120,
+      "count": 10,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -93,3 +131,15 @@ class Binding(Fixture):\n-                split.bind(self.repo.root, self.d, rev, self.T_REQ, self.T_REQ)\n-        good = split.bind(self.repo.root, self.d, self.c1, self.T_REQ, self.T_REQ)\n-        fake = copy.deepcopy(good); fake['candidate']['commit'] = '1' * 40\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/test_lap4b.py",
+      "start": 131,
+      "count": 15,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -97,29 +147 @@ class Binding(Fixture):\n-            self.lap('transport', 1, binding=fake)\n-\n-    def test_mismatched_nonexistent_and_omitted_inputs_refused(self):\n-        good = split.bind(self.repo.root, self.d, self.c1, self.T_REQ, self.T_REQ)\n-        altered = copy.deepcopy(good); altered['inputs'][1]['sha256'] = 'a' * 64\n-        ghost = copy.deepcopy(good); ghost['inputs'].append({'path': 'docs/work/inputs/none.md', 'sha256': 'b' * 64, 'bytes': 1})\n-        for bad in (altered, ghost):\n-            with self.assertRaises(ValueError):\n-                split.verify(self.repo.root, self.d, bad, self.T_REQ)\n-        with self.assertRaises(ValueError):\n-            split.bind(self.repo.root, self.d, self.c1, self.T_REQ[:1], self.T_REQ)\n-        with self.assertRaises(ValueError):\n-            self.lap('transport', 1, binding=altered)\n-        with self.assertRaises(ValueError):\n-            self.lap('host', 1, head='2' * 40)\n-\n-    def test_stale_inputs_and_changed_tree_refused(self):\n-        self.lap('transport', 1); self.lap('host', 1)\n-        c2 = self.repo.commit({'docs/work/inputs/plan.md': 'plan v2\\n'})\n-        self.assertEqual(self.gate(c2), ['transport: ready lap reviewed other evidence; next lap within allocation',\n-                                         'host: ready lap reviewed other evidence; next lap within allocation'])\n-        c3 = self.repo.commit({'docs/work/inputs/plan.md': 'plan\\n', 'claude/scripts/amc_codex_review.py': 'X = 3\\n'})\n-        self.assertEqual(self.gate(c3), ['transport: ready lap reviewed another candidate; next lap within allocation',\n-                                         'host: ready lap reviewed another candidate; next lap within allocation'])\n-\n-    def test_pinned_common_and_codex(self):\n-        c2 = self.repo.commit({'common/c.txt': 'changed\\n'})\n-        with self.assertRaises(ValueError):\n-            split.candidate(self.repo.root, c2, self.d)\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/test_lap4b.py",
+      "start": 147,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -128,8 +150,5 @@ class Binding(Fixture):\n-class Acceptance(Fixture):\n-    def test_carried_open_finding_is_refused_and_identity_resolution_accepted(self):\n-        self.lap('transport', 1, 'not ready')\n-        self.lap('transport', 2, raw_resolved=[]); self.lap('host', 1)\n-        self.assertEqual(self.gate(self.c1), ['transport: open findings L1-1; next lap within allocation'])\n-        self.lap('transport', 3, resolve=('L1-1',))\n-        self.assertEqual(self.carried('transport', 4), [])\n-        self.assertEqual(self.gate(self.c1), [])\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/test_lap4b.py",
+      "start": 150,
+      "count": 5,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -137,3 +156,38 @@ class Acceptance(Fixture):\n-    def test_not_resolved_status_stays_open(self):\n-        self.lap('transport', 1, 'not ready'); self.lap('transport', 2); self.lap('host', 1)\n-        self.assertEqual(self.gate(self.c1), ['transport: open findings L1-1; next lap within allocation'])\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/test_lap4b.py",
+      "start": 156,
+      "count": 38,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -143,13 +197,8 @@ class Accounting(Fixture):\n-    def test_shared_five_laps_three_plus_two(self):\n-        self.lap('transport', 1, 'not ready'); self.lap('transport', 2, 'not ready')\n-        self.lap('transport', 3, resolve=('L1-1', 'L2-1'))\n-        with self.assertRaises(ValueError):\n-            split.scope(self.base, self.d, 'transport', 4)\n-        self.lap('host', 1); self.lap('host', 2)\n-        with self.assertRaises(ValueError):\n-            split.scope(self.base, self.d, 'host', 3)\n-        self.assertEqual(sum(len(b.read()) for b in split.ledgers(self.base, self.d).values()), 5)\n-        ledger = self.base / 'reviews/rc2-code-host-ledger.json'\n-        data = json.loads(ledger.read_text()); data['limit'] = 3; ledger.write_text(json.dumps(data))\n-        with self.assertRaises(ValueError):\n-            split.ledgers(self.base, self.d)['host'].read()\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/test_lap4b.py",
+      "start": 197,
+      "count": 8,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -157,10 +206,4 @@ class Accounting(Fixture):\n-    def test_session_once_and_unregistered_result(self):\n-        self.lap('transport', 1, session='same')\n-        with self.assertRaises(ValueError):\n-            self.lap('host', 1, session='same')\n-        folder = self.base / 'reviews/rc2-code-transport-lap-2'\n-        folder.mkdir(parents=True, exist_ok=True); (folder / 'reply.json').write_text('{}'); (folder / 'metadata.json').write_text('{}')\n-        with self.assertRaises(ValueError):\n-            split.admit(self.repo.root, self.base, self.d, 'transport', 2, self.c1, self.T_REQ, self.T_REQ)\n-\n-    def test_common_split_admission_not_used(self):\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/test_lap4b.py",
+      "start": 206,
+      "count": 4,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -169,3 +212 @@ class Accounting(Fixture):\n-        def refuse(*a):\n-            calls.append(a); raise g['CheckError']('product admission')\n-        g['review_admission'] = refuse\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/test_lap4b.py",
+      "start": 212,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -173 +214 @@ class Accounting(Fixture):\n-            self.lap('host', 1)\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/test_lap4b.py",
+      "start": 214,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -177,13 +217,0 @@ class Accounting(Fixture):\n-        with self.assertRaises(g['CheckError']):\n-            g['_split_requirements'](g['Source'](ROOT), {'scope': {'source_ref': None, 'base': 'HEAD'},\n-                                                          'parent': 'RC2-code', 'type': 'change'})\n-\n-    def test_declaration_draft_and_tampering(self):\n-        d = split.load()\n-        self.assertEqual([(k['id'], k['allocation'], k['cross_part']) for k in d['children']], [('transport', 3, False), ('host', 2, True)])\n-        raw = json.loads(split.DECLARATION.read_text())\n-        for change in (lambda x: x['children'][0].update(allocation=4), lambda x: x['children'][0].update(cross_part=True),\n-                       lambda x: x['children'][1]['owned_paths'].pop()):\n-            bad = copy.deepcopy(raw); change(bad); self.decl.write_text(json.dumps(bad))\n-            with self.assertRaises(ValueError):\n-                split.load(self.decl)\n@@ -192,45 +220,4 @@ class Accounting(Fixture):\n-SYNTH_TRANSPORT = '''import json\n-from pathlib import Path\n-\n-BASE = Path('~/.local/share/amc/claude-edition-reviewer-cwd').expanduser()\n-TRANSPORT = 'claude-app-server-v1'\n-FIELDS = ('attempt_id', 'session_id')\n-\n-\n-def _internal(x):\n-    return _deeper(x) + 1\n-\n-\n-def _deeper(x):\n-    return x\n-\n-\n-def write_sidecar(path, meta):\n-    Path(path).write_text(json.dumps({'transport': TRANSPORT, **{k: meta[k] for k in FIELDS}}))\n-\n-\n-def cmd_codex_review(args):\n-    print('ok ' + str(BASE / args.attempt))\n-    return _internal(0)\n-\n-\n-def unrelated():\n-    return 42\n-'''\n-SYNTH_HOST = '''import amc_codex_review\n-\n-\n-def register(sub):\n-    return {'codex-review': amc_codex_review.cmd_codex_review}\n-'''\n-\n-\n-class Selection(unittest.TestCase):\n-    def test_current_host_source_includes_read_dependencies(self):\n-        text, report = sel.select_committed(ROOT, 'HEAD', 'claude/scripts/amc_host.py', names=['register', '_usage_paths', 'read_windows'])\n-        self.assertIn('SNAPSHOT_MAX_AGE', report['selected'])\n-        self.assertTrue({'register', '_usage_paths', 'read_windows', 'latest_codex_weekly', 'json', 'os'} <= set(report['selected']))\n-        self.assertIn('usage_report', report['deeper'])\n-        self.assertIn(report['blob_sha256'], text)\n-\n-    def test_synthetic_candidate_references_and_tokens(self):\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/test_lap4b.py",
+      "start": 220,
+      "count": 4,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -238,20 +225,3 @@ class Selection(unittest.TestCase):\n-        with tempfile.TemporaryDirectory(dir=WORK) as tmp:\n-            repo = Repo(Path(tmp) / 'repo')\n-            rev = repo.commit({'claude/scripts/amc_codex_review.py': SYNTH_TRANSPORT, 'claude/scripts/amc_host.py': SYNTH_HOST})\n-            refs = sel.references(SYNTH_HOST, {'amc_codex_review'})\n-            self.assertEqual(refs, {'cmd_codex_review'})\n-            text, r = sel.select_committed(repo.root, rev, 'claude/scripts/amc_codex_review.py', referenced=refs,\n-                                           tokens=['claude-app-server-v1', 'ok '], allowance=20000)\n-            self.assertEqual(r['roots'], {'cmd_codex_review': 'referenced by the other part', 'TRANSPORT': 'contract token'})\n-            self.assertTrue({'cmd_codex_review', '_internal', 'BASE', 'TRANSPORT', 'Path'} <= set(r['selected']))\n-            self.assertNotIn('unrelated', r['selected'])\n-            self.assertEqual(r['deeper'], ['_deeper'])\n-            src = SYNTH_TRANSPORT\n-            with self.assertRaises(ValueError):            # an omitted dependency is refused, never hidden\n-                sel.check_complete(text.replace(\"QUOTED LINES 4-4 (BASE: read by cmd_codex_review)\", \"REMOVED\"), src)\n-            with self.assertRaises(ValueError):            # a missing selected name is refused\n-                sel.select(src, 'x.py', rev, names=['cmd_qualify'])\n-            with self.assertRaises(ValueError):            # over its allowance the selection stops\n-                sel.select_committed(repo.root, rev, 'claude/scripts/amc_codex_review.py', referenced=refs, allowance=100)\n-            with self.assertRaises(ValueError):            # uncommitted source is refused\n-                sel.select_committed(repo.root, rev, 'claude/scripts/amc_codex_rpc.py', names=['x'])\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/test_lap4b.py",
+      "start": 225,
+      "count": 3,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -258,0 +229,3 @@ class Selection(unittest.TestCase):\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/test_lap4b.py",
+      "start": 229,
+      "count": 3,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -260,28 +233,4 @@ class Selection(unittest.TestCase):\n-class Adoption(unittest.TestCase):\n-    def test_post_adoption_mode_with_synthetic_records(self):\n-        WORK.mkdir(parents=True, exist_ok=True)\n-        with tempfile.TemporaryDirectory(dir=WORK) as tmp:\n-            repo = Repo(Path(tmp) / 'repo')\n-            s = 'docs/s/'\n-            proposal = 'intro\\n' + split.MARKERS[0] + '\\nA1. rules\\n' + split.MARKERS[1] + '\\nfigures\\n'\n-            files = {s + 'proposal.md': proposal, s + 'amended-requirements.md': split.requirements_text(proposal),\n-                     s + 'declaration.json': '{}\\n', s + 'selection.json': '{}\\n', s + 'decision.md': 'SYNTHETIC FIXTURE decision\\n',\n-                     s + 'plan.md': 'base plan\\n'}\n-            first = repo.commit(files)\n-            self.assertIsNone(split.adopted(repo.root, first, s + 'adoption.json'))        # draft mode\n-            roles = {'amended_requirements': 'amended-requirements.md', 'declaration': 'declaration.json', 'selection': 'selection.json',\n-                     'proposal': 'proposal.md', 'decision': 'decision.md', 'base_plan': 'plan.md'}\n-            record = {'status': 'adopted', 'synthetic_fixture': True,\n-                      'bindings': {k: {'path': s + v, 'sha256': split.sha(files[s + v].encode())} for k, v in roles.items()}}\n-            rev = repo.commit({s + 'adoption.json': json.dumps(record)})\n-            got = split.adopted(repo.root, rev, s + 'adoption.json', allow_synthetic=True)\n-            self.assertEqual((got['mode'], got['bytes']), ('adopted', len(split.requirements_text(proposal).encode())))\n-            with self.assertRaises(ValueError):                                         # never a real approval\n-                split.adopted(repo.root, rev, s + 'adoption.json')\n-            tampered = repo.commit({s + 'amended-requirements.md': 'changed\\n'})\n-            with self.assertRaises(ValueError):\n-                split.adopted(repo.root, tampered, s + 'adoption.json', allow_synthetic=True)\n-            record['bindings']['amended_requirements']['sha256'] = split.sha(b'changed\\n')\n-            drift = repo.commit({s + 'adoption.json': json.dumps(record)})\n-            with self.assertRaises(ValueError):                                         # must equal the reviewed text\n-                split.adopted(repo.root, drift, s + 'adoption.json', allow_synthetic=True)\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/test_lap4b.py",
+      "start": 233,
+      "count": 4,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -288,0 +238,5 @@ class Adoption(unittest.TestCase):\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/test_lap4b.py",
+      "start": 238,
+      "count": 5,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -290,26 +244 @@ class Adoption(unittest.TestCase):\n-import io, shutil, tarfile   # noqa: E402\n-import measure_lap3 as meas  # noqa: E402\n-\n-SYNTH_RPC = \"PROFILE_DIR = 'review-profiles'\\n\"\n-HOST_OK = \"import amc_codex_review\\n\\n\\ndef register(sub):\\n    return {'codex-review': amc_codex_review.cmd_codex_review}\\n\"\n-\n-\n-class SurfaceWrapper(unittest.TestCase):\n-    \"\"\"measure_lap3.surface, the actual wrapper: every declared root and consumer reference resolves or stops.\"\"\"\n-    def setUp(self):\n-        WORK.mkdir(parents=True, exist_ok=True)\n-        self.tmp = tempfile.TemporaryDirectory(dir=WORK)\n-\n-    def tearDown(self):\n-        self.tmp.cleanup()\n-\n-    def synthetic(self, files, sel_change=None):\n-        repo = Repo(Path(self.tmp.name) / f'repo{len(list(Path(self.tmp.name).iterdir()))}')\n-        rev = repo.commit(files)\n-        s = json.loads((HERE / 'selection.json').read_text())\n-        if sel_change:\n-            sel_change(s)\n-        meas.CTX.clear(); meas.CTX.update(root=repo.root, rev=rev, mode='adopted', sel=s)\n-        return s\n-\n-    def test_real_draft_coverage_and_probe_root(self):\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/test_lap4b.py",
+      "start": 244,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -317,5 +246,3 @@ class SurfaceWrapper(unittest.TestCase):\n-        text, kind, _, reports = meas.surface('transport')\n-        self.assertIn('SNAPSHOT_MAX_AGE', reports[0]['selected'])\n-        self.assertEqual(kind, 'selection + growth allowance')\n-        self.assertEqual(meas.surface('host')[1], 'allowance placeholder (not yet written)')\n-        meas.CTX['sel']['transport']['surface']['names'].append('required_but_missing_root_probe')\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/test_lap4b.py",
+      "start": 246,
+      "count": 3,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -323,38 +250,5 @@ class SurfaceWrapper(unittest.TestCase):\n-            meas.surface('transport')\n-\n-    def test_synthetic_valid_partition(self):\n-        self.synthetic({'claude/scripts/amc_codex_review.py': SYNTH_TRANSPORT, 'claude/scripts/amc_codex_rpc.py': SYNTH_RPC,\n-                        'claude/scripts/amc_host.py': HOST_OK})\n-        text, kind, _, reports = meas.surface('host')\n-        self.assertEqual(kind, 'selection')\n-        by = {r['path'].split('/')[-1]: r for r in reports}\n-        self.assertEqual(by['amc_codex_review.py']['roots'], {'cmd_codex_review': 'referenced by the other part',\n-                         'TRANSPORT': 'contract token', 'BASE': 'contract token'})   # BASE holds claude-edition-reviewer-cwd\n-        self.assertEqual(by['amc_codex_rpc.py']['roots'], {'PROFILE_DIR': 'contract token'})\n-\n-    def test_unresolved_and_misattributed_references(self):\n-        for host in (\"import amc_codex_review\\nX = amc_codex_review.cmd_missing\\n\",\n-                     \"import amc_codex_rpc\\nX = amc_codex_rpc.cmd_codex_review\\n\"):\n-            self.synthetic({'claude/scripts/amc_codex_review.py': SYNTH_TRANSPORT, 'claude/scripts/amc_codex_rpc.py': SYNTH_RPC,\n-                            'claude/scripts/amc_host.py': host})\n-            with self.assertRaisesRegex(ValueError, 'unresolved'):\n-                meas.surface('host')\n-        self.synthetic({'claude/scripts/amc_codex_review.py': \"import amc_host\\nY = amc_host.no_such_function\\n\",\n-                        'claude/scripts/amc_codex_rpc.py': SYNTH_RPC, 'claude/scripts/amc_host.py': HOST_OK})\n-        with self.assertRaisesRegex(ValueError, 'amc_host.no_such_function'):\n-            meas.surface('transport')\n-\n-    def test_absent_modules_and_over_allowance(self):\n-        self.synthetic({'claude/scripts/amc_codex_review.py': SYNTH_TRANSPORT, 'claude/scripts/amc_host.py': HOST_OK})\n-        with self.assertRaisesRegex(ValueError, 'surface source missing'):          # partly written\n-            meas.surface('host')\n-        self.synthetic({'claude/scripts/amc_host.py': 'Y = 1\\n'}, lambda s: s.update(not_yet_written=[]))\n-        with self.assertRaisesRegex(ValueError, 'surface source missing'):          # absent but not declared new\n-            meas.surface('host')\n-        self.synthetic({'claude/scripts/amc_host.py': HOST_OK})\n-        with self.assertRaisesRegex(ValueError, 'does not exist yet'):              # references a missing source\n-            meas.surface('host')\n-        self.synthetic({'claude/scripts/amc_codex_review.py': SYNTH_TRANSPORT, 'claude/scripts/amc_codex_rpc.py': SYNTH_RPC,\n-                        'claude/scripts/amc_host.py': HOST_OK}, lambda s: s['host']['surface'].update(allowance=100))\n-        with self.assertRaisesRegex(ValueError, 'over its 100-byte allowance'):\n-            meas.surface('host')\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/test_lap4b.py",
+      "start": 250,
+      "count": 5,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -363 +257 @@ class SurfaceWrapper(unittest.TestCase):\n-FIX = 'docs/supporting/claude-reviewer-continuity/sizing-amendment/fixture-only/'   # explicit test-only path\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/test_lap4b.py",
+      "start": 257,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -367 +261 @@ class AdoptedEntry(unittest.TestCase):\n-    \"\"\"measure_lap3.run in adopted mode at a later synthetic commit: complete child packets, no draft fallback.\"\"\"\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/test_lap4b.py",
+      "start": 261,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -374,2 +268 @@ class AdoptedEntry(unittest.TestCase):\n-        docs = {p for k in ('transport', 'host') for p in s[k]['fixed'] if not p.startswith(('claude/', 'common/', meas.LAP3))\n-                and p != s2.RECEIPT[0]}\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/test_lap4b.py",
+      "start": 268,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -382,0 +276 @@ class AdoptedEntry(unittest.TestCase):\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/test_lap4b.py",
+      "start": 276,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -385 +279 @@ class AdoptedEntry(unittest.TestCase):\n-                (cls.repo.root / meas.LAP3).mkdir(parents=True, exist_ok=True); shutil.copy2(f, cls.repo.root / meas.LAP3 / f.name)\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/test_lap4b.py",
+      "start": 279,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -387,3 +281,2 @@ class AdoptedEntry(unittest.TestCase):\n-        proposal = (cls.repo.root / meas.LAP3 / 'candidate-proposal.md').read_text()\n-        files = {FIX + 'amended-requirements.md': split.requirements_text(proposal), FIX + 'decision.md': 'SYNTHETIC FIXTURE decision; not an owner approval\\n'}\n-        cls.repo.commit(files)\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/test_lap4b.py",
+      "start": 281,
+      "count": 2,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -391,2 +284,2 @@ class AdoptedEntry(unittest.TestCase):\n-        roles = {'amended_requirements': FIX + 'amended-requirements.md', 'decision': FIX + 'decision.md', 'selection': meas.LAP3 + 'selection.json',\n-                 'proposal': meas.LAP3 + 'candidate-proposal.md', 'declaration': meas.LAP2 + 'rc2-code-split-declaration.draft.json', 'base_plan': s2.PLAN}\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/test_lap4b.py",
+      "start": 284,
+      "count": 2,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -404,5 +297,6 @@ class AdoptedEntry(unittest.TestCase):\n-    def test_adopted_mode_builds_complete_packets(self):\n-        est, fc = self.run_adopted(self.c2)\n-        for name in ('transport', 'host'):\n-            kinds = {r['path'].split('/')[-1]: r['kind'] for r in est[name]['inventory']}\n-            self.assertEqual(est[name]['requirements']['mode'], 'adopted')\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/test_lap4b.py",
+      "start": 297,
+      "count": 6,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -412,2 +306 @@ class AdoptedEntry(unittest.TestCase):\n-            self.assertIn(fc[name]['laps'][0]['risk'], ('LOW', 'MEDIUM'))\n-        self.assertEqual(meas.CTX['rev'], self.c2)\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/test_lap4b.py",
+      "start": 306,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -415,2 +308,2 @@ class AdoptedEntry(unittest.TestCase):\n-    def test_adopted_mode_refuses_missing_mismatched_and_inconsistent(self):\n-        with self.assertRaisesRegex(ValueError, 'no committed adoption record'):        # no fallback to draft\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/test_lap4b.py",
+      "start": 308,
+      "count": 2,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -418,2 +310,0 @@ class AdoptedEntry(unittest.TestCase):\n-        with self.assertRaises(ValueError):                                              # synthetic record outside tests\n-            meas.configure(self.repo.root, self.c2, 'adopted', FIX + 'adoption.json')\n@@ -421,2 +312,2 @@ class AdoptedEntry(unittest.TestCase):\n-            meas.run(root=self.repo.root, revision=self.c2, mode='adopted', adoption_path=FIX + 'adoption.json', allow_synthetic=True, out=HERE)\n-        bad = copy.deepcopy(self.record); bad['bindings']['selection']['sha256'] = 'f' * 64\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/test_lap4b.py",
+      "start": 312,
+      "count": 2,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -425 +316 @@ class AdoptedEntry(unittest.TestCase):\n-        other = copy.deepcopy(self.record); other['bindings']['selection'] = other['bindings']['base_plan']\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/test_lap4b.py",
+      "start": 316,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -428,10 +318,0 @@ class AdoptedEntry(unittest.TestCase):\n-        with self.assertRaisesRegex(ValueError, 'explicit committed'):\n-            meas.configure(self.repo.root, None, 'adopted', FIX + 'adoption.json', True)\n-        sel_path = self.repo.root / meas.LAP3 / 'selection.json'\n-        original = sel_path.read_bytes()\n-        try:\n-            sel_path.write_bytes(original + b' ')\n-            with self.assertRaisesRegex(ValueError, 'working copy differs'):\n-                self.run_adopted(self.c2)\n-        finally:\n-            sel_path.write_bytes(original)\n"
+    }
+  ],
+  "source_inputs": {
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/candidate-proposal.md": {
+      "sha256": "1ff3faa27e83beede65ea89b7d60c60009131b1bb010e4f4b383c2031e64f8a8",
+      "bytes": 14337,
+      "lines": 190
+    },
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/instructions-docs.draft.txt": {
+      "sha256": "882af23f34cfd20bade5c1f9c065aadc9736dc52499be8ac8071e10d6284b412",
+      "bytes": 938,
+      "lines": 7
+    },
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/measure_lap4b.py": {
+      "sha256": "36f6a5902b5783f630e2a0c383faffd6be4c4a21dea2cc07be87caebd649067f",
+      "bytes": 28222,
+      "lines": 413
+    },
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/rc2-code-split-declaration.json": {
+      "sha256": "4a574da928f18a29800c8ca320bb06cc753a23bab0ea052bf84cbccc59d9018b",
+      "bytes": 3285,
+      "lines": 78
+    },
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/rc2_code_split.py": {
+      "sha256": "75317352866ea75f05598a126dd3361e021229ca67232049762155d745fcb075",
+      "bytes": 17206,
+      "lines": 308
+    },
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/responses.md": {
+      "sha256": "c38f1b4843ebf1ac5db80122e4b46802f6f74b130507aaf1477836e8e527d48c",
+      "bytes": 5225,
+      "lines": 65
+    },
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/test_lap4b.py": {
+      "sha256": "eddb900b4cfcab784c66be00f952f3dd57432c10bb25e8ea1b7762614d3a9d23",
+      "bytes": 20880,
+      "lines": 322
+    }
+  },
+  "json_changes": [
+    {
+      "before_path": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-3/estimate.json",
+      "before_sha256": "f31f68c229d678d871203d9713732c9be4646f6b2bbf978b89acb5a2d6a310c9",
+      "before_bytes": 20269,
+      "before_serialization": {
+        "indent": 1,
+        "ensure_ascii": true,
+        "trailing_newline": true
+      },
+      "before_value": {
+        "type": "rc2-code split estimate (lap-3 correction; proposal only)",
+        "mode": "draft",
+        "label": "DRAFT: pre-adoption; lap-3 files from the working tree",
+        "measurement_revision": "155b84c04ecdbec27b53c27d4fd91d7510d4c75a",
+        "baseline_product_trees": {
+          "claude": "51e7cd493133e611a76af45ebff28982015f0547",
+          "common": "a778d0b835414987397e237019cd4c3376440e9b",
+          "codex": "ae1b9e42915aff6058b503d57503f27ea69a10cf"
+        },
+        "plan_sha256": "b6ee785a30eded42e19deea71cc4096d6a8a89ddc37e005c05e70a71cebb737d",
+        "coverage": {
+          "plan_lines_quoted": 1102,
+          "plan_lines_excepted": "818-866",
+          "parent_lines_quoted": 323
+        },
+        "selection_sha256": "446257861a7c1ba2e51b8058b51458962085188ada220e90dc4fab20311ef07f",
+        "lap3_files": {
+          "candidate-proposal.md": "d3dd4adc7bf91f92b059f28de8fe082dd8bf08ed5ec468f61e34b95251b00d56",
+          "measure_lap3.py": "f8ad7de3818508f95b853d6693b3b51dd5704befe1c572ae5c77376106975715",
+          "rc2_code_split.py": "0290c58bc1cccda7eb8a724f9349a35db325328a45564098f6abd3a6e05acd8f",
+          "responses.md": "36a9cba52d661f65e0c0855968dee1488245e1639f958c1d5061c328f4a474f8",
+          "select_sources.py": "5e14e6b2884ebc41ba6339e2815371293199e9b29912aa066f5f2818948af930",
+          "selection.json": "446257861a7c1ba2e51b8058b51458962085188ada220e90dc4fab20311ef07f",
+          "test_lap3.py": "1d4b2ca823d6b6e42f9eb06f0526dab53ad3c07aec495a4e011ae6d7a786e8a0"
+        },
+        "children": {
+          "transport": {
+            "subject": "rc2-code-transport",
+            "S": 502902,
+            "S_plus_reserve": 514902,
+            "lower_bound_projection": 518314,
+            "headroom": 81686,
+            "risk": "LOW",
+            "framing": {
+              "instructions_notice_shared_table": 11403,
+              "envelope": 1907,
+              "requests": {
+                "thread_start": 992,
+                "preflight": 440,
+                "maximal_chunks": 4,
+                "chunk_wire_bytes": [
+                  159683,
+                  159902,
+                  159815,
+                  23790
+                ],
+                "final_R": 1692,
+                "transport_reserve": 12000,
+                "total": 518314,
+                "fits": true,
+                "rules": "next_chunk: encoded(prefix+body, ack) <= min(160000, 475000 - 256000 - P) with P = 0 (maximal chunks, a lower bound); wire = request_bytes.serialized with id 999999, UUID thread id, Astra model/effort and environments [] on every turn/start"
+              }
+            },
+            "surface": [
+              {
+                "path": "claude/scripts/amc_host.py",
+                "revision": "155b84c04ecdbec27b53c27d4fd91d7510d4c75a",
+                "blob_sha256": "2d4c0455661b5158c1be5f8378015cecd830738824e25f1ceaa8916985cbe6c6",
+                "roots": {
+                  "register": "declared",
+                  "_usage_paths": "declared",
+                  "read_windows": "declared"
+                },
+                "selected": [
+                  "argparse",
+                  "datetime",
+                  "json",
+                  "os",
+                  "Path",
+                  "CheckError",
+                  "Reported",
+                  "_is_num",
+                  "_require_common",
+                  "load_settings",
+                  "BUDGET_ROLES",
+                  "SNAPSHOT_MAX_AGE",
+                  "_usage_paths",
+                  "_epoch",
+                  "latest_codex_weekly",
+                  "cmd_usage",
+                  "read_windows",
+                  "cmd_budget",
+                  "cmd_codex_meta",
+                  "register"
+                ],
+                "deeper": [
+                  "_codex_files",
+                  "_estimate",
+                  "_iso",
+                  "_parse_time",
+                  "_read_codex",
+                  "_read_log",
+                  "codex_lap_meta",
+                  "format_usage",
+                  "usage_report"
+                ],
+                "bytes": 9772
+              }
+            ],
+            "requirements": {
+              "mode": "draft",
+              "path": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-3/candidate-proposal.md",
+              "bytes": 10428,
+              "sha256": "f97a4dbe82f6203a8ab1f6b8875af8d3a0ca30283be76b15b7523a574e67d165"
+            },
+            "inventory": [
+              {
+                "path": "common/CHARTER.md",
+                "kind": "measured",
+                "raw_bytes": 21395,
+                "sha256": "bb9fcec12117e57514e0f034552927bfc0dc087433cf4f72f59941a8a96f69b0",
+                "serialized_bytes": 21939
+              },
+              {
+                "path": "common/schemas/review.schema.json",
+                "kind": "measured",
+                "raw_bytes": 1497,
+                "sha256": "8d9c7263285738d8adc54716ee408d0ad892132116f22b7482afe0b61f5a8d9f",
+                "serialized_bytes": 1772
+              },
+              {
+                "path": "docs/supporting/codex-usage-feedback/review_ledger.py",
+                "kind": "measured",
+                "raw_bytes": 4917,
+                "sha256": "846be0829dd431b3dfd66501e66c684d33b12caaf354d2b7c248cad0869113f5",
+                "serialized_bytes": 5080
+              },
+              {
+                "path": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-3/rc2_code_split.py",
+                "kind": "measured",
+                "raw_bytes": 9602,
+                "sha256": "0290c58bc1cccda7eb8a724f9349a35db325328a45564098f6abd3a6e05acd8f",
+                "serialized_bytes": 10045
+              },
+              {
+                "path": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-2/rc2-code-split-declaration.draft.json",
+                "kind": "measured",
+                "raw_bytes": 2436,
+                "sha256": "2358e7c215e6fb9e6eb41c449074b694506fddeb4235ddea646b686ae63fdaba",
+                "serialized_bytes": 2325
+              },
+              {
+                "path": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-3/selection.json",
+                "kind": "measured",
+                "raw_bytes": 13147,
+                "sha256": "446257861a7c1ba2e51b8058b51458962085188ada220e90dc4fab20311ef07f",
+                "serialized_bytes": 9969
+              },
+              {
+                "path": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/adoption.json",
+                "kind": "measured",
+                "raw_bytes": 2082,
+                "sha256": "80f9032d0dbd5e16ff0a781ea8c7235b5fc1a2a7b363c80609283681b22d8a0a",
+                "serialized_bytes": 1837
+              },
+              {
+                "path": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/plan-review-validation.json",
+                "kind": "measured",
+                "raw_bytes": 1712,
+                "sha256": "1b1554d06e6df8438ea343a70ff22571b416cd80f92302ec78a6d51b4bc5e55e",
+                "serialized_bytes": 1598
+              },
+              {
+                "path": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/allowance-decision.md",
+                "kind": "measured",
+                "raw_bytes": 2632,
+                "sha256": "31692f3feae64d2d62b4fb7452dd4df8da9025dd99fd29d231fb5c08fe627550",
+                "serialized_bytes": 2760
+              },
+              {
+                "path": "docs/supporting/claude-reviewer-continuity/approval.json",
+                "kind": "measured",
+                "raw_bytes": 1746,
+                "sha256": "45bae0559c30fb9820e7734e9f79fae3dd1e1c13f9e4d8d11561f698cbbe68f0",
+                "serialized_bytes": 1749
+              },
+              {
+                "path": "docs/supporting/codex-usage-feedback/reviewer-continuity/claude-handoff.md",
+                "kind": "measured",
+                "raw_bytes": 2483,
+                "sha256": "9f31c581c958d8586cbfd070025838b0b88eaa1a45d2a6b89d2e49c6eb9d3658",
+                "serialized_bytes": 2605
+              },
+              {
+                "path": "docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/excerpts/rc1-continuity.json",
+                "kind": "measured",
+                "raw_bytes": 7206,
+                "sha256": "e48acbca271e523eaccfba1d1af23bd8960032379286ddf3da690b4908464e6e",
+                "serialized_bytes": 5348
+              },
+              {
+                "path": "docs/supporting/claude-reviewer-continuity/rc2-protocol-observation-2.json",
+                "kind": "measured",
+                "raw_bytes": 42230,
+                "sha256": "b75cd8d3b22fef8ecf672c3356397c144ba8da2c201a150f9a225f41c3f02a41",
+                "serialized_bytes": 33676
+              },
+              {
+                "path": "docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/excerpts/amc-check-interfaces.md",
+                "kind": "measured",
+                "raw_bytes": 18227,
+                "sha256": "5d257f36fbf005acd6d872b92a108d06c3f8b67dff417dc558225eea13f923e1",
+                "serialized_bytes": 19188
+              },
+              {
+                "path": "claude/scripts/amc_codex_rpc.py",
+                "kind": "allowance placeholder (not yet written)",
+                "raw_bytes": 10000,
+                "allowance_bytes": 10000,
+                "serialized_bytes": 10727
+              },
+              {
+                "path": "claude/scripts/amc_codex_review.py",
+                "kind": "allowance placeholder (not yet written)",
+                "raw_bytes": 60000,
+                "allowance_bytes": 60000,
+                "serialized_bytes": 64392
+              },
+              {
+                "path": "claude/tests/test_codex_review.py",
+                "kind": "allowance placeholder (not yet written)",
+                "raw_bytes": 78000,
+                "allowance_bytes": 78000,
+                "serialized_bytes": 84948
+              },
+              {
+                "path": "docs/supporting/claude-reviewer-continuity/reviews/rc2-code-transport-lap-1/inputs/plan.md",
+                "kind": "excerpt",
+                "raw_bytes": 74318,
+                "sha256": "5bc54323bd9b870bfd843e26db4209cc35cfd501452d2c522b98bb573c8d3fb1",
+                "serialized_bytes": 75651
+              },
+              {
+                "path": "docs/supporting/claude-reviewer-continuity/reviews/rc2-code-transport-lap-1/inputs/parent.md",
+                "kind": "excerpt",
+                "raw_bytes": 9422,
+                "sha256": "9db3d4c8716a88123f76b0a79612dcfb1101892ba002525d124fb506082a44ae",
+                "serialized_bytes": 9718
+              },
+              {
+                "path": "docs/supporting/claude-reviewer-continuity/reviews/rc2-code-transport-lap-1/inputs/o1.json",
+                "kind": "excerpt",
+                "raw_bytes": 115655,
+                "sha256": "9c9ed5c6873e5916b1e126fb69c040e9fb557c8229169454e699eee16bab7967",
+                "serialized_bytes": 79709
+              },
+              {
+                "path": "docs/supporting/claude-reviewer-continuity/reviews/rc2-code-transport-lap-1/inputs/host-surface.txt",
+                "kind": "selection + growth allowance",
+                "raw_bytes": 16772,
+                "sha256": "a94cb65cc3b70b7a2823811bc970bed174e58f267e22a3cce389ab5f21ada4df",
+                "allowance_bytes": 16772,
+                "serialized_bytes": 17905
+              },
+              {
+                "path": "docs/supporting/claude-reviewer-continuity/reviews/rc2-code-transport-lap-1/inputs/check-results.txt",
+                "kind": "allowance placeholder",
+                "raw_bytes": 10000,
+                "allowance_bytes": 10000,
+                "serialized_bytes": 10464
+              },
+              {
+                "path": "docs/supporting/claude-reviewer-continuity/reviews/rc2-code-transport-lap-1/inputs/amended-requirements.md",
+                "kind": "measured (draft)",
+                "raw_bytes": 10428,
+                "sha256": "f97a4dbe82f6203a8ab1f6b8875af8d3a0ca30283be76b15b7523a574e67d165",
+                "serialized_bytes": 10741
+              },
+              {
+                "path": "docs/supporting/claude-reviewer-continuity/reviews/rc2-code-transport-lap-1/inputs/adoption.json",
+                "kind": "allowance placeholder (draft)",
+                "raw_bytes": 3000,
+                "allowance_bytes": 3000,
+                "serialized_bytes": 3313
+              },
+              {
+                "path": "docs/supporting/claude-reviewer-continuity/reviews/rc2-code-transport-lap-1/inputs/decision.md",
+                "kind": "allowance placeholder (draft)",
+                "raw_bytes": 2000,
+                "allowance_bytes": 2000,
+                "serialized_bytes": 2133
+              },
+              {
+                "path": "docs/supporting/claude-reviewer-continuity/reviews/rc2-code-transport-lap-1/inputs/instructions.txt",
+                "kind": "allowance placeholder (framing)",
+                "raw_bytes": 4000,
+                "allowance_bytes": 4000,
+                "serialized_bytes": null
+              }
+            ]
+          },
+          "host": {
+            "subject": "rc2-code-host",
+            "S": 467952,
+            "S_plus_reserve": 479952,
+            "lower_bound_projection": 483335,
+            "headroom": 116665,
+            "risk": "LOW",
+            "framing": {
+              "instructions_notice_shared_table": 7161,
+              "envelope": 1935,
+              "requests": {
+                "thread_start": 992,
+                "preflight": 440,
+                "maximal_chunks": 3,
+                "chunk_wire_bytes": [
+                  159779,
+                  160297,
+                  148135
+                ],
+                "final_R": 1692,
+                "transport_reserve": 12000,
+                "total": 483335,
+                "fits": true,
+                "rules": "next_chunk: encoded(prefix+body, ack) <= min(160000, 475000 - 256000 - P) with P = 0 (maximal chunks, a lower bound); wire = request_bytes.serialized with id 999999, UUID thread id, Astra model/effort and environments [] on every turn/start"
+              }
+            },
+            "surface": [],
+            "requirements": {
+              "mode": "draft",
+              "path": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-3/candidate-proposal.md",
+              "bytes": 10428,
+              "sha256": "f97a4dbe82f6203a8ab1f6b8875af8d3a0ca30283be76b15b7523a574e67d165"
+            },
+            "inventory": [
+              {
+                "path": "common/CHARTER.md",
+                "kind": "measured",
+                "raw_bytes": 21395,
+                "sha256": "bb9fcec12117e57514e0f034552927bfc0dc087433cf4f72f59941a8a96f69b0",
+                "serialized_bytes": 21939
+              },
+              {
+                "path": "common/schemas/review.schema.json",
+                "kind": "measured",
+                "raw_bytes": 1497,
+                "sha256": "8d9c7263285738d8adc54716ee408d0ad892132116f22b7482afe0b61f5a8d9f",
+                "serialized_bytes": 1772
+              },
+              {
+                "path": "docs/supporting/codex-usage-feedback/review_ledger.py",
+                "kind": "measured",
+                "raw_bytes": 4917,
+                "sha256": "846be0829dd431b3dfd66501e66c684d33b12caaf354d2b7c248cad0869113f5",
+                "serialized_bytes": 5080
+              },
+              {
+                "path": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-3/rc2_code_split.py",
+                "kind": "measured",
+                "raw_bytes": 9602,
+                "sha256": "0290c58bc1cccda7eb8a724f9349a35db325328a45564098f6abd3a6e05acd8f",
+                "serialized_bytes": 10045
+              },
+              {
+                "path": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-2/rc2-code-split-declaration.draft.json",
+                "kind": "measured",
+                "raw_bytes": 2436,
+                "sha256": "2358e7c215e6fb9e6eb41c449074b694506fddeb4235ddea646b686ae63fdaba",
+                "serialized_bytes": 2324
+              },
+              {
+                "path": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-3/selection.json",
+                "kind": "measured",
+                "raw_bytes": 13147,
+                "sha256": "446257861a7c1ba2e51b8058b51458962085188ada220e90dc4fab20311ef07f",
+                "serialized_bytes": 10178
+              },
+              {
+                "path": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/adoption.json",
+                "kind": "measured",
+                "raw_bytes": 2082,
+                "sha256": "80f9032d0dbd5e16ff0a781ea8c7235b5fc1a2a7b363c80609283681b22d8a0a",
+                "serialized_bytes": 1880
+              },
+              {
+                "path": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/plan-review-validation.json",
+                "kind": "measured",
+                "raw_bytes": 1712,
+                "sha256": "1b1554d06e6df8438ea343a70ff22571b416cd80f92302ec78a6d51b4bc5e55e",
+                "serialized_bytes": 1597
+              },
+              {
+                "path": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/allowance-decision.md",
+                "kind": "measured",
+                "raw_bytes": 2632,
+                "sha256": "31692f3feae64d2d62b4fb7452dd4df8da9025dd99fd29d231fb5c08fe627550",
+                "serialized_bytes": 2760
+              },
+              {
+                "path": "docs/supporting/claude-reviewer-continuity/approval.json",
+                "kind": "measured",
+                "raw_bytes": 1746,
+                "sha256": "45bae0559c30fb9820e7734e9f79fae3dd1e1c13f9e4d8d11561f698cbbe68f0",
+                "serialized_bytes": 1792
+              },
+              {
+                "path": "docs/supporting/codex-usage-feedback/reviewer-continuity/claude-handoff.md",
+                "kind": "measured",
+                "raw_bytes": 2483,
+                "sha256": "9f31c581c958d8586cbfd070025838b0b88eaa1a45d2a6b89d2e49c6eb9d3658",
+                "serialized_bytes": 2605
+              },
+              {
+                "path": "docs/supporting/codex-usage-feedback/reviewer-continuity/approval.json",
+                "kind": "measured",
+                "raw_bytes": 2118,
+                "sha256": "151e3d675787368007fa8f05eb1982ce79909a4df12931d4300c5788262cfc8c",
+                "serialized_bytes": 2071
+              },
+              {
+                "path": "docs/supporting/codex-usage-feedback/reviewer-continuity/claude-protected-wording.diff",
+                "kind": "measured",
+                "raw_bytes": 1217,
+                "sha256": "75441e90e5a0d4e4a6edcfc6e709bdd4b44fb740c9c3fd20bd15f98c990560bc",
+                "serialized_bytes": 1332
+              },
+              {
+                "path": "claude/CHARTER.md",
+                "kind": "base + growth allowance",
+                "raw_bytes": 3248,
+                "sha256": "e2d168e3d75112e355c837da9e2112f942b55086fd4df91bf03279167e4989b1",
+                "allowance_bytes": 3248,
+                "serialized_bytes": 3345
+              },
+              {
+                "path": "claude/reference/host-claude.md",
+                "kind": "base + growth allowance",
+                "raw_bytes": 28151,
+                "sha256": "36b1c8369249be20c63fdf1dff684357e4091c6313779edaaf138a7d7e6b8abd",
+                "allowance_bytes": 28151,
+                "serialized_bytes": 29159
+              },
+              {
+                "path": "claude/scripts/amc_host.py",
+                "kind": "base + growth allowance",
+                "raw_bytes": 33435,
+                "sha256": "84b6cbd19178cd6db0b1cd64d96e4a9bd2386c808e473f814f680d54b24c5aa3",
+                "allowance_bytes": 33435,
+                "serialized_bytes": 35855
+              },
+              {
+                "path": "claude/tests/test_usage.py",
+                "kind": "base + growth allowance",
+                "raw_bytes": 29039,
+                "sha256": "1b799ca99f8f09f8155b06dfb5e8fae97e0e50b7f4c3c025aa335014c3114de6",
+                "allowance_bytes": 29039,
+                "serialized_bytes": 31622
+              },
+              {
+                "path": "claude/tests/test_host_layer.py",
+                "kind": "base + growth allowance",
+                "raw_bytes": 9854,
+                "sha256": "751ce0e2fff0dd7325397b0cfee2a416dde2034b7fc2a67b300935eaaa51fa73",
+                "allowance_bytes": 9854,
+                "serialized_bytes": 10706
+              },
+              {
+                "path": "claude/GLOSSARY.md",
+                "kind": "base + growth allowance",
+                "raw_bytes": 3549,
+                "sha256": "2ed7fb93d3d8043cfc7a93c907cdedc6060ce4dfefd49232927b3b142eff144c",
+                "allowance_bytes": 3549,
+                "serialized_bytes": 3655
+              },
+              {
+                "path": "claude/AGENTS.md",
+                "kind": "base + growth allowance",
+                "raw_bytes": 19824,
+                "sha256": "ea6a09eaaf544762145e260e0f6b608ff390fa914423ae2ac0d5e22a63588d3c",
+                "allowance_bytes": 19824,
+                "serialized_bytes": 20387
+              },
+              {
+                "path": "docs/supporting/claude-reviewer-continuity/rc2-native-qualification.json",
+                "kind": "allowance placeholder (not yet written)",
+                "raw_bytes": 25000,
+                "allowance_bytes": 25000,
+                "serialized_bytes": 26839
+              },
+              {
+                "path": "docs/supporting/claude-reviewer-continuity/reviews/rc2-code-host-lap-1/inputs/plan.md",
+                "kind": "excerpt",
+                "raw_bytes": 79055,
+                "sha256": "855de187d7e4edb9baa735a0b6d9850029985ff77e230ad36f0e5fea796d04aa",
+                "serialized_bytes": 80645
+              },
+              {
+                "path": "docs/supporting/claude-reviewer-continuity/reviews/rc2-code-host-lap-1/inputs/parent.md",
+                "kind": "excerpt",
+                "raw_bytes": 16079,
+                "sha256": "809ff000dec996001e3de054525de28db0cfa03dcc44a9abde24ed90ce821b13",
+                "serialized_bytes": 16533
+              },
+              {
+                "path": "docs/supporting/claude-reviewer-continuity/reviews/rc2-code-host-lap-1/inputs/o1.json",
+                "kind": "excerpt",
+                "raw_bytes": 6693,
+                "sha256": "c4d130cf897ee4ae847b0657502c35060349ccebe4aa00859dcfc5bddae9dd7a",
+                "serialized_bytes": 5883
+              },
+              {
+                "path": "docs/supporting/claude-reviewer-continuity/reviews/rc2-code-host-lap-1/inputs/o2.json",
+                "kind": "excerpt",
+                "raw_bytes": 14485,
+                "sha256": "f893bddbc92a2604e6b260d7b320d999e8714175f6f944c508cba501044e224f",
+                "serialized_bytes": 12031
+              },
+              {
+                "path": "docs/supporting/claude-reviewer-continuity/reviews/rc2-code-host-lap-1/inputs/interfaces.md",
+                "kind": "excerpt",
+                "raw_bytes": 10894,
+                "sha256": "e52227ab3eeb3730eddbb0b4ee83d55473c1c6d9069fd724d2b42e7f981b6a0a",
+                "serialized_bytes": 11493
+              },
+              {
+                "path": "docs/supporting/claude-reviewer-continuity/reviews/rc2-code-host-lap-1/inputs/transport-surface.txt",
+                "kind": "allowance placeholder (not yet written)",
+                "raw_bytes": 20000,
+                "allowance_bytes": 20000,
+                "serialized_bytes": 21544
+              },
+              {
+                "path": "docs/supporting/claude-reviewer-continuity/reviews/rc2-code-host-lap-1/inputs/change-map.diff",
+                "kind": "allowance placeholder",
+                "raw_bytes": 53236,
+                "allowance_bytes": 53236,
+                "serialized_bytes": 57153
+              },
+              {
+                "path": "docs/supporting/claude-reviewer-continuity/reviews/rc2-code-host-lap-1/inputs/check-results.txt",
+                "kind": "allowance placeholder",
+                "raw_bytes": 10000,
+                "allowance_bytes": 10000,
+                "serialized_bytes": 10459
+              },
+              {
+                "path": "docs/supporting/claude-reviewer-continuity/reviews/rc2-code-host-lap-1/inputs/amended-requirements.md",
+                "kind": "measured (draft)",
+                "raw_bytes": 10428,
+                "sha256": "f97a4dbe82f6203a8ab1f6b8875af8d3a0ca30283be76b15b7523a574e67d165",
+                "serialized_bytes": 10736
+              },
+              {
+                "path": "docs/supporting/claude-reviewer-continuity/reviews/rc2-code-host-lap-1/inputs/adoption.json",
+                "kind": "allowance placeholder (draft)",
+                "raw_bytes": 3000,
+                "allowance_bytes": 3000,
+                "serialized_bytes": 3308
+              },
+              {
+                "path": "docs/supporting/claude-reviewer-continuity/reviews/rc2-code-host-lap-1/inputs/decision.md",
+                "kind": "allowance placeholder (draft)",
+                "raw_bytes": 2000,
+                "allowance_bytes": 2000,
+                "serialized_bytes": 2128
+              },
+              {
+                "path": "docs/supporting/claude-reviewer-continuity/reviews/rc2-code-host-lap-1/inputs/instructions.txt",
+                "kind": "allowance placeholder (framing)",
+                "raw_bytes": 4000,
+                "allowance_bytes": 4000,
+                "serialized_bytes": null
+              }
+            ]
+          }
+        },
+        "limits": "Allowances are not measurements; lower-bound projections use maximal chunks; adopted mode is required before code."
+      },
+      "after_path": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/estimate.json",
+      "after_sha256": "006dd050209472da8e0e971cfb103c3ec1ee304f638a93bcdda29791ebfebf8e",
+      "comparison": "Complete before value versus full current JSON supplied in the packet. Every removed/changed member, value and type remains; only JSON whitespace is normalized in transit."
+    },
+    {
+      "before_path": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-3/fix-map.json",
+      "before_sha256": "7da67b849c8aa87b7b8fcd5c6d825c3422bf41c69d0b3acdd94dbb3bb616eb70",
+      "before_bytes": 2945,
+      "before_serialization": {
+        "indent": 1,
+        "ensure_ascii": true,
+        "trailing_newline": true
+      },
+      "before_value": {
+        "type": "lap-2 to lap-3 fix map",
+        "reviewed_lap2_commit": "7a2f77d81a7950e41be5e0b1a58b3bf1769f59b6",
+        "lap2": {
+          "candidate-proposal.md": {
+            "sha256": "2580a9027cc112dc0e959a8c44ccc3082d9062ed86cb25bef26dbb2f43b9810b",
+            "fate": "corrected: lap-3/candidate-proposal.md"
+          },
+          "estimate.json": {
+            "sha256": "3ecdb556c3db19d1575f0332109e92c7b9efbfd9efeaed3e19221078ccceb163",
+            "fate": "regenerated: lap-3/estimate.json"
+          },
+          "forecast.json": {
+            "sha256": "5e87f823716e6f7e74bb82d5a64a3c21341a1e692189779cf5ceb32e05fecd2f",
+            "fate": "regenerated: lap-3/forecast.json"
+          },
+          "instructions-host.draft.txt": {
+            "sha256": "38bbc49c9d04f5519f11f17976a3f986097b643a240305f92bbe5adb76f65918",
+            "fate": "reused unchanged by pinned path"
+          },
+          "instructions-transport.draft.txt": {
+            "sha256": "65ee5b4cc3328f9451953d2058f30954761d994622f9bde69b901ffd41e1b29d",
+            "fate": "reused unchanged by pinned path"
+          },
+          "manifest.json": {
+            "sha256": "39728107f8829faab0bc6ac2d0f9c58ac25aa231f9894a8fc6cf233ed33be3be",
+            "fate": "regenerated: lap-3/manifest.json"
+          },
+          "measure_lap2.py": {
+            "sha256": "4d7ec0231fbb8b8489b1c76c74d8bf137ab212382e7fa487f6a86c9c2e4a2e54",
+            "fate": "superseded: lap-3/measure_lap3.py (+ select_sources.py)"
+          },
+          "rc2-code-split-declaration.draft.json": {
+            "sha256": "2358e7c215e6fb9e6eb41c449074b694506fddeb4235ddea646b686ae63fdaba",
+            "fate": "reused unchanged by pinned path"
+          },
+          "rc2_code_split.py": {
+            "sha256": "b66443e3055bd16ed19ba0ce5c56adc7ea882e35450243c6cebacde1716e3339",
+            "fate": "corrected: lap-3/rc2_code_split.py"
+          },
+          "responses.md": {
+            "sha256": "9ce89997560d8bb798f21c3290422c074ed0f9cff50d8f69d1663e47b44cee30",
+            "fate": "superseded: lap-3/responses.md"
+          },
+          "review-packet-projection.json": {
+            "sha256": "03012d0ab53f80a44df834c02242eb633e73b15ed59e15e188bac597ff78517b",
+            "fate": "history only (superseded projection)"
+          },
+          "selection.json": {
+            "sha256": "2175b29983cbca5910e17a382b27c0976b3f6b867726f35bd8f5e4bc297c71d0",
+            "fate": "corrected: lap-3/selection.json"
+          },
+          "test_rc2_code_split.py": {
+            "sha256": "1fd3e4de27432c68d9115ea32b11f93ff95a9096c9727b6791198528c66f1b81",
+            "fate": "superseded: lap-3/test_lap3.py"
+          }
+        },
+        "lap3": {
+          "candidate-proposal.md": "d3dd4adc7bf91f92b059f28de8fe082dd8bf08ed5ec468f61e34b95251b00d56",
+          "measure_lap3.py": "f8ad7de3818508f95b853d6693b3b51dd5704befe1c572ae5c77376106975715",
+          "rc2_code_split.py": "0290c58bc1cccda7eb8a724f9349a35db325328a45564098f6abd3a6e05acd8f",
+          "responses.md": "36a9cba52d661f65e0c0855968dee1488245e1639f958c1d5061c328f4a474f8",
+          "select_sources.py": "5e14e6b2884ebc41ba6339e2815371293199e9b29912aa066f5f2818948af930",
+          "selection.json": "446257861a7c1ba2e51b8058b51458962085188ada220e90dc4fab20311ef07f",
+          "test_lap3.py": "1d4b2ca823d6b6e42f9eb06f0526dab53ad3c07aec495a4e011ae6d7a786e8a0"
+        },
+        "findings": {
+          "L1-1": "L2-1",
+          "L1-3": "L2-2",
+          "L1-5": "L2-3"
+        }
+      },
+      "after_path": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/fix-map.json",
+      "after_sha256": "4ef9cdff1bf469ddfad48b29fb03ebb1b2af23c4af5d99fc6731db2783c3daac",
+      "comparison": "Complete before value versus full current JSON supplied in the packet. Every removed/changed member, value and type remains; only JSON whitespace is normalized in transit."
+    },
+    {
+      "before_path": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-3/forecast.json",
+      "before_sha256": "5d4a71dfbf49becfef866155d27ee1f24b5597b622914a425ce2cdf64b204136",
+      "before_bytes": 5349,
+      "before_serialization": {
+        "indent": 1,
+        "ensure_ascii": true,
+        "trailing_newline": true
+      },
+      "before_value": {
+        "type": "rc2-code split forecast (lap-3 correction; forecasts, not admissions)",
+        "mode": "draft",
+        "label": "DRAFT: pre-adoption; lap-3 files from the working tree",
+        "measurement_revision": "155b84c04ecdbec27b53c27d4fd91d7510d4c75a",
+        "baseline_product_trees": {
+          "claude": "51e7cd493133e611a76af45ebff28982015f0547",
+          "common": "a778d0b835414987397e237019cd4c3376440e9b",
+          "codex": "ae1b9e42915aff6058b503d57503f27ea69a10cf"
+        },
+        "plan_sha256": "b6ee785a30eded42e19deea71cc4096d6a8a89ddc37e005c05e70a71cebb737d",
+        "coverage": {
+          "plan_lines_quoted": 1102,
+          "plan_lines_excepted": "818-866",
+          "parent_lines_quoted": 323
+        },
+        "selection_sha256": "446257861a7c1ba2e51b8058b51458962085188ada220e90dc4fab20311ef07f",
+        "lap3_files": {
+          "candidate-proposal.md": "d3dd4adc7bf91f92b059f28de8fe082dd8bf08ed5ec468f61e34b95251b00d56",
+          "measure_lap3.py": "f8ad7de3818508f95b853d6693b3b51dd5704befe1c572ae5c77376106975715",
+          "rc2_code_split.py": "0290c58bc1cccda7eb8a724f9349a35db325328a45564098f6abd3a6e05acd8f",
+          "responses.md": "36a9cba52d661f65e0c0855968dee1488245e1639f958c1d5061c328f4a474f8",
+          "select_sources.py": "5e14e6b2884ebc41ba6339e2815371293199e9b29912aa066f5f2818948af930",
+          "selection.json": "446257861a7c1ba2e51b8058b51458962085188ada220e90dc4fab20311ef07f",
+          "test_lap3.py": "1d4b2ca823d6b6e42f9eb06f0526dab53ad3c07aec495a4e011ae6d7a786e8a0"
+        },
+        "rules": {
+          "L1": "measured lower-bound projection (maximal chunks)",
+          "L2": "L1 + 55,000 x 1.0891",
+          "L3": "RULE-12 findings-and-fix scope per plan section 12",
+          "risk": "LOW >= 60,000; MEDIUM 20,000-59,999; HIGH < 20,000"
+        },
+        "children": {
+          "transport": {
+            "subject": "rc2-code-transport",
+            "laps": [
+              {
+                "lap": "L1",
+                "total": 518314,
+                "headroom": 81686,
+                "risk": "LOW",
+                "parts": {
+                  "measured_lower_bound_projection": 518314
+                },
+                "context_limited_chunk_forecast": {
+                  "extra_chunks": 1,
+                  "per_chunk_envelope": 408,
+                  "total": 518722,
+                  "risk": "LOW"
+                }
+              },
+              {
+                "lap": "L2",
+                "total": 578215,
+                "headroom": 21785,
+                "risk": "MEDIUM",
+                "parts": {
+                  "L1": 518314,
+                  "repair_findings_refresh": 59901
+                },
+                "context_limited_chunk_forecast": {
+                  "extra_chunks": 1,
+                  "per_chunk_envelope": 408,
+                  "total": 578623,
+                  "risk": "MEDIUM"
+                }
+              },
+              {
+                "lap": "L3",
+                "total": 378955,
+                "headroom": 221045,
+                "risk": "LOW",
+                "parts": {
+                  "framing": 16722,
+                  "every_earlier_finding": 32673,
+                  "complete_fix_diff": 81683,
+                  "owned_current_bodies": 160067,
+                  "cumulative_repair_growth": 65346,
+                  "checks": 10464,
+                  "transport_reserve": 12000
+                },
+                "context_limited_chunk_forecast": {
+                  "extra_chunks": 1,
+                  "per_chunk_envelope": 408,
+                  "total": 379363,
+                  "risk": "LOW"
+                }
+              }
+            ],
+            "context": [
+              {
+                "bytes_per_token": 3.699,
+                "result": "fits",
+                "context_limited_chunks": 4,
+                "final_demand": 403504,
+                "window": 475000
+              },
+              {
+                "bytes_per_token": 3.0,
+                "result": "fits",
+                "context_limited_chunks": 5,
+                "final_demand": 435350,
+                "window": 475000
+              }
+            ]
+          },
+          "host": {
+            "subject": "rc2-code-host",
+            "laps": [
+              {
+                "lap": "L1",
+                "total": 483335,
+                "headroom": 116665,
+                "risk": "LOW",
+                "parts": {
+                  "measured_lower_bound_projection": 483335
+                },
+                "context_limited_chunk_forecast": {
+                  "extra_chunks": 1,
+                  "per_chunk_envelope": 408,
+                  "total": 483743,
+                  "risk": "LOW"
+                },
+                "first_lap_after_transport_repairs": {
+                  "total": 494226,
+                  "risk": "LOW"
+                }
+              },
+              {
+                "lap": "L2",
+                "total": 543236,
+                "headroom": 56764,
+                "risk": "MEDIUM",
+                "parts": {
+                  "L1": 483335,
+                  "repair_findings_refresh": 59901
+                },
+                "context_limited_chunk_forecast": {
+                  "extra_chunks": 1,
+                  "per_chunk_envelope": 408,
+                  "total": 543644,
+                  "risk": "MEDIUM"
+                },
+                "conservative_with_diff_growth": {
+                  "raw": 30000,
+                  "total": 575909,
+                  "headroom": 24091,
+                  "risk": "MEDIUM"
+                }
+              }
+            ],
+            "context": [
+              {
+                "bytes_per_token": 3.699,
+                "result": "fits",
+                "context_limited_chunks": 4,
+                "final_demand": 394048,
+                "window": 475000
+              },
+              {
+                "bytes_per_token": 3.0,
+                "result": "fits",
+                "context_limited_chunks": 4,
+                "final_demand": 423540,
+                "window": 475000
+              }
+            ]
+          }
+        },
+        "usage": {
+          "rule": "admitted only if reading + calls x 1% + 3% reserve < 95% (strict)",
+          "last_numeric_reading": {
+            "pct": 23,
+            "source": "O2 native reading before O2 model use; sizing laps 1-2 recorded only unknown codex_10080"
+          },
+          "calls_after_reading": {
+            "O2 thread": 1,
+            "rc2-sizing-plan lap 1": 1,
+            "rc2-sizing-plan lap 2": 1
+          },
+          "planning_start_pct": 26,
+          "admissible_calls_now": 65,
+          "amendment_review_calls": {
+            "planned": 1,
+            "worst_case_remaining_cycle_laps": 8
+          },
+          "code_calls_worst_case": {
+            "C1 qualification + T1": 13,
+            "C2 requalification + T2 + H1": 14,
+            "C3 requalification + T3 + H2": 14,
+            "fix after the lap limit: requalification, then owner decision": 12,
+            "total": 53
+          },
+          "worst_case_total": 61,
+          "spare_at_planning_value": 4,
+          "note": "Planning values, not measurements; the gate re-reads before every batch; no quota reset."
+        }
+      },
+      "after_path": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/forecast.json",
+      "after_sha256": "46960fdc4bfbc784f0f0b6af7f11c2429a9a094276a3a929675919957d63ffeb",
+      "comparison": "Complete before value versus full current JSON supplied in the packet. Every removed/changed member, value and type remains; only JSON whitespace is normalized in transit."
+    },
+    {
+      "before_path": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-3/manifest.json",
+      "before_sha256": "c71afcea9873def91c9dbf3673b1c4b85f33f35d2554369c8ebeff936fa298fe",
+      "before_bytes": 9150,
+      "before_serialization": {
+        "indent": 1,
+        "ensure_ascii": true,
+        "trailing_newline": true
+      },
+      "before_value": {
+        "type": "child packet inputs by sha256 (reproduce with this script)",
+        "mode": "draft",
+        "measurement_revision": "155b84c04ecdbec27b53c27d4fd91d7510d4c75a",
+        "work": "docs/supporting/codex-usage-feedback/dump/rc2-implementation/sizing-lap3-author/work",
+        "children": {
+          "transport": {
+            "common/CHARTER.md": "bb9fcec12117e57514e0f034552927bfc0dc087433cf4f72f59941a8a96f69b0",
+            "common/schemas/review.schema.json": "8d9c7263285738d8adc54716ee408d0ad892132116f22b7482afe0b61f5a8d9f",
+            "docs/supporting/codex-usage-feedback/review_ledger.py": "846be0829dd431b3dfd66501e66c684d33b12caaf354d2b7c248cad0869113f5",
+            "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-3/rc2_code_split.py": "0290c58bc1cccda7eb8a724f9349a35db325328a45564098f6abd3a6e05acd8f",
+            "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-2/rc2-code-split-declaration.draft.json": "2358e7c215e6fb9e6eb41c449074b694506fddeb4235ddea646b686ae63fdaba",
+            "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-3/selection.json": "446257861a7c1ba2e51b8058b51458962085188ada220e90dc4fab20311ef07f",
+            "docs/supporting/claude-reviewer-continuity/astra-model-amendment/adoption.json": "80f9032d0dbd5e16ff0a781ea8c7235b5fc1a2a7b363c80609283681b22d8a0a",
+            "docs/supporting/claude-reviewer-continuity/astra-model-amendment/plan-review-validation.json": "1b1554d06e6df8438ea343a70ff22571b416cd80f92302ec78a6d51b4bc5e55e",
+            "docs/supporting/claude-reviewer-continuity/astra-model-amendment/allowance-decision.md": "31692f3feae64d2d62b4fb7452dd4df8da9025dd99fd29d231fb5c08fe627550",
+            "docs/supporting/claude-reviewer-continuity/approval.json": "45bae0559c30fb9820e7734e9f79fae3dd1e1c13f9e4d8d11561f698cbbe68f0",
+            "docs/supporting/codex-usage-feedback/reviewer-continuity/claude-handoff.md": "9f31c581c958d8586cbfd070025838b0b88eaa1a45d2a6b89d2e49c6eb9d3658",
+            "docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/excerpts/rc1-continuity.json": "e48acbca271e523eaccfba1d1af23bd8960032379286ddf3da690b4908464e6e",
+            "docs/supporting/claude-reviewer-continuity/rc2-protocol-observation-2.json": "b75cd8d3b22fef8ecf672c3356397c144ba8da2c201a150f9a225f41c3f02a41",
+            "docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/excerpts/amc-check-interfaces.md": "5d257f36fbf005acd6d872b92a108d06c3f8b67dff417dc558225eea13f923e1",
+            "claude/scripts/amc_codex_rpc.py": "f060d29cf99e602c473a4b33fc1fc9e98e7fbe0587e2389b5190c85992ef3fed",
+            "claude/scripts/amc_codex_review.py": "5bffb8cdde98af7a09194a5070ccdaad679df1807ae35e70da5831e844e0cd8f",
+            "claude/tests/test_codex_review.py": "e306cc4fd1b5080df8d7626ed5de072352a34f1d2a1566758b595f7c4fad9749",
+            "docs/supporting/claude-reviewer-continuity/reviews/rc2-code-transport-lap-1/inputs/plan.md": "5bc54323bd9b870bfd843e26db4209cc35cfd501452d2c522b98bb573c8d3fb1",
+            "docs/supporting/claude-reviewer-continuity/reviews/rc2-code-transport-lap-1/inputs/parent.md": "9db3d4c8716a88123f76b0a79612dcfb1101892ba002525d124fb506082a44ae",
+            "docs/supporting/claude-reviewer-continuity/reviews/rc2-code-transport-lap-1/inputs/o1.json": "9c9ed5c6873e5916b1e126fb69c040e9fb557c8229169454e699eee16bab7967",
+            "docs/supporting/claude-reviewer-continuity/reviews/rc2-code-transport-lap-1/inputs/host-surface.txt": "a94cb65cc3b70b7a2823811bc970bed174e58f267e22a3cce389ab5f21ada4df",
+            "docs/supporting/claude-reviewer-continuity/reviews/rc2-code-transport-lap-1/inputs/check-results.txt": "4642688a33f6e0f1f7799dba655ceb370ebf99f69874ccbab75fbb70783acdc6",
+            "docs/supporting/claude-reviewer-continuity/reviews/rc2-code-transport-lap-1/inputs/amended-requirements.md": "f97a4dbe82f6203a8ab1f6b8875af8d3a0ca30283be76b15b7523a574e67d165",
+            "docs/supporting/claude-reviewer-continuity/reviews/rc2-code-transport-lap-1/inputs/adoption.json": "f0bfb331bce623ec06b5890d92ba1ffc39fcfa15072b0f214b2e046f56d948ab",
+            "docs/supporting/claude-reviewer-continuity/reviews/rc2-code-transport-lap-1/inputs/decision.md": "cb35f946d43c80b800edff12ede4d6eb1465e4e384c3f6e47b0c913133dfc9d5",
+            "docs/supporting/claude-reviewer-continuity/reviews/rc2-code-transport-lap-1/inputs/instructions.txt": "a796110f5bb70849545416c72ea30b4323b32af9951bd7577d2478c8f4851971",
+            "<packet>": "6b1a466f6fbc3d8e69c5654827923568eb82d5b87fd1ef6241e09e824b60bdb6"
+          },
+          "host": {
+            "common/CHARTER.md": "bb9fcec12117e57514e0f034552927bfc0dc087433cf4f72f59941a8a96f69b0",
+            "common/schemas/review.schema.json": "8d9c7263285738d8adc54716ee408d0ad892132116f22b7482afe0b61f5a8d9f",
+            "docs/supporting/codex-usage-feedback/review_ledger.py": "846be0829dd431b3dfd66501e66c684d33b12caaf354d2b7c248cad0869113f5",
+            "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-3/rc2_code_split.py": "0290c58bc1cccda7eb8a724f9349a35db325328a45564098f6abd3a6e05acd8f",
+            "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-2/rc2-code-split-declaration.draft.json": "2358e7c215e6fb9e6eb41c449074b694506fddeb4235ddea646b686ae63fdaba",
+            "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-3/selection.json": "446257861a7c1ba2e51b8058b51458962085188ada220e90dc4fab20311ef07f",
+            "docs/supporting/claude-reviewer-continuity/astra-model-amendment/adoption.json": "80f9032d0dbd5e16ff0a781ea8c7235b5fc1a2a7b363c80609283681b22d8a0a",
+            "docs/supporting/claude-reviewer-continuity/astra-model-amendment/plan-review-validation.json": "1b1554d06e6df8438ea343a70ff22571b416cd80f92302ec78a6d51b4bc5e55e",
+            "docs/supporting/claude-reviewer-continuity/astra-model-amendment/allowance-decision.md": "31692f3feae64d2d62b4fb7452dd4df8da9025dd99fd29d231fb5c08fe627550",
+            "docs/supporting/claude-reviewer-continuity/approval.json": "45bae0559c30fb9820e7734e9f79fae3dd1e1c13f9e4d8d11561f698cbbe68f0",
+            "docs/supporting/codex-usage-feedback/reviewer-continuity/claude-handoff.md": "9f31c581c958d8586cbfd070025838b0b88eaa1a45d2a6b89d2e49c6eb9d3658",
+            "docs/supporting/codex-usage-feedback/reviewer-continuity/approval.json": "151e3d675787368007fa8f05eb1982ce79909a4df12931d4300c5788262cfc8c",
+            "docs/supporting/codex-usage-feedback/reviewer-continuity/claude-protected-wording.diff": "75441e90e5a0d4e4a6edcfc6e709bdd4b44fb740c9c3fd20bd15f98c990560bc",
+            "claude/CHARTER.md": "e2d168e3d75112e355c837da9e2112f942b55086fd4df91bf03279167e4989b1",
+            "claude/reference/host-claude.md": "36b1c8369249be20c63fdf1dff684357e4091c6313779edaaf138a7d7e6b8abd",
+            "claude/scripts/amc_host.py": "84b6cbd19178cd6db0b1cd64d96e4a9bd2386c808e473f814f680d54b24c5aa3",
+            "claude/tests/test_usage.py": "1b799ca99f8f09f8155b06dfb5e8fae97e0e50b7f4c3c025aa335014c3114de6",
+            "claude/tests/test_host_layer.py": "751ce0e2fff0dd7325397b0cfee2a416dde2034b7fc2a67b300935eaaa51fa73",
+            "claude/GLOSSARY.md": "2ed7fb93d3d8043cfc7a93c907cdedc6060ce4dfefd49232927b3b142eff144c",
+            "claude/AGENTS.md": "ea6a09eaaf544762145e260e0f6b608ff390fa914423ae2ac0d5e22a63588d3c",
+            "docs/supporting/claude-reviewer-continuity/rc2-native-qualification.json": "2a9b4cbe6920b72158ca3e655c5294ce8af98b24ae94e61f86c0c1ef530992e9",
+            "docs/supporting/claude-reviewer-continuity/reviews/rc2-code-host-lap-1/inputs/plan.md": "855de187d7e4edb9baa735a0b6d9850029985ff77e230ad36f0e5fea796d04aa",
+            "docs/supporting/claude-reviewer-continuity/reviews/rc2-code-host-lap-1/inputs/parent.md": "809ff000dec996001e3de054525de28db0cfa03dcc44a9abde24ed90ce821b13",
+            "docs/supporting/claude-reviewer-continuity/reviews/rc2-code-host-lap-1/inputs/o1.json": "c4d130cf897ee4ae847b0657502c35060349ccebe4aa00859dcfc5bddae9dd7a",
+            "docs/supporting/claude-reviewer-continuity/reviews/rc2-code-host-lap-1/inputs/o2.json": "f893bddbc92a2604e6b260d7b320d999e8714175f6f944c508cba501044e224f",
+            "docs/supporting/claude-reviewer-continuity/reviews/rc2-code-host-lap-1/inputs/interfaces.md": "e52227ab3eeb3730eddbb0b4ee83d55473c1c6d9069fd724d2b42e7f981b6a0a",
+            "docs/supporting/claude-reviewer-continuity/reviews/rc2-code-host-lap-1/inputs/transport-surface.txt": "d1878a19a5d33bee04028aa539a145a6ba520e526322284916a3c6d86e0d5824",
+            "docs/supporting/claude-reviewer-continuity/reviews/rc2-code-host-lap-1/inputs/change-map.diff": "c176dee8124504bdf3741ebbc93731262d9367c5370a0ab01af4a0ec801b3608",
+            "docs/supporting/claude-reviewer-continuity/reviews/rc2-code-host-lap-1/inputs/check-results.txt": "4642688a33f6e0f1f7799dba655ceb370ebf99f69874ccbab75fbb70783acdc6",
+            "docs/supporting/claude-reviewer-continuity/reviews/rc2-code-host-lap-1/inputs/amended-requirements.md": "f97a4dbe82f6203a8ab1f6b8875af8d3a0ca30283be76b15b7523a574e67d165",
+            "docs/supporting/claude-reviewer-continuity/reviews/rc2-code-host-lap-1/inputs/adoption.json": "f0bfb331bce623ec06b5890d92ba1ffc39fcfa15072b0f214b2e046f56d948ab",
+            "docs/supporting/claude-reviewer-continuity/reviews/rc2-code-host-lap-1/inputs/decision.md": "cb35f946d43c80b800edff12ede4d6eb1465e4e384c3f6e47b0c913133dfc9d5",
+            "docs/supporting/claude-reviewer-continuity/reviews/rc2-code-host-lap-1/inputs/instructions.txt": "6c7ea6a772157908dcedb4bed5e0612c37e38bd466ec77651bc07c9f55f0be63",
+            "<packet>": "13fc05ec5c524d73d8bdd541441375e8ddeaa93f1cc045dab245bc0d200d1646"
+          }
+        }
+      },
+      "after_path": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/manifest.json",
+      "after_sha256": "df450b502f124d64b85216b1fe3f2ee5efc06c1efcfd986adad0d832b98b3e2d",
+      "comparison": "Complete before value versus full current JSON supplied in the packet. Every removed/changed member, value and type remains; only JSON whitespace is normalized in transit."
+    },
+    {
+      "before_path": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-3/selection.json",
+      "before_sha256": "446257861a7c1ba2e51b8058b51458962085188ada220e90dc4fab20311ef07f",
+      "before_bytes": 13147,
+      "before_serialization": {
+        "indent": 1,
+        "ensure_ascii": true,
+        "trailing_newline": true
+      },
+      "before_value": {
+        "type": "rc2-code split: deterministic source-selection definitions (work-only; bound by sha256 at adoption; in both child packets)",
+        "pinned_revision": "155b84c04ecdbec27b53c27d4fd91d7510d4c75a",
+        "product_trees": {
+          "claude": "51e7cd493133e611a76af45ebff28982015f0547",
+          "common": "a778d0b835414987397e237019cd4c3376440e9b",
+          "codex": "ae1b9e42915aff6058b503d57503f27ea69a10cf"
+        },
+        "plan": {
+          "path": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/lap-7/candidate.md",
+          "sha256": "b6ee785a30eded42e19deea71cc4096d6a8a89ddc37e005c05e70a71cebb737d",
+          "lines": 1151
+        },
+        "rules": {
+          "ranges": "inclusive original line numbers at the bound revision; every omitted range is listed with its byte count and sha256",
+          "union": "every plan line is quoted in at least one child except lines 818-866 (section 10 step 1: the completed pre-code observation definitions (O2 PASS, signed); their outcomes are the supplied O1/O2 records; omitted in both children); every RC2-relevant parent line is quoted in at least one child",
+          "json": "kept keys complete; every other top-level or kept-parent block is listed by sha256 of its canonical JSON",
+          "python_selection": "select_sources.py at the bound commit: roots = declared names, names the other part references (mod.X or from-imports) and definitions whose string constants hold a contract token; plus complete direct function references of every root; plus the transitive closure of every module-level value, import and class read by any selected definition, all complete. Deeper function bodies are named with line ranges (quoted complete in the defining child). A missing root or an unquoted read is refused; over the allowance the selection stops before dispatch. Before selecting, every declared root and every consumer reference (per module) must resolve, or the surface is refused; only not_yet_written modules, all absent together, may be allowance placeholders, and only before code",
+          "requirements": "adopted mode: the committed sizing-amendment/amended-requirements.md whose bytes, and those of the declaration, this file, the proposal, the decision and the base plan, equal adoption.json's bindings and equal the proposal's marked requirements part; draft mode (no adoption record): that marked part's exact bytes, which adoption must bind unchanged",
+          "binding": "rc2_code_split.bind at one commit: candidate trees plus every packet input's committed bytes; required inputs below; verified again from git at recording and settlement",
+          "child_checks": "names and outcomes only, no timings or ids"
+        },
+        "inputs_dir": "docs/supporting/claude-reviewer-continuity/reviews/<subject>-lap-<n>/inputs/",
+        "transport": {
+          "subject": "rc2-code-transport",
+          "plan_quote": [
+            [
+              7,
+              12
+            ],
+            [
+              143,
+              234
+            ],
+            [
+              249,
+              292
+            ],
+            [
+              320,
+              592
+            ],
+            [
+              598,
+              633
+            ],
+            [
+              646,
+              773
+            ],
+            [
+              801,
+              817
+            ],
+            [
+              867,
+              894
+            ],
+            [
+              1072,
+              1083
+            ],
+            [
+              1114,
+              1151
+            ]
+          ],
+          "plan_omit": [
+            [
+              1,
+              6,
+              "frontmatter: quoted in host"
+            ],
+            [
+              13,
+              142,
+              "sections 1-2, history and interview: quoted in host"
+            ],
+            [
+              235,
+              248,
+              "section 4 records list: work records, quoted in host"
+            ],
+            [
+              293,
+              319,
+              "6.1 host file: host"
+            ],
+            [
+              593,
+              597,
+              "6.10 fallback: host"
+            ],
+            [
+              634,
+              645,
+              "section 7 in this work: work reviewers, quoted in host"
+            ],
+            [
+              774,
+              800,
+              "tests 16-20: host"
+            ],
+            [
+              818,
+              866,
+              "section 10 step 1: the completed pre-code observation definitions (O2 PASS, signed); their outcomes are the supplied O1/O2 records; omitted in both children"
+            ],
+            [
+              895,
+              931,
+              "section 11 steps: process, quoted in host"
+            ],
+            [
+              932,
+              1071,
+              "section 12, gate rules, ownership and settlement: replaced or amended by A1-A5; quoted in host"
+            ],
+            [
+              1084,
+              1113,
+              "RC3 needs and later continuation: host"
+            ]
+          ],
+          "parent_quote": [
+            [
+              76,
+              189
+            ]
+          ],
+          "o1": {
+            "from": "docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/excerpts/rc2-protocol-observation.substituted.json",
+            "drop": [
+              "o1",
+              "plan_checks",
+              "blockers",
+              "corrections_needed",
+              "non_blocking_observations",
+              "o0.exec_surface",
+              "o0.continuation",
+              "o0.matches_rc1_schema_facts"
+            ],
+            "why": "step-1 observation at the inherited binding and its stop narrative: O2 re-ran O1's scope at the same codex-cli 0.167.2 with the bound profile; plan section 1 (in host) restates B1, B2 and C1; o0.exec_surface, o0.continuation and o0.matches_rc1_schema_facts are quoted complete in host"
+          },
+          "surface": {
+            "of": [
+              "claude/scripts/amc_host.py"
+            ],
+            "names": [
+              "register",
+              "_usage_paths",
+              "read_windows"
+            ],
+            "referenced_from": {
+              "paths": [
+                "claude/scripts/amc_codex_review.py",
+                "claude/scripts/amc_codex_rpc.py"
+              ],
+              "module": "amc_host"
+            },
+            "tokens": [],
+            "growth_allowance": 7000
+          },
+          "fixed": [
+            "common/CHARTER.md",
+            "common/schemas/review.schema.json",
+            "docs/supporting/codex-usage-feedback/review_ledger.py",
+            "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-3/rc2_code_split.py",
+            "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-2/rc2-code-split-declaration.draft.json",
+            "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-3/selection.json",
+            "docs/supporting/claude-reviewer-continuity/astra-model-amendment/adoption.json",
+            "docs/supporting/claude-reviewer-continuity/astra-model-amendment/plan-review-validation.json",
+            "docs/supporting/claude-reviewer-continuity/astra-model-amendment/allowance-decision.md",
+            "docs/supporting/claude-reviewer-continuity/approval.json",
+            "docs/supporting/codex-usage-feedback/reviewer-continuity/claude-handoff.md",
+            "docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/excerpts/rc1-continuity.json",
+            "docs/supporting/claude-reviewer-continuity/rc2-protocol-observation-2.json",
+            "docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/excerpts/amc-check-interfaces.md",
+            "claude/scripts/amc_codex_rpc.py",
+            "claude/scripts/amc_codex_review.py",
+            "claude/tests/test_codex_review.py"
+          ],
+          "generated": [
+            "plan.md",
+            "parent.md",
+            "o1.json",
+            "host-surface.txt",
+            "instructions.txt",
+            "check-results.txt",
+            "amended-requirements.md",
+            "adoption.json",
+            "decision.md"
+          ],
+          "checks": {
+            "scope": "claude/tests/test_codex_review.py",
+            "allowance": 10000
+          }
+        },
+        "host": {
+          "subject": "rc2-code-host",
+          "plan_quote": [
+            [
+              1,
+              151
+            ],
+            [
+              168,
+              319
+            ],
+            [
+              470,
+              534
+            ],
+            [
+              551,
+              681
+            ],
+            [
+              774,
+              817
+            ],
+            [
+              867,
+              1151
+            ]
+          ],
+          "plan_omit": [
+            [
+              152,
+              167,
+              "section 3 item 3 transport mechanism bullets: quoted in transport"
+            ],
+            [
+              320,
+              469,
+              "6.2-6.5 transport internals: transport"
+            ],
+            [
+              535,
+              550,
+              "6.8 attempts and recovery: transport"
+            ],
+            [
+              682,
+              773,
+              "tests 1-15: transport"
+            ],
+            [
+              818,
+              866,
+              "section 10 step 1: the completed pre-code observation definitions (O2 PASS, signed); their outcomes are the supplied O1/O2 records; omitted in both children"
+            ]
+          ],
+          "parent_quote": [
+            [
+              1,
+              75
+            ],
+            [
+              190,
+              303
+            ],
+            [
+              331,
+              350
+            ]
+          ],
+          "parent_omit": [
+            [
+              76,
+              189,
+              "session contract and budgets: transport"
+            ],
+            [
+              304,
+              330,
+              "R2-I amendment: no RC2 relevance"
+            ]
+          ],
+          "o1_keep": [
+            [
+              "identities"
+            ],
+            [
+              "o0",
+              "exec_surface"
+            ],
+            [
+              "o0",
+              "continuation"
+            ],
+            [
+              "o0",
+              "matches_rc1_schema_facts"
+            ]
+          ],
+          "o2_keep": [
+            [
+              "identities"
+            ],
+            [
+              "observer"
+            ],
+            [
+              "boundary"
+            ],
+            [
+              "o2",
+              "thread_start"
+            ],
+            [
+              "o2",
+              "seal"
+            ],
+            [
+              "o2",
+              "rollout"
+            ],
+            [
+              "o2",
+              "final_recheck"
+            ],
+            [
+              "o2_failure_conditions"
+            ],
+            [
+              "limits"
+            ]
+          ],
+          "interfaces": [
+            "_parse_list",
+            "parse_frontmatter",
+            "parse_frontmatter_text",
+            "validate_meta",
+            "cmd_review"
+          ],
+          "surface": {
+            "of": [
+              "claude/scripts/amc_codex_review.py",
+              "claude/scripts/amc_codex_rpc.py"
+            ],
+            "names": [],
+            "referenced_from": {
+              "paths": [
+                "claude/scripts/amc_host.py"
+              ],
+              "module": [
+                "amc_codex_review",
+                "amc_codex_rpc"
+              ]
+            },
+            "tokens": [
+              "codex-review",
+              "codex-qualify",
+              "cmd_review_bound",
+              "ok ",
+              "import ",
+              "unqualified:",
+              "running ",
+              "recovery-needed ",
+              "stop:",
+              "FAIL ",
+              "claude-app-server-v1",
+              "manifest.json",
+              "meta.json",
+              "recording.json",
+              "claude-edition-codex-",
+              "review-profiles",
+              "claude-edition-reviewer-cwd",
+              "AMC_CLAUDE_REVIEWER_CWD",
+              "amc-claude"
+            ],
+            "allowance": 20000,
+            "over_allowance": "stop before dispatch; regenerate the forecast; never cut"
+          },
+          "fixed": [
+            "common/CHARTER.md",
+            "common/schemas/review.schema.json",
+            "docs/supporting/codex-usage-feedback/review_ledger.py",
+            "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-3/rc2_code_split.py",
+            "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-2/rc2-code-split-declaration.draft.json",
+            "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-3/selection.json",
+            "docs/supporting/claude-reviewer-continuity/astra-model-amendment/adoption.json",
+            "docs/supporting/claude-reviewer-continuity/astra-model-amendment/plan-review-validation.json",
+            "docs/supporting/claude-reviewer-continuity/astra-model-amendment/allowance-decision.md",
+            "docs/supporting/claude-reviewer-continuity/approval.json",
+            "docs/supporting/codex-usage-feedback/reviewer-continuity/claude-handoff.md",
+            "docs/supporting/codex-usage-feedback/reviewer-continuity/approval.json",
+            "docs/supporting/codex-usage-feedback/reviewer-continuity/claude-protected-wording.diff",
+            "claude/CHARTER.md",
+            "claude/reference/host-claude.md",
+            "claude/scripts/amc_host.py",
+            "claude/tests/test_usage.py",
+            "claude/tests/test_host_layer.py",
+            "claude/GLOSSARY.md",
+            "claude/AGENTS.md",
+            "docs/supporting/claude-reviewer-continuity/rc2-native-qualification.json"
+          ],
+          "generated": [
+            "plan.md",
+            "parent.md",
+            "o1.json",
+            "o2.json",
+            "interfaces.md",
+            "transport-surface.txt",
+            "change-map.diff",
+            "instructions.txt",
+            "check-results.txt",
+            "amended-requirements.md",
+            "adoption.json",
+            "decision.md"
+          ],
+          "checks": {
+            "scope": "every other claude/ test, the common and codex suites, plugin validate and details, the inventory check",
+            "allowance": 10000
+          },
+          "change_map": "zero-context hunks of base-to-candidate; removed lines verbatim; additions as candidate line ranges",
+          "interfaces_main": [
+            [
+              "the review subparser",
+              "    p = sub.add_parser(\"review\")\n",
+              "    p = sub.add_parser("
+            ],
+            [
+              "host register merge and dispatch",
+              "    host_commands = _hook(\"register\")",
+              null
+            ]
+          ]
+        },
+        "both": {
+          "allowances": {
+            "instructions": {
+              "bytes": 4000,
+              "draft": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-2/instructions-<child>.draft.txt"
+            },
+            "adoption_record": {
+              "bytes": 3000,
+              "actual": "docs/supporting/claude-reviewer-continuity/sizing-amendment/adoption.json"
+            },
+            "owner_decision": {
+              "bytes": 2000,
+              "actual": "docs/supporting/claude-reviewer-continuity/sizing-amendment/decision.md"
+            }
+          },
+          "requirements": {
+            "adopted": "docs/supporting/claude-reviewer-continuity/sizing-amendment/amended-requirements.md",
+            "draft": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-3/candidate-proposal.md"
+          },
+          "not_in_child_packets": {
+            "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-3/select_sources.py": "selection tool: its rule text is here and its output is in the packet; bound by sha256 in each lap manifest",
+            "docs/supporting/claude-reviewer-continuity/native-entry-amendment/request_bytes.py": "work transport guard, bound by sha256 in each lap manifest",
+            "work review driver": "dispatch mechanism, bound by sha256 in each lap manifest"
+          }
+        },
+        "modules": {
+          "amc_host": "claude/scripts/amc_host.py",
+          "amc_codex_review": "claude/scripts/amc_codex_review.py",
+          "amc_codex_rpc": "claude/scripts/amc_codex_rpc.py"
+        },
+        "not_yet_written": [
+          "claude/scripts/amc_codex_rpc.py",
+          "claude/scripts/amc_codex_review.py",
+          "claude/tests/test_codex_review.py"
+        ],
+        "modes": {
+          "draft": "pre-adoption: revision defaults to pinned_revision; lap-3 files from the working tree; requirements = marked part; adoption and decision at their allowances; labelled DRAFT",
+          "adopted": "explicit committed revision: every input from it; working lap-3 copies must equal it; rc2_code_split.adopted and the binding paths must verify; no draft fallback",
+          "baseline": "product_trees are checked independently of the measurement revision"
+        }
+      },
+      "after_path": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/selection.json",
+      "after_sha256": "e76664ad0d6fba9a9946f6156d7a742df08313dc3ab7d7c0fa13ef325fbccc67",
+      "comparison": "Complete before value versus full current JSON supplied in the packet. Every removed/changed member, value and type remains; only JSON whitespace is normalized in transit."
+    }
+  ],
+  "complete_original_diff_bytes": 284244,
+  "complete_original_diff_sha256": "b6819171f563c883cbc5d67529921ec27a614188c34bcab28a216369dd03d142",
+  "source_and_new_files_diff_bytes": 133342,
+  "source_and_new_files_diff_sha256": "ad41bd006263a0406e66b86a7b9522656ab7e7fb8e1f512cefa5a5cf31d1e21f"
+}

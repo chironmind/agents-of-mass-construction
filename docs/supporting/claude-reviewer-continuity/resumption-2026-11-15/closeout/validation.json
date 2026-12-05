@@ -1,0 +1,50 @@
+{
+ "type": "rc2-closeout-author-validation",
+ "summary": "RC2 step 10 closeout records written from root's signed settlement and verified source records. Every cited hash, commit, tree, session and link was checked mechanically. No product, AGENTS, test or code edit; no model, review, native or qualification call; no AMC Git mutation.",
+ "status": "prepared-for-root-verification-and-signing",
+ "precondition": {
+  "settlement": {"path": "docs/supporting/claude-reviewer-continuity/resumption-2026-11-15/rc2-effective-review-readiness.json",
+                 "sha256": "9901378d4a1f77d6fde99f10f8c2e11de6a5fa911bcb9f18961e90a2ffcdf3ca", "committed_in": "297df062", "equals_HEAD": true},
+  "settled": true, "all_three_child_gates_complete": true,
+  "head": "297df0625e4ea6620941b8fb2afa497c46e7d0e7",
+  "trees_equal_settlement": {"claude": "4607151d03cd2e78f0bb956cbb4b7c8c598de587", "common": "97dcadb6be736916a12dc248611f4272b3b5ccb4", "codex": "0da4ea15652c9e6c50c1fe1fd82bc1aab886d26b"},
+  "product_files_equal_settlement": "10 of 10",
+  "every_record_ledger_check_and_policy_hash_in_settlement_verified": true,
+  "product_paths_changed_since_verified_revision_8993f036": []
+ },
+ "written": {
+  "docs/supporting/claude-reviewer-continuity/rc2-review-validation.json": {"sha256": "1c9eaf0a575ce2f1cd70583246cd70c6ee3239ee51d939eea0ef7686470f7552", "bytes": 17170},
+  "docs/supporting/claude-reviewer-continuity/rc2-review-closeout.md": {"sha256": "c76228f9151b6dc6a5f6e5aa101135092ccdc09b3286d0dc4cd7ce857717664e", "bytes": 9946},
+  "docs/supporting/claude-reviewer-continuity/rc3-handoff.md": {"sha256": "0eb2075d23cd64bebba1fd84e222f047f6e880780c182539dcc01a45a0e420b8", "bytes": 16154}
+ },
+ "sources_read": {
+  "settlement_and_verification": ["rc2-effective-review-readiness.json", "review-preparation/repaired-final-candidate-checks.json (d203898e...)", "review-preparation/repaired-native-qualification-verification.json (da414e6d...)", "rc2-native-qualification.json (23764b07...)"],
+  "reviews": ["five ledgers: the three RC2-code children, rc2-plan and rc2-sizing-plan", "small reply.json for transport lap 1 and 2, host lap 1, docs lap 1",
+              "triage: transport lap 1 and 2, docs lap 1; qualification-doc-observation.md and qualification-doc-triage.md", "identity fields only from the four RC2-code metadata.json"],
+  "authority": ["plan section 3, sections 10-11 step 8 and 10, section 14-16", "parent plan RC3 and review-subject sections", "review-policy.md", "astra-model-amendment adoption.json and plan-review-validation.json", "approval.json", "sizing-amendment/owner-review-stop.json", "resumption decision.md and adoption.json", "protected-wording approval and decision", "docs/KNOWN-ISSUES.md"],
+  "coverage_map": "docs/supporting/codex-usage-feedback/resumption-2026-11-15/rc3-execution-map.md (7de73994...)",
+  "not_read": ["any review.md or prompt.md", "docs/supporting/claude-usage-feedback/", "native reasoning content"]
+ },
+ "checks_performed": [
+  {"check": "every path+sha256 pair in rc2-review-validation.json recomputed", "result": "24 of 24 equal"},
+  {"check": "10 product file hashes and 3 tree ids against the working tree and HEAD", "result": "equal"},
+  {"check": "every full 40-hex id is a Git object; every short commit id resolves", "result": "8 full and 11 short ids resolve"},
+  {"check": "non-path hashes: 3 test-suite logs, receipt sha256 and binding against the fixture receipt, sealed tools sha256 (10 tools), plan, protected-wording patch, KNOWN-ISSUES and policy prefixes", "result": "all equal"},
+  {"check": "every backticked or ellipsis hash or commit prefix in the two markdown records against Git objects and recomputed hashes; session-id prefixes against the ledgers; cb678794 against approval.json", "result": "all resolve"},
+  {"check": "relative links in the two markdown records", "result": "20 of 20 exist"},
+  {"check": "python3 -B common/scripts/amc_check.py --host claude frontmatter <closeout> <handoff> --root .", "exit": 0, "output": "ok"},
+  {"check": "rc2-review-validation.json parses as JSON", "result": "ok"},
+  {"check": "git diff f08d6db7 HEAD over claude/, common/ and codex/ (the 488-test reuse basis)", "result": "claude/AGENTS.md only, 2 lines"},
+  {"check": "RC1 reviewed 99b251fa and tested 20f9e976 are ancestors of HEAD on codex/deliverable-plan", "result": "yes"},
+  {"check": "Codex-side references cited in the handoff (read-only)", "result": "verify_lap, Session.packet (lines 282-284 read the previous .meta.json with no missing-file branch and use previous_meta.get('inputs', [])), ProductionSession, Bundle, AppServer.pump/event_handler, amc_package.py, the common chain test: all present at codex 0da4ea15 / common 97dcadb6"},
+  {"check": "the dispatch lock primitive in both editions (read-only)", "result": "both fcntl.flock(LOCK_EX|LOCK_NB) on <git common dir>/amc-review-dispatch.lock; Claude opens O_RDWR|O_CREAT 0600, Codex append mode; recorded as static similarity only"},
+  {"check": "real Claude-edition sidecars in the private requalification fixture (keys only)", "result": "4 sidecars, identical key set; transport claude-app-server-v1, route fresh, continuation unavailable, guarantee accepted-record; no review_session; delivered inputs under dispatch.inputs"},
+  {"check": "B1 inventory starting index", "result": "13 + 4 RC2-code laps under claude-reviewer-continuity/reviews, all four on the Codex fresh route gpt-6.1-sol/xhigh; 16 under codex-usage-feedback/reviews, consistent with the map; the review-readiness laps used the Claude provider"},
+  {"check": "repository scope after writing", "result": "only the three records and this folder's files are new; no tracked file modified; trees unchanged"}
+ ],
+ "author_correction": "During drafting, the settlement sha256 in rc2-review-validation.json was first transcribed from a 16-character prefix with an invented remainder. The mechanical hash check before any other check found it, it was replaced with the recomputed value 9901378d...f3ca, and the full recheck then passed.",
+ "preserved": ["raw verdicts separately from effective readiness: transport raw not ready, host ready, docs ready", "stable finding IDs: transport L1-1..L1-4, docs L1-1, RC2-DOC-1, RC2-A1..A6, the distinct RC2-plan L6-1 (RESOLVED) and RC2-sizing-plan L6-1 (not independently re-reviewed)",
+               "policy deferrals as deferrals, with no individual owner acceptance", "exact allocations: 4 of 5 used, host 1 unused and not required", "historical qualification attempts as historical, unchanged"],
+ "not_done": "No product, AGENTS, protected wording, code or test edit; no suite run (the 488-test result is reused on its recorded basis); no native probe, model, review or qualification call; no RC3 execution; no AMC Git mutation, install, merge, push or publication.",
+ "next": "Root verifies and signs the three records; RC3 proceeds under its existing gates."
+}

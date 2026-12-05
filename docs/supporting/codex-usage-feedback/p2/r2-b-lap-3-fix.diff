@@ -1,0 +1,271 @@
+diff --git a/codex/reference/host-codex.md b/codex/reference/host-codex.md
+index 93a37109..ea1367a3 100644
+--- a/codex/reference/host-codex.md
++++ b/codex/reference/host-codex.md
+@@ -151 +151,3 @@ and await every worker before a saved stop. Report interrupted work and preserve
+-Before a new run's first stage, after project/evidence setup, run
++Before a new run's first stage, after project/evidence setup, qualify the selected review
++profile first with `python3 <plugin-root>/scripts/amc_preflight.py --review-budget
++--root <project>` when no current qualified binding exists. Then run
+@@ -199,0 +202,6 @@ A failed signing/commit step can resume the completed probes without another mod
++Successful reuse and budget-preflight records are also committed with only their scoped
++paths. Commit failed/stopped execution records with the blocker checkpoint. Resume commands
++are offered only for the next unfinished formal subject/lap; connectivity probes and
++completed/stale laps are excluded. Budget probes retain usage with role `probe`, never
++accepted-review credit; estimator deltas use first-request input, with peaks retained for
++window/reserve evidence.
+diff --git a/codex/scripts/amc_preflight.py b/codex/scripts/amc_preflight.py
+index e4890c91..79e809c8 100644
+--- a/codex/scripts/amc_preflight.py
++++ b/codex/scripts/amc_preflight.py
+@@ -16 +16 @@ def review_budget_preflight(root):
+-    from amc_core import load_settings, review_policy
++    from amc_core import CheckError, load_settings, review_policy
+@@ -30,0 +31,16 @@ def review_budget_preflight(root):
++        resumes=[]
++        from amc_review import subject_scope
++        for path in (owner(root)/'docs/supporting/temp/amc').glob('review-*/manifest.json'):
++            data=json.loads(path.read_text());scope=data.get('review_scope') or {}
++            if data.get('diagnostic')!='Review profile unqualified' or not data.get('resume_command') or not scope.get('subject'):continue
++            try:pending=subject_scope(root,scope['subject'])
++            except (CheckError,ValueError,KeyError):continue
++            if pending!=scope:continue
++            resumes.append({'attempt':data['id'],'review_scope':scope,'command':data['resume_command']})
++        run.update('qualified',receipt=receipt['receipt'])
++        record=str(run.record.relative_to(owner(root)))
++        git(owner(root),'add','--',record)
++        git(owner(root),'commit','--only','-m','amc: record review budget preflight (RULE-18)', '--',record)
++        return {'state':'qualified','selection':selected,'receipt':receipt['receipt'],
++                'receipt_sha256':receipt['receipt_sha256'],'resume_reviews':resumes,
++                'completed_review_laps_added':0}
+@@ -35,9 +50,0 @@ def review_budget_preflight(root):
+-    resumes=[]
+-    for path in (owner(root)/'docs/supporting/temp/amc').glob('review-*/manifest.json'):
+-        data=json.loads(path.read_text())
+-        if data.get('diagnostic')=='Review profile unqualified' and data.get('resume_command'):
+-            resumes.append({'attempt':data['id'],'review_scope':data.get('review_scope'),'command':data['resume_command']})
+-    run.update('qualified',receipt=receipt['receipt'])
+-    return {'state':'qualified','selection':selected,'receipt':receipt['receipt'],
+-            'receipt_sha256':receipt['receipt_sha256'],'resume_reviews':resumes,
+-            'completed_review_laps_added':0}
+diff --git a/codex/scripts/amc_review.py b/codex/scripts/amc_review.py
+index 060e8a0b..0508f838 100644
+--- a/codex/scripts/amc_review.py
++++ b/codex/scripts/amc_review.py
+@@ -71 +71 @@ def evidence(root, paths, base=None, head='HEAD', diff_paths=None):
+-        revisions = {'base': start, 'head': end, 'diff_visible_bytes':len(sections[-1].encode())}
++        revisions = {'base': start, 'head': end}
+@@ -77,0 +78,8 @@ def evidence(root, paths, base=None, head='HEAD', diff_paths=None):
++def admission_sections(full, schema, bundle, revisions, inputs):
++    # evidence() joins each input section and the optional final diff with two newlines.
++    sources=sum(i.get('visible_bytes',0) for i in inputs)
++    diff_bytes=len(bundle.encode())-sources-2*len(inputs) if (revisions or {}).get('base') else 0
++    return {'diff':diff_bytes,'instructions/schema':len(full.encode())-sources-diff_bytes+
++            len(json.dumps(schema,ensure_ascii=False).encode())}
++
++
+@@ -159,0 +168 @@ def save_resume(execution, root, paths, base, head, diff_paths, stage, scope, ti
++    if not scope:return  # Connectivity probes have no formal subject or resumable lap.
+@@ -336,2 +345,6 @@ def invoke(command, prompt, cwd, env, timeout, execution, phase):
+-    structured_error=any(isinstance(item,dict) and item.get('type')=='result' and item.get('is_error') is True
+-        for item in (json.loads(line) for line in output.splitlines() if line.strip().startswith('{')))
++    structured_error=False
++    for line in output.splitlines():
++        try:item=json.loads(line)
++        except ValueError:continue
++        if isinstance(item,dict) and item.get('type')=='result' and item.get('is_error') is True:
++            structured_error=True
+@@ -368 +381 @@ def reviewer_cwd(execution):
+-def observed_attempt(root, execution, stage, accepted):
++def observed_attempt(root, execution, stage, accepted, probe=False):
+@@ -386,2 +399,4 @@ def observed_attempt(root, execution, stage, accepted):
+-        from amc_usage import claude_attempt
+-        claude_attempt(root, session, result, stage, execution.id, accepted)
++        from amc_usage import claude_attempt, ledger
++        claude_attempt(root, session, result, 'preflight' if probe else stage, execution.id, accepted)
++        if probe:
++            with ledger(root) as data:data['sessions'][session]['stage']=stage
+@@ -450,2 +465 @@ def review(root, prompt, paths, model, effort, base=None, head='HEAD', timeout=9
+-            diff_bytes=(revisions or {}).get('diff_visible_bytes',0)
+-            components={'diff':diff_bytes,'instructions/schema':len(full.encode())-sum(i.get('visible_bytes',0) for i in inputs)-diff_bytes+len(json.dumps(json.loads(schema),ensure_ascii=False).encode())}
++            components=admission_sections(full,json.loads(schema),bundle,revisions,inputs)
+@@ -467 +481 @@ def review(root, prompt, paths, model, effort, base=None, head='HEAD', timeout=9
+-                execution.update('unqualified',diagnostic='Review profile unqualified: dispatched CLI/window changed')
++                execution.update('unqualified',diagnostic='Review profile unqualified',profile_detail='dispatched CLI/window changed')
+@@ -503 +517 @@ def review(root, prompt, paths, model, effort, base=None, head='HEAD', timeout=9
+-            observed_attempt(root, execution, stage, accepted)
++            observed_attempt(root, execution, stage, accepted, probe=_qualification)
+@@ -652 +666,2 @@ def _review_selected(root, prompt, paths, model=None, effort=None, base=None, he
+-        admission=admit(root,'codex',binding,full,schema,inputs,execution)
++        admission=admit(root,'codex',binding,full,schema,inputs,execution,
++                        sections=admission_sections(full,schema,bundle,revisions,inputs))
+diff --git a/codex/scripts/amc_review_budget.py b/codex/scripts/amc_review_budget.py
+index b90cab73..af578ed9 100644
+--- a/codex/scripts/amc_review_budget.py
++++ b/codex/scripts/amc_review_budget.py
+@@ -70 +70 @@ def binding_record(root, provider, binding, executable=None):
+-        'counter_method_version':1,'schema_sha256':digest((COMMON_ROOT/'schemas/review.schema.json').read_bytes())}
++        'counter_method_version':2,'schema_sha256':digest((COMMON_ROOT/'schemas/review.schema.json').read_bytes())}
+@@ -90,0 +91 @@ def qualified(root, binding, require_commit=True):
++                    or type(item['first_input_tokens']) is not int or not 0<item['first_input_tokens']<=item['peak_input_tokens']
+@@ -121 +122,7 @@ def admit(root, provider, binding, full, schema, inputs, execution, executable=N
+-    candidate=profile(root,provider,binding);wire=serialize(provider,full,schema)
++    wire=serialize(provider,full,schema)
++    private_text(execution.path/'serialized-packet.json',wire.decode())
++    try:candidate=profile(root,provider,binding)
++    except ValueError as error:
++        execution.update('unqualified',diagnostic='Review profile unqualified',profile_detail='unsupported provider/model/profile',
++            qualification_resume_command=qualification_command(root),packet_sha256=digest(wire))
++        raise BudgetError('Review profile unqualified: unsupported provider/model/profile; configure then resume with '+qualification_command(root)) from error
+@@ -135 +141,0 @@ def admit(root, provider, binding, full, schema, inputs, execution, executable=N
+-    private_text(execution.path/'serialized-packet.json',wire.decode())
+@@ -195 +201,3 @@ def _qualify(root, provider, binding, executable=None, timeout=180):
+-            execution.update('qualified',reused_receipt=existing['receipt']);return existing
++            execution.update('qualified',reused_receipt=existing['receipt'])
++            persist_receipt(root,receipt_path(root,identity),execution)
++            return existing
+@@ -230 +238,11 @@ def _qualify(root, provider, binding, executable=None, timeout=180):
+-                reply,meta=run(root,full,schema,child_run,**binding,forbidden=forbidden_review_sessions(root),timeout=timeout,profile=native_profile)
++                try:
++                    reply,meta=run(root,full,schema,child_run,**binding,forbidden=forbidden_review_sessions(root),timeout=timeout,profile=native_profile)
++                except BaseException as error:
++                    child_run.update('failed',diagnostic='Review profile unqualified',exception_type=type(error).__name__)
++                    raise
++                finally:
++                    # Keep normal chunk sizing; probe=True deliberately uses 256-character chunks.
++                    from amc_usage import ledger
++                    with ledger(root) as data:
++                        item=data['sessions'].get(child_run.data.get('session_id'))
++                        if item is not None:item.update(role='probe',accepted_review=False)
+@@ -243,4 +261,7 @@ def _qualify(root, provider, binding, executable=None, timeout=180):
+-                baseline=peak;baseline_visible=visible
+-                if baseline>identity['profile']['host_reserve']:raise ValueError('Measured host/schema overhead exceeds reserve')
+-            if peak-baseline>visible-baseline_visible:raise ValueError('Measured byte estimator underestimate')
+-            row={'case':label,'visible_bytes':visible,'window':window,'peak_input_tokens':peak,'added_tokens':peak-baseline,
++                baseline=counts[0];baseline_visible=visible
++                if peak>identity['profile']['host_reserve']:raise ValueError('Measured host/schema overhead exceeds reserve')
++            if peak+identity['profile']['output_reserve']+identity['profile']['safety_margin']>window:
++                raise ValueError('Measured request input leaves insufficient output/safety reserve')
++            if counts[0]-baseline>visible-baseline_visible:raise ValueError('Measured byte estimator underestimate')
++            row={'case':label,'visible_bytes':visible,'window':window,'first_input_tokens':counts[0],
++                'peak_input_tokens':peak,'added_tokens':counts[0]-baseline,
+diff --git a/codex/tests/test_evidence.py b/codex/tests/test_evidence.py
+index 7ea364da..9858d835 100644
+--- a/codex/tests/test_evidence.py
++++ b/codex/tests/test_evidence.py
+@@ -37,0 +38 @@ if mode=='malformed': print('not json',flush=True);sys.exit(0)
++if mode=='truncated-dns': print('{',flush=True);print('ENOTFOUND',file=sys.stderr,flush=True);sys.exit(1)
+@@ -73,0 +75,5 @@ class DurableReview(EvidenceRepo):
++    def test_truncated_json_preserves_nonzero_transport_diagnostic(self):
++        with self.assertRaises(review.ReviewFailure) as caught:self.request('truncated-dns')
++        self.assertEqual(caught.exception.diagnostic,'DNS lookup failed (ENOTFOUND)')
++        self.assertIn('{', (Path(caught.exception.attempt_dir)/'review.stdout.jsonl').read_text())
++
+diff --git a/codex/tests/test_review_budget.py b/codex/tests/test_review_budget.py
+index 0f2393e0..822e5f73 100644
+--- a/codex/tests/test_review_budget.py
++++ b/codex/tests/test_review_budget.py
+@@ -144,0 +145 @@ class ReviewBudget(Repo):
++        self.assertEqual(self.git('status','--porcelain','--','docs/supporting/executions'),'')
+@@ -286 +287 @@ class ReviewBudget(Repo):
+-            sections={'diff':revisions['diff_visible_bytes'],'instructions/schema':100})
++            sections=review.admission_sections(text,self.schema,text,revisions,inputs))
+@@ -299,0 +301,98 @@ class ReviewBudget(Repo):
++
++    def test_routed_base_review_records_for_both_providers_with_distinct_diff_bytes(self):
++        from test_review_policy import RoutedReview
++        self.qualify_native();executable=self.fake_claude()
++        with patch.object(usage,'budget',return_value='ok'),patch.object(review,'reviewer_cwd',return_value=(self.directory,os.environ.copy())):
++            budget.qualify(self.root,'claude',CLAUDE,executable=str(executable))
++        self.write('README.md','Before\n');self.commit();base=self.git('rev-parse','HEAD')
++        self.write('README.md','After\n');self.commit();head=self.git('rev-parse','HEAD')
++        for lap,provider in enumerate(('claude','codex'),1):
++            def gate(root,selected,*args):return 'stop: claude quota' if provider=='codex' and selected=='claude' else 'ok'
++            with patch.object(usage,'budget',side_effect=gate),patch.object(native,'budget',return_value='ok'),\
++                 patch.object(native,'AppServer',FakeServer),patch.object(native,'profile_for',return_value=self.profile),\
++                 patch.object(review,'reviewer_cwd',return_value=(self.directory,dict(os.environ,TMPDIR=str(self.directory)))):
++                reply,meta,_=review.review_selected(self.root,'Review source',['README.md'],subject='spec',lap=lap,
++                    executable=str(executable),base=base,head=head,diff_paths=['README.md'])
++            self.assertEqual(meta['provider'],provider);self.assertEqual(meta['revisions'],{'base':base,'head':head})
++            counts={r.get('source'):r['visible_bytes'] for r in meta['review_budget']['largest_contributors']}
++            self.assertGreater(counts['diff'],0);self.assertIn('instructions/schema',counts)
++            out=RoutedReview.save_lap(self,reply,meta,'Review source',lap);review.verify_lap(out,check)
++            self.commit()
++
++    def test_probe_roles_retain_usage_without_accepted_review_or_forced_chunking(self):
++        before=len(FakeServer.instances);self.qualify_native()
++        servers=FakeServer.instances[before:]
++        self.assertEqual(len(servers),6)
++        self.assertTrue(all(len(server.texts)==2 for server in servers))
++        for server in servers:
++            item=usage.read_ledger(self.root)['sessions'][server.sid]
++            self.assertEqual(item['role'],'probe');self.assertFalse(item['accepted_review'])
++            self.assertGreater(item['tokens']['inputTokens'],0)
++        executable=self.fake_claude()
++        for mode in ('success','stdout-error'):
++            with patch.dict(os.environ,{'AMC_TEST_MODE':mode}),patch.object(usage,'budget',return_value='ok'),\
++                 patch.object(review,'reviewer_cwd',return_value=(self.directory,os.environ.copy())):
++                if mode=='success':budget.qualify(self.root,'claude',CLAUDE,executable=str(executable))
++                else:
++                    with self.assertRaises(review.ReviewFailure):
++                        review.review(self.root,'Synthetic',[],**CLAUDE,executable=str(executable),_qualification=True,stage='review-budget-qualification')
++            item=usage.read_ledger(self.root)['sessions']['test-review']
++            self.assertEqual(item['role'],'probe');self.assertFalse(item['accepted_review'])
++            self.assertEqual(item['stage'],'review-budget-qualification');self.assertIn('tokens',item)
++        with patch.object(FakeServer,'bad_context',True),self.assertRaises(ValueError):
++            # Changed binding prevents existing receipt reuse and runs a failing probe.
++            with patch.object(budget,'qualified',return_value=None),patch.object(budget,'receipt_path',return_value=self.root/'absent'):
++                self.qualify_native()
++        self.assertEqual(usage.read_ledger(self.root)['sessions'][FakeServer.instances[-1].sid]['role'],'probe')
++
++    def test_unsupported_model_retains_packet_and_specific_resume_before_dispatch(self):
++        with patch.object(usage,'budget',return_value='ok'),patch.object(review,'invoke',side_effect=AssertionError('no call')):
++            with self.assertRaises(review.ReviewFailure) as caught:
++                review.review_selected(self.root,'Review',['README.md'],model='unsupported-model',subject='spec')
++        self.assertEqual(caught.exception.diagnostic,'Review profile unqualified')
++        directory=Path(caught.exception.attempt_dir);data=json.loads((directory/'manifest.json').read_text())
++        self.assertTrue((directory/'serialized-packet.json').is_file())
++        self.assertIn('--review-budget',data['qualification_resume_command'])
++        self.assertIn('--subject spec --lap 1',data['resume_command'])
++        self.assertEqual(data['profile_detail'],'unsupported provider/model/profile')
++
++    def test_resume_only_next_unfinished_scoped_lap_including_changed_dispatch_binding(self):
++        import amc_preflight
++        from test_review_policy import RoutedReview
++        executable=self.fake_claude();original=executable.read_text()
++        with patch.object(usage,'budget',return_value='ok'),patch.object(review,'reviewer_cwd',return_value=(self.directory,os.environ.copy())):
++            for subject in ('spec','pending',None):
++                with self.assertRaises(review.ReviewFailure):
++                    review.review_selected(self.root,'Review',['README.md'],subject=subject,stage='preflight' if subject is None else 'review',executable=str(executable))
++            receipt=budget.qualify(self.root,'claude',CLAUDE,executable=str(executable))
++            reply,meta,_=review.review_selected(self.root,'Review',['README.md'],subject='spec',executable=str(executable))
++            RoutedReview.save_lap(self,reply,meta,'Review',1)
++            # Validated but unrecorded result also cannot be redispatched.
++            review.review_selected(self.root,'Review',['README.md'],subject='pending',executable=str(executable))
++            executable.write_text(original.replace("'claude_code_version':'2.1.322'","'claude_code_version':'changed'"))
++            with self.assertRaises(review.ReviewFailure):
++                review.review_selected(self.root,'Review',['README.md'],subject='changed',executable=str(executable))
++            with patch.object(budget,'qualify',return_value=receipt):result=amc_preflight.review_budget_preflight(self.root)
++        self.assertEqual(result['state'],'qualified')
++        self.assertEqual([r['review_scope']['subject'] for r in result['resume_reviews']],['changed'])
++        manifests=[json.loads(p.read_text()) for p in (self.root/'docs/supporting/temp/amc').glob('review-*/manifest.json')]
++        self.assertTrue(all('resume_command' not in m for m in manifests if not m.get('review_scope')))
++
++    def test_preflight_reuse_commits_its_records_without_other_staged_work(self):
++        import amc_preflight
++        self.qualify_native();self.write('unrelated.txt','Owner staged work');self.git('add','unrelated.txt')
++        def gate(root,provider,*args):return 'stop: claude quota' if provider=='claude' else 'ok'
++        with patch.object(usage,'budget',side_effect=gate),patch.object(native,'profile_for',return_value=self.profile):
++            result=amc_preflight.review_budget_preflight(self.root)
++        self.assertEqual(result['state'],'qualified')
++        self.assertEqual(self.git('status','--porcelain','--','docs/supporting/executions'),'')
++        self.assertEqual(self.git('diff','--cached','--name-only'),'unrelated.txt')
++
++    def test_estimator_uses_first_request_not_generated_baseline_slack(self):
++        executable=self.fake_claude();script=executable.read_text()
++        script=script.replace('100+len(prompt.encode())//4',"100+len(json.dumps({'prompt':prompt,'schema':json.loads(sys.argv[sys.argv.index('--json-schema')+1])},ensure_ascii=False).encode())*101//100")
++        point="print(json.dumps({'type':'result','subtype':'success'"
++        extra="print(json.dumps({'type':'assistant','message':{'usage':{'input_tokens':50000 if 'DATA\\n\\nEND' in prompt else 10000}}}),flush=True)\n"
++        executable.write_text(script.replace(point,extra+point))
++        with patch.object(usage,'budget',return_value='ok'),patch.object(review,'reviewer_cwd',return_value=(self.directory,os.environ.copy())):
++            with self.assertRaisesRegex(ValueError,'underestimate'):budget.qualify(self.root,'claude',CLAUDE,executable=str(executable))

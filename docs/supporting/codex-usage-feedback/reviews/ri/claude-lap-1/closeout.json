@@ -1,0 +1,40 @@
+{
+  "subject": "RI/claude",
+  "state": "ready under release-readiness-v1",
+  "raw_verdict": "ready",
+  "reviewed_source": "d2b8de2ac0afe3820a97eb2c69b22917e87746b3",
+  "product_candidate": "17ccc3aab2843079b5e21b30562746b77a804284",
+  "reviewer": {
+    "provider": "claude",
+    "model": "claude-opus-5-5",
+    "effort": "xhigh",
+    "session_id": "43c73a4f-47e5-4a35-a8d5-e29f4495cb5d"
+  },
+  "resolved": [],
+  "policy_deferred": [
+    "L1-1",
+    "L1-2",
+    "L1-3",
+    "L1-4"
+  ],
+  "raw_blocking_effectively_deferred": [],
+  "laps_used": 1,
+  "lap_limit": 5,
+  "validation": {
+    "path": "docs/supporting/codex-usage-feedback/reviews/r4-lap-1/validation.json",
+    "sha256": "9e00f54cdcfecd672c298387cd681dfd762b14b6cb5d891c940c4582d94206e3",
+    "reuse": "Existing all567 tests; no new test or qualification execution"
+  },
+  "triage_sha256": "12575d1cda51aa551f5f2dcb6c0e620f7f6c62c81f1c6d3c7512dc99f0ab8cf9",
+  "remaining_gates": [
+    "RI/Codex independent integration verdict and disposition",
+    "RC3 integration settlement",
+    "current-source native qualification remains declined/unverified",
+    "R7 and owner acceptance"
+  ],
+  "limitations": [
+    "Four MINOR findings remain unresolved and policy-deferred; no individual owner acceptance.",
+    "Interruption journal recovery/manual repair is not proven; preserve evidence and avoid new starts while unresolved.",
+    "Full nested Codex pending-intent real-command takeover matrix remains unproven."
+  ]
+}

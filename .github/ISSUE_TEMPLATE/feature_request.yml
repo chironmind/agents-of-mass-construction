@@ -1,0 +1,32 @@
+name: Feature request
+description: Suggest a change or an addition to AMC.
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The owner decides what goes in; an accepted idea becomes a backlog entry that AMC builds through its own process.
+  - type: dropdown
+    id: edition
+    attributes:
+      label: Edition
+      options:
+        - Claude Code
+        - Codex
+        - Both
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives

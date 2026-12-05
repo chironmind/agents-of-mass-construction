@@ -1,0 +1,29 @@
+{
+  "result": "PASS",
+  "checks": [
+    "R2-unsplit: current input hashes, exact serialization and all lap formulas",
+    "R2-A: current input hashes, exact serialization and all lap formulas",
+    "R2-B: current input hashes, exact serialization and all lap formulas",
+    "R2-I: current input hashes, exact serialization and all lap formulas",
+    "unsplit entry fails; every proposed component lap fits without source truncation",
+    "dependency and authority excerpts reproduce exact pinned source ranges",
+    "explicit 3+3+3 allocation, four added parent laps, no orphaned carried findings, mandatory cross-part review",
+    "exact pending decision bindings and schedule patch apply cleanly; no schedule mutation",
+    "approved C3 applied, nine R0 laps preserved, no R2 review started",
+    "qualified native engine and all product source unchanged",
+    "proposed plan-review packets fit; no plan review dispatched"
+  ],
+  "source_revision": "4459a6f3",
+  "generator_sha256": "7df8a9295fe66f0e5477344e1726f7bd3fb06e72b1f57008d72905f7fea2d3a0",
+  "capture_generator_sha256": "a781679a2e3cfca79d2f7e56c63e6975ab0fa0fb0b21a7d0ad72c3d5f1dda855",
+  "estimates_sha256": "69f2d0bf94b74b01641659a9bb4388dbe10ea57d06534cf90c794bf5e363e368",
+  "pending_decision_sha256": "4de8e146c1ba5fc195b4521178baf7b2ae4c1e3627602e1e4730627956dc615c",
+  "product_changes": false,
+  "independent_partition_review": "not yet authorized",
+  "note": "Capture-helper syntax typo was repaired before successful generation; no product code or runtime tests changed.",
+  "whitespace_validation": {
+    "result": "PASS with structural evidence exclusions",
+    "retained_lines": 104,
+    "reason": "Numbered empty source lines retain their literal prefix; unified patch empty context lines require one space. Every flagged line was checked against these exact forms; all other staged content passes git diff --check."
+  }
+}

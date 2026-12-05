@@ -1,0 +1,109 @@
+{
+  "verdict": "not ready",
+  "resolved": [
+    {
+      "finding": 1,
+      "status": "RESOLVED",
+      "evidence": "codex/scripts/amc_review_budget.py:243-245 records baseline_visible and compares added tokens with added serialized bytes, and codex/tests/test_review_budget.py:246 refuses a 1.01 token-per-serialized-byte fake counter."
+    },
+    {
+      "finding": 2,
+      "status": "RESOLVED",
+      "evidence": "codex/scripts/amc_review_budget.py:222-224 requires an integer 0 < maxOutputTokens <= output_reserve, and codex/tests/test_review_budget.py:247 refuses 128001."
+    },
+    {
+      "finding": 3,
+      "status": "RESOLVED",
+      "evidence": "codex/scripts/amc_review_budget.py:187-193 discards a native profile whose CLI version differs before the existing-receipt return at line 194, and codex/tests/test_review_budget.py:194-198 shows requalification despite a valid budget receipt."
+    },
+    {
+      "finding": 4,
+      "status": "RESOLVED",
+      "evidence": "codex/scripts/amc_review_budget.py:181-183 refuses an existing invalid receipt before any usage gate, native qualification or probe, and codex/tests/test_review_budget.py:166-167 asserts that no run occurs."
+    },
+    {
+      "finding": 5,
+      "status": "RESOLVED",
+      "evidence": "codex/tests/test_review_budget.py:99-121 qualifies both providers, builds evidence()-assembled synthetic packets at the recorded routine, near-window and overflow sizes, and checks admission or refusal under both profiles while the in-flight lap stays at 2."
+    },
+    {
+      "finding": 6,
+      "status": "RESOLVED",
+      "evidence": "codex/scripts/amc_review.py:462-468 compares the dispatched init CLI version and observed contextWindow with the admitted binding/profile, and codex/tests/test_review_budget.py:253-260 covers both mismatches."
+    },
+    {
+      "finding": 7,
+      "status": "NOT RESOLVED",
+      "evidence": "codex/scripts/amc_review_budget.py:207-208 still runs Claude probes with stage 'review-budget-qualification' (registered as accepted reviewer by amc_usage.py:148-151), and line 230 still calls run() with probe=False (amc_review_codex.py:193)."
+    },
+    {
+      "finding": 8,
+      "status": "NOT RESOLVED",
+      "evidence": "codex/scripts/amc_preflight.py:36-39 still lists every unqualified manifest unfiltered; amc_review.py:440 still saves a subject-less resume for the host preflight probe; host-codex.md:151-158 still omits the --review-budget prerequisite."
+    },
+    {
+      "finding": 9,
+      "status": "RESOLVED",
+      "evidence": "codex/scripts/amc_preflight.py:20-34 creates a durable execution first and converts any Exception into a structured unqualified result with an attempt path, and amc_review_budget.py:176-179/262 creates the qualification execution before binding_record."
+    },
+    {
+      "finding": 10,
+      "status": "RESOLVED",
+      "evidence": "codex/scripts/amc_review.py:202-209 re-serializes the retained prompt.txt for meta['provider'] and requires matching provider and packet digest, and codex/tests/test_review_budget.py:262-278 rejects consistent forged pairs for both providers."
+    },
+    {
+      "finding": 11,
+      "status": "RESOLVED",
+      "evidence": "codex/scripts/amc_review.py:336-338 classifies structured is_error results regardless of exit code, and amc_review.py:104-105 matches the native 'Prompt is too long' wording; codex/tests/test_evidence.py:74-79 retains overflow_packet with exit 0 and blocks the unchanged retry."
+    },
+    {
+      "finding": 12,
+      "status": "NOT RESOLVED",
+      "evidence": "Only the Claude route passes separate sections (codex/scripts/amc_review.py:450-452); the Codex route at amc_review.py:652 calls admit() without sections, so amc_review_budget.py:126 still folds the diff into 'instructions/schema'."
+    }
+  ],
+  "findings": [
+    {
+      "severity": "BLOCKING",
+      "file": "codex/scripts/amc_review.py",
+      "line": 71,
+      "problem": "evidence() now puts 'diff_visible_bytes' into revisions, which flows into both route metadata (lines 469 and 664). Common validate_meta (amc_check.py:701-703) rejects any revisions key beyond base/head, and verify_lap (line 262) would require a 'reviewed_diff_visible_bytes' frontmatter field, so every routed --base code review fails after the provider call has consumed quota.",
+      "fix": "Return the diff byte count outside revisions (for example as a separate evidence() value used only for admission sections), and add a routed --base review-to-record regression through review_selected and verify_lap for both providers."
+    },
+    {
+      "severity": "MINOR",
+      "file": "codex/scripts/amc_review.py",
+      "line": 336,
+      "problem": "The new structured_error scan calls json.loads on every '{'-prefixed stdout line without error handling. A truncated or malformed line therefore raises JSONDecodeError before the nonzero exit is classified, losing the safe transport diagnostic that transport_error previously derived while skipping bad lines.",
+      "fix": "Parse each line in a try/except, skipping invalid JSON as transport_error does, and add a test with a nonzero exit, a truncated '{' line and ENOTFOUND on stderr."
+    },
+    {
+      "severity": "MINOR",
+      "file": "codex/scripts/amc_review_budget.py",
+      "line": 121,
+      "problem": "admit() calls profile() before writing any report or diagnostic. A reviewer model that differs from review_budget.model, or an unsupported provider profile, raises a plain ValueError with no 'Review profile unqualified'/unsupported-profile diagnostic, retained packet or resume command, so the review records only a generic preparation failure, contrary to C3's specific-diagnostic stop.",
+      "fix": "Catch profile() errors inside admit(), record a specific unsupported-profile diagnostic with the qualification command and retained packet, then raise BudgetError, with a test using a mismatched reviewer model."
+    },
+    {
+      "severity": "MINOR",
+      "file": "codex/scripts/amc_review.py",
+      "line": 467,
+      "problem": "The post-dispatch CLI/window mismatch records the diagnostic 'Review profile unqualified: dispatched CLI/window changed'. amc_preflight.py:38 lists only the exact string 'Review profile unqualified', so this unfinished lap is never offered for resume after requalification.",
+      "fix": "Keep the exact 'Review profile unqualified' diagnostic and store the CLI/window detail in a separate field, with a test that preflight lists that attempt."
+    },
+    {
+      "severity": "MINOR",
+      "file": "codex/scripts/amc_review_budget.py",
+      "line": 241,
+      "problem": "The underestimate gate uses each probe's peak request input. Later requests include the turn's generated tool call and any carried reasoning, so variance in the baseline's generated output becomes slack (or false failure) unrelated to the visible prompt bytes being estimated.",
+      "fix": "Compute added tokens from each probe's first request input (prompt-only) for the estimator comparison, retaining the peak separately for window/reserve evidence."
+    },
+    {
+      "severity": "MINOR",
+      "file": "codex/scripts/amc_preflight.py",
+      "line": 20,
+      "problem": "The preflight wrapper's own execution record, and the _qualify execution record on the reuse path (amc_review_budget.py:194-195), are written to docs/supporting/executions but never committed. host-codex.md:197-198 says safe qualification records are committed separately, yet each preflight leaves the main checkout dirty.",
+      "fix": "Commit those records with the same --only path commit used by persist_receipt (or document the manual commit), and assert a clean executions directory after the reuse and preflight paths."
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "source": "docs/supporting/codex-usage-feedback/resumption-2026-11-15/local-validation.json",
+  "source_sha256": "1c504922437a8ca8d93405a10da4d8a1e99d261bc4354e274684f85cf3b248aa",
+  "selection": {
+    "implementation_commit": "ea4325b60579e1750f238939cab0da35eed8e7b7",
+    "status": "local-prepared-integration-blocked",
+    "package": {
+      "hash": "b2adc5568802838bf96f9c0336798d2f40d2216e39c80f9a3d5963aa382462e3",
+      "runtime_files": 96,
+      "path": "codex/.package/amc",
+      "installed": false,
+      "smoke": {
+        "state": "passed",
+        "bundle_hash": "b2adc5568802838bf96f9c0336798d2f40d2216e39c80f9a3d5963aa382462e3",
+        "active": "d0002",
+        "source_reads": "denied by audit hook",
+        "checks": [
+          "bundled imports",
+          "two deliverables",
+          "history preservation",
+          "static export",
+          "clean fixture"
+        ]
+      }
+    },
+    "totals": {
+      "run": 522,
+      "passed": 518,
+      "blocked_integration": 4
+    }
+  },
+  "omission_note": "Historical suite detail and stale pending list are superseded by current full-suite validation. Original record is unchanged. R3 raw replay/ledger/metadata are archived; its full current triage and source-bound closeout remain inputs."
+}

@@ -1,0 +1,2813 @@
+--- a/codex/AGENTS.md
++++ b/codex/AGENTS.md
+@@ -16,3 +16,12 @@
+ experimental dynamic tools, subAgentActivity, account/rateLimits/read, skill cache paths,
+ review tool isolation and strict structured output. Never invent capability equivalents.
+ See README.md for installation and runtime commands. No global configuration changes.
++
++
++Codex 0.2 qualification (2026-11-06): app-server handshake and session metadata both name
++0.166.0 for the probed CLI; run 6 also has historical 0.167.0 sessions, a separate surface.
++Two native build threads proved the saved-wave renewal path with synthetic stage work.
++Ten relocated skills loaded. Interactive native image generation/import was exercised;
++app-server/subagent image tools and browser availability are not inferred. Per-surface
++capability evidence and native check versus owner acceptance follow reference/visuals.md.
++Run records: ../docs/supporting/codex-plugin/run6-iteration (development only).
+--- a/codex/CHARTER.md
++++ b/codex/CHARTER.md
+@@ -1,6 +1,6 @@
+ # AMC charter
+ 
+-Codex edition 0.1, 2026-11-04; adapted from Claude charter draft 7 under the maintainer's implementation instruction. Only the maintainer changes this page. Every rule in the plugin names
++Codex edition 0.2, 2026-11-06; adapted from Claude charter draft 7 under the maintainer's implementation instruction. Only the maintainer changes this page. Every rule in the plugin names
+ the rule here that it serves, by its id. An id is never reused, even after its rule is
+ retired.
+ 
+@@ -92,7 +92,7 @@
+   open after the last lap comes to the user as one plain question: accept it as is, apply a
+   proposed fix, or run one more lap. This limit and RULE-11's are settings the user can
+   change.
+-- **RULE-13 The user is asked only** during intake or settings, at spec approval, at configured stops (plan, briefs, wave, merge), for scope changes, usage stops, dirty work or a held lock, unresolved blockers, native host permission requests and explicit guided continuation. The question includes what the user needs to decide. A recorded one-shot grant tied to the approved spec hash, authorised phases and local merge sets effective stops to none in the Codex overlay. Shared stops are unchanged. It never waives scope decisions, checks, review, host permissions or blockers. Silence is not approval.
++- **RULE-13 The user is asked only** during intake or settings, at spec approval, at configured stops (plan, briefs, wave, merge), for scope changes, usage stops, dirty work or a held lock, unresolved blockers, candidate-limitation decisions without existing exact owner authority, native host permission requests and explicit guided continuation. The question includes what the user needs to decide. A recorded one-shot grant tied to the approved spec hash, authorised phases and local merge sets effective stops to none in the Codex overlay. Shared stops are unchanged. It never waives scope decisions, checks, review, host permissions or blockers. Silence is not approval.
+ 
+ - **RULE-14 Words mean one thing.** The plugin's terms are defined in its `GLOSSARY.md`,
+   which every agent is given. Each project keeps its own terms in `docs/GLOSSARY.md`, so a
+@@ -108,7 +108,7 @@
+   back through the spec stage, with its review and approval. The first two never start a
+   new Claude lap.
+ - **RULE-17 Secrets stay out.** Keys and tokens never go into commits, logs or
+-  `docs/supporting/`. Claude checks for this in review.
++  `docs/supporting/`. Claude checks text for this in review. Native visual inspection checks images before selected evidence is committed; text-only review does not inspect binary assets.
+ - **RULE-18 Records are committed markdown,** laid out as in RULE-22. Raw review exchanges
+   are kept in `docs/supporting/`. After the demo project, the maintainer decides whether
+   the plugin keeps them. Anything not committed is lost when a host clears old
+@@ -177,7 +177,9 @@
+   limitations are in `docs/KNOWN-ISSUES.md`, one line each: its date, the issue and where it
+   is, why it is not fixed now, and what would make it worth fixing. A line is added when the
+   user leaves a finding unfixed (RULE-12) or approves a change that drops behaviour (RULE-16),
+-  and for any limitation an agent finds outside its task. Agents never take work from it:
++  only after an explicit owner decision naming the same issue and location, linked from its
++  line. Agent-discovered limitations are candidates in supporting records until resolved;
++  closeout blocks on unresolved candidates. Agents never take work from the accepted list:
+   only the user moves an issue into work, through the spec, a plan or a RULE-16 change, and
+   the work that fixes it removes its line.
+ - **RULE-25 The plugin is developed with a reviewed plan.** Codex-built changes and plans receive Claude review; Claude-built changes receive Codex review. Maintainer authority, review, implementation permission and demo acceptance remain separate. AMC-on-AMC and common-core extraction follow the two host demos.
+@@ -189,7 +191,7 @@
+ 
+ ## Context, progress and releases
+ 
+-- **RULE-27 Every stage starts in a fresh context.** It reconstructs its inputs from committed records. An individually invoked stage saves and ends after that stage. PBBM owns one continuous invocation: its controller starts independent stage threads, automatically continuing after completed stages within the authorized scope. Guided chains retain configured approvals; one-shot chains run within their recorded grant after explicit spec approval. A thin visible chat relay carries progress and real decisions, never product work, and never requires routine stage reinvocation. Resume/fork/compaction and fresh workers inside a growing product-stage parent do not count as fresh stages. The controller manages lifecycle and user decisions only; the model follows the same stage procedures in both modes.
++- **RULE-27 Every stage starts in a fresh context.** It reconstructs its inputs from committed records. An individually invoked stage saves and ends after that stage. PBBM owns one continuous invocation: its controller starts independent stage threads, automatically continuing after completed stages within the authorized scope. Guided chains retain configured approvals; one-shot chains run within their recorded grant after explicit spec approval. A thin visible chat relay carries progress and real decisions, never product work, and never requires routine stage reinvocation. Resume/fork/compaction and fresh workers inside a growing product-stage parent do not count as fresh stages. Controller-owned builds also renew context at each completed wave, after a clean committed handoff and any configured wave decision. The controller validates progress, workers, locks and authority before continuing automatically. The controller manages lifecycle and user decisions only; the model follows the same stage procedures in both modes.
+ 
+ - **RULE-28 Progress is visible.** Stream stage, worker, check and review activity in the native client or terminal, and show questions with relevant document summaries. State comes from committed records and Git. No Claude artifact substitute is required. Native progress displays do not replace the audit trail.
+ 
+@@ -209,7 +211,7 @@
+ 
+ - **RULE-33 One phase chain** runs plan, briefs, build and merge in order. One-shot repeats it only for phases covered by its recorded spec grant. A common run lock excludes concurrent stages. Resume uses committed records and brief markers, preserving dirty work. Host takeover uses the deterministic transition command only at a clean stage boundary or saved usage stop with no unfinished brief worktree. It records target bindings, prepares shared settings and guidance for the target, and invalidates any one-shot grant. Completion, spec changes and guided mode also invalidate the grant. The unchanged Claude plugin retains its native continuation rules.
+ 
+-- **RULE-34 Saved design is optional input.** Intake records supplied designs under `docs/design/`, and spec, plans and interface briefs cite them. This edition does not recreate Claude Design or artifacts. Choose optional OpenAI offerings only after the core demos.
++- **RULE-34 Native visual work is optional and auditable.** Intake records supplied designs and authorized native image work under `docs/design/`; spec, plans and interface briefs cite them. Use actual host capabilities, verified per surface and role, for image generation/editing, image inspection and browser checks. Save exact prompts, references, attempts, selected assets and their decisions. Native visual inspection, independent written-record review and owner acceptance are distinct. Missing optional tools do not block core work; required missing tools and scope changes are real decisions. No automatic API billing, cross-vendor calls or artifact substitutes. Portable records remain authoritative.
+ 
+ ## Not in v1
+ 
+--- a/codex/PROPOSALS.md
++++ b/codex/PROPOSALS.md
+@@ -5,10 +5,12 @@
+ 
+ # Proposals
+ 
+-- 2026-11-04 — Native image generation and other optional OpenAI offerings — choose after the core demos.
+ - 2026-11-04 — Shared host-neutral core — extract only after the maintainer accepts both demos.
+ - 2026-11-05 — From the Claude edition's v1.5 (demo run 4) — run the Codex preflight as its own command; another command in the same call got it refused.
+ - 2026-11-05 — From v1.5 — keep a run out of the demo's `archive/`: the reset's deny rule binds Claude Code only, so a Codex-orchestrated run can read earlier runs' answers, specs and code.
+ - 2026-11-05 — From v1.5 — a full checker round ends with a `read:` line checked against its task's `Must read:`; an incomplete round is recorded and rerun once (run 4: 10 of 11 code rounds read only the diff and brief).
+ - 2026-11-05 — From v1.5 — the usage gate's first-batch default per spawn 0.75 instead of 2 (runs 3-4 measured 0.03-0.2% weekly, 0.17-0.73% five-hour).
+ - 2026-11-05 — From v1.5 — the design save also keeps each file the saved pages load by a relative path (run 4: `support.js`).
++
++Native image work moved into RULE-34 and `reference/visuals.md` under the owner’s
++2026-11-06 instruction after run-6 acceptance; it is no longer a deferred proposal.
+--- a/codex/README.md
++++ b/codex/README.md
+@@ -7,7 +7,9 @@
+ Linux, Python 3.10+, Git, authenticated Codex CLI and Claude Code are required. Verified
+ with Codex 0.166.0 and Claude Code 2.1.318. Reviewer defaults: **claude-opus-5-5 / xhigh**.
+ 
+-Version 0.1.1 addresses the interrupted Codex demo's evidence and usage defects. Working
++Version 0.2.0 adds native visual workflows, read-only status/auditing, archive-safe Git
++operations and automatic fresh build-wave contexts. It includes the earlier evidence,
++intake batching, follow-up review and in-chat PBBM corrections. Working
+ evidence lives in the main checkout's `docs/supporting/temp/amc/`; safe execution records
+ live in `docs/supporting/executions/`. Setup commits the ignore rule and README. Each review
+ attempt saves inputs before launch and preserves stdout/stderr even on failure. Linked
+@@ -50,20 +52,25 @@
+ ```
+ 
+ The local marketplace lives in `.agents/plugins/marketplace.json` inside this package.
+-The plugin is copied into Codex's native cache; all eight skills resolve their resources
++The plugin is copied into Codex's native cache; all ten skills resolve their resources
+ inside that installed copy. No runtime dependency on the parent Claude plugin, symlink,
+ API key, or global policy change is required. Use the native plugin update/remove commands
+ shown by `codex plugin --help` when refreshing/removing this local installation.
+ 
+ Start a fresh Codex session in your project's Git repository and invoke `$amc:intake`
+ with an idea or file path. Other explicit commands: `$amc:spec`, `$amc:plan`, `$amc:briefs`,
+-`$amc:build`, `$amc:merge`, `$amc:pbbm`, `$amc:settings`. The phase chain resumes the saved
+-stage; it does not redo completed work. Skills deliberately do not trigger implicitly.
++`$amc:build`, `$amc:merge`, `$amc:pbbm`, `$amc:settings`, `$amc:visuals`, `$amc:status`. The phase chain resumes the saved
++stage; it does not redo completed work. The eight workflow commands require an explicit invocation. Status and visual assistance
++can also be selected for a matching user request; neither starts a phase chain implicitly.
++Selecting visuals alone authorizes no writes: outside a stage, creating/editing an asset
++requires your explicit visual-work request, in ordinary language or `$amc:visuals`.
++Inside a stage, only the assigned worker performs the approved visual task.
+ 
+ ## Guided or one-shot
+ 
+ After spec approval, invoke `$amc:pbbm` once. It resumes the saved phase stage and runs
+-plan → briefs → build → merge in independent native threads. Questions and progress stay
++plan → briefs → build → merge in independent native threads. Build renews its thread
++after each completed wave, carrying committed decisions and handoff paths. Questions and progress stay
+ in the same chat; an ordinary approval continues the chain without another command.
+ Choose guided execution for the active phase with configured approvals, or one-shot
+ for the remaining approved phases and local merges with no routine stops. Existing
+@@ -144,8 +151,8 @@
+ 
+ ```sh
+ python3 -m unittest discover -s codex/tests
+-python3 codex/scripts/amc_check.py status --root /path/to/project
+-python3 codex/scripts/amc_usage.py --root /path/to/project report
++python3 codex/scripts/amc_check.py status --root /path/to/project --compact
++python3 codex/scripts/amc_audit.py --root /path/to/project
+ ```
+ 
+ The usage report distinguishes Codex workers/orchestrator from Claude review. Unknown or
+@@ -159,6 +166,42 @@
+ Implementation/review evidence is in `../docs/supporting/codex-plugin/` in the source repo;
+ it is not a runtime dependency. The maintainer's separate project-t runs and acceptance
+ remain required before extracting shared code. This package does not reset that demo.
+-Image generation and other native extras are inventoried in `reference/offerings.md` and
+-remain deferred. No marketplace publication, license choice, deployment stage or shared
+-refactor is included in this iteration.
++Implemented native extras and their availability limits are inventoried in
++`reference/offerings.md`. No marketplace publication, license choice, deployment stage or
++shared refactor is included in this iteration.
++
++
++## Native images and visual checks
++
++Ask `$amc:visuals` for a project image or an edit, or name a UI route to inspect. It uses
++actual native tools available to that surface and role, preserves prompts and failed
++attempts, views the output, and saves versioned candidates and asset records in the repo.
++There is no automatic API-key fallback. An app's image/browser feature is not assumed in
++CLI or app-server workers. Required missing tools are surfaced; optional ones are skipped.
++See [the visual workflow](reference/visuals.md) for exact evidence and selection handling.
++
++Supplied screenshots/designs, inline previews and clickable approval documents support
++review without opening another terminal. Native browser checks and interactive displays
++are used only when available. Portable Markdown, assets and source data stay in the repo.
++Agent visual checks, Claude's written-record review and your demo acceptance are separate.
++
++`$amc:status` answers progress and decision questions from docs before reading code. Its
++native audit leaves the ledger/index untouched, reports missing counters and observed
++versions, and keeps optional unregistered/guardian discovery separate from AMC totals.
++Use `amc_audit.py --from <UTC> --to <UTC>` for that explicit discovery window; registered
++ledger totals still cover the ledger, not that time slice. Image usage is unknown unless
++native counters expose it.
++
++## Archive and issue handling
++
++With `exclude_archives: true`, use `scripts/amc_git.py --root <checkout> -- merge|switch|commit ...`
++and `-- worktree remove <path>`. It protects refresh-sensitive operations using journalled
++index flags and restores them exactly. `-- recover` restores an interrupted journal only
++after acquiring its lock; it does not discard changes or resolve a merge. `-- check`
++verifies open journals before closeout. Include `.git/amc-archive-history/` (the common Git
++directory for linked worktrees) in private run archives before cleanup. No global Git or
++permission settings are changed. Direct manual Git operations are outside this guard.
++
++Worker-reported limitations are candidates. They enter KNOWN-ISSUES only with a linked
++owner deferral covering the same issue; unresolved candidates block closeout. One-shot
++mode reuses existing authority but does not invent acceptance of new limitations.
+--- a/codex/agents/amc-builder.md
++++ b/codex/agents/amc-builder.md
+@@ -9,6 +9,10 @@
+ 
+ 1. Work only inside your worktree: start every Bash command with `cd <worktree> &&`, and
+    give file tools absolute paths under it. Never touch the project's main checkout (RULE-9).
++   For approved native visual work follow `reference/visuals.md`. Its helper writes public
++   assets/records only in this worktree; raw attempts alone use the main checkout’s ignored
++   supporting/temp area (RULE-34). The brief must include the asset and record directories.
++   This evidence exception permits no main-checkout product or document edits.
+    Before you edit anything, confirm that `git merge-base --is-ancestor <phase branch> HEAD`
+    succeeds in the worktree. If it fails, stop and report: you are not on the phase's work.
+ 2. Read the brief whole. Read other documents frontmatter first, and the rest only if they
+@@ -22,7 +26,7 @@
+    Python) (RULE-8).
+ 5. Run the brief's `test` and every check until all of them pass, or until you are stuck
+    (RULE-9).
+-6. Commit everything. Each message starts with the brief's path, as in
++6. Commit everything. When archive exclusion is enabled, use the plugin’s `scripts/amc_git.py --root <worktree> -- commit ...` wrapper as stage-common requires. Each message starts with the brief's path, as in
+    `docs/phase-1/wave-2/fetch-feeds.md: add the feed fetcher` (RULE-15). Leave nothing
+    uncommitted.
+ 7. Use terms as `docs/GLOSSARY.md` defines them. Never write keys, tokens or other secrets
+@@ -36,9 +40,10 @@
+ checks: <each check> — pass|fail, separated by `; `
+ permission: <a command the brief says needs the user's permission> — <how it ran: ran, refused, or not run, and why>
+ unsettled: <anything you could not settle, or none>
+-known issue: <issue> — <where> — <why not now> — <worth fixing when>
++candidate issue: <issue> — <where> — <why not now> — <worth fixing when>
+ ```
+-One `permission:` line per such command; none when the brief names none. One `known issue:`
++One `permission:` line per such command; none when the brief names none. One `candidate issue:`
+ line per limitation you found outside your task and did not fix, none when there are none;
++these are candidates requiring an exact owner deferral before the accepted list, not approvals;
+ you never add to `docs/KNOWN-ISSUES.md` yourself. When your brief fixes a known issue and has
+ that file in its `files`, remove that issue's line (RULE-36).
+--- a/codex/agents/amc-writer.md
++++ b/codex/agents/amc-writer.md
+@@ -20,7 +20,9 @@
+   task refers to something discussed there and lacks the detail (RULE-23); you may read
+   `docs/supporting/amc-notes.md`.
+ - Change only the files your task names, plus `docs/GLOSSARY.md` for a term you introduce,
+-  `docs/PROPOSALS.md`, `docs/KNOWN-ISSUES.md` and `docs/supporting/amc-notes.md` as below,
++  `docs/PROPOSALS.md` and `docs/supporting/amc-notes.md` as below.
++  `docs/KNOWN-ISSUES.md` is allowed only when the task explicitly names that file and the
++  committed owner decision to apply,
+   with any tool. Never change another file: a check after you return lists every file you
+   changed (RULE-2).
+ - Use every term as the glossaries define it. If you introduce a term, add it to the
+@@ -30,12 +32,7 @@
+ - Never write keys, tokens or other secrets (RULE-17).
+ - You may add an idea outside your task to the project's `docs/PROPOSALS.md`, one line:
+   `- YYYY-MM-DD — idea — why it is not planned`. Never act on it (RULE-24).
+-- You may add a limitation you find outside your task to the project's
+-  `docs/KNOWN-ISSUES.md`, one line:
+-  `- YYYY-MM-DD — <issue> — <where> — <why not now> — <worth fixing when>`. If that file does
+-  not exist, don't create it: end your final message with the line
+-  `known issue: <issue> — <where> — <why not now> — <worth fixing when>` instead. Never act on
+-  it (RULE-36).
++- Report limitations outside your task as `candidate issue: <issue> — <where> — <why not now> — <worth fixing when>`. Do not add an accepted known issue without a task-supplied exact owner decision; the orchestrator records/resolves candidates under RULE-36. Never act on an out-of-scope candidate.
+ - A problem with AMC itself (a template, procedure or script): add one line
+   `- YYYY-MM-DD — <where> — <problem>` to the project's `docs/supporting/amc-notes.md`. If it
+   is missing, create it with frontmatter `type: log` and
+@@ -44,4 +41,4 @@
+ - Do not invent what the inputs leave open. Name the gap in your final message instead.
+ 
+ End with the path you wrote, any split you propose, anything you could not settle, and any
+-`known issue:` lines.
++`candidate issue:` lines.
+--- a/codex/plugin.json
++++ b/codex/plugin.json
+@@ -1,6 +1,6 @@
+ {
+   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+   "name": "amc",
+-  "version": "0.1.1",
++  "version": "0.2.0",
+   "description": "Auditable spec-driven development with Codex orchestration, Claude review and fresh stage contexts."
+ }
+--- a/codex/reference/host-codex.md
++++ b/codex/reference/host-codex.md
+@@ -200,8 +200,11 @@
+ 
+ ## Design (RULE-34)
+ 
+-Use saved designs supplied by the user. Artifact creation and optional image generation
+-are outside this edition's core scope.
++Use supplied designs and native image generation/editing when the executing surface exposes
++them. Follow `reference/visuals.md` for tool discovery, usage, scoped worker roles, evidence
++and selection. Native image/browser inspection and owner acceptance are distinct; a
++text-only Claude review cannot inspect binary assets. Missing optional tools are recorded
++and skipped. No API-key fallback or external publication is implicit.
+ 
+ ## Project files (RULE-35)
+ 
+@@ -232,3 +235,30 @@
+ 
+ `codex --version`, `claude --version` give `Codex <x>, Claude Code <y>`. Re-probe experimental
+ dynamic tools, subAgentActivity and usage formats whenever either release changes.
++
++
++## Archive operations (RULE-20, RULE-33)
++
++When `exclude_archives` is enabled, replace raw merge/switch/commit and worktree removal
++calls with `python3 <plugin-root>/scripts/amc_git.py --root <checkout> -- <command> ...`.
++The wrapper checks archive identities and journals temporary index flags for operations
++that traverse denied archive paths. Ordinary staged/--only commits use a check-only path.
++Recovery acquires the operation lock, restores/verifies the exact flags, and never removes
++index.lock or aborts a merge. Open journals or unexpected flag changes block checkpoints.
++Use `-- recover` after an interruption and `-- check` before closeout. An unsupported
++operation reports its limit; do not work around it by toggling flags manually. Failed
++merge conflicts still need normal scoped resolution/abort; the journal is not a merge tool.
++Closed evidence survives worktree removal in the common Git dir's `amc-archive-history/`;
++include that directory in the private run archive before any cleanup.
++
++
++An archive flag mismatch diagnostic lists original/current flags and exact restoration
++commands. Preserve the evidence and restore the recorded flags after verifying no operation
++is live. To intentionally keep different flags, obtain a specific owner decision naming the
++checkout/entries, keep that committed decision and the old/new snapshots, and while holding
++the controller lock update only `archive_baseline` in `amc-controller.json` to the verified
++`amc_git check` result. Record the decision path/hash in `archive_baseline_decision`. Preserve
++closed journals in common `amc-archive-history/` before removing their obsolete per-worktree
++last-journal marker; never remove an open journal. No baseline is silently adopted on resume.
++A missing/prunable worktree is reported with its admin directory and journal state; restore
++it or explicitly approve preserving its admin evidence and pruning after its workers stop.
+--- a/codex/reference/offerings.md
++++ b/codex/reference/offerings.md
+@@ -1,21 +1,30 @@
+ ---
+ type: reference
+-summary: Host offerings to consider after the core demos, without invented parity (RULE-24, RULE-30, RULE-34).
++summary: Verified OpenAI workflow integrations and honest per-surface availability limits (RULE-24, RULE-30, RULE-34).
+ ---
+ 
+-# OpenAI offerings inventory
++# OpenAI offerings in Codex edition 0.2
+ 
+-Checked against the installed host and native probes, 2026-11-04. Availability depends on
+-host, account and connected tools; this list is not an entitlement or roadmap commitment.
++Checked 2026-11-06 against official documentation and exposed tools. Availability is
++per host, account and role, not a promise from a product name. Native probe results live
++with the package development record; runtime projects keep `docs/supporting/capabilities.md`.
+ 
+-| Offering | Current AMC use | Possible later addition |
++| Offering | AMC use | Limit |
+ |---|---|---|
+-| Native skills and local plugin cache | Eight explicit commands, relocatable resources | Marketplace publication after licensing and packaging review |
+-| App-server threads and streaming events | Fresh stage contexts, visible progress and real questions | Rich native progress client |
+-| Native collaboration agents | Focused writer/checker/builder/scout work | Per-role performance tuning from comparable demo evidence |
+-| Model/effort selection | Explicit configured roles; actual reviewer identity checked | Cost/quality presets backed by measured runs |
+-| Image generation when exposed by the host | Deferred | Optional project assets with durable prompts/asset decisions |
+-| Connected apps/tools | No automatic external writes | Explicitly authorized project-specific integrations |
++| Native skills/local cache | Eight explicit workflow commands plus status and visual assistance | No marketplace publication in this iteration |
++| App-server threads/streaming | Fresh stage and build-wave contexts; real chat decisions | Native CLI protocol must be qualified per release |
++| Native collaboration | Scoped writers/checkers/builders/scouts | Tool access must be verified in the executing role |
++| Native image generation/editing | Versioned assets, saved prompts/references/attempts and selection records | Exposed native tool required; no silent API/key fallback |
++| Image inputs/viewing | Saved design input, asset and safe screenshot inspection | Written-record Claude review is not binary visual review |
++| Native browser | Approved UI route/state checks with evidence | Official docs say built-in browser is unavailable in CLI/IDE |
++| Inline images and interactive displays | Image previews, linkable approvals, optional diagrams/charts | Interactive visualization rendering is not assumed in CLI/IDE; save portable data/conclusions |
++| Native connected tools | Relevant user-named source context and references | No automatic external writes, publication, scheduling or messages |
++| Model/effort and usage | Explicit role bindings, opposite-provider review, read-only native audit | Text counters do not reveal image costs; missing measurements stay unknown |
+ 
+-Claude artifacts/design are not reproduced here. Saved designs are portable input.
+-Cross-vendor feature calls and common-core extraction are later decisions after demos.
++Follow `reference/visuals.md`. Do not recreate Claude artifacts or silently make cross-vendor
++feature calls. Common-core extraction remains a later maintainer decision.
++
++Sources (retrieved 2026-11-06):
++- [Native image generation](https://developers.openai.com/codex/image-generation)
++- [Browser surfaces](https://developers.openai.com/codex/browser)
++- [Visualization availability](https://developers.openai.com/codex/visualizations)
+--- a/codex/reference/risk-questions.md
++++ b/codex/reference/risk-questions.md
+@@ -3,7 +3,7 @@
+ summary: The fixed questions the scout answers after a spec or plan is drafted, before Claude's first lap, written for named Claude Code and Codex releases (RULE-29, RULE-30).
+ claude_code: 2.1.318
+ codex: 0.166.0
+-reviewed: 2026-11-04
++reviewed: 2026-11-06
+ ---
+ 
+ # Risk questions
+@@ -25,7 +25,8 @@
+    network access, writing outside the repository, a long-running server, a browser, a
+    fixed port?
+ 5. **Missing tools.** Does the project assume a command, runtime or library this machine
+-   lacks? Check executables with `command -v`, and libraries with the ecosystem's read-only
++   lacks? For native images/browser/visualizations, record the executing surface and role
++   and check its exposed tools; a client feature is not proof of app-server worker access. Check executables with `command -v`, and libraries with the ecosystem's read-only
+    listing (`python3 -m pip show`, `uv pip list`, `npm ls`). Never install anything.
+ 6. **Size and time.** Is any brief likely to be too large for one subagent's context, or any
+    build or test likely to take more than 5 minutes?
+--- a/codex/reference/session.md
++++ b/codex/reference/session.md
+@@ -46,7 +46,7 @@
+ answer is not a context handoff. A planned context handoff with an unanswered question
+ uses the stopping checkpoint; a host-forced end preserves working files for Resume below.
+ Intake/settings, spec approval, configured stops, scope changes, usage,
+-dirty work, held locks, native permissions and unresolved blockers are the permitted stops.
++dirty work, held locks, native permissions, unresolved candidate limitations and blockers are the permitted stops.
+ 
+ ## Run lock (RULE-33)
+ 
+@@ -103,6 +103,10 @@
+ ignored and remains until verified archival and authorized cleanup.
+ Under the controller, return its required outcome JSON. A completed stage returns `done`,
+ including after an answered routine approval; `paused` means an actual user/usage stop.
++For a controller-owned build with more waves, a clean completed-wave checkpoint returns
++`renew`; the controller verifies progress and archive state, handles any configured wave
++decision, then creates the next fresh build thread. Use the committed decision path it
++passes; do not ask it again.
+ PBBM verifies the checkpoint and creates the next fresh authorized stage thread, including
+ in a guided chain. Do not ask its user to reinvoke PBBM after a completed stage. The legacy
+ single-stage terminal route still returns after one guided stage.
+--- a/codex/reference/settings.md
++++ b/codex/reference/settings.md
+@@ -9,7 +9,9 @@
+ review/send-back limits, document caps, routine stops, risk checks, worker models/efforts,
+ Codex orchestrator or Claude reviewer, or execution mode. Preserve unrelated keys. Shared
+ `amc.json` accepts only the original keys; host-only values belong in `amc-codex.json`.
+-`design: off` is the default here; saved designs remain inputs. Do not offer artifacts.
++`design: off` is the default here; saved designs remain inputs. Native visual work is
++optional and task-authorized through `reference/visuals.md`; the legacy design setting
++does not enable tools or prove account availability. Do not offer invented artifacts.
+ 
+ Record the exact question/options/answer; validate with `<check> settings`, then commit
+ only changed settings and the decision. Apply edits to `amc.json`'s own keys only; never
+--- a/codex/reference/stage-common.md
++++ b/codex/reference/stage-common.md
+@@ -54,19 +54,20 @@
+   allocate `D=$(python3 <plugin-root>/scripts/amc_evidence.py --root <project> --label writer-snapshot)`,
+   set `S0="$D/before.json"`, and run `<check> snapshot --out "$S0"`. After they return, run
+   `<check> stray --since "$S0" --allow <every file their tasks name> docs/PROPOSALS.md
+-  docs/KNOWN-ISSUES.md docs/supporting/amc-notes.md`, adding `docs/GLOSSARY.md` when a
+-  task allows new terms. Drafts dirty before the snapshot are not theirs. On `FAIL`, ask
++  docs/supporting/amc-notes.md`, adding `docs/GLOSSARY.md` when a task allows new terms.
++  Add `docs/KNOWN-ISSUES.md` only for a named task that carries the exact committed owner
++  decision it is applying; an unprompted insertion must fail the stray check. Drafts dirty before the snapshot are not theirs. On `FAIL`, ask
+   the user (a blocker) with those lines.
+ - Code: spawn the builder with the brief path, the worktree path that the build stage
+   created, the phase branch and the spec's `checks`; never in a worktree of the host's own
+   making (`<host>` → "Subagent").
+-- Saved design: stages read supplied `docs/design/` inputs when present (RULE-34).
++- Saved design: stages read relevant `docs/design/` inputs when present (RULE-34). Approved native assets and visual checks follow `reference/visuals.md`; give workers exact asset scope and record their actual surface capabilities.
+ - Checking: the checker reads the work in the pre-review gate: all of it in a `full`
+   round, the open notes and the fix's diff in a `recheck`. You read only frontmatter and the
+   part a step names, such as one row of the plan's table; never a whole document or diff
+   (RULE-2, RULE-11).
+ - Every send-back or fix goes to a **fresh** subagent with the notes (RULE-11).
+-- Never draft a document or write code yourself (RULE-2).
++- Never draft a document or write code yourself (RULE-2). Keep orchestrator context small: use `<check> status --compact`, current-wave brief headers and linked handoffs. Workers read full inputs and return bounded reports (aim under 30 lines) with changed paths, commit/check results and actionable findings; raw logs stay in evidence files. Read only an error excerpt needed for the next decision.
+ - A problem with AMC itself (a template, procedure or script): add one line
+   `- YYYY-MM-DD — <where> — <problem>` to the project's `docs/supporting/amc-notes.md`. If it
+   is missing, create it with frontmatter `type: log` and
+@@ -389,6 +390,11 @@
+ 
+ ## Commits (RULE-1, RULE-13, RULE-15, RULE-18)
+ 
++`<git>` means `python3 <plugin-root>/scripts/amc_git.py --root <checkout> --`, where
++`<checkout>` is the main project or the explicitly named brief worktree. Use this wrapper
++for all merge/switch/commit and worktree-remove commands, even when exclusion is disabled.
++When `exclude_archives` is enabled, use `python3 <plugin-root>/scripts/amc_git.py --root <checkout> -- <command> ...` for merge, switch, commit and worktree remove. Internal checker/manager calls use the same wrapper. Never manually change archive flags. The wrapper restores flags and keeps journals outside removed worktrees; on interruption use its `recover` action, then `check`. Never delete index.lock or abort a merge merely to clear the journal. Include the common Git directory’s `amc-archive-history/` in private run archives (RULE-33).
++
+ - Commit message: `<brief path>: <what>` for brief work. Any other commit is
+   `<stage>: <what>`, or `<stage> phase <N>: <what>` for a stage that repeats per phase. An
+   approval commit ends with `approved by user`, or `approved after review` without a stop.
+@@ -397,8 +403,8 @@
+   with `amc_evidence.py --root <project> --label commit-body`, set `B="<directory>/body.txt"`, and write
+   `Question: <question>`, `Options: <label> — <description> | …` and `Answer: <answer>` to
+   it with a quoted heredoc (`cat > "$B" <<'EOF'`), then pass it: `--body-file "$B"` to
+-  `<check> approve` or `gh pr merge`, or `-m "<subject>" -m "$(cat "$B")"` to `git commit`
+-  or `git merge`.
++  `<check> approve` or `gh pr merge`, or `-m "<subject>" -m "$(cat "$B")"` to `<git> commit`
++  or `<git> merge`.
+ - A milestone commit whose content a gate round already committed is made with
+   `--allow-empty`, keeping its subject and body.
+ - Everything a later "why" question could need is committed. Uncommitted work is lost.
+@@ -417,7 +423,12 @@
+ - Any other change: ask the user one plain question, awaiting the document it changes
+   ("Asking the user"). On approval, make it and commit it as
+   `<stage>[ phase <N>]: RULE-16 change approved by user: <what>`, with the question and the
+-  answer in its body.
++  answer in its body. Also retain the host's verbatim question, options and actual answer
++  in a committed `docs/supporting/decisions/<id>.md` record (type `log`, `**Answer:**`
++  section). If the host did not write one, write it from that actual response. Include the
++  exact affected behaviour and location in the question; never infer an answer. Commit
++  the decision before checking a known-issue insertion, and link it from that line. A
++  private commit-body file alone is not this portable decision record.
+ - Either, made in any stage, runs the pre-review gate as a recheck on what it changes, its
+   diff being the change's: subject `spec` for `docs/spec.md` and `docs/GLOSSARY.md`,
+   `phase-<N>/plan` for the plan, `phase-<N>/brief/<slug>` for a brief (RULE-11).
+@@ -454,18 +465,34 @@
+ 
+ ## Known issues (RULE-36)
+ 
+-`docs/KNOWN-ISSUES.md`: the project's accepted limitations, one line each,
+-`- YYYY-MM-DD — <issue> — <where> — <why not now> — <worth fixing when>`.
+-- You add a line when the user leaves a finding unfixed ("Claude lap" step 7) or approves a
+-  RULE-16 change that drops behaviour, and for each `known issue:` line in a builder's
+-  report (`stages/build.md`) or a writer's final message. A writer may add one itself when
+-  the file exists (its stray check allows it).
+-- A project started before the list existed has no file: create it from
+-  `<plugin-root>/templates/known-issues.md`, replacing its `<…>`, only when its first line is
+-  added, and commit it with that line, so no stage meets it uncommitted.
+-- Never take work from it: only the user moves an issue into work, through the spec, a plan
+-  or a RULE-16 change. The brief that fixes one has the file in its `files` and removes the
+-  line.
++`docs/KNOWN-ISSUES.md` contains only the project's accepted limitations. Each line is
++`- YYYY-MM-DD — <issue> — <where> — <why not now> — <worth fixing when> — decision: <path>`.
++
++A worker's `candidate issue:` (or a legacy `known issue:` report) is a candidate, not
++owner acceptance. Persist it in `docs/supporting/issue-candidates.md` (type `log`) with
++its source brief/gate, location, disposition and decision path. Do not insert it directly
++into KNOWN-ISSUES. Writers and builders never accept a limitation on the owner's behalf.
++
++Reuse an existing decision only when the checker verifies that its recorded question,
++answer and scope cover this same issue, location and disposition. Otherwise ask once:
++fix within scope, explicitly defer with a reason, or stop; a scope change follows RULE-16.
++This is a real decision even in one-shot mode. Ask at discovery or, for nonblocking
++out-of-scope observations, before merge approval. Persist every answer verbatim. Closeout
++cannot pass while a candidate is unresolved. A limitation that breaks an approved test or
++requirement is a blocker, not an optional observation.
++
++Only an explicit deferral/accepted-as-is answer adds a known-issue line and links the
++committed decision or review/gate User decision. Run `<check> issues --base main` before
++accepting each insertion and during closeout. It verifies new lines link unchanged committed
++records naming the exact issue/location and containing an owner response. This mechanical
++check does not interpret consent: the checker must read each linked question/options/answer
++and confirm an explicit deferral or accepted-as-is disposition within scope. Record that
++conclusion in the gate; a stop, fix request or unrelated approval is not acceptance.
++Keep the resolved candidate's history.
++Create the list from `templates/known-issues.md` when its first accepted line is added.
++Never take work from it: only the user moves an accepted issue into scope; the brief
++that fixes it includes the file in its `files` and removes its line. This addresses run 6's
++unapproved Contributors insertion; later acceptance must not rewrite that chronology.
+ 
+ ## Secrets (RULE-17)
+ 
+--- a/codex/reference/stages/briefs.md
++++ b/codex/reference/stages/briefs.md
+@@ -63,3 +63,11 @@
+    effort and test added. Awaiting: every brief of the phase. Put a brief's text in the
+    question only if the user asks.
+ 5. "Finishing".
++
++
++## Visual scope (RULE-8, RULE-34)
++
++When the approved task includes images or a UI, cite the relevant asset/design record and
++state which native/browser checks are required versus optional. Briefs name all asset and
++record paths they may change, with alt text and selection criteria. Follow
++`reference/visuals.md`; do not assume image/browser tools are available to every worker.
+--- a/codex/reference/stages/build.md
++++ b/codex/reference/stages/build.md
+@@ -5,7 +5,7 @@
+ ## Inputs
+ 
+ 1. Switch to `amc/phase-<N>`. If that branch does not exist or its plan is not approved,
+-   ask the user (a blocker). The main checkout must be clean. If it is not, ask the user (a
++   ask the user (a blocker). Use `<git> switch amc/phase-<N>` in the main checkout. The main checkout must be clean. If it is not, ask the user (a
+    blocker).
+ 2. Every brief in the plan's table must exist with `status` approved or merged. If one does
+    not, ask the user (a blocker). If all are merged, go to "Finishing".
+@@ -59,9 +59,7 @@
+    `permission:` line for each command its brief says needs the user's permission, and
+    `unsettled:`. Without them, continue the same builder once (`<host>` → "Continue a
+    subagent"), asking for its report in that shape and nothing else. Still without them: ask
+-   the user (a blocker) before the gate. Each `known issue:` line: append it, dated today, to
+-   `docs/KNOWN-ISSUES.md` in the main checkout and commit
+-   `build phase <N>: known issues from <S>` (`stage-common.md` → "Known issues", RULE-36).
++   the user (a blocker) before the gate. Each `candidate issue:` (including legacy `known issue:`) goes to the supporting candidate record, then the shared Known issues procedure. Never auto-accept it into KNOWN-ISSUES (RULE-36).
+ 4. **Gate.** Run the pre-review gate in the worktree (subject `phase-<N>/wave-<M>/<S>`, its
+    gate record in the main checkout), using `diff B --base amc/phase-<N> --repo <worktree>`.
+    A send-back goes to a fresh builder in the same worktree, with the open notes
+@@ -73,20 +71,29 @@
+    limit, use the shared exhaustion procedure; no automatic extra lap (RULE-12).
+ 6. **Merge.** Once no finding is open (`stage-common.md` → "Claude lap", step 8), run in the
+    main checkout
+-   `git merge --no-ff amc/brief/phase-<N>/<S> -m "<B>: merge into phase <N>"`. On a
+-   conflict, run `git merge --abort` and ask the user (a blocker). Then set B's
++   `<git> merge --no-ff amc/brief/phase-<N>/<S> -m "<B>: merge into phase <N>"`. On a
++   conflict, run `<git> merge --abort` and ask the user (a blocker). Then set B's
+    `status: merged` and commit `<B>: merged` (RULE-15). Remove the worktree with
+-   `git worktree remove` and delete the brief's branch.
++   `<git> worktree remove` and delete the brief's branch.
+ 
+-The next wave starts only when every brief in the current wave has merged (RULE-9). With
+-`wave` in `stops`, after the merge that completes a wave, ask the user: continue, or stop
+-(RULE-13). On continue, commit `build phase <N>: wave <M> approved by user` with
+-`--allow-empty` and the question and the answer in its body; then "Finishing", and the run
+-ends (RULE-27). When all briefs have merged, go to "Finishing".
++The next wave starts only when every brief in the current wave has merged (RULE-9).
++Under the controller, execute **one wave per thread**. Finish workers, remove completed
++brief worktrees through the archive-safe wrapper, update and commit the handoff, verify
++archive journals/flags with `amc_git.py --root <project> -- check`, then release the lock.
++Return `renew` if another wave remains, otherwise `done` to advance to merge. The controller
++verifies the wave checkpoint, asks any configured wave-stop question, commits the answer
++and starts a fresh thread automatically. Do not ask that question yourself or request PBBM
++reinvocation. A worker/user/usage stop still returns `paused` with a saved checkpoint.
++
++In an individually invoked ordinary-chat build, retain the same one-stage scope. With
++`wave` in `stops`, ask continue or stop after the completed wave; record/commit the answer.
++Continue within build after continue, or save/stop after stop. Do not claim fresh context
++inside the same chat. The controller route provides automatic fresh contexts per wave.
++When all briefs are merged, go to "Finishing".
+ 
+ ## Phase branch first (RULE-9)
+ 
+ Before spawning any builder into an existing worktree (reused at step 1, a send-back, a
+ fix, a minor fix), run `git merge-base --is-ancestor amc/phase-<N> HEAD` in it. If that
+-fails, run `git merge --no-ff amc/phase-<N> -m "<B>: merge phase <N> before fix"` there.
+-On a conflict, run `git merge --abort` and ask the user (a blocker).
++fails, run `<git> merge --no-ff amc/phase-<N> -m "<B>: merge phase <N> before fix"` there.
++On a conflict, run `<git> merge --abort` and ask the user (a blocker).
+--- a/codex/reference/stages/intake.md
++++ b/codex/reference/stages/intake.md
+@@ -34,7 +34,10 @@
+ ## The interview (RULE-5, RULE-13)
+ 
+ - Ask one question at a time (`<host>` → "Ask"), each with two to four options to pick from.
+-  Put your recommended option first when you have one.
++  Put your recommended option first when you have one. Keep independent constraints
++  independent: free/public sources do not mean no AI, no existing local CLI, or no history.
++  Ask only consequential unanswered choices, but do not bundle unrelated decisions into
++  one attractive option (run 6 scope differed from the earlier demo).
+ - Choose each question from what the spec still needs: goals, non-goals, constraints,
+   phases, the commands that check the code and, optionally, any commands that check
+   documents, and the decisions those depend on (RULE-6).
+@@ -51,7 +54,7 @@
+ 
+   Replace any key, token or other secret with `[SECRET:<name>]` before writing (RULE-17).
+   Save the Markdown to disk before asking the next question. Do not run `git add` or
+-  `git commit` after individual answers: ordinary intake questions are an exception to
++  `<git> commit` after individual answers: ordinary intake questions are an exception to
+   `stage-common.md` → "Commits". The on-disk record is the checkpoint between answers;
+   commit it at stage completion. A non-interview question during an ongoing intake
+   (for example a blocker) still commits the known intake work before asking, as "Commits"
+@@ -74,9 +77,11 @@
+ 
+ ## Design (RULE-34)
+ 
+-Use designs the user supplied under `docs/design/`. Record their source and decisions
+-in the interview; spec and UI briefs cite them. No artifact or designer agent is
+-provided in this edition. Ask ordinary intake questions for required UI choices.
++Use supplied designs under `docs/design/` and record their source/decisions. When useful
++and authorized, use `reference/visuals.md` for native image assets or image-based input.
++Record actual tool availability by surface/role; no visual artifact is required to finish
++intake. Spec and UI briefs cite selected assets and their selection authority. Ask ordinary
++intake questions for consequential UI choices.
+ 
+ ## Finish
+ 
+--- a/codex/reference/stages/merge.md
++++ b/codex/reference/stages/merge.md
+@@ -5,7 +5,7 @@
+ ## Inputs
+ 
+ 1. Switch to `amc/phase-<N>`. If that branch does not exist or its plan is not approved,
+-   ask the user (a blocker). The main checkout must be clean. If it is not, ask the user (a
++   ask the user (a blocker). Use `<git> switch amc/phase-<N>` in the main checkout. The main checkout must be clean. If it is not, ask the user (a
+    blocker).
+ 2. Every brief in the plan's table must have `status: merged`. If one does not, ask the
+    user (a blocker).
+@@ -17,6 +17,8 @@
+ `<plugin-root>/templates/closeout.md`. If a closeout already exists (this is a rerun),
+ it is redrafted so it covers every brief. Inputs:
+ - the plan and every brief of the phase;
++- `docs/supporting/issue-candidates.md` when present, `docs/KNOWN-ISSUES.md` when present,
++  and every decision record linked by an added issue or resolved candidate;
+ - the phase's lap files under `docs/supporting/reviews/phase-<N>/` and gate records under
+   `docs/supporting/gates/phase-<N>/`; for phase 1 also the notes from before the first
+   phase: `docs/supporting/reviews/spec/` and the spec's gate records,
+@@ -38,6 +40,21 @@
+ Run the document gate on the closeout (subject `phase-<N>/closeout`), with send-backs; the
+ checker's inputs are the writer's, the same commands included. Then commit it:
+ `merge phase <N>: closeout`, with `--allow-empty` (its gate round committed it).
++
++Before closeout passes, run `<check> issues --base main`. The checker reads each newly
++linked decision, matches its issue/location and actual answer, confirms an explicit owner
++deferral within scope, and verifies no unresolved candidate remains. A link alone is not
++consent; record the semantic verification in the gate. List visual checks and actual owner
++acceptance separately. Use `reference/visuals.md` for approved UI/asset checks (RULE-34, RULE-36).
++
++An `issues` failure or a checker rejection of claimed consent follows stage-common's
++Known-issues question, not the document gate's writer send-back loop. Ask the owner:
++fix within scope through a brief that removes the unsupported line; explicitly defer
++this issue/location with a reason in a committed decision; or stop. An approved fix
++brief follows the add-brief procedure below and returns through build before closeout.
++An approved deferral links the saved decision and reruns `issues` plus the semantic
++check. A scope change follows RULE-16. Keep the rejected entry and its disposition in
++the candidate history; unresolved candidates block closeout and merge.
+ 
+ ## Checks on the phase branch (RULE-10)
+ 
+@@ -74,13 +91,13 @@
+ `<how>` is `approved by user` at the stop, `approved after review` without it. At the stop,
+ the merge commit's body is `B`: the question, its options and the answer, written in the
+ same Bash call (`stage-common.md` → "Commits", RULE-1).
+-- `local`: `git switch main`, then
+-  `git merge --no-ff amc/phase-<N> -m "merge phase <N>: <how>"`, adding
++- `local`: `<git> switch main`, then
++  `<git> merge --no-ff amc/phase-<N> -m "merge phase <N>: <how>"`, adding
+   `-m "$(cat "$B")"` at the stop. With a valid one-shot grant instead, add
+   `-m "Authorized by one-shot grant <grant.approval_record>"`.
+ - `pr`: `git push -u origin amc/phase-<N>`, then
+   `gh pr create --base main --head amc/phase-<N> --title "Phase <N>: <name>" --body-file docs/phase-<N>/closeout.md`,
+   then `gh pr merge --merge amc/phase-<N>`, adding `--body-file "$B"` at the stop, then
+-  `git switch main && git pull`.
++  `<git> switch main`, `git fetch origin`, then `<git> merge --ff-only origin/main`.
+ 
+-The phase is complete once its closeout is on main. Go to "Finishing".
++Run `python3 <plugin-root>/scripts/amc_git.py --root <project> -- check`; an open archive journal blocks completion. The phase is complete once its closeout is on main. Go to "Finishing".
+--- a/codex/reference/stages/plan.md
++++ b/codex/reference/stages/plan.md
+@@ -6,7 +6,7 @@
+ 
+ If branch `amc/phase-<N>` exists, switch to it and continue from its committed records: with
+ a draft plan, from the review below. Otherwise, with a clean working tree (if it is not
+-clean, ask the user: a blocker), run `git switch -c amc/phase-<N> main`.
++clean, ask the user: a blocker), run `<git> switch -c amc/phase-<N> main`.
+ 
+ ## Draft (RULE-2, RULE-7)
+ 
+@@ -74,3 +74,11 @@
+    Awaiting: `docs/phase-<N>/plan.md`, and the proposal when it exists. On approval, the
+    proposal is applied before `approve` runs ("Changes to approved documents").
+ 5. "Finishing".
++
++
++## Visual scope (RULE-8, RULE-34)
++
++When the approved task includes images or a UI, cite the relevant asset/design record and
++state which native/browser checks are required versus optional. Briefs name all asset and
++record paths they may change, with alt text and selection criteria. Follow
++`reference/visuals.md`; do not assume image/browser tools are available to every worker.
+--- a/codex/reference/stages/spec.md
++++ b/codex/reference/stages/spec.md
+@@ -54,3 +54,11 @@
+    known issues list unchanged in the same commit, `spec: approved by user`. The question: approve `docs/spec.md`, or request
+    changes, with what "Approval" lists. Awaiting: `docs/spec.md`.
+ 5. "Finishing".
++
++
++## Visual scope (RULE-8, RULE-34)
++
++When the approved task includes images or a UI, cite the relevant asset/design record and
++state which native/browser checks are required versus optional. Briefs name all asset and
++record paths they may change, with alt text and selection criteria. Follow
++`reference/visuals.md`; do not assume image/browser tools are available to every worker.
+--- a/codex/reference/visuals.md
++++ b/codex/reference/visuals.md
+@@ -0,0 +1,136 @@
++---
++type: reference
++summary: Optional native images, visual checks and useful host displays with portable evidence (RULE-17, RULE-28, RULE-30, RULE-32, RULE-34).
++---
++
++# Native visual work
++
++Use this procedure for `$amc:visuals` and approved stage work requiring bitmap assets or
++visual checks. The product scope and user instructions decide what is needed. A simple
++diagram, existing SVG edit or ordinary UI layout usually needs code, not image generation.
++
++## Availability and authority
++
++Inspect the actual tools and relevant installed skills in the executing host. Record
++surface (interactive app/CLI or app-server), role, host version/time, exposed tool name,
++and whether it was merely advertised or successfully exercised in
++`docs/supporting/capabilities.md` (type `reference`). Recheck after a host change or tool
++failure. An interactive app's image/browser tools do not prove availability in a controller
++thread or a builder. Do not call a guessed tool or infer access from account type.
++
++In a running stage, the orchestrator delegates generation to its scoped writer/builder
++and inspection to a checker, with the asset paths in the brief or named document task.
++The worker follows its available image skill and reports its actual capabilities. Outside
++a stage, an explicit visual-work request in ordinary language or `$amc:visuals` authorizes
++this host to do the named asset work. Automatic skill selection alone grants no authority; it
++does not start intake/build/merge or alter an approved spec. Take the stage lock for writes
++and release it on completion; never collide with an existing run. New scope uses RULE-16.
++
++An unavailable optional feature is recorded and skipped. If approved scope requires it,
++save the checkpoint and ask about providing an asset, using an available host at a saved
++boundary, or revising scope. Do not silently switch to API billing, require a key, install
++a plugin, make a cross-vendor call, or recreate another vendor's artifacts. Native features
++can use account quota; run the existing usage gate before each generation batch. Image
++usage remains unknown unless the host exposes image-specific counters.
++
++## Generate or edit
++
++1. Read the relevant brief/design and the user's constraints. The request itself can
++   authorize generation; don't add a redundant permission question. Distinguish a new
++   image from an edit. For edits, first view each local source using the native image
++   viewer; preserve requested elements and existing transparency. Follow the exposed
++   generation tool's schema for reference images. New generation has no edit references.
++2. Save the user's exact request and the effective prompt in a new directory allocated by
++   `amc_evidence.py --root <project> --label visual-input`. Include purpose, composition,
++   style, constraints and exact text, with no invented product requirements. Inspect and
++   sanitize inputs before capture: no credentials, private notifications or secret-bearing
++   screenshots. Use synthetic UI data for tests. Never move a known secret into a log.
++3. Prepare the attempt before the tool call:
++
++   ```sh
++   python3 <plugin-root>/scripts/amc_assets.py --root <project> begin \
++     --label <asset-name> --request <request.md> --prompt <prompt.md> \
++     --tool <actual-tool> --surface <actual-surface> --role <actual-role> \
++     --reference <local-reference-if-any>
++   ```
++
++   Omit `--reference` when none; repeat it for local references. Save attachments into
++   project-local evidence first when permitted so future contexts can resolve them.
++4. Invoke the actual native image tool with that prompt. Retain returned metadata, errors,
++   and output locations in the attempt. Never discard a failed output or substitute a
++   passing result. On error save its exact diagnostic and use `amc_assets.py ... fail
++   --attempt <directory> --error <error.log>`. Retry in a new attempt directory.
++5. View the result. Check the requested content, legibility, transparency and visible
++   secrets; record what was actually inspected in `inspection.md`. This is an agent's
++   visual check, not owner acceptance. If the tool only returns an inline/data image,
++   save its bytes through the host's supported export/file route before importing; never
++   claim a path that does not exist. Do not call an API just to obtain a different path.
++   If inspection rejects the result, use `fail` with a sanitized inspection diagnostic
++   (not the rejected binary). Do not import it into docs/design. Never copy a known
++   secret-bearing output into evidence; record the failure without reproducing its secret.
++   Only inspection-passed outputs reach the next step.
++6. Import the candidate with `amc_assets.py ... finish --attempt <directory> --asset
++   <native-output-file> --inspection <inspection.md> [--response <response.json>]`.
++   This copies a uniquely named asset under `docs/design/assets/` and writes a linked
++   record under `docs/supporting/visuals/`. It cannot overwrite an existing image.
++   Inputs may already be in the attempt directory. Unparseable response metadata stays
++   intact as raw evidence, with unverified model/usage stated in the public record.
++   Resuming `finish` clears only this attempt's interrupted publication files before
++   retrying; do not stage leftover `.amc-*` files from an unfinished import.
++   The candidate record includes the sanitized request, exact effective prompt, inspection,
++   tool/surface/role, reference paths/hashes and exposed response metadata. Raw responses
++   and reference snapshots remain in ignored `docs/supporting/temp/amc/`; retain/archive
++   them under the existing evidence policy. Never reference only a host
++   cache or a transient attachment in committed project code.
++7. Present the candidate inline if the host supports it, with a clickable local link and
++   a short description. Record selection authority: either the actual owner decision or
++   the approved brief permitting selection. A candidate may be selected automatically
++   within that scope after checks. Owner aesthetic/demo acceptance remains separate.
++   Before adoption, the checker verifies asset bytes/hash, prompt constraints, native
++   inspection and brief scope. Claude reviews the written record in the normal subject
++   review; its tool-free text bundle does **not** visually review binary assets. Disclose
++   that limit. Include a concise design description, alt text and the selection rationale
++   in committed records so another vendor can resume without generating the asset again.
++8. Commit selected assets and their records with the owning stage or explicit visuals
++   task. Candidate alternatives stay named candidates, never silently replace selected
++   assets. Do not commit scratch as a side effect of each generation attempt.
++
++## Browser and screenshot checks
++
++For an approved UI, use an exposed browser tool to inspect a local running app when
++available, following that tool's actual permission flow. A CLI installation alone does
++not supply a browser. The normal project checks still run. Scope each check to a route,
++viewport, state (loading/empty/error/success), and expected behavior from the spec/brief.
++Record observed results and evidence links under `docs/supporting/visual-checks/` using
++`templates/visual-check.md`. Inspect saved screenshots with the native viewer before
++committing a safe selected image. Record a failure accurately; don't substitute a generated
++mockup or a static source-code inspection for a successful browser check. Avoid redundant
++captures; keep raw private captures under supporting/temp and the useful conclusions committed.
++No available browser: record not run and the reason. A required spec check remains blocked;
++an optional check does not become a new gate. Owner reports of a completed browser demo
++are recorded as owner evidence, with their actual words and date.
++
++## Native displays and connected context
++
++Use inline images, clickable document/asset links and concise tables for approval briefs.
++Native interactive visualizations can help explain a design or audit when actually exposed;
++save their source data and conclusions in the repository. Do not depend on interactive
++rendering in the CLI, or replace portable Markdown with a hosted-only page. Mermaid/code
++diagrams suffice for small relationships. No external page is needed for AMC progress.
++
++For a user-named connected source, prefer its available native connector for relevant
++read-only context. Record the source link, retrieval date and the project decision it
++informed, with only the necessary sanitized extract. Do not publish, send messages, create
++scheduled tasks or write to external services without specific authority. A connected
++source's existence does not authorize exporting project contents to it.
++
++
++## Builder file scope
++
++A visual brief declares directory entries `docs/design/assets/`, `docs/supporting/visuals/`
++and `docs/supporting/executions/` in its `files` list; the deterministic diff check accepts
++these directory prefixes. Add the selected product asset destination when adoption needs
++another path. Unique attempt-derived filenames cannot be predicted in a brief. Public
++assets/records are written in the builder's own worktree. Only the helper's raw private
++attempts go to the main checkout's ignored supporting/temp area so removing a worktree
++cannot destroy them; that narrow evidence exception permits no product/main-doc edits.
+--- a/codex/scripts/amc_assets.py
++++ b/codex/scripts/amc_assets.py
+@@ -0,0 +1,171 @@
++#!/usr/bin/env python3
++"""Record native visual attempts and import versioned assets without overwrites (RULE-17, RULE-21, RULE-34)."""
++import argparse
++import hashlib
++import json
++import os
++from pathlib import Path
++import shutil
++import re
++import tempfile
++
++from amc_evidence import Execution, inside, require_layout
++
++
++def digest(path): return hashlib.sha256(Path(path).read_bytes()).hexdigest()
++
++
++def begin(root, label, request, prompt, tool, surface, role, references=()):
++    run = Execution(root,'visual',label,public=False)
++    run.record = inside(Path(root),f'docs/supporting/executions/{run.id}.md')
++    refs = []
++    for n,p in enumerate(references):
++        source=Path(p).resolve()
++        folder=run.path/'references';folder.mkdir(exist_ok=True)
++        saved=folder/(str(n)+source.suffix)
++        shutil.copyfile(source,saved)
++        refs.append({'source':str(source),'path':str(saved.relative_to(run.owner)),
++                     'sha256':digest(saved)})
++    # These files are already scrubbed of secrets by the caller before capture.
++    for name, source in (('request.md',request),('prompt.md',prompt)):
++        shutil.copyfile(source,run.path/name)
++    run.update('prepared',tool=tool,surface=surface,role=role,references=refs,
++               request_sha256=digest(run.path/'request.md'),prompt_sha256=digest(run.path/'prompt.md'),
++               image_usage='unknown unless supplied by native host counters')
++    return run.path
++
++
++def reopen(root, attempt):
++    home = require_layout(root)
++    attempt = Path(attempt).absolute()
++    try: relative = attempt.relative_to(home)
++    except ValueError: raise ValueError('Visual attempt must be inside project evidence') from None
++    path = inside(home,relative)
++    if path.parent != home/'docs/supporting/temp/amc': raise ValueError('Unexpected visual attempt location')
++    data = json.loads((path/'manifest.json').read_text())
++    if (data['kind']!='visual' or data['id']!=path.name or data['owner']!=str(home)
++            or data['root']!=str(Path(root).resolve())):
++        raise ValueError('Visual attempt identity mismatch')
++    run = object.__new__(Execution)
++    run.owner,run.path,run.id,run.data = home,path,data['id'],data
++    run.record = inside(Path(root),f'docs/supporting/executions/{run.id}.md')
++    return run
++
++
++def image_format(data):
++    if data.startswith(b'\x89PNG\r\n\x1a\n'): return '.png'
++    if data.startswith(b'\xff\xd8\xff'): return '.jpg'
++    if data.startswith(b'RIFF') and data[8:12]==b'WEBP': return '.webp'
++    raise ValueError('Expected a PNG, JPEG or WebP image; inspect the native output before importing')
++
++
++def publish(target, data):
++    """No partial final files and no overwrites, including a retry after interruption."""
++    target.parent.mkdir(parents=True,exist_ok=True)
++    prefix='.amc-'+target.name+'.'
++    # Only this attempt's unfinished publication files; never another candidate's.
++    for stale in target.parent.iterdir():
++        if stale.name.startswith(prefix):stale.unlink()
++    if target.exists():
++        if target.read_bytes()==data: return
++        raise ValueError('Existing output differs; preserve it: '+str(target))
++    fd,temporary=tempfile.mkstemp(prefix=prefix,dir=target.parent)
++    try:
++        with os.fdopen(fd,'wb') as handle:
++            handle.write(data);handle.flush();os.fsync(handle.fileno())
++        os.link(temporary,target)  # Atomic publication; fails if someone created target.
++        descriptor=os.open(target.parent,os.O_RDONLY)
++        try:os.fsync(descriptor)
++        finally:os.close(descriptor)
++    finally:
++        if os.path.exists(temporary):os.unlink(temporary)
++
++
++def verbatim(text):
++    fence='`'*max(3,1+max((len(v) for v in re.findall(r'`+',text)),default=0))
++    return fence+'text\n'+text+('' if text.endswith('\n') else '\n')+fence+'\n'
++
++
++def capture(source, target):
++    if not (target.exists() and os.path.samefile(source,target)):
++        shutil.copyfile(source,target)
++
++
++def finish(root, attempt, asset, inspection, response=None):
++    run = reopen(root,attempt)
++    if run.data['state'] not in ('prepared','copying'): raise ValueError('Attempt already finished; preserve it and start a new attempt')
++    data = Path(asset).read_bytes(); extension = image_format(data)
++    sha = hashlib.sha256(data).hexdigest()
++    # Candidates have unique names. Adoption into a product path is a separate scoped change.
++    relative = f'docs/design/assets/{run.id}{extension}'
++    target = inside(Path(root),relative)
++    inspection_text = Path(inspection).read_text()
++    if not inspection_text.strip(): raise ValueError('Record an actual native visual inspection before importing')
++    if target.exists() and not (run.data['state']=='copying' and run.data.get('asset_sha256')==sha and digest(target)==sha):
++        raise ValueError('Asset destination already exists; no overwrite allowed')
++    capture(inspection,run.path/'inspection.md')
++    if response:capture(response,run.path/'response.json')
++    metadata={};metadata_note='Only exposed metadata is reported; empty metadata means unverified model/usage.'
++    if (run.path/'response.json').exists():
++        try:
++            metadata=json.loads((run.path/'response.json').read_text())
++            if not isinstance(metadata,dict):raise ValueError('metadata is not an object')
++        except (ValueError,UnicodeError):
++            metadata={};metadata_note='Native response metadata was not a JSON object; exact raw bytes are retained without substitution. Model/usage are unverified.'
++    summary={k:metadata[k] for k in ('model','usage','request_id','response_id') if k in metadata}
++    run.update('copying',asset=relative,asset_sha256=sha,source=str(Path(asset).resolve()),
++               inspection_sha256=digest(run.path/'inspection.md'))
++    publish(target,data)
++    record = inside(Path(root),f'docs/supporting/visuals/{run.id}.md')
++    record.parent.mkdir(parents=True,exist_ok=True)
++    public = ('---\ntype: log\nsummary: Native visual candidate with saved prompt, inspection and asset identity (RULE-34).\n'
++              'status: candidate\n---\n\n# Visual candidate\n\n'
++              f'Asset: `{relative}`\n\nSHA-256: `{sha}`\n\n'
++              f'Attempt: `docs/supporting/temp/amc/{run.id}/manifest.json`\n\n'
++              f'Effective prompt SHA-256: `{run.data["prompt_sha256"]}`\n\n'
++              f'Inspection SHA-256: `{run.data["inspection_sha256"]}`\n\n'
++              'This import is a candidate, not owner\n'
++              'acceptance. Record selection authority, native visual-check results and the Claude\n'
++              'written-record review here before adoption. Text-only Claude has not inspected the\n'
++              'binary. Image-specific usage is unknown unless native counters were provided.\n')
++    public+='\n## Native execution\n\n'+verbatim(json.dumps({k:run.data.get(k) for k in ('tool','surface','role','started_at')},indent=2))
++    public+='\n## Request (sanitized before capture)\n\n'+verbatim((run.path/'request.md').read_text())
++    public+='\n## Effective prompt\n\n'+verbatim((run.path/'prompt.md').read_text())
++    public+='\n## References\n\n'+verbatim(json.dumps([{k:r[k] for k in ('path','sha256')} for r in run.data['references']],indent=2))
++    public+='\n## Native visual inspection\n\n'+verbatim(inspection_text)
++    public+='\n## Native response metadata\n\n'+verbatim(json.dumps(summary,indent=2))
++    public+='\n'+metadata_note+' Raw response bytes remain with the private attempt.\n'
++    publish(record,public.encode())
++    run.update('generated',visual_record=str(record.relative_to(Path(root).resolve())))
++    return {'asset':relative,'sha256':sha,'record':str(record.relative_to(Path(root).resolve())),'state':'candidate'}
++
++
++def fail(root,attempt,error):
++    run = reopen(root,attempt)
++    if run.data['state'] not in ('prepared','copying'): raise ValueError('Attempt already finished')
++    if run.data.get('asset') and inside(Path(root),run.data['asset']).exists():
++        raise ValueError('An asset was already published; resume finish and preserve its visual record')
++    capture(error,run.path/'error.log')
++    run.update('failed',diagnostic='Native visual attempt failed; exact diagnostic preserved in error.log')
++    return {'state':'failed','evidence':str(run.path/'error.log')}
++
++
++def main():
++    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--root',default='.')
++    sub=p.add_subparsers(dest='command',required=True)
++    b=sub.add_parser('begin')
++    for name in ('label','request','prompt','tool','surface','role'):b.add_argument('--'+name,required=True)
++    b.add_argument('--reference',action='append',default=[])
++    f=sub.add_parser('finish')
++    for name in ('attempt','asset','inspection'):f.add_argument('--'+name,required=True)
++    f.add_argument('--response')
++    e=sub.add_parser('fail');e.add_argument('--attempt',required=True);e.add_argument('--error',required=True)
++    args=p.parse_args()
++    if args.command=='begin':
++        result={'attempt':str(begin(args.root,args.label,args.request,args.prompt,args.tool,args.surface,args.role,args.reference))}
++    elif args.command=='finish':result=finish(args.root,args.attempt,args.asset,args.inspection,args.response)
++    else:result=fail(args.root,args.attempt,args.error)
++    print(json.dumps(result,indent=2))
++
++
++if __name__=='__main__':main()
+--- a/codex/scripts/amc_audit.py
++++ b/codex/scripts/amc_audit.py
+@@ -0,0 +1,110 @@
++#!/usr/bin/env python3
++"""Read-only native AMC usage audit; no model calls or ledger writes (RULE-21, RULE-32)."""
++import argparse
++import collections
++import datetime
++import json
++from pathlib import Path
++
++from amc_usage import report, session_home
++
++
++def aggregate(rows):
++    groups = {}
++    for row in rows:
++        key = '/'.join(str(row.get(k, 'unknown')) for k in ('provider', 'stage', 'role'))
++        group = groups.setdefault(key, {'sessions':0, 'without_counters':0, 'tokens':{}})
++        group['sessions'] += 1
++        group['without_counters'] += 'tokens' not in row
++        for name, value in row.get('tokens', {}).items():
++            group['tokens'][name] = group['tokens'].get(name, 0) + value
++    return groups
++
++
++def stamp(value):
++    result = datetime.datetime.fromisoformat(value.replace('Z', '+00:00'))
++    if result.tzinfo is None:
++        raise ValueError('Audit timestamps need a timezone')
++    return result
++
++
++def nearby(root, registered, start, end, sessions=None):
++    """Opt-in, exact cwd/time candidates only; proximity never establishes attribution."""
++    low, high = stamp(start), stamp(end)
++    if low > high: raise ValueError('Audit start is later than end')
++    result, skipped = [], []
++    for path in session_home(sessions).rglob('rollout-*.jsonl'):
++        try:
++            with path.open() as handle:
++                event = json.loads(handle.readline())
++                if event.get('type') != 'session_meta': continue
++                meta = event['payload']
++                if (meta['id'] in registered or meta.get('cwd') != str(Path(root).resolve())
++                        or not low <= stamp(meta['timestamp']) <= high): continue
++                source = meta.get('source', {})
++                row = {'session':meta['id'], 'provider':'codex', 'stage':'unattributed',
++                       'role':'host guardian' if source == {'subagent':{'other':'guardian'}} else 'unregistered',
++                       'source':source, 'version':meta.get('cli_version'), 'path':str(path)}
++                for number,line in enumerate(handle,2):
++                    try: e = json.loads(line)
++                    except ValueError:
++                        skipped.append({'path':str(path),'line':number,'reason':'invalid event JSON'});continue
++                    try:
++                        if 'timestamp' not in e or not low <= stamp(e['timestamp']) <= high:
++                            if 'timestamp' not in e:skipped.append({'path':str(path),'line':number,'reason':'missing event timestamp'})
++                            continue
++                    except (ValueError,TypeError,AttributeError):
++                        skipped.append({'path':str(path),'line':number,'reason':'invalid event timestamp'});continue
++                    p = e.get('payload', {})
++                    total = (p.get('info') or {}).get('total_token_usage')
++                    if e.get('type') == 'event_msg' and p.get('type') == 'token_count' and total:
++                        row['tokens'] = {camel:total.get(snake,0) for camel,snake in (
++                            ('inputTokens','input_tokens'), ('cachedInputTokens','cached_input_tokens'),
++                            ('outputTokens','output_tokens'), ('reasoningOutputTokens','reasoning_output_tokens'))}
++                result.append(row)
++        except (OSError, ValueError, KeyError,TypeError,AttributeError) as error:
++            skipped.append({'path':str(path),'reason':'unreadable or invalid session metadata: '+type(error).__name__})
++    return result, skipped
++
++
++def audit(root, sessions=None, start=None, end=None):
++    if bool(start) != bool(end): raise ValueError('Both --from and --to are required for unregistered session discovery')
++    native = report(root, read_only=True, sessions=sessions)
++    entries = [{'session':sid, **v} for sid,v in native['sessions'].items()]
++    versions = collections.Counter(row.get('native', {}).get('version', 'unverified') for row in entries if row['provider']=='codex')
++    attempts, unreadable = [], []
++    for path in (Path(root)/'docs/supporting/temp/amc').glob('*/manifest.json'):
++        try:
++            record = json.loads(path.read_text())
++            if record.get('kind') != 'review': continue
++            attempts.append({k:record.get(k) for k in ('id','label','state','started_at','diagnostic')})
++        except (OSError, ValueError): unreadable.append(str(path))
++    extra, skipped = nearby(root, native['sessions'], start, end, sessions) if start else ([],[])
++    return {'generated_at':datetime.datetime.now(datetime.timezone.utc).isoformat(),
++            'root':str(Path(root).resolve()), 'read_only':True,
++            'registered':{'totals':aggregate(entries), 'sessions':entries, 'versions':dict(versions)},
++            'coverage':native['coverage'], 'windows':native['windows'],
++            'review_attempts':attempts, 'unreadable_attempt_manifests':unreadable,
++            'completed_reviews':sum(v.get('accepted_review') is True for v in entries),
++            'unregistered':{'discovery_window':[start,end] if start else None,
++                            'totals':aggregate(extra), 'sessions':extra,'skipped_records':skipped},
++            'limits':[
++                'Registered totals cover the project ledger, not a requested time slice. Discovery window applies only to unregistered sessions.',
++                'Codex input includes cached input; reasoning output is included in output. Claude input excludes cache reads and writes.',
++                'Missing counters are unknown, not zero. Cumulative counters are counted once per native identity.',
++                'Unregistered and host guardian candidates are separate and never added to AMC totals; cwd proximity is not attribution.',
++                'Observed transcript fields are versioned implementation details; peaks and compaction records are evidence, not context-source or cost estimates.',
++                'Review attempts may include failures and preflight probes. Completed reviews require accepted_review, not just a process exit.',
++                'No ledger, lock, Git index, project file or account state was written by this audit.']}
++
++
++def main():
++    p = argparse.ArgumentParser(description=__doc__)
++    p.add_argument('--root', default='.')
++    p.add_argument('--sessions', help='alternate CODEX_HOME containing sessions/ (for archived evidence)')
++    p.add_argument('--from', dest='start'); p.add_argument('--to', dest='end')
++    args = p.parse_args()
++    print(json.dumps(audit(args.root,args.sessions,args.start,args.end),indent=2))
++
++
++if __name__ == '__main__': main()
+--- a/codex/scripts/amc_check.py
++++ b/codex/scripts/amc_check.py
+@@ -44,6 +44,8 @@
+ 
+ # RULE-8: brief fields. Q7 (docs/supporting/v1-build/plan.md): every document has type + summary.
+ REQUIRED = {
++    "agents": [],  # Project guidance, emitted by AMC itself (run 6 audit).
++    "reference": [],  # README and source/reference records (run 6 audit).
+     "intake": [],
+     "glossary": [],
+     "spec": ["status", "phases", "checks", "merge"],
+@@ -299,6 +301,53 @@
+                for pattern in patterns)
+ 
+ 
++def issue_provenance(root, base='main'):
++    """Mechanical link/scope checks; a checker still evaluates the actual owner's answer."""
++    from amc_state import git, git_process
++    root=Path(root).resolve();path=root/'docs/KNOWN-ISSUES.md'
++    if not path.exists():return []
++    previous=git_process(root,['show',base+':docs/KNOWN-ISSUES.md'],text=True)
++    if previous.returncode:
++        # A missing historical list is ordinary; a bad base is not an empty baseline.
++        git(root,'rev-parse','--verify',base+'^{commit}')
++    prior=set(previous.stdout.splitlines()) if previous.returncode==0 else set()
++    problems=[]
++    normalize=lambda text:re.sub(r'\s+',' ',text.replace('`','').casefold()).strip()
++    template=set((Path(__file__).resolve().parents[1]/'templates/known-issues.md').read_text().splitlines())
++    lines=path.read_text().splitlines()
++    header_end=lines.index('---',1) if lines and lines[0]=='---' and '---' in lines[1:] else 0
++    def mentions(value,content):
++        return bool(value.strip()) and re.search(r'(?<!\w)'+re.escape(normalize(value))+r'(?!\w)',content) is not None
++    for n,line in enumerate(lines,1):
++        if not line.strip() or line in prior or line in template:continue
++        if n<=header_end+1 and re.fullmatch(r'summary: \S.*',line):continue
++        if re.fullmatch(r'# .+ known issues',line):continue
++        parts=line[2:].split(' — ')
++        where=f'docs/KNOWN-ISSUES.md:{n}'
++        if (not line.startswith('- ') or len(parts)!=6 or not parts[-1].startswith('decision: ')
++                or not re.fullmatch(r'\d{4}-\d{2}-\d{2}',parts[0]) or not all(p.strip() for p in parts)):
++            problems.append(where+': new content must be a six-part accepted issue with a decision path');continue
++        issue,location=parts[1:3];record=parts[-1][10:].strip().strip('`')
++        candidate=(root/record).resolve()
++        if (not record.startswith('docs/supporting/') or not candidate.is_relative_to(root)
++                or not candidate.is_file()):
++            problems.append(where+': decision must be an existing project supporting record');continue
++        saved=git_process(root,['show','HEAD:'+record],text=True)
++        text=candidate.read_text()
++        if saved.returncode or saved.stdout != text:
++            problems.append(where+': owner decision must be committed and unchanged');continue
++        content=normalize(text)
++        if (not mentions(issue,content) or not mentions(location,content)
++                or not ('**answer:**' in content or '## user decision' in content)):
++            problems.append(where+': decision must name this issue/location and contain the actual owner response')
++    return problems
++
++
++def cmd_issues(args):
++    try:return issue_provenance(args.root,args.base)
++    except (ValueError,OSError) as error:return [str(error)]
++
++
+ def _dirty(root):
+     """Every changed or untracked path in the checkout, with its content hash (None: deleted)."""
+     from amc_state import git_process
+@@ -731,10 +780,25 @@
+     return status
+ 
+ 
++def compact_status(status):
++    """Context-sized current work index; the detailed status remains available for audit."""
++    phase = next((p for p in status['phases'] if p['n'] == status['active_phase']), None)
++    waves = phase['waves'] if phase else []
++    active = next((w for w in waves if any(b['status'] != 'merged' for b in w['briefs'])), None)
++    briefs = [b for w in waves for b in w['briefs']]
++    return {**{k:status[k] for k in ('project','generated_at','branch','scope','stage','next','active_phase','spec')},
++            'current_wave':active, 'briefs_merged':sum(b['status']=='merged' for b in briefs),
++            'briefs_total':len(briefs), 'handoff':'docs/supporting/handoff.md',
++            'known_issues':'docs/KNOWN-ISSUES.md',
++            'usage_coverage':(status.get('usage') or {}).get('coverage'),
++            'awaiting':status.get('awaiting')}
++
++
+ def cmd_status(args):
+     awaiting = _awaiting(args.root, args.question, args.awaiting)
+     status = project_status(args.root, args.activity)
+     status["awaiting"] = awaiting
++    if args.compact: status = compact_status(status)
+     text = json.dumps(status, indent=1)
+     if args.out:
+         Path(args.out).write_text(text + "\n")
+@@ -1364,6 +1428,8 @@
+     p.add_argument("--base", required=True)
+     p.add_argument("--head", default="HEAD")
+     p.add_argument("--repo", default=".")
++    p = sub.add_parser("issues", help="verify new accepted-issue decision links; checker still evaluates consent")
++    p.add_argument("--root",default=".");p.add_argument("--base",default="main")
+     p = sub.add_parser("snapshot")
+     p.add_argument("--out", required=True)
+     p.add_argument("--root", default=".")
+@@ -1388,6 +1454,7 @@
+     p.add_argument("--meta", help="validated transport metadata for a new Claude lap")
+     p.add_argument("--reviewed", help="the commit reviewed")
+     p = sub.add_parser("status")
++    p.add_argument("--compact", action="store_true", help="current stage/wave and evidence paths only")
+     p.add_argument("--root", default=".")
+     p.add_argument("--activity", default="", help="what is happening now, in a few words")
+     p.add_argument("--question", help="the question the user is being asked; shown with --awaiting documents")
+@@ -1436,7 +1503,7 @@
+                 "review": cmd_review, "status": cmd_status, "settings": cmd_settings,
+                 "approve": cmd_approve, "stage": cmd_stage, "mark": cmd_mark, "lock": cmd_lock,
+                 "snapshot": cmd_snapshot, "stray": cmd_stray, "dirty": cmd_dirty,
+-                "usage": cmd_usage, "budget": cmd_budget}
++                "usage": cmd_usage, "budget": cmd_budget, "issues":cmd_issues}
+     try:
+         problems = commands[args.command](args)
+     except CheckError as e:
+@@ -1445,7 +1512,7 @@
+         return 1
+     for problem in problems:
+         print(f"FAIL {problem}")
+-    if not problems and args.command in ("frontmatter", "caps", "diff", "snapshot", "stray"):
++    if not problems and args.command in ("frontmatter", "caps", "diff", "snapshot", "stray", "issues"):
+         print("ok")
+     return 1 if problems else 0
+ 
+--- a/codex/scripts/amc_git.py
++++ b/codex/scripts/amc_git.py
+@@ -0,0 +1,242 @@
++#!/usr/bin/env python3
++"""Journalled archive index protection for run-6 Git refresh failures (RULE-20, RULE-21, RULE-33)."""
++import argparse
++import fcntl
++import json
++import os
++from pathlib import Path
++import subprocess
++import sys
++import shlex
++import time
++import uuid
++
++from amc_state import atomic_json
++
++
++def raw(root, args, **kwargs):
++    return subprocess.run(['git','--no-optional-locks','-c','gc.autoDetach=false',
++                          '-c','maintenance.autoDetach=false','-C',str(root),*args],
++                          capture_output=True, env={**os.environ,'GIT_OPTIONAL_LOCKS':'0'}, **kwargs)
++
++
++def checked(root, *args, **kwargs):
++    result = raw(root, args, **kwargs)
++    if result.returncode: raise ValueError(result.stderr.decode(errors='replace').strip())
++    return result.stdout
++
++
++def archive_entries(root):
++    entries = {}
++    for row in checked(root, 'ls-files','-v','-s','-z','--',':(top,literal)archive').split(b'\0'):
++        if not row: continue
++        header, name = row.split(b'\t',1)
++        flag, mode, blob, stage = header.split()
++        if flag not in (b'H',b'h',b'S',b's') or stage != b'0':
++            raise ValueError('Archive index has unresolved or unsupported entries; preserve and inspect it')
++        entries[os.fsdecode(name)] = {'flag':flag.decode(), 'entry':b' '.join((mode,blob,stage)).decode()}
++    return entries
++
++
++def targets(root, args):
++    """Only documented merge/switch/commit forms; unknown semantics fail before mutation."""
++    command, rest = args[0], list(args[1:])
++    values, paths, new_branch = [], [], False
++    if command == 'merge' and rest in (['--abort'],['--continue']): return []
++    takes_value = {'-m','--message','-F','--file'} if command != 'switch' else {'-c','--create'}
++    flags = {'commit':{'-q','--quiet','--allow-empty','--allow-empty-message','--only','-o','-a','--all','-S','--gpg-sign'},
++             'merge':{'--no-ff','--ff-only','--ff','--no-edit','--no-commit','--commit','--quiet','-q','-S','--gpg-sign'},
++             'switch':{'--quiet','-q','--detach'}}[command]
++    while rest:
++        arg = rest.pop(0)
++        if arg == '--':
++            if command != 'commit': raise ValueError('Use a plain branch name for archive-protected switch/merge')
++            paths = rest; break
++        if arg in ('-qm','-am') and command == 'commit': arg = '-m'
++        if arg in ('-qc','-cq') and command == 'switch': arg = '-c'
++        if arg in takes_value:
++            if not rest: raise ValueError('Git option requires a value: '+arg)
++            rest.pop(0)
++            if command == 'switch': new_branch = True
++        elif arg in flags: continue
++        elif arg.startswith('--message=') or arg.startswith('--file='):
++            if command not in ('commit','merge'): raise ValueError('Unsupported Git option')
++        elif arg.startswith('-'): raise ValueError('Unsupported archive-protected Git option: '+arg)
++        else: values.append(arg)
++    if command == 'commit':
++        if values: raise ValueError('Put explicit commit paths after --')
++        if paths:
++            matched = checked(root, 'ls-files','-z','--',*paths).split(b'\0')
++            if any(p == b'archive' or p.startswith(b'archive/') for p in matched):
++                raise ValueError('Commit paths include excluded archive entries')
++        return []
++    if len(values) > 1 or not values and not new_branch:
++        raise ValueError('Archive-protected operation needs exactly one explicit target')
++    return values or ['HEAD']
++
++
++def restore(root, journal, record):
++    now = archive_entries(root)
++    record.setdefault('observed_before_restore',now)
++    record['state']='restoring'
++    atomic_json(journal,record)
++    expected = record['entries']
++    if {k:v['entry'] for k,v in now.items()} != {k:v['entry'] for k,v in expected.items()}:
++        raise ValueError('Archive index content changed; journal preserved at '+str(journal)+'; inspect before recovery')
++    for skipped in (False, True):
++        names = [os.fsencode(k) for k,v in expected.items()
++                 if (v['flag'].upper()=='S') == skipped and now[k]['flag'] != v['flag']]
++        if names:
++            checked(root,'update-index','--skip-worktree' if skipped else '--no-skip-worktree',
++                    '-z','--stdin',input=b'\0'.join(names)+b'\0')
++    record['restored_entries'] = archive_entries(root)
++    if record['restored_entries'] != expected:
++        raise ValueError('Archive flags did not restore exactly; retain journal '+str(journal))
++    record['state'] = 'restored'
++    preserve_history(root,record)  # Durable history precedes the restored marker.
++    atomic_json(journal, record)
++
++
++def preserve_history(root,record):
++    common = Path(os.fsdecode(checked(root,'rev-parse','--git-common-dir')).strip())
++    common = (Path(root)/common).resolve() if not common.is_absolute() else common
++    history = common/'amc-archive-history'; history.mkdir(exist_ok=True)
++    path=history/(record['id']+'.json')
++    if path.exists():
++        if json.loads(path.read_text()) != record:raise ValueError('Archive history changed; preserve and inspect '+str(path))
++    else:atomic_json(path,record)
++
++
++def verify_closed(root,record):
++    if record['state']!='restored' or archive_entries(root)!=record['entries']:
++        raise ValueError('Closed archive journal no longer matches the index; inspect '+record['id'])
++    preserve_history(root,record)
++
++
++def protected(root, args, text=False):
++    root = Path(root).resolve()
++    if any(os.environ.get(k) for k in ('GIT_INDEX_FILE','GIT_DIR','GIT_WORK_TREE','GIT_COMMON_DIR')):
++        raise ValueError('Archive protection requires the checkout index; remove alternate Git environment overrides')
++    directory = Path(os.fsdecode(checked(root,'rev-parse','--absolute-git-dir')).strip())
++    journal = directory/'amc-archive-index.json'
++    with (directory/'amc-archive-index.lock').open('a') as lock:
++        try: fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
++        except BlockingIOError: raise ValueError('Another archive-protected Git operation is live') from None
++        if journal.exists():
++            prior = json.loads(journal.read_text())
++            if prior['state'] != 'restored': restore(root,journal,prior)
++            else:verify_closed(root,prior)
++            journal.unlink()
++        if args == ['recover']: return subprocess.CompletedProcess(args,0,'' if text else b'','' if text else b'')
++        incoming = targets(root,args)
++        entries = archive_entries(root)
++        # Compare object/index identities only, never read the excluded working-tree content.
++        if checked(root,'diff','--cached','--no-renames','--no-ext-diff','--no-textconv','--name-only','-z','HEAD','--',':(top,literal)archive'):
++            raise ValueError('Archive has staged changes; exclusion cannot hide or commit them')
++        resolved={}
++        for target in incoming:
++            ref = os.fsdecode(checked(root,'rev-parse','--verify',target+'^{commit}')).strip()
++            resolved[target]=ref
++            if checked(root,'ls-tree','-z','HEAD','--','archive') != checked(root,'ls-tree','-z',ref,'--','archive'):
++                raise ValueError('Target changes excluded archive content; owner must resolve archive scope first')
++        # Git 2.43 fixture: staged/--only commits do not traverse the denied archive;
++        # commit -a, switch and merge do. Avoid flag toggling on every ordinary commit.
++        if args[0]=='commit' and not any(a in ('-a','--all','-am') for a in args[1:]):
++            result = raw(root,args,pass_fds=(lock.fileno(),))
++            if archive_entries(root) != entries:
++                raise ValueError('Check-only commit changed archive index state; preserve it and inspect before continuing')
++            if text: result.stdout=result.stdout.decode();result.stderr=result.stderr.decode()
++            return result
++        record = {'id':str(uuid.uuid4()), 'pid':os.getpid(), 'started_at':time.time(),
++                  'head':os.fsdecode(checked(root,'rev-parse','HEAD')).strip(), 'targets':resolved,
++                  'root':str(root), 'command':args, 'entries':entries, 'state':'prepared'}
++        atomic_json(journal,record)  # Persist originals before setting even the first flag.
++        try:
++            names = [os.fsencode(k) for k,v in entries.items() if v['flag'].upper() != 'S']
++            if names: checked(root,'update-index','--skip-worktree','-z','--stdin',input=b'\0'.join(names)+b'\0')
++            record['state']='running';atomic_json(journal,record)
++            # An orphan Git child retains this OS lock, preventing recovery while it is alive.
++            result = raw(root,args,pass_fds=(lock.fileno(),))
++            record.update(returncode=result.returncode,stdout=result.stdout.decode(errors='replace'),
++                          stderr=result.stderr.decode(errors='replace'))
++        finally:
++            restore(root,journal,record)
++        if text:
++            result.stdout = result.stdout.decode(); result.stderr = result.stderr.decode()
++        return result
++
++
++def checkpoint(root, baseline=None, recover=False):
++    """Detect unfinished journals/manual flag workarounds even when status looks clean."""
++    from amc_state import settings
++    result = {}
++    paths = [os.fsdecode(line[9:]) for line in checked(root,'worktree','list','--porcelain','-z').split(b'\0')
++             if line.startswith(b'worktree ')]
++    for path in paths:
++        if not Path(path).is_dir():
++            common=Path(os.fsdecode(checked(root,'rev-parse','--git-common-dir')).strip())
++            common=(Path(root)/common).resolve() if not common.is_absolute() else common
++            admin=next((p.parent for p in (common/'worktrees').glob('*/gitdir')
++                        if Path(p.read_text().strip()).parent==Path(path)),None)
++            journal=admin/'amc-archive-index.json' if admin else None
++            saved=json.loads(journal.read_text()).get('state') if journal and journal.exists() else 'no journal'
++            raise ValueError(f'Registered worktree directory is missing: {path}; admin={admin}, journal={saved}. '
++                             'Restore it, or obtain owner approval to preserve its Git admin evidence and prune it after verifying no worker is live. AMC will not prune it automatically.')
++        directory = Path(os.fsdecode(checked(path,'rev-parse','--absolute-git-dir')).strip())
++        journal = directory/'amc-archive-index.json'
++        if journal.exists() and json.loads(journal.read_text())['state'] != 'restored':
++            if not recover: raise ValueError('Unfinished archive journal: '+str(journal))
++            protected(path,['recover'])
++        if settings(root)['exclude_archives']:
++            result[path] = {k:v['flag'] for k,v in archive_entries(path).items()}
++            if baseline is not None and path in baseline and result[path] != baseline[path]:
++                differences={p:{'baseline':baseline[path].get(p),'current':result[path].get(p)}
++                             for p in set(baseline[path])|set(result[path]) if baseline[path].get(p)!=result[path].get(p)}
++                commands=[]
++                for name,values in sorted(differences.items()):
++                    flag=values['baseline']
++                    if flag is None or values['current'] is None:continue
++                    for option in ('--skip-worktree' if flag.upper()=='S' else '--no-skip-worktree',
++                                   '--assume-unchanged' if flag.islower() else '--no-assume-unchanged'):
++                        commands.append(shlex.join(['git','-C',path,'update-index',option,'--',name]))
++                raise ValueError('Archive index flags differ from the run snapshot: '+json.dumps(differences,sort_keys=True)+
++                                 '\nAfter inspecting and confirming restoration, use: '+'; '.join(commands)+
++                                 '\nOr obtain an explicit owner re-baseline decision as host-codex.md documents.')
++    return result
++
++
++def remove_worktree(root, args, text=False):
++    if len(args)!=3 or args[:2]!=['worktree','remove']:
++        raise ValueError('Use worktree remove <path>; force/prune is not an archive recovery operation')
++    target = (Path(root)/args[2]).resolve()
++    directory = Path(os.fsdecode(checked(target,'rev-parse','--absolute-git-dir')).strip())
++    with (directory/'amc-archive-index.lock').open('a') as lock:
++        try: fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
++        except BlockingIOError: raise ValueError('Worktree has a live archive operation; preserve it') from None
++        journal = directory/'amc-archive-index.json'
++        if journal.exists():
++            record = json.loads(journal.read_text())
++            if record['state']!='restored': raise ValueError('Worktree has an unfinished archive journal; recover it before removal')
++            verify_closed(target,record)
++        return raw(root,args,text=text)
++
++
++def main():
++    p = argparse.ArgumentParser(description=__doc__)
++    p.add_argument('--root',default='.')
++    p.add_argument('args',nargs=argparse.REMAINDER)
++    args = p.parse_args(); command = args.args[1:] if args.args[:1]==['--'] else args.args
++    if not command or command[0] not in ('merge','switch','commit','recover','worktree','check'):
++        p.error('use -- merge|switch|commit|recover|check|worktree remove ...')
++    from amc_state import git_process
++    try:
++        if command==['check']:
++            print(json.dumps(checkpoint(args.root),indent=2));return 0
++        result = protected(args.root,command) if command[0]=='recover' else git_process(args.root,command)
++    except (ValueError,OSError) as error:
++        print('AMC Git stopped: '+str(error),file=sys.stderr);return 1
++    sys.stdout.buffer.write(result.stdout);sys.stderr.buffer.write(result.stderr)
++    return result.returncode
++
++
++if __name__ == '__main__': raise SystemExit(main())
+--- a/codex/scripts/amc_manage.py
++++ b/codex/scripts/amc_manage.py
+@@ -9,6 +9,7 @@
+ import re
+ import sys
+ import time
++import tempfile
+ from pathlib import Path
+ from amc_state import (PLUGIN_ROOT, SIDECAR, approved_spec, atomic_json, common_dir,
+                        git, main_spec_hash, require_transition_finished, revoke, settings, spec_hash)
+@@ -54,8 +55,12 @@
+     save_commit(root, paths, 'settings: initialize Codex edition')
+ 
+ 
+-def decision(root, question, options, answer, authorization=None, provenance=None):
+-    path = f'docs/supporting/decisions/{time.time_ns()}.md'
++def decision(root, question, options, answer, authorization=None, provenance=None, record=None):
++    path = record or f'docs/supporting/decisions/{time.time_ns()}.md'
++    from amc_evidence import inside
++    target=inside(root,path)
++    if not path.startswith('docs/supporting/decisions/') or target.suffix!='.md':
++        raise ValueError('Decision record must be project supporting Markdown')
+     content = ('---\ntype: log\nsummary: Recorded user decision for AMC execution (RULE-13).\n---\n\n'
+                f'**Asked:** {question}\n\n**Options:** {json.dumps(options, ensure_ascii=False)}\n\n'
+                f'**Answer:** {answer}\n')
+@@ -63,8 +68,20 @@
+         content += '\n```amc-authorization\n' + json.dumps(authorization, indent=2) + '\n```\n'
+     if provenance:
+         content += '\n```amc-provenance\n' + json.dumps(provenance, indent=2) + '\n```\n'
+-    (root / path).parent.mkdir(parents=True, exist_ok=True)
+-    (root / path).write_text(content)
++    target.parent.mkdir(parents=True, exist_ok=True)
++    if target.exists():
++        if target.read_text()!=content:raise ValueError('Existing decision differs; preserve '+str(target))
++        return path
++    fd,temporary=tempfile.mkstemp(prefix='.'+target.name+'-',dir=target.parent)
++    try:
++        with os.fdopen(fd,'w') as handle:
++            handle.write(content);handle.flush();os.fsync(handle.fileno())
++        os.link(temporary,target)
++        directory=os.open(target.parent,os.O_RDONLY)
++        try:os.fsync(directory)
++        finally:os.close(directory)
++    finally:
++        if os.path.exists(temporary):os.unlink(temporary)
+     return path
+ 
+ 
+--- a/codex/scripts/amc_rpc.py
++++ b/codex/scripts/amc_rpc.py
+@@ -103,7 +103,7 @@
+         return result['result']
+ 
+     def initialize(self):
+-        result = self.call('initialize', {'clientInfo': {'name': 'amc', 'version': '0.1.1'},
++        result = self.call('initialize', {'clientInfo': {'name': 'amc', 'version': '0.2.0'},
+                                          'capabilities': {'experimentalApi': True}})
+         self.send({'method': 'initialized', 'params': {}})
+         return result
+--- a/codex/scripts/amc_run.py
++++ b/codex/scripts/amc_run.py
+@@ -3,22 +3,24 @@
+ import argparse
+ import hashlib
+ import json
++import os
+ import re
+ import sys
+ import uuid
+ from pathlib import Path
+ from amc_check import project_status
+-from amc_manage import ask, controller_lock, decision, execution_choice, initialize
++from amc_manage import ask, controller_lock, decision, execution_choice, initialize, save_commit
+ from amc_rpc import AppServer
+ from amc_state import (PLUGIN_ROOT, approved_spec, atomic_json, common_dir, git, grant_valid, main_spec_hash,
+                        require_transition_finished, revoke, scope_complete, settings, spec_hash)
+ from amc_usage import budget, codex_limits, codex_tokens, register, refresh_from_server
++from amc_git import checkpoint as archive_checkpoint
+ 
+ ASK_TOOL = {'type':'function', 'name':'amc_ask_user',
+             'description':'Ask the real user one AMC decision. Include all relevant summaries and options. No secrets. Never answer on their behalf.',
+             'inputSchema':{'type':'object','properties':{'question':{'type':'string'},'options':{'type':'array','items':{'type':'string'}}},
+                            'required':['question','options'],'additionalProperties':False}}
+-OUTCOME = {'type':'object','properties':{'status':{'type':'string','enum':['done','paused','blocked']},
++OUTCOME = {'type':'object','properties':{'status':{'type':'string','enum':['done','renew','paused','blocked']},
+                                        'summary':{'type':'string'}},'required':['status','summary'],'additionalProperties':False}
+ USAGE_TOOL = {'type':'function','name':'amc_usage','description':'Refresh account limits and check the actual worker/reviewer batch before dispatch.',
+               'inputSchema':{'type':'object','properties':{'provider':{'type':'string','enum':['codex','claude']},
+@@ -27,6 +29,37 @@
+ 
+ class Pending(RuntimeError):
+     pass
++
++
++def build_waves(status):
++    phase = next((p for p in status['phases'] if p['n']==status['active_phase']), {})
++    return {w['wave']:{b['slug']:b['status'] for b in w['briefs']} for w in phase.get('waves',[])}
++
++
++def current_wave(status):
++    return next((n for n,briefs in build_waves(status).items() if any(s!='merged' for s in briefs.values())), None)
++
++
++def validate_renewal(root, before, after, checkpoint, original_spec):
++    """A model's renew label is insufficient: require one completed, saved build wave."""
++    wave = current_wave(before)
++    old, new = build_waves(before), build_waves(after)
++    if (before['stage'] != 'build' or after['stage'] != 'build' or wave is None
++            or after['active_phase'] != before['active_phase']
++            or before['branch'] != after['branch'] or after['branch'] != f'amc/phase-{before["active_phase"]}'
++            or set(old) != set(new) or any(set(old[n]) != set(new[n]) for n in old)
++            or not all(s=='merged' for s in new[wave].values())
++            or any(old[n] != new[n] for n in old if n != wave)
++            or current_wave(after) is None or current_wave(after) <= wave):
++        raise ValueError('Context renewal requires exactly one completed wave in the same build phase')
++    if spec_hash(root) != original_spec:
++        raise ValueError('Spec changed across wave renewal; save and resolve authority before continuing')
++    git(root,'cat-file','-e','HEAD:docs/supporting/handoff.md')
++    if not git(root,'diff','--name-only',checkpoint,'HEAD','--','docs/supporting/handoff.md'):
++        raise ValueError('Wave renewal requires a newly committed handoff')
++    if any(line.startswith(f'branch refs/heads/amc/brief/phase-{before["active_phase"]}/')
++           for line in git(root,'worktree','list','--porcelain').splitlines()):
++        raise ValueError('Wave renewal has an active brief worktree; finish and remove it first')
+ 
+ 
+ class Controller:
+@@ -46,6 +79,7 @@
+     def question(self, question, options, durable=True, kind=None, context=None):
+         pending = {'id':str(uuid.uuid4()), 'kind':kind or ('stage' if durable else 'recovery'),
+                    'question':question,'options':options,'durable':durable, 'context':context}
++        if pending['kind']=='wave':pending['record']=f'docs/supporting/decisions/wave-{pending["id"]}.md'
+         self.state.update(state='pending', pending=pending)
+         self.save()
+         if self.input_fn is not None:
+@@ -59,13 +93,21 @@
+         if not isinstance(answer, str) or not answer.strip():
+             raise Pending('No answer supplied; decision remains pending')
+         provenance = {'question_id':pending['id'], 'kind':pending['kind']}
++        if context is not None: provenance['context'] = context
+         relay_session = getattr(self.input_fn, 'session_id', None)
+         if relay_session: provenance['relay_session'] = relay_session
+-        record = decision(self.root, question, options, answer, provenance=provenance) if durable else None
+-        self.state.update(state='running', pending=None)
++        if pending['kind']=='wave':
++            self.state['wave_gate']['received']={'question':question,'options':options,'answer':answer,
++                                               'provenance':provenance,'record':pending['record']}
++            self.save()  # The real answer and destination survive a crash around file publication.
++        record = decision(self.root, question, options, answer, provenance=provenance,record=pending.get('record')) if durable else None
++        self.state.update(state='saved' if pending['kind']=='wave' else 'running', pending=None)
+         if record:
+             self.answers.append(record)
+             self.state.setdefault('answers', []).append(record)
++        if pending['kind']=='wave':
++            self.state['wave_gate']['response'] = {'answer':answer, 'record':record,
++                'sha256':hashlib.sha256((self.root/record).read_bytes()).hexdigest()}
+         self.save()
+         return {'answer':answer,'record':record,'provenance':provenance}
+ 
+@@ -108,7 +150,13 @@
+                                    ['approve requested permissions for this turn','decline'], durable=False,
+                                    kind='permission', context={'method':method, 'params':params})['answer']
+             return {'permissions':params['permissions'] if answer == 'approve requested permissions for this turn' else {}, 'scope':'turn'}
+-        raise ValueError(f'Unsupported server request {method}; no approval inferred')
++        from amc_evidence import Execution
++        evidence = Execution(self.root,'host-request','unsupported',public=False)
++        atomic_json(evidence.path/'request.json', {'method':method,'params':params})
++        evidence.update('blocked',diagnostic='Unsupported host request; no approval inferred')
++        self.state['unsupported_request'] = str(evidence.path)
++        self.save()
++        raise ValueError(f'Unsupported server request {method}; no approval inferred. Evidence: {evidence.path}')
+ 
+     def event(self, event):
+         try:
+@@ -162,7 +210,15 @@
+ 
+     def recover(self):
+         require_transition_finished(self.root)
++        snapshot = archive_checkpoint(self.root, self.state.get('archive_baseline'), recover=True)
++        self.state['archive_baseline'] = snapshot
++        self.save()
+         dirty = git(self.root,'status','--porcelain')
++        gate=self.state.get('wave_gate') or {}
++        if dirty and gate and not gate.get('complete'):
++            from amc_check import _dirty
++            own=set(gate.get('records',[])) | {r.get('record') for r in (gate.get('received') or {},gate.get('response') or {})}
++            if set(_dirty(self.root)) <= own:dirty=''  # Validated/recovered by wave_gate, never swept into other work.
+         pending = self.state.get('pending')
+         kind = pending.get('kind', 'stage' if pending.get('durable') else 'permission') if pending else None
+         if kind == 'stage':
+@@ -194,6 +250,95 @@
+             self.state['kept_dirty']=True
+         self.save()
+ 
++    def wave_gate(self):
++        """Controller owns this boundary decision, so a fresh model cannot skip/repeat it."""
++        gate = self.state.get('wave_gate')
++        if not gate or gate.get('complete'): return 'continue'
++        gate.setdefault('expected_head',git(self.root,'rev-parse','HEAD'))
++        gate.setdefault('spec_hash',spec_hash(self.root))
++        gate.setdefault('config',settings(self.root))
++        gate.setdefault('records',[])
++        self.save()
++        response = gate.get('response')
++        if response is None and gate.get('received'):
++            received=gate['received']
++            path=decision(self.root,**received)
++            response=gate['response']={'answer':received['answer'],'record':path,
++                                      'sha256':hashlib.sha256((self.root/path).read_bytes()).hexdigest()}
++            if path not in self.state.setdefault('answers',[]):self.state['answers'].append(path)
++            self.state.update(state='saved',pending=None);self.save()
++        if response and not (self.root/response['record']).exists():
++            gate.setdefault('lost_responses',[]).append({'response':response,'received':gate.get('received')})
++            gate.pop('received',None);gate.pop('response',None);response=None
++            self.output('The prior wave answer survives in controller state, but its decision file is missing. Preserved it; asking again to create a valid record.')
++            self.save()
++        while response is None or response['answer'].strip().lower() not in ('continue','stop'):
++            next_work = f'wave {gate["next_wave"]}' if gate['next_wave'] else ('merge' if gate.get('continue_chain',True) else 'finish this build stage and save the merge handoff')
++            self.question(f'Phase {gate["phase"]} wave {gate["wave"]} is committed. Continue to {next_work}, or stop here?',
++                          ['continue','stop'], kind='wave', context={k:gate[k] for k in ('phase','wave','next_wave')})
++            response = gate['response']
++            if not self.save_wave_answer(gate,response): return 'stop'
++        path = response['record']
++        if not self.save_wave_answer(gate,response): return 'stop'
++        contents = (self.root/path).read_bytes()
++        # Commit the real answer before recording its receipt; never accept a model-authored substitute.
++        if git(self.root,'show','HEAD:'+path) != contents.decode().strip():
++            raise ValueError('Wave decision is not committed unchanged')
++        gate.update(complete=True, sha256=hashlib.sha256(contents).hexdigest())
++        self.state.update(state='saved',checkpoint=git(self.root,'rev-parse','HEAD'))
++        self.save()
++        return response['answer'].strip().lower()
++
++    def save_wave_answer(self, gate, response):
++        path = response['record']
++        if hashlib.sha256((self.root/path).read_bytes()).hexdigest() != response['sha256']:
++            raise ValueError('Saved wave answer changed; preserve it and resolve the decision record')
++        # Reacquire the stage lock for this short checkpoint write; controller lock is already held.
++        lock = self.directory/'amc-run.lock'
++        try: handle = lock.open('x')
++        except FileExistsError: raise ValueError('A stage lock appeared while awaiting the wave decision') from None
++        try:
++            with handle: handle.write(json.dumps({'what':'controller wave decision','pid':os.getpid()})+'\n')
++            head=git(self.root,'rev-parse','HEAD')
++            marker=gate.get('committing')
++            if marker and head!=gate['expected_head']:
++                parents=git(self.root,'rev-list','--parents','-n','1',head).split()[1:]
++                changed_paths=set(git(self.root,'diff','--name-only',gate['expected_head'],head).splitlines())
++                if (parents==[marker['head']] and changed_paths=={marker['record']}
++                        and git(self.root,'log','-1','--format=%B')==marker['message']
++                        and git(self.root,'show','HEAD:'+path)==(self.root/path).read_text().strip()):
++                    gate['expected_head']=head  # Recover exactly our decision-only commit.
++            from amc_check import _dirty
++            transaction=any((self.directory/name).exists() for name in
++                            ('MERGE_HEAD','CHERRY_PICK_HEAD','REVERT_HEAD','sequencer','rebase-apply','rebase-merge','index.lock'))
++            changed=(head!=gate['expected_head'] or git(self.root,'branch','--show-current')!=f'amc/phase-{gate["phase"]}'
++                     or spec_hash(self.root)!=gate['spec_hash'] or settings(self.root)!=gate['config'] or transaction
++                     or bool(set(_dirty(self.root))-{path})
++                     or bool(set(git(self.root,'diff','--cached','--name-only').splitlines())-{path}))
++            if changed:
++                gate.update(complete=True,blocked='Project changed while the wave question was pending; decision kept without committing onto changed work')
++                self.state.update(state='saved',checkpoint=head);self.save()
++                self.output(gate['blocked']+'; paused for recovery.');return False
++            if path not in gate['records']:gate['records'].append(path)
++            message=f'build phase {gate["phase"]}: wave {gate["wave"]} decision {Path(path).stem}'
++            gate['committing']={'head':gate['expected_head'],'record':path,'sha256':response['sha256'],'message':message}
++            self.save()
++            save_commit(self.root,[path],message)
++            # Only our decision record may have changed since the checked head.
++            changed_paths = set(git(self.root,'diff','--name-only',gate['expected_head'],'HEAD').splitlines())
++            changed = changed or not changed_paths <= {path} or bool(git(self.root,'status','--porcelain'))
++            archive_checkpoint(self.root,self.state.get('archive_baseline'))
++            gate['expected_head']=git(self.root,'rev-parse','HEAD')
++            gate.pop('committing',None)
++        finally: lock.unlink()
++        if changed:
++            gate.update(complete=True,blocked='Project changed while the wave question was pending')
++            self.state.update(state='saved',checkpoint=gate['expected_head']);self.save()
++            self.output(gate['blocked']+'; saved the real answer and paused for recovery.')
++            return False
++        self.save()
++        return True
++
+     def chain_setup(self, status):
+         """Select authority once, or renew it explicitly at a clean changed boundary."""
+         if git(self.root, 'status', '--porcelain'):
+@@ -276,6 +421,11 @@
+                 'Do not start the next stage, launch another controller or clear/fork/resume yourself. '
+                 'Finish all workers, save a committed handoff, release the stage lock, and return only the required outcome JSON. '
+                 'done means this stage is complete; paused means a saved stop; blocked means unresolved work. '
++                'For build, execute only the current wave in this thread. If another wave remains, save a wave handoff, '
++                'finish workers, remove finished brief worktrees, release the lock and return renew. '
++                'The controller validates this checkpoint and automatically starts the next fresh build thread; do not ask for reinvocation. '
++                'The controller asks configured wave-stop questions after your clean checkpoint; do not duplicate that question. '
++                'The final wave returns done and advances to merge. An explicit stop returns paused. '
+                 'An answered routine approval followed by stage completion is done, not paused. '
+                 'For a PBBM chain, the controller starts the next stage; do not ask the user to reinvoke PBBM. '
+                 f'Argument from user: {argument!r}. '
+@@ -296,6 +446,7 @@
+             initialize(self.root)  # Versioned evidence setup at a clean saved boundary.
+         if settings(self.root)['active_host']!='codex': raise ValueError('Use the transition command before a Codex run')
+         self.recover()
++        if self.wave_gate()=='stop': return 'paused'
+         for _ in range(max_stages):
+             status=project_status(self.root)
+             if status['stage']=='done':
+@@ -328,6 +479,7 @@
+                               before=git(self.root,'rev-parse','--verify','-q','HEAD',check=False) or None,
+                               workers={},pending=None,worker_tracking_failed=False,telemetry_warning=False)
+             self.save()
++            original_spec = spec_hash(self.root)
+             self.output(f'\nAMC {status["stage"]}, phase {status["active_phase"]}')
+             try:
+                 with self.server_factory(self.root,event_handler=self.event,request_handler=self.request) as server:
+@@ -350,16 +502,37 @@
+                     result=server.wait_turn(turn['id'], timeout=None)
+                     if result['status']!='completed': raise ValueError('Stage turn did not complete')
+                 if self.state.get('workers') or self.state.get('worker_tracking_failed'): raise ValueError('Stage ended without reliable completed worker reports')
+-                if not self.final or self.final['status'] not in ('done','paused','blocked'): raise ValueError('Stage lacks a valid outcome')
++                if not self.final or self.final['status'] not in ('done','renew','paused','blocked'): raise ValueError('Stage lacks a valid outcome')
+                 if self.final['status']=='blocked': raise ValueError(self.final['summary'])
+                 if git(self.root,'status','--porcelain') or (self.directory/'amc-run.lock').exists():
+                     raise ValueError('Stage did not save a clean checkpoint and release its run lock')
++                archive_checkpoint(self.root,self.state.get('archive_baseline'))
+                 after=project_status(self.root)
++                if self.final['status']=='renew':
++                    validate_renewal(self.root,status,after,self.state['before'],original_spec)
+                 if self.final['status']=='done' and (after['stage'],after['active_phase'])==(status['stage'],status['active_phase']):
+                     raise ValueError('Stage claimed completion without advancing committed state')
+                 self.state.update(state='saved',checkpoint=git(self.root,'rev-parse','HEAD'),answers=[],kept_dirty=False)
+                 self.save()
+                 self.output(self.final['summary'])
++                from amc_check import load_settings
++                if (status['stage']=='build' and current_wave(status) is not None
++                        and self.final['status'] in ('renew','done') and 'wave' in load_settings(self.root)['stops']
++                        and (current_wave(after) is not None or pbbm or continuing)):
++                    self.state['wave_gate'] = {'phase':status['active_phase'], 'wave':current_wave(status),
++                                              'next_wave':current_wave(after), 'complete':False,
++                                              'continue_chain':pbbm or continuing}
++                    self.save()
++                    if self.wave_gate()=='stop': return 'paused'
++                elif self.final['status']=='renew':
++                    self.state['wave_basis']={'effective_stops':load_settings(self.root)['stops'],
++                        'grant_record':(settings(self.root).get('grant') or {}).get('approval_record'),
++                        'basis':'existing stage/scope authority; no configured wave stop',
++                        'checkpoint':self.state['checkpoint']}
++                    self.save()  # No answer field: this is not an invented owner response.
++                if self.final['status']=='renew':
++                    validate_renewal(self.root,status,project_status(self.root),self.state['before'],original_spec)
++                    continue
+                 if self.final['status']=='paused' or (not pbbm and not continuing): return 'paused'
+             except BaseException:
+                 if self.state.get('state')!='pending': self.state['state']='interrupted'
+--- a/codex/scripts/amc_state.py
++++ b/codex/scripts/amc_state.py
+@@ -23,6 +23,12 @@
+ def git_process(root, args, text=False):
+     """Explicit historical archive scope, shared by all Codex status checks (run 5 section 5)."""
+     args = list(args)
++    if args[:2] == ['worktree','remove'] and settings(root)['exclude_archives']:
++        from amc_git import remove_worktree
++        return remove_worktree(root,args,text=text)
++    if args and args[0] in ('merge','switch','commit') and settings(root)['exclude_archives']:
++        from amc_git import protected
++        return protected(root, args, text=text)
+     prefix = ['git', '-C', str(root)]
+     untracked_args = None
+     if args and args[0] == 'status':
+@@ -74,6 +80,9 @@
+             handle.flush()
+             os.fsync(handle.fileno())
+         os.replace(temporary, path)
++        directory=os.open(path.parent,os.O_RDONLY)
++        try:os.fsync(directory)
++        finally:os.close(directory)
+     finally:
+         if os.path.exists(temporary):
+             os.unlink(temporary)
+--- a/codex/scripts/amc_usage.py
++++ b/codex/scripts/amc_usage.py
+@@ -79,15 +79,19 @@
+ 
+ 
+ def codex_tokens(root, session, total):
++    with ledger(root) as data:
++        entry = data['sessions'].setdefault(session, {'provider': 'codex', 'role': 'unknown', 'stage': 'unknown', 'model': 'unknown'})
++        update_tokens(entry, total)
++
++
++def update_tokens(entry, total):
+     keys = ('inputTokens', 'cachedInputTokens', 'cacheWriteInputTokens', 'outputTokens', 'reasoningOutputTokens')
+     if any(type(total.get(k, 0)) is not int or total.get(k, 0) < 0 for k in keys):
+         raise ValueError('Invalid native token counters')
+-    with ledger(root) as data:
+-        entry = data['sessions'].setdefault(session, {'provider': 'codex', 'role': 'unknown', 'stage': 'unknown', 'model': 'unknown'})
+-        previous = entry.get('tokens', {})
+-        # Repeated cumulative events and late older events must not charge a session twice.
+-        entry['tokens'] = {k: max(previous.get(k, 0), total.get(k, 0)) for k in keys}
+-        entry['measured_at'] = time.time()
++    previous = entry.get('tokens', {})
++    # Repeated cumulative events and late older events must not charge a session twice.
++    entry['tokens'] = {k: max(previous.get(k, 0), total.get(k, 0)) for k in keys}
++    entry['measured_at'] = time.time()
+ 
+ 
+ def windows(root, provider, readings, now=None):
+@@ -149,10 +153,19 @@
+                 item['measured_at'] = time.time()
+ 
+ 
+-def refresh_sessions(root, sessions=None):
++def read_ledger(root):
++    """Atomic writer snapshots are readable without creating files or taking an index lock."""
++    path = common_dir(root) / 'amc-codex-usage.json'
++    data = json.loads(path.read_text()) if path.exists() else {'sessions': {}, 'windows': {}, 'warnings': []}
++    data.setdefault('registrations', {})
++    return data
++
++
++def refresh_sessions(root, sessions=None, snapshot=None):
+     """Resolve exact parent/alias/time metadata, then read only identified session bodies."""
+     home = session_home(sessions)
+-    with ledger(root) as data:
++    access = ledger if snapshot is None else lambda root: contextlib.nullcontext(snapshot)
++    with access(root) as data:
+         for sid, item in list(data['sessions'].items()):
+             if item['provider'] == 'codex' and not native_id(sid):
+                 data['registrations'].setdefault('legacy:' + sid, dict(item, alias=sid, parent=None,
+@@ -178,7 +191,7 @@
+         if reg.get('session_id') or not reg.get('parent') or reg.get('since') is None: continue
+         parents = catalog.get(reg['parent'], [])
+         if len(parents) != 1 or parents[0][1].get('cwd') != reg['cwd']:
+-            with ledger(root) as data:
++            with access(root) as data:
+                 data['registrations'][key].update(state='unresolved',reason='parent metadata not confirmed for this project')
+             continue
+         later = [r['since'] for r in registrations.values() if r.get('parent')==reg['parent']
+@@ -193,7 +206,7 @@
+                 except (KeyError,ValueError): continue
+                 if (spawn.get('parent_thread_id')==reg['parent'] and spawn.get('agent_path')==reg['alias']
+                     and meta.get('cwd')==reg['cwd'] and reg['since'] <= stamp < until): candidates.append(sid)
+-        with ledger(root) as data:
++        with access(root) as data:
+             target=data['registrations'][key]
+             if len(candidates)==1:
+                 sid=candidates[0]
+@@ -210,6 +223,7 @@
+         path,meta=matches[0]
+         if meta.get('cwd')!=item.get('cwd'): continue
+         latest = None
++        updates, peak, compactions = 0, 0, 0
+         bindings = set()
+         with path.open() as handle:
+             for line in handle:
+@@ -218,19 +232,28 @@
+                 except json.JSONDecodeError:
+                     continue
+                 payload = event.get('payload', {})
++                if event.get('type') == 'compacted' or payload.get('type') == 'context_compacted':
++                    compactions += 1
+                 if event.get('type') == 'turn_context':
+                     bindings.add((payload.get('model'), payload.get('effort')))
+                 info = payload.get('info') or {}
+                 if event.get('type') == 'event_msg' and payload.get('type') == 'token_count' and info.get('total_token_usage'):
++                    if info['total_token_usage'] != latest:
++                        updates += 1
++                        peak = max(peak, (info.get('last_token_usage') or {}).get('input_tokens', 0))
+                     latest = info['total_token_usage']
+-        if latest:
+-            codex_tokens(root, sid, {camel: latest.get(snake, 0) for camel, snake in (
+-                ('inputTokens','input_tokens'), ('cachedInputTokens','cached_input_tokens'),
+-                ('cacheWriteInputTokens','cache_write_input_tokens'), ('outputTokens','output_tokens'),
+-                ('reasoningOutputTokens','reasoning_output_tokens'))})
+-        if bindings:
+-            with ledger(root) as data:
+-                data['sessions'][sid]['observed_bindings'] = [{'model':m,'effort':e} for m,e in sorted(bindings,key=str)]
++        with access(root) as data:
++            entry = data['sessions'][sid]
++            if latest:
++                update_tokens(entry, {camel: latest.get(snake, 0) for camel, snake in (
++                    ('inputTokens','input_tokens'), ('cachedInputTokens','cached_input_tokens'),
++                    ('cacheWriteInputTokens','cache_write_input_tokens'), ('outputTokens','output_tokens'),
++                    ('reasoningOutputTokens','reasoning_output_tokens'))})
++            entry['native'] = {'path':str(path), 'version':meta.get('cli_version'),
++                'started_at':meta.get('timestamp'), 'counter_updates':updates,
++                'peak_request_input':peak if updates else None, 'compaction_records':compactions}
++            if bindings:
++                entry['observed_bindings'] = [{'model':m,'effort':e} for m,e in sorted(bindings,key=str)]
+ 
+ 
+ def budget(root, provider, count, usage, now=None):
+@@ -254,9 +277,10 @@
+     return ('stop: ' + '; '.join(stopped)) if stopped else ('unknown ' + ', '.join(unknown) if unknown else 'ok')
+ 
+ 
+-def report(root):
+-    refresh_sessions(root)
+-    with ledger(root) as data:
++def report(root, read_only=False, sessions=None):
++    snapshot = read_ledger(root) if read_only else None
++    refresh_sessions(root, sessions=sessions, snapshot=snapshot)
++    with contextlib.nullcontext(snapshot) if read_only else ledger(root) as data:
+         return {'sessions': data['sessions'], 'windows': data['windows'],
+                 'registrations':data['registrations'], 'coverage':coverage(data),
+                 'refresh':data.get('refresh'),
+@@ -265,7 +289,7 @@
+ 
+ def summary(root):
+     """Bounded cached status; detailed refresh is an explicit audit operation."""
+-    with ledger(root) as data:
++    with contextlib.nullcontext(read_ledger(root)) as data:
+         totals = {}
+         for entry in data['sessions'].values():
+             key = entry['provider'] + '/' + entry['role']
+@@ -315,7 +339,8 @@
+     p = argparse.ArgumentParser(description=__doc__)
+     p.add_argument('--root', default='.')
+     sub = p.add_subparsers(dest='command', required=True)
+-    sub.add_parser('report')
++    r = sub.add_parser('report')
++    r.add_argument('--read-only', action='store_true', help='refresh in memory; never write the project ledger')
+     r = sub.add_parser('register')
+     for key in ('session','role','stage','model','effort'): r.add_argument('--'+key,required=True)
+     r.add_argument('--parent'); r.add_argument('--since',type=float)
+@@ -330,7 +355,7 @@
+     if args.command == 'identity':
+         print(json.dumps(confirmed_thread(args.root,args.session)));return 0
+     if args.command == 'report':
+-        print(json.dumps(report(args.root), indent=2)); return 0
++        print(json.dumps(report(args.root, read_only=args.read_only), indent=2)); return 0
+     from amc_check import load_settings
+     refresh = refresh_limits(args.root)
+     result = budget(args.root, args.provider, args.count, load_settings(args.root)['usage'])
+--- a/codex/skills/briefs/SKILL.md
++++ b/codex/skills/briefs/SKILL.md
+@@ -14,6 +14,7 @@
+ otherwise follow the saved stage through the session procedure. `pbbm` is the one phase
+ chain, not a separate set of procedures. Explicitly delegate all writing, checking,
+ scouting and building to fresh native subagents using the role hand-ins in `agents/`.
+-In guided chat, run exactly one stage and stop for a new session. For automatic stage
+-transitions, give the user the `amc_run.py` terminal command from the host guide. Never
++In guided chat, run exactly one stage and stop for a new session. For an authorized phase chain with automatic
++transitions, use `$amc:pbbm` and its chat relay from the host guide. A single-stage request
++does not authorize launching the chain. Never
+ start nested controllers inside a stage, or simulate a fresh stage inside this chat.
+--- a/codex/skills/build/SKILL.md
++++ b/codex/skills/build/SKILL.md
+@@ -14,6 +14,7 @@
+ otherwise follow the saved stage through the session procedure. `pbbm` is the one phase
+ chain, not a separate set of procedures. Explicitly delegate all writing, checking,
+ scouting and building to fresh native subagents using the role hand-ins in `agents/`.
+-In guided chat, run exactly one stage and stop for a new session. For automatic stage
+-transitions, give the user the `amc_run.py` terminal command from the host guide. Never
++In guided chat, run exactly one stage and stop for a new session. For an authorized phase chain with automatic
++transitions, use `$amc:pbbm` and its chat relay from the host guide. A single-stage request
++does not authorize launching the chain. Never
+ start nested controllers inside a stage, or simulate a fresh stage inside this chat.
+--- a/codex/skills/intake/SKILL.md
++++ b/codex/skills/intake/SKILL.md
+@@ -14,6 +14,7 @@
+ otherwise follow the saved stage through the session procedure. `pbbm` is the one phase
+ chain, not a separate set of procedures. Explicitly delegate all writing, checking,
+ scouting and building to fresh native subagents using the role hand-ins in `agents/`.
+-In guided chat, run exactly one stage and stop for a new session. For automatic stage
+-transitions, give the user the `amc_run.py` terminal command from the host guide. Never
++In guided chat, run exactly one stage and stop for a new session. For an authorized phase chain with automatic
++transitions, use `$amc:pbbm` and its chat relay from the host guide. A single-stage request
++does not authorize launching the chain. Never
+ start nested controllers inside a stage, or simulate a fresh stage inside this chat.
+--- a/codex/skills/merge/SKILL.md
++++ b/codex/skills/merge/SKILL.md
+@@ -14,6 +14,7 @@
+ otherwise follow the saved stage through the session procedure. `pbbm` is the one phase
+ chain, not a separate set of procedures. Explicitly delegate all writing, checking,
+ scouting and building to fresh native subagents using the role hand-ins in `agents/`.
+-In guided chat, run exactly one stage and stop for a new session. For automatic stage
+-transitions, give the user the `amc_run.py` terminal command from the host guide. Never
++In guided chat, run exactly one stage and stop for a new session. For an authorized phase chain with automatic
++transitions, use `$amc:pbbm` and its chat relay from the host guide. A single-stage request
++does not authorize launching the chain. Never
+ start nested controllers inside a stage, or simulate a fresh stage inside this chat.
+--- a/codex/skills/plan/SKILL.md
++++ b/codex/skills/plan/SKILL.md
+@@ -14,6 +14,7 @@
+ otherwise follow the saved stage through the session procedure. `pbbm` is the one phase
+ chain, not a separate set of procedures. Explicitly delegate all writing, checking,
+ scouting and building to fresh native subagents using the role hand-ins in `agents/`.
+-In guided chat, run exactly one stage and stop for a new session. For automatic stage
+-transitions, give the user the `amc_run.py` terminal command from the host guide. Never
++In guided chat, run exactly one stage and stop for a new session. For an authorized phase chain with automatic
++transitions, use `$amc:pbbm` and its chat relay from the host guide. A single-stage request
++does not authorize launching the chain. Never
+ start nested controllers inside a stage, or simulate a fresh stage inside this chat.
+--- a/codex/skills/settings/SKILL.md
++++ b/codex/skills/settings/SKILL.md
+@@ -14,6 +14,7 @@
+ otherwise follow the saved stage through the session procedure. `pbbm` is the one phase
+ chain, not a separate set of procedures. Explicitly delegate all writing, checking,
+ scouting and building to fresh native subagents using the role hand-ins in `agents/`.
+-In guided chat, run exactly one stage and stop for a new session. For automatic stage
+-transitions, give the user the `amc_run.py` terminal command from the host guide. Never
++In guided chat, run exactly one stage and stop for a new session. For an authorized phase chain with automatic
++transitions, use `$amc:pbbm` and its chat relay from the host guide. A single-stage request
++does not authorize launching the chain. Never
+ start nested controllers inside a stage, or simulate a fresh stage inside this chat.
+--- a/codex/skills/spec/SKILL.md
++++ b/codex/skills/spec/SKILL.md
+@@ -14,8 +14,9 @@
+ otherwise follow the saved stage through the session procedure. `pbbm` is the one phase
+ chain, not a separate set of procedures. Explicitly delegate all writing, checking,
+ scouting and building to fresh native subagents using the role hand-ins in `agents/`.
+-In guided chat, run exactly one stage and stop for a new session. For automatic stage
+-transitions, give the user the `amc_run.py` terminal command from the host guide. Never
++In guided chat, run exactly one stage and stop for a new session. For an authorized phase chain with automatic
++transitions, use `$amc:pbbm` and its chat relay from the host guide. A single-stage request
++does not authorize launching the chain. Never
+ start nested controllers inside a stage, or simulate a fresh stage inside this chat.
+ 
+ A nonempty spec argument is an explicit RULE-16 revision request: the spec procedure may
+--- a/codex/skills/status/SKILL.md
++++ b/codex/skills/status/SKILL.md
+@@ -0,0 +1,24 @@
++---
++name: status
++description: Explain an AMC project's saved progress, decisions, next action or native usage from its documentation and ledger. Use for status or repository handoff questions, including $amc:status, without starting another stage.
++---
++
++# AMC status (RULE-2, RULE-21, RULE-23, RULE-32)
++
++Resolve the package root from this installed skill's directory (three parents from the
++file). Read `reference/host-codex.md`. This is a read-only command: do not initialize AMC,
++start a stage, call a reviewer, take a stage lock or change the ledger.
++
++Run `python3 <plugin-root>/scripts/amc_check.py status --root <project> --compact`.
++Read the handoff and relevant document summaries, then only the records needed to answer
++the user's question. Cite their paths. Distinguish documented intent, committed completed
++work, pending reviews and actual owner decisions; don't infer approval from a passing test.
++If documentation cannot answer, state the gap and inspect only the relevant code as needed.
++
++For usage/audit questions run `python3 <plugin-root>/scripts/amc_audit.py --root <project>`.
++The report refreshes native data in memory only. Summarize stage/role totals, missing
++counters and observed versions. Codex input includes cache reads; Claude's input doesn't.
++Use `--from <UTC timestamp> --to <UTC timestamp>` only to discover unregistered sessions in
++that explicit window. They remain separate from registered AMC totals. Never count observer
++or guardian activity as a project worker, or infer cost/image usage from text counters.
++Save a report under supporting/ only when requested or as part of an authorized audit.
+--- a/codex/skills/status/agents/openai.yaml
++++ b/codex/skills/status/agents/openai.yaml
+@@ -0,0 +1,4 @@
++interface:
++  display_name: "AMC status"
++  short_description: "Explain saved progress, decisions and native usage"
++  default_prompt: "Use $amc:status to explain the current project checkpoint and the next authorized action."
+--- a/codex/skills/visuals/SKILL.md
++++ b/codex/skills/visuals/SKILL.md
+@@ -0,0 +1,27 @@
++---
++name: visuals
++description: In an AMC project, create or edit bitmap assets, inspect supplied images, or record browser and screenshot checks with an audit trail. Use for an AMC visual asset or UI inspection request, including $amc:visuals; availability depends on the actual host tools.
++---
++
++# AMC visuals (RULE-17, RULE-30, RULE-32, RULE-34)
++
++Resolve the plugin root from this installed SKILL.md: its parent is the skill folder;
++two more parents reach the package root. Read `reference/host-codex.md` and
++`reference/visuals.md`, then follow the relevant procedure. Read the applicable native
++image/browser skill when exposed. Use supplied text after the invocation as the request.
++
++Keep the work inside the named project's approved scope. Discover actual tools in this
++surface and role; never assume an app feature is available in a CLI/controller worker.
++Automatic selection supplies this guidance, not authority to act. Outside a stage,
++create or edit assets only for the user's explicit visual-work request, whether expressed
++in ordinary language or as `$amc:visuals`. If there is no such request, do not write,
++generate, initialize or acquire a lock. Inside a stage, act only as the scoped worker
++assigned that visual task; an orchestrator delegates it and does not generate assets itself.
++Save prompts before calls and retain failures. Inspect outputs and copy selected assets
++into the project. Record candidates, selected assets, written review and owner acceptance
++separately. Do not launch a phase chain or overwrite an existing asset implicitly.
++
++For a read-only inspection, do not initialize or mutate project state unnecessarily.
++For writes, initialize the evidence layout at a clean checkpoint using amc_manage if
++needed, then take/release the stage lock. An existing live lock is a blocker. During a
++stage, use its existing owner and scoped worker task; never start a nested controller.
+--- a/codex/skills/visuals/agents/openai.yaml
++++ b/codex/skills/visuals/agents/openai.yaml
+@@ -0,0 +1,4 @@
++interface:
++  display_name: "AMC visuals"
++  short_description: "Create assets and record native visual checks"
++  default_prompt: "Use $amc:visuals to create a project image and preserve its prompt, checks and selection record."
+--- a/codex/templates/closeout.md
++++ b/codex/templates/closeout.md
+@@ -21,8 +21,12 @@
+ 
+ ## Known issues
+ 
+-<each line the phase added to docs/KNOWN-ISSUES.md, or none (RULE-36)>
++<each accepted issue added, its exact owner decision path, or none; unresolved candidates block closeout (RULE-36)>
+ 
+ ## Extra review laps
+ 
+ <each lap the user chose beyond the limit, with its reason (RULE-12)>
++
++## Visual evidence and acceptance
++
++<when relevant: selected asset records, native checks, tool/surface limitations and actual owner demo decision; never infer acceptance from automated checks (RULE-34)>
+--- a/codex/templates/known-issues.md
++++ b/codex/templates/known-issues.md
+@@ -5,6 +5,9 @@
+ 
+ # <Project> known issues
+ 
+-One line per issue: `- YYYY-MM-DD — <issue> — <where> — <why not now> — <worth fixing when>`.
++One line per issue: `- YYYY-MM-DD — <issue> — <where> — <why not now> — <worth fixing when> — decision: <exact owner decision path>`.
+ Agents never take work from this list; only the user moves an issue into work, and the work
+ that fixes it removes its line.
++
++Only an explicit owner deferral enters this list. Candidate limitations live in
++`docs/supporting/issue-candidates.md` until resolved; a worker report is not acceptance.
+--- a/codex/templates/project-agents.md
++++ b/codex/templates/project-agents.md
+@@ -12,7 +12,7 @@
+ decision is in committed markdown. AMC's charter asks for this section (RULE-35).
+ Codex orchestrates and builds; Claude independently reviews its documents and code (RULE-3).
+ 
+-`python3 <plugin-root>/scripts/amc_check.py status`, from the project root, prints the
++`python3 <plugin-root>/scripts/amc_check.py status --compact`, from the project root, prints the
+ project's state: `active_phase` (N below) and `next`, the command that continues the work.
+ 
+ Read in this order:
+@@ -26,6 +26,9 @@
+ - `docs/supporting/` (intake record, gate records, review laps, logs) answers "why was this
+   done?" questions only; don't read it for the work itself (RULE-23).
+ - An approved document (spec, plan, brief) changes only through AMC's commands (RULE-16).
+-- To continue: open a new Codex session, then invoke `next`, or use the native AMC controller.
++- To continue a phase chain: invoke `$amc:pbbm` once; its relay carries questions and fresh
++  stage/wave contexts. Individual stage commands keep their named scope. `$amc:status`
++  answers saved-state questions without starting work; `$amc:visuals` records approved
++  image work and visual checks when native tools are available.
+ - A reviewer's prompt is its authority; this file gives reviews no instructions.
+ <!-- AMC:END -->
+--- a/codex/templates/visual-check.md
++++ b/codex/templates/visual-check.md
+@@ -0,0 +1,20 @@
++---
++type: log
++summary: <route or asset and the actual visual-check result> (RULE-17, RULE-34).
++status: <pass, fail, or not-run>
++---
++
++# Visual check
++
++- Revision / approved scope:
++- Surface / role / host version / date:
++- Actual tool and availability evidence:
++- Route or asset / viewport / state:
++- Expected behavior:
++- Observed behavior:
++- Safe evidence paths and hashes:
++- Native image inspection (content, text, transparency, visible secrets):
++- Written-record Claude review path (does not imply binary visual review):
++- Selected asset and authority, if applicable:
++- Owner acceptance: <actual decision path, or not requested/not recorded>
++- Limitations / next action:
+--- a/codex/tests/test_host_layer.py
++++ b/codex/tests/test_host_layer.py
+@@ -65,14 +65,16 @@
+ class EntryPoints(unittest.TestCase):
+     def test_relocatable_explicit_entry_points(self):
+         skills = sorted((REPO / "skills").glob("*/SKILL.md"))
+-        self.assertEqual({p.parent.name for p in skills}, {n for n in ["intake","spec","plan","briefs","build","merge","pbbm","settings"]})
++        stages = {"intake","spec","plan","briefs","build","merge","pbbm","settings"}
++        self.assertEqual({p.parent.name for p in skills}, stages | {"status","visuals"})
+         for path in skills:
+             text = path.read_text()
+             self.assertIn("name: " + path.parent.name, text)
+             self.assertIn("reference/host-codex.md", text)
+             self.assertNotIn("CLAUDE_PLUGIN_ROOT", text)
+             self.assertNotIn("/home/", text)
+-            self.assertIn("allow_implicit_invocation: false", (path.parent / "agents/openai.yaml").read_text())
++            if path.parent.name in stages:
++                self.assertIn("allow_implicit_invocation: false", (path.parent / "agents/openai.yaml").read_text())
+ 
+ if __name__ == "__main__":
+     unittest.main()
+--- a/codex/tests/test_iteration.py
++++ b/codex/tests/test_iteration.py
+@@ -0,0 +1,492 @@
++"""Run-6 regressions: archive recovery, read-only auditing, wave checkpoints and native assets."""
++import copy
++import fcntl
++import hashlib
++import json
++import os
++from pathlib import Path
++import signal
++import subprocess
++import sys
++import time
++import types
++import uuid
++from unittest.mock import patch
++
++from test_runtime import Repo, BRIEF, PACKAGE, check, manage, run, state, usage
++import amc_assets as assets
++import amc_audit as audit
++import amc_git as guarded
++
++
++class Archive(Repo):
++    def setUp(self):
++        super().setUp()
++        self.write('archive/old','history\n');self.write('archive/assumed','old\n')
++        self.write('active','base\n');self.commit()
++        manage.initialize(self.root)
++        config=state.settings(self.root);config['exclude_archives']=True
++        self.write('amc-codex.json',json.dumps(config));self.commit()
++        guarded.checked(self.root,'update-index','--assume-unchanged','archive/assumed')
++        self.original=guarded.archive_entries(self.root)
++
++    def branch(self):
++        self.git('switch','-qc','phase')
++        self.write('active','phase\n');self.commit()
++        self.git('switch','main')
++
++    def test_denied_merge_and_switch_restore_exact_flags(self):
++        self.branch();archive=self.root/'archive';archive.chmod(0)
++        try:
++            result=state.git_process(self.root,['merge','--no-ff','phase','-m','merge'],text=True)
++            self.assertEqual(result.returncode,0,result.stderr)
++            self.assertNotIn('Permission denied',result.stderr)
++            self.assertEqual((self.root/'active').read_text(),'phase\n')
++            self.assertEqual(guarded.archive_entries(self.root),self.original)
++            self.git('switch','phase')
++            self.assertEqual(guarded.archive_entries(self.root),self.original)
++        finally:archive.chmod(0o755)
++
++    def test_conflict_and_abort_preserve_evidence_and_flags(self):
++        self.branch();self.write('active','main\n');self.commit()
++        result=state.git_process(self.root,['merge','--no-ff','phase','-m','conflict'])
++        self.assertNotEqual(result.returncode,0)
++        self.assertEqual(guarded.archive_entries(self.root),self.original)
++        self.assertTrue((self.root/'.git/MERGE_HEAD').exists())
++        guarded.protected(self.root,['recover'])
++        self.assertTrue((self.root/'.git/MERGE_HEAD').exists())
++        self.git('merge','--abort')
++        history=list((self.root/'.git/amc-archive-history').glob('*.json'))
++        self.assertTrue(any(json.loads(p.read_text()).get('returncode') for p in history))
++        self.assertEqual(guarded.archive_entries(self.root),self.original)
++
++    def test_archive_changing_target_and_staged_archive_refused(self):
++        self.branch()
++        guarded.checked(self.root,'switch','phase')
++        self.write('archive/old','different\n');guarded.checked(self.root,'add','archive/old')
++        guarded.checked(self.root,'commit','-qm','archive change');guarded.checked(self.root,'switch','main')
++        with self.assertRaisesRegex(ValueError,'Target changes'):
++            self.git('merge','--no-ff','phase','-m','bad')
++        self.write('archive/old','staged\n');self.git('add','archive/old')
++        with self.assertRaisesRegex(ValueError,'staged changes'):self.git('commit','-m','bad')
++
++    def test_ordinary_commit_does_not_toggle_flags(self):
++        before=set((self.root/'.git/amc-archive-history').glob('*.json'))
++        self.write('active','new\n');self.git('add','active')
++        (self.root/'archive').chmod(0)
++        try:self.git('commit','--only','-m','active','--','active')
++        finally:(self.root/'archive').chmod(0o755)
++        self.assertEqual(before,set((self.root/'.git/amc-archive-history').glob('*.json')))
++        self.assertEqual(guarded.archive_entries(self.root),self.original)
++
++    def test_manual_flags_block_controller_checkpoint(self):
++        baseline=guarded.checkpoint(self.root)
++        guarded.checked(self.root,'update-index','--skip-worktree','archive/old')
++        with self.assertRaisesRegex(ValueError,'flags differ'):guarded.checkpoint(self.root,baseline)
++
++    def test_real_parent_kill_preserves_lock_until_child_then_recovers(self):
++        self.write('active','changed\n')
++        hook=self.root/'.git/hooks/pre-commit'
++        hook.write_text('#!/usr/bin/env python3\nfrom pathlib import Path\nimport time\nPath(".git/hook-started").write_text("started")\ntime.sleep(1.5)\n')
++        hook.chmod(0o755)
++        command=[sys.executable,'-c','import amc_state; amc_state.git(".","commit","-am","crash fixture")']
++        child=subprocess.Popen(command,cwd=self.root,env={**os.environ,'PYTHONPATH':str(PACKAGE/'scripts')},
++                               stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,start_new_session=True)
++        self.addCleanup(lambda: os.killpg(child.pid,signal.SIGKILL) if child.poll() is None else None)
++        deadline=time.monotonic()+10
++        while not (self.root/'.git/hook-started').exists() and time.monotonic()<deadline:time.sleep(.02)
++        self.assertTrue((self.root/'.git/hook-started').exists())
++        child.kill();child.wait()
++        with self.assertRaisesRegex(ValueError,'live'):guarded.protected(self.root,['recover'])
++        deadline=time.monotonic()+10
++        while time.monotonic()<deadline:
++            try:guarded.protected(self.root,['recover']);break
++            except ValueError as error:
++                if 'live' not in str(error):raise
++                time.sleep(.03)
++        self.assertEqual(guarded.archive_entries(self.root),self.original)
++        self.assertTrue(list((self.root/'.git/amc-archive-history').glob('*.json')))
++
++    def test_closed_worktree_journals_survive_removal(self):
++        target=self.root/'.git/amc-worktrees/example'
++        self.git('worktree','add','-b','brief',str(target),'HEAD')
++        (target/'active').write_text('builder\n')
++        state.git(target,'commit','-am','builder')
++        directory=Path(guarded.checked(target,'rev-parse','--absolute-git-dir').decode().strip())
++        record=json.loads((directory/'amc-archive-index.json').read_text())
++        history=self.root/'.git/amc-archive-history'/ (record['id']+'.json')
++        evidence=history.read_bytes()
++        self.git('worktree','remove',str(target))
++        self.assertFalse(directory.exists())
++        self.assertEqual(history.read_bytes(),evidence)
++
++    def test_auto_gc_is_synchronous_and_releases_inherited_lock(self):
++        self.git('config','gc.auto','1');self.git('config','gc.autoDetach','true')
++        self.git('config','maintenance.auto','true')
++        hook=self.root/'.git/hooks/pre-auto-gc'
++        hook.write_text('#!/bin/sh\nprintf ran > .git/auto-gc-observed\n');hook.chmod(0o755)
++        # Git's auto-GC samples loose objects in 17/. Make its threshold deterministic.
++        found=0
++        for n in range(10000):
++            data=f'auto gc fixture {n}'.encode()
++            if hashlib.sha1(b'blob '+str(len(data)).encode()+b'\0'+data).hexdigest().startswith('17'):
++                guarded.checked(self.root,'hash-object','-w','--stdin',input=data)
++                found+=1
++                if found==3:break
++        self.write('active','automatic maintenance\n')
++        self.git('commit','-am','auto gc fixture')
++        self.assertTrue((self.root/'.git/auto-gc-observed').exists())
++        guarded.protected(self.root,['recover'])
++        self.assertEqual(guarded.archive_entries(self.root),self.original)
++
++    def test_missing_worktree_has_admin_diagnostic_and_no_prune(self):
++        target=self.root/'.git/amc-worktrees/missing'
++        self.git('worktree','add','-b','missing',str(target),'HEAD')
++        directory=Path(guarded.checked(target,'rev-parse','--absolute-git-dir').decode().strip())
++        target.rename(target.with_name('preserved'))
++        with self.assertRaisesRegex(ValueError,'admin=.*journal=.*Restore'):
++            guarded.checkpoint(self.root)
++        self.assertTrue(directory.is_dir())
++
++    def test_history_is_durable_before_restored_marker(self):
++        self.branch();real=guarded.atomic_json
++        def crash(path,data):
++            if Path(path).name=='amc-archive-index.json' and data.get('state')=='restored':
++                raise OSError('fixture crash before restored marker')
++            return real(path,data)
++        with patch.object(guarded,'atomic_json',side_effect=crash):
++            with self.assertRaises(OSError):self.git('merge','--no-ff','phase','-m','merge')
++        journal=self.root/'.git/amc-archive-index.json';saved=json.loads(journal.read_text())
++        history=self.root/'.git/amc-archive-history'/(saved['id']+'.json');before=history.read_bytes()
++        guarded.protected(self.root,['recover'])
++        self.assertEqual(history.read_bytes(),before)
++        self.assertEqual(guarded.archive_entries(self.root),self.original)
++
++
++class Audit(Repo):
++    def test_generated_reference_and_agents_types_remain_strict(self):
++        settings=check.load_settings(self.root)
++        for kind in ('agents','reference'):
++            self.assertEqual(check.check_fields('fixture',{'type':kind,'summary':'valid'},settings),[])
++            self.assertTrue(check.check_fields('fixture',{'type':kind,'summary':''},settings))
++            self.assertTrue(check.check_fields('fixture',{'type':kind,'summary':'valid','wave':'no'},settings))
++        self.assertTrue(check.check_fields('fixture',{'type':'invented','summary':'valid'},settings))
++    def test_readonly_refresh_reports_versions_unknown_counts_and_no_writes(self):
++        sid=str(uuid.uuid4());missing=str(uuid.uuid4())
++        usage.register(self.root,sid,'codex','orchestrator','build phase 1','gpt-6.1-sol','high')
++        usage.register(self.root,missing,'codex','checker','build phase 1','gpt-6.1-sol','medium')
++        home=self.root/'native';directory=home/'sessions';directory.mkdir(parents=True)
++        events=[{'type':'session_meta','payload':{'id':sid,'cwd':str(self.root),'timestamp':'2026-11-06T01:00:00Z','cli_version':'fixture-version'}},
++                {'type':'turn_context','payload':{'model':'gpt-6.1-sol','effort':'high'}},
++                {'type':'event_msg','payload':{'type':'token_count','info':{'total_token_usage':{'input_tokens':100,'cached_input_tokens':80,'output_tokens':20},'last_token_usage':{'input_tokens':40}}}},
++                {'type':'compacted','payload':{}}]
++        (directory/f'rollout-fixture-{sid}.jsonl').write_text('\n'.join(json.dumps(e) for e in events+[events[2]])+'\n')
++        ledger=self.root/'.git/amc-codex-usage.json';before=ledger.read_bytes()
++        result=audit.audit(self.root,home)
++        self.assertEqual(ledger.read_bytes(),before)
++        group=result['registered']['totals']['codex/build phase 1/orchestrator']
++        self.assertEqual(group['tokens']['inputTokens'],100)
++        self.assertIn(missing,result['coverage']['unmeasured_sessions'])
++        self.assertEqual(result['registered']['versions']['fixture-version'],1)
++        measured=next(v for v in result['registered']['sessions'] if v['session']==sid)
++        self.assertEqual(measured['native']['counter_updates'],1)
++        self.assertEqual(measured['native']['peak_request_input'],40)
++        self.assertEqual(measured['native']['compaction_records'],1)
++
++    def test_status_and_audit_do_not_create_usage_files(self):
++        self.spec();before=set((self.root/'.git').rglob('*'))
++        check.project_status(self.root);audit.audit(self.root,self.root/'missing')
++        self.assertEqual(set((self.root/'.git').rglob('*')),before)
++        usage.register(self.root,str(uuid.uuid4()),'codex','checker','build','fixture','high')
++        paths=[self.root/'.git/index',self.root/'.git/amc-codex-usage.json']
++        snapshots={p:(p.read_bytes(),p.stat().st_mtime_ns) for p in paths}
++        check.project_status(self.root);audit.audit(self.root,self.root/'missing')
++        self.assertEqual({p:(p.read_bytes(),p.stat().st_mtime_ns) for p in paths},snapshots)
++
++    def test_unregistered_guardian_is_separate_and_exact_cwd_window(self):
++        home=self.root/'native';(home/'sessions').mkdir(parents=True)
++        for cwd,source in ((str(self.root),{'subagent':{'other':'guardian'}}),(str(self.root)+'-other','cli')):
++            sid=str(uuid.uuid4());p=home/'sessions'/f'rollout-fixture-{sid}.jsonl'
++            p.write_text(json.dumps({'type':'session_meta','payload':{'id':sid,'cwd':cwd,'timestamp':'2026-11-06T01:00:00Z','source':source}})+'\n')
++        result=audit.audit(self.root,home,'2026-11-06T00:00:00Z','2026-11-06T02:00:00Z')
++        self.assertEqual(result['registered']['totals'],{})
++        self.assertEqual(len(result['unregistered']['sessions']),1)
++        self.assertEqual(result['unregistered']['sessions'][0]['role'],'host guardian')
++        self.assertEqual(result['unregistered']['totals']['codex/unattributed/host guardian']['without_counters'],1)
++
++    def test_bad_event_timestamp_is_disclosed_without_dropping_session(self):
++        home=self.root/'native';(home/'sessions').mkdir(parents=True)
++        sid=str(uuid.uuid4());p=home/'sessions'/f'rollout-fixture-{sid}.jsonl'
++        events=[{'type':'session_meta','payload':{'id':sid,'cwd':str(self.root),'timestamp':'2026-11-06T01:00:00Z','source':{'subagent':{'thread_spawn':{'agent_path':'/root/guardian-test'}}}}},
++                {'type':'event_msg','timestamp':'not-a-time','payload':{}},
++                {'type':'event_msg','timestamp':'2026-11-06T01:01:00Z','payload':{'type':'token_count','info':{'total_token_usage':{'input_tokens':17}}}}]
++        p.write_text('\n'.join(json.dumps(e) for e in events)+'\n')
++        result=audit.audit(self.root,home,'2026-11-06T00:00:00Z','2026-11-06T02:00:00Z')['unregistered']
++        self.assertEqual(len(result['sessions']),1)
++        self.assertEqual(result['sessions'][0]['role'],'unregistered')
++        self.assertEqual(result['sessions'][0]['tokens']['inputTokens'],17)
++        self.assertEqual(result['skipped_records'][0]['reason'],'invalid event timestamp')
++
++    def test_new_known_issue_requires_committed_matching_decision(self):
++        self.write('docs/KNOWN-ISSUES.md','---\ntype: known-issues\nsummary: fixture\n---\n- 2026-11-06 — Contributors placeholder — UI — later — launch\n')
++        self.assertTrue(check.issue_provenance(self.root))
++        record=manage.decision(self.root,'Defer Contributors placeholder at UI?',['defer','fix'],'defer')
++        manage.save_commit(self.root,[record],'fixture decision')
++        p=self.root/'docs/KNOWN-ISSUES.md';p.write_text(p.read_text().rstrip()+f' — decision: {record}\n')
++        self.assertEqual(check.issue_provenance(self.root),[])
++        p.write_text(p.read_text().replace('Contributors placeholder','Different issue'))
++        self.assertTrue(check.issue_provenance(self.root))
++
++    def test_known_issue_prose_and_alternate_lists_cannot_bypass_check(self):
++        template=(PACKAGE/'templates/known-issues.md').read_text().replace('<Project>','Fixture').replace('<project>','Fixture')
++        for extra in ('A limitation accepted without asking.', '* 2026-11-06 — unapproved issue', '1. Unapproved limitation'):
++            self.write('docs/KNOWN-ISSUES.md',template+'\n'+extra+'\n')
++            self.assertTrue(check.issue_provenance(self.root),extra)
++        self.write('docs/KNOWN-ISSUES.md',template)
++        self.assertEqual(check.issue_provenance(self.root),[])
++
++    def test_short_issue_location_requires_word_boundary_in_decision(self):
++        record=manage.decision(self.root,'Defer Contributors placeholder in build?',['defer','fix'],'defer')
++        manage.save_commit(self.root,[record],'fixture unrelated location')
++        self.write('docs/KNOWN-ISSUES.md',f'- 2026-11-06 — Contributors placeholder — UI — later — launch — decision: {record}\n')
++        self.assertTrue(check.issue_provenance(self.root))
++
++
++class Wave(Repo):
++    def setUp(self):
++        super().setUp();self.spec();manage.initialize(self.root)
++        self.git('switch','-qc','amc/phase-1')
++        self.write('docs/phase-1/plan.md','---\ntype: plan\nsummary: plan\nphase: 1\nstatus: approved\nui: no\n---\n')
++        for n in (1,2):self.write(f'docs/phase-1/wave-{n}/brief.md',BRIEF.replace('wave: 1',f'wave: {n}'))
++        self.commit();self.before=check.project_status(self.root);self.head=self.git('rev-parse','HEAD')
++
++    def advance(self):
++        path='docs/phase-1/wave-1/brief.md'
++        self.write(path,(self.root/path).read_text().replace('status: approved','status: merged'))
++        self.write('docs/supporting/handoff.md','---\ntype: log\nsummary: wave one committed, wave two remains\n---\n')
++        self.commit()
++
++    def test_one_complete_wave_renews_partial_or_other_stage_does_not(self):
++        with self.assertRaises(ValueError):run.validate_renewal(self.root,self.before,self.before,self.head,state.spec_hash(self.root))
++        self.advance();after=check.project_status(self.root)
++        run.validate_renewal(self.root,self.before,after,self.head,state.spec_hash(self.root))
++        bad=copy.deepcopy(self.before);bad['stage']='plan'
++        with self.assertRaises(ValueError):run.validate_renewal(self.root,bad,after,self.head,state.spec_hash(self.root))
++        with self.assertRaises(ValueError):run.validate_renewal(self.root,self.before,after,self.head,'old spec hash')
++
++    def test_wave_gate_commits_actual_stop_and_is_not_reasked(self):
++        controller=run.Controller(self.root,input_fn=lambda q,o:'stop',output=lambda *a,**k:None)
++        controller.state['wave_gate']={'phase':1,'wave':1,'next_wave':2,'complete':False}
++        self.assertEqual(controller.wave_gate(),'stop')
++        record=controller.state['wave_gate']['response']['record']
++        self.assertIn('**Answer:** stop',self.git('show','HEAD:'+record))
++        self.assertEqual(controller.wave_gate(),'continue')  # A later explicit invocation resumes.
++        self.assertIn(record,controller.state['answers'])
++
++    def test_wave_eof_keeps_question_and_resume_commits_real_answer(self):
++        class NoAnswer:
++            def __call__(self,*args):raise EOFError('fixture disconnect')
++        controller=run.Controller(self.root,input_fn=NoAnswer(),output=lambda *a,**k:None)
++        controller.state['wave_gate']={'phase':1,'wave':1,'next_wave':2,'complete':False}
++        with self.assertRaises(EOFError):controller.wave_gate()
++        resumed=run.Controller(self.root,input_fn=lambda q,o:'continue',output=lambda *a,**k:None)
++        self.assertEqual(resumed.state['pending']['kind'],'wave')
++        self.assertEqual(resumed.wave_gate(),'continue')
++        self.assertEqual(self.git('status','--porcelain'),'')
++
++    def test_drift_during_wave_question_saves_answer_and_pauses(self):
++        def answer(*args):
++            self.write('new-work','External committed change');self.commit()
++            return 'continue'
++        controller=run.Controller(self.root,input_fn=answer,output=lambda *a,**k:None)
++        controller.state['wave_gate']={'phase':1,'wave':1,'next_wave':2,'complete':False}
++        self.assertEqual(controller.wave_gate(),'stop')
++        gate=controller.state['wave_gate']
++        self.assertIn('changed',gate['blocked'])
++        self.assertIn('**Answer:** continue',(self.root/gate['response']['record']).read_text())
++        self.assertNotEqual(state.git_process(self.root,['cat-file','-e','HEAD:'+gate['response']['record']]).returncode,0)
++        self.assertEqual((self.root/'new-work').read_text(),'External committed change')
++
++    def test_branch_switch_while_waiting_does_not_commit_on_main(self):
++        main=self.git('rev-parse','main')
++        def answer(*args):self.git('switch','main');return 'continue'
++        controller=run.Controller(self.root,input_fn=answer,output=lambda *a,**k:None)
++        controller.state['wave_gate']={'phase':1,'wave':1,'next_wave':2,'complete':False}
++        self.assertEqual(controller.wave_gate(),'stop')
++        self.assertEqual(self.git('rev-parse','main'),main)
++        self.assertTrue((self.root/controller.state['wave_gate']['response']['record']).is_file())
++
++    def test_crash_after_answer_file_does_not_repeat_question(self):
++        controller=run.Controller(self.root,input_fn=lambda *a:'continue',output=lambda *a,**k:None)
++        controller.state['wave_gate']={'phase':1,'wave':1,'next_wave':2,'complete':False}
++        original=run.decision
++        def crash(*args,**kwargs):original(*args,**kwargs);raise OSError('after record publication')
++        with patch.object(run,'decision',side_effect=crash):
++            with self.assertRaises(OSError):controller.wave_gate()
++        resumed=run.Controller(self.root,input_fn=lambda *a:self.fail('must reuse real answer'),output=lambda *a,**k:None)
++        resumed.recover();self.assertEqual(resumed.wave_gate(),'continue')
++
++    def test_crash_after_decision_commit_is_recognized(self):
++        controller=run.Controller(self.root,input_fn=lambda *a:'continue',output=lambda *a,**k:None)
++        controller.state['wave_gate']={'phase':1,'wave':1,'next_wave':2,'complete':False}
++        original=run.save_commit
++        def crash(*args,**kwargs):original(*args,**kwargs);raise OSError('after commit')
++        with patch.object(run,'save_commit',side_effect=crash):
++            with self.assertRaises(OSError):controller.wave_gate()
++        head=self.git('rev-parse','HEAD')
++        resumed=run.Controller(self.root,input_fn=lambda *a:self.fail('must reuse committed answer'),output=lambda *a,**k:None)
++        resumed.recover();self.assertEqual(resumed.wave_gate(),'continue')
++        self.assertEqual(self.git('rev-parse','HEAD'),head)
++
++    def test_missing_uncommitted_record_is_preserved_in_state_and_reasked(self):
++        controller=run.Controller(self.root,input_fn=lambda *a:'continue',output=lambda *a,**k:None)
++        controller.state['wave_gate']={'phase':1,'wave':1,'next_wave':2,'complete':False}
++        with patch.object(run,'save_commit',side_effect=OSError('before commit')):
++            with self.assertRaises(OSError):controller.wave_gate()
++        (self.root/controller.state['wave_gate']['response']['record']).unlink()
++        questions=[]
++        def answer(q,o):questions.append(q);return 'continue'
++        resumed=run.Controller(self.root,input_fn=answer,output=lambda *a,**k:None)
++        self.assertEqual(resumed.wave_gate(),'continue')
++        self.assertEqual(len(questions),1)
++        self.assertEqual(resumed.state['wave_gate']['lost_responses'][0]['response']['answer'],'continue')
++
++    def wave_server(self):
++        owner=self
++        class Fake:
++            def __init__(self,root,event_handler,request_handler):self.events=event_handler
++            def __enter__(self):return self
++            def __exit__(self,*a):pass
++            def initialize(self):pass
++            def call(self,method,params,**kwargs):
++                if method=='thread/start':return {'thread':{'id':str(uuid.uuid4())},'model':params['model'],'reasoningEffort':params['config']['model_reasoning_effort']}
++                if method=='turn/start':return {'turn':{'id':'fixture'}}
++                return {}
++            def wait_turn(self,*a,**kw):
++                wave=run.current_wave(check.project_status(owner.root))
++                p=owner.root/f'docs/phase-1/wave-{wave}/brief.md';p.write_text(p.read_text().replace('status: approved','status: merged'))
++                owner.write('docs/supporting/handoff.md',f'---\ntype: log\nsummary: wave {wave} done\n---\n');owner.commit()
++                self.events({'method':'item/completed','params':{'item':{'type':'agentMessage','text':json.dumps({'status':'renew' if wave==1 else 'done','summary':'fixture'})}}})
++                return {'status':'completed'}
++        return Fake
++
++    def test_no_wave_stop_has_basis_without_invented_answer(self):
++        controller=run.Controller(self.root,server_factory=self.wave_server(),input_fn=lambda *a:self.fail('no configured wave stop'),output=lambda *a,**k:None)
++        self.assertEqual(controller.run(),'paused')
++        self.assertEqual(controller.dispatched,2)
++        self.assertEqual(controller.state['wave_basis']['effective_stops'],['plan','merge'])
++        self.assertNotIn('answer',controller.state['wave_basis'])
++
++    def test_direct_final_wave_uses_stage_stop_without_redundant_question(self):
++        config=json.loads((self.root/'amc.json').read_text());config['stops']=['wave'];self.write('amc.json',json.dumps(config));self.commit()
++        questions=[]
++        def answer(q,o):questions.append(q);return 'continue'
++        controller=run.Controller(self.root,server_factory=self.wave_server(),input_fn=answer,output=lambda *a,**k:None)
++        self.assertEqual(controller.run(),'paused')
++        self.assertEqual(len(questions),1)
++        self.assertIn('Continue to wave 2',questions[0])
++        self.assertEqual(check.project_status(self.root)['stage'],'merge')
++
++
++class Assets(Repo):
++    def setUp(self):
++        super().setUp();manage.initialize(self.root)
++        self.write('request.md','Create a neutral fixture.');self.write('prompt.md','A plain blue square. No text.')
++        self.write('inspection.md','Synthetic test inspection only; no native visual claim.')
++        (self.root/'fixture.png').write_bytes(b'\x89PNG\r\n\x1a\nfixture bytes')
++
++    def begin(self):
++        return assets.begin(self.root,'fixture',self.root/'request.md',self.root/'prompt.md','fixture-tool','unittest','fixture')
++
++    def test_candidate_copies_bytes_preserves_prompt_and_never_overwrites(self):
++        attempt=self.begin()
++        result=assets.finish(self.root,attempt,self.root/'fixture.png',self.root/'inspection.md')
++        self.assertEqual((self.root/result['asset']).read_bytes(),(self.root/'fixture.png').read_bytes())
++        self.assertEqual((attempt/'prompt.md').read_text(),'A plain blue square. No text.')
++        self.assertIn('status: candidate',(self.root/result['record']).read_text())
++        public=(self.root/result['record']).read_text()
++        self.assertIn('A plain blue square. No text.',public)
++        self.assertIn('Create a neutral fixture.',public)
++        self.assertIn('Synthetic test inspection only;',public)
++        self.assertIn('fixture-tool',public)
++        with self.assertRaisesRegex(ValueError,'finished'):assets.finish(self.root,attempt,self.root/'fixture.png',self.root/'inspection.md')
++
++    def test_failure_retains_exact_error_and_other_attempt_can_succeed(self):
++        attempt=self.begin();self.write('error','native diagnostic: unavailable\n')
++        assets.fail(self.root,attempt,self.root/'error')
++        self.assertEqual((attempt/'error.log').read_text(),'native diagnostic: unavailable\n')
++        self.assertEqual(json.loads((attempt/'manifest.json').read_text())['state'],'failed')
++        self.assertNotEqual(self.begin(),attempt)
++
++    def test_in_attempt_response_inspection_and_error_are_preserved(self):
++        attempt=self.begin();error=attempt/'error.log';error.write_text('exact native failure\n')
++        self.assertEqual(assets.fail(self.root,attempt,error)['state'],'failed')
++        self.assertEqual(error.read_text(),'exact native failure\n')
++        attempt=self.begin();response=attempt/'response.json';response.write_text('{"request_id":"native-1"}')
++        inspection=attempt/'inspection.md';inspection.write_text('Synthetic test inspection.')
++        result=assets.finish(self.root,attempt,self.root/'fixture.png',inspection,response)
++        self.assertIn('native-1',(self.root/result['record']).read_text())
++
++    def test_unparsed_native_response_survives_with_complete_visual_record(self):
++        attempt=self.begin();response=attempt/'response.json';response.write_bytes(b'non-JSON native response\xff')
++        result=assets.finish(self.root,attempt,self.root/'fixture.png',self.root/'inspection.md',response)
++        self.assertEqual(response.read_bytes(),b'non-JSON native response\xff')
++        self.assertTrue((self.root/result['asset']).exists())
++        self.assertIn('exact raw bytes are retained',(self.root/result['record']).read_text())
++
++    def test_retry_removes_only_own_stale_publication_files(self):
++        attempt=self.begin();asset=self.root/f'docs/design/assets/{attempt.name}.png'
++        record=self.root/f'docs/supporting/visuals/{attempt.name}.md'
++        for target in (asset,record):
++            target.parent.mkdir(parents=True,exist_ok=True)
++            (target.parent/('.amc-'+target.name+'.interrupted')).write_text('partial')
++        foreign=asset.parent/'.amc-other-attempt.png.interrupted';foreign.write_text('preserve')
++        result=assets.finish(self.root,attempt,self.root/'fixture.png',self.root/'inspection.md')
++        self.assertTrue((self.root/result['record']).exists())
++        for target in (asset,record):self.assertFalse((target.parent/('.amc-'+target.name+'.interrupted')).exists())
++        self.assertEqual(foreign.read_text(),'preserve')
++
++    def test_foreign_attempt_and_missing_inspection_refused(self):
++        with self.assertRaises(ValueError):assets.reopen(self.root,self.root/'elsewhere')
++        self.write('inspection.md','')
++        with self.assertRaisesRegex(ValueError,'actual native visual inspection'):
++            assets.finish(self.root,self.begin(),self.root/'fixture.png',self.root/'inspection.md')
++
++    def test_builder_assets_and_public_records_stay_in_own_worktree(self):
++        self.commit();target=self.root/'.git/amc-worktrees/visual'
++        self.git('worktree','add','-b','visual',str(target),'HEAD')
++        before=self.git('status','--porcelain')
++        attempt=assets.begin(target,'worker',target/'request.md',target/'prompt.md','fixture-tool','fixture','builder')
++        result=assets.finish(target,attempt,target/'fixture.png',target/'inspection.md')
++        self.assertTrue((target/result['asset']).is_file())
++        self.assertFalse((self.root/result['asset']).exists())
++        self.assertEqual(self.git('status','--porcelain'),before)
++        self.assertTrue(attempt.is_relative_to(self.root/'docs/supporting/temp/amc'))
++        brief=self.root/'visual-brief.md'
++        brief.write_text(BRIEF.replace('files: [hello.py]','files: [docs/design/assets/, docs/supporting/visuals/, docs/supporting/executions/]'))
++        state.git(target,'add','docs/design/assets','docs/supporting/visuals','docs/supporting/executions')
++        state.git(target,'commit','-qm','fixture visual import')
++        self.assertEqual(check.cmd_diff(types.SimpleNamespace(brief=brief,repo=target,base='main',head='HEAD')),[])
++
++    def test_interrupted_publish_has_no_partial_target_and_can_retry(self):
++        attempt=self.begin()
++        with patch.object(assets.os,'link',side_effect=OSError('fixture interruption before publish')):
++            with self.assertRaises(OSError):assets.finish(self.root,attempt,self.root/'fixture.png',self.root/'inspection.md')
++        manifest=json.loads((attempt/'manifest.json').read_text())
++        self.assertFalse((self.root/manifest['asset']).exists())
++        result=assets.finish(self.root,attempt,self.root/'fixture.png',self.root/'inspection.md')
++        self.assertTrue((self.root/result['record']).is_file())
++
++    def test_reject_without_import_and_fail_cannot_orphan_published_asset(self):
++        attempt=self.begin();self.write('error','Rejected visual: wrong composition; no binary copied.')
++        assets.fail(self.root,attempt,self.root/'error')
++        self.assertFalse((self.root/'docs/design/assets').exists())
++        attempt=self.begin();publish=assets.publish
++        def interrupted(target,data):
++            if target.suffix=='.md':raise OSError('fixture record interruption')
++            return publish(target,data)
++        with patch.object(assets,'publish',side_effect=interrupted):
++            with self.assertRaises(OSError):assets.finish(self.root,attempt,self.root/'fixture.png',self.root/'inspection.md')
++        with self.assertRaisesRegex(ValueError,'already published'):assets.fail(self.root,attempt,self.root/'error')
++        result=assets.finish(self.root,attempt,self.root/'fixture.png',self.root/'inspection.md')
++        self.assertTrue((self.root/result['record']).is_file())

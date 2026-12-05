@@ -1,0 +1,68 @@
+{
+  "result": "PASS",
+  "subject": "R2-I",
+  "lap": 1,
+  "files": {
+    "codex/scripts/amc_review_budget.py": "27cee5a60f90f7e6eb386d283ae21eaaa85472673b19126259a52390fa2b4b83",
+    "codex/scripts/amc_review.py": "a72531225a08a47e6707afd33a775f2087a00a5f93ca7bde003f90c2a8ffa566",
+    "codex/scripts/amc_state.py": "a0e9807859bae71b3fabb2db288570d16173ecb1dbe46e629d3bce7f0a32141b",
+    "codex/scripts/amc_preflight.py": "50a3123b9a0c8e488cd0b4fd5179ec66495a54f8dca6d045e7909362459e0b20",
+    "codex/codex-defaults.json": "ab3cd5f352cd5d1eb580919700a725699fbe78b3de51856cc84cffb17af43447",
+    "codex/reference/host-codex.md": "b8004b13bdabbb8430c27e51ba067881876dcb4c5a28c0d416904df3e57c51db",
+    "codex/tests/test_review_budget.py": "bb66e4e6bb87ba330fae467bd76dd1c97c6145be629d9b788f0001a4652622d6",
+    "codex/tests/test_runtime.py": "c880b2e242b0f3b198c70118a588fdab740944f3d4462a8c3c18c6fd27eeaf9c",
+    "codex/tests/test_evidence.py": "a60d00aae237e9578993e5b3e013957b97016035168676979f7c71e21531e593",
+    "common/scripts/amc_check.py": "0b1aca4164ee887324c26c824abda8913c1c5689535feaed8ffa42c9b81fb131",
+    "common/reference/stage-common.md": "899d86c44f21b4a294a60b59b87656d8a3645100528b07a60f0ed4187b7e9b29",
+    "common/tests/test_amc_check.py": "c201574b3f04f11da7526c312208b38ebcc9913d4b7c40c1689514a24f2ecc00",
+    "common/tests/test_common_layer.py": "be4d2d15498eb27e871eee0f51513a6006a27c285a765237d9dbba79ca4e4f92",
+    "codex/tests/test_iteration.py": "b76c20f1bbee00a6d8654ce051442573115c4ee5f6d166cb0113d5633a5b4e0d"
+  },
+  "checks": [
+    {
+      "suite": "common",
+      "tests": 106,
+      "result": "PASS",
+      "log": "docs/supporting/codex-usage-feedback/dump/p2-b/I-lap-1-common.log",
+      "sha256": "af089c823792304b6566642e7e10e668f6f416401a560fe8f431b1697ada4a75"
+    },
+    {
+      "suite": "claude",
+      "tests": 69,
+      "result": "PASS",
+      "log": "docs/supporting/codex-usage-feedback/dump/p2-b/I-lap-1-claude.log",
+      "sha256": "55645e4a325aba11aa41ecafab8a4d85eb244ada029aab7917154619b788944b"
+    },
+    {
+      "suite": "codex",
+      "tests": 232,
+      "result": "PASS",
+      "log": "docs/supporting/codex-usage-feedback/dump/p2-b/I-lap-1-codex.log",
+      "sha256": "e1c606fc00a511bda21661c54ebaddbcd18153501da3bfa5b47d5f55a3dfc35f"
+    }
+  ],
+  "focused": {
+    "tests": 3,
+    "log": "docs/supporting/codex-usage-feedback/dump/p2-b/I-focused-phase-branch.log",
+    "sha256": "c366bcafe9b4a7b7ce336be35bcbbb9cd7d5ff07c41800d573de13bd8625bfc6"
+  },
+  "failed_fixture_iterations": [
+    {
+      "log": "docs/supporting/codex-usage-feedback/dump/p2-b/I-focused-initial.log",
+      "sha256": "98c4a4309a6d30776fef96745e4ffd032615ff19ec9a01da7bc6a26b55de483f",
+      "cause": "Reviewer cwd fixture captured environment before per-child resolved-count changes."
+    },
+    {
+      "log": "docs/supporting/codex-usage-feedback/dump/p2-b/I-focused-corrected.log",
+      "sha256": "778886d0bc8b809b260bd5095fb49176afb5a52c48f7865029f8422f5222d165",
+      "cause": "Common-only historical fixture predates native metadata; updated it to supported Codex historical lap/metadata pairs."
+    },
+    {
+      "log": "docs/supporting/codex-usage-feedback/dump/p2-b/I-focused-legacy-pairs.log",
+      "sha256": "ff6d43a0e186dc5f2baa105af6d037bfafc494612d2f6d00e01323441cc0e829",
+      "cause": "Phase status correctly hid an unstarted phase; fixture now enters the actual phase branch."
+    }
+  ],
+  "limits": "Unit transports are synthetic. Native qualification is separate and must still bind the current runtime. Legacy support tested is the documented historical lap/metadata pair format. No runtime source changed in I; all current interface bodies remain supplied.",
+  "component_disclosure": "B L3-1 fixed and checked at ae86609a; not re-reviewed: lap limit reached. I review is not a replacement B lap."
+}

@@ -1,0 +1,58 @@
+{
+  "source": "9ff7fe2a50043d8be078f63ab3652463de98768c",
+  "inspection": "Read-only current runtime binding checks; no model calls; historical fixture receipts unchanged",
+  "routes": {
+    "claude": {
+      "binding": {
+        "provider": "claude",
+        "binding": {
+          "model": "claude-opus-5-5",
+          "effort": "xhigh"
+        },
+        "profile": {
+          "version": 1,
+          "model": "claude-opus-5-5",
+          "context_window": 1000000,
+          "visible_input_budget": 672000,
+          "output_reserve": 128000,
+          "host_reserve": 100000,
+          "safety_margin": 100000,
+          "count_mode": "utf8-bytes-v1"
+        },
+        "cli_version": "2.1.325 (Claude Code)",
+        "package_hash": "2c16d51a53dec24e4e1d68ff127c5895b42795f24535f2c165fbad5a9bf8e08c",
+        "counter_method_version": 2,
+        "schema_sha256": "8d9c7263285738d8adc54716ee408d0ad892132116f22b7482afe0b61f5a8d9f"
+      },
+      "current_receipt_valid": false,
+      "receipt": null,
+      "current_continuity_valid": false
+    },
+    "codex": {
+      "binding": {
+        "provider": "codex",
+        "binding": {
+          "model": "gpt-6.1-sol",
+          "effort": "xhigh"
+        },
+        "profile": {
+          "version": 1,
+          "model": "gpt-6.1-sol",
+          "context_window": 475000,
+          "visible_input_budget": 219000,
+          "output_reserve": 128000,
+          "host_reserve": 64000,
+          "safety_margin": 64000,
+          "count_mode": "native-staged-v1",
+          "aggregate_byte_ceiling": 600000
+        },
+        "cli_version": "codex-cli 0.167.2",
+        "package_hash": "2c16d51a53dec24e4e1d68ff127c5895b42795f24535f2c165fbad5a9bf8e08c",
+        "counter_method_version": 2,
+        "schema_sha256": "8d9c7263285738d8adc54716ee408d0ad892132116f22b7482afe0b61f5a8d9f"
+      },
+      "current_receipt_valid": false,
+      "receipt": null
+    }
+  }
+}

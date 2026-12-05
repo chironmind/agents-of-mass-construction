@@ -1,0 +1,44 @@
+{
+  "result": "PASS",
+  "scope": "R2-B final findings/fix pass; independent review pending",
+  "files": {
+    "codex/scripts/amc_review_budget.py": "27cee5a60f90f7e6eb386d283ae21eaaa85472673b19126259a52390fa2b4b83",
+    "codex/scripts/amc_review.py": "a72531225a08a47e6707afd33a775f2087a00a5f93ca7bde003f90c2a8ffa566",
+    "codex/scripts/amc_state.py": "a0e9807859bae71b3fabb2db288570d16173ecb1dbe46e629d3bce7f0a32141b",
+    "codex/scripts/amc_preflight.py": "c6a6ed10fa2ae27dca74c6e3100b9a1c3381b6888d27e3c71fec43a361105275",
+    "codex/codex-defaults.json": "ab3cd5f352cd5d1eb580919700a725699fbe78b3de51856cc84cffb17af43447",
+    "codex/reference/host-codex.md": "b8004b13bdabbb8430c27e51ba067881876dcb4c5a28c0d416904df3e57c51db",
+    "codex/tests/test_review_budget.py": "d6cf52eaae3fc6defccb3dea8ce0c10d1750483e7fddc6b1dd8758df67d82f05",
+    "codex/tests/test_runtime.py": "c880b2e242b0f3b198c70118a588fdab740944f3d4462a8c3c18c6fd27eeaf9c",
+    "codex/tests/test_evidence.py": "a60d00aae237e9578993e5b3e013957b97016035168676979f7c71e21531e593"
+  },
+  "checks": [
+    {
+      "suite": "common",
+      "tests": 106,
+      "result": "PASS",
+      "log": "docs/supporting/codex-usage-feedback/dump/p2-b/lap-3-common.log",
+      "sha256": "e48c4089cd2844785f8749866578bbc81d347f51a733865ba8d23e3e0aad53b7"
+    },
+    {
+      "suite": "claude",
+      "tests": 69,
+      "result": "PASS",
+      "log": "docs/supporting/codex-usage-feedback/dump/p2-b/lap-3-claude.log",
+      "sha256": "7892523ec844d5efdd13829d91a6c14cd674a24fc9650b719ff527c5e47aa940"
+    },
+    {
+      "suite": "codex",
+      "tests": 228,
+      "result": "PASS",
+      "log": "docs/supporting/codex-usage-feedback/dump/p2-b/lap-3-codex.log",
+      "sha256": "ec359d8756e4db764e2983302a2ab8a958d37a6aeaa979abe6ac3092403a89bc"
+    }
+  ],
+  "focused_checks": {
+    "budget": 28,
+    "evidence": 23
+  },
+  "failed_intermediate_test": "lap-3-budget-tests.log retained: the new routed Codex test fixture lacked TMPDIR; corrected fixture passed all 28 focused tests and full suite. No runtime workaround.",
+  "limits": "Synthetic tests do not establish native qualification. Actual current-source qualification follows signed candidate. B 2/3 completed; final lap is not yet dispatched."
+}

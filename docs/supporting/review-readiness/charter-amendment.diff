@@ -1,0 +1,130 @@
+--- a/common/CHARTER.md
++++ b/common/CHARTER.md
+@@ -89,44 +89,56 @@
+ 
+ ## Rules
+ 
+-- **RULE-11 Work goes back a limited number of times, and checks converge.** Before a
+-  draft's or change's first review lap, a checker subagent reads all of it against its
+-  inputs, this charter and the glossaries; a change, against its brief, the brief's inputs
+-  and the project's glossary. Each note is blocking, when it contradicts an
+-  input, the charter or a glossary, or would leave the next agent unable to act, or else
+-  minor. Only an open blocking note sends the work back, to a fresh subagent with the open
+-  notes. Every later check, including the one after a fix for a review finding, reads only
+-  the open notes and the fix's diff. A minor note never sends work back: the next subagent
+-  that revises the work fixes it, and any still open are named at approval. Each check's
+-  notes are committed word for word. After two send-backs by default with a blocking note
+-  still open, the work never goes to review: it goes to the user as one plain question,
+-  with what failed and what each attempt changed: one more attempt, accept it with the
+-  open notes recorded, or stop. The commands run before the checker (tests, checks, the
+-  diff check, document checks) must pass; accepting covers checker notes only.
+-- **RULE-12 Reviews stop.** At most five review laps per document, brief set or change by
+-  default. From the third lap, a lap checks only the earlier findings and the fix's diff.
+-  Earlier laps review the complete subject; verified retained baseline evidence plus
+-  complete intervening changes may supply that context without resending unchanged files.
+-  Session continuation never adds laps or changes a finding's owner or disposition.
+-  Only a finding that would change behavior blocks. Every open minor finding is fixed
+-  before approval or merge, and the checks run again. While laps remain, a fix also gets
+-  another lap, a fix of minor findings or minor checker notes included, because fixing a
+-  minor finding can introduce a major one. Laps stop when every finding is resolved or
+-  accepted and no follow-up lap is due; unused laps are not a target. After the lap limit,
+-  minor fixes get the checks without another lap, and the record and any approval question
+-  covering them say they were not re-reviewed. A minor finding is left unfixed only by the
+-  user's recorded decision. A blocking finding still open after the last lap comes to the
+-  user as one plain question: accept it as is, apply a proposed fix, or run one more lap.
+-  This limit and RULE-11's are settings the user can change.
++- **RULE-11 Checks protect readiness and working behaviour.** Before a draft's or change's
++  first review, a checker reads the scoped work against its inputs, this charter and the
++  glossaries. A note blocks only when it demonstrates that the agreed deliverable or next
++  authorized stage cannot proceed, violates an essential release constraint, or identifies
++  an unintended regression of previously working required behaviour. Other notes are minor
++  and are recorded and deferred under RULE-36; they do not send work back or require an
++  opportunistic fix. Every note states its trigger, consequence, evidence and disposition.
++  An incomplete fix keeps its earlier id; a newly reported concern is not automatically a
++  new regression. Later checks read the open blocking notes, the fix's diff and necessary
++  affected-boundary evidence. A blocking fix must expose the original failure with a
++  meaningful test or justified code-path evidence, and preserve the relevant existing
++  behaviour and required checks. If it breaks previously working required behaviour, fix,
++  narrow or revert it; do not silently defer that regression. Record the evidence and limits
++  of verification. After the configured send-back limit, ask the user once with a concrete
++  choice; unused attempts are not a target. Required tests and checks must pass; accepting
++  checker notes does not turn a failed check into a pass. Notes remain committed verbatim.
++- **RULE-12 Reviews decide readiness, not defect-free completion.** At most five review
++  laps per subject by default. From the third lap, review only the earlier blocking
++  findings, the fix's diff and necessary affected-boundary evidence. Earlier laps review
++  the complete scoped subject; verified retained evidence plus complete intervening changes
++  may provide that context. Continuation preserves scope, lap counts and finding history.
++  A finding is BLOCKING only when evidenced impact prevents the agreed deliverable or next
++  authorized stage proceeding, violates an essential release constraint, or is an unintended
++  regression of previously working required behaviour. State the workflow, trigger, impact,
++  evidence and reason for that classification. A defensive safeguard is not automatically
++  minor: credible serious harm may block. Other defects and defensive improvements are MINOR,
++  recorded in the known issues list and deferred under RULE-36 without a fix or another lap.
++  The owner alone schedules that work. A blocker may be explicitly accepted by the owner;
++  do not silently downgrade it or mark an accepted/deferred issue fixed. A claimed regression
++  names the before revision and evidence of changed behaviour; distinguish an incomplete fix,
++  an existing limitation and a failure in newly added functionality.
++  A blocking correction gets focused checks and, while authorized laps remain, review of
++  that fix and affected behaviour. A bookkeeping change or a deferred minor finding never
++  causes a further lap. A user instruction to stop reviews takes precedence; disclose any
++  subsequent locally checked correction as not re-reviewed. At the lap limit, present the
++  remaining blockers and concrete choices once; no automatic extra lap or reset.
++  Review completes when blockers are resolved or explicitly accepted, required checks pass,
++  other findings are recorded with their disposition, and no authorized blocking-fix review
++  remains due. Zero open defects is not required. Revisit a deferred issue only for changed
++  evidence, impact, requirements or owner direction, recording why. The user may change the
++  lap and check limits. Full replies, stable ids and actual review coverage remain queryable.
+ - **RULE-13 The user is asked only** during intake (the design step included, RULE-34),
+-  when they change the settings, at the spec, at the stops the settings name, for a change
+-  under RULE-16, for a limitation an agent found (RULE-36), for a usage stop (RULE-32), for
+-  a held run lock or uncommitted work found at resume (RULE-33), where the host needs the
+-  user to carry a run into the next stage's fresh context (RULE-27), and for a blocker the
+-  orchestrator cannot resolve. The stops are any of:
+-  each plan, each brief set, each wave, each phase's merge into main. By default they are
+-  each plan and each merge. Anything the user must read to decide is in the question itself
+-  or where the host shows progress (RULE-28), never only as a file path.
++  when they change settings, at the spec, at configured approval stops, for a material
++  change under RULE-16, for a release-blocking limitation requiring a decision (RULE-36),
++  for a usage stop (RULE-32), for a held run lock or uncommitted work at resume (RULE-33),
++  where the host requires a fresh-stage handoff (RULE-27), or for a blocker the orchestrator
++  cannot resolve. A minor issue covered by the adopted deferral policy is recorded and
++  disclosed, not a new approval interruption. Stops may be each plan, brief set, wave or
++  phase merge; defaults are each plan and each merge. Decisions are concrete and the facts
++  needed to decide appear in the question or the progress view, never only as a file path.
+ - **RULE-14 Words mean one thing.** The plugin's terms are defined in its glossaries
+   (`common/GLOSSARY.md`, and each edition's for its host's terms), which every agent is
+   given. Each project keeps its own terms in `docs/GLOSSARY.md`, so a question about a word
+@@ -211,17 +223,22 @@
+   maintainer, moves an idea off it. During a run, agents never write to the plugin's
+   folders: a problem with AMC itself goes into the project's `docs/supporting/amc-notes.md`
+   for the maintainer.
+-- **RULE-36 Known issues are listed, not fixed by default.** A project's accepted
+-  limitations are in `docs/KNOWN-ISSUES.md`, one line each: its date, the issue and where it
+-  is, why it is not fixed now, what would make it worth fixing, and the decision record that
+-  accepted it. A line is added only by the user's explicit decision naming that issue and
+-  where it is: when they leave a finding unfixed (RULE-12), approve a change that drops
+-  behaviour (RULE-16), or defer a limitation an agent found. A limitation an agent finds is
+-  a candidate in `docs/supporting/issue-candidates.md` until the user decides it: fix it
+-  within scope, defer it with a reason, or stop; closeout and merge wait while a candidate
+-  is undecided. Agents never take work from the list: only the user moves an issue into
+-  work, through the spec, a plan or a RULE-16 change, and the work that fixes it removes
+-  its line.
++- **RULE-36 Known issues are recorded, not fixed by default.** `docs/KNOWN-ISSUES.md`
++  holds a project's non-blocking limitations and explicitly accepted risks. Each entry
++  records date, issue, location, reason deferred, revisit trigger and provenance. Its linked
++  record includes the stable finding id, trigger, consequence, evidence, recovery or its
++  uncertainty, and disposition. Distinguish deferral under the adopted project policy from
++  an individual owner acceptance; do not invent an answer or call a deferred issue fixed.
++  Agents record minor findings under that policy without repeated per-issue questions and
++  without blocking closeout or merge. Closeout discloses their practical consequences.
++  A release blocker or an unintended regression of previously working required behaviour
++  cannot use automatic deferral: fix it within scope or obtain the owner's specific decision.
++  A limitation whose release impact cannot be determined is recorded with that uncertainty;
++  a missing assessment of an essential release constraint is identified explicitly.
++  Preserve original findings and classification decisions. Existing accepted records retain
++  their meaning; new policy takes effect in a project through a recorded adoption, never
++  by silently rewriting earlier reviews. Only the user moves deferred work into a spec,
++  plan or RULE-16 change. Resolving it removes the active entry while retaining its history.
+ - **RULE-25 The plugin is not built with its own process until v1 is done.** Each edition
+   is built by its own vendor with a reviewed plan: the plan and the change are reviewed by
+   an independent reviewer selected under RULE-3, within RULE-12, the maintainer approves

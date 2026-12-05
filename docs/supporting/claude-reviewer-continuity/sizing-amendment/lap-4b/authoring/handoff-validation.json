@@ -1,0 +1,48 @@
+{
+  "state": "PASS",
+  "meaning": "Author provenance,13 offline tests and deterministic reproduction passed for independent lap4 review only. Three-child split is proposed; no owner adoption or code authority.",
+  "session_id": "460e0361-d4ff-402b-a90e-a761ff4491d1",
+  "native_author_binding": {
+    "model": "claude-opus-5-5",
+    "effort": "xhigh",
+    "same_session": true,
+    "permission_denials": []
+  },
+  "bindings": {
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/fix-map.json": "4ef9cdff1bf469ddfad48b29fb03ebb1b2af23c4af5d99fc6731db2783c3daac",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/selection.json": "e76664ad0d6fba9a9946f6156d7a742df08313dc3ab7d7c0fa13ef325fbccc67",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/manifest.json": "df450b502f124d64b85216b1fe3f2ee5efc06c1efcfd986adad0d832b98b3e2d",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/responses.md": "c38f1b4843ebf1ac5db80122e4b46802f6f74b130507aaf1477836e8e527d48c",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/rc2_code_split.py": "75317352866ea75f05598a126dd3361e021229ca67232049762155d745fcb075",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/forecast.json": "46960fdc4bfbc784f0f0b6af7f11c2429a9a094276a3a929675919957d63ffeb",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/test_lap4b.py": "eddb900b4cfcab784c66be00f952f3dd57432c10bb25e8ea1b7762614d3a9d23",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/candidate-proposal.md": "1ff3faa27e83beede65ea89b7d60c60009131b1bb010e4f4b383c2031e64f8a8",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/rc2-code-split-declaration.json": "4a574da928f18a29800c8ca320bb06cc753a23bab0ea052bf84cbccc59d9018b",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/estimate.json": "006dd050209472da8e0e971cfb103c3ec1ee304f638a93bcdda29791ebfebf8e",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/measure_lap4b.py": "36f6a5902b5783f630e2a0c383faffd6be4c4a21dea2cc07be87caebd649067f",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/instructions-docs.draft.txt": "882af23f34cfd20bade5c1f9c065aadc9736dc52499be8ac8071e10d6284b412"
+  },
+  "checks": {
+    "tests": "13 passed via actual Git/admit/record/gate/estimator fixture paths; prior lap4 21 checks remain signed",
+    "deterministic_regeneration": "all authored files byte-identical after independent estimator run",
+    "syntax": "all Python and JSON parsed",
+    "original_inputs_and_foreign_notes_unchanged": true,
+    "product_sources_unchanged_from": "ef7094d7",
+    "additional_tool_result_bytes": 3488
+  },
+  "private_check_evidence": {
+    "docs/supporting/codex-usage-feedback/dump/rc2-implementation/sizing-lap4b-root-tests.log": "24335a675cee1ddfa745943649dc2bd0d1606b65ae1cf958b1a933b9113765cd",
+    "docs/supporting/codex-usage-feedback/dump/rc2-implementation/sizing-lap4b-root-measure.log": "2c134bad2ff06fdf8e8508705eb5c26dd38ee849679c839fc05ef90b98abb35a"
+  },
+  "native_evidence": {
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/authoring/metadata.json": "5f1f26aa69ab28e9f20ee061a8f7b32b8baef80ced3f2ceafd9b8f83fdbb7531",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/authoring/result.json": "b5886f7f53c2dfb39642f0018689dc09e4bea93894b5655a68d51313d1bab831"
+  },
+  "forecast_gate": "PASS",
+  "review_cycle": {
+    "completed": 3,
+    "allowance": 10,
+    "next": 4
+  },
+  "next": "Assemble complete findings-and-fix packet, sign, dispatch independent lap4 under standing consent."
+}

@@ -1,0 +1,48 @@
+{
+  "result": "PASS",
+  "subject": "R2-B",
+  "gate_complete": true,
+  "reviewer_verdict": "ready with edits",
+  "reviewed_source": "06183a9d",
+  "final_product_source": "ae86609a37ce2d0fffcc2a1cc8b6ec91d4403e18",
+  "reviewer_resolved_findings": 18,
+  "open_unsettled_findings": 0,
+  "accepted_findings": [],
+  "completed_child_laps": 3,
+  "allocated_child_laps": 3,
+  "completed_parent_laps": 6,
+  "parent_limit": 9,
+  "I_remaining": 3,
+  "settlements": [
+    {
+      "id": "L3-1",
+      "severity": "MINOR",
+      "status": "fixed",
+      "fix_commit": "ae86609a37ce2d0fffcc2a1cc8b6ec91d4403e18",
+      "checks": {
+        "path": "docs/supporting/codex-usage-feedback/p2/r2-b-postcap-validation.json",
+        "sha256": "751d164f6780a4a41de8a1443eebbb94a5a13ad665be13948188741bc97681dc"
+      },
+      "review_sha256": "2a028042237bd28e259d3a7f58668a1e650b8407eaeec90ed765b08e28201c42",
+      "coverage": "not re-reviewed: lap limit reached",
+      "authority": "RULE-12; approved contracts.md C3. No blocking finding or user acceptance."
+    }
+  ],
+  "native_session": "b9ea9af7-095e-404f-8f1b-011d0b1c4868",
+  "current_native_qualification": "Claude only; six actual current-source cases passed. Codex changed-source qualification is not claimed.",
+  "tests": {
+    "common": 106,
+    "claude": 69,
+    "codex": 229
+  },
+  "proofs": {
+    "docs/supporting/codex-usage-feedback/reviews/r2-b-lap-3/reply.json": "dd8c3ddc290c9061ece350d62bcd5863de77e5ad84890a12fad6a8deedebdf18",
+    "docs/supporting/codex-usage-feedback/reviews/r2-b-lap-3/metadata.json": "452d13937a7d981b5fd87b1f9d6835b921325b1dfc9f40788b876410d6f79d4c",
+    "docs/supporting/codex-usage-feedback/reviews/r2-b-lap-3/review.md": "2a028042237bd28e259d3a7f58668a1e650b8407eaeec90ed765b08e28201c42",
+    "docs/supporting/codex-usage-feedback/reviews/r2-b-ledger.json": "c01e07b50473995b3c6bf9c93f8b53d9674626b8b4d4788c030ba11c2b6a6328",
+    "docs/supporting/codex-usage-feedback/p2/r2-b-postcap-validation.json": "751d164f6780a4a41de8a1443eebbb94a5a13ad665be13948188741bc97681dc",
+    "docs/supporting/codex-usage-feedback/p2/r2-b-postcap-native-qualification.json": "0fa29bb0bd57ca90c309b359e1bc7ac9191ebe80e08f6c3cabdf328e0a322742",
+    "docs/supporting/codex-usage-feedback/p2/r2-b-postcap-fix.diff": "2747be03c15ef4f057f61bcb39726a0a97742095402aaadd3b60feb732c1197a"
+  },
+  "limits": "B settled local component only; I remains unstarted and required. Original reviewer verdict/records preserved. No installation, publication, push, merge or owner acceptance."
+}

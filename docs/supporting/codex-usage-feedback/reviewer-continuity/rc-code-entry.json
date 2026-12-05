@@ -1,0 +1,215 @@
+{
+  "status": "planning-first-packet-estimate",
+  "result": "PASS",
+  "subject": "RC-code",
+  "lap_limit": 5,
+  "baseline": "6a38c2fc97406484efbdfb29d0235b3f18168fea",
+  "current_complete_serialization_with_reserve": 453490,
+  "transport_reserve": 12000,
+  "growth": {
+    "new_session_module_complete_body": 16000,
+    "new_tests_complete_body": 22000,
+    "existing_source_and_document_growth": 12000,
+    "complete_implementation_diff": 65000,
+    "current_native_qualification_and_check_receipts": 15000,
+    "work_review_driver_and_entry_records": 8000
+  },
+  "projection": 591490,
+  "ceiling": 600000,
+  "full_cycle_risk": {
+    "later_findings_metadata_fix_and_validation_growth": 60000,
+    "forecast": 651490,
+    "interpretation": "Not a guarantee or enlarged cap. Every next repair estimate and exact dispatch must independently fit; otherwise prepare a concrete revised proposal before dependent work."
+  },
+  "inputs": [
+    {
+      "path": "common/scripts/amc_check.py",
+      "sha256": "0b1aca4164ee887324c26c824abda8913c1c5689535feaed8ffa42c9b81fb131",
+      "raw_bytes": 93505,
+      "section_bytes": 94693
+    },
+    {
+      "path": "codex/scripts/amc_review.py",
+      "sha256": "0c2af74e082a8822f82bcd5de69d13c118d24893b44dfd8a275cec8b75c376dc",
+      "raw_bytes": 45331,
+      "section_bytes": 45822
+    },
+    {
+      "path": "codex/scripts/amc_review_codex.py",
+      "sha256": "e4bba5e9fc9a61554a26e00913305de0c5492fd5c9f5b415ee0e6bfd2057ad8a",
+      "raw_bytes": 16995,
+      "section_bytes": 17207
+    },
+    {
+      "path": "codex/scripts/amc_review_budget.py",
+      "sha256": "27cee5a60f90f7e6eb386d283ae21eaaa85472673b19126259a52390fa2b4b83",
+      "raw_bytes": 19136,
+      "section_bytes": 19349
+    },
+    {
+      "path": "codex/scripts/amc_preflight.py",
+      "sha256": "50a3123b9a0c8e488cd0b4fd5179ec66495a54f8dca6d045e7909362459e0b20",
+      "raw_bytes": 7831,
+      "section_bytes": 7950
+    },
+    {
+      "path": "codex/scripts/amc_usage.py",
+      "sha256": "99e9efc6933614d4d42940b5bce82174f76a06326ea4258d390e5a9e0e0eacde",
+      "raw_bytes": 19744,
+      "section_bytes": 19994
+    },
+    {
+      "path": "codex/scripts/amc_rpc.py",
+      "sha256": "b51cbb026674c70cadb997cbf7addf19c010458ef2881982647e40c8d3c352f9",
+      "raw_bytes": 6017,
+      "section_bytes": 6130
+    },
+    {
+      "path": "codex/scripts/amc_host.py",
+      "sha256": "5cb9789423c131ef1775df9abbbff1d7d348b733f37d55d0b5dcc2da9a0cd627",
+      "raw_bytes": 2973,
+      "section_bytes": 3056
+    },
+    {
+      "path": "codex/reference/host-codex.md",
+      "sha256": "b8004b13bdabbb8430c27e51ba067881876dcb4c5a28c0d416904df3e57c51db",
+      "raw_bytes": 41580,
+      "section_bytes": 41938
+    },
+    {
+      "path": "common/reference/stage-common.md",
+      "sha256": "899d86c44f21b4a294a60b59b87656d8a3645100528b07a60f0ed4187b7e9b29",
+      "raw_bytes": 48466,
+      "section_bytes": 48902
+    },
+    {
+      "path": "common/templates/review-document.md",
+      "sha256": "ab04549b98f034bd289866f7a1f4a9a4ecb81227152d0d99fd370840480f1c4e",
+      "raw_bytes": 2305,
+      "section_bytes": 2372
+    },
+    {
+      "path": "common/templates/review-change.md",
+      "sha256": "28f53fb10f26de1183664e5c7cf546aa04fd1285c9191625931cba0458764564",
+      "raw_bytes": 2111,
+      "section_bytes": 2176
+    },
+    {
+      "path": "common/templates/review-briefs.md",
+      "sha256": "f91d777340516f26e90035a60e0cf3068bd162db19b242fa1e6fcf488838f83c",
+      "raw_bytes": 2399,
+      "section_bytes": 2464
+    },
+    {
+      "path": "common/GLOSSARY.md",
+      "sha256": "044e5f2c25eeda426785051a4d6ac38d59e8b610bc470b5bf9922d8ed09e8701",
+      "raw_bytes": 11469,
+      "section_bytes": 11532
+    },
+    {
+      "path": "codex/README.md",
+      "sha256": "6b4b7f6e943d0a02a94a626a1930a9b2af2d65320203e569e2db752daabedd30",
+      "raw_bytes": 14049,
+      "section_bytes": 14198
+    },
+    {
+      "path": "common/tests/test_common_layer.py",
+      "sha256": "be4d2d15498eb27e871eee0f51513a6006a27c285a765237d9dbba79ca4e4f92",
+      "raw_bytes": 3159,
+      "section_bytes": 3250
+    },
+    {
+      "path": "common/CHARTER.md",
+      "sha256": "dfd9526e15dee6be9767edf897df1f7f92abf608207c7aaa4f1bd98522d7f7fe",
+      "raw_bytes": 20683,
+      "section_bytes": 20879
+    },
+    {
+      "path": "codex/CHARTER.md",
+      "sha256": "59b636a3c72f5324fadf1da4c0cd436eaa52a0e362460857fec552f44c3d4dbd",
+      "raw_bytes": 3165,
+      "section_bytes": 3213
+    },
+    {
+      "path": "AGENTS.md",
+      "sha256": "cf1e5ca1058b8c70f02d909103dd092ff30af1afd40b885061eed6b3e7602917",
+      "raw_bytes": 4008,
+      "section_bytes": 4062
+    },
+    {
+      "path": "codex/AGENTS.md",
+      "sha256": "cce03935a0912773096b1b0fa365118d662dc38e9833098da3963ee34c7958dd",
+      "raw_bytes": 1735,
+      "section_bytes": 1782
+    },
+    {
+      "path": "common/schemas/review.schema.json",
+      "sha256": "8d9c7263285738d8adc54716ee408d0ad892132116f22b7482afe0b61f5a8d9f",
+      "raw_bytes": 1497,
+      "section_bytes": 1562
+    },
+    {
+      "path": "codex/scripts/amc_evidence.py",
+      "sha256": "c7c02f27cadddf46cef789ba4625de2a45bd208b61cf8371dec37be8ca5a3b47",
+      "raw_bytes": 6958,
+      "section_bytes": 7091
+    },
+    {
+      "path": "codex/scripts/amc_core.py",
+      "sha256": "5fb8a2765204feea59fcb863a461a617b56b0d052febcccfeb12966f1b7113c0",
+      "raw_bytes": 789,
+      "section_bytes": 833
+    },
+    {
+      "path": "codex/scripts/amc_paths.py",
+      "sha256": "27acd1676da0d9a96229f59d15a7810ca181883bcc0e9a32e4a0e9d6c96362bc",
+      "raw_bytes": 613,
+      "section_bytes": 658
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/reviewer-continuity/plan.md",
+      "sha256": "c11274f855a0c5a11d5e09f07aff25d8f73806918596b13854685e208e114cb3",
+      "raw_bytes": 26117,
+      "section_bytes": 26191
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/reviewer-continuity/approval.json",
+      "sha256": "151e3d675787368007fa8f05eb1982ce79909a4df12931d4300c5788262cfc8c",
+      "raw_bytes": 2118,
+      "section_bytes": 1213
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/reviewer-continuity/approval-question.json",
+      "sha256": "4ecb15216d3c566453bf8754751b1a1768ba1e69f3978f488a19068b19f8b2ee",
+      "raw_bytes": 2507,
+      "section_bytes": 1671
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/reviewer-continuity/protected-wording.diff",
+      "sha256": "0a14e25c641f6994fb3d0b152669ea639a35a0b9eb7eef153196579b83cbfc3a",
+      "raw_bytes": 4390,
+      "section_bytes": 4479
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/reviewer-continuity/rc-code-unchanged-context.md",
+      "sha256": "2ed625fa3062f6dbe553f782c27ac75f331b39a1dc20df653e73d448245cfb25",
+      "raw_bytes": 9118,
+      "section_bytes": 9213
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/p2/r2-aggregate-validation.json",
+      "sha256": "08718a961cf3d4ca890a19a9bccfa8b09edb11f79e2306995d4055ad19320ebe",
+      "raw_bytes": 1314,
+      "section_bytes": 1195
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/p2/r2-i-review-validation.json",
+      "sha256": "676e05b1e6091e387474273b0f8aaa14a6038cf9adcd921d83ffd7df05e35e21",
+      "raw_bytes": 1547,
+      "section_bytes": 1498
+    }
+  ],
+  "qualification_basis": "P2 settlement receipts retain the previous gate. RC runtime changes invalidate the old package qualification; the 15000-byte current qualification/check allowance supplies its replacement in full, not both old and new proof.",
+  "scope": "Full current candidate bodies, current authoritative plan and actual P2 settlement. New code/test bodies and complete implementation diff are additional, not substituted for full sources. Further changed files require admission remeasurement.",
+  "approval_sha256": "151e3d675787368007fa8f05eb1982ce79909a4df12931d4300c5788262cfc8c"
+}

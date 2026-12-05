@@ -1,0 +1,48 @@
+{
+  "verdict": "not ready",
+  "resolved": [],
+  "findings": [
+    {
+      "severity": "BLOCKING",
+      "file": "codex/scripts/amc_run.py",
+      "line": 530,
+      "problem": "For a PBBM revision, completion is accepted from the thread's `done` plus any approved spec equal to main. The made-up `status` (stage spec) means the advancement check at line 539 never fires, and nothing compares the spec with its pre-revision state. A rejected or unapplied revision that returns `done` is therefore marked complete, and the chain continues on the superseded spec, contrary to D24.",
+      "fix": "Store the revision record's commit (or the pre-revision spec hash) in state['revision'], and on `done` require docs/spec.md to have changed since that commit and to be approved and committed on main, otherwise keep the revision pending and return paused, with a regression where the spec thread returns done without changing the spec."
+    },
+    {
+      "severity": "MINOR",
+      "file": "codex/reference/host-codex.md",
+      "line": 197,
+      "problem": "The user's spec-change request is passed word for word as --revision, and amc_run.py:458 commits it at once in a decision record. There is no secret-placeholder or redaction step, unlike the Ask and relay-reply procedures (RULE-17).",
+      "fix": "In PBBM step 1 and skills/pbbm/SKILL.md, require any secret in the request to be replaced with `[SECRET:<name>]` before it is passed as --revision."
+    },
+    {
+      "severity": "MINOR",
+      "file": "codex/scripts/amc_review.py",
+      "line": 123,
+      "problem": "record_lap lets OSError and JSONDecodeError from reading --meta escape, and common main catches only CheckError. The overridden `<check> review` therefore prints a Python traceback where common cmd_review returns a `FAIL <problem>` line, against plan \u00a72's 'translate errors to the common checker contract'.",
+      "fix": "Catch (OSError, ValueError) when loading the metadata and raise core.CheckError with the diagnostic, keeping the existing rollback."
+    },
+    {
+      "severity": "MINOR",
+      "file": "codex/tests/test_runtime.py",
+      "line": 112,
+      "problem": "The only test of a transition failure after edits was repurposed to check refusal before any edit. The path where the journal is marked failed, the lock is retained and the edits are preserved (amc_manage.py:379-383, stated in the README) is no longer exercised, although the plan says coverage is moved, not dropped.",
+      "fix": "Add a test with a target root that has a valid manifest and defaults but whose checker rejects settings or status, asserting the failed journal, the retained run lock and the preserved edits."
+    },
+    {
+      "severity": "MINOR",
+      "file": "codex/reference/host-codex.md",
+      "line": 267,
+      "problem": "session.md 'Project setup' step 5 and 'The loop' step 6 expect `<host>` \u2192 \"Project files\" to name the pointer file and the commit message for missing project settings. Codex gives both (AGENTS.md and `settings: initialize Codex edition`) only under 'Host-specific files'.",
+      "fix": "Name AGENTS.md as the pointer file and `settings: initialize Codex edition` as the commit message in \"Project files\", or refer from there to \"Host-specific files\"."
+    },
+    {
+      "severity": "MINOR",
+      "file": "codex/reference/host-codex.md",
+      "line": 326,
+      "problem": "The sentence 'The wrapper handles operations Ordinary staged/--only commits use a check-only path.' is two sentences run together with part of the first missing.",
+      "fix": "Say which operations the wrapper journals, then state separately that ordinary staged and --only commits use a check-only path."
+    }
+  ]
+}

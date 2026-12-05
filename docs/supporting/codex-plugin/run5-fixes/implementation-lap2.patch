@@ -1,0 +1,361 @@
+--- lap-1/codex/README.md
++++ current/codex/README.md
+@@ -33,6 +33,11 @@
+ archive paths, set `exclude_archives: true` in the Codex sidecar for declared Git-check
+ scope, and verify the profile is actually loaded in the fresh host. The default sidecar
+ excludes nothing. This setting does not change the host's own permissions.
++Before loading the deny profile or running `init` under it, the owner must create or update
++`amc-codex.json` with `"exclude_archives": true` and commit that choice while `archive/` is
++still readable. A new sidecar may contain just that key; the remaining defaults are supplied
++by the package. Keep the bootstrap checkpoint clean, then enable the profile and run setup
++and preflight. An uncommitted sidecar edit does not satisfy setup's clean-tree requirement.
+ 
+ ## Install locally
+ 
+--- lap-1/codex/reference/host-codex.md
++++ current/codex/reference/host-codex.md
+@@ -69,6 +69,9 @@
+ the actual request. Failure stops the stage; never substitute Codex review. Defaults are
+ claude-opus-5-5 / xhigh. Surface external-review destination and concrete payload scope when
+ establishing authority, reuse recorded approvals within scope, and obey host approval rejections.
++After preflight, commit its safe execution records (the preflight and synthetic reviewer)
++before the interview or any worker dispatch. On failure, save those records in the blocker
++checkpoint before reporting the stop; include the exact attempt path and bounded diagnostic.
+ 
+ Run `python3 <plugin-root>/scripts/amc_review.py --root <project-or-worktree> --prompt "$P"
+ --input <path> ... --out "$P.json" --stage "<stage> phase <N>"` through the normal host execution/
+@@ -95,8 +98,10 @@
+ Each transport attempt gets its own manifest, full submitted prompt, phase-specific streams
+ and a concise main-checkout record under `docs/supporting/executions/`. Failures, timeouts
+ and interrupted helpers retain evidence. A retry is a new attempt in the same unfinished
+-lap; do not rerun unchanged gates. Commit the safe execution records with the stage even
+-when no review verdict exists. A started record requires checking its recorded processes
++lap; do not rerun unchanged gates. Commit the safe execution records with each lap, before
++the next worker/review. On a failed attempt, commit its safe records in the blocker checkpoint
++before reporting the stop, even when no review verdict exists. Include records from all retries;
++never commit their private temp inputs/streams. A started record requires checking its recorded processes
+ before retry; it is not a completed attempt. Builder worktree removal cannot remove evidence.
+ The caller must redact secrets before supplying inputs; review isolation is not secret detection.
+ Raw native transcripts stay outside the repository. No remote shell review.
+--- lap-1/codex/reference/stage-common.md
++++ current/codex/reference/stage-common.md
+@@ -228,10 +228,14 @@
+    Subjects: `spec`, `phase-<N>/plan`, `phase-<N>/briefs`, `phase-<N>/wave-<M>/<slug>`.
+    Lap files always go in the project's main checkout, never in a brief's worktree, where
+    they would fail the diff check. If the reply is invalid, ask the user (a blocker) with
+-   the error (RULE-20). Otherwise commit the lap and its automatically written `lap-<k>.meta.json` there, together with the reviewed
++   the error (RULE-20). Include every safe execution record created by this lap's attempts
++   (including failed retries) in that blocker checkpoint. Otherwise commit the lap, its
++   automatically written `lap-<k>.meta.json`, and those exact `docs/supporting/executions/`
++   records there, together with the reviewed
+    documents when the subject is a document or the brief set, so the findings' line numbers
+    point to a committed version: `<stage>[ phase <N>]: review lap <k>, <verdict>` (RULE-15,
+-   RULE-18).
++   RULE-18). Commit them before dispatching another fix builder or starting the next lap;
++   a pending execution record must not become a false main-checkout stray change.
+ 4. The lap file's `## Open findings` lists every finding still open, blocking and minor,
+    each with a stable id kept across laps. Only `open_blocking` > 0 starts another lap; a
+    minor finding never does (RULE-12).
+--- lap-1/codex/scripts/amc_manage.py
++++ current/codex/scripts/amc_manage.py
+@@ -244,7 +244,8 @@
+         handoff = ('---\ntype: log\nsummary: ' + status['stage'] + ': saved host transition (RULE-33).\n---\n\n'
+                    f'Source: {source}\nTarget: {target}\nPre-transition: {before}\n'
+                    f'Independent reviewer for new work: {"claude" if target == "codex" else "codex"}. Historical reviews retain their recorded provider.\n'
+-                   'Codex edition: 0.1.0\nTarget plugin root: <plugin-root> in the selected host installation\n'
++                   f'Codex edition: {json.loads((PLUGIN_ROOT / "plugin.json").read_text())["version"]}\n'
++                   'Target plugin root: <plugin-root> in the selected host installation\n'
+                    f'Completed: committed records at {before}; no active workers or unfinished worktrees.\n'
+                    f'Remaining: {status["stage"]}, phase {status["active_phase"]}; resume: {next_command}\n'
+                    'Authority: user invoked the transition command for this target. One-shot grant revoked.\n\n'
+--- lap-1/codex/scripts/amc_preflight.py
++++ current/codex/scripts/amc_preflight.py
+@@ -27,7 +27,7 @@
+         identity = {'session_id':None, 'reason':type(error).__name__}
+     checks['identity'] = dict(identity, state='verified' if identity['session_id'] else 'unverified')
+     checks['account'] = refresh_limits(root)
+-    signing = git(root, 'config', '--get', 'commit.gpgsign', check=False).lower() == 'true'
++    signing = git(root, 'config', '--type=bool', '--get', 'commit.gpgsign', check=False) == 'true'
+     checks['signing'] = {'state':'not-required'}
+     if signing:
+         try:
+@@ -54,6 +54,9 @@
+                               'evidence':meta['attempt_dir'], 'session_id':meta['session_id']}
+     except (ValueError,OSError) as error:
+         checks['reviewer'] = {'state':'unverified','error':type(error).__name__,
++                              'diagnostic':getattr(error,'diagnostic','Reviewer preparation failed'),
++                              'evidence':getattr(error,'attempt_dir',None),
++                              'record':getattr(error,'execution_record',None),
+                               'evidence_index':str(run.owner/'docs/supporting/executions')}
+     required = ('git','reviewer') + (('signing',) if signing else ())
+     ready = all(checks[k]['state']=='verified' for k in required)
+--- lap-1/codex/scripts/amc_review.py
++++ current/codex/scripts/amc_review.py
+@@ -73,6 +73,30 @@
+     return 'Reviewer invocation or response validation failed'
+ 
+ 
++def transport_error(stdout, stderr):
++    """Provider errors only; reviewed source/findings are not transport diagnostics."""
++    results = []
++    for line in stdout.splitlines():
++        try:
++            item = json.loads(line)
++        except ValueError:
++            continue
++        if isinstance(item, dict) and item.get('is_error') is True:
++            if item.get('type') in (None, 'result'):
++                results.append(item)
++    if results:
++        stderr += '\n' + json.dumps({k:results[-1].get(k) for k in ('result','errors')})
++    return diagnostic(stderr)
++
++
++class ReviewFailure(ValueError):
++    def __init__(self, message, execution):
++        super().__init__(message)
++        self.diagnostic = execution.data.get('diagnostic')
++        self.attempt_dir = str(execution.path)
++        self.execution_record = str(execution.record)
++
++
+ def stop_process(process):
+     if process.poll() is not None:
+         return
+@@ -120,7 +144,9 @@
+             execution.update('started')
+     output, error = outpath.read_text(), errpath.read_text()
+     if process.returncode:
+-        raise ValueError(f'Claude {phase} exited {process.returncode}: {diagnostic(output + error)}; '
++        step['diagnostic'] = transport_error(output, error)
++        execution.update('started')
++        raise ValueError(f'Claude {phase} exited {process.returncode}: {step["diagnostic"]}; '
+                          f'no verdict recorded. Evidence: {execution.path}')
+     return output, error
+ 
+@@ -210,6 +236,8 @@
+     private_text(execution.path / 'instructions.md', prompt)
+     private_text(execution.path / 'prompt.txt', full)
+     execution.update('prepared', requested_model=model, requested_effort=effort, inputs=inputs,
++                     reviewed_branch=git(root, 'branch', '--show-current'),
++                     reviewed_head=git(root, 'rev-parse', '--verify', 'HEAD'),
+                      revisions=revisions, diff_paths=diff_paths or [],
+                      bundle_hash=hashlib.sha256(bundle.encode()).hexdigest())
+     accepted = False
+@@ -235,15 +263,16 @@
+         accepted = True
+         return reply, metadata, full
+     except BaseException as error:
+-        raw = ''.join(p.read_text() for pattern in ('*.stdout.jsonl','*.stderr.log') for p in execution.path.glob(pattern))
+         step_states = {s['state'] for s in execution.data['steps']}
++        transport = [s['diagnostic'] for s in execution.data['steps'] if s.get('diagnostic')]
+         category = ('Invocation timed out' if 'timed-out' in step_states else
+-                    'Executable could not be started' if 'launch-failed' in step_states else diagnostic(raw))
++                    'Executable could not be started' if 'launch-failed' in step_states else
++                    transport[-1] if transport else 'Reviewer response validation or preparation failed')
+         state = 'interrupted' if isinstance(error, (KeyboardInterrupt, InterruptedError)) else 'failed'
+         execution.update(state, diagnostic=category, exception_type=type(error).__name__)
+         if isinstance(error, (KeyboardInterrupt, InterruptedError)):
+             raise
+-        raise ValueError(f'{error}. Evidence: {execution.path}; record: {execution.record}') from error
++        raise ReviewFailure(f'{error}. Evidence: {execution.path}; record: {execution.record}', execution) from error
+     finally:
+         try:
+             observed_attempt(root, execution, stage, accepted)
+--- lap-1/codex/scripts/amc_rpc.py
++++ current/codex/scripts/amc_rpc.py
+@@ -42,14 +42,16 @@
+         self.sequence = 0
+         self.event_handler = event_handler or (lambda event: None)
+         self.request_handler = request_handler
+-        threading.Thread(target=self._read, daemon=True).start()
++        self.reader = threading.Thread(target=self._read, daemon=True)
++        self.reader.start()
+ 
+     def _read(self):
+-        for line in self.process.stdout:
+-            try:
+-                self.queue.put(json.loads(line))
+-            except json.JSONDecodeError:
+-                self.queue.put(ProtocolError('Invalid app-server JSON'))
++        with self.process.stdout:
++            for line in self.process.stdout:
++                try:
++                    self.queue.put(json.loads(line))
++                except json.JSONDecodeError:
++                    self.queue.put(ProtocolError('Invalid app-server JSON'))
+         self.queue.put(ProtocolError('App-server closed'))
+ 
+     def send(self, value):
+@@ -126,6 +128,8 @@
+             except subprocess.TimeoutExpired:
+                 os.killpg(self.process.pid, signal.SIGKILL)
+                 self.process.wait()
++        self.process.stdin.close()
++        self.reader.join(timeout=2)
+         if self.stderr_handle:
+             self.stderr_handle.close()
+         if self.execution:
+--- lap-1/codex/scripts/amc_run.py
++++ current/codex/scripts/amc_run.py
+@@ -11,7 +11,7 @@
+ from amc_rpc import AppServer
+ from amc_state import (PLUGIN_ROOT, atomic_json, common_dir, git, grant_valid, main_spec_hash,
+                        require_transition_finished, revoke, scope_complete, settings, spec_hash)
+-from amc_usage import budget, codex_limits, codex_tokens, register
++from amc_usage import budget, codex_limits, codex_tokens, register, refresh_from_server
+ 
+ ASK_TOOL = {'type':'function', 'name':'amc_ask_user',
+             'description':'Ask the real user one AMC decision. Include all relevant summaries and options. No secrets. Never answer on their behalf.',
+@@ -80,12 +80,11 @@
+             args=params['arguments']
+             if isinstance(args,str): args=json.loads(args)
+             from amc_check import load_settings
+-            try: codex_limits(self.root,self.server.call('account/rateLimits/read',{},timeout=15))
+-            except Exception: pass
++            refresh = refresh_from_server(self.root, getattr(self, 'server', None))
+             result=budget(self.root,args['provider'],args['count'],load_settings(self.root)['usage'])
+             from amc_usage import summary
+             readings = {k:v for k,v in summary(self.root)['windows'].items() if k.startswith(args['provider']+'_')}
+-            return {'success':True,'contentItems':[{'type':'inputText','text':json.dumps({'decision':result,'windows':readings})}]}
++            return {'success':True,'contentItems':[{'type':'inputText','text':json.dumps({'decision':result,'windows':readings,'refresh':refresh})}]}
+         if method == 'item/tool/call' and params.get('tool') == 'amc_ask_user':
+             args = params['arguments']
+             if isinstance(args,str): args=json.loads(args)
+@@ -243,8 +242,9 @@
+                     self.server=server
+                     server.initialize()
+                     server.call('skills/extraRoots/set',{'extraRoots':[str(PLUGIN_ROOT/'skills')]})
+-                    try: codex_limits(self.root,server.call('account/rateLimits/read',{}))
+-                    except Exception: self.output('Account usage unavailable; unknown-window policy applies.')
++                    refresh = refresh_from_server(self.root, server)
++                    if refresh['state'] != 'ok':
++                        self.output('Account usage unverified; unknown-window policy applies. Evidence: ' + str(refresh.get('evidence')))
+                     started=server.call('thread/start',{'cwd':str(self.root),'model':config['orchestrator']['model'],
+                               'config':{'model_reasoning_effort':config['orchestrator']['effort']},'dynamicTools':[ASK_TOOL, USAGE_TOOL]})
+                     if started.get('model') != config['orchestrator']['model'] or started.get('reasoningEffort') != config['orchestrator']['effort']:
+--- lap-1/codex/scripts/amc_usage.py
++++ current/codex/scripts/amc_usage.py
+@@ -282,14 +282,27 @@
+             'orchestrator_measured':any(v.get('role')=='orchestrator' and 'tokens' in v for v in data['sessions'].values())}
+ 
+ 
++def refresh_from_server(root, server):
++    try:
++        if server is None:
++            raise RuntimeError('App-server unavailable')
++        codex_limits(root, server.call('account/rateLimits/read', {}, timeout=15))
++        result = {'state':'ok','measured_at':time.time()}
++    except (OSError, RuntimeError, TimeoutError, ValueError) as error:
++        result = {'state':'unverified','measured_at':time.time(),'error':type(error).__name__,
++                  'evidence':str(server.stderr_path) if getattr(server,'stderr_path',None) else None}
++    with ledger(root) as data:
++        data['refresh'] = result
++    return result
++
++
+ def refresh_limits(root):
+     from amc_rpc import AppServer
+     server = None
+     try:
+         with AppServer(root) as server:
+             server.initialize()
+-            codex_limits(root, server.call('account/rateLimits/read', {}, timeout=15))
+-        result = {'state':'ok','measured_at':time.time()}
++            result = refresh_from_server(root, server)
+     except (OSError, RuntimeError, TimeoutError, ValueError) as error:
+         result = {'state':'unverified','measured_at':time.time(),'error':type(error).__name__,
+                   'evidence':str(getattr(server, 'stderr_path', None)) if server else getattr(error,'evidence_path',None)}
+--- lap-1/codex/tests/test_evidence.py
++++ current/codex/tests/test_evidence.py
+@@ -18,6 +18,7 @@
+ import amc_preflight as preflight
+ import amc_review as review
+ import amc_rpc as rpc
++import amc_run as run
+ import amc_state as state
+ import amc_usage as usage
+ import amc_check as check
+@@ -30,7 +31,8 @@
+  if mode=='effort-fail': print('ENOTFOUND effort',flush=True);sys.exit(2)
+  print(json.dumps({'is_error':False,'result':'Current effort level: xhigh'}));sys.exit(0)
+ print(json.dumps({'type':'system','subtype':'init','tools':['StructuredOutput'],'mcp_servers':[],
+- 'model':'other' if mode=='wrong-model' else 'claude-opus-5-5','session_id':'test-review'}),flush=True)
++ 'model':'other' if mode.startswith('wrong-model') else 'claude-opus-5-5','session_id':'test-review'}),flush=True)
++if mode=='wrong-model-dns-content': print(json.dumps({'type':'assistant','message':{'content':'Code mentions ENOTFOUND'}}),flush=True)
+ if mode=='timeout': print('partial-output',flush=True);time.sleep(30)
+ if mode=='malformed': print('not json',flush=True);sys.exit(0)
+ if mode=='stdout-error':
+@@ -103,9 +105,35 @@
+         self.assertEqual(reply['verdict'],'ready');self.assertEqual(len(self.attempts()),2)
+         self.assertTrue(Path(meta['execution_record']).is_file())
+         directory=Path(meta['attempt_dir'])
++        manifest=json.loads((directory/'manifest.json').read_text())
++        self.assertEqual(manifest['reviewed_branch'],'main')
++        self.assertEqual(manifest['reviewed_head'],self.git('rev-parse','HEAD'))
+         self.assertEqual(directory.stat().st_mode & 0o777,0o700)
+         for p in directory.iterdir():
+             if p.is_file():self.assertEqual(p.stat().st_mode & 0o777,0o600,p)
++
++    def test_review_content_cannot_misclassify_validation_failure_as_dns(self):
++        with self.assertRaises(review.ReviewFailure) as caught:self.request('wrong-model-dns-content')
++        self.assertIn('validation',caught.exception.diagnostic)
++        self.assertNotIn('DNS',caught.exception.diagnostic)
++
++    def test_preflight_retains_exact_failed_reviewer_diagnostic_and_attempt(self):
++        with self.assertRaises(review.ReviewFailure) as caught:self.request('stdout-error')
++        with patch.object(preflight,'refresh_limits',return_value={'state':'unverified'}), \
++             patch.object(preflight,'review',side_effect=caught.exception):
++            result=preflight.preflight(self.root,'test','synthetic')
++        failure=result['checks']['reviewer']
++        self.assertEqual(failure['diagnostic'],'DNS lookup failed (ENOTFOUND)')
++        self.assertEqual(failure['evidence'],caught.exception.attempt_dir)
++        self.assertEqual(failure['record'],caught.exception.execution_record)
++
++    def test_committing_attempt_records_allows_next_clean_tree_review(self):
++        with self.assertRaises(review.ReviewFailure):self.request('stdout-error')
++        self.request()
++        records=[str(p.relative_to(self.root)) for p in (self.root/'docs/supporting/executions').glob('*.md')]
++        manage.save_commit(self.root,records,'spec: preserve failed retry and successful review')
++        self.assertEqual(state.git(self.root,'status','--porcelain'),'')
++        self.request(base='main')
+ 
+     def test_worktree_removal_preserves_main_checkout_evidence(self):
+         linked=self.scratch/'brief-worktree'
+@@ -214,6 +242,17 @@
+         self.assertEqual(result['state'],'unverified');self.assertIn('stderr.log',result['evidence'])
+         self.assertTrue(usage.budget(self.root,'codex',1,check.load_settings(self.root)['usage']).startswith('unknown'))
+ 
++    def test_controller_usage_tool_exposes_account_refresh_failure(self):
++        class Failed:
++            stderr_path='docs/supporting/temp/amc/account/stderr.log'
++            def call(self,*a,**kw):raise rpc.ProtocolError('account failed')
++        controller=run.Controller(self.root);controller.server=Failed()
++        response=controller.request('item/tool/call',{'tool':'amc_usage','arguments':{'provider':'codex','count':1}})
++        result=json.loads(response['contentItems'][0]['text'])
++        self.assertEqual(result['refresh']['state'],'unverified')
++        self.assertEqual(result['refresh']['evidence'],Failed.stderr_path)
++        self.assertTrue(result['decision'].startswith('unknown'))
++
+ 
+ class ScopeAndProcedure(EvidenceRepo):
+     def test_app_server_keeps_stderr_on_protocol_failure(self):
+@@ -236,7 +275,7 @@
+         finally:archive.chmod(0o700)
+ 
+     def test_preflight_reports_missing_capabilities_without_changing_settings(self):
+-        self.git('config','commit.gpgsign','true')
++        self.git('config','commit.gpgsign','yes')
+         before=(self.root/'amc-codex.json').read_bytes()
+         with patch.object(preflight,'confirmed_thread',return_value={'session_id':None,'reason':'unavailable'}), \
+              patch.object(preflight,'refresh_limits',return_value={'state':'unverified','evidence':'retained-stderr'}), \
+@@ -251,6 +290,9 @@
+         text=(PACKAGE/'reference/stages/intake.md').read_text()
+         self.assertIn('one writer task',text);self.assertIn('at most 80 lines',text)
+         self.assertIn('Do not start a second writer',text)
++        common=(PACKAGE/'reference/stage-common.md').read_text()
++        self.assertIn('including failed retries',common)
++        self.assertIn('Commit them before dispatching another fix builder',common)
+         for name in ('reference/stage-common.md','reference/host-codex.md'):
+             self.assertNotIn('mktemp',(PACKAGE/name).read_text())
+ 

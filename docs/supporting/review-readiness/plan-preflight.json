@@ -1,0 +1,138 @@
+{
+  "phase": "plan",
+  "source_revision": "ba509a3356e31dde0f7964798886a6a0c696da87",
+  "visible_bytes": 272074,
+  "reserve": 12000,
+  "total": 284074,
+  "ceiling": 600000,
+  "packet_sha256": "60cf20518d83ad1374da4d89440807a1e2925f9a4fac39a7ef71d4c173b96649",
+  "inputs": [
+    {
+      "path": "docs/supporting/review-readiness/proposal.md",
+      "source": "project",
+      "revision": "ba509a3356e31dde0f7964798886a6a0c696da87",
+      "hash": "2c43e9ce1f24889fb4162580f4cdee04e8f39e219e7ef2de08d899c414dd71cf",
+      "visible_bytes": 11840
+    },
+    {
+      "path": "docs/supporting/review-readiness/approval.json",
+      "source": "project",
+      "revision": "ba509a3356e31dde0f7964798886a6a0c696da87",
+      "hash": "788ba7e67422578af6afc676ac389bea1093f7dfce51a55de1fda51505bdfb17",
+      "visible_bytes": 2583
+    },
+    {
+      "path": "docs/supporting/review-readiness/owner-direction.md",
+      "source": "project",
+      "revision": "ba509a3356e31dde0f7964798886a6a0c696da87",
+      "hash": "47ed92583966850037e48c975f0766a82315e2eb82cfb1696cf21af0f34b63c2",
+      "visible_bytes": 4332
+    },
+    {
+      "path": "docs/supporting/review-readiness/charter-amendment.diff",
+      "source": "project",
+      "revision": "ba509a3356e31dde0f7964798886a6a0c696da87",
+      "hash": "53bed7831461077d159ffe37b07877adc09287118d545e6dc447183aea6f22a2",
+      "visible_bytes": 11724
+    },
+    {
+      "path": "AGENTS.md",
+      "source": "project",
+      "revision": "ba509a3356e31dde0f7964798886a6a0c696da87",
+      "hash": "cf1e5ca1058b8c70f02d909103dd092ff30af1afd40b885061eed6b3e7602917",
+      "visible_bytes": 4362
+    },
+    {
+      "path": "common/CHARTER.md",
+      "source": "project",
+      "revision": "ba509a3356e31dde0f7964798886a6a0c696da87",
+      "hash": "bb9fcec12117e57514e0f034552927bfc0dc087433cf4f72f59941a8a96f69b0",
+      "visible_bytes": 22917
+    },
+    {
+      "path": "common/GLOSSARY.md",
+      "source": "project",
+      "revision": "ba509a3356e31dde0f7964798886a6a0c696da87",
+      "hash": "d6e376af3432b2b2d8ffe302ee0974524002663139fb37bd05e885cdd6e0f62f",
+      "visible_bytes": 12154
+    },
+    {
+      "path": "common/templates/review-change.md",
+      "source": "project",
+      "revision": "ba509a3356e31dde0f7964798886a6a0c696da87",
+      "hash": "73e6771b80201864f6bef840f7cf439376594658fcc3a8769fde03cb0521a09d",
+      "visible_bytes": 2756
+    },
+    {
+      "path": "common/templates/review-document.md",
+      "source": "project",
+      "revision": "ba509a3356e31dde0f7964798886a6a0c696da87",
+      "hash": "fd35d21dbb12ea21272306904b7b4f9a64c824677a4f16939591e4adad3dfa34",
+      "visible_bytes": 2966
+    },
+    {
+      "path": "common/templates/review-briefs.md",
+      "source": "project",
+      "revision": "ba509a3356e31dde0f7964798886a6a0c696da87",
+      "hash": "9ae286bd30d5a9b1f46dae815be96ce98543f0570cee99b23bb153cbb16d5e51",
+      "visible_bytes": 3060
+    },
+    {
+      "path": "common/templates/known-issues.md",
+      "source": "project",
+      "revision": "ba509a3356e31dde0f7964798886a6a0c696da87",
+      "hash": "1ddd6bd15a3a9dfdab49d9951e598118703ba57116bd8640e20f78aaa561aa64",
+      "visible_bytes": 829
+    },
+    {
+      "path": "common/reference/stage-common.md",
+      "source": "project",
+      "revision": "ba509a3356e31dde0f7964798886a6a0c696da87",
+      "hash": "60e309779ace49465e448180209007d61050fe57ff4dbcf988c952563ea248fc",
+      "visible_bytes": 52973
+    },
+    {
+      "path": "common/reference/stages/merge.md",
+      "source": "project",
+      "revision": "ba509a3356e31dde0f7964798886a6a0c696da87",
+      "hash": "520a885239f11be3500e36af26af96d54c753afe7f6e123d00d33985bc12a98c",
+      "visible_bytes": 7398
+    },
+    {
+      "path": "common/scripts/amc_check.py",
+      "source": "project",
+      "revision": "ba509a3356e31dde0f7964798886a6a0c696da87",
+      "hash": "f291cbfff2e6d0f164abb9d611b5a08f04f6430c6e0002a5f802f2f520d69ace",
+      "visible_bytes": 107280
+    },
+    {
+      "path": "common/schemas/review.schema.json",
+      "source": "project",
+      "revision": "ba509a3356e31dde0f7964798886a6a0c696da87",
+      "hash": "8d9c7263285738d8adc54716ee408d0ad892132116f22b7482afe0b61f5a8d9f",
+      "visible_bytes": 1787
+    },
+    {
+      "path": "docs/supporting/codex-usage-feedback/review_ledger.py",
+      "source": "project",
+      "revision": "ba509a3356e31dde0f7964798886a6a0c696da87",
+      "hash": "846be0829dd431b3dfd66501e66c684d33b12caaf354d2b7c248cad0869113f5",
+      "visible_bytes": 5455
+    },
+    {
+      "path": "codex/agents/amc-checker.md",
+      "source": "project",
+      "revision": "ba509a3356e31dde0f7964798886a6a0c696da87",
+      "hash": "5d02048c71b00330aad79145c068aedf932fd14e98698c759e1856a45a5e1e25",
+      "visible_bytes": 3924
+    },
+    {
+      "path": "claude/agents/amc-checker.md",
+      "source": "project",
+      "revision": "ba509a3356e31dde0f7964798886a6a0c696da87",
+      "hash": "0df4377741318d5ba42c619c53dbff9cefd7652d0f86bded6864279cabbefae5",
+      "visible_bytes": 3948
+    }
+  ],
+  "instructions_sha256": "6d54d52c31619ca028ed734580476058f237258db9aeeec2a74969f7e20488e7"
+}

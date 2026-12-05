@@ -1,0 +1,40 @@
+{
+ "status": "previous PASS and its detailed evidence preserved; verified before and after the canonical record was replaced",
+ "archived_record": {
+  "path": "docs/supporting/claude-reviewer-continuity/resumption-2026-11-15/qualification-attempts/pre-transport-repair/rc2-native-qualification.json",
+  "sha256": "16d67f8d36cd4c4d9b06860c88165ff07a21f66596a0c579609f90a009bc73c5",
+  "equals_canonical_at_HEAD_f08d6db7": true
+ },
+ "archive_note": {
+  "path": "docs/supporting/claude-reviewer-continuity/resumption-2026-11-15/qualification-attempts/pre-transport-repair/archive.json",
+  "sha256": "01a935c4a582ab817dc0599c3b8da6f3d836b2df56d004439cd99cb873031e24"
+ },
+ "detailed_evidence": {
+  "attempt_2_cases": {
+   "path": "docs/supporting/claude-reviewer-continuity/resumption-2026-11-15/qualification-attempt-2/cases.json",
+   "sha256": "850cbfdb2f47ee3439f7c17bf39c68e2bc3c4700038ce4bc51b4dda0a5af5e45",
+   "verified_unchanged": true,
+   "committed": true
+  },
+  "completion_cases": {
+   "path": "docs/supporting/claude-reviewer-continuity/resumption-2026-11-15/qualification-completion/cases-completion.json",
+   "sha256": "be8632c4f7834331c905351df019ad4c4d4ed4bd7bd1a1a728d360c98574affa",
+   "verified_unchanged": true,
+   "committed": true
+  },
+  "attempt_1_fail": {
+   "path": "docs/supporting/claude-reviewer-continuity/resumption-2026-11-15/qualification-attempts/attempt-1/rc2-native-qualification.json",
+   "sha256": "625447d59c1e1f1814b5829a8e08c038f086d897e1b3b3e10e355017b981840b",
+   "verified_unchanged": true,
+   "committed": true
+  }
+ },
+ "private_evidence": {
+  "manifest": "<private>/private-manifest-completion.txt (dump/rc2-native-qualification-attempt-2/work, ignored)",
+  "sha256": "2228f5d2289fe6536cd1a7cfbbab3001c05e439f36b6b741800721f6614a6362",
+  "files": 174,
+  "verified_unchanged": true
+ },
+ "fixture": "~/.local/share/amc/rc2-native-qualification-attempt-2/fixture (retained, not modified)",
+ "note": "Index only: no evidence was copied, moved or rewritten. The superseding record is the canonical rc2-native-qualification.json from qualification-after-transport-repair."
+}

@@ -1,0 +1,49 @@
+{
+  "state": "RC-code recovery correction checked; L2-1 awaits independent resolution",
+  "baseline": "6a38c2fc97406484efbdfb29d0235b3f18168fea",
+  "approval_sha256": "151e3d675787368007fa8f05eb1982ce79909a4df12931d4300c5788262cfc8c",
+  "files": {
+    "codex/CHARTER.md": "c784568747c3c41e80e657eac38270d13298b7a8071b29c6ed9e85a17750ae4f",
+    "codex/README.md": "1d9e4b638aa5f110a9259b54de3e2e10a9551b4a8fda73e665331be08fc47c71",
+    "codex/reference/host-codex.md": "28e996818477bd4e4761b5d3ff1e5ea9be51e84f63bf7c79cd5a12bcdb097183",
+    "codex/scripts/amc_preflight.py": "14e02ecc10ec3b24654c278817b7be7a34b6ae2c75535cf0afb503e8208c7544",
+    "codex/scripts/amc_review.py": "6da42d8a03946929beb22bf549b991d6cea71aaaa89b02ea69a42704a7efa4c9",
+    "codex/scripts/amc_review_codex.py": "15a1252ca090331188fa38f2f9b74bafdd650e925e7a2a8b706026ab28140385",
+    "codex/scripts/amc_review_session.py": "14092b5bffd00b6101b0a19d06ead38e98c0fe7baa1def0770f91294830084c1",
+    "codex/scripts/amc_usage.py": "fd0c0c3b1acf7193ca0f92d5e8d5e4f7eaeb994c5a0a75b6991196f5ed39e79d",
+    "codex/tests/test_review_sessions.py": "af69e77bd0b6e42448056c0213d6058918a12a5adaa1cb44ac58709625d4e31f",
+    "common/CHARTER.md": "bb9fcec12117e57514e0f034552927bfc0dc087433cf4f72f59941a8a96f69b0",
+    "common/GLOSSARY.md": "d6e376af3432b2b2d8ffe302ee0974524002663139fb37bd05e885cdd6e0f62f",
+    "common/reference/stage-common.md": "60e309779ace49465e448180209007d61050fe57ff4dbcf988c952563ea248fc",
+    "common/scripts/amc_check.py": "f291cbfff2e6d0f164abb9d611b5a08f04f6430c6e0002a5f802f2f520d69ace",
+    "common/templates/review-briefs.md": "9ae286bd30d5a9b1f46dae815be96ce98543f0570cee99b23bb153cbb16d5e51",
+    "common/templates/review-change.md": "73e6771b80201864f6bef840f7cf439376594658fcc3a8769fde03cb0521a09d",
+    "common/templates/review-document.md": "fd35d21dbb12ea21272306904b7b4f9a64c824677a4f16939591e4adad3dfa34",
+    "common/tests/test_common_layer.py": "8af1000167c9bc03ef30ab9dfe6c6de3efada8bb8fad6a96ed6a9840defdd54d"
+  },
+  "suites": {
+    "common": {
+      "tests": 107,
+      "result": "PASS",
+      "log": "docs/supporting/codex-usage-feedback/dump/rc1-lap3-common.log",
+      "sha256": "f1181e2d24efd1b7a4a867128e908fdd29980c2c3436fa75ad1714e1da90fa75"
+    },
+    "claude": {
+      "tests": 69,
+      "result": "PASS",
+      "log": "docs/supporting/codex-usage-feedback/dump/rc1-lap3-claude.log",
+      "sha256": "139fd22aab6b460f83d23051b476ed9cf64fea583486960f1c76c5a9ab15077c"
+    },
+    "codex": {
+      "tests": 254,
+      "result": "PASS",
+      "log": "docs/supporting/codex-usage-feedback/dump/rc1-lap3-codex.log",
+      "sha256": "994fffd7cefc78153fa4c50a51e5f8259d22b80e6533515942e23e82e61e4d8f"
+    }
+  },
+  "total_tests": 430,
+  "diff_check": "PASS",
+  "claude_ownership": "No Claude-owned files changed",
+  "limitations": "Native continuation qualification is separate. RC2, RC3 and P3-P7 are not complete; no implementation-review or owner-acceptance claim.",
+  "additional_recovery_checks": "Proven terminal failure starts a fresh segment without a lap; interruption before send is not resent as an ambiguous native turn; recovered usage does not refresh old account readings."
+}

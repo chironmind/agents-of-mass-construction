@@ -1,0 +1,17 @@
+{
+  "command": [
+    "codex",
+    "sandbox",
+    "-C",
+    "~/Projects/project-t",
+    "-P",
+    "amc-demo",
+    "python3",
+    "-B",
+    "~/Projects/amc/docs/supporting/codex-plugin/demo-run-6/environment_probe.py"
+  ],
+  "exit_code": 0,
+  "profile_source": "Trusted project .codex/config.toml; no inline policy or trust overrides",
+  "model_sessions_started": 0,
+  "boundary": "Fresh guided session must still run its actual Claude/signing/account/identity preflight before intake."
+}

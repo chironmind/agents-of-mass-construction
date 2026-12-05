@@ -1,0 +1,10 @@
+---
+type: log
+summary: build-phase-8-wave-4-approved: the user's answer, word for word (RULE-1, RULE-18).
+---
+
+**Asked:** Phase 8 (backlog and records), wave 4 of 4 is merged into the phase branch, so all nine briefs are merged. One: the known issues list went from 64 entries to 4; the 40 lines the plan settled are gone, and so are all 20 of Codex's, which its handback reports as fixed (19) or gone (1); the four kept are the phone line, the progress-page prompt line and the two tied to backlog entries. Two: writing a lap file now requires the reviewer's metadata, and the path for a lap without it is removed; Codex's tests already pass metadata. Each change passed its checker with no note, and Codex's review returned ready with no finding (1 of 5 laps each); Codex's review prompt limits it to the brief, the diff and the changed files, so it did not open the handback or search Codex's tests, which the checker and each brief's test did. On the merged branch the five checks pass and the Codex edition's 315 tests pass. One thing found there: the lap metadata brief's own test passes in its worktree but fails in the main checkout at its last step, a plain file search for the removed wording, which finds it only in codex/.package/, a git-ignored copy of the plugin that Codex's packaging script last built on 16 November; no tracked file holds the old wording, and I did not touch that folder because it is Codex's. Now: that stale copy stays and trips a plain file search over codex/ in the main checkout. Suggested: you or Codex rebuild or remove it when convenient; the closeout and merge stage runs the five checks, which pass. I recommend continuing. Continue to the closeout and merge stage, or stop?
+
+**Options:** Continue (Recommended) — Record the wave as approved. The closeout and merge stage then starts in a fresh context after you clear. The stale copy in codex/.package/ is left for you or Codex. | Stop — Save a handoff note and end the run here. /amc:pbbm resumes at the closeout and merge stage later.
+
+**Answer:** Continue (Recommended)

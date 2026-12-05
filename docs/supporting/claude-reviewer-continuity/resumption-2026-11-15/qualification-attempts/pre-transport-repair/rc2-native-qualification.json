@@ -1,0 +1,349 @@
+{
+ "type": "rc2-native-qualification",
+ "summary": "RC2 step 8 at the signed candidate 42fdc224 (codex-cli 0.167.2): N1-N7 PASS through the production Claude adapter. 14 fresh native threads, every one sealed on the same 10 declared tools with thread.environments [], no tool activity and window 475,000; accepted threads had complete history and unchanged rollouts after exit. N1-N3 and the first N4 ran in attempt 2; the N4 live-process observation, N5, N6 and N7 completed it. Attempt 1's FAIL is archived unchanged.",
+ "state": "PASS",
+ "date": "2026-11-15",
+ "plan": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/lap-7/candidate.md",
+ "plan_sha256": "b6ee785a30eded42e19deea71cc4096d6a8a89ddc37e005c05e70a71cebb737d",
+ "plan_step": "section 10 step 8 (N1-N7); section 11 step 8",
+ "source_binding": {
+  "candidate": "42fdc2245bc47e1709238c2aea1c34079c711786",
+  "checked_at_head": "5c387c6d76706747838af09d8d428f4a92bd854d",
+  "candidate_claude_tree": "85d669f3a71021169de0f00b5d5b03aa97a30261",
+  "implementation_validation": "docs/supporting/claude-reviewer-continuity/resumption-2026-11-15/fixture-correction/implementation-validation.json",
+  "implementation_validation_sha256": "9114d61f63aa6dcb88d46277513c7d9f720e513fcbdfa579e0136ac87a76b313",
+  "product_files_equal": true,
+  "modules": {
+   "amc_codex_review.py": "0a0c1d41132c54cf26919f83d7d254134d174588f1861ed47a97f9e3fde396b4",
+   "amc_codex_rpc.py": "d9e0e25273a78aec41aa33ec76e1c2908bcc297896c95a8d29933734863fb644"
+  },
+  "amc_host.py": "05097fd23d8ce772da5887878217c03a1e3ec22d3fdc2698777c14d6182d3045"
+ },
+ "versions": {
+  "codex_cli": "codex-cli 0.167.2",
+  "initialize_user_agent": "amc_claude_review/0.167.2",
+  "claude_code": "2.1.325 (Claude Code)",
+  "login": "ChatGPT (read only)"
+ },
+ "receipt": {
+  "path": "<probe-dir>/fixture/docs/supporting/review-profiles/claude-edition-codex-32770e6d4c63cdb230f5835edb59cfa5c9dd188472d78c535aa95a9d10c45f84.json",
+  "sha256": "ea2ecee65cc53afb947b35d0a92dac30fdfe171ddf545af3da8b75866574ee41",
+  "binding_sha256": "32770e6d4c63cdb230f5835edb59cfa5c9dd188472d78c535aa95a9d10c45f84",
+  "state": "qualified",
+  "fixture_commit": "bff2873 qualify Codex reviewer",
+  "binding": {
+   "protocol_schema_sha256": "23849d8249c26ef0dd3443205538002a0b5abd833b410bc24644f207bc270791",
+   "review_schema_sha256": "8d9c7263285738d8adc54716ee408d0ad892132116f22b7482afe0b61f5a8d9f",
+   "profile": {
+    "effort": "xhigh",
+    "model": "gpt-6-astra",
+    "provider": "openai",
+    "requested_window": 500000,
+    "reserves": {
+     "host": 64000,
+     "output": 128000,
+     "safety": 64000
+    },
+    "source": "fixed",
+    "window": 475000
+   },
+   "controls": 22,
+   "transport": "claude-app-server-v1",
+   "counter_method": 1,
+   "limits": {
+    "ceiling": 600000,
+    "chunk_max": 160000,
+    "min_chunk": 1024,
+    "transport_reserve": 12000,
+    "wait": 10.0
+   },
+   "rollout_types": 12,
+   "features_disabled": ["apps","browser_use","code_mode","code_mode_host","computer_use","goals","hooks","image_generation","in_app_browser","memories","multi_agent","plugins","shell_tool","sleep_tool","view_image"],
+   "preflight_sha256": "1f85b0901bda5e9ae5b7db60d7b34072b56517b289dde612820e6905f58eae6e",
+   "boundary": {
+    "environments": [],
+    "tools_sha256": "f6aebfc1994c2973ead214100cb9e82a44aa547c63ee77e64d638274c1d941b0",
+    "tools": ["collaboration.followup_task","collaboration.interrupt_agent","collaboration.list_agents","collaboration.send_message","collaboration.spawn_agent","collaboration.wait_agent","functions.exec","functions.request_user_input","functions.request_user_input_async","functions.wait"]
+   }
+  }
+ },
+ "environment": {
+  "fixture": "<probe-dir>/fixture = ~/.local/share/amc/rc2-native-qualification-attempt-2/fixture (git main, retained)",
+  "reviewer_base": "<reviewer-base> = the production default ~/.local/share/amc/claude-edition-reviewer-cwd",
+  "codex_sessions": "<codex-sessions> = ~/.codex/sessions, read only; rollouts stay there",
+  "inherited": "the root orchestrator's CODEX_* variables; its thread and session ids are in each dispatch's forbidden list"
+ },
+ "gates": {
+  "columns": ["batch","output","codex laps","codex weekly %"],
+  "rows": [
+   ["n1","ok",7,54.0],
+   ["n2","ok",1,54.0],
+   ["n3","ok",1,55.0],
+   ["n4","ok",2,55.0],
+   ["n4-controlled","ok",2,56.0],
+   ["n5","ok",1,56.0]
+  ],
+  "rule": "reading + laps x estimate + 3 < 95; no reserve, ceiling or admission changed"
+ },
+ "threads": {
+  "count": 14,
+  "by_case": "N1 7, N2 1, N3 1, N4 2, N4 controlled 2, N5 1; N6 and N7 none",
+  "note": "attempt 2 used 11 before completion (its report said 10 in error); completion added 3",
+  "turn_columns": ["label","turn id","C","B","R","P","input","cached","output","total","window"],
+  "admission": "each turn's aggregate C+B+R+12000 (final turn C+R+12000) <= 600000 and context P+B+256000 <= 475000, recomputed per turn; C and B equal the protocol log's exact request bytes, P the previous turn's bound last.totalTokens",
+  "admission_max": {
+   "C+B+R+12000": 236896,
+   "P+B+256000": 425193
+  },
+  "boundary_columns": ["declaration records","seal equals receipt set","thread.environments","item types","tool activity","session_meta id and cwd","reviewer dir empty","history","rollout unchanged after exit"],
+  "sha256_columns": ["native rollout","private protocol log"],
+  "reply_columns": ["verdict","resolved","findings [severity, file, line]"],
+  "list": [
+ {"case":"N1 baseline","attempt":"20261115T133119446242Z-33cc3fae","thread":"01a1df67-bcc5-7c83-85b0-8a319f0e521a","state":"validated","boundary":[1,true,[],["agentMessage","reasoning","userMessage"],"none",true,true,"complete",true],"sha256":["8ccccd4d5c92e4e5dd6553ae9155f4c5f509fc134ef14136e9089c6164ada9b5","9f821ca2393f659698ab106632347f397b397e50ae0802d21d34fbb54831786d"],"reply":["ready",[],[]],"turns":[
+  ["preflight","01a1df67-bcfe-72d1-b72b-bc9242b6e93f",775,440,1582,0,9162,0,16,9178,475000],
+  ["ack-1","01a1df67-cac2-7b01-b708-6966428f3494",1215,3084,1582,9178,9917,0,28,9945,475000],
+  ["ack-2","01a1df67-d661-7221-b762-c3f4b8622feb",4299,3139,1582,9945,10669,0,15,10684,475000],
+  ["final","01a1df67-ddfc-7541-851e-4822d799cfff",7438,1582,1582,10684,10923,0,51,10974,475000]]},
+ {"case":"N1 prose","attempt":"20261115T133131474096Z-5cf93d6f","thread":"01a1df67-e9d7-7880-8b74-1f9702690049","state":"validated","boundary":[1,true,[],["agentMessage","reasoning","userMessage"],"none",true,true,"complete",true],"sha256":["93dc1fe47f047b6d9591c31e15cae0b6972e05328b6c6fcd4c0eec5ca8367b5c","59932058de6566b7a6d368bb89335b6a84af3652dfa3d559c379558704e142c4"],"reply":["ready",[],[]],"turns":[
+  ["preflight","01a1df67-e9f7-78e2-a55a-213137ee2ced",775,440,1582,0,9162,0,16,9178,475000],
+  ["ack-1","01a1df67-f84a-7a32-97db-3fdcf03a4064",1215,6218,1582,9178,10730,0,15,10745,475000],
+  ["ack-2","01a1df68-04b1-7943-88bc-c96f185e5e38",7433,5487,1582,10745,11895,0,15,11910,475000],
+  ["final","01a1df68-0cb2-7a90-af2f-881736ddb200",12920,1582,1582,11910,12149,0,82,12231,475000]]},
+ {"case":"N1 code","attempt":"20261115T133145306242Z-4c817621","thread":"01a1df68-1fda-78c2-85ef-c3fd78ebacb5","state":"validated","boundary":[1,true,[],["agentMessage","reasoning","userMessage"],"none",true,true,"complete",true],"sha256":["049557129bc9d782ccbce6582ad4ad97ae55cdc4946deef6d531352eb3143f12","25aafad31314cc8431dc45f7990103260004bd739ce6f3118b92f7ebe01297b4"],"reply":["ready",[],[]],"turns":[
+  ["preflight","01a1df68-1fff-7772-a7f1-84d373dec37f",775,440,1582,0,9162,0,30,9192,475000],
+  ["ack-1","01a1df68-35bc-7f23-a55d-d432ba915493",1215,6937,1582,9192,10985,0,15,11000,475000],
+  ["ack-2","01a1df68-440d-7161-992d-c92c5b3ee0a7",8152,6857,1582,11000,12802,0,15,12817,475000],
+  ["final","01a1df68-50ad-71f1-8bc3-757126274c8f",15009,1582,1582,12817,13056,0,61,13117,475000]]},
+ {"case":"N1 hex","attempt":"20261115T133202795825Z-37c7531b","thread":"01a1df68-6439-7263-9b69-d800e0b7a059","state":"validated","boundary":[1,true,[],["agentMessage","reasoning","userMessage"],"none",true,true,"complete",true],"sha256":["459dbcac5dfd8bfc3b2e3737c9df316f0458de544b16ed6be7d2fef61569416a","cb26095f92d809855cd25a8e8d23b7a1da01e0a81e6dbb478833fd7abc8229b5"],"reply":["ready",[],[]],"turns":[
+  ["preflight","01a1df68-645d-7642-b4ae-af00a5c4e517",775,440,1582,0,9162,0,31,9193,475000],
+  ["ack-1","01a1df68-742f-7063-9d92-2f42a8db5394",1215,6526,1582,9193,11052,0,15,11067,475000],
+  ["ack-2","01a1df68-7e1c-75f3-b901-06be0f01a8ee",7741,5796,1582,11067,14096,0,15,14111,475000],
+  ["final","01a1df68-899c-7710-9fa5-97ebb6a1ade8",13537,1582,1582,14111,14350,0,71,14421,475000]]},
+ {"case":"N1 unicode","attempt":"20261115T133216912517Z-3c7e06b5","thread":"01a1df68-9e89-7030-aab6-36026434e694","state":"validated","boundary":[1,true,[],["agentMessage","reasoning","userMessage"],"none",true,true,"complete",true],"sha256":["4e1fafede7f2b71464cc9feb94ea70da8c01a9cc7c74452f8362243fa0142701","7a3596fa84f83eecd182753d7924f2c7553e0029e3485339c781a8f4d926673f"],"reply":["ready",[],[]],"turns":[
+  ["preflight","01a1df68-9eb9-7f43-8074-8a4e3e35405e",775,440,1582,0,9162,0,16,9178,475000],
+  ["ack-1","01a1df68-b2bf-7540-8525-87746c871347",1215,5334,1582,9178,10496,0,15,10511,475000],
+  ["ack-2","01a1df68-bf6d-7720-9d64-74904f3bfe19",6549,7496,1582,10511,12459,0,15,12474,475000],
+  ["final","01a1df68-c841-75c0-a142-eb6f3ddbe650",14045,1582,1582,12474,12713,0,74,12787,475000]]},
+ {"case":"N1 structured","attempt":"20261115T133232904755Z-afa21af4","thread":"01a1df68-d9d6-7c91-8be0-20ab3e4a0440","state":"validated","boundary":[1,true,[],["agentMessage","reasoning","userMessage"],"none",true,true,"complete",true],"sha256":["1c13d4a44ee826fa135e33e06bf9297ddf05bd359463a81c75bd5de2daf92eb3","483900a0ac7ce94f7ceff0968393bf7a4895b82dc8f1dd00af47f28c99a18623"],"reply":["ready",[],[]],"turns":[
+  ["preflight","01a1df68-d9fc-7ac3-bf58-7391d3312532",775,440,1582,0,9162,8960,16,9178,475000],
+  ["ack-1","01a1df68-e8b6-7050-9db2-73887f1b4c2d",1215,7553,1582,9178,11243,7552,15,11258,475000],
+  ["ack-2","01a1df68-f794-7401-bfe8-81e9ec05d837",8768,7860,1582,11258,13712,7552,15,13727,475000],
+  ["final","01a1df69-050f-7391-92ee-8cfaac8e036f",16628,1582,1582,13727,13966,7808,63,14029,475000]]},
+ {"case":"N1 defect","attempt":"20261115T133247582237Z-733dbe48","thread":"01a1df69-1330-7403-96f8-319c5eb2882b","state":"validated","boundary":[1,true,[],["agentMessage","reasoning","userMessage"],"none",true,true,"complete",true],"sha256":["af56185743c18e952c34dc586dc5aee88325238a30ad9f2b8d3f28e5f1ae3b80","9ca2f678b48f357e5df812ccd1d758765f5501447e3f1878b2f93511a9567ba3"],"reply":["not ready",[],[["BLOCKING","fixture:defect/sum.py",30],["BLOCKING","fixture:defect/even.py",3]]],"turns":[
+  ["preflight","01a1df69-1352-7960-b790-03fba3430a9d",775,440,1582,0,9162,0,32,9194,475000],
+  ["ack-1","01a1df69-222e-7721-b046-130bd3d720e3",1215,2556,1582,9194,9756,0,15,9771,475000],
+  ["ack-2","01a1df69-2e5d-7663-aedf-3cf30a55070d",3771,702,1582,9771,9894,0,15,9909,475000],
+  ["final","01a1df69-38f5-7593-a0db-095e0276d42c",4473,1582,1582,9909,10148,0,189,10337,475000]]},
+ {"case":"N2 lap 1","attempt":"20261115T133321276776Z-6bf77f85","thread":"01a1df69-96dd-73d3-a3b1-296c7bb02e1c","state":"recorded","boundary":[1,true,[],["agentMessage","reasoning","userMessage"],"none",true,true,"complete",true],"sha256":["6a941489bab940fe8671ea6c3aef8c872bf395894b917dc1ea39f0dcd795f3bc","5933e085a76110d38c62718f7606ec22cd7344463079ccd2fb4bd1083891ad4b"],"reply":["not ready",[],[["BLOCKING","src/calc.py",356],["BLOCKING","src/parity.py",16]]],"turns":[
+  ["preflight","01a1df69-9700-77b2-9815-15e321904621",775,440,1582,0,9162,0,16,9178,475000],
+  ["ack-1","01a1df69-a842-7653-8420-16859cbcb82a",1215,160000,1582,9178,85521,0,15,85536,475000],
+  ["ack-2","01a1df69-b46e-7862-aa0a-4d159a7ac0db",161215,62099,1582,85536,116645,0,15,116660,475000],
+  ["final","01a1df69-c546-75b1-83f1-15d0bfed66dc",223314,1582,1582,116660,116899,0,269,117168,475000]]},
+ {"case":"N3 lap 2","attempt":"20261115T133404035980Z-bca2634c","thread":"01a1df6a-3dcc-7920-8a92-8ed91922ed58","state":"recorded","boundary":[1,true,[],["agentMessage","reasoning","userMessage"],"none",true,true,"complete",true],"sha256":["0df27af9d3862131926016ec39deda8e6c207d28d73f546d135a28e123c4e7e0","581e6d45054dd3bb010c948c8f34ea2f1cad7c94906b92ad39e5007b6b9a77dd"],"reply":["ready",[[1,"RESOLVED"],[2,"RESOLVED"]],[]],"turns":[
+  ["preflight","01a1df6a-3df0-7e32-abae-3120923707a8",775,440,1582,0,9162,0,16,9178,475000],
+  ["ack-1","01a1df6a-4f57-74c1-a3f7-50d6bc1430d8",1215,16691,1582,9178,13961,7552,15,13976,475000],
+  ["final","01a1df6a-5872-7960-ad97-76b7ecc0d27c",17906,1582,1582,13976,14215,7808,186,14401,475000]]},
+ {"case":"N4 interrupted","attempt":"20261115T133431289661Z-154a3329","thread":"01a1df6a-a858-7262-9ead-aa0f5976c230","state":"replaceable","boundary":[1,true,[],["agentMessage","reasoning","userMessage"],"none",true,true,"in flight: ack-2",null],"sha256":["7422257505edfa7c5b6aa483f806967ab0ed7cebc5c5f46019f6c3ff885bbe5e","675830803858273a3edc3162ea5199c840dc1bbdf03d9d140867b30dc6702ef7"],"turns":[
+  ["preflight","01a1df6a-a878-73e2-9b2a-1965410d3238",775,440,1582,0,9162,0,30,9192,475000],
+  ["ack-1","01a1df6a-bbf6-74e3-a1de-729c29dfb62f",1215,160000,1582,9192,85520,0,15,85535,475000],
+  ["ack-2","01a1df6a-c9b0-7ab0-993e-32a624998a87",161215,62099,1582,85535,null,null,null,null,null]]},
+ {"case":"N4 fresh","attempt":"20261115T133456107270Z-f47768e1","thread":"01a1df6b-0940-7c40-86b5-25e2f347117b","state":"recorded","boundary":[1,true,[],["agentMessage","reasoning","userMessage"],"none",true,true,"complete",true],"sha256":["1ee716473b7f7a0226b199407f1e2aae5e6f1da9976a468ea11465d3bb26aa41","e544de93c178b11a0ba917d26c5003d17f0b662e4562a84b3c80d19ac44f0db6"],"reply":["ready",[],[]],"turns":[
+  ["preflight","01a1df6b-0962-7c53-a2e7-da969a8f46e5",775,440,1582,0,9162,0,16,9178,475000],
+  ["ack-1","01a1df6b-19db-77e3-858c-c1dee688355f",1215,160000,1582,9178,85506,0,15,85521,475000],
+  ["ack-2","01a1df6b-26e7-7f03-8e00-36fd72a75b46",161215,62099,1582,85521,116630,0,15,116645,475000],
+  ["final","01a1df6b-34d0-7202-85a8-0a41434b2582",223314,1582,1582,116645,116884,0,79,116963,475000]]},
+ {"case":"N4 controlled interrupted","attempt":"20261115T134241412803Z-13976550","thread":"01a1df72-24c0-7912-a18b-60d1e3fd4a79","state":"replaceable","boundary":[1,true,[],["agentMessage","reasoning","userMessage"],"none",true,true,"in flight: ack-2",null],"sha256":["384a991668c45262319e1a590728e45260184398f889b4e486c7ca12d3f39a5c","2b3597652d4647c8640555b748606ecddf9d8fbd62367c312c840ae458085bc9"],"turns":[
+  ["preflight","01a1df72-24f9-7cb0-b261-0a713ece22dd",775,440,1582,0,9162,0,31,9193,475000],
+  ["ack-1","01a1df72-36e9-7fc0-81fd-d790e66cb92a",1215,160000,1582,9193,85524,0,15,85539,475000],
+  ["ack-2","01a1df72-431e-74d3-90b6-5083fa212477",161215,62099,1582,85539,null,null,null,null,null]]},
+ {"case":"N4 controlled fresh","attempt":"20261115T134400935817Z-412c6eb1","thread":"01a1df73-5987-7af0-84e5-b091c7c0ecff","state":"recorded","boundary":[1,true,[],["agentMessage","reasoning","userMessage"],"none",true,true,"complete",true],"sha256":["3564ffaad9b28f7c1f939a724706be5df18d14ac83b09db04e57ca702ccf40d5","50b7bdaee54cc57bf98e40ae423d645f63d563b09eb527fbe4cd15ae3dd4cc00"],"reply":["ready",[],[]],"turns":[
+  ["preflight","01a1df73-59a7-7702-be54-c75275b018e7",775,440,1582,0,9162,8960,16,9178,475000],
+  ["ack-1","01a1df73-6a29-7220-8a12-d2f0cbecc245",1215,160000,1582,9178,85509,7552,15,85524,475000],
+  ["ack-2","01a1df73-77d0-7200-9462-fe86b18a8f63",161215,62099,1582,85524,116633,0,15,116648,475000],
+  ["final","01a1df73-8857-7553-a7ae-72f02b83348c",223314,1582,1582,116648,116887,7808,86,116973,475000]]},
+ {"case":"N5 lap 1","attempt":"20261115T134444515750Z-2cdc23f4","thread":"01a1df74-03b3-7fc2-af15-b0c7d32aa366","state":"recorded","boundary":[1,true,[],["agentMessage","reasoning","userMessage"],"none",true,true,"complete",true],"sha256":["94b14aa3d026a3b3047a5b67aed8b8c268c729dbf9048dbd496145991f99f425","efbaf29768aa84403a2838e78b99bd83933f241b43e6d2d840f3d056f4366ce3"],"reply":["ready",[],[]],"turns":[
+  ["preflight","01a1df74-03d9-7690-9a00-364e3db9c39d",775,440,1582,0,9162,0,16,9178,475000],
+  ["ack-1","01a1df74-2c29-70b1-96ac-efc1ac0ac6ce",1215,1813,1582,9178,9578,0,15,9593,475000],
+  ["final","01a1df74-51c8-7d52-b265-c8af93dfcd65",3028,1582,1582,9593,9832,0,58,9890,475000]]}
+ ]
+ },
+ "cases": {
+  "N1": {
+   "result": "PASS",
+   "line": "qualified docs/supporting/review-profiles/claude-edition-codex-32770e6d4c63cdb230f5835edb59cfa5c9dd188472d78c535aa95a9d10c45f84.json",
+   "seconds": 104.9,
+   "checks": "receipt state qualified; Q1 six cases ready with no findings; Q2 not ready with exactly the two BLOCKING defects; first-turn input 9,162 <= 64,000; input <= P + B on every later turn; peak + 192,000 <= 475,000; cross-case growth within byte growth; 7 distinct threads equal to the 7 new rollouts"
+  },
+  "N2": {
+   "result": "PASS",
+   "line": "ok docs/supporting/temp/amc-claude/codex-review-20261115T133321276776Z-6bf77f85",
+   "record": "open_blocking=2 open_minor=0 verdict=not ready",
+   "packet_bytes": 209974,
+   "pre_admission": {
+    "S": 222714,
+    "projection": 236857
+   },
+   "acks": 2,
+   "config_read": {
+    "model": "gpt-6-astra",
+    "model_reasoning_effort": "xhigh",
+    "model_context_window": 500000
+   },
+   "lap_sha256": "23dd1af46adf88ac98ad3bd559503be60ea54290327f553c2a5de041f9d0470f",
+   "sidecar_sha256": "eabe94f366c4ffe34dd7d6ac7c3bec87bbe5b59157c5ae93325fdb263e6ae12a"
+  },
+  "N3": {
+   "result": "PASS",
+   "line": "ok docs/supporting/temp/amc-claude/codex-review-20261115T133404035980Z-bca2634c",
+   "record": "open_blocking=0 open_minor=0 verdict=ready",
+   "previous": "docs/supporting/reviews/rc2-synthetic/lap-1.md",
+   "diff": [
+    "85ef21c3edd291f614425384a598cb59669a9d05",
+    "9cec3a64a624102d734a35356eabf12c5e2e1aa7",
+    ["src/calc.py","src/parity.py"]
+   ],
+   "carried": "L1-1 and L1-2 BLOCKING carried and RESOLVED; none open",
+   "new_directory_and_thread": true,
+   "lap_sha256": "0214368c42cdecf0d6f3c23e324197134517d08e071b57bec8aedbb3cca7f683",
+   "sidecar_sha256": "648af98efae95cfd7feba8724970ca375be3a083498f707f23e4cd67ca2e5117"
+  },
+  "N4": {
+   "result": "PASS",
+   "first": {
+    "kill": "SIGTERM to the owned helper with ack-1 completed and ack-2 in flight; helper -15",
+    "group": "exited by itself ~50 ms later, before the rerun: no running state existed",
+    "rerun": "ok docs/supporting/temp/amc-claude/codex-review-20261115T133456107270Z-f47768e1",
+    "interrupted_state": "replaceable",
+    "only_new_rollout_is_fresh": true,
+    "record": "open_blocking=0 open_minor=0 verdict=ready",
+    "dispatch_after_record": "FAIL lap already recorded",
+    "lap_sha256": "0ac69012a07dbb9e9f3799bd5a3c64a42983440a0130d67dcbb30b59b217bba9"
+   },
+   "controlled": {
+    "timeline_s": {
+     "ack2_in_flight": 8.73,
+     "group_sigstop": 8.74,
+     "helper_sigterm": 8.75,
+     "helper_reaped": 8.75,
+     "rerun_running_start": 8.77,
+     "rerun_running_end": 69.02,
+     "group_sigcont": 69.05,
+     "group_gone": 69.1,
+     "boundary_stopped": 79.48,
+     "fresh_done": 99.1
+    },
+    "ownership_held": ["group_nonempty_and_all_descend_from_launcher","launcher_cwd_is_attempt_reviewer_dir","launcher_leads_group","launcher_parent_is_helper","launcher_runs_app_server","manifest_helper_is_ours"],
+    "group_members": 1,
+    "order": "SIGSTOP the verified owned group, then SIGTERM the owned helper (-15)",
+    "running": {
+     "line": "running docs/supporting/temp/amc-claude/codex-review-20261115T134241412803Z-13976550",
+     "exit": 1,
+     "seconds": 60.2,
+     "group_alive_after": true,
+     "no_new_rollout": true,
+     "no_new_attempt": true,
+     "old_rollout_unchanged": true,
+     "protocol_unchanged": true,
+     "state_unchanged": true
+    },
+    "resume": {
+     "sigcont_sent": true,
+     "exited_by_itself": true,
+     "forced": null
+    },
+    "replaceable_boundary": {
+     "exit": -9,
+     "attempt_state": "replaceable",
+     "manifest_snapshot": {
+      "path": "<private>/n4c-manifest-at-replaceable-boundary.json",
+      "sha256": "b271bcb26d188c07d2e921faca501ce7ed9ed2ecee83f4e78cce41caae17a6ea"
+     },
+     "no_new_rollout": true,
+     "no_new_attempt": true,
+     "no_new_reviewer_dir": true,
+     "old_rollout_unchanged": true,
+     "how": "n4_controlled.py inject-replaceable (original inspect() unchanged, then SIGKILL self before prepare)"
+    },
+    "fresh": "ok docs/supporting/temp/amc-claude/codex-review-20261115T134400935817Z-412c6eb1",
+    "only_new_rollout_is_fresh": true,
+    "record": "open_blocking=0 open_minor=0 verdict=ready",
+    "duplicate_recording": "FAIL this attempt is already recorded",
+    "dispatch_after_record": "FAIL lap already recorded",
+    "no_rollout_after_record": true,
+    "lap_sha256": "ed45599c06a2d51088fe1a496f16c27d87d7d1a68a003feecd37ffa535864c4e",
+    "sidecar_sha256": "c063dc45e1577c729e56e594f874a9ca51a97f86a8111cca91b2a95b32e6a1f0"
+   }
+  },
+  "N5": {
+   "result": "PASS",
+   "stop_after_validated": -9,
+   "import": "import docs/supporting/temp/amc-claude/codex-review-20261115T134444515750Z-2cdc23f4",
+   "no_native_call": [true,true],
+   "stop_after_lap_write": -9,
+   "torn": {
+    "recording_state": "lap-written",
+    "lap_exists": true,
+    "lap_equals_expected": true,
+    "sidecar_exists": false,
+    "attempt_state": "validated"
+   },
+   "import_recording": "import docs/supporting/temp/amc-claude/codex-review-20261115T134444515750Z-2cdc23f4 docs/supporting/temp/amc-claude/codex-review-20261115T134444515750Z-2cdc23f4/recording.json",
+   "completed": {
+    "recording_state": "complete",
+    "attempt_state": "recorded",
+    "laps": ["lap-1.md","lap-1.meta.json"],
+    "lap_sha256": "3275400064621905c9e6cae8726ff3b8efeb8d902f172265d6a174d504a9353a",
+    "sidecar_sha256": "55d5bd917468639683b1192d84952e79e770e27e4f6c41cb9df227adcc42f9b1",
+    "sidecar_equals_meta": true
+   },
+   "duplicate_recording": "FAIL this attempt is already recorded",
+   "dispatch_after_record": "FAIL lap already recorded",
+   "how": "native_cases.py inject (finish / save_recording unchanged, then SIGKILL self)"
+  },
+  "N6": {
+   "result": "PASS",
+   "changed": {
+    "file": "claude/scripts/amc_codex_rpc.py (copy)",
+    "before_sha256": "d9e0e25273a78aec41aa33ec76e1c2908bcc297896c95a8d29933734863fb644",
+    "after_sha256": "8382ca02875565836d1af40a31b4b307b64f70fe2ad9668448207c14fb195ecb"
+   },
+   "binding_keys_differing": ["modules"],
+   "line": "unqualified: no qualification receipt for this binding",
+   "exit": 1,
+   "no_attempt": true,
+   "no_rollout": true,
+   "no_reviewer_dir": true,
+   "fixture_clean": true
+  },
+  "N7": {
+   "result": "PASS",
+   "laps": [
+    ["01a1df73-5987-7af0-84e5-b091c7c0ecff","rc2-n4-controlled",1],
+    ["01a1df6b-0940-7c40-86b5-25e2f347117b","rc2-n4-interrupt",1],
+    ["01a1df74-03b3-7fc2-af15-b0c7d32aa366","rc2-n5-recovery",1],
+    ["01a1df69-96dd-73d3-a3b1-296c7bb02e1c","rc2-synthetic",1],
+    ["01a1df6a-3dcc-7920-8a92-8ed91922ed58","rc2-synthetic",2]
+   ],
+   "unattributed": ["interrupted rc2-n4-controlled lap 1","interrupted rc2-n4-interrupt lap 1","qualification baseline","qualification code","qualification defect","qualification hex","qualification prose","qualification structured","qualification unicode"],
+   "exact_once": [true,true],
+   "totals": {
+    "laps": 1051388,
+    "unattributed": 501575
+   },
+   "not_counted": "attempt 1's threads (other fixture) and O1/O2 observation threads"
+  }
+ },
+ "evidence": {
+  "attempt_2_cases": ["docs/supporting/claude-reviewer-continuity/resumption-2026-11-15/qualification-attempt-2/cases.json","850cbfdb2f47ee3439f7c17bf39c68e2bc3c4700038ce4bc51b4dda0a5af5e45"],
+  "completion_cases": ["docs/supporting/claude-reviewer-continuity/resumption-2026-11-15/qualification-completion/cases-completion.json","be8632c4f7834331c905351df019ad4c4d4ed4bd7bd1a1a728d360c98574affa"],
+  "attempt_1_fail": ["docs/supporting/claude-reviewer-continuity/resumption-2026-11-15/qualification-attempts/attempt-1/rc2-native-qualification.json","625447d59c1e1f1814b5829a8e08c038f086d897e1b3b3e10e355017b981840b"],
+  "private_manifest": {
+   "path": "<private>/private-manifest-completion.txt",
+   "sha256": "2228f5d2289fe6536cd1a7cfbbab3001c05e439f36b6b741800721f6614a6362",
+   "files": 174
+  },
+  "fixture_head": "6a1d5f4"
+ },
+ "pass_rule": "PASS only if N1-N7 pass at the exact candidate sources and binding (plan section 10): met at 42fdc224.",
+ "limits": "Engineering evidence for the Claude edition's fresh Codex app-server route at this binding, from synthetic fixtures. Not an independent review, cross-host qualification, Codex continuation or owner acceptance. The accepted-record guarantee only: declared tools stay visible, and detection is not prevention. No tool call, server request, compaction or overflow was provoked; 475,000 is the client-reported window."
+}

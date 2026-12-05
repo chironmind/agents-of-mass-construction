@@ -1,0 +1,20 @@
+{
+  "verdict": "not ready",
+  "resolved": [],
+  "findings": [
+    {
+      "severity": "BLOCKING",
+      "file": "claude/scripts/amc_codex_review.py",
+      "line": 988,
+      "problem": "During takeover after a Codex-host attempt is validated but before recording, inspect searches only Claude's Attempt.all(root), missing the matching temp/amc/review-* result and admitting another native review for the same deliverable, subject and lap. This existing cross-host integration gap is BLOCKING because recording the first result strands the validated Claude attempt: its lap already exists, and validated results cannot be withdrawn through the boundary resolver.",
+      "fix": "Under the shared dispatch lock, detect matching pending Codex-host attempts and return their recording or recovery command before admitting another native review."
+    },
+    {
+      "severity": "MINOR",
+      "file": "claude/scripts/amc_codex_review.py",
+      "line": 964,
+      "problem": "The new boundary checks accept any string state, and pending_kind classifies an unknown state without a discoverable final reply as a withdrawable review-attempt. This is a MINOR defensive validation gap requiring malformed or unsupported private state, but it contradicts the boundary's stated requirement to refuse unknown state.",
+      "fix": "Validate supported attempt states before categorization and refuse unknown values before permitting withdrawal."
+    }
+  ]
+}

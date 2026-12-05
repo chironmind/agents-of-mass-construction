@@ -1,0 +1,71 @@
+{
+  "base_sha256": "ef47e18202f5cfeeb0f6fdf25ca3b979cd5afcb48aa9819d772c411090ca4f0d",
+  "edits": [
+    {
+      "old": "It deliberately changes the earlier guarantee and is not claimed equivalent. Detection protects accepted reviews, but it does not prove that no out-of-packet access happened before a rejection.",
+      "new": "It deliberately changes the earlier guarantee and is not claimed equivalent. Detection protects accepted reviews, but it does not prove that no out-of-packet access happened before a rejection.\n- **L6-1 repair.** Before accepting a verdict, the final recheck now waits, for a fixed bound, for the final `task_complete` and for every dispatched turn's complete history (\u00a76.5 step 11, \u00a76.8, \u00a76.9, \u00a79, \u00a710)."
+    },
+    {
+      "old": "a verdict is accepted only after a complete recheck of the native events and rollout. Altered or unknown history fails it",
+      "new": "a verdict is accepted only after a complete recheck of the native events and rollout, which waits at most 10 seconds for every dispatched turn's durable history, the final `task_complete` included. Lagging, incomplete, altered or unknown history fails it"
+    },
+    {
+      "old": "    - Validate the reply with `core.validate_reply`.\n    - The reviewer directory must still be empty.\n    - The complete recheck. Otherwise the attempt fails and no reply is kept:",
+      "new": "    - Validate the reply with `core.validate_reply`. It stays unaccepted until the recheck passes. `turn/completed` alone never shows a durable, complete rollout.\n    - The reviewer directory must still be empty.\n    - **The bounded wait.** The app-server keeps running while the transport re-reads the rollout, for at most 10 seconds after the final `turn/completed`, until the rollout holds the final turn's `task_complete` and the complete history below. Only then is the process group closed.\n    - The complete recheck. Otherwise the attempt fails and no reply is kept, an expired bound included:\n      - complete history for every dispatched turn (the preflight, each acknowledgement and the final) and for no other turn:\n        - in the private event log: its `turn/started`, the user-message echo, its single agent message, its bound `thread/tokenUsage/updated`, and `turn/completed` with status `completed`;\n        - in the rollout: its `turn_context`, `task_started`, `token_usage_record` and `task_complete`, found by turn id, and a user-message record whose sha256 equals the sent text's;"
+    },
+    {
+      "old": "so altered or unknown history fails;\n      - every `turn_context` names the profile's model and effort.",
+      "new": "so lagging, incomplete, altered, foreign or unknown history fails;\n      - every `turn_context` names the profile's model and effort.\n    - After the process group exits, the rollout is read once more. Its bytes must equal the bytes the recheck accepted, or the attempt fails."
+    },
+    {
+      "old": "tool_activity: \"none\", guarantee: \"accepted-record\"}",
+      "new": "tool_activity: \"none\", history: \"complete\", rollout_sha256: {seal, accepted}, guarantee: \"accepted-record\"}"
+    },
+    {
+      "old": "the recheck found no tool activity, and",
+      "new": "the recheck found complete history and no tool activity, and"
+    },
+    {
+      "old": "validate it once from the manifest, then print `import`.",
+      "new": "validate it once from the manifest, with step 11's complete recheck run against the rollout as it now stands, then print `import`. If the recheck fails, the attempt is `failed` and no reply is kept."
+    },
+    {
+      "old": "      - a seal-time rollout that is a byte prefix of the final one.",
+      "new": "      - a seal-time rollout that is a byte prefix of the final one;\n      - complete history for every dispatched turn, the final `task_complete` within the 10-second bound, and rollout bytes unchanged after exit."
+    },
+    {
+      "old": "with the sha256 of its rollout at the seal and at the end;",
+      "new": "with the sha256 of its rollout at the seal, at acceptance and after exit, and its final-turn wait;"
+    },
+    {
+      "old": "   - A seal-time rollout that is not a byte prefix of the final one, or a record of an unknown turn or thread, fails the final recheck, and no reply is kept.",
+      "new": "   - A seal-time rollout that is not a byte prefix of the final one, or a record of an unknown turn or thread, fails the final recheck, and no reply is kept.\n   - The fake delays the final turn's rollout `task_complete` until after `turn/completed`:\n     - within 10 seconds, the reply is accepted after the wait, and the process group stays open until then;\n     - beyond 10 seconds, or never written, the attempt fails and no reply is kept.\n\n     It also fails, with no reply kept, when a dispatched turn is missing a required event or rollout record, or when rollout bytes are appended after acceptance."
+    },
+    {
+      "old": "or whose recheck finds tool activity or altered history,",
+      "new": "or whose recheck finds tool activity or incomplete, lagging or altered history,"
+    },
+    {
+      "old": "    - Dead, with a persisted final completion: validated once.",
+      "new": "    - Dead, with a persisted final completion: validated once, through the complete recheck. With incomplete rollout history it becomes `failed` instead."
+    },
+    {
+      "old": "    - the rollout's record types, and its `world_state` environments;",
+      "new": "    - the rollout's record types, and its `world_state` environments;\n    - for each turn: its rollout `turn_context`, `task_started`, `token_usage_record`, `task_complete` and user-message records, and how long after `turn/completed` its `task_complete` appeared; and the rollout's sha256 at acceptance and after exit;"
+    },
+    {
+      "old": "and its seal-time bytes are a prefix of its final bytes;",
+      "new": "and its seal-time bytes are a prefix of its final bytes. Every turn's history must be complete in both the events and the rollout, each `task_complete` within 10 seconds of its `turn/completed`, and the bytes after exit must equal those at acceptance;"
+    },
+    {
+      "old": "the recheck finds no tool activity;",
+      "new": "the recheck, after its bounded wait, finds complete history and no tool activity;"
+    },
+    {
+      "old": "with any tool activity failing the attempt and a complete recheck before a verdict is accepted.",
+      "new": "with any tool activity failing the attempt, and a verdict accepted only after a bounded recheck of every dispatched turn's complete, durable history."
+    }
+  ],
+  "responses_markdown": "# Response to the amendment's lap 1\n\n| Finding | Disposition | Sections |\n|---|---|---|\n| L6-1 | Corrected | \u00a71 (L6-1 repair), \u00a73.3, \u00a76.5 step 11, \u00a76.6, \u00a76.7, \u00a76.8, \u00a76.9, \u00a79 tests 8, 10 and 12, \u00a710 O2 and N2, \u00a714 |\n\n## L6-1: the final recheck can accept a partial rollout (BLOCKING)\n\n**Accepted.** A `turn/completed` notification does not show that the rollout has been written in full.\n\n**When a reply is accepted (\u00a76.5 step 11):**\n- The reply stays unaccepted until the recheck passes.\n- The app-server keeps running while the transport re-reads the rollout for at most 10 seconds after the final `turn/completed`. It waits for the final turn's `task_complete`, and for complete history of every dispatched turn: the preflight, each acknowledgement and the final.\n- Complete history means records in both sources:\n  - in the event log: `turn/started`, the user-message echo, one agent message, the bound usage update, and a completed `turn/completed`;\n  - in the rollout: `turn_context`, `task_started`, `token_usage_record` and `task_complete` by turn id, and a matching user-message record.\n- Records for any other turn are not allowed.\n- When the bound expires, or the history is lagging, incomplete, altered or foreign, the attempt fails and no reply is kept.\n- Only after the wait ends is the process group closed. A read after exit must equal the accepted bytes.\n\n**Synchronized with the same rule:**\n- recovery validation (\u00a76.8);\n- the lap metadata and the wrapper's check (\u00a76.6, \u00a76.7);\n- all 7 qualification threads and the receipt's hashes (\u00a76.9);\n- the fake tests for delayed, missing and appended records (\u00a79 tests 8, 10 and 12);\n- O2's per-turn measurements and its pass rule (\u00a710);\n- N2 and the \u00a714 claim.\n\n**Unchanged:**\n- The guarantee still covers accepted review records only.\n- There are no tool provocations.\n- The ceiling and the reserves are unchanged.",
+  "summary": "L6-1 corrected, in 16 unique-beforeimage edits; estimated net growth is about 2,700 bytes. The final recheck no longer treats `turn/completed` as proof of a complete record. The transport keeps the app-server running and waits at most 10 seconds for the final `task_complete` and for every dispatched turn's complete history in both the event log and the rollout. Lagging, incomplete, altered or foreign history fails the attempt. After exit, the rollout must equal the bytes that were accepted. Recovery, the metadata and wrapper, qualification and the receipt, the fake tests, O2 and N2, and the claims follow the same rule. The scope of the guarantee, the ceiling, the reserves and everything else are unchanged."
+}

@@ -1,0 +1,75 @@
+{
+  "state": "complete",
+  "role": "builder",
+  "model": "claude-opus-5-5",
+  "effort": "xhigh",
+  "command": [
+    "claude",
+    "-p",
+    "--model",
+    "claude-opus-5-5",
+    "--effort",
+    "xhigh",
+    "--safe-mode",
+    "--restricted",
+    "--tools",
+    "Read,Edit,Write,Bash",
+    "--allowedTools",
+    "Read",
+    "Edit",
+    "Write",
+    "Bash",
+    "--permission-mode",
+    "acceptEdits",
+    "--settings",
+    "{\"permissions\": {\"deny\": [\"Edit(/common/**)\", \"Edit(/codex/**)\", \"Edit(/.git/**)\", \"Edit(/.claude/**)\", \"Edit(/.codex/**)\", \"Edit(/docs/supporting/claude-usage-feedback/**)\", \"Write(/common/**)\", \"Write(/codex/**)\", \"Write(/.git/**)\", \"Write(/.claude/**)\", \"Write(/.codex/**)\", \"Write(/docs/supporting/claude-usage-feedback/**)\", \"Read(/docs/supporting/claude-usage-feedback/**)\"]}}",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--output-format",
+    "stream-json",
+    "--verbose"
+  ],
+  "prompt_sha256": "1c088e8ff2b2d37d6471e99528c5df71d8e192210f4b4b025351502d4c876f6c",
+  "source_revision": "908eb811975eb9725cbd5724b72205e83b147186",
+  "started_at": 1794752171.5527945,
+  "session_id": "0a189679-5938-474b-b74b-7f1957539bae",
+  "observed_model": "claude-opus-5-5",
+  "usage": {
+    "input_tokens": 114,
+    "cache_creation_input_tokens": 261165,
+    "cache_read_input_tokens": 9934621,
+    "output_tokens": 124105,
+    "output_tokens_details": {
+      "thinking_tokens": 82012
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 261165,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1825,
+        "cache_read_input_tokens": 264823,
+        "cache_creation_input_tokens": 990,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 990
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "permission_denials": [],
+  "native_output_sha256": "bbafce4886821d5ee3c5492ae52e481502930a2ab33dfdbf0b0418a9bea5dda9",
+  "finished_at": 1794753689.4797218
+}

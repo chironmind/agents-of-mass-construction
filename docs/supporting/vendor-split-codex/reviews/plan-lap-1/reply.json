@@ -1,0 +1,104 @@
+{
+  "verdict": "not ready",
+  "resolved": [],
+  "findings": [
+    {
+      "severity": "BLOCKING",
+      "file": "docs/supporting/vendor-split-codex/plan.md",
+      "line": 36,
+      "problem": "The plan creates three routes into the common module (the common CLI with --host, the Codex loader that host scripts and tests import, and the `core` view injected into amc_host.py) but defines no import graph. A hook that imports the loader or calls `core._git` or non-raw `load_settings` (directly or through amc_git/amc_manage) calls itself again, and a script run as `__main__` alongside an imported copy gives two module instances with separate host bindings.",
+      "fix": "State that amc_host.py uses only the injected `core`, that its `git` hook spawns git as a subprocess (directly or through amc_git) and never through core, that `effective_settings` reads only its argument and the grant file, and that the loader registers one module instance (aliasing `__main__` when run as a script) and loads amc_host once; add CLI and in-process tests asserting a single host load and no hook re-entry."
+    },
+    {
+      "severity": "BLOCKING",
+      "file": "docs/supporting/vendor-split-codex/plan.md",
+      "line": 44,
+      "problem": "The `git` hook is described only as 'the existing archive-safe Git', and the tests cover only read paths (archive exclusion, active-file detection). The plan does not say how commands from common that change the repository reach amc_git's check-only or journaled path under `exclude_archives` (host-codex.md:242-246), or what happens to an unclassified Git call that common adds later.",
+      "fix": "List every Git argv form common's callers issue; route read queries through the archive exclusion and any command that changes the repository through amc_git's check or journal path; fail closed on an unclassified subcommand when `exclude_archives` is true; and test each class through the common CLI."
+    },
+    {
+      "severity": "BLOCKING",
+      "file": "docs/supporting/vendor-split-codex/plan.md",
+      "line": 48,
+      "problem": "Strict validation lives in an amc_review.py handler, yet the common procedure and host-codex.md:97 have the orchestrator call `<check> review --meta` directly, which writes a lap without the required `bundle_hash`/`inputs` or lap-N.meta.json. Writing the lap before the meta file can also leave a committed lap with no metadata if the second write fails.",
+      "fix": "Name the single entry point the Codex Review lap action uses to write a lap, validate and stage lap-N.meta.json before common's writer runs, refuse or roll back on partial failure, and add a host check that the Review lap action runs before committing, plus a test that rejects a lap written by a direct `<check> review` with no matching meta sidecar."
+    },
+    {
+      "severity": "BLOCKING",
+      "file": "docs/supporting/vendor-split-codex/plan.md",
+      "line": 84,
+      "problem": "The plan does not say how transition, run from the installed cache (which bundles only codex and common, lines 21-27), finds the Claude edition. The current tests look for a sibling `../.claude-plugin` (handoff line 17), and any sibling lookup works only in this checkout, so every checkout test would pass while transition fails from the cache.",
+      "fix": "Require transition to take an explicit Claude plugin root validated by its `.claude-plugin/plugin.json`, run `<that root>/../common/scripts/amc_check.py --host <that root>`, never derive the root from the Codex package location, fail with an actionable error when it is missing, and run transition from the cached package in the \u00a71 probe or a cache-layout test."
+    },
+    {
+      "severity": "BLOCKING",
+      "file": "docs/supporting/vendor-split-codex/plan.md",
+      "line": 73,
+      "problem": "With the D24 answer pending and 'independent work continues' (line 122), nothing stops the skill rewrite (line 55) from shipping either option, and delivery (line 115) is not gated on the answer. The implementation could therefore decide the route instead of the user.",
+      "fix": "State that the `$amc:pbbm <revision>` route keeps its baseline behaviour unchanged until the answer arrives, that the verbatim question, options and answer are committed as a decision record cited by the D24 adoption-map entry and by the commit that changes the route, that a test pins the answered behaviour, and that delivery to Claude waits for the answer or lists D24 as open."
+    },
+    {
+      "severity": "MINOR",
+      "file": "docs/supporting/vendor-split-codex/plan.md",
+      "line": 21,
+      "problem": "The output codex/.package/amc sits inside the codex/ source tree, so 'reject source/output overlap' as written rejects the plan's own destination, and copying runtime files by exclusion risks copying earlier output into itself. The probe shows isolation only by making the source unavailable.",
+      "fix": "Define the inputs as an explicit runtime allowlist that cannot contain .package, define overlap as any input file lying under the output, and in the cache probe assert that the resolved common root, defaults, amc_host and every imported module's `__file__` resolve (realpath) under the cache root."
+    },
+    {
+      "severity": "MINOR",
+      "file": "docs/supporting/vendor-split-codex/plan.md",
+      "line": 63,
+      "problem": "D12 reuses a saved preflight unless 'the package' changes (host-codex.md:71-72). Common is now part of the runtime, so a package identity that covers only Codex files would reuse a preflight after a change to common alone.",
+      "fix": "Key preflight reuse on the build manifest hash covering both Codex and common inputs, and test that changing a common runtime file invalidates the saved preflight."
+    },
+    {
+      "severity": "MINOR",
+      "file": "docs/supporting/vendor-split-codex/plan.md",
+      "line": 102,
+      "problem": "The path test covers reference links only, but deleted paths also appear in code spans and commands: host-codex.md:9 defines `<check>` as `<plugin-root>/scripts/amc_check.py`, and lines 97, 121 and 224 and the controller prompts call it.",
+      "fix": "Write the new `<check>` command into host-codex.md and extend the test to every `<plugin-root>/` and `<common-root>/` path and every deleted file name in skills, agents, references, templates and script string literals, resolved against both the checkout and the built package."
+    },
+    {
+      "severity": "MINOR",
+      "file": "docs/supporting/vendor-split-codex/plan.md",
+      "line": 94,
+      "problem": "Checking baseline Claude file hashes does not detect files added under claude/ (bytecode, test scratch or stray writes), which RULE-37 forbids just as much.",
+      "fix": "Also compare the complete claude/ file set (tracked, untracked and ignored) against baseline.json and fail on any addition or deletion."
+    },
+    {
+      "severity": "MINOR",
+      "file": "docs/supporting/vendor-split-codex/plan.md",
+      "line": 100,
+      "problem": "S1-L1-2 leaves pre-split projects unmigrated, but no test shows that a project created by the baseline Codex edition (its amc.json, amc-codex.json grant, laps and lap-N.meta.json) still resumes once common's checker reads it.",
+      "fix": "Add a fixture project created by baseline 1609bd06 and run status, raw and effective settings, dirty and a new review lap through the new loader, asserting it works without migration."
+    },
+    {
+      "severity": "MINOR",
+      "file": "docs/supporting/vendor-split-codex/plan.md",
+      "line": 41,
+      "problem": "Deleting Codex's defaults for the common keys (send_backs, review_laps, caps, stops, risk_check) silently changes new-project settings wherever the baseline Codex values differ from common/defaults.json.",
+      "fix": "Diff the baseline Codex values against common/defaults.json and record each difference, or that there are none, in the adoption map and the handoff to Claude."
+    },
+    {
+      "severity": "MINOR",
+      "file": "docs/supporting/vendor-split-codex/plan.md",
+      "line": 51,
+      "problem": "Host-package and common-root inputs live in the cache, so committed lap metadata that records their absolute paths points a later reader at a machine-specific location they cannot resolve.",
+      "fix": "Record each such input as a root label, root-relative path and content hash, plus the package manifest hash, never the absolute cache path."
+    },
+    {
+      "severity": "MINOR",
+      "file": "docs/supporting/vendor-split-codex/plan.md",
+      "line": 109,
+      "problem": "Saving 'complete failure streams' from this work's review transport into docs/supporting/ can commit tokens or account data from authentication errors, against RULE-17.",
+      "fix": "Keep raw streams in the ignored private directory and commit only a copy that has been scanned and redacted for secrets, noting the redaction in the record."
+    },
+    {
+      "severity": "MINOR",
+      "file": "docs/supporting/vendor-split-codex/plan.md",
+      "line": 91,
+      "problem": "Codex loads project-local config only for trusted projects and records that trust in user config, so a fixture probe that changes no global setting may never load the profile and pass without testing anything.",
+      "fix": "State how the fixture loads the profile without writing user config, add a negative control showing the same claude/ write succeeds without the profile, and record repository-local loading and trust as unprobed if the probe cannot exercise them."
+    }
+  ]
+}

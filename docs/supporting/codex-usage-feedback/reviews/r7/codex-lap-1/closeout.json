@@ -1,0 +1,38 @@
+{
+  "subject": "R7/codex",
+  "state": "ready under release-readiness-v1; committed checker passed",
+  "raw_verdict": "ready with edits",
+  "reviewed_source": "9aa90f3512f5eb6d6f2e11cbe233df1c495ab212",
+  "product_candidate": "bfcac2d762d6afd8187abe6e2d75c15505a0a9b2",
+  "reviewer": {
+    "provider": "claude",
+    "model": "claude-opus-5-5",
+    "effort": "xhigh",
+    "session_id": "0d78a141-5b8c-4043-9141-7f3a76e6923c"
+  },
+  "resolved": [],
+  "policy_deferred": [
+    "L1-1",
+    "L1-2",
+    "L1-3",
+    "L1-4",
+    "L1-5"
+  ],
+  "raw_blocking_effectively_deferred": [
+    "L1-1"
+  ],
+  "laps_used": 1,
+  "lap_limit": 5,
+  "further_review_due": false,
+  "triage_sha256": "d0d2127ec632a4a9633c67a4a5f12ddcb3bff2894cb8ecf3df8abd3100f438df",
+  "frozen_document_unchanged": true,
+  "companion": "docs/supporting/codex-usage-feedback/resumption-2026-11-16/delivery-closeout.md",
+  "qualification": "current product declined/unrun/unverified",
+  "RC3_aggregate_settled": false,
+  "owner_acceptance": false,
+  "usage_note": "Native session usage reported 0% without a reset. Missing reset preserved as unknown; existing selection policy admitted preferred Claude. No quota extension or model probe.",
+  "readiness_validation": {
+    "path": "docs/supporting/codex-usage-feedback/resumption-2026-11-16/final-review-validation.json",
+    "sha256": "d629e2ff9f253f18c7eb5120734d8e19c265a083609df278e55248a95c113a4e"
+  }
+}

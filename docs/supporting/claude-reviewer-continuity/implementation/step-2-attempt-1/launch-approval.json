@@ -1,0 +1,23 @@
+{
+  "state": "approved-for-scoped-launch",
+  "prepared_revision": "cfa3ecdc",
+  "action": "launch native Claude Code for RC2 step2 sizing/forecast only",
+  "request": "docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/request.json",
+  "prompt": "docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/prompt.md",
+  "destination": "Anthropic via native Claude Code",
+  "payload": "AMC approved plan, prior review/observation records, and necessary repository source excerpts for the exact section12 inventory; no foreign owner notes or credentials",
+  "automatic_review": "rejected",
+  "automatic_review_reason": "Launching the native Claude session will transmit private repository plans, records, and source material to an external service; the user authorized using Claude generally but did not explicitly authorize this specific sensitive payload and destination.",
+  "native_session_started": false,
+  "native_calls": 0,
+  "owner_question_verbatim": "May I send the prepared AMC sizing inputs—its approved plan, review records and necessary repository source excerpts—to Anthropic through Claude Code for step 2? The exact request is signed at cfa3ecdc in implementation/step-2-attempt-1/prompt.md. This session will produce the packet-size estimate and forecast, with no product edits.",
+  "options": [
+    "Approve the Claude sizing session (Recommended)",
+    "Keep the repository data local"
+  ],
+  "owner_answer": "Yes, you may send the prepared sizing inputs",
+  "no_workaround_attempted": true,
+  "next_action": "Refresh normal Claude usage, verify the pinned inputs and launch the prepared step2 session once.",
+  "approval_scope": "The exact prepared step2 prompt and inventory signed at cfa3ecdc, sent to Anthropic via native Claude Code. No product edits or new native Codex calls.",
+  "approval_prompt_sha256": "518710afa47859a5ba3d85f7328eb88b7e188e948d7689f7b9a39e7b92d6559d"
+}

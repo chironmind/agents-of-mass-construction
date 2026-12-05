@@ -1,0 +1,17 @@
+{
+  "subject": "R6",
+  "lap": 2,
+  "limit": 5,
+  "baseline_product": "9ff7fe2a50043d8be078f63ab3652463de98768c",
+  "measured_current_inputs_bytes": 560623,
+  "planned_growth": {
+    "complete_source_and_diff_corrections": 8000,
+    "triage_validation_instruction_growth": 10000
+  },
+  "transport_reserve": 12000,
+  "estimate_total": 590623,
+  "ceiling": 600000,
+  "state": "fits",
+  "scope": "Fix R6 L1-1 ordinary SVG namespace false refusal and L1-2 nested visual-brief record scope; defer L1-3 through L1-5. No native self-test or new subject. Exact actual packet must be measured before dispatch.",
+  "authority_selection": "Exact C1,C2,C4 and P6/P7 plan/owner requirements retained; unrelated P0-P2 implementation and C3 implementation detail omitted, original review schedule/approval/policy retained."
+}

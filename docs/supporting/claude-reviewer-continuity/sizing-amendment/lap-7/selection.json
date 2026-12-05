@@ -1,0 +1,699 @@
+{
+ "type": "rc2-code three-child split (2+2+1): deterministic source-selection definitions (lap 7; bound by sha256 at adoption; in every child packet)",
+ "pinned_revision": "dd7e65cc976fdea4e10a3a5e2e60c69809e4293c",
+ "product_trees": {
+  "claude": "51e7cd493133e611a76af45ebff28982015f0547",
+  "common": "a778d0b835414987397e237019cd4c3376440e9b",
+  "codex": "ae1b9e42915aff6058b503d57503f27ea69a10cf"
+ },
+ "plan": {
+  "path": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/lap-7/candidate.md",
+  "sha256": "b6ee785a30eded42e19deea71cc4096d6a8a89ddc37e005c05e70a71cebb737d",
+  "lines": 1151
+ },
+ "rules": {
+  "ranges": "inclusive original line numbers at the bound revision; every omitted range is listed with its byte count and sha256",
+  "union": "every plan line is quoted in at least one of the three children except lines 818-866 (section 10 step 1: the completed pre-code observation definitions (O2 PASS, signed); their outcomes are the supplied O1/O2 records; omitted in both children); every RC2-relevant parent line is quoted in at least one of the three children",
+  "json": "kept keys complete; every other top-level or kept-parent block is listed by sha256 of its canonical JSON",
+  "python_selection": "select_sources.py at the bound commit: roots = declared names, names the other part references (mod.X or from-imports) and definitions whose string constants hold a contract token; plus complete direct function references of every root; plus the transitive closure of every module-level value, import and class read by any selected definition, all complete. Deeper function bodies are named with line ranges (quoted complete in the defining child). A missing root or an unquoted read is refused; over the allowance the selection stops before dispatch. Before selecting, every declared root and every consumer reference (per module) must resolve, or the surface is refused; only not_yet_written modules, all absent together, may be allowance placeholders, and only before code",
+  "requirements": "adopted mode: the committed sizing-amendment/amended-requirements.md whose bytes, and those of the declaration, this file, the proposal, the decision and the base plan, equal adoption.json's bindings and equal the proposal's marked requirements part; draft mode (no adoption record): that marked part's exact bytes, which adoption must bind unchanged",
+  "binding": "rc2_code_split: authority from the verified adoption (declaration, selection, mechanism); required inputs derived per child and lap (per_lap), equal exactly; admission (binding, mechanism, packet digest) persisted before any send; rc2_code_dispatch records and settles only the verified canonical lap files",
+  "child_checks": "names and outcomes only, no timings or ids",
+  "context": "every assembled lap packet computes its own maximal and context-limited chunk counts and envelope overhead"
+ },
+ "inputs_dir": "docs/supporting/claude-reviewer-continuity/reviews/<subject>-lap-<n>/inputs/",
+ "transport": {
+  "subject": "rc2-code-transport",
+  "plan_quote": [
+   [
+    7,
+    12
+   ],
+   [
+    143,
+    234
+   ],
+   [
+    249,
+    292
+   ],
+   [
+    320,
+    592
+   ],
+   [
+    598,
+    633
+   ],
+   [
+    646,
+    773
+   ],
+   [
+    801,
+    817
+   ],
+   [
+    867,
+    894
+   ],
+   [
+    1072,
+    1083
+   ],
+   [
+    1114,
+    1151
+   ]
+  ],
+  "plan_omit": [
+   [
+    1,
+    6,
+    "frontmatter: quoted in host"
+   ],
+   [
+    13,
+    142,
+    "sections 1-2, history and interview: quoted in host"
+   ],
+   [
+    235,
+    248,
+    "section 4 records list: work records, quoted in host"
+   ],
+   [
+    293,
+    319,
+    "6.1 host file: host"
+   ],
+   [
+    593,
+    597,
+    "6.10 fallback: host"
+   ],
+   [
+    634,
+    645,
+    "section 7 in this work: work reviewers, quoted in host"
+   ],
+   [
+    774,
+    800,
+    "tests 16-20: host"
+   ],
+   [
+    818,
+    866,
+    "section 10 step 1: the completed pre-code observation definitions (O2 PASS, signed); their outcomes are the supplied O1/O2 records; omitted in both children"
+   ],
+   [
+    895,
+    931,
+    "section 11 steps: process, quoted in host"
+   ],
+   [
+    932,
+    1071,
+    "section 12, gate rules, ownership and settlement: replaced or amended by A1-A5; quoted in host"
+   ],
+   [
+    1084,
+    1113,
+    "RC3 needs and later continuation: host"
+   ]
+  ],
+  "parent_quote": [
+   [
+    76,
+    189
+   ]
+  ],
+  "o1": {
+   "from": "docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/excerpts/rc2-protocol-observation.substituted.json",
+   "drop": [
+    "o1",
+    "plan_checks",
+    "blockers",
+    "corrections_needed",
+    "non_blocking_observations",
+    "o0.exec_surface",
+    "o0.continuation",
+    "o0.matches_rc1_schema_facts"
+   ],
+   "why": "step-1 observation at the inherited binding and its stop narrative: O2 re-ran O1's scope at the same codex-cli 0.167.2 with the bound profile; plan section 1 (in host) restates B1, B2 and C1; o0.exec_surface, o0.continuation and o0.matches_rc1_schema_facts are quoted complete in host"
+  },
+  "fixed": [
+   "common/CHARTER.md",
+   "common/schemas/review.schema.json",
+   "docs/supporting/codex-usage-feedback/review_ledger.py",
+   "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-7/rc2_code_split.py",
+   "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/rc2-code-split-declaration.json",
+   "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-7/selection.json",
+   "docs/supporting/claude-reviewer-continuity/astra-model-amendment/adoption.json",
+   "docs/supporting/claude-reviewer-continuity/astra-model-amendment/plan-review-validation.json",
+   "docs/supporting/claude-reviewer-continuity/astra-model-amendment/allowance-decision.md",
+   "docs/supporting/claude-reviewer-continuity/approval.json",
+   "docs/supporting/claude-reviewer-continuity/rc2-protocol-observation-2.json",
+   "docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/excerpts/amc-check-interfaces.md",
+   "claude/scripts/amc_codex_rpc.py",
+   "claude/scripts/amc_codex_review.py",
+   "claude/tests/test_codex_review.py"
+  ],
+  "generated": [
+   "plan.md",
+   "parent.md",
+   "o1.json",
+   "host-surface.txt",
+   "instructions.txt",
+   "check-results.txt",
+   "amended-requirements.md",
+   "adoption.json",
+   "decision.md"
+  ],
+  "checks": {
+   "scope": "claude/tests/test_codex_review.py",
+   "allowance": 10000
+  },
+  "surfaces": [
+   {
+    "of": [
+     "claude/scripts/amc_host.py"
+    ],
+    "names": [
+     "_usage_paths",
+     "read_windows"
+    ],
+    "referenced_from": {
+     "paths": [
+      "claude/scripts/amc_codex_review.py",
+      "claude/scripts/amc_codex_rpc.py"
+     ],
+     "module": "amc_host"
+    },
+    "tokens": [],
+    "growth_allowance": 7000,
+    "output": "host-surface.txt",
+    "kind": "python"
+   }
+  ],
+  "laps": 2
+ },
+ "host": {
+  "subject": "rc2-code-host",
+  "plan_quote": [
+   [
+    1,
+    151
+   ],
+   [
+    168,
+    319
+   ],
+   [
+    470,
+    534
+   ],
+   [
+    551,
+    681
+   ],
+   [
+    774,
+    817
+   ],
+   [
+    867,
+    1151
+   ]
+  ],
+  "plan_omit": [
+   [
+    152,
+    167,
+    "section 3 item 3 transport mechanism bullets: quoted in transport"
+   ],
+   [
+    320,
+    469,
+    "6.2-6.5 transport internals: transport"
+   ],
+   [
+    535,
+    550,
+    "6.8 attempts and recovery: transport"
+   ],
+   [
+    682,
+    773,
+    "tests 1-15: transport"
+   ],
+   [
+    818,
+    866,
+    "section 10 step 1: the completed pre-code observation definitions (O2 PASS, signed); their outcomes are the supplied O1/O2 records; omitted in both children"
+   ]
+  ],
+  "parent_quote": [
+   [
+    1,
+    75
+   ],
+   [
+    190,
+    303
+   ],
+   [
+    331,
+    350
+   ]
+  ],
+  "parent_omit": [
+   [
+    76,
+    189,
+    "session contract and budgets: transport"
+   ],
+   [
+    304,
+    330,
+    "R2-I amendment: no RC2 relevance"
+   ]
+  ],
+  "o1_keep": [
+   [
+    "identities"
+   ],
+   [
+    "o0",
+    "exec_surface"
+   ],
+   [
+    "o0",
+    "continuation"
+   ],
+   [
+    "o0",
+    "matches_rc1_schema_facts"
+   ]
+  ],
+  "o2_keep": [
+   [
+    "identities"
+   ],
+   [
+    "observer"
+   ],
+   [
+    "boundary"
+   ],
+   [
+    "o2",
+    "thread_start"
+   ],
+   [
+    "o2",
+    "seal"
+   ],
+   [
+    "o2",
+    "rollout"
+   ],
+   [
+    "o2",
+    "final_recheck"
+   ],
+   [
+    "o2_failure_conditions"
+   ],
+   [
+    "limits"
+   ]
+  ],
+  "interfaces": [
+   "_parse_list",
+   "parse_frontmatter",
+   "parse_frontmatter_text",
+   "validate_meta",
+   "cmd_review"
+  ],
+  "fixed": [
+   "common/CHARTER.md",
+   "common/schemas/review.schema.json",
+   "docs/supporting/codex-usage-feedback/review_ledger.py",
+   "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-7/rc2_code_split.py",
+   "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/rc2-code-split-declaration.json",
+   "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-7/selection.json",
+   "docs/supporting/claude-reviewer-continuity/astra-model-amendment/adoption.json",
+   "docs/supporting/claude-reviewer-continuity/astra-model-amendment/plan-review-validation.json",
+   "docs/supporting/claude-reviewer-continuity/astra-model-amendment/allowance-decision.md",
+   "docs/supporting/claude-reviewer-continuity/approval.json",
+   "docs/supporting/codex-usage-feedback/reviewer-continuity/claude-handoff.md",
+   "docs/supporting/codex-usage-feedback/reviewer-continuity/approval.json",
+   "docs/supporting/codex-usage-feedback/reviewer-continuity/claude-protected-wording.diff",
+   "claude/scripts/amc_host.py",
+   "claude/tests/test_usage.py",
+   "docs/supporting/claude-reviewer-continuity/rc2-native-qualification.json",
+   "docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/excerpts/rc1-continuity.json"
+  ],
+  "generated": [
+   "plan.md",
+   "parent.md",
+   "o1.json",
+   "o2.json",
+   "interfaces.md",
+   "change-map.diff",
+   "instructions.txt",
+   "check-results.txt",
+   "amended-requirements.md",
+   "adoption.json",
+   "decision.md",
+   "transport-surface.txt",
+   "docs-surface.txt"
+  ],
+  "checks": {
+   "scope": "every other claude/ test, the common and codex suites, plugin validate and details, the inventory check",
+   "allowance": 10000
+  },
+  "change_map": "zero-context hunks of base-to-candidate for its owned files",
+  "interfaces_main": [
+   [
+    "the review subparser",
+    "    p = sub.add_parser(\"review\")\n",
+    "    p = sub.add_parser("
+   ],
+   [
+    "host register merge and dispatch",
+    "    host_commands = _hook(\"register\")",
+    null
+   ]
+  ],
+  "surfaces": [
+   {
+    "of": [
+     "claude/scripts/amc_codex_review.py",
+     "claude/scripts/amc_codex_rpc.py"
+    ],
+    "names": [],
+    "referenced_from": {
+     "paths": [
+      "claude/scripts/amc_host.py"
+     ],
+     "module": [
+      "amc_codex_review",
+      "amc_codex_rpc"
+     ]
+    },
+    "tokens": [
+     "codex-review",
+     "codex-qualify",
+     "cmd_review_bound",
+     "ok ",
+     "import ",
+     "unqualified:",
+     "running ",
+     "recovery-needed ",
+     "stop:",
+     "FAIL ",
+     "claude-app-server-v1",
+     "manifest.json",
+     "meta.json",
+     "recording.json",
+     "claude-edition-codex-",
+     "review-profiles",
+     "claude-edition-reviewer-cwd",
+     "AMC_CLAUDE_REVIEWER_CWD",
+     "amc-claude"
+    ],
+    "allowance": 20000,
+    "over_allowance": "stop before dispatch; regenerate the forecast; never cut",
+    "output": "transport-surface.txt",
+    "kind": "python"
+   },
+   {
+    "output": "docs-surface.txt",
+    "kind": "docs",
+    "sections": {
+     "claude/reference/host-claude.md": [
+      "## Review lap",
+      "## Host-specific files"
+     ]
+    },
+    "complete": [
+     "claude/GLOSSARY.md",
+     "claude/tests/test_host_layer.py"
+    ],
+    "growth_allowance": 14000,
+    "why": "cross-part review of the host file, glossary and test 19 against both code children; growth = the docs growth allowances that can land there (8,000 + 2,000 + 4,000)"
+   }
+  ],
+  "laps": 2,
+  "change_map_owned": [
+   "claude/scripts/amc_host.py",
+   "claude/tests/test_usage.py"
+  ]
+ },
+ "both": {
+  "allowances": {
+   "instructions": {
+    "bytes": 4000,
+    "drafts": {
+     "transport": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-7/instructions-transport.draft.txt",
+     "host": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-7/instructions-host.draft.txt",
+     "docs": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-7/instructions-docs.draft.txt"
+    },
+    "history": "earlier drafts are history only; the lap-7 drafts are byte-identical to lap 5"
+   },
+   "adoption_record": {
+    "bytes": 3000,
+    "actual": "docs/supporting/claude-reviewer-continuity/sizing-amendment/adoption.json"
+   },
+   "owner_decision": {
+    "bytes": 2000,
+    "actual": "docs/supporting/claude-reviewer-continuity/sizing-amendment/decision.md"
+   },
+   "findings_and_responses": {
+    "bytes": 15000,
+    "per": "earlier lap",
+    "enforced_by": "rc2_code_split.bind"
+   }
+  },
+  "requirements": {
+   "adopted": "docs/supporting/claude-reviewer-continuity/sizing-amendment/amended-requirements.md",
+   "draft": "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-7/candidate-proposal.md"
+  },
+  "not_in_child_packets": {
+   "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-7/mechanism.json": "work orchestration binding: sha256 of the controller, dispatcher, split helper, guard, assembler, ledger and loaded producer modules, plus the work route; bound by adoption.json; copied into admission.json and the execution manifest; verified at admission, record and settlement",
+   "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-7/rc2_code_review.py": "work controller; bound by mechanism.json",
+   "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-7/rc2_code_dispatch.py": "work-route acceptance and settlement; bound by mechanism.json",
+   "docs/supporting/claude-reviewer-continuity/native-entry-amendment/request_bytes.py": "work transport guard, unchanged; bound by mechanism.json",
+   "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-3/select_sources.py": "selection tool, unchanged: its output is a committed child input bound in admission.json; its digest is in estimate.json"
+  }
+ },
+ "modules": {
+  "amc_host": "claude/scripts/amc_host.py",
+  "amc_codex_review": "claude/scripts/amc_codex_review.py",
+  "amc_codex_rpc": "claude/scripts/amc_codex_rpc.py"
+ },
+ "not_yet_written": [
+  "claude/scripts/amc_codex_rpc.py",
+  "claude/scripts/amc_codex_review.py",
+  "claude/tests/test_codex_review.py"
+ ],
+ "modes": {
+  "draft": "pre-adoption: revision defaults to pinned_revision; lap-7 files from the working tree; requirements = marked part; adoption and decision at their allowances; labelled DRAFT",
+  "adopted": "explicit committed revision: every input from it; working lap-7 copies must equal it; rc2_code_split.adopted, the binding paths and the mechanism record must verify; no draft fallback",
+  "baseline": "product_trees are checked independently of the measurement revision"
+ },
+ "per_lap": {
+  "1": "fixed + generated (inputs_dir for this lap)",
+  "2": "lap 1 plus, for each earlier lap k, findings-lap-<k>.json (derived by rc2_code_split.findings_extract from the committed ledger, record and reply, verified by recomputation) and the author responses.md; extract plus responses at most 15,000 bytes per earlier lap, refused rather than truncated; full signed review records stay outside the packet",
+  "3": {
+   "rule": "lap 2 (with every earlier extract) plus the L2-to-L3 fix change map; RULE-12 findings-and-fix scope with the complete fixed and generated inventory, current bodies complete",
+   "fix": "fix-change-map.diff",
+   "fix_bound": "removed lines verbatim plus hunk references: under the plan fix-diff bound (added + removed <= 2 x 30,000) with net growth 30,000, removed <= 15,000; plus 15,000 for hunk headers = 30,000"
+  }
+ },
+ "docs": {
+  "subject": "rc2-code-docs",
+  "laps": 1,
+  "plan_quote": [
+   [
+    1,
+    142
+   ],
+   [
+    170,
+    266
+   ],
+   [
+    293,
+    319
+   ],
+   [
+    617,
+    633
+   ],
+   [
+    646,
+    681
+   ],
+   [
+    774,
+    817
+   ],
+   [
+    867,
+    894
+   ],
+   [
+    1041,
+    1151
+   ]
+  ],
+  "plan_omit": [
+   [
+    143,
+    169,
+    "section 3 items 1-4: transport and host"
+   ],
+   [
+    267,
+    292,
+    "section 5: transport and host"
+   ],
+   [
+    320,
+    616,
+    "6.2-6.11: transport and host"
+   ],
+   [
+    634,
+    645,
+    "7 in this work: host"
+   ],
+   [
+    682,
+    773,
+    "tests 1-15: transport"
+   ],
+   [
+    818,
+    866,
+    "section 10 step 1: completed, signed pre-code definitions; outcomes in O1/O2"
+   ],
+   [
+    895,
+    1040,
+    "11-12: host"
+   ]
+  ],
+  "parent_quote": [
+   [
+    1,
+    75
+   ],
+   [
+    190,
+    303
+   ],
+   [
+    331,
+    350
+   ]
+  ],
+  "parent_omit": [
+   [
+    76,
+    189,
+    "session contract and budgets: transport"
+   ],
+   [
+    304,
+    330,
+    "R2-I amendment: no RC2 relevance"
+   ]
+  ],
+  "o1_keep": [
+   [
+    "identities"
+   ],
+   [
+    "o0",
+    "exec_surface"
+   ],
+   [
+    "o0",
+    "continuation"
+   ]
+  ],
+  "o2_keep": [
+   [
+    "identities"
+   ],
+   [
+    "observer"
+   ],
+   [
+    "boundary"
+   ],
+   [
+    "o2",
+    "thread_start"
+   ],
+   [
+    "limits"
+   ]
+  ],
+  "surfaces": [],
+  "change_map_owned": [
+   "claude/CHARTER.md",
+   "claude/reference/host-claude.md",
+   "claude/GLOSSARY.md",
+   "claude/AGENTS.md",
+   "claude/tests/test_host_layer.py"
+  ],
+  "fixed": [
+   "common/CHARTER.md",
+   "common/schemas/review.schema.json",
+   "docs/supporting/codex-usage-feedback/review_ledger.py",
+   "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-7/rc2_code_split.py",
+   "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-4b/rc2-code-split-declaration.json",
+   "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-7/selection.json",
+   "docs/supporting/claude-reviewer-continuity/astra-model-amendment/adoption.json",
+   "docs/supporting/claude-reviewer-continuity/astra-model-amendment/plan-review-validation.json",
+   "docs/supporting/claude-reviewer-continuity/astra-model-amendment/allowance-decision.md",
+   "docs/supporting/claude-reviewer-continuity/approval.json",
+   "docs/supporting/codex-usage-feedback/reviewer-continuity/claude-handoff.md",
+   "docs/supporting/codex-usage-feedback/reviewer-continuity/approval.json",
+   "docs/supporting/codex-usage-feedback/reviewer-continuity/claude-protected-wording.diff",
+   "claude/CHARTER.md",
+   "claude/reference/host-claude.md",
+   "claude/GLOSSARY.md",
+   "claude/AGENTS.md",
+   "claude/tests/test_host_layer.py",
+   "docs/supporting/claude-reviewer-continuity/rc2-native-qualification.json",
+   "docs/supporting/claude-reviewer-continuity/implementation/step-2-attempt-1/excerpts/rc1-continuity.json"
+  ],
+  "generated": [
+   "plan.md",
+   "parent.md",
+   "o1.json",
+   "o2.json",
+   "change-map.diff",
+   "instructions.txt",
+   "check-results.txt",
+   "amended-requirements.md",
+   "adoption.json",
+   "decision.md"
+  ],
+  "checks": {
+   "scope": "claude/tests/test_host_layer.py, plugin validate and details",
+   "allowance": 10000
+  },
+  "review_point": "once, at the frozen final candidate, after transport and host are ready there"
+ },
+ "schedule": "C1: transport L1 alone (and host L1 only once transport is ready or has one lap left, at the same tree); after any repair both code children review the new tree; docs L1 once at the frozen final candidate where both are ready; any later product change stales every ready lap; a needed follow-up without a lap goes to the owner",
+ "ledger": "docs/supporting/claude-reviewer-continuity/reviews/<subject>-ledger.json",
+ "work_base": "docs/supporting/claude-reviewer-continuity"
+}

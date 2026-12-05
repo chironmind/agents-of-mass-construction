@@ -1,0 +1,40 @@
+{
+  "verdict": "not ready",
+  "resolved": [
+    {
+      "finding": 1,
+      "status": "RESOLVED",
+      "evidence": "amc_pbbm.py:130 creates Execution(public=False) and prepare (amc_pbbm.py:105-107, 114-115) requires main:docs/supporting/temp/.gitignore before any log is opened; test_pbbm.py:90-99 holds a private log open through every stage clean check and the merge's switch to main (asserted clean at test_pbbm.py:77-80), and test_pbbm.py:203-210 blocks a phase-branch-only layout before logging."
+    }
+  ],
+  "findings": [
+    {
+      "severity": "BLOCKING",
+      "file": "codex/scripts/amc_pbbm.py",
+      "line": 79,
+      "problem": "Relay.question raises Pending on any unusable line (blank, malformed or mis-escaped JSON, wrong ID, empty answer); during a stage this goes through amc_rpc.py:72-77, and AppServer.close (amc_rpc.py:123-130) kills the live stage thread and its workers. Because the relay hand-escapes JSON inside the write-stdin argument (host-codex.md:174-176), one relay slip forces recovery confirmation and a fresh stage, contrary to plan.md:38-39.",
+      "fix": "Loop in Relay.question: on a blank, malformed, wrong-ID or empty-answer line, emit a `rejected` event and re-emit the same question, raising Pending only on EOF or oversize; update test_pbbm.py:228-236 to match."
+    },
+    {
+      "severity": "MINOR",
+      "file": "codex/scripts/amc_run.py",
+      "line": 240,
+      "problem": "The chain record persists in the common-dir controller state, so at a later invocation a saved guided chain whose phase differs from active_phase returns 'done' before any dispatch or setup question (e.g. after a Claude round trip, since amc_manage.py:315 resets mode to guided, or after the retained terminal controller finishes the merge), forcing another PBBM invocation; the same saved guided chain also skips reuse of a valid grant at line 226.",
+      "fix": "Return 'done' on a guided phase change only after this invocation dispatched a stage; otherwise (or when grant_valid is true for a saved guided chain) discard the saved chain and continue to grant reuse/setup."
+    },
+    {
+      "severity": "MINOR",
+      "file": "codex/skills/pbbm/SKILL.md",
+      "line": 16,
+      "problem": "The rewrite removed the instruction that invocation text is the command argument and amc_pbbm.py accepts none, while session.md:427 still routes a pbbm spec-revision argument through stages/spec.md, so `$amc:pbbm <revision>` now silently launches the chain (possibly one-shot) on the unrevised spec.",
+      "fix": "In SKILL.md, when invocation text requests a spec change, preserve it and name the spec-revision route from session.md:427 instead of launching the controller."
+    },
+    {
+      "severity": "MINOR",
+      "file": "docs/supporting/codex-plugin/pbbm-continuation/validation.md",
+      "line": 42,
+      "problem": "The record only says the second full-suite log was 'inspected' and nowhere records the installed-0.1.1 and original-Claude baseline hash verification required by plan.md:108-109, so the committed evidence does not support the 155-test pass or the no-modification requirement.",
+      "fix": "Record the test command and result (155 passed) and the before/after hashes of the installed 0.1.1 package and the original Claude edition in validation.md."
+    }
+  ]
+}

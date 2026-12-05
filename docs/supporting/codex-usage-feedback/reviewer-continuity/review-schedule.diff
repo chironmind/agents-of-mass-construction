@@ -1,0 +1,31 @@
+--- a/docs/supporting/codex-usage-feedback/review-subjects.md
++++ b/docs/supporting/codex-usage-feedback/review-subjects.md
+@@ -29,7 +29,7 @@
+ | R2-A / change | RULE-3 route | Shared split/admission/status/procedure and common tests; complete changed common source and host-boundary context | Before R2-B; all three suites separately; no shared landing | 1–3, from R2 parent |
+ | R2-B / change | RULE-3 route | Codex budget/assembler/preflight/settings and associated tests; C3 and reviewed shared API | Before R2-I; all three suites and actual qualification; no landing | 1–3, from R2 parent |
+ | R2-I / change, cross-part | RULE-3 route | Complete interface-relevant common/host code, integration test changes, component proofs and exact integration fixes | Required R2 aggregate gate before P3; all three suites and synthetic in-flight/partition continuity | 1–3, from R2 parent |
+-| R3 / change | Claude | P3 resolver/shared command changes, shared procedure/template changes, fixture host and tests; C1 plus approved amendments | Before P4. Common/legacy suites must pass; no shared landing yet | 1–5 |
++| R3 / change | Claude | P3 resolver/shared command changes, shared procedure/template changes, fixture host and tests; C1 plus approved amendments | After R2 and, when continuity is adopted, RC1–RC3 settlement; before P4. Common/legacy suites must pass; no shared landing yet | 1–5 |
+ | R4 / change | Claude | P4 Codex caller/adaptor/authority/package changes and tests; C1, R3 API and required shared context; controller legacy/nested proofs | Before Claude's P5 implementation. Pending cross-edition qualification is explicit; no landing | 1–5 |
+ | R5 / change | Codex | P5 Claude adapter diff/full changed files, Claude-approved adapter plan and common API, tests and legacy/nested proofs | After Claude's separately reviewed/maintainer-approved adapter plan; before integration gate | 1–5 |
+ | RI / change | Both, separate verdicts | P3–P5 integration: full interface-relevant common/host code, contract delta, composed integration diff, both-direction takeover and stale-state/identity/marker tests; component review dispositions | After R3/R4/R5 pass, before P6 or any shared landing | 1–5 per provider, independently recorded |
+@@ -67,3 +67,19 @@
+ proposal; no silent truncation, cap change, lap reset or additional allowance. See the
+ bound proposal and entry policy for the exact conditions. This exception does not
+ apply before its actual owner approval and unchanged independent ready review exist.
++
++
++Reviewer-continuity ordering is activated only by an actual maintainer decision adopting
++`reviewer-continuity/plan.md` and binding `reviewer-continuity/review-schedule.diff` by
++hash. An approval of only the separate I inventory amendment does not activate it.
++When active, the serial order is P2 settlement, RC1–RC3 settlement, then P3–P7. RC
++settlement requires its approved component and both `RC-integration/codex` and
++`RC-integration/claude` verdicts, no outstanding required fixes/follow-up, qualification
++and all three suites. P3 pins that settled source; its later subjects review every new
++or rebased byte and RC interaction. No interleaved implementation lineage is authorized,
++and earlier verdicts never certify later bytes. This changes no R0/R2/RI allocation.
++If continuity is deferred, only separately approved I inventory changes apply and P3–P7
++follow the original gates. RC may restart after intervening work only under an updated
++reviewed and maintainer-approved ordering pinned to that settled source. A later deferral
++of an already adopted RC gate requires an explicit recorded maintainer decision; it is
++not inferred from unavailable continuation or a stalled review.

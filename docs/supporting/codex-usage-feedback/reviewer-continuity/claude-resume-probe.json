@@ -1,0 +1,337 @@
+{
+  "state": "PASS",
+  "scope": "Three tiny synthetic turns; not an implementation or document review",
+  "execution": "docs/supporting/codex-usage-feedback/dump/reviewer-fallback/native-product-fixture-1/docs/supporting/temp/amc/review-probe-reviewer-continuity-20261113T214848-2c7422c56f3b",
+  "driver_sha256": "52c95a7e1b611a197bff681c606b0a702a62cda1c1be4231e20d418a1a174201",
+  "direction_sha256": "03284c562b3dad546d78be4399d94891b017a34c3ca99cbade424e1ee8b52098",
+  "turns": [
+    {
+      "number": 1,
+      "session_id": "94a5635e-8e28-4bf1-9e70-fa79e85dd918",
+      "native_result_id": "c28f6914-b4d4-455e-ab92-218402aa696a",
+      "resumed": false,
+      "prompt_bytes": 300,
+      "reply": {
+        "verdict": "ready with edits",
+        "resolved": [],
+        "findings": [
+          {
+            "severity": "MINOR",
+            "file": "virtual.txt",
+            "line": 1,
+            "problem": "88361858e20940cca1279506e0ba0433|0|A",
+            "fix": "Continue probe."
+          }
+        ]
+      },
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 3322,
+        "cache_read_input_tokens": 0,
+        "output_tokens": 229,
+        "output_tokens_details": {
+          "thinking_tokens": 57
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 3322,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 229,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 3322,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 3322
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "modelUsage": {
+        "claude-opus-5-5": {
+          "inputTokens": 2,
+          "outputTokens": 229,
+          "cacheReadInputTokens": 0,
+          "cacheCreationInputTokens": 3322,
+          "webSearchRequests": 0,
+          "costUSD": 0.031163999999999997,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 57,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 3322,
+          "canonicalModel": "claude-opus-5-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "native_request_usage": [
+        {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 3322,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 3322
+          },
+          "output_tokens": 4,
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 3322,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 3322
+          },
+          "output_tokens": 4,
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        }
+      ],
+      "raw_sha256": "5e2ed25ea78595917b91f340c2f562a9508387f1f93c4123686bfd98a66c83df"
+    },
+    {
+      "number": 2,
+      "session_id": "94a5635e-8e28-4bf1-9e70-fa79e85dd918",
+      "native_result_id": "aa732f5e-7d3e-47a0-b61f-a733fbf6952e",
+      "resumed": true,
+      "prompt_bytes": 314,
+      "reply": {
+        "verdict": "ready with edits",
+        "resolved": [
+          {
+            "finding": 1,
+            "status": "RESOLVED",
+            "evidence": "Updated to B"
+          }
+        ],
+        "findings": [
+          {
+            "severity": "MINOR",
+            "file": "virtual.txt",
+            "line": 1,
+            "problem": "88361858e20940cca1279506e0ba0433|1|B",
+            "fix": "Continue probe"
+          }
+        ]
+      },
+      "usage": {
+        "input_tokens": 4,
+        "cache_creation_input_tokens": 361,
+        "cache_read_input_tokens": 3322,
+        "output_tokens": 203,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 361,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 4,
+            "output_tokens": 203,
+            "cache_read_input_tokens": 3322,
+            "cache_creation_input_tokens": 361,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 361
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "modelUsage": {
+        "claude-opus-5-5": {
+          "inputTokens": 6,
+          "outputTokens": 432,
+          "thinkingTokens": 57,
+          "cacheReadInputTokens": 3322,
+          "cacheCreationInputTokens": 3683,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 3683,
+          "webSearchRequests": 0,
+          "costUSD": 0.0387924,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "canonicalModel": "claude-opus-5-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "native_request_usage": [
+        {
+          "input_tokens": 4,
+          "cache_creation_input_tokens": 361,
+          "cache_read_input_tokens": 3322,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 361
+          },
+          "output_tokens": 24,
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        }
+      ],
+      "raw_sha256": "613d64574a7099b06662f5c7a4c9ed6615399ca34d95a8a41e69a32444f5d075"
+    },
+    {
+      "number": 3,
+      "session_id": "94a5635e-8e28-4bf1-9e70-fa79e85dd918",
+      "native_result_id": "2d1a445b-1a23-4909-917d-a6293ddf84c8",
+      "resumed": true,
+      "prompt_bytes": 236,
+      "reply": {
+        "verdict": "ready",
+        "resolved": [
+          {
+            "finding": 1,
+            "status": "RESOLVED",
+            "evidence": "88361858e20940cca1279506e0ba0433|2|B"
+          }
+        ],
+        "findings": []
+      },
+      "usage": {
+        "input_tokens": 4,
+        "cache_creation_input_tokens": 309,
+        "cache_read_input_tokens": 3683,
+        "output_tokens": 149,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 309,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 4,
+            "output_tokens": 149,
+            "cache_read_input_tokens": 3683,
+            "cache_creation_input_tokens": 309,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 309
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "modelUsage": {
+        "claude-opus-5-5": {
+          "inputTokens": 10,
+          "outputTokens": 581,
+          "thinkingTokens": 57,
+          "cacheReadInputTokens": 7005,
+          "cacheCreationInputTokens": 3992,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 3992,
+          "webSearchRequests": 0,
+          "costUSD": 0.044996999999999995,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "canonicalModel": "claude-opus-5-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "native_request_usage": [
+        {
+          "input_tokens": 4,
+          "cache_creation_input_tokens": 309,
+          "cache_read_input_tokens": 3683,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 309
+          },
+          "output_tokens": 24,
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        }
+      ],
+      "raw_sha256": "84c307305780f8d823749758d509fa26a60ea96378e8496fcf49a78eb14e121a"
+    }
+  ],
+  "usage_authority": {
+    "normal": "stop: claude_10080 95% resets 1794639600.0",
+    "scoped": "ok",
+    "normal_policy": {
+      "claude_five_hour_max": 90,
+      "claude_weekly_max": 95,
+      "codex_weekly_max": 95,
+      "default_spawn_pct": 2,
+      "default_lap_pct": 1,
+      "save_reserve_pct": 3
+    },
+    "scoped_policy": {
+      "claude_five_hour_max": 100,
+      "claude_weekly_max": 100,
+      "codex_weekly_max": 100,
+      "default_spawn_pct": 0,
+      "default_lap_pct": 0,
+      "save_reserve_pct": 0
+    },
+    "fresh_native_reading": {
+      "source": "Native Claude /usage command; no product content or formal review",
+      "native_output_sha256": "d4604f51c35e335f0c7a4f8cfbfaad7220668b750fcd91344340f81a4f37bc9a",
+      "observed_at": 1794606458.8751316,
+      "observed_lines": [
+        "Current session: 10% used \u00b7 resets Nov 14, 12:40am (Europe/London)",
+        "Current week (all models): 95% used \u00b7 resets Nov 14, 7am (Europe/London)"
+      ],
+      "readings": [
+        [
+          300,
+          10,
+          1794616800.0
+        ],
+        [
+          10080,
+          95,
+          1794639600.0
+        ]
+      ],
+      "normal_admission": "stop: claude_10080 95% resets 1794639600.0",
+      "usage_extension": false,
+      "raw_evidence": "docs/supporting/codex-usage-feedback/dump/reviewer-fallback/claude-usage-refresh-1794606456903816069",
+      "unreported_reset_windows": []
+    },
+    "authority_sha256": "2b0a43d100d2f07da1be11c2df2805979340b06d8f92c95aea2d8c89ff859b9b"
+  },
+  "limitations": "Resumption across three separate Claude processes with tools disabled observed. No production/session-budget qualification, compaction recovery, lost-reply recovery, quota saving or permanent rule change is claimed. Raw per-turn counters retained; current product usage helper is not claimed to aggregate resumed Claude turns correctly."
+}

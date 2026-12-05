@@ -1,0 +1,11 @@
+{
+  "verdict": "ready",
+  "resolved": [
+    {
+      "finding": 1,
+      "status": "RESOLVED",
+      "evidence": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/lap-7/candidate.md:456 requires a bounded wait for complete matching history of every dispatched turn, including the final task_complete, rejects incomplete or expired evidence, and checks unchanged rollout bytes after exit."
+    }
+  ],
+  "findings": []
+}

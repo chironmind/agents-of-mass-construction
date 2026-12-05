@@ -1,0 +1,25 @@
+{
+  "result": "PASS",
+  "scope": "Proposed work-record preparation only; no review dispatched or B/I source changed",
+  "checks": [
+    "Generator and driver compile",
+    "Absent actual owner approval blocks dispatcher authority",
+    "All question bindings match current proposal/preparation",
+    "All required original B/I input files retained in entry estimates",
+    "Original and proposed full-cycle overages disclosed",
+    "Proposed review packet fits with explicit owner/usage/transport allowances"
+  ],
+  "proposed_review_packet_bytes": 469123,
+  "R2_A_completed": 3,
+  "R2_B_completed": 0,
+  "R2_I_completed": 0,
+  "R0_completed": 10,
+  "additional_laps_requested": 0,
+  "question_sha256": "55542be875c0f6ac84723bf3f361fbef09af4a4bc3d113ce7c97ee4acb43be63",
+  "native_source_binding": {
+    "amc_review_codex.py": "e4bba5e9fc9a61554a26e00913305de0c5492fd5c9f5b415ee0e6bfd2057ad8a",
+    "amc_rpc.py": "b51cbb026674c70cadb997cbf7addf19c010458ef2881982647e40c8d3c352f9",
+    "amc_review.py": "2a3fe15ef6a32f9c9e45b3e3d90d58397854e46187915cba91fb37305918ee1f"
+  },
+  "diff_check": "Only generated exact-excerpt empty line labels (N: followed by one space) reported; source unchanged, no unrelated whitespace failures."
+}

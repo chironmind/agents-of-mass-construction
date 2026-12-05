@@ -1,0 +1,16 @@
+{
+  "verdict": "ready",
+  "resolved": [
+    {
+      "finding": 1,
+      "status": "RESOLVED",
+      "evidence": "sizing-projections.json:10-74 reports the reconciled 390,395-byte packet with all eight sizing records and a 4,492-byte proxy exceeding the 4,204-byte repair question; :284-305 adds 32,000 later-authority bytes every lap and leaves minimum headroom of 13,605 bytes under the proposed 500,000-byte ceiling, limited to Claude by sizing-amendment.md:37-42."
+    },
+    {
+      "finding": 2,
+      "status": "RESOLVED",
+      "evidence": "measure_sizing_repair.py:41-50 applies the required 55,197-byte removal, (N-1)\u00d713,000 accumulated full-file growth, current fix/findings allowances and authority reserve, matching sizing-projections.json:295-305 totals of 431,198, 444,198 and 457,198 bytes for laps 3-5 with respective positive headroom of 68,802, 55,802 and 42,802 bytes."
+    }
+  ],
+  "findings": []
+}

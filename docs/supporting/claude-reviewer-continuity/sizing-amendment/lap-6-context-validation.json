@@ -1,0 +1,93 @@
+{
+  "state": "PASS",
+  "revision": "faf6d49f049903dbf0e45a5b50eda32b5cf1c170",
+  "scope": "Unchanged context selection for lap5 findings only; all modified/current files and complete fix states remain full.",
+  "sources": [
+    {
+      "source": "codex/scripts/amc_review_codex.py",
+      "sha256": "15a1252ca090331188fa38f2f9b74bafdd650e925e7a2a8b706026ab28140385",
+      "ranges": [
+        [
+          1,
+          251
+        ]
+      ],
+      "reason": "Complete module configuration and all review producer definitions including run(); unchanged qualify() is omitted because its completed qualified profile is reused, not being requalified by this amendment."
+    },
+    {
+      "source": "codex/scripts/amc_review.py",
+      "sha256": "6da42d8a03946929beb22bf549b991d6cea71aaaa89b02ea69a42704a7efa4c9",
+      "ranges": [
+        [
+          1,
+          24
+        ],
+        [
+          126,
+          154
+        ],
+        [
+          157,
+          164
+        ],
+        [
+          612,
+          617
+        ]
+      ],
+      "reason": "Complete bind_submission, validate_bundle_meta and forbidden_review_sessions producers and imports. Other review entry paths are unchanged and outside this correction; the supplied work controller invokes this exact function."
+    },
+    {
+      "source": "common/scripts/amc_review_policy.py",
+      "sha256": "9875a40657eb3cfcb8b0b63dffff637376360fa33fcd65893c83e92002da48a8",
+      "ranges": [
+        [
+          1,
+          7
+        ]
+      ],
+      "reason": "Complete canonical hash producer used by bind_submission and work_route. Other policy selection functions are unchanged and outside this correction."
+    },
+    {
+      "source": "codex/scripts/amc_review_budget.py",
+      "sha256": "27cee5a60f90f7e6eb386d283ae21eaaa85472673b19126259a52390fa2b4b83",
+      "ranges": [
+        [
+          1,
+          161
+        ]
+      ],
+      "reason": "Complete budget-profile, identity, qualification receipt and admission path; unchanged qualification execution is outside this correction."
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/astra-model-amendment/lap-7/candidate.md",
+      "sha256": "b6ee785a30eded42e19deea71cc4096d6a8a89ddc37e005c05e70a71cebb737d",
+      "ranges": [
+        [
+          132,
+          147
+        ],
+        [
+          470,
+          534
+        ],
+        [
+          932,
+          1083
+        ],
+        [
+          1114,
+          1135
+        ]
+      ],
+      "reason": "Focused authority/profile, metadata/recording, review/budget/forecast/settlement and owner boundaries for the remaining findings. The unchanged ownership partition, product design, source selection and completed observation were supplied previously and introduce no current changes. The complete current amendment and every before/current correction remain supplied."
+    }
+  ],
+  "bindings": {
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-6-native-context.md": "caaaccdf525e4b3184e40a62f2aa33b37583a45c14c1c21565e082d10ae7a9fc",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-6-base-context.md": "07e8b8972db50a8320ae7b20c031c60857b07bfd85fd37e0509bb9f730339c7c",
+    "codex/scripts/amc_evidence.py": "c7c02f27cadddf46cef789ba4625de2a45bd208b61cf8371dec37be8ca5a3b47"
+  },
+  "host_context": "Not sent: unchanged source-selector findings were resolved before lap4; current selector helper remains supplied.",
+  "common_context": "Full work-route common closure supplied; omitted canonical-split paths do not execute for this work. See lap-6-common-context-validation.json."
+}

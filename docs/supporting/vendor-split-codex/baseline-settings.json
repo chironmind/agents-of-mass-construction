@@ -1,0 +1,61 @@
+{
+  "send_backs": 2,
+  "review_laps": 5,
+  "caps": {
+    "spec": 400,
+    "plan": 300,
+    "brief": 150,
+    "closeout": 200,
+    "risks": 150
+  },
+  "models": [
+    "sonnet",
+    "opus",
+    "haiku",
+    "fable",
+    "gpt-6.1-sol",
+    "gpt-6-astra",
+    "gpt-6.1-terra",
+    "gpt-6-sol",
+    "gpt-6-luna"
+  ],
+  "efforts": [
+    "low",
+    "medium",
+    "high",
+    "xhigh",
+    "max"
+  ],
+  "stops": [
+    "plan",
+    "merge"
+  ],
+  "risk_check": "spec-and-plans",
+  "design": "off",
+  "usage": {
+    "claude_five_hour_max": 90,
+    "claude_weekly_max": 95,
+    "codex_weekly_max": 95,
+    "default_spawn_pct": 2,
+    "default_lap_pct": 1,
+    "save_reserve_pct": 3
+  },
+  "roles": {
+    "design_writer": {
+      "model": "gpt-6.1-sol",
+      "effort": "high"
+    },
+    "writer": {
+      "model": "gpt-6.1-sol",
+      "effort": "medium"
+    },
+    "checker": {
+      "model": "gpt-6.1-sol",
+      "effort": "medium"
+    },
+    "scout": {
+      "model": "gpt-6.1-sol",
+      "effort": "medium"
+    }
+  }
+}

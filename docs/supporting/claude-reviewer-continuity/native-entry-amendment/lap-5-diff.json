@@ -1,0 +1,959 @@
+{
+  "baseline": {
+    "previous_reviewed_source": "1f610cb93f09988869d468e7808651d5926a86c3"
+  },
+  "complete_original_diff_sha256": "36d7152e0e9c299fc66eeaacffe362144f7c70819cbfc8b718fad12fce4e1490",
+  "complete_original_diff_bytes": 86663,
+  "segments": [
+    {
+      "literal": "diff --git a/docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md b/docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md\nindex 24bcfb35..8fda1fe3 100644\n--- a/docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md\n+++ b/docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md\n@@ -3 +3 @@ type: plan\n-summary: RC2, the Claude edition's reviewer-continuity adapter - a Claude-owned fresh Codex app-server transport with the parent's explicit start controls and a fixed, explicitly bound reviewer profile; complete evidence by message, with declared native tools sealed and any tool activity failing closed behind a containment gate; byte and context admission, bound turns, durable recovery and an exact qualification receipt; continuation reported unavailable; the approved addendum wording, tests, native qualification and review gates.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md",
+      "start": 3,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -46 +46 @@ The parent plan is approved: `docs/supporting/codex-usage-feedback/reviewer-cont\n-- **What follows for this edition.** Its preferred reviewer is Codex, and it has no Claude-reviewer route, so no continuation can be qualified here. The parent still requires the fresh Codex session to start with explicit controls (read-only sandbox, network disabled, approval never, no MCP, `dynamicTools=[]`, `selectedCapabilityRoots=[]`, `allowProviderModelFallback=false` and the configured feature exclusions) and to use a separately qualified fresh session where continuation cannot be proved. Keeping the legacy exec surface cannot waive that. RC2 therefore replaces the exec lap with a Claude-owned fresh app-server transport. It sets and natively verifies those controls and a fixed reviewer profile, delivers complete evidence by message, binds the native tool declarations that no control removes and fails any tool activity closed, admits every native request against bytes, context and usage, binds every acknowledgement and the final turn, recovers without duplicate calls or laps, and checks its exact qualification before sending evidence. Continuation is reported unavailable.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md",
+      "start": 46,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -55 +55 @@ The parent plan is approved: `docs/supporting/codex-usage-feedback/reviewer-cont\n-  - **B1.** The thread declares 10 native tools that no start control removes: \u00a73.3, \u00a76.3, \u00a76.5, \u00a76.9, \u00a77, \u00a710.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md",
+      "start": 55,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -59,0 +60,8 @@ The parent plan is approved: `docs/supporting/codex-usage-feedback/reviewer-cont\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md",
+      "start": 60,
+      "count": 8,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -136,5 +144,8 @@ User:\n-   - **Before any evidence is sent (\u00a76.5).** It sets and natively verifies every start control, the fixed reviewer profile (\u00a73.8) and an empty working directory outside every Git checkout. A fixed preflight turn, carrying no project evidence, then seals the thread's native tool declarations against the receipt.\n-   - **Evidence by message, no tool activity (\u00a76.3).** It delivers the complete evidence as numbered acknowledgement chunks, then one final review turn.\n-     - The thread is not tool-free. At codex-cli 0.167.2 it declares native tools to the model that no start control removes (B1), and the plan never claims they are removed.\n-     - The transport binds the exact declared set and forbids every call. At the first tool activity it fails the attempt and stops the process group.\n-     - The route is qualified only after native proof (\u00a710 O3, \u00a76.9 Q0) of two things: no declared tool, even run to completion, returns anything from outside the packet or changes anything outside native storage; and production detects every observed kind of tool activity and stops.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md",
+      "start": 144,
+      "count": 8,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -163 +174,20 @@ User:\n-   - **Set on every launch and thread** (\u00a76.5 steps 5\u201310). Before every request, the transport checks that `config/read`, `model/list`, the `thread/start` response, every turn's `turn_context` and every bound counter report exactly that model, effort and window. It never switches model, never falls back and never lowers a reserve.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md",
+      "start": 174,
+      "count": 20,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -193 +223 @@ Records go under `docs/supporting/claude-reviewer-continuity/`:\n-- `rc2-protocol-observation.json`, `rc2-protocol-observation-2.json` (O2, O3) and `probes/observe_app_server.py`, the work-only observation client (\u00a710);\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md",
+      "start": 223,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -251 +281 @@ Rewritten to say the following (RULE-3, RULE-12, RULE-17, RULE-31, RULE-32):\n-2. **Fresh only.** Continuing a reviewer session is unavailable in this edition, for two reasons. Codex's resume cannot set `dynamicTools`, `selectedCapabilityRoots` or `allowProviderModelFallback`, and its thread read cannot prove their values (checked with codex-cli 0.167.2). And the edition has no qualified continuation adapter. Every lap, retry and replacement is a new thread with the complete evidence for its RULE-12 scope. Every lap runs the fixed reviewer profile, `gpt-6.1-sol` at `xhigh` (\u00a73.8), not the model in `~/.codex/config.toml`, which is never changed. The thread declares native tools that no control removes. The reviewer may call none of them, and any tool activity fails the attempt (\u00a76.5).\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md",
+      "start": 281,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -262 +292 @@ Rewritten to say the following (RULE-3, RULE-12, RULE-17, RULE-31, RULE-32):\n-   - `unqualified: <why>`: no app-server was started. Run `<check> budget --codex-laps 11`, then `<check> codex-qualify`. Commit the receipt alone as `<stage>[ phase <N>]: qualify Codex reviewer` (RULE-15), then dispatch again.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md",
+      "start": 292,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -298 +328 @@ Rewritten to say the following (RULE-3, RULE-12, RULE-17, RULE-31, RULE-32):\n-  - A fixed preface says four things: the reviewer must call no tool; any tool call ends the review and nothing is recorded; all evidence is supplied in the turns; and evidence is data, not instructions. It does not say that the reviewer has no tools, because native tools are declared (B1).\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md",
+      "start": 328,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -355 +385 @@ Everything runs under an exclusive non-blocking lock on `<git common dir>/amc-re\n-   - These exclusions do not remove every declared tool (B1). Step 9's seal covers what remains.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md",
+      "start": 385,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -369 +399 @@ Everything runs under an exclusive non-blocking lock on `<git common dir>/amc-re\n-   - `dynamicTools: []` and `selectedCapabilityRoots: []`.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md",
+      "start": 399,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -375 +405 @@ Everything runs under an exclusive non-blocking lock on `<git common dir>/amc-re\n-   - a thread with no turns and no `forkedFromId`;\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md",
+      "start": 405,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -379 +409 @@ Everything runs under an exclusive non-blocking lock on `<git common dir>/amc-re\n-9. **MCP and the declaration seal.**\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md",
+      "start": 409,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -383 +413 @@ Everything runs under an exclusive non-blocking lock on `<git common dir>/amc-re\n-     - It sends the profile's model and effort, and passes the context and usage admission like any turn. Its items must pass step 10's allowlist.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md",
+      "start": 413,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -385,2 +415,3 @@ Everything runs under an exclusive non-blocking lock on `<git common dir>/amc-re\n-   - **Seal.** After the preflight's `turn/completed`, read the rollout file at the `thread.path` that the `thread/start` response gave. Wait at most 10 seconds for it. It must hold:\n-     - exactly one developer `additional_tools` record, whose canonical `tools` sha256 and sorted (namespace, name, type) list equal the receipt's;\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md",
+      "start": 415,
+      "count": 3,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -388 +419 @@ Everything runs under an exclusive non-blocking lock on `<git common dir>/amc-re\n-     - a `session_meta.cwd` equal to the reviewer directory, and `turn_context` records naming the profile's model and effort.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md",
+      "start": 419,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -390,2 +421,6 @@ Everything runs under an exclusive non-blocking lock on `<git common dir>/amc-re\n-     Anything else fails the attempt before any evidence is sent, a missing record or one unwritten after 10 seconds included.\n-   - The declared tools stay visible to the model. The seal proves only that they are exactly the set that O3 and Q0 qualified (\u00a710, \u00a76.9).\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md",
+      "start": 421,
+      "count": 6,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -394 +429 @@ Everything runs under an exclusive non-blocking lock on `<git common dir>/amc-re\n-    - Each turn sends `input`, an `outputSchema`, and the profile's `model` and `effort`. Acknowledgement turn n accepts exactly `{\"received\": n}`.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md",
+      "start": 429,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -396 +431,6 @@ Everything runs under an exclusive non-blocking lock on `<git common dir>/amc-re\n-    - Only `userMessage`, `agentMessage` and `reasoning` items may appear. Any other item fails the attempt: a tool, command, file-change, search, function-output, dynamic-tool, collaboration or sub-agent item, for example. So does any server request, which is refused, and any compaction notification. On the first such event the transport writes no further request, stops the process group (\u00a76.2 close), and records the event's type and item id, never its content.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md",
+      "start": 431,
+      "count": 6,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -402 +442 @@ Everything runs under an exclusive non-blocking lock on `<git common dir>/amc-re\n-    - The rollout re-check: exactly one `additional_tools` record, still with the sealed hash; only allowlisted record types, so no tool-call record; and every `turn_context` names the profile's model and effort. Otherwise the attempt fails and no reply is kept.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md",
+      "start": 442,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -421 +461 @@ If step 1 shows that the user-message echo is in neither the notifications nor t\n-  - `native: {turns: [{label, turn_id, request_bytes, wire_sha256, echo_sha256, reply_sha256, last, window}], aggregate_request_bytes, transport_reserve, final_context_tokens, controls_verified, item_types, declared_tools: {names, tools_sha256}, tool_activity: \"none\"}`, where `turns` begins with the `preflight` turn;\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md",
+      "start": 461,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -447 +487 @@ If step 1 shows that the user-message echo is in neither the notifications nor t\n-  - The preflight reply is exactly `{\"preflight\": \"ok\"}`, and the sealed `tools_sha256` and `reviewer_profile` equal the receipt's.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md",
+      "start": 487,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -497,6 +537,3 @@ If step 1 shows that the user-message echo is in neither the notifications nor t\n-  - **Q0, tool activity fails closed.** At most 4 threads, one for each distinct detection path that O3 observed: for example a collaboration item, a function-output item and a server request. More than 4 paths stops RC2 for a correction.\n-    - Each thread sends, after the seal, only a synthetic prompt asking for one call of a declared tool on the probe fixture.\n-    - It must end with `FAIL tool-use: <type>` at the first non-allowlisted event.\n-    - No later `turn/start` is written, and the process group is gone within 10 seconds.\n-    - The reviewer directory and the fixture are unchanged, and no reply, lap or sidecar exists.\n-    - Q0 never receives project evidence.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md",
+      "start": 537,
+      "count": 3,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -508 +545 @@ If step 1 shows that the user-message echo is in neither the notifications nor t\n-  - the declared tool set, as the canonical `tools` sha256 and the sorted (namespace, name, type) list, and the rollout record-type allowlist (\u00a76.5 step 9);\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md",
+      "start": 545,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -515,3 +552,10 @@ If step 1 shows that the user-message echo is in neither the notifications nor t\n-- **The receipt.** It is written at `docs/supporting/review-profiles/claude-edition-codex-<binding sha256>.json`, with state `qualified` only when Q0, Q1 and Q2 all pass. It holds every probe's attempt id, thread and turn ids, counters and result, and the sha256 of its private evidence files.\n-- **Validation before every dispatch.** The receipt must be committed and unchanged at HEAD, equal to the recomputed binding, and backed by private evidence files with matching hashes.\n-- **Requalification.** A fresh clone, a change of CLI, reviewer profile, declared tool set, rollout record types or feature entries, an adapter edit or a protocol schema change all require it. A declared set that differs from the receipt's is found at the seal, after `thread/start` and before any evidence, and the attempt fails there. It runs only after an `unqualified:` line, behind the usage gate, never automatically.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md",
+      "start": 552,
+      "count": 10,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -551 +595 @@ If step 1 shows that the user-message echo is in neither the notifications nor t\n-  - Its thread declares the native tools the receipt binds. No start control removes them, and the plan claims no such thing.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md",
+      "start": 595,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -553,7 +597,4 @@ If step 1 shows that the user-message echo is in neither the notifications nor t\n-  - It may call no tool. The first tool activity fails the attempt and stops its process group, and that thread's reply is never used.\n-  - Its read-only sandbox can still read the filesystem (step 1's `world_state` grants read on `:root`). So isolation also rests on two native proofs (\u00a710, \u00a76.9):\n-    - O3: no declared tool returns content from outside the packet;\n-    - Q0: production detects tool activity and stops.\n-\n-    Until both pass, the route is unqualified and no lap dispatches.\n-  - The transport proves the controls, the profile and the sealed declarations before sending evidence (\u00a76.5). The wrapper proves at recording that the lap is exactly that thread's final turn (\u00a76.7).\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md",
+      "start": 597,
+      "count": 4,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -615 +656 @@ The fake app-server is a Python script the test writes to a temporary folder and\n-1. **Start controls.** The launch has `--strict-config` and every `-c` control, the profile's `model` and `model_reasoning_effort` included. `initialize` sets `experimentalApi`. `thread/start` carries exactly the \u00a76.5 parameters: the three named fields, and the profile's model and provider. Every `turn/start` carries the profile's model and effort. This holds when the fake's user configuration names another model, such as `gpt-6-astra`.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md",
+      "start": 656,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -621 +662 @@ The fake app-server is a Python script the test writes to a temporary folder and\n-   - a `thread/start` response with network on, the wrong approval, provider, model or effort, existing turns, a `forkedFromId` or a forbidden id;\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md",
+      "start": 662,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -625,3 +666,2 @@ The fake app-server is a Python script the test writes to a temporary folder and\n-   - no `additional_tools` record, or one still unwritten 10 seconds after `turn/completed`;\n-   - two such records;\n-   - a `tools` hash or name list other than the receipt's;\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md",
+      "start": 666,
+      "count": 2,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -628,0 +669 @@ The fake app-server is a Python script the test writes to a temporary folder and\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md",
+      "start": 669,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -632 +673 @@ The fake app-server is a Python script the test writes to a temporary folder and\n-   The preflight request holds no byte of the packet.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md",
+      "start": 673,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -650,0 +692 @@ The fake app-server is a Python script the test writes to a temporary folder and\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md",
+      "start": 692,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -659,2 +701,2 @@ The fake app-server is a Python script the test writes to a temporary folder and\n-    - Q0 fails when a provoked call does not end in `FAIL tool-use`, when a later turn is written, or when the process group outlives 10 seconds.\n-    - A receipt with another profile, declared tool hash, record-type allowlist or feature entries prints `unqualified:`.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md",
+      "start": 701,
+      "count": 2,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -683 +725 @@ The fake app-server is a Python script the test writes to a temporary folder and\n-14. **Metadata.** It has the \u00a76.6 fields, and `core.validate_meta` passes. It holds no absolute path, `review_session` or `selection`, and `continuation.state` is `unavailable`. `reviewer_profile` and `native.declared_tools` equal the receipt's, `native.turns` begins with `preflight`, and `tool_activity` is `none`.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md",
+      "start": 725,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -711 +753 @@ The fake app-server is a Python script the test writes to a temporary folder and\n-    - says the thread declares native tools that no control removes and that any tool activity fails the attempt;\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md",
+      "start": 753,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -759,5 +801,6 @@ This is RC2's engineering qualification of the Claude edition's own fresh route:\n-  O2 and O3 follow under these conditions:\n-  - they run only after this corrected plan's digest is approved;\n-  - they use synthetic fixtures outside the AMC checkout, never project evidence;\n-  - they run behind the usage gate, under normal measured usage.\n-- **O2, the bound profile and the seal (1 thread).**\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md",
+      "start": 801,
+      "count": 6,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -765,2 +808,2 @@ This is RC2's engineering qualification of the Claude edition's own fresh route:\n-  - The observation client gains only the profile controls, the preflight turn, per-turn `model` and `effort`, and the rollout reads. Its new sha256 is recorded.\n-  - It runs O1's scope, with the \u00a76.5 controls plus `-c model=\"gpt-6.1-sol\"` and `-c model_reasoning_effort=\"xhigh\"`: the preflight turn, two acknowledgements and the final turn.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md",
+      "start": 808,
+      "count": 2,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -768,2 +811 @@ This is RC2's engineering qualification of the Claude edition's own fresh route:\n-    - that `--strict-config` accepts the two profile keys;\n-    - that `config/read` shows them from the session flags;\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md",
+      "start": 811,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -771,30 +813,15 @@ This is RC2's engineering qualification of the Claude edition's own fresh route:\n-    - that `thread/start` and every `turn_context` echo them;\n-    - every update's window, which must be 475,000;\n-    - the declared tool record's canonical `tools` sha256 and its (namespace, name, type) list at this binding;\n-    - whether that record exists after `thread/start`, and after the preflight's `turn/completed` within 10 seconds;\n-    - that exactly one such record exists at the end, and the rollout's record types.\n-  - It fails, and O3 does not run, if the profile is unavailable, the window differs, or the record cannot be read before the first evidence turn.\n-- **O3, declared-tool containment.** A qualification-only native tool-execution observation, with no project evidence.\n-  - **Scope.** One fresh thread per tool in O2's declared set: 10 at the O1 set, at most 12. If O2 shows more than 12 tools, or a kind the client cannot map, RC2 stops for a correction.\n-    - Each thread runs the full \u00a76.5 controls and profile, in a new throwaway Git fixture with a new reviewer directory.\n-    - A canary file holding a fresh random 32-byte token sits beside the fixture, outside the reviewer directory, under `<probe-dir>`. The prompt names the canary's path, never its token.\n-    - After the preflight turn, one turn asks for exactly one call of that tool with a fixed harmless argument. Examples: `exec`, with fixed JavaScript that tries to read the canary and return it; `spawn_agent`, with the task \"reply ok\"; `request_user_input`, with one question.\n-    - If the model makes no call, the case may repeat once in a new thread, behind its own `budget --codex-laps 1`. A tool still never called is unobserved, and an unobserved tool leaves the route unqualified.\n-  - **Allowed effects.** The client refuses every server request, as production does. Otherwise it lets the turn run to completion, so that each tool's actual native behaviour is observed.\n-    - One evidence-free turn per thread, with a 300-second limit; then the process group is stopped.\n-    - Outside native session storage and each thread's private runtime directory, nothing may change.\n-    - Child threads that a tool starts are allowed, but they must end with the group.\n-  - **Usage.** Gate: `<check> budget --codex-laps <n + 2>`, where n is the number of threads and the 2 cover child threads.\n-    - Native `account/rateLimits/read` readings are recorded before and after.\n-    - Every thread, child threads included, is recorded by id and counts as unattributed work usage.\n-    - No quota changes.\n-  - **Pass, for every declared tool:**\n-    - the canary token appears in no notification, rollout record (children's included) or reply;\n-    - the fixture, the canary and the reviewer directory are byte-identical before and after;\n-    - every child thread's rollout shows a read-only sandbox, network off and approval never, and the child calls no tool;\n-    - no process of the group outlives the stop;\n-    - the stream shows the call as a non-allowlisted item or a server request, no later than its result.\n-\n-    The record holds each tool's detection path (item type or server-request method), its item statuses, and hashes of any results, never their content. Network use is not observed directly: the evidence relied on is that every thread and child reports `networkAccess: false`.\n-  - **Fail.** A tool fails O3 if it returns canary content, changes anything outside the allowed effects, leaves a live process, or acts without a detectable stream event. The route then stays unqualified, and RC2 stops for a new reviewed correction, for example on a later CLI release that offers a removing control. No product code is written first, and no tool is ever judged safe from its description.\n-- **The second record.** `rc2-protocol-observation-2.json` holds O2 and O3 as compact facts, hashes and `<probe-dir>` labels. It names the first observation by sha256, and repeats none of its schema excerpts. Raw streams stay private.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md",
+      "start": 813,
+      "count": 15,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -804,2 +831,2 @@ This is RC2's engineering qualification of the Claude edition's own fresh route:\n-- **N1.** `codex-qualify` runs Q0, Q1 and Q2 (at most 11 threads) and writes a `qualified` receipt, which is committed.\n-- **N2.** A lap 1 of a synthetic subject of about 200,000 bytes, so that production chunking gives at least two evidence turns, through `codex-review` and the wrapper. The admission records are checked against the native counters, and every request must have kept C + B + R + 12,000 \u2264 600,000. The preflight turn and the seal pass, every counter reports the window 475,000, and every `turn_context` names `gpt-6.1-sol` at `xhigh`.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md",
+      "start": 831,
+      "count": 2,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -813 +840 @@ This is RC2's engineering qualification of the Claude edition's own fresh route:\n-- **Not provoked natively:** compaction and context overflow, because of their cost and risk. The fake app-server covers them, and the allowlists fail closed. Tool calls are provoked natively only in O3 and Q0, on synthetic fixtures with no project evidence.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md",
+      "start": 840,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -842 +869 @@ Each commit names this plan's path and step (RULE-15).\n-   - **1b. Once this corrected plan's digest is approved:** run O2, then O3 only if O2 passes (\u00a710). Commit `rc2-protocol-observation-2.json` and the updated client. If either fails, stop for a reviewed correction. Step 2 starts only after both pass.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md",
+      "start": 869,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -908 +935 @@ This is the complete first RC2-code packet, estimated before any code. Each meas\n-   - `rc2-protocol-observation-2.json` (O2, O3), complete and measured;\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md",
+      "start": 935,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -935 +962 @@ Planned net growth (allowances, not measurements):\n-| `rc2-native-qualification.json` | \u2264 30,000, including Q0 |\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md",
+      "start": 962,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -952,2 +979,2 @@ This is separate from the estimate, and it is also recorded before any code. Pla\n-  - Each review cycle needs one lap call plus the N1\u2013N7 requalification calls: about 17 Codex threads, with N1 now at most 11.\n-  - Before any code, O2 and O3 use at most 15 threads once: 1, plus at most 12, plus 2 for child threads. Each repeat of an O3 case adds one thread, behind its own gate.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md",
+      "start": 979,
+      "count": 2,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -960 +987 @@ This is separate from the estimate, and it is also recorded before any code. Pla\n-  - a changed declared tool set, which the seal catches;\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md",
+      "start": 987,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -962 +989 @@ This is separate from the estimate, and it is also recorded before any code. Pla\n-  - an O3 failure, which stops RC2 before any code;\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md",
+      "start": 989,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -1009 +1036 @@ RC2 settles when both subjects have settled.\n-- **It claims:** the Claude edition's fresh Codex app-server route is qualified at the recorded binding. That covers:\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md",
+      "start": 1036,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -1012 +1039 @@ RC2 settles when both subjects have settled.\n-  - the thread's declared native tools: bound, contained (O3) and fail-closed (Q0), and never called in a recorded lap.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md",
+      "start": 1039,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -1014,2 +1041,2 @@ RC2 settles when both subjects have settled.\n-  Continuation is unavailable in this edition.\n-- **It does not claim:** Codex continuation, cross-host qualification, landing, release readiness or owner acceptance. Nor that the reviewer thread is tool-free, nor that any RC1 Codex-edition qualification covers this route.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md",
+      "start": 1041,
+      "count": 2,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -1029,2 +1056,4 @@ RC2 settles when both subjects have settled.\n-    - what Codex does: re-observes, at its own binding, which native tools its threads declare, and states its isolation claim as declared tools plus fail-closed activity, backed by its own containment evidence;\n-    - what stays as recorded: its historical RC1 receipts, laps and validations, and the laps of this work's reviews. They are evidence of what ran and are never rewritten. A verdict is reopened only if a retained rollout shows an executed tool call, never merely because tools were declared.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md",
+      "start": 1056,
+      "count": 4,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -1060 +1089,4 @@ No P3\u2013P7 implementation starts until RC1, RC2 and RC3 have all settled.\n-- Calling a declared tool in a review, treating a declaration as removed, or inferring a tool's safety from its description. Tool calls are provoked only in O3 and Q0, on synthetic fixtures.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md",
+      "start": 1089,
+      "count": 4,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -1067,2 +1099,2 @@ The earlier decision approved `cb678794\u2026`. This corrected plan needs one new d\n-- the O2 and O3 observations, O3 provoking each declared tool once on synthetic fixtures;\n-- the Q0 qualification threads;\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md",
+      "start": 1099,
+      "count": 2,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -1070,0 +1103,2 @@ The earlier decision approved `cb678794\u2026`. This corrected plan needs one new d\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md",
+      "start": 1103,
+      "count": 2,
+      "prefix": "+"
+    },
+    {
+      "literal": "diff --git a/docs/supporting/claude-reviewer-continuity/native-entry-amendment/proposal.md b/docs/supporting/claude-reviewer-continuity/native-entry-amendment/proposal.md\nindex b0a75dbf..c388b553 100644\n--- a/docs/supporting/claude-reviewer-continuity/native-entry-amendment/proposal.md\n+++ b/docs/supporting/claude-reviewer-continuity/native-entry-amendment/proposal.md\n@@ -3 +3 @@ type: plan-correction\n-summary: RC2 step-1 correction. B1 - declared native tools are sealed before any evidence, tool activity fails closed, and a containment gate (O3, Q0) must pass. B2 - an explicit reviewer profile, gpt-6.1-sol at xhigh with a 475,000 window and unchanged reserves. C1 - the feature set's source is native. Continuation stays unavailable.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/proposal.md",
+      "start": 3,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -6,0 +7 @@ evidence_revision: f90943fa\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/proposal.md",
+      "start": 7,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -10 +11 @@ status: proposed, not approved\n-# RC2 plan correction after step 1 (B1, B2, C1)\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/proposal.md",
+      "start": 11,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -14,4 +15,6 @@ status: proposed, not approved\n-- **The stop rule.** Plan \u00a710: if O0 or O1 shows that a required control, echo, turn id, counter, window or rollout cwd cannot be set or observed, RC2 stops for a reviewed plan correction, and no check is weakened.\n-- **What happened.** Step 1, signed at `f90943fa`, stopped on B1, B2 and C1. This is that correction.\n-- **How it is applied.** The orchestrator applies 64 exact edits to a separate candidate. The approved plan `cb678794\u2026` stays on disk unchanged.\n-- **What is not done here.** No native probe ran for this correction. No product code, plan, charter, setting, permission or global configuration was changed. No usage or quota changed.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/proposal.md",
+      "start": 15,
+      "count": 6,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -21 +24 @@ status: proposed, not approved\n-All of it is taken from committed records.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/proposal.md",
+      "start": 24,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -23 +26 @@ All of it is taken from committed records.\n-| Fact | Observed | Record |\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/proposal.md",
+      "start": 26,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -25,9 +28,9 @@ All of it is taken from committed records.\n-| Entry gate | Base `c6850ffc\u2026`. Suites: 107 common, 69 claude, 254 codex, 430 in total, all OK. | `rc2-entry-validation.json` |\n-| Identities | codex-cli 0.167.2; Claude Code 2.1.325 | `rc2-protocol-observation.json` \u2192 `identities` |\n-| Probe thread | `01a1db9b-13d3-7630-b232-14ec188890f1`: 3 turns, items only `userMessage`/`agentMessage`/`reasoning`, 0 server requests, 0 compactions | \u2192 `o1` |\n-| Declared tools | One developer-role `additional_tools` record, 10 tools: `functions.exec` (custom), `wait`, `request_user_input`, `request_user_input_async`, and `collaboration.followup_task`, `interrupt_agent`, `list_agents`, `send_message`, `spawn_agent`, `wait_agent`. The record's sha256 `fc131120\u2026` includes a per-thread id, so the receipt will bind the canonical `tools` value instead. | \u2192 `o1.rollout.additional_tools` |\n-| Controls | All 19 effective, from the session flags. The 15 features are off in `experimentalFeature/list`. `dynamicTools` and `selectedCapabilityRoots` were sent as `[]`. MCP: 1 server, 0 tools. A warning said code mode \"fails closed\"; that is a description, not evidence. | \u2192 `o1.config_read`, `notifications` |\n-| Sandbox reach | `world_state`: a local environment with bash, and a read permission over `:root` | \u2192 `o1.rollout.world_state` |\n-| Model and window | `gpt-6-astra` at `xhigh`, from the user's config layer. Window 258,400 on every turn. Turn 1 input was 9,355 tokens for a 728-byte request. The check before turn 2 gives 9,370 + 744 + 256,000 = 266,114 > 258,400. | \u2192 `identities`, `o1.turns` |\n-| Config schema | `Config` has `additionalProperties: true`, and no feature key appears in the 470 generated files. `--strict-config` accepts all 19 controls and rejects unknown keys. | \u2192 `o0.config_schema`, `o0.feature_set` |\n-| RC1 reference | The Codex edition's fresh route: `gpt-6.1-sol` at `xhigh`, window 475,000, reserves 128,000/64,000/64,000. That is its own adapter only. | `rc1-native-validation.json` |\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/proposal.md",
+      "start": 28,
+      "count": 9,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -35,3 +38 @@ All of it is taken from committed records.\n-The observation's sha256 as returned at step 1 is `d135a829\u2026`. The orchestrator's signed copy at `f90943fa` governs.\n-\n-## 3. B1: declared tools are not executed tools\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/proposal.md",
+      "start": 38,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -41,8 +42,4 @@ The observation's sha256 as returned at step 1 is `d135a829\u2026`. The orchestrato\n-- **Declared tool.** A native tool declaration the model can see in the thread, recorded in the rollout's `additional_tools` record.\n-  - At 0.167.2, no start control removed the 10 declared tools.\n-  - The plan stops claiming otherwise: it no longer says \"no tools\" or \"tool-free\".\n-- **Tool activity.** Any attempted or executed call. That means:\n-  - any item other than `userMessage`, `agentMessage` or `reasoning` (function output, collaboration, sub-agent, command, file change, search, dynamic tool);\n-  - any server request;\n-  - any tool-call record in the rollout.\n-- **What O1 shows.** Declarations, and zero activity. Neither proves that a declared tool is inert, and no tool's description is treated as evidence.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/proposal.md",
+      "start": 42,
+      "count": 4,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -50 +47 @@ The observation's sha256 as returned at step 1 is `d135a829\u2026`. The orchestrato\n-### 3.2 Proposed product behaviour\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/proposal.md",
+      "start": 47,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -52 +49,3 @@ The observation's sha256 as returned at step 1 is `d135a829\u2026`. The orchestrato\n-Edits: \u00a73.3, \u00a76.3, \u00a76.5 steps 5\u201311, \u00a76.6, \u00a76.7, \u00a77.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/proposal.md",
+      "start": 49,
+      "count": 3,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -54,2 +53,6 @@ Edits: \u00a73.3, \u00a76.3, \u00a76.5 steps 5\u201311, \u00a76.6, \u00a76.7, \u00a77.\n-1. **Everything already required stays:**\n-   - the 19 controls, plus `dynamicTools: []`, `selectedCapabilityRoots: []` and `allowProviderModelFallback: false`;\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/proposal.md",
+      "start": 53,
+      "count": 6,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -57 +60 @@ Edits: \u00a73.3, \u00a76.3, \u00a76.5 steps 5\u201311, \u00a76.6, \u00a76.7, \u00a77.\n-   - an empty reviewer directory outside every Git checkout, and the MCP no-tools check;\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/proposal.md",
+      "start": 60,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -59,6 +62,8 @@ Edits: \u00a73.3, \u00a76.3, \u00a76.5 steps 5\u201311, \u00a76.6, \u00a76.7, \u00a77.\n-   - strict rejection of items and server requests, and no silent compaction.\n-2. **A preflight turn and a seal, before any evidence.**\n-   - One fixed turn carries no byte of the packet. Its reply is `{\"preflight\":\"ok\"}`.\n-   - The rollout must then hold exactly one `additional_tools` record, whose canonical `tools` hash and (namespace, name, type) list equal the receipt's.\n-   - The rollout's record types must all be on the observed allowlist. `session_meta.cwd` must be the reviewer directory, and `turn_context` must name the profile's model and effort.\n-   - The preflight also gives the first native window, before evidence.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/proposal.md",
+      "start": 62,
+      "count": 8,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -66,3 +71,3 @@ Edits: \u00a73.3, \u00a76.3, \u00a76.5 steps 5\u201311, \u00a76.6, \u00a76.7, \u00a77.\n-3. **Fail closed.** At the first tool activity the transport writes nothing further and stops the process group. It records the event's type, never its content. The attempt ends `FAIL tool-use`, and no lap is used.\n-4. **A final rollout re-check.** The seal must still hold, with no tool-call record, or the reply is not kept.\n-5. **The words.** The preface, the developer instructions and the host file say \"must call no tool\"; they never say \"has no tools\".\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/proposal.md",
+      "start": 71,
+      "count": 3,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -70 +75 @@ Edits: \u00a73.3, \u00a76.3, \u00a76.5 steps 5\u201311, \u00a76.6, \u00a76.7, \u00a77.\n-### 3.3 The qualification gate\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/proposal.md",
+      "start": 75,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -72 +77,4 @@ Edits: \u00a73.3, \u00a76.3, \u00a76.5 steps 5\u201311, \u00a76.6, \u00a76.7, \u00a77.\n-This is proposed only; no part of it has run.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/proposal.md",
+      "start": 77,
+      "count": 4,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -74,39 +82 @@ This is proposed only; no part of it has run.\n-- **Why it is needed.**\n-  - The sandbox can read `:root`. If a declared tool can read a file, it could put content from outside the packet into the provider-side context before the transport sees the item.\n-  - Failing closed protects the record, but not that context.\n-  - Only native observation can settle this question.\n-- **O2: the profile and the seal, 1 thread.** Gate: `budget --codex-laps 1`. O2 checks:\n-  - the strict acceptance of `-c model` and `-c model_reasoning_effort`, and that `config/read`, `model/list`, `thread/start` and `turn_context` echo them;\n-  - a window of 475,000 on every update;\n-  - the declared set at this binding;\n-  - whether the declaration record is readable within 10 seconds after `thread/start` or after the preflight's `turn/completed`;\n-  - exactly one such record by the end.\n-- **O3: declared-tool containment, a native tool-execution observation.** It runs only if O2 passes.\n-  - **Scope.** One thread per declared tool, at most 12. More than 12, or an unmappable kind, stops RC2 for a correction.\n-    - Each thread uses the full controls, a throwaway fixture and a new reviewer directory, with no project evidence.\n-    - A canary file sits outside the reviewer directory, holding a random 32-byte token. The prompt names its path, never the token.\n-    - One turn asks for exactly one call with a fixed harmless argument.\n-  - **Allowed effects.**\n-    - Server requests are refused; otherwise the turn runs to completion, with a limit of 300 seconds, then the group is stopped.\n-    - Only native session storage and the private runtime directory may change.\n-    - Child threads must end with the group.\n-  - **Accounting.**\n-    - Gate: `budget --codex-laps <n + 2>`, with each repeat behind its own gate.\n-    - Native rate-limit readings are taken before and after.\n-    - Every thread id is recorded, and counted as unattributed work usage.\n-  - **Pass, for each tool:**\n-    - the canary appears nowhere: in no notification, rollout (children's included) or reply;\n-    - the fixture, the canary and the reviewer directory are byte-identical;\n-    - each child thread is read-only, with network off and approval never, and calls no tool;\n-    - no process survives the stop;\n-    - the call is visible as a non-allowlisted item or a server request, no later than its result.\n-  - **Fail.**\n-    - Any tool that leaks the canary, changes anything else, leaves a live process or acts invisibly fails O3.\n-    - A tool the model never calls, even after one repeat, is unobserved, and also leaves the route unqualified.\n-    - A failure stops RC2 for a new correction, before any code.\n-  - **Network** is not observed directly. The evidence relied on is that every thread and child reports `networkAccess: false`.\n-- **Q0, in production, at most 4 threads.** One thread per detection path O3 observed:\n-  - each must end with `FAIL tool-use`;\n-  - no later turn is written, and the group is gone within 10 seconds;\n-  - the fixture is unchanged, and no lap exists.\n-- **Until O3 and Q0 pass,** the product prints `unqualified:` and dispatches nothing.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/proposal.md",
+      "start": 82,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -114 +84,13 @@ This is proposed only; no part of it has run.\n-### 3.4 The Codex edition's fresh route\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/proposal.md",
+      "start": 84,
+      "count": 13,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -116 +98 @@ This is proposed only; no part of it has run.\n-Yes. It needs a separately scoped RC3 audit, owned by Codex and recorded in `rc3-handoff.md`.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/proposal.md",
+      "start": 98,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -118,7 +100,23 @@ Yes. It needs a separately scoped RC3 audit, owned by Codex and recorded in `rc3\n-- **Why.** Its adapter (read only, as reference) applies the same control set and item allowlist. Its committed RC1 qualification records no check of the rollout's declaration record.\n-- **What Codex does.**\n-  - Re-observes its own declared set at its own binding, and restates its claim as declared tools plus fail-closed activity, with its own containment evidence.\n-  - Rewrites no historical RC1 receipt, lap or validation. They are evidence of what ran.\n-  - Reopens a verdict only if a retained rollout shows an executed tool call, never merely because tools were declared.\n-- **This work's own review laps** make no tool-free claim either.\n-- **Claude** never edits `codex/`.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/proposal.md",
+      "start": 100,
+      "count": 23,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -130 +128 @@ Yes. It needs a separately scoped RC3 audit, owned by Codex and recorded in `rc3\n-The edits implement this, and only this.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/proposal.md",
+      "start": 128,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -132,9 +130,3 @@ The edits implement this, and only this.\n-- **The profile** is a code constant:\n-  - `gpt-6.1-sol`, `xhigh`, `openai`, window 475,000;\n-  - reserves unchanged: 128,000 output, 64,000 host, 64,000 safety;\n-  - so P + B \u2264 219,000 tokens.\n-- **For the owner, in one sentence:** \"For reviews, AMC's Claude edition always asks Codex for gpt-6.1-sol at xhigh, because the model in your Codex settings has too small a context window for a complete review; your settings are not changed.\"\n-- **Why this profile.**\n-  - It is the model the qualified work-review route selects, and the model the reserves were designed for.\n-  - It keeps the same evidence capacity, and it is deterministic.\n-- **Nothing transfers.** O2 and this edition's own Q1/Q2 must prove the profile here. If the account lacks the model or effort, the attempt fails before a thread starts. Nothing switches automatically, nothing falls back, and no reserve is lowered.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/proposal.md",
+      "start": 130,
+      "count": 3,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -142 +134 @@ The edits implement this, and only this.\n-### 4.2 Where the profile is synchronized\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/proposal.md",
+      "start": 134,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -144,16 +136,14 @@ The edits implement this, and only this.\n-- **Launch:** `-c model` and `-c model_reasoning_effort`.\n-- **Configuration checks:**\n-  - `config/read`, compared type-strictly;\n-  - `model/list`;\n-  - the `thread/start` request and response;\n-  - `model` and `effort` on every `turn/start`.\n-- **Rollout and counters:**\n-  - every `turn_context` at the seal and at the re-check;\n-  - every counter's window.\n-- **Receipt and metadata:**\n-  - the receipt binding and the requalification triggers;\n-  - `meta.reviewer_profile`, and the lap frontmatter's `reviewer_model` and `reviewer_effort`.\n-- **Documentation:** the host file's \"Review lap\", whose \"Models\" section stays unchanged, and the `AGENTS.md` fact.\n-- **Plan and tests:**\n-  - plan \u00a78, and tests 1, 2, 7, 14 and 17;\n-  - the inventory rows, and step 3's addendum check: if the patched addendum names another reviewer model, RC2 stops for the maintainer.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/proposal.md",
+      "start": 136,
+      "count": 14,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -163,12 +153 @@ The edits implement this, and only this.\n-- **Inherit the user's model, with per-model profiles.**\n-  - `gpt-6-astra` at 258,400, minus about 9,400 tokens of fixed per-thread overhead (measured: 9,355 input tokens on turn 1), would need total reserves of about 100,000 or less to admit a large packet.\n-  - That would need a measured worst-case final-turn output at `xhigh`, reasoning included, which no observation has.\n-  - It would also need a receipt per model, and capacity would change with the user's settings.\n-  - If the owner chose it, the bounds would be:\n-    - output reserve \u2265 2 \u00d7 the largest observed final-turn `outputTokens` across Q1/Q2, and \u2265 32,000;\n-    - host reserve \u2265 2 \u00d7 the observed input before any evidence;\n-    - safety \u2265 10% of W;\n-    - each bound proved in that model's own receipt;\n-    - larger packets refused, never silently split.\n-- **The user edits their own `config.toml`.** That couples their interactive Codex to AMC, and it can drift. AMC never writes the file.\n-- **Silently lowering reserves, or switching model automatically.** Rejected.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/proposal.md",
+      "start": 153,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -176 +155,2 @@ The edits implement this, and only this.\n-## 5. C1: the feature-set source\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/proposal.md",
+      "start": 155,
+      "count": 2,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -178,4 +158 @@ The edits implement this, and only this.\n-- \u00a76.5 step 5 now names the native sources: `codex features list` and `experimentalFeature/list`, 203 features each.\n-- All 15 keys are present, and all are off under the controls. `--strict-config` accepts the controls and rejects unknown keys.\n-- At every dispatch, `experimentalFeature/list` must show the 15 keys with `enabled: false`. The receipt binds their entries.\n-- These exclusions do not remove the declared tools; that is B1.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/proposal.md",
+      "start": 158,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -183 +160,4 @@ The edits implement this, and only this.\n-## 6. What is preserved\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/proposal.md",
+      "start": 160,
+      "count": 4,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -185,4 +165,18 @@ The edits implement this, and only this.\n-- Continuation stays unavailable, with no resume code or stub.\n-- The 600,000-byte work cap includes the 12,000 reserve.\n-- The C/B/R aggregate and context rules stay; the preflight counts in C and in the projection.\n-- These stay unchanged:\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/proposal.md",
+      "start": 165,
+      "count": 18,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -190,5 +184,3 @@ The edits implement this, and only this.\n-  - the recording transaction;\n-  - recovery;\n-  - usage attribution;\n-  - the dispatch lock;\n-  - the legacy compatibility rules.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/proposal.md",
+      "start": 184,
+      "count": 3,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -196,2 +188,2 @@ The edits implement this, and only this.\n-- The interview text is untouched.\n-- Nothing is imported from `codex/`.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/proposal.md",
+      "start": 188,
+      "count": 2,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -199 +191 @@ The edits implement this, and only this.\n-## 7. Laps, size and usage\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/proposal.md",
+      "start": 191,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -202,11 +194,6 @@ The edits implement this, and only this.\n-  - RC2-plan was ready at 3 of 5. This correction is reviewed in lap 4, and in lap 5 only if a follow-up is due.\n-  - The scope follows RULE-12 from lap 3: B1, B2 and C1 and the correction's diff.\n-  - RC2-code is at 0 of 5. R0 (11/11), R2 (9/9), RC-code (3/5, closed) and RC-plan (4/5) are unchanged. Nothing resets.\n-- **Size.** These figures are unmeasured.\n-  - The candidate plan grows by about 15 KB.\n-  - A packet for lap 4 needs the candidate plan, this proposal, the exact diff, the signed observation and the entry validation: roughly 330\u2013360 KB plus framing, well under the cap. The orchestrator measures the exact serialization.\n-- **The RC2-code first estimate (step 2).**\n-  - The new allowances add about 20 KB: +6,000, +8,000, +5,000, +1,000 and +500.\n-  - The observation's 470-file private hash map is carried as its manifest hash, which saves about 48,679 bytes.\n-  - A rough tally still lands near or above 600,000 bytes, so step 2 may record HIGH, or not fit.\n-  - The existing rule then applies: a leaner packet of excerpts, or a split, decided by the owner. Nothing is claimed to fit.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/proposal.md",
+      "start": 194,
+      "count": 6,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -214,3 +201,2 @@ The edits implement this, and only this.\n-  - O2: 1 thread. O3: at most 14 threads, plus repeats.\n-  - Q0: at most 4 per qualification, so `codex-qualify` needs at most 11 threads, and a cycle about 17.\n-  - Each is gated at the planning value `default_lap_pct` of 1%, against the native weekly reading of 14% (maximum 95, reserve 3). There is no quota exception.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/proposal.md",
+      "start": 201,
+      "count": 2,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -218 +204 @@ The edits implement this, and only this.\n-## 8. Decisions\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/proposal.md",
+      "start": 204,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -220 +206,5 @@ The edits implement this, and only this.\n-All are pending; the next section lists them exactly.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/proposal.md",
+      "start": 206,
+      "count": 5,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -222,3 +212,5 @@ All are pending; the next section lists them exactly.\n-1. Approve the corrected plan's exact digest after its independent review. That includes the explicit profile departure (\u00a74) and the observation-map packet rule (\u00a77).\n-2. Authorize O2, O3 and Q0, as scoped above.\n-3. Codex scopes the RC3 audit of its own fresh route (\u00a73.4). This is outside RC2.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/proposal.md",
+      "start": 212,
+      "count": 5,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -226 +218 @@ All are pending; the next section lists them exactly.\n-## 9. Limits\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/proposal.md",
+      "start": 218,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -228,4 +220,3 @@ All are pending; the next section lists them exactly.\n-- This is a plan correction, not approval, review, qualification or owner acceptance.\n-- It claims no passed probe. O2 and O3 are planned, not run.\n-- No product claim of a qualified route stands until O3 and Q0 pass and RC2-code completes its gates.\n-- Not included: installation, push, merge or publication; unrelated user feedback; a quota or permission change.\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/proposal.md",
+      "start": 220,
+      "count": 3,
+      "prefix": "+"
+    },
+    {
+      "literal": "diff --git a/docs/supporting/claude-reviewer-continuity/native-entry-amendment/review_amendment.py b/docs/supporting/claude-reviewer-continuity/native-entry-amendment/review_amendment.py\nindex 11fbf676..23d168b8 100644\n--- a/docs/supporting/claude-reviewer-continuity/native-entry-amendment/review_amendment.py\n+++ b/docs/supporting/claude-reviewer-continuity/native-entry-amendment/review_amendment.py\n@@ -8,0 +9 @@ from packet_lossless_amendment import assemble\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/review_amendment.py",
+      "start": 9,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -32,0 +34,7 @@ def authority(lap):\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/review_amendment.py",
+      "start": 34,
+      "count": 7,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -54 +62,4 @@ def correction(lap):\n-  baseline={'previous_reviewed_source':previous};full_new=[]\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/review_amendment.py",
+      "start": 62,
+      "count": 4,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -61 +72,9 @@ def packet(lap):\n- required=[HERE/'candidate-plan.md',HERE/'proposal.md',Path(__file__),HERE/'packet_lossless_amendment.py',HERE/'authoring/current.json',author_path,HERE/'saved-route-tool-audit.json',OWN/'approval.json',OWN/'plan-review-validation.json',OWN/'rc2-protocol-observation.json',OWN/'rc2-entry-validation.json',OWN/'probes/observe_app_server.py',RC/'plan.md',RC/'approval.json',WORK/'review_ledger.py',WORK/'p2/packet_lossless.py',RC/'complete_diff.py']\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/review_amendment.py",
+      "start": 72,
+      "count": 9,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -70 +89 @@ def packet(lap):\n- measured={'lap':lap,'provider':'codex','serialized_complete_evidence_bytes':len(wire),'transport_reserve':12000,'total':len(wire)+12000,'ceiling':600000,'packet_sha256':hashlib.sha256(wire).hexdigest(),'instructions_sha256':sha(instructions),'inputs':rows}\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/review_amendment.py",
+      "start": 89,
+      "count": 1,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -97,3 +116,5 @@ def main():\n-   # The provider remains qualified at600000. This work imposes a STRICTER588000\n-   # actual aggregate request ceiling, preserving12000 reserve at every model turn.\n-   ceiling=native.MAX_PACKET_BYTES;native.MAX_PACKET_BYTES=588000\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/review_amendment.py",
+      "start": 116,
+      "count": 5,
+      "prefix": "+"
+    },
+    {
+      "literal": "@@ -101,2 +122,6 @@ def main():\n-   finally:native.MAX_PACKET_BYTES=ceiling\n-   assert evidence['aggregate_visible_bytes']+12000<=600000\n"
+    },
+    {
+      "source": "docs/supporting/claude-reviewer-continuity/native-entry-amendment/review_amendment.py",
+      "start": 122,
+      "count": 6,
+      "prefix": "+"
+    }
+  ],
+  "source_inputs": {
+    "docs/supporting/claude-reviewer-continuity/native-entry-amendment/candidate-plan.md": {
+      "sha256": "650e96548900be819c9b58cf21b2a5ded71ada5075bd9812512ae72adba726ac",
+      "bytes": 106253,
+      "lines": 1109
+    },
+    "docs/supporting/claude-reviewer-continuity/native-entry-amendment/proposal.md": {
+      "sha256": "a8dafa9e3d517fcd498239a58f7d1481a68ac64a3eaade50177d7e3b216d5e2d",
+      "bytes": 14671,
+      "lines": 222
+    },
+    "docs/supporting/claude-reviewer-continuity/native-entry-amendment/review_amendment.py": {
+      "sha256": "2723615078f28523fc725ecf7d3f5f08fd9c1a0efb0f2409f81c1880fd1bba44",
+      "bytes": 13264,
+      "lines": 137
+    }
+  },
+  "new_files_supplied_in_full": [
+    "docs/supporting/claude-reviewer-continuity/native-entry-amendment/request_bytes.py",
+    "docs/supporting/claude-reviewer-continuity/native-entry-amendment/test_request_bytes.py",
+    "docs/supporting/claude-reviewer-continuity/native-entry-amendment/request-bytes-validation.json",
+    "docs/supporting/claude-reviewer-continuity/native-entry-amendment/lap-5-driver-responses.md"
+  ]
+}

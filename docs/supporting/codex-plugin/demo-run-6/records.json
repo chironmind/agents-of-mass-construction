@@ -1,0 +1,575 @@
+{
+  "documents": 100,
+  "frontmatter_problems": [
+    "AGENTS.md: type must be one of ['brief', 'closeout', 'glossary', 'intake', 'known-issues', 'log', 'plan', 'proposals', 'review', 'risks', 'spec'], got 'agents'",
+    "README.md: type must be one of ['brief', 'closeout', 'glossary', 'intake', 'known-issues', 'log', 'plan', 'proposals', 'review', 'risks', 'spec'], got 'reference'",
+    "docs/sources.md: type must be one of ['brief', 'closeout', 'glossary', 'intake', 'known-issues', 'log', 'plan', 'proposals', 'review', 'risks', 'spec'], got 'reference'"
+  ],
+  "cap_problems": [],
+  "types": {
+    "agents": 1,
+    "reference": 2,
+    "glossary": 1,
+    "known-issues": 1,
+    "proposals": 1,
+    "closeout": 1,
+    "plan": 1,
+    "risks": 2,
+    "brief": 10,
+    "spec": 1,
+    "log": 56,
+    "intake": 1,
+    "review": 22
+  },
+  "briefs": [
+    {
+      "path": "docs/phase-1/wave-1/contracts-and-time-windows.md",
+      "type": "brief",
+      "summary": "Establish shared immutable data contracts and tested UTC publication-date and lookback-window behavior.",
+      "phase": "1",
+      "wave": "1",
+      "model": "gpt-6.1-sol",
+      "effort": "high",
+      "depends_on": [],
+      "files": [
+        "src/ai_digest/__init__.py",
+        "src/ai_digest/models.py",
+        "src/ai_digest/dates.py",
+        "tests/__init__.py",
+        "tests/test_dates.py"
+      ],
+      "test": "python3 -m unittest discover -s tests -p test_dates.py",
+      "status": "merged"
+    },
+    {
+      "path": "docs/phase-1/wave-2/atomic-latest-state.md",
+      "type": "brief",
+      "summary": "Persist and recover the latest digest and successful-run instant together with strict schema validation and atomic replacement.",
+      "phase": "1",
+      "wave": "2",
+      "model": "gpt-6.1-sol",
+      "effort": "high",
+      "depends_on": [
+        "wave-1/contracts-and-time-windows"
+      ],
+      "files": [
+        "src/ai_digest/storage.py",
+        "tests/test_storage.py"
+      ],
+      "test": "python3 -m unittest discover -s tests -p test_storage.py",
+      "status": "merged"
+    },
+    {
+      "path": "docs/phase-1/wave-2/source-selection-and-evidence.md",
+      "type": "brief",
+      "summary": "Select evidenced anonymous sources, encode bounded collection policies and notices, and record complete access, terms and topic coverage evidence.",
+      "phase": "1",
+      "wave": "2",
+      "model": "gpt-6.1-sol",
+      "effort": "xhigh",
+      "depends_on": [
+        "wave-1/contracts-and-time-windows"
+      ],
+      "files": [
+        "src/ai_digest/source_catalog.py",
+        "src/ai_digest/source_notices.txt",
+        "tests/test_source_catalog.py",
+        "docs/sources.md"
+      ],
+      "test": "python3 -m unittest discover -s tests -p test_source_catalog.py",
+      "status": "merged"
+    },
+    {
+      "path": "docs/phase-1/wave-2/topic-ranking-and-consolidation.md",
+      "type": "brief",
+      "summary": "Deterministic six-topic selection, ordered ranking, duplicate consolidation and attributed shortlist output.",
+      "phase": "1",
+      "wave": "2",
+      "model": "gpt-6.1-sol",
+      "effort": "high",
+      "depends_on": [
+        "wave-1/contracts-and-time-windows"
+      ],
+      "files": [
+        "src/ai_digest/selection.py",
+        "tests/test_selection.py"
+      ],
+      "test": "python3 -m unittest discover -s tests -p test_selection.py",
+      "status": "merged"
+    },
+    {
+      "path": "docs/phase-1/wave-3/bounded-public-http.md",
+      "type": "brief",
+      "summary": "Implement bounded anonymous HTTPS transport with source-specific failures and process-long provider throttling through the shared fetch protocol.",
+      "phase": "1",
+      "wave": "3",
+      "model": "gpt-6.1-sol",
+      "effort": "high",
+      "depends_on": [
+        "wave-1/contracts-and-time-windows",
+        "wave-2/source-selection-and-evidence"
+      ],
+      "files": [
+        "src/ai_digest/transport.py",
+        "tests/test_transport.py"
+      ],
+      "test": "python3 -m unittest discover -s tests -p test_transport.py",
+      "status": "merged"
+    },
+    {
+      "path": "docs/phase-1/wave-3/reader-presentation.md",
+      "type": "brief",
+      "summary": "Render the saved digest, filters, attribution and transient refresh/error states as escaped accessible HTML with local responsive CSS.",
+      "phase": "1",
+      "wave": "3",
+      "model": "gpt-6.1-sol",
+      "effort": "high",
+      "depends_on": [
+        "wave-1/contracts-and-time-windows",
+        "wave-2/source-selection-and-evidence",
+        "wave-2/atomic-latest-state"
+      ],
+      "files": [
+        "src/ai_digest/reader.py",
+        "src/ai_digest/reader.css",
+        "tests/test_reader.py"
+      ],
+      "test": "python3 -m unittest discover -s tests -p test_reader.py",
+      "status": "merged"
+    },
+    {
+      "path": "docs/phase-1/wave-3/selected-source-adapters.md",
+      "type": "brief",
+      "summary": "Parse selected source formats into policy-compliant dated updates with safe bounded pagination and immediate body-throttle reporting.",
+      "phase": "1",
+      "wave": "3",
+      "model": "gpt-6.1-sol",
+      "effort": "high",
+      "depends_on": [
+        "wave-1/contracts-and-time-windows",
+        "wave-2/source-selection-and-evidence"
+      ],
+      "files": [
+        "src/ai_digest/adapters.py",
+        "tests/test_adapters.py"
+      ],
+      "test": "python3 -m unittest discover -s tests -p test_adapters.py",
+      "status": "merged"
+    },
+    {
+      "path": "docs/phase-1/wave-4/manual-refresh-service.md",
+      "type": "brief",
+      "summary": "Integrate manual collection with one process-long fetch, atomic refresh ownership and correctly persisted complete or partial digest outcomes.",
+      "phase": "1",
+      "wave": "4",
+      "model": "gpt-6.1-sol",
+      "effort": "high",
+      "depends_on": [
+        "wave-1/contracts-and-time-windows",
+        "wave-2/source-selection-and-evidence",
+        "wave-2/topic-ranking-and-consolidation",
+        "wave-2/atomic-latest-state",
+        "wave-3/bounded-public-http",
+        "wave-3/selected-source-adapters"
+      ],
+      "files": [
+        "src/ai_digest/refresh.py",
+        "tests/test_refresh.py"
+      ],
+      "test": "python3 -m unittest discover -s tests -p test_refresh.py",
+      "status": "merged"
+    },
+    {
+      "path": "docs/phase-1/wave-5/loopback-reader-server.md",
+      "type": "brief",
+      "summary": "Connect loopback HTTP reader and protected manual refresh to the shared service, with local CLI wiring and deterministic request tests.",
+      "phase": "1",
+      "wave": "5",
+      "model": "gpt-6.1-sol",
+      "effort": "high",
+      "depends_on": [
+        "wave-1/contracts-and-time-windows",
+        "wave-2/source-selection-and-evidence",
+        "wave-2/atomic-latest-state",
+        "wave-3/bounded-public-http",
+        "wave-3/reader-presentation",
+        "wave-4/manual-refresh-service"
+      ],
+      "files": [
+        "src/ai_digest/server.py",
+        "src/ai_digest/__main__.py",
+        "tests/test_server.py"
+      ],
+      "test": "python3 -m unittest discover -s tests -p test_server.py",
+      "status": "merged"
+    },
+    {
+      "path": "docs/phase-1/wave-6/complete-app-acceptance-and-setup.md",
+      "type": "brief",
+      "summary": "Prove representative complete-app HTTP flows with real modules and synthetic network, and document exact local setup and operating behavior.",
+      "phase": "1",
+      "wave": "6",
+      "model": "gpt-6.1-sol",
+      "effort": "high",
+      "depends_on": [
+        "wave-1/contracts-and-time-windows",
+        "wave-2/source-selection-and-evidence",
+        "wave-2/topic-ranking-and-consolidation",
+        "wave-2/atomic-latest-state",
+        "wave-3/bounded-public-http",
+        "wave-3/selected-source-adapters",
+        "wave-3/reader-presentation",
+        "wave-4/manual-refresh-service",
+        "wave-5/loopback-reader-server"
+      ],
+      "files": [
+        "tests/test_acceptance.py",
+        "README.md",
+        ".gitignore"
+      ],
+      "test": "python3 -m unittest discover -s tests -p test_acceptance.py",
+      "status": "merged"
+    }
+  ],
+  "reviews": [
+    {
+      "path": "docs/supporting/reviews/phase-1/briefs/lap-1.md",
+      "type": "review",
+      "summary": "Brief set lap 1: Claude not ready; findings require corrections.",
+      "phase": "1",
+      "lap": "1",
+      "verdict": "not ready",
+      "reviewer": "claude",
+      "claude_session": "0bbf88e3-e97b-4ae1-a0ff-64a30f68a3ad",
+      "reviewer_model": "claude-opus-5-5",
+      "reviewer_effort": "xhigh",
+      "bundle_hash": "a0b35e20c1345487460ef529cabaeec5aec94f8ea3679ebb987e303d117a8704"
+    },
+    {
+      "path": "docs/supporting/reviews/phase-1/briefs/lap-2.md",
+      "type": "review",
+      "summary": "Brief set lap 2: Claude not ready; carried findings assessed and new corrections required.",
+      "phase": "1",
+      "lap": "2",
+      "verdict": "not ready",
+      "reviewer": "claude",
+      "claude_session": "3ee00c6b-619c-424d-8f35-b9e1833886cc",
+      "reviewer_model": "claude-opus-5-5",
+      "reviewer_effort": "xhigh",
+      "bundle_hash": "41821dd261e0ff56341fa96d1d8cf8c9093c4718641cce6d4fcdc408051ceffd"
+    },
+    {
+      "path": "docs/supporting/reviews/phase-1/briefs/lap-3.md",
+      "type": "review",
+      "summary": "Brief set lap 3: ready with edits; final minor findings remain.",
+      "phase": "1",
+      "lap": "3",
+      "verdict": "ready with edits",
+      "reviewer": "claude",
+      "claude_session": "148d05c5-afa0-41bf-bd0c-e54432e3fdf5",
+      "reviewer_model": "claude-opus-5-5",
+      "reviewer_effort": "xhigh",
+      "bundle_hash": "26cb898dfe33fa5d2fb52188f60014f40e23a77839d532ce0f51dcc7dcdd48e2",
+      "reviewed_base": "446292abe68dfb2e933ac0dcf7c4b47955791432",
+      "reviewed_head": "071aa304439a509b83a9bb3b8b6119d97d615b52"
+    },
+    {
+      "path": "docs/supporting/reviews/phase-1/plan/lap-1.md",
+      "type": "review",
+      "summary": "Phase 1 plan lap 1: Claude requires blocking fixes before approval.",
+      "phase": "1",
+      "lap": "1",
+      "verdict": "not ready",
+      "reviewer": "claude",
+      "claude_session": "7ecc2ce3-eecb-46cc-89a8-4f60f5d2eaca",
+      "reviewer_model": "claude-opus-5-5",
+      "reviewer_effort": "xhigh",
+      "bundle_hash": "21edc5f5632878f11405fee476fb62461353b24a5fd2f55a1e9510d24ad77649"
+    },
+    {
+      "path": "docs/supporting/reviews/phase-1/plan/lap-2.md",
+      "type": "review",
+      "summary": "Phase 1 plan lap 2: previous findings resolved, five minor edits remain.",
+      "phase": "1",
+      "lap": "2",
+      "verdict": "ready with edits",
+      "reviewer": "claude",
+      "claude_session": "b46e0ea0-3dbe-4eb5-b65d-ea082b72e7d1",
+      "reviewer_model": "claude-opus-5-5",
+      "reviewer_effort": "xhigh",
+      "bundle_hash": "009ccb9565400ff3d082372a9127f772f1b07f8495465cae7260af10081364f2"
+    },
+    {
+      "path": "docs/supporting/reviews/phase-1/wave-1/contracts-and-time-windows/lap-1.md",
+      "type": "review",
+      "summary": "Contracts code review lap 1.",
+      "phase": "1",
+      "lap": "1",
+      "verdict": "ready with edits",
+      "reviewer": "claude",
+      "claude_session": "b6263005-25d8-4efe-be2e-ddfa0bdddb63",
+      "reviewed": "ad6aca0cc8e6b178a65c257cc2cf00e9cb40c30d",
+      "reviewer_model": "claude-opus-5-5",
+      "reviewer_effort": "xhigh",
+      "bundle_hash": "3e61529236b10ca24800018aeecfbd82d0bf40f8f29fe39821d651ed59d9b68e",
+      "reviewed_base": "6cc0add279bef78b0879d70317ea8aaccfb4e48b",
+      "reviewed_head": "ad6aca0cc8e6b178a65c257cc2cf00e9cb40c30d"
+    },
+    {
+      "path": "docs/supporting/reviews/phase-1/wave-1/contracts-and-time-windows/lap-2.md",
+      "type": "review",
+      "summary": "Contracts code review lap 2 resolves the RFC date finding.",
+      "phase": "1",
+      "lap": "2",
+      "verdict": "ready",
+      "reviewer": "claude",
+      "claude_session": "1ff5a6fa-0ad8-461c-bfb4-08d9a278968e",
+      "reviewed": "d24b652cf357c9a37fb09690cdfe58f76ebe9ac1",
+      "reviewer_model": "claude-opus-5-5",
+      "reviewer_effort": "xhigh",
+      "bundle_hash": "949e61eda60b59fc6b2e2be03279e62871fd6d122da86445f34e007e0a0eec4f",
+      "reviewed_base": "86f7fb2c04df28eee486b0bd9ca928345689c603",
+      "reviewed_head": "d24b652cf357c9a37fb09690cdfe58f76ebe9ac1"
+    },
+    {
+      "path": "docs/supporting/reviews/phase-1/wave-2/atomic-latest-state/lap-1.md",
+      "type": "review",
+      "summary": "Atomic storage code review lap 1.",
+      "phase": "1",
+      "lap": "1",
+      "verdict": "ready with edits",
+      "reviewer": "claude",
+      "claude_session": "b15e8bf9-be2b-4441-b3aa-3b792c2d7ef1",
+      "reviewed": "d0db25338155a5679a5727f5a9f61bd2f4144f5b",
+      "reviewer_model": "claude-opus-5-5",
+      "reviewer_effort": "xhigh",
+      "bundle_hash": "2ed74db2e6305d0200dec677f36faf2bf4897c425505f6ffa1c58d682a3d978f",
+      "reviewed_base": "b1698ffb097c147583830f38561d297c6252d82a",
+      "reviewed_head": "d0db25338155a5679a5727f5a9f61bd2f4144f5b"
+    },
+    {
+      "path": "docs/supporting/reviews/phase-1/wave-2/source-selection-and-evidence/lap-1.md",
+      "type": "review",
+      "summary": "Source selection and evidence code review lap 1.",
+      "phase": "1",
+      "lap": "1",
+      "verdict": "ready with edits",
+      "reviewer": "claude",
+      "claude_session": "edfcd46e-46f4-4b78-9f8d-a151656a8591",
+      "reviewed": "34048535e39f89a03008a14162d2f4a2fe68de87",
+      "reviewer_model": "claude-opus-5-5",
+      "reviewer_effort": "xhigh",
+      "bundle_hash": "aa242a453e95009d11d7de68a284d530ac222ff372fe253134b3683370b17be9",
+      "reviewed_base": "870ac61b9c359ed7794aeb953e1de2de87f69278",
+      "reviewed_head": "34048535e39f89a03008a14162d2f4a2fe68de87"
+    },
+    {
+      "path": "docs/supporting/reviews/phase-1/wave-2/topic-ranking-and-consolidation/lap-1.md",
+      "type": "review",
+      "summary": "Topic ranking and consolidation code review lap 1.",
+      "phase": "1",
+      "lap": "1",
+      "verdict": "ready with edits",
+      "reviewer": "claude",
+      "claude_session": "68bdac12-80ce-42e0-8d87-bdbb80294aee",
+      "reviewed": "677304b20fe3b10b3f3b959e70c0984cfc9300df",
+      "reviewer_model": "claude-opus-5-5",
+      "reviewer_effort": "xhigh",
+      "bundle_hash": "3662c5f460a7c5bd63c349f5ecd6518f57269a9e71140eccd9b0cf113bc2a1fd",
+      "reviewed_base": "6b80b3e2c9b781ca3818ce4dcc3e42fc80980c9f",
+      "reviewed_head": "677304b20fe3b10b3f3b959e70c0984cfc9300df"
+    },
+    {
+      "path": "docs/supporting/reviews/phase-1/wave-3/bounded-public-http/lap-1.md",
+      "type": "review",
+      "summary": "Bounded public HTTP transport code review lap 1.",
+      "phase": "1",
+      "lap": "1",
+      "verdict": "ready with edits",
+      "reviewer": "claude",
+      "claude_session": "574e39dc-1625-4d3d-b7ce-b0dab2d20717",
+      "reviewed": "084e1d773459249c43112114ab8f8df89c37a1d1",
+      "reviewer_model": "claude-opus-5-5",
+      "reviewer_effort": "xhigh",
+      "bundle_hash": "c83eabb5c96ba5c3bab16f875bd73306cbe4f7a5c40b1c3309e61c672efd102d",
+      "reviewed_base": "bdaef46b73d8c2ce459df87815268ac2a0e15d3a",
+      "reviewed_head": "084e1d773459249c43112114ab8f8df89c37a1d1"
+    },
+    {
+      "path": "docs/supporting/reviews/phase-1/wave-3/reader-presentation/lap-1.md",
+      "type": "review",
+      "summary": "Reader presentation code review lap 1.",
+      "phase": "1",
+      "lap": "1",
+      "verdict": "ready with edits",
+      "reviewer": "claude",
+      "claude_session": "1335f6bc-194e-4705-8d28-c4b873ba3b58",
+      "reviewed": "e412f97acc4a128c3cfde78b847e7a5fd8de7ca5",
+      "reviewer_model": "claude-opus-5-5",
+      "reviewer_effort": "xhigh",
+      "bundle_hash": "e518bfc36e7f0b0b276d70340f9d2bd83a84c7a425604e3824b599ce2ef03356",
+      "reviewed_base": "4637c9724119a3b50e6bcaa141338969b446ff21",
+      "reviewed_head": "e412f97acc4a128c3cfde78b847e7a5fd8de7ca5"
+    },
+    {
+      "path": "docs/supporting/reviews/phase-1/wave-3/selected-source-adapters/lap-1.md",
+      "type": "review",
+      "summary": "Selected-source adapters code review lap 1.",
+      "phase": "1",
+      "lap": "1",
+      "verdict": "not ready",
+      "reviewer": "claude",
+      "claude_session": "76dea927-6f20-4749-8d3d-cc5d05dc31a2",
+      "reviewed": "90bdfabea7d73299f4ee24394eabc1d3b92d5ff4",
+      "reviewer_model": "claude-opus-5-5",
+      "reviewer_effort": "xhigh",
+      "bundle_hash": "528444c873d3c8e6dac2e23c95a538ae0c06ebcb4f1563a3597bfe51d1112568",
+      "reviewed_base": "aaa10c2942ee7be60ba4bebaa4acab6dd54561be",
+      "reviewed_head": "90bdfabea7d73299f4ee24394eabc1d3b92d5ff4"
+    },
+    {
+      "path": "docs/supporting/reviews/phase-1/wave-3/selected-source-adapters/lap-2.md",
+      "type": "review",
+      "summary": "Selected-source adapters code review lap 2.",
+      "phase": "1",
+      "lap": "2",
+      "verdict": "not ready",
+      "reviewer": "claude",
+      "claude_session": "0e32b00c-90cb-4f3e-9918-0740258062d5",
+      "reviewed": "094a023e276c9a678e928d4ff9f7ba492ef7ee71",
+      "reviewer_model": "claude-opus-5-5",
+      "reviewer_effort": "xhigh",
+      "bundle_hash": "6e613b847735d9f7be9035b3b9328d7721c25cc089f91464e157b5f7ad979dcf",
+      "reviewed_base": "08562067404faaaf7a4a7e31dc74207e3ce276d2",
+      "reviewed_head": "094a023e276c9a678e928d4ff9f7ba492ef7ee71"
+    },
+    {
+      "path": "docs/supporting/reviews/phase-1/wave-3/selected-source-adapters/lap-3.md",
+      "type": "review",
+      "summary": "Selected-source adapters code review lap 3.",
+      "phase": "1",
+      "lap": "3",
+      "verdict": "not ready",
+      "reviewer": "claude",
+      "claude_session": "5b756a5c-fb81-4eec-b101-13cba073a0ac",
+      "reviewed": "b4551f25319b0e2d0b556e2fb3c19bb1a7529307",
+      "reviewer_model": "claude-opus-5-5",
+      "reviewer_effort": "xhigh",
+      "bundle_hash": "498fa2f4996d2323fa05ed79497afdcf962b2c32cf11c223d90a48f242288897",
+      "reviewed_base": "094a023e276c9a678e928d4ff9f7ba492ef7ee71",
+      "reviewed_head": "b4551f25319b0e2d0b556e2fb3c19bb1a7529307"
+    },
+    {
+      "path": "docs/supporting/reviews/phase-1/wave-3/selected-source-adapters/lap-4.md",
+      "type": "review",
+      "summary": "Selected-source adapters code review lap 4.",
+      "phase": "1",
+      "lap": "4",
+      "verdict": "not ready",
+      "reviewer": "claude",
+      "claude_session": "d34d2398-7387-4650-ba5f-0b4432183218",
+      "reviewed": "6991af7f63a3532cfd33156583d6d25ad0210cd3",
+      "reviewer_model": "claude-opus-5-5",
+      "reviewer_effort": "xhigh",
+      "bundle_hash": "0974c8d3b29b64005a60e52bd478532fdf9086584332f78730198be71e8e7661",
+      "reviewed_base": "b4551f25319b0e2d0b556e2fb3c19bb1a7529307",
+      "reviewed_head": "6991af7f63a3532cfd33156583d6d25ad0210cd3"
+    },
+    {
+      "path": "docs/supporting/reviews/phase-1/wave-3/selected-source-adapters/lap-5.md",
+      "type": "review",
+      "summary": "Selected-source adapters code review lap 5.",
+      "phase": "1",
+      "lap": "5",
+      "verdict": "ready with edits",
+      "reviewer": "claude",
+      "claude_session": "a89a9c51-bf59-41ac-8616-ab4eb14fd852",
+      "reviewed": "4c9ddc754c12e633a9cba5888733d23d80677687",
+      "reviewer_model": "claude-opus-5-5",
+      "reviewer_effort": "xhigh",
+      "bundle_hash": "04f8573bb6d9224ce96a4b10450d26c2d793fdec367c2cb4f936aa65be56b0b9",
+      "reviewed_base": "6991af7f63a3532cfd33156583d6d25ad0210cd3",
+      "reviewed_head": "4c9ddc754c12e633a9cba5888733d23d80677687"
+    },
+    {
+      "path": "docs/supporting/reviews/phase-1/wave-4/manual-refresh-service/lap-1.md",
+      "type": "review",
+      "summary": "Manual refresh service code review lap 1.",
+      "phase": "1",
+      "lap": "1",
+      "verdict": "ready with edits",
+      "reviewer": "claude",
+      "claude_session": "4adfd36c-feb7-4468-a63d-c85498cdfaa4",
+      "reviewed": "8cd6ddab216ed9b6fcc08eac32f2864440654ea5",
+      "reviewer_model": "claude-opus-5-5",
+      "reviewer_effort": "xhigh",
+      "bundle_hash": "500c19305370da5b2291a568faa61ef7069e6f66f099a16ebe414c496cf87bbc",
+      "reviewed_base": "0c5f854e689f21a87d75e5b09618b265bceeba42",
+      "reviewed_head": "8cd6ddab216ed9b6fcc08eac32f2864440654ea5"
+    },
+    {
+      "path": "docs/supporting/reviews/phase-1/wave-5/loopback-reader-server/lap-1.md",
+      "type": "review",
+      "summary": "Loopback server and CLI code review lap 1.",
+      "phase": "1",
+      "lap": "1",
+      "verdict": "ready",
+      "reviewer": "claude",
+      "claude_session": "165ce5c7-134c-475e-a4e7-ec4c020efc95",
+      "reviewed": "73b1173fa20e99922b9e86d03181004b652c12e7",
+      "reviewer_model": "claude-opus-5-5",
+      "reviewer_effort": "xhigh",
+      "bundle_hash": "5d044c69b9a32e5337a1fdee172e37e800eed960195dba0abc9dd5f3ea1357f4",
+      "reviewed_base": "240511787a69f22c60b4f6178b05ec252f746205",
+      "reviewed_head": "73b1173fa20e99922b9e86d03181004b652c12e7"
+    },
+    {
+      "path": "docs/supporting/reviews/phase-1/wave-6/complete-app-acceptance-and-setup/lap-1.md",
+      "type": "review",
+      "summary": "Whole-app acceptance and setup code review lap 1.",
+      "phase": "1",
+      "lap": "1",
+      "verdict": "ready with edits",
+      "reviewer": "claude",
+      "claude_session": "08a47eee-ae9c-4f1b-90e5-e59cad07090f",
+      "reviewed": "29c7cab65e3e23f21e0c3e7f06a43d57c4c6a364",
+      "reviewer_model": "claude-opus-5-5",
+      "reviewer_effort": "xhigh",
+      "bundle_hash": "a088c3affa90df9e4d3ec4c1fb950021af6c9bc9e8e20faf0b5d51150c725315",
+      "reviewed_base": "d87e1b393cee8e932cff3d494aa9d6bf0a17ee65",
+      "reviewed_head": "29c7cab65e3e23f21e0c3e7f06a43d57c4c6a364"
+    },
+    {
+      "path": "docs/supporting/reviews/spec/lap-1.md",
+      "type": "review",
+      "summary": "Spec lap 1: independent Claude review of the draft and risk mitigations.",
+      "lap": "1",
+      "verdict": "not ready",
+      "reviewer": "claude",
+      "claude_session": "e3d932aa-7938-4742-90d3-a8afd6c1262e",
+      "reviewer_model": "claude-opus-5-5",
+      "reviewer_effort": "xhigh",
+      "bundle_hash": "efb2aa49581020835f46ff5932df599d7fb84ad21e5c6083015e9b19879b518e"
+    },
+    {
+      "path": "docs/supporting/reviews/spec/lap-2.md",
+      "type": "review",
+      "summary": "Spec lap 2: Claude re-reviewed the corrected spec against carried findings.",
+      "lap": "2",
+      "verdict": "ready with edits",
+      "reviewer": "claude",
+      "claude_session": "3095d6f6-e063-4a0a-9dd8-aabc07cf87c8",
+      "reviewer_model": "claude-opus-5-5",
+      "reviewer_effort": "xhigh",
+      "bundle_hash": "95c369bb03714b511615b77d47d8a01cb92c75b6dc1f801e8c0c6faf15848a9e"
+    }
+  ],
+  "locks": {
+    "amc-run.lock": "absent",
+    "amc-controller.lock": "free"
+  },
+  "archive_index_flags": {
+    "H": 692
+  },
+  "worktrees": "worktree ~/Projects/project-t\nHEAD cffa76e215b16215091c307d4ddbdee08ac8237f\nbranch refs/heads/main\n\n"
+}

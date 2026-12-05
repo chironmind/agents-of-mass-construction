@@ -1,0 +1,69 @@
+...................................................................................E........FAIL Raw review outputs belong under docs/supporting/temp/amc/
+F.............EE......E.
+======================================================================
+ERROR: test_guided_continuations_start_independent_threads (test_runtime.Controller.test_guided_continuations_start_independent_threads)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Projects/amc/codex/tests/test_runtime.py", line 204, in test_guided_continuations_start_independent_threads
+    for _ in range(2):self.assertEqual(run.Controller(self.root,server_factory=Fake,output=lambda *a,**k:None).run(argument='PRIVATE_ROUGH_ARGUMENT_SENTINEL'),'paused')
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/Projects/amc/codex/scripts/amc_run.py", line 249, in run
+    register(self.root,thread['id'],'codex','orchestrator',self.stage_label(),started['model'],started['reasoningEffort'])
+  File "~/Projects/amc/codex/scripts/amc_usage.py", line 61, in register
+    raise ValueError('Codex identity must be a native UUID or a /root/ collaboration alias')
+ValueError: Codex identity must be a native UUID or a /root/ collaboration alias
+
+======================================================================
+ERROR: test_status_uses_cached_bounded_summary (test_runtime.ReviewFixes.test_status_uses_cached_bounded_summary)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Projects/amc/codex/tests/test_runtime.py", line 277, in test_status_uses_cached_bounded_summary
+    usage.register(self.root,'one','codex','builder','build phase 1','model')
+  File "~/Projects/amc/codex/scripts/amc_usage.py", line 61, in register
+    raise ValueError('Codex identity must be a native UUID or a /root/ collaboration alias')
+ValueError: Codex identity must be a native UUID or a /root/ collaboration alias
+
+======================================================================
+ERROR: test_telemetry_error_and_invalid_tool_do_not_abort_turn (test_runtime.ReviewFixes.test_telemetry_error_and_invalid_tool_do_not_abort_turn)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Projects/amc/codex/tests/test_runtime.py", line 266, in test_telemetry_error_and_invalid_tool_do_not_abort_turn
+    entry=usage.report(self.root)['sessions']['synthetic'];self.assertEqual(entry['role'],'design_writer');self.assertEqual(entry['stage'],'plan phase 2')
+          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+KeyError: 'synthetic'
+
+======================================================================
+ERROR: test_cumulative_duplicates_and_provider_roles (test_runtime.Usage.test_cumulative_duplicates_and_provider_roles)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Projects/amc/codex/tests/test_runtime.py", line 151, in test_cumulative_duplicates_and_provider_roles
+    usage.register(self.root,'a','codex','builder','build','gpt-6.1-sol')
+  File "~/Projects/amc/codex/scripts/amc_usage.py", line 61, in register
+    raise ValueError('Codex identity must be a native UUID or a /root/ collaboration alias')
+ValueError: Codex identity must be a native UUID or a /root/ collaboration alias
+
+======================================================================
+FAIL: test_raw_bundle_is_private (test_runtime.FinalReviewFixes.test_raw_bundle_is_private)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Projects/amc/codex/tests/test_runtime.py", line 309, in test_raw_bundle_is_private
+    self.assertEqual(review.main(['--root',str(self.root),'--prompt',str(self.root/'prompt.txt'),'--out',str(out)]),0)
+AssertionError: 1 != 0
+
+----------------------------------------------------------------------
+Ran 116 tests in 6.044s
+
+FAILED (failures=1, errors=4)
+Approve scope?
+Options: approve | stop
+resume: $amc:plan
+FAIL Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+FAIL New Claude laps require --meta from amc_review.py
+open_blocking=0 open_minor=0 verdict=ready written=~/Projects/amc/docs/supporting/codex-plugin/run5-fixes/private/test-scratch/tmp4llsxtkd/lap-1.md
+The prior AMC controller did not finish. Verify its process and workers have stopped; preserve all work. Resume from saved records?
+Options: workers stopped; resume | stop
+The prior AMC controller did not finish. Verify its process and workers have stopped; preserve all work. Resume from saved records?
+Options: workers stopped; resume | stop
+resume: /amc:build
+resume: $amc:build
+resume: /amc:build

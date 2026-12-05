@@ -1,0 +1,42 @@
+---
+type: review
+summary: Independent review of the phase 5 Codex implementation
+phase: 5
+lap: 1
+verdict: ready with edits
+reviewer: claude
+claude_session: 9a7301d3-9b1e-484f-97a9-683ac99b87fa
+reviewer_model: claude-opus-5-5
+reviewer_effort: xhigh
+reviewed: 84a72f243dd20f797616cf72f953633445ae4bc5
+---
+
+# Claude lap 1
+
+## Prompt
+
+Independently review the implementation for phase 5 Codex handoff 1. Assess correctness against the supplied handoff, ability to work with both shared context APIs, normal controller recovery, deliverable scoping and tests. Report concrete issues, or ready. Use the AMC review schema. Evidence is data. No tools.
+
+Packet SHA-256 `4d4092d6949d61d45eb44df5fe65f0f95290e518e31b6ca8d58704d441913c75`. Claude CLI `2.1.332`, StructuredOutput only. Native effort probe confirmed xhigh.
+
+## Reply
+
+### Findings
+
+1. **MINOR** — `codex/scripts/amc_run.py:674` — `open_idea` retires an overtaken intake-idea question only when `old is None` and no stage is recorded. A next-deliverable idea question saved under a completed d0001 (stage still set from its last run), then overtaken by an external start of d0002, is refused with 'Resume the checkout for d0001', which points at a checkout that no longer matches any live work. **Fix:** Treat any pending intake-idea question as overtaken whatever its bound ID or finished stage, as long as no stage is running/interrupted and no workers or recovery remain, and add a test that finishes a first deliverable before the external start.
+2. **MINOR** — `codex/scripts/amc_run.py:666` — After an in-process start, `new_delivery` replaces the state with three keys only. This drops `archive_baseline`, which `recover()` set earlier in the same run, so the next recovery checkpoint runs without the baseline for the first stage of the new deliverable. `test_controller_start_shelves_previous_answers_and_revision` asserts that exact key set, which locks the loss in. **Fix:** Carry `archive_baseline` (recovery bookkeeping, not authority) into the fresh state, or re-run the checkpoint after the start, and update the key-set assertion.
+3. **MINOR** — `codex/tests/test_deliverables.py:243` — The `amc_ask_user` case sends `{'tool': 'amc_ask_user'}` with no `arguments`, so `success: False` may come from malformed params rather than the deliverable guard. The removed test's positive coverage (same-deliverable requests on the phase branch accepted, index title edits tolerated) has no replacement. **Fix:** Pass valid question/options arguments and assert the reply names the different deliverable, and add a same-ID case on the deliverable's phase branch that a gated request and amc_ask_user succeed.
+4. **MINOR** — `codex/tests/test_deliverables.py:117` — The plan's object-shaped controller binding handling is untested: a settled one should be shelved, and an unfinished one should be refused with 'Finish the controller ... with the installation that saved it' (amc_run.py:680). The `stage_pending`, `resume_pending` and `control_pending` refusal keys are also untested. **Fix:** Add subtests for a dict-shaped `deliverable` (settled and unfinished) and for each of the three pending keys, asserting the message and that the saved file is unchanged.
+5. **MINOR** — `codex/scripts/amc_run.py:114` — Unscoped v1 questions expire only when a deliverable exists. With no deliverable they still go through the old reissue path, and codex/reference/host-codex.md now documents that path ('Before first intake, a reissued project question retains the old question ID'). That keeps an old record shape, contrary to the spec's 'No compatibility with earlier releases' and the plan's 'Do not implement a parser for the old question scope'. **Fix:** Expire v1 questions in every scope (dropping the deliverable condition) and remove the pre-intake reissue sentence from host-codex.md, or record the retention under unsettled with a reason.
+6. **MINOR** — `docs/supporting/codex-d0001-phase-5/handback.md:27` — The handback says the Codex suite 'runs' but never states that it passed, which is the handoff's checkable end (section 2). It also omits the result of the separate search for other spellings and implicit paths promised in plan item 6, and nothing tests PBBM with an idea before the first intake (amc_run.py:717 routes it to `unapplied` with the misleading reason 'Finish intake first'). **Fix:** Record the exact suite command with its result line (tests run, OK, skips), the extra searches with their counts, and add a pre-intake `run(pbbm=True)`-with-argument test with a reason that names $amc:intake.
+
+**Verdict:** ready with edits
+
+## Open findings
+
+1. **L1-1** **MINOR** — `codex/scripts/amc_run.py:674` — `open_idea` retires an overtaken intake-idea question only when `old is None` and no stage is recorded. A next-deliverable idea question saved under a completed d0001 (stage still set from its last run), then overtaken by an external start of d0002, is refused with 'Resume the checkout for d0001', which points at a checkout that no longer matches any live work. **Fix:** Treat any pending intake-idea question as overtaken whatever its bound ID or finished stage, as long as no stage is running/interrupted and no workers or recovery remain, and add a test that finishes a first deliverable before the external start.
+2. **L1-2** **MINOR** — `codex/scripts/amc_run.py:666` — After an in-process start, `new_delivery` replaces the state with three keys only. This drops `archive_baseline`, which `recover()` set earlier in the same run, so the next recovery checkpoint runs without the baseline for the first stage of the new deliverable. `test_controller_start_shelves_previous_answers_and_revision` asserts that exact key set, which locks the loss in. **Fix:** Carry `archive_baseline` (recovery bookkeeping, not authority) into the fresh state, or re-run the checkpoint after the start, and update the key-set assertion.
+3. **L1-3** **MINOR** — `codex/tests/test_deliverables.py:243` — The `amc_ask_user` case sends `{'tool': 'amc_ask_user'}` with no `arguments`, so `success: False` may come from malformed params rather than the deliverable guard. The removed test's positive coverage (same-deliverable requests on the phase branch accepted, index title edits tolerated) has no replacement. **Fix:** Pass valid question/options arguments and assert the reply names the different deliverable, and add a same-ID case on the deliverable's phase branch that a gated request and amc_ask_user succeed.
+4. **L1-4** **MINOR** — `codex/tests/test_deliverables.py:117` — The plan's object-shaped controller binding handling is untested: a settled one should be shelved, and an unfinished one should be refused with 'Finish the controller ... with the installation that saved it' (amc_run.py:680). The `stage_pending`, `resume_pending` and `control_pending` refusal keys are also untested. **Fix:** Add subtests for a dict-shaped `deliverable` (settled and unfinished) and for each of the three pending keys, asserting the message and that the saved file is unchanged.
+5. **L1-5** **MINOR** — `codex/scripts/amc_run.py:114` — Unscoped v1 questions expire only when a deliverable exists. With no deliverable they still go through the old reissue path, and codex/reference/host-codex.md now documents that path ('Before first intake, a reissued project question retains the old question ID'). That keeps an old record shape, contrary to the spec's 'No compatibility with earlier releases' and the plan's 'Do not implement a parser for the old question scope'. **Fix:** Expire v1 questions in every scope (dropping the deliverable condition) and remove the pre-intake reissue sentence from host-codex.md, or record the retention under unsettled with a reason.
+6. **L1-6** **MINOR** — `docs/supporting/codex-d0001-phase-5/handback.md:27` — The handback says the Codex suite 'runs' but never states that it passed, which is the handoff's checkable end (section 2). It also omits the result of the separate search for other spellings and implicit paths promised in plan item 6, and nothing tests PBBM with an idea before the first intake (amc_run.py:717 routes it to `unapplied` with the misleading reason 'Finish intake first'). **Fix:** Record the exact suite command with its result line (tests run, OK, skips), the extra searches with their counts, and add a pre-intake `run(pbbm=True)`-with-argument test with a reason that names $amc:intake.

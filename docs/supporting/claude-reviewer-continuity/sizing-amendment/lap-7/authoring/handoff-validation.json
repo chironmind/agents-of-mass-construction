@@ -1,0 +1,59 @@
+{
+  "state": "PASS",
+  "meaning": "Local tests, author provenance and deterministic draft regeneration passed. No independent review7, no settled-ready claim, owner adoption or product-code authority.",
+  "finding": "L6-1",
+  "disposition": "Corrected and locally verified; not independently re-reviewed at owner instruction. Canonical lap6 finding history remains unchanged.",
+  "owner_stop": {
+    "path": "docs/supporting/claude-reviewer-continuity/sizing-amendment/owner-review-stop.json",
+    "sha256": "53aa80ea2d0312d5daa36459a9538ce9710508ae50455dc3117f7093f7db0edd"
+  },
+  "session_id": "d09f4095-296f-428f-a3a3-d753a826102a",
+  "native_author_binding": {
+    "model": "claude-opus-5-5",
+    "effort": "xhigh",
+    "same_session": true,
+    "permission_denials": [],
+    "retained_context_tokens": 358093
+  },
+  "bindings": {
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-7/fix-map.json": "de5cab06cf0638fe1fe349e96baa132dd6bac3e6e38a39cddff8e145b43cc543",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-7/test_lap7.py": "a9e79b7326e8fbbd7cd17c43010b3f13b3fb3aff99f9523df20e7ecac66640cf",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-7/instructions-host.draft.txt": "512fcd0a294a7e84de7ea886a82157b0e05f54b227e026136f03f6bfb90d93c9",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-7/measure_lap7.py": "79d56b2084638e282a725ba72e803e8ef051804f219cf4bef421e9af6cf609ae",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-7/selection.json": "936e5743d3326111db8165816a9764f204b366314bc3f72dd508e11db4413451",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-7/rc2_code_dispatch.py": "7bdb7fdf79e577846b12884eefcf85d7d8adf53391e4ab350d033975d53b1654",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-7/manifest.json": "66d1f0b14db32ff0736a81d8baeea4757c4a9a9da06f0e5c66133468c4a8d7fc",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-7/responses.md": "e27bc582b3a50388263e739c7497e12a79db1af53e1f2e42c23ac86d4d736bf9",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-7/mechanism.json": "2c40aef4ff0fb5f95652f55a1cb8b29d9afe4c8ec76a4b82fcb5ebbb40861d6c",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-7/rc2_code_split.py": "516c632f835e9fe5739a2810cf1f318fa2a205bf94847991a91d5440cb7b7ccb",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-7/forecast.json": "9c0454257de14003f0d919667eedc7797474cf24edc5cbb66bdbfdb523fc811d",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-7/candidate-proposal.md": "15bdc230bbc830a68df7741843b83478d05dc933efc606b78af321e194bb97a6",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-7/estimate.json": "de1c3c9f20f9939435828e4501b42dcdc6286b6e4f64d0b117bca0c75a0385ca",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-7/rc2_code_review.py": "ff11fee60e3dfd9daa3bd36760de8783c803df90bbd877a18739ee710d4801e2",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-7/instructions-docs.draft.txt": "882af23f34cfd20bade5c1f9c065aadc9736dc52499be8ac8071e10d6284b412",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-7/instructions-transport.draft.txt": "93d51422a00116a18758026c0f637d8105e1e458dae993b36165bcbab705b7dd"
+  },
+  "checks": {
+    "tests": "24 passed including exact interruption between persisted admission and first attempt save; successful recovery preserves admission and makes one native send; stale/tampered admissions refused",
+    "deterministic_regeneration": "All16 authored top-level files byte-identical after root draft generation",
+    "syntax": "All Python and JSON parsed",
+    "original_inputs_and_foreign_notes_unchanged": true,
+    "product_sources_unchanged_from": "ef7094d7",
+    "additional_tool_result_bytes": 22365
+  },
+  "private_check_evidence": {
+    "docs/supporting/codex-usage-feedback/dump/rc2-implementation/sizing-lap7-root-tests.log": "537ad7fd13cbe19d0ddb240ce92bf9f0a7dccdaefa78771dbe971f706998d4d6",
+    "docs/supporting/codex-usage-feedback/dump/rc2-implementation/sizing-lap7-root-measure.log": "616a33df4d4b2e67f999073239537de8bb46f888542b9df457d249568165e9d1"
+  },
+  "native_evidence": {
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-7/authoring/metadata.json": "1c9b31a2457176128b4695ead8946695c593573534c712e92ac98be8495317f9",
+    "docs/supporting/claude-reviewer-continuity/sizing-amendment/lap-7/authoring/result.json": "986717dba8d449105e914ba876143dd682bc084c2bed87aaee64d89b8a7bcfce"
+  },
+  "forecast_gate": "DRAFT PASS; not the committed adopted entry gate",
+  "review_cycle": {
+    "completed": 6,
+    "allowance": 10,
+    "future_calls": "Stopped by owner; unused allowance is not a target"
+  },
+  "next": "Sign and stop. Await owner direction; do not send a seventh review or infer adoption."
+}

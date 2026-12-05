@@ -1,0 +1,55 @@
+{
+  "verdict": "not ready",
+  "resolved": [
+    {
+      "finding": 1,
+      "status": "RESOLVED",
+      "evidence": "plan.md lines 41-42 attach the owner-requested-lap exception only to approval-stage user edits and state RULE-16 corrections and changes never start a lap, and stage-common.md lines 349-352 and 413 keep those paths unchanged."
+    },
+    {
+      "finding": 2,
+      "status": "RESOLVED",
+      "evidence": "plan.md lines 62-63 and 72-73, implemented at stage-common.md lines 297-298 and 308, limit the brief writer to the spec, configured stops and the spec-change question and exclude no-stop `approved after review` approvals."
+    },
+    {
+      "finding": 3,
+      "status": "RESOLVED",
+      "evidence": "plan.md lines 67-69 and stage-common.md lines 300-301 have the orchestrator hand the review/gate/mitigation facts from lines 318-327 to the writer by path and line range."
+    },
+    {
+      "finding": 4,
+      "status": "RESOLVED",
+      "evidence": "plan.md line 54 and stage-common.md line 284 append the outcome after each saved fix and at completion, and validation.md lines 10-14 with outcome-probe.json lines 11-20 show `--previous` carrying and resolving IDs on a lap with both `## Outcome` and `## User decision`."
+    }
+  ],
+  "findings": [
+    {
+      "severity": "BLOCKING",
+      "file": "codex/reference/stage-common.md",
+      "line": 290,
+      "problem": "Step 8 lets an outcome wait for \"the next checkpoint or approval\" and only bars a new worker/review, but in build a brief's completion outcome is written in the main checkout before its merge. If it is staged, `git merge --no-ff` (build.md line 72) stops because the index differs from HEAD; if it is unstaged, the next parallel builder's main-checkout stray check (build.md lines 51-52) reports it as stray work, so either way the user gets a false blocker.",
+      "fix": "Commit each outcome in the main checkout as soon as it is appended, with a stage-named subject such as `<stage>[ phase <N>]: outcome of lap <k> on <subject>`, before any merge, question, dispatch or other builder's stray check."
+    },
+    {
+      "severity": "MINOR",
+      "file": "codex/CHARTER.md",
+      "line": 89,
+      "problem": "RULE-12 says approval states that minor edits made after the lap limit were not re-reviewed, but a code change merges into the phase branch without an approval (build.md line 70), and only the lap outcome (stage-common.md lines 280 and 289) records the missing Claude review. The charter therefore promises a disclosure the procedure never makes for code changes.",
+      "fix": "Reword to \"the outcome records, and any approval question covering those edits states, that they were not re-reviewed by Claude.\""
+    },
+    {
+      "severity": "MINOR",
+      "file": "codex/reference/stage-common.md",
+      "line": 336,
+      "problem": "The walkthrough reader receives \"the user's requested sections/questions\", but picking the `Walk through the document` option names none, and controller options are fixed strings (host-codex.md line 14), so the most common way to request a walkthrough leaves its scope undefined.",
+      "fix": "State that when no section or question is named, the reader goes through the document's sections in order, giving a short explanation and a source link for each, within the bounded report."
+    },
+    {
+      "severity": "MINOR",
+      "file": "codex/reference/stage-common.md",
+      "line": 300,
+      "problem": "The approval-brief and walkthrough readers are ordinary writers, and writers may normally append to KNOWN-ISSUES.md, PROPOSALS.md or amc-notes.md (lines 53-54 and 448-449). Their stray check allows no paths (line 305), so a reader that follows its role turns an approval into a false blocker.",
+      "fix": "Tell both readers to write no file at all, including the files writers may normally append to, and to put any known issue, proposal or AMC note in their report for the orchestrator to record."
+    }
+  ]
+}

@@ -1,0 +1,167 @@
+diff --git a/codex/tests/test_iteration.py b/codex/tests/test_iteration.py
+index b6647f45..c70e7eb2 100644
+--- a/codex/tests/test_iteration.py
++++ b/codex/tests/test_iteration.py
+@@ -4,0 +5 @@ import hashlib
++import importlib.util
+@@ -11,0 +13,2 @@ import time
++import tempfile
++import unittest
+@@ -558,0 +562,157 @@ class Assets(Repo):
++
++
++class ReviewIntegration(unittest.TestCase):
++    """Real common/host entry points with synthetic native transports; no account calls."""
++    def setUp(self):
++        import amc_review as review
++        import amc_review_budget as budget
++        import amc_review_codex as native
++        from test_evidence import FAKE
++        from test_review_policy import FakeServer
++        spec=importlib.util.spec_from_file_location('integration_common_fixture',PACKAGE.parent/'common/tests/test_amc_check.py')
++        module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
++        self.fixture_module=module
++        self.fixture=module.ReviewPartitions('test_inflight_split_preserves_numbering_owners_and_cross_part_gate')
++        self.fixture.setUp();self.addCleanup(self.fixture.tearDown);self.root=self.fixture.dir
++        manage.initialize(self.root);self.review,self.budget,self.native=review,budget,native
++        self.provider='claude';self.server=FakeServer
++        directory=tempfile.TemporaryDirectory();self.addCleanup(directory.cleanup);self.cwd=Path(directory.name)
++        script=FAKE.replace('import json,os,sys,time','import json,os,sys,time,uuid\nsession=str(uuid.uuid4())')
++        script=script.replace("'test-review'",'session').replace("'claude_code_version':'synthetic-test-cli'","'claude_code_version':'2.1.322'")
++        script=script.replace("'resolved':[]","'resolved':[{'finding':i+1,'status':'RESOLVED','evidence':'Synthetic checked child'} for i in range(int(os.environ.get('AMC_TEST_RESOLVED_COUNT','0')))]")
++        point="print(json.dumps({'type':'result','subtype':'success'"
++        script=script.replace(point,"print(json.dumps({'type':'assistant','message':{'usage':{'input_tokens':100+len(prompt.encode())//4}}}),flush=True)\n"+point)
++        self.fake=self.root/'docs/supporting/temp/integration-claude';self.fake.write_text(script);self.fake.chmod(0o700)
++        self.profile={'state':'qualified','source_binding':native.source_binding(),
++            'binding':{'model':'gpt-6.1-sol','effort':'xhigh'},'native_cli':'amc/0.167.2','context_window':475000,'ceiling':600000}
++        patches=[patch.object(budget,'cli_version',side_effect=lambda provider,*a:'codex-cli 0.167.2' if provider=='codex' else '2.1.322 (Claude Code)'),
++            patch.object(usage,'budget',side_effect=lambda root,provider,*a:'stop: claude quota' if self.provider=='codex' and provider=='claude' else 'ok'),
++            patch.object(native,'budget',return_value='ok'),patch.object(native,'AppServer',FakeServer),
++            patch.object(native,'profile_for',return_value=self.profile),
++            patch.object(review,'reviewer_cwd',side_effect=lambda execution:(self.cwd,dict(os.environ,TMPDIR=str(self.cwd))))]
++        for item in patches:item.start();self.addCleanup(item.stop)
++
++    def cli(self,host,*args,code=0):
++        result=subprocess.run([sys.executable,str(PACKAGE.parent/'common/scripts/amc_check.py'),
++            '--host',str(PACKAGE.parent/host),*map(str,args)],capture_output=True,text=True)
++        self.assertEqual(result.returncode,code,result.stdout+result.stderr)
++        return json.loads(result.stdout) if code==0 else result.stdout+result.stderr
++
++    def qualify(self):
++        self.budget.qualify(self.root,'claude',{'model':'claude-opus-5-5','effort':'xhigh'},executable=str(self.fake))
++        self.budget.qualify(self.root,'codex',self.profile['binding'])
++
++    def declare(self,allocations=(1,1,1)):
++        # The common fixture predates metadata; seed the Codex host's supported legacy pairs.
++        original=self.fixture_module.amc.render_lap;metas={}
++        def render(*args,**kwargs):
++            meta={'provider':'claude','model':'claude-opus-5-5','effort':'xhigh','session_id':f'legacy-parent-{args[3]}',
++                'bundle_hash':'synthetic-legacy','inputs':[{'source':'project','path':'README.md','hash':hashlib.sha256((self.root/'README.md').read_bytes()).hexdigest()}]}
++            metas[args[3]]=meta
++            return original(*args,meta=meta,**kwargs)
++        with patch.object(self.fixture_module.amc,'render_lap',side_effect=render):self.fixture.declare(allocations=allocations)
++        for lap,meta in metas.items():self.fixture.write(check.REVIEW_ROOT+self.fixture.parent+f'/lap-{lap}.meta.json',json.dumps(meta))
++        self.fixture.commit()
++        self.fixture.git('switch','-qc','amc/phase-1')
++
++    def child(self,index,provider='claude',paths=None):
++        subject=self.fixture.children[index];scope=self.review.subject_scope(self.root,subject)
++        admission=check.review_admission(self.root,subject,scope['lap'])
++        owned=admission['split']['child']['owned_finding_ids'];self.provider=provider
++        reply={'verdict':'ready','resolved':[{'finding':i+1,'status':'RESOLVED','evidence':'Synthetic checked child'} for i in range(len(owned))],'findings':[]}
++        with patch.dict(os.environ,{'AMC_TEST_RESOLVED_COUNT':str(len(owned))}),patch.object(self.server,'final',reply):
++            actual,meta,_=self.review.review_selected(self.root,'Review this complete synthetic child',paths or ['README.md'],
++                executable=str(self.fake),subject=subject,lap=scope['lap'],stage='integration-fixture')
++        self.assertEqual(meta['provider'],provider);self.assertEqual(actual,reply)
++        directory=Path(meta['attempt_dir']);out=self.root/check.REVIEW_ROOT/subject/f"lap-{scope['lap']}.md"
++        args=types.SimpleNamespace(reply=str(directory/'reply.json'),meta=str(directory/'reply.meta.json'),
++            prompt=str(directory/'instructions.md'),out=str(out),summary='Synthetic routed integration',lap=scope['lap'],
++            phase=1,previous=admission['previous'],reviewer=None,reviewer_session=None,codex_session=None,reviewed=None)
++        self.assertEqual(self.review.record_lap(args,check),[]);self.review.verify_lap(out,check);self.fixture.commit()
++        return meta
++
++    def phase_reviews(self,host):
++        return self.cli(host,'status','--root',self.root)['phases'][0]['reviews']
++
++    def test_both_hosts_and_mixed_native_routes_preserve_shared_split_ledger(self):
++        f=self.fixture;self.declare();self.qualify()
++        history={p:p.read_bytes() for p in (self.root/check.REVIEW_ROOT/f.parent).glob('lap-*.md')}
++        owners=[fid for c in f.declaration['children'] for fid in c['owned_finding_ids']]
++        self.assertEqual(owners,['L1-1','L1-2'])
++        for host in ('claude','codex'):
++            refused=self.cli(host,'review-admit','--root',self.root,'--subject',f.parent,'--lap',3,code=1)
++            self.assertIn('Split parent',refused)
++            admitted=self.cli(host,'review-admit','--root',self.root,'--subject',f.children[0],'--lap',3)
++            self.assertEqual(admitted['shared_parent_remaining'],3);self.assertEqual(admitted['review_scope']['lap'],3)
++        with patch.object(self.review,'invoke',side_effect=AssertionError('parent must not dispatch')):
++            with self.assertRaisesRegex(check.CheckError,'Split parent'):
++                self.review.review_selected(self.root,'No parent retry',['README.md'],subject=f.parent,lap=3)
++        self.child(0);self.child(1,'codex')
++        for host in ('claude','codex'):
++            reviews=self.phase_reviews(host);parent=reviews[f.parent]
++            self.assertFalse(parent['gate_complete']);self.assertEqual(parent['shared_parent_remaining'],1)
++            self.assertIsNone(reviews[f.children[2]]['last_effective_lap'])
++        self.child(2)
++        for host in ('claude','codex'):
++            parent=self.phase_reviews(host)[f.parent]
++            self.assertTrue(parent['gate_complete']);self.assertEqual(parent['aggregate_verdict'],'ready')
++            self.assertEqual(parent['shared_parent_remaining'],0)
++            self.assertEqual(parent['history'],{'laps':2,'verdict':'not ready'})
++            self.assertEqual(parent['verdict'],'not ready')
++            for child in f.children:self.cli(host,'review-admit','--root',self.root,'--subject',child,'--lap',4,code=1)
++        self.assertEqual({p:p.read_bytes() for p in history},history)
++        self.assertFalse((self.root/check.REVIEW_ROOT/f.parent/'lap-3.md').exists())
++
++    def test_historical_overflow_reprepares_complete_children_and_resumes_same_lap(self):
++        import amc_preflight
++        f=self.fixture
++        # Four complete source partitions plus the required integration subject; one shared budget.
++        f.children=['phase-1/a','phase-1/b','phase-1/integration','phase-1/c','phase-1/d']
++        self.declare(allocations=(1,1,1,1,1))
++        paths=[f'fixtures/input-{i}.txt' for i in range(81)]
++        for i,path in enumerate(paths):f.write(path,f'Synthetic unique input {i}\n# payload: \n')
++        initial,_,_=self.review.evidence(self.root,paths);padding=2329382-len(initial.encode())
++        for i,path in enumerate(paths):
++            length=padding//len(paths)+(i<padding%len(paths));value=hashlib.sha256(str(i).encode()).hexdigest()
++            target=self.root/path;target.write_text(target.read_text().rstrip('\n')+(value*((length+63)//64))[:length]+'\n')
++        f.commit();full,_,_=self.review.evidence(self.root,paths);self.assertEqual(len(full.encode()),2329382)
++        with patch.object(self.review,'invoke',side_effect=AssertionError('no oversize provider call')):
++            with self.assertRaisesRegex(self.review.ReviewFailure,'exceeds budget'):
++                self.review.review_selected(self.root,'Full historical packet',paths,subject=f.children[0],lap=3)
++        self.assertEqual(self.review.subject_scope(self.root,f.children[0])['lap'],3)
++        groups={index:paths[n::4] for n,index in enumerate((0,1,3,4))}
++        self.assertEqual(sorted(p for group in groups.values() for p in group),sorted(paths))
++        self.assertEqual(sum(map(len,groups.values())),len(paths))
++        # Every original file is assigned once in the explicit complete preparation; no body truncation.
++        f.write('partition-inputs.json',json.dumps(groups));f.commit()
++        with patch.object(self.review,'invoke',side_effect=AssertionError('qualification precedes review')):
++            with self.assertRaisesRegex(self.review.ReviewFailure,'Review profile unqualified'):
++                self.review.review_selected(self.root,'Partition A',groups[0],subject=f.children[0],lap=3)
++        f.commit();self.qualify()
++        # Real product qualification is reused here; its commit moves HEAD without losing the pending child.
++        result=amc_preflight.review_budget_preflight(self.root)
++        self.assertEqual(result['state'],'qualified')
++        self.assertEqual([r['review_scope']['lap'] for r in result['resume_reviews']],[3])
++        self.assertEqual(result['resume_reviews'][0]['review_scope']['subject'],f.children[0])
++        for index,group in groups.items():self.child(index,paths=group)
++        parent=self.phase_reviews('codex')[f.parent]
++        self.assertFalse(parent['gate_complete']);self.assertEqual(parent['shared_parent_remaining'],1)
++        self.child(2,paths=['partition-inputs.json'])
++        for host in ('claude','codex'):
++            parent=self.phase_reviews(host)[f.parent];self.assertTrue(parent['gate_complete'])
++            self.assertEqual(parent['shared_parent_remaining'],0)
++        for path in paths:self.assertTrue((self.root/path).is_file())
++
++    def test_legacy_status_and_admission_remain_unchanged_on_both_hosts(self):
++        f=self.fixture;f.write('docs/spec.md','---\ntype: spec\nsummary: legacy\nstatus: approved\nphases: [one]\nchecks: ["python3 -m unittest"]\nmerge: local\n---\n')
++        meta={'provider':'claude','model':'claude-opus-5-5','effort':'xhigh','session_id':'legacy-review',
++              'bundle_hash':'legacy','inputs':[{'source':'project','path':'README.md','hash':'legacy'}]}
++        path=check.REVIEW_ROOT+'spec/legacy/lap-1.md'
++        f.write(path,check.render_lap({'verdict':'ready','resolved':[],'findings':[]},'Legacy','Legacy',1,None,[],meta))
++        f.write(path.replace('.md','.meta.json'),json.dumps(meta));f.commit()
++        before=subprocess.check_output(['git','-C',str(self.root),'status','--porcelain'])
++        for host in ('claude','codex'):
++            self.assertEqual(self.cli(host,'status','--root',self.root)['reviews']['spec/legacy'],{'laps':1,'verdict':'ready'})
++            self.assertEqual(self.cli(host,'review-admit','--root',self.root,'--subject','spec/legacy','--lap',2),{'subject':'spec/legacy','lap':2})
++        self.assertEqual(self.review.subject_scope(self.root,'spec/legacy')['lap'],2)
++        self.assertEqual(subprocess.check_output(['git','-C',str(self.root),'status','--porcelain']),before)

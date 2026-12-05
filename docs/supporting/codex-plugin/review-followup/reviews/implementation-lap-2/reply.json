@@ -1,0 +1,34 @@
+{
+  "verdict": "not ready",
+  "resolved": [
+    {
+      "finding": 1,
+      "status": "RESOLVED",
+      "evidence": "codex/reference/stage-common.md lines 292-294 now require appending and committing each outcome in the main checkout in one Bash call as `<stage>[ phase <N>]: outcome of lap <k> on <subject>` before any merge, question, dispatch or another builder's stray check, matching plan.md lines 65-67."
+    },
+    {
+      "finding": 2,
+      "status": "RESOLVED",
+      "evidence": "codex/CHARTER.md lines 89-90 now read \"the outcome records, and any approval question covering those edits states, that they were not re-reviewed by Claude,\" consistent with stage-common.md lines 290-291 for changes merged without approval."
+    },
+    {
+      "finding": 3,
+      "status": "RESOLVED",
+      "evidence": "codex/reference/stage-common.md lines 344-345 say that when no section is named the reader walks through the sections in order with a short explanation and source link for each, in a bounded report."
+    },
+    {
+      "finding": 4,
+      "status": "RESOLVED",
+      "evidence": "codex/reference/stage-common.md lines 308-311 (approval brief) and 346-347 (walkthrough) explicitly forbid all file writes, including the known-issues, proposals and AMC-notes side files, and route observations into the report, so the no-allow stray check at lines 311-312 cannot trip on normal writer behavior."
+    }
+  ],
+  "findings": [
+    {
+      "severity": "BLOCKING",
+      "file": "codex/reference/stage-common.md",
+      "line": 21,
+      "problem": "Resume reads user decisions only from the last lap file (line 21; build.md lines 27-28 likewise), but now a minor finding left unfixed at lap k<limit is carried into lap k+1, whose Open findings re-list it as NOT RESOLVED (outcome-probe) while its decision sits in lap k's file. A usage stop after lap k+1 is committed but before its fix outcome makes the resumed orchestrator re-send that accepted finding to a fixer or re-ask the user, which overrides the user's decision and is a false blocker.",
+      "fix": "In Setup step 4 and build.md's `fixing` marker, carry forward every standing `## User decision` (accepted as is or left unfixed) from all of the subject's lap files, not only the last, and have step 4's exclusion name both decision kinds."
+    }
+  ]
+}

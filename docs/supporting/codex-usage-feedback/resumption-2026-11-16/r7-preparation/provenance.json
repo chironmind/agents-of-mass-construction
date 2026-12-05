@@ -1,0 +1,32 @@
+{
+  "inventory_observed_at_docs_head": "ed8d94dbc6771d668847a391f0fa0fc363e4effc",
+  "product_candidate": "bfcac2d762d6afd8187abe6e2d75c15505a0a9b2",
+  "selection": "Full document and matrix; applicable approved authorities and current dispositions. Reused component proofs retain their source bindings. No code review packets or historical prompts. Every input hash labels actual supplied bytes.",
+  "subject_change": {
+    "path": "docs/supporting/codex-usage-feedback/resumption-2026-11-16/final-handoff.md",
+    "bytes": 22704,
+    "sha256": "0c8e77caa32ba6f85befbab90a61c44469e0209d7b853ae11bc9f8374d3efa68"
+  },
+  "source_policy": "Input hashes bind exact prepared bytes. Parent commits before actual driver preflight; no committed-input claim before that commit. R7 pending in frozen handoff is closed afterward by companion records only.",
+  "historical_inventory": {
+    "path": "docs/supporting/codex-usage-feedback/resumption-2026-11-16/r7-preparation/plan.md",
+    "bytes": 16349,
+    "sha256": "50e10bf67e4e01dc697d41375b26ff9f83ba77eac79d5858bb8bfd2190e34f52"
+  },
+  "historical_package_receipt": {
+    "path": "docs/supporting/codex-usage-feedback/resumption-2026-11-16/r7-preparation/package-validation.json",
+    "bytes": 2909,
+    "sha256": "1bf6eb93e571f66ffa59958cbde7a0a55f30d75d386202470959d17be88e017c"
+  },
+  "archives_not_dispatched": [
+    "plan.md historical 17ccc inventory",
+    "package-validation.json historical 17ccc smoke"
+  ],
+  "unverified": [
+    "current-product native qualification declined/unrun",
+    "hosting disabled",
+    "owner acceptance absent",
+    "RC3 aggregate settlement incomplete",
+    "R7 pending as of freeze"
+  ]
+}

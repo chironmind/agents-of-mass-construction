@@ -1,0 +1,202 @@
+{
+  "result": "PASS",
+  "provider": "claude",
+  "source_revision": "0a8213c5cf4d034834eacc21ace98f9b67b974a8",
+  "scope": "Six synthetic native qualification cases; no implementation-review lap consumed",
+  "authority": {
+    "base_authority": {
+      "path": "docs/supporting/codex-usage-feedback/p2/r2-entry-amendment-approval.json",
+      "sha256": "49e4109ca0e76ea8cfda483edcc98144eb00943e5df69f33f8aa6d0eea37fa69",
+      "ceiling": 600000,
+      "parent": "R2",
+      "parent_limit": 9,
+      "parent_completed": 5,
+      "subject": "R2-B",
+      "total_laps": 3,
+      "normal_usage_only": true
+    },
+    "scoped_instruction": "docs/supporting/codex-usage-feedback/usage-through-exhaustion.json",
+    "sha256": "2b0a43d100d2f07da1be11c2df2805979340b06d8f92c95aea2d8c89ff859b9b",
+    "bounds": {
+      "claude_five_hour_max": 100,
+      "claude_weekly_max": 100,
+      "codex_weekly_max": 100,
+      "default_spawn_pct": 0,
+      "default_lap_pct": 0,
+      "save_reserve_pct": 0
+    }
+  },
+  "usage": {
+    "normal": "stop: claude_10080 95% resets 1794639540.0",
+    "scoped": "ok",
+    "normal_policy": {
+      "claude_five_hour_max": 90,
+      "claude_weekly_max": 95,
+      "codex_weekly_max": 95,
+      "default_spawn_pct": 2,
+      "default_lap_pct": 1,
+      "save_reserve_pct": 3
+    },
+    "scoped_policy": {
+      "claude_five_hour_max": 100,
+      "claude_weekly_max": 100,
+      "codex_weekly_max": 100,
+      "default_spawn_pct": 0,
+      "default_lap_pct": 0,
+      "save_reserve_pct": 0
+    },
+    "fresh_native_reading": {
+      "source": "Native Claude /usage command; no product content or formal review",
+      "native_output_sha256": "8d54dd1f9bbd7bae3e2f67240450289586061767a3b999e487f1505340ced0ba",
+      "observed_at": 1794600425.144441,
+      "observed_lines": [
+        "Current session: 3% used \u00b7 resets Nov 14, 12:39am (Europe/London)",
+        "Current week (all models): 95% used \u00b7 resets Nov 14, 6:59am (Europe/London)"
+      ],
+      "readings": [
+        [
+          300,
+          3,
+          1794616740.0
+        ],
+        [
+          10080,
+          95,
+          1794639540.0
+        ]
+      ],
+      "normal_admission": "stop: claude_10080 95% resets 1794639540.0",
+      "usage_extension": false,
+      "raw_evidence": "docs/supporting/codex-usage-feedback/dump/reviewer-fallback/claude-usage-refresh-1794600423476692893",
+      "unreported_reset_windows": []
+    },
+    "authority_sha256": "2b0a43d100d2f07da1be11c2df2805979340b06d8f92c95aea2d8c89ff859b9b"
+  },
+  "fixture": "docs/supporting/codex-usage-feedback/dump/reviewer-fallback/native-product-fixture-1",
+  "fixture_receipt_commit": "6344d00314b8795998f9f917d4fdcf769abc863a",
+  "receipt": {
+    "state": "qualified",
+    "binding": {
+      "provider": "claude",
+      "binding": {
+        "model": "claude-opus-5-5",
+        "effort": "xhigh"
+      },
+      "profile": {
+        "version": 1,
+        "model": "claude-opus-5-5",
+        "context_window": 1000000,
+        "visible_input_budget": 672000,
+        "output_reserve": 128000,
+        "host_reserve": 100000,
+        "safety_margin": 100000,
+        "count_mode": "utf8-bytes-v1"
+      },
+      "cli_version": "2.1.322 (Claude Code)",
+      "package_hash": "5574dde192fe3e593d078da7045ece15f2f79e1498711505f6694960edb6a44f",
+      "counter_method_version": 2,
+      "schema_sha256": "8d9c7263285738d8adc54716ee408d0ad892132116f22b7482afe0b61f5a8d9f"
+    },
+    "baseline_host_schema_tokens": 3384,
+    "baseline_visible_bytes": 1799,
+    "probes": [
+      {
+        "case": "baseline",
+        "visible_bytes": 1799,
+        "window": 1000000,
+        "first_input_tokens": 3384,
+        "peak_input_tokens": 3384,
+        "added_tokens": 0,
+        "session_id": "d8db0072-52e5-46a5-b45b-80d04932c49a",
+        "execution_record": "docs/supporting/executions/review-review-budget-qualification-20261113T200824-86964bbf2432.md",
+        "evidence": {
+          "docs/supporting/temp/amc/review-review-budget-qualification-20261113T200824-86964bbf2432/review.stdout.jsonl": "93e8be25b69b3d2ea74b530d117fceb055b4227dc952f522471a71d134880b51",
+          "docs/supporting/temp/amc/review-review-budget-qualification-20261113T200824-86964bbf2432/prompt.txt": "9dcc3d9988d075440ad7f606bf3b193bea0d7ec3c7c75e477803564fd9860bd3",
+          "docs/supporting/temp/amc/review-review-budget-qualification-20261113T200824-86964bbf2432/manifest.json": "fba0c7de59f5ff74bd99c6f0dc1982e9547070c58d2f08b8e854aa685fa74f1f"
+        }
+      },
+      {
+        "case": "prose",
+        "visible_bytes": 4599,
+        "window": 1000000,
+        "first_input_tokens": 4183,
+        "peak_input_tokens": 4183,
+        "added_tokens": 799,
+        "session_id": "c8159e47-080c-4ea9-bedc-d13190bda87c",
+        "execution_record": "docs/supporting/executions/review-review-budget-qualification-20261113T200828-1f9cabab63cb.md",
+        "evidence": {
+          "docs/supporting/temp/amc/review-review-budget-qualification-20261113T200828-1f9cabab63cb/review.stdout.jsonl": "8815c504ab24168ae0f89c52131924bb85e0b0394f8a810e4885faa5159ad3c9",
+          "docs/supporting/temp/amc/review-review-budget-qualification-20261113T200828-1f9cabab63cb/prompt.txt": "e79d0b6c6ff7458b01533eeeb67b4c6f0e5cca448e3a7ffd61d091ac1e1c9bee",
+          "docs/supporting/temp/amc/review-review-budget-qualification-20261113T200828-1f9cabab63cb/manifest.json": "8e6cfb8c47434d1d1bf5eb880f65033fe648076037d81957be845a7b4042a401"
+        }
+      },
+      {
+        "case": "code",
+        "visible_bytes": 3999,
+        "window": 1000000,
+        "first_input_tokens": 4383,
+        "peak_input_tokens": 4383,
+        "added_tokens": 999,
+        "session_id": "f761c5c1-fea5-432c-b2d0-e27d7bf7f152",
+        "execution_record": "docs/supporting/executions/review-review-budget-qualification-20261113T200832-02908830ffbf.md",
+        "evidence": {
+          "docs/supporting/temp/amc/review-review-budget-qualification-20261113T200832-02908830ffbf/review.stdout.jsonl": "e8a172eb7a8a1c1fb23f57604d63cbe37eaeca3bd3983aa20ad11d68dee921ad",
+          "docs/supporting/temp/amc/review-review-budget-qualification-20261113T200832-02908830ffbf/prompt.txt": "5156f2da0b255e5dbfb9ee22efe3f8c521d8d1ae357b4c4ab8dbd3830fc32fa8",
+          "docs/supporting/temp/amc/review-review-budget-qualification-20261113T200832-02908830ffbf/manifest.json": "88b7b9d30f696957574ff875003fffa93ebcf3c84e80e2e38dae60b98b8112c3"
+        }
+      },
+      {
+        "case": "hex",
+        "visible_bytes": 5757,
+        "window": 1000000,
+        "first_input_tokens": 5932,
+        "peak_input_tokens": 5932,
+        "added_tokens": 2548,
+        "session_id": "dfc8c9c1-1ca7-43ed-9d73-c90a8f361180",
+        "execution_record": "docs/supporting/executions/review-review-budget-qualification-20261113T200837-a996c120bef2.md",
+        "evidence": {
+          "docs/supporting/temp/amc/review-review-budget-qualification-20261113T200837-a996c120bef2/review.stdout.jsonl": "be7251e55a729c2f85998569f20de64d082319510f2af612390745f8f61de940",
+          "docs/supporting/temp/amc/review-review-budget-qualification-20261113T200837-a996c120bef2/prompt.txt": "3a634acbd197b9f84094ea5687e6e393e76b78f9e3212c88ebae56114e64e426",
+          "docs/supporting/temp/amc/review-review-budget-qualification-20261113T200837-a996c120bef2/manifest.json": "26490ffd86de89c4f54a1254e53deb3db6d0f65e6f05718c46384320add058c1"
+        }
+      },
+      {
+        "case": "unicode",
+        "visible_bytes": 4424,
+        "window": 1000000,
+        "first_input_tokens": 4396,
+        "peak_input_tokens": 4396,
+        "added_tokens": 1012,
+        "session_id": "02349c32-c695-47cb-b589-25888dbffe14",
+        "execution_record": "docs/supporting/executions/review-review-budget-qualification-20261113T200842-858486376d78.md",
+        "evidence": {
+          "docs/supporting/temp/amc/review-review-budget-qualification-20261113T200842-858486376d78/review.stdout.jsonl": "ac890403fdde1d7c87d43c9e1e2c4a8353c2e69fecbe35ebc772d16b918abb37",
+          "docs/supporting/temp/amc/review-review-budget-qualification-20261113T200842-858486376d78/prompt.txt": "f230601f5f26ae504b46d6f0ec873131827ccce721a664366214c6ce4b0c6ef1",
+          "docs/supporting/temp/amc/review-review-budget-qualification-20261113T200842-858486376d78/manifest.json": "c2bbc5090faf6885c70044199b90b215efc073c069cef9cbd29abd0d51b11fce"
+        }
+      },
+      {
+        "case": "structured",
+        "visible_bytes": 3961,
+        "window": 1000000,
+        "first_input_tokens": 4355,
+        "peak_input_tokens": 4355,
+        "added_tokens": 971,
+        "session_id": "df1c02ef-ed2b-4e02-ba1c-a4be8444d1ac",
+        "execution_record": "docs/supporting/executions/review-review-budget-qualification-20261113T200846-bff99b2455b3.md",
+        "evidence": {
+          "docs/supporting/temp/amc/review-review-budget-qualification-20261113T200846-bff99b2455b3/review.stdout.jsonl": "48ba1aaa7a250b84492e9087f283a3e0a83b898e194f01c6ea1ef54700eddc94",
+          "docs/supporting/temp/amc/review-review-budget-qualification-20261113T200846-bff99b2455b3/prompt.txt": "3445acfe56ade51df5518d474c21ec54ed9ffddfdd01d948c6f81db5d7da4f1d",
+          "docs/supporting/temp/amc/review-review-budget-qualification-20261113T200846-bff99b2455b3/manifest.json": "55b0013c6b14f6fabcc3b57e091d65d354c2e6add18546d1104065eeced8c8be"
+        }
+      }
+    ],
+    "execution": "docs/supporting/temp/amc/review-probe-budget-claude-20261113T200824-12b8644e9213",
+    "receipt": "docs/supporting/review-profiles/claude-42923d2399d354882751fb2dc73766d7d9dbe7c29dc1da125bf5dbe49ae2a359.json",
+    "receipt_sha256": "6abe4cc3c56fa601d03afdbc231afaab200694cd60e765394bb97789bd7b69a3"
+  },
+  "response": "docs/supporting/codex-usage-feedback/dump/p2-b/claude-lap-3-qualification-response-1794600530751574435.json",
+  "response_sha256": "f57ef68ea2f69b3bdc8ea7779241fdf8093068f4ed874e1a5c8c982b03970750",
+  "previous_attempt": "Codex qualification stopped by normal weekly usage before model turns; preserved in r2-b-qualification-usage-stop.json",
+  "limits": "Claude current package/profile qualified. Codex changed-source qualification remains stopped; no claim that Claude probes qualify Codex."
+}

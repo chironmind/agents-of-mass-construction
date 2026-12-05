@@ -1,0 +1,202 @@
+{
+ "type": "rc2-code split forecast (lap-2 correction; forecasts, not admissions)",
+ "pinned_revision": "f7da3707b401ece3d551061a9d2e7a24cd390063",
+ "measured_at_head": "be5aa5377117fa6a6c005092cea8ad1c6e6b996e",
+ "plan_sha256": "b6ee785a30eded42e19deea71cc4096d6a8a89ddc37e005c05e70a71cebb737d",
+ "selection_sha256": "2175b29983cbca5910e17a382b27c0976b3f6b867726f35bd8f5e4bc297c71d0",
+ "coverage": {
+  "plan_lines_covered": 1151,
+  "parent_lines_covered": 323
+ },
+ "unsplit_reference": {
+  "path": "docs/supporting/claude-reviewer-continuity/rc2-code-estimate.json",
+  "sha256": "c1bc163c5cd73a4a463ac54115faa88680b7c51a272ff652f16949dc2b7f3e22",
+  "S_plus_reserve": 853165,
+  "over_by": 253165,
+  "state": "unchanged history"
+ },
+ "rules": {
+  "L1": "measured lower-bound projection (maximal chunks)",
+  "L2": "L1 + 55,000 x 1.0891",
+  "L3": "RULE-12 findings-and-fix scope per plan section 12",
+  "risk": "LOW >= 60,000; MEDIUM 20,000-59,999; HIGH < 20,000"
+ },
+ "children": {
+  "transport": {
+   "subject": "rc2-code-transport",
+   "laps": [
+    {
+     "lap": "L1",
+     "total": 513463,
+     "headroom": 86537,
+     "risk": "LOW",
+     "parts": {
+      "measured_lower_bound_projection": 513463
+     },
+     "context_limited_chunk_forecast": {
+      "extra_chunks": 1,
+      "per_chunk_envelope": 408,
+      "total": 513871,
+      "risk": "LOW"
+     }
+    },
+    {
+     "lap": "L2",
+     "total": 573364,
+     "headroom": 26636,
+     "risk": "MEDIUM",
+     "parts": {
+      "L1": 513463,
+      "repair_findings_refresh": 59901
+     },
+     "context_limited_chunk_forecast": {
+      "extra_chunks": 1,
+      "per_chunk_envelope": 408,
+      "total": 573772,
+      "risk": "MEDIUM"
+     }
+    },
+    {
+     "lap": "L3",
+     "total": 378601,
+     "headroom": 221399,
+     "risk": "LOW",
+     "parts": {
+      "framing": 16389,
+      "every_earlier_finding": 32673,
+      "complete_fix_diff": 81683,
+      "owned_current_bodies": 160067,
+      "cumulative_repair_growth": 65346,
+      "checks": 10443,
+      "transport_reserve": 12000
+     },
+     "context_limited_chunk_forecast": {
+      "extra_chunks": 1,
+      "per_chunk_envelope": 408,
+      "total": 379009,
+      "risk": "LOW"
+     },
+     "sensitivity_with_plan_charter_requirements_helpers": {
+      "total": 514084,
+      "risk": "LOW"
+     }
+    }
+   ],
+   "context": [
+    {
+     "bytes_per_token": 3.699,
+     "result": "fits",
+     "context_limited_chunks": 4,
+     "final_demand": 402193,
+     "window": 475000
+    },
+    {
+     "bytes_per_token": 3.0,
+     "result": "fits",
+     "context_limited_chunks": 5,
+     "final_demand": 433733,
+     "window": 475000
+    }
+   ]
+  },
+  "host": {
+   "subject": "rc2-code-host",
+   "laps": [
+    {
+     "lap": "L1",
+     "total": 475411,
+     "headroom": 124589,
+     "risk": "LOW",
+     "parts": {
+      "measured_lower_bound_projection": 475411
+     },
+     "context_limited_chunk_forecast": {
+      "extra_chunks": 1,
+      "per_chunk_envelope": 408,
+      "total": 475819,
+      "risk": "LOW"
+     },
+     "first_lap_after_transport_repairs": {
+      "refreshed_checks_and_receipt": 10891,
+      "total": 486302,
+      "risk": "LOW"
+     }
+    },
+    {
+     "lap": "L2",
+     "total": 535312,
+     "headroom": 64688,
+     "risk": "LOW",
+     "parts": {
+      "L1": 475411,
+      "repair_findings_refresh": 59901
+     },
+     "context_limited_chunk_forecast": {
+      "extra_chunks": 1,
+      "per_chunk_envelope": 408,
+      "total": 535720,
+      "risk": "LOW"
+     },
+     "conservative_with_diff_growth": {
+      "raw": 30000,
+      "total": 567985,
+      "headroom": 32015,
+      "risk": "MEDIUM"
+     }
+    }
+   ],
+   "context": [
+    {
+     "bytes_per_token": 3.699,
+     "result": "fits",
+     "context_limited_chunks": 4,
+     "final_demand": 391906,
+     "window": 475000
+    },
+    {
+     "bytes_per_token": 3.0,
+     "result": "fits",
+     "context_limited_chunks": 4,
+     "final_demand": 420899,
+     "window": 475000
+    }
+   ]
+  }
+ },
+ "usage": {
+  "rule": "admitted only if reading + calls x 1% + 3% reserve < 95% (strict)",
+  "last_numeric_reading": {
+   "pct": 23,
+   "source": "rc2-protocol-observation-2.json native reading before O2 model use; the signed sizing review recorded usage only as unknown codex_10080"
+  },
+  "calls_after_reading": {
+   "O2 thread": 1,
+   "rc2-sizing-plan lap 1": 1
+  },
+  "planning_start_pct": 25,
+  "admissible_calls_from_23": 68,
+  "admissible_calls_now": 66,
+  "amendment_review_calls": {
+   "planned": 1,
+   "worst_case_remaining_cycle_laps": 9
+  },
+  "ordering": "proposal A5 step 7 under whole claude/ tree identity: every repair stales every earlier ready lap",
+  "settling_paths_calls": {
+   "C1: T1, H1": 14,
+   "C1: T1, H1; C2: T2, H2": 28,
+   "C1: T1; C2: T2, H1": 27,
+   "C1: T1; C2: T2, H1; C3: T3, H2": 41,
+   "C1: T1; C2: T2; C3: T3, H1": 40
+  },
+  "code_calls_worst_case": {
+   "C1 qualification + T1": 13,
+   "C2 requalification + T2 + H1": 14,
+   "C3 requalification + T3 + H2": 14,
+   "fix after the lap limit: requalification, then owner decision": 12,
+   "total": 53
+  },
+  "worst_case_total": 62,
+  "spare_at_planning_value": 4,
+  "note": "Planning values, not measurements; the gate re-reads before every batch; no quota reset."
+ }
+}

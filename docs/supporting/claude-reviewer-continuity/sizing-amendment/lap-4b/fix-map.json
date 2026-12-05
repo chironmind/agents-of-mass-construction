@@ -1,0 +1,70 @@
+{
+ "type": "lap-4 to lap-4b fix map (alternative B)",
+ "lap4_evidence_kept": true,
+ "lap4": {
+  "candidate-proposal.md": {
+   "sha256": "7912342fae74173d16b2a08aa5938ab8cca7fed9c9823b547b22e25b65a8dc56",
+   "fate": "revised: lap-4b/candidate-proposal.md (alternative B)"
+  },
+  "estimate.json": {
+   "sha256": "e33e99ac9a42aa682b84d9119fb47a72db36878d36397bc5300f82d38d84ba67",
+   "fate": "kept as lap-4 evidence"
+  },
+  "fix-map.json": {
+   "sha256": "3ef24fabfbd14a581b873b92ce27cd5a11d164023ac3cf69fa919a8ec5f9239c",
+   "fate": "kept as lap-4 evidence"
+  },
+  "forecast.json": {
+   "sha256": "11009004c755a107326012ffb24dc4eda60363d35f765eca8f24f0796e40b3d5",
+   "fate": "kept as lap-4 evidence"
+  },
+  "manifest.json": {
+   "sha256": "fd95d7bf73a55d1dc61e696e5987a62e5c2659fe59ba62253746ee3606af4a7b",
+   "fate": "kept as lap-4 evidence"
+  },
+  "measure_lap4.py": {
+   "sha256": "859ee454f159d90bf4fb340fa2f055bcbc27b817ae113b684deb0efe1410db05",
+   "fate": "generalized: lap-4b/measure_lap4b.py (per-child surfaces and change maps)"
+  },
+  "rc2_code_split.py": {
+   "sha256": "e7fb2352731549bb05ffbcb1ebb195c90aca95bf0c432844a980eabedf8a41f3",
+   "fate": "adapted: lap-4b/rc2_code_split.py (allocation rule 2+2+1 and default declaration only)"
+  },
+  "responses.md": {
+   "sha256": "7e5ceff6c21431d058d6ac79127f04fc8fcd9bc035d274e6ea0bd6060bf804e2",
+   "fate": "superseded: lap-4b/responses.md"
+  },
+  "selection.json": {
+   "sha256": "cb03909134c8a11c2b2372d89fe88bb0c82b3c197c18f7d83d5e89eb5801b36c",
+   "fate": "adapted: lap-4b/selection.json (three children)"
+  },
+  "test_lap4.py": {
+   "sha256": "a5bfee8f31b2210caa90dfd96a6be120616f746a5bc1682d6ffeee7074db043e",
+   "fate": "adapted: lap-4b/test_lap4b.py"
+  }
+ },
+ "lap4b": {
+  "candidate-proposal.md": "1ff3faa27e83beede65ea89b7d60c60009131b1bb010e4f4b383c2031e64f8a8",
+  "instructions-docs.draft.txt": "882af23f34cfd20bade5c1f9c065aadc9736dc52499be8ac8071e10d6284b412",
+  "measure_lap4b.py": "36f6a5902b5783f630e2a0c383faffd6be4c4a21dea2cc07be87caebd649067f",
+  "rc2-code-split-declaration.json": "4a574da928f18a29800c8ca320bb06cc753a23bab0ea052bf84cbccc59d9018b",
+  "rc2_code_split.py": "75317352866ea75f05598a126dd3361e021229ca67232049762155d745fcb075",
+  "responses.md": "c38f1b4843ebf1ac5db80122e4b46802f6f74b130507aaf1477836e8e527d48c",
+  "selection.json": "e76664ad0d6fba9a9946f6156d7a742df08313dc3ab7d7c0fa13ef325fbccc67",
+  "test_lap4b.py": "eddb900b4cfcab784c66be00f952f3dd57432c10bb25e8ea1b7762614d3a9d23"
+ },
+ "new": {
+  "rc2-code-split-declaration.json": "three-child declaration (replaces the lap-2 two-child draft for this alternative)",
+  "instructions-docs.draft.txt": "docs child framing draft"
+ },
+ "findings": {
+  "L1-1": "L3-1",
+  "L2-1": "L3-2",
+  "L1-5": "L3-3",
+  "L2-3": "L3-3",
+  "L3-1": "kept",
+  "L3-2": "kept",
+  "L3-3": "three children",
+  "L3-4": "kept"
+ }
+}

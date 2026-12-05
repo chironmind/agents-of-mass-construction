@@ -1,0 +1,65 @@
+{
+  "checked_revision": "f5d85229521f71ba25067155ae85064f5b1d97b8",
+  "command": [
+    "python3",
+    "-B",
+    "common/scripts/amc_check.py",
+    "readiness",
+    "--root",
+    "~/Projects/amc",
+    "--review",
+    "docs/supporting/codex-usage-feedback/reviews/r7/codex-lap-1/review.md"
+  ],
+  "exit_code": 0,
+  "policy": "release-readiness-v1",
+  "raw_verdict": "ready with edits",
+  "effective_verdict": "ready",
+  "gate_complete": true,
+  "open_findings": 0,
+  "deferred_findings": [
+    "L1-1",
+    "L1-2",
+    "L1-3",
+    "L1-4",
+    "L1-5"
+  ],
+  "resolved_findings": [],
+  "raw_blocking_effectively_deferred": [
+    "L1-1"
+  ],
+  "review": {
+    "path": "docs/supporting/codex-usage-feedback/reviews/r7/codex-lap-1/review.md",
+    "sha256": "770eec7e91bbe3e4c069e47c18d4e1470af2483cfa81927045f2b91f63b3681b"
+  },
+  "triage": {
+    "path": "docs/supporting/codex-usage-feedback/reviews/r7/codex-lap-1/triage.md",
+    "sha256": "d0d2127ec632a4a9633c67a4a5f12ddcb3bff2894cb8ecf3df8abd3100f438df"
+  },
+  "product_candidate": "bfcac2d762d6afd8187abe6e2d75c15505a0a9b2",
+  "product_unchanged": true,
+  "frozen_handoff": {
+    "path": "docs/supporting/codex-usage-feedback/resumption-2026-11-16/final-handoff.md",
+    "sha256": "0c8e77caa32ba6f85befbab90a61c44469e0209d7b853ae11bc9f8374d3efa68"
+  },
+  "frozen_handoff_unchanged": true,
+  "signature_verification": {
+    "f5d85229521f71ba25067155ae85064f5b1d97b8": "verified",
+    "87904710": "verified",
+    "bfcac2d762d6afd8187abe6e2d75c15505a0a9b2": "verified",
+    "17ccc3aab2843079b5e21b30562746b77a804284": "verified",
+    "068d66b7da4c974198de261a55d45622ab34e7ab": "verified"
+  },
+  "worktree_clean_at_check": true,
+  "diff_check": "passed",
+  "tests_reused": 576,
+  "native_campaign": "declined; unrun/unverified",
+  "RC3_aggregate_settled": false,
+  "owner_acceptance": false,
+  "further_review_due": false,
+  "earlier_record_check": {
+    "revision": "3a1a4a60",
+    "exit_code": 1,
+    "diagnostic": "FAIL Invalid or duplicate attributed triage finding",
+    "cause": "Unsupported new documentation origin label; normalized to existing new functionality value without changing severity, rationale or disposition."
+  }
+}
