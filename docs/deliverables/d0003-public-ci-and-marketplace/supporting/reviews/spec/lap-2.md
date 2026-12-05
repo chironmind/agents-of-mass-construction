@@ -65,3 +65,12 @@ None.
 ## Open findings
 
 None.
+
+## Outcome
+
+2026-12-05
+- L1-1, L1-2: resolved at lap 2.
+- Lap 2 left no open finding. The gate's open minor note G4-1 (Goals and Constraints lines without the owner's run-boundary scope): fixed in 7eb187b, gate round 5 on spec, recheck, resolved.
+- Laps used: 2 of 5; left: 3.
+- Reviewed commit: a7f8e00. Fixed commit: 7eb187b.
+- follow-up review: due (lap 3, the spec's content changed)
