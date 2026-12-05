@@ -208,8 +208,15 @@ CI steps are cited by their `name:` in `.github/workflows/ci.yml` ("CI step").
 - Writers and builders follow the spec, the project's guide files, its linters and formatters,
   and its checks. Existing code is something to fit with, not a model to copy. A poor pattern
   they meet is added to the project's proposals list, not repeated (intake Q10).
-- Agents in a run read nothing from other repos on the machine; the subagent that checks the
-  machine reads its tools, not other projects' files. The user's own instruction files stay in force (intake Q11).
+- The run boundary limits writes; no carry-over limits reads. Agents in a run read nothing
+  from other repos on the machine but as below; the subagent that checks the machine reads its
+  tools, not other projects' files (intake Q11).
+- Still read from outside the project: the user's own instruction files, which stay in force
+  (intake Q11); the repo intake names, below; and the plugin's own files, which every hand-in
+  gives (`docs/GLOSSARY.md` → "hand-in").
+- Which other reads outside the project are allowed, such as Codex's session files the usage
+  gate reads (the Claude addendum's RULE-30) and the host's memory (B85 → "What is still
+  missing"), intake does not settle: left to phase agent-rules' plan.
 - Intake asks once whether the project should resemble an existing repo. Only a repo named
   there is read, and the spec records it (intake Q11).
 

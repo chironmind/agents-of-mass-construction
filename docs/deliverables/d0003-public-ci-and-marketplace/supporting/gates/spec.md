@@ -48,3 +48,22 @@ No new statement claims an owner decision the intake does not hold. Where the sp
 read: git diff be54817 -- docs/deliverables/d0003-public-ci-and-marketplace/spec.md docs/GLOSSARY.md, docs/deliverables/d0003-public-ci-and-marketplace/risks.md, docs/deliverables/d0003-public-ci-and-marketplace/supporting/intake.md, .github/workflows/ci.yml, ~/Projects/amc-release/common/CHARTER.md, ~/Projects/amc-release/claude/CHARTER.md, ~/Projects/amc-release/common/GLOSSARY.md, ~/Projects/amc-release/claude/GLOSSARY.md, docs/GLOSSARY.md, docs/deliverables/d0003-public-ci-and-marketplace/spec.md
 
 pass
+
+## Round 3 (recheck)
+
+- Checked: this commit
+- Send-backs: 0 of 2, revision: fix of lap 1
+
+L1-1 [blocking] resolved. The spec and the glossary now say the run boundary limits writes only. "No carry-over" limits reads, and the carve-outs are named: the user's own instruction files, the repo intake names, and the plugin's own files via the hand-in. This removes the contradiction with the release checkout and the external charter and glossaries.
+
+Checks against the intake and backlog:
+- Q8 (test TMPDIR inside the project) and Q9 (nothing written outside the project; the owner chose option 3, drop the settings write) support the write boundary. The glossary's "no write to the user's own settings" matches Q9.
+- Q11 supports "reads nothing from other repos", "own instruction files stay in force" and "only a repo named at intake is read".
+- The plugin-file read rests on the glossary's hand-in entry, not on an owner decision. The text says so, and it claims no intake decision for it.
+- Leaving other reads (Codex session files for RULE-30, the host's memory) to phase agent-rules is flagged as not settled by intake. B85's "What is still missing" lists host memory and the user's global files as open, so the cross-reference holds. I did not check RULE-2 text or RULE-30's wording in the Claude addendum beyond confirming RULE-30 exists and covers usage reading.
+
+No new notes.
+
+read: docs/deliverables/d0003-public-ci-and-marketplace/supporting/intake.md, docs/BACKLOG.md, docs/GLOSSARY.md, ~/Projects/amc-release/claude/CHARTER.md, docs/deliverables/d0003-public-ci-and-marketplace/spec.md, docs/GLOSSARY.md (diff only)
+
+pass
