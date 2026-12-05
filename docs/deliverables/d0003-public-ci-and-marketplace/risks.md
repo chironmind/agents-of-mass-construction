@@ -1,6 +1,6 @@
 ---
 type: risks
-summary: Medium risks only - Claude Code drift (CI pins 2.1.333, machine 2.1.337) and the spec's directory-validation claim, which no longer holds; no high risks.
+summary: Medium risks only - Claude Code drift (CI pins 2.1.333, machine 2.1.337) and directory validation, where B116's "exits 1" is stale, which the spec now records; no high risks.
 questions_for: Claude Code 2.1.317, Codex 0.166.0
 checked_with: Claude Code 2.1.337, Codex 0.172.0
 high: 0
@@ -31,7 +31,7 @@ low: 4
 ## 4. Missing tools
 
 - **Risk level:** medium
-- **Evidence:** `command -v` found python3 (3.12.3), git, bash, claude, codex, gh and jq. Versions: git 2.43.0, Claude Code 2.1.337, Codex 0.172.0. CI installs `@anthropic-ai/claude-code@2.1.333` and `@openai/codex@0.172.0` on `ubuntu-24.04` (git 2.56.1 per the spec). Two mismatches. (a) The machine's Claude Code is 4 patch releases past CI's pin, so `claude plugin validate claude` can differ between the two. (b) Git 2.43.0 here versus 2.56.1 on the runner is the cause of B119. It can also hide a difference in phase marketplace's branch-building code, which uses git heavily, and only CI would show it. Also, `claude plugin validate claude --profile directory` now exits 0 here with two warnings: no `author`, and no icon (`ICON_MISSING`, a plugin directory warning); the spec's list of what the package must meet names no icon. The spec says it exits 1 for a missing README and licence. On this version the check finds both from the repository root (its own output says README.md and LICENSE were taken from the repo), so the spec's premise may be stale.
+- **Evidence:** `command -v` found python3 (3.12.3), git, bash, claude, codex, gh and jq. Versions: git 2.43.0, Claude Code 2.1.337, Codex 0.172.0. CI installs `@anthropic-ai/claude-code@2.1.333` and `@openai/codex@0.172.0` on `ubuntu-24.04` (git 2.56.1 per the spec). Two mismatches. (a) The machine's Claude Code is 4 patch releases past CI's pin, so `claude plugin validate claude` can differ between the two. (b) Git 2.43.0 here versus 2.56.1 on the runner is the cause of B119. It can also hide a difference in phase marketplace's branch-building code, which uses git heavily, and only CI would show it. Also, `claude plugin validate claude --profile directory` now exits 0 here with two warnings: no `author`, and no icon (`ICON_MISSING`, a plugin directory warning); the spec's list of what the package must meet names no icon. On this version the check finds the README and licence from the repository root (its own output says README.md and LICENSE were taken from the repo), so B116's "exits 1" for a missing README and licence is stale, which the spec now records (spec → `## Constraints`).
 - **Mitigation:** Have phase marketplace's plan re-run the directory profile and write the real current failures into its tests. Add an `author` to the plugin manifest, as the spec already requires. Phase marketplace's plan decides whether to add an icon. Have the release script's tests avoid git behaviour that differs between 2.43 and 2.56, and bump CI's Claude Code pin to the checked version in the release re-check phase.
 
 ## 5. Size and time

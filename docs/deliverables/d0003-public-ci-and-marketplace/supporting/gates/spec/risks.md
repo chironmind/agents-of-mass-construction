@@ -38,3 +38,16 @@ G1-3 [minor] resolved. Section 4 lists both warnings (no `author`, `ICON_MISSING
 L1-2 [minor] resolved. Section 5 now lets briefs in later waves edit the same files and requires no shared file only within one wave, whose briefs run in parallel.
 
 G2-1 [minor] docs/deliverables/d0003-public-ci-and-marketplace/risks.md:34 (and the frontmatter summary at line 3) — The report contradicts the committed spec. Section 4 says "The spec says it exits 1 for a missing README and licence … so the spec's premise may be stale". The summary calls the spec's claim "no longer holds". Spec line 95 now says the command "exits 0 with two warnings, no `author`", and line 98 calls B116's "exits 1" stale. A reader who compares the two documents finds the report arguing against a claim the spec no longer makes. The mitigation to re-run the profile and write the real failures into tests is still sound, so nothing blocks. It would only mislead a reader about which document is stale. Evidence: code path (spec lines 95-98 against risks.md line 34). Origin: new in this work, since the spec was revised after the report. — Change: reword section 4 and the summary to say that B116's "exits 1" is stale, which the spec now records. Drop "The spec says it exits 1" and the "no longer holds" claim about the spec.
+
+## Round 3 (recheck)
+
+- Checked: this commit
+- Send-backs: 0 of 2, revision: minor fix of lap 1
+
+G2-1 [minor] resolved. The diff drops "The spec says it exits 1" and the "no longer holds" claim about the spec. Section 4 and the summary now say B116's "exits 1" is stale, which the spec now records. That matches the spec's directory-profile bullet, which calls B116's "exits 1" stale and points to the risk report's section 4. The report points back to the spec's `## Constraints`.
+
+No new notes.
+
+read: docs/deliverables/d0003-public-ci-and-marketplace/risks.md (diff only), docs/deliverables/d0003-public-ci-and-marketplace/spec.md (lines 90-100)
+
+pass
