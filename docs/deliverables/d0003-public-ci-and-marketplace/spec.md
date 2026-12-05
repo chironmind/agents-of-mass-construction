@@ -202,6 +202,10 @@ CI steps are cited by their `name:` in `.github/workflows/ci.yml` ("CI step").
   written outside the project. The usage gate always reports Claude's windows as unknown and
   checks only Codex's. Owner's reason: "users may not want an open source plugin to do this to
   their session" (intake Q9).
+- The run boundary covers only what AMC's agents, scripts and tests write. Claude Code's and
+  Codex's own files are outside it: Claude Code's transcripts, Codex's session files and
+  Codex's `/tmp` use (owner's decision after intake:
+  `docs/deliverables/d0003-public-ci-and-marketplace/supporting/decisions/20261205T223805Z-spec-candidate-c1-run-boundary-scope.md`).
 
 ### No carry-over
 

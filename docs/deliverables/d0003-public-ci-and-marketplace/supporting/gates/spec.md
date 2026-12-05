@@ -67,3 +67,21 @@ No new notes.
 read: docs/deliverables/d0003-public-ci-and-marketplace/supporting/intake.md, docs/BACKLOG.md, docs/GLOSSARY.md, ~/Projects/amc-release/claude/CHARTER.md, docs/deliverables/d0003-public-ci-and-marketplace/spec.md, docs/GLOSSARY.md (diff only)
 
 pass
+
+## Round 4 (recheck)
+
+- Checked: this commit
+- Send-backs: 0 of 2, revision: user's edits
+
+read: `docs/deliverables/d0003-public-ci-and-marketplace/spec.md`, `docs/GLOSSARY.md`, `docs/deliverables/d0003-public-ci-and-marketplace/supporting/intake.md`, `docs/deliverables/d0003-public-ci-and-marketplace/supporting/decisions/20261205T223805Z-spec-candidate-c1-run-boundary-scope.md`, diff
+
+The new `### Run boundaries` bullet and the glossary entry say what the owner decided: AMC's agents, scripts and tests write nothing outside the project, and Claude Code's transcripts, Codex's session files and Codex's `/tmp` use are outside the rule. Neither stretches it or adds a scope. The decision record is cited by its path. Intake Q8 and Q9 are still cited in the spec, and Q8, Q9 and Q11 in the glossary.
+
+The two lines the writer left alone under-state the decision:
+- The `## Goals` line, "A run writes nothing outside its project and nothing under `/tmp`, test runs included (B16)", is the unqualified literal rule the owner's question warned no run can meet.
+- The `## Constraints` bullet, "The run boundary: nothing written outside the project, setup included; nothing under `/tmp`, Claude Code's scratchpad included", also has no qualification. Its "Claude Code's scratchpad included" could read as covering Claude Code's own `/tmp` files. The scratchpad is where agents write, so that part is probably fine once the scope is stated. The unqualified wording around it is the problem.
+
+A reviewer or plan writer who reads Goals or Constraints alone, and not `### Run boundaries`, could flag the unmeetable literal rule again.
+
+notes:
+G4-1 [minor] `docs/deliverables/d0003-public-ci-and-marketplace/spec.md:33` — Trigger: a reader or reviewer takes the Goals line or the Constraints bullet at line 73 without `### Run boundaries`. Consequence: they read the rule as covering Claude Code's and Codex's own files, which the owner excluded, and may flag it on every lap. Evidence: code path, the diff changed only `### Run boundaries` and the glossary. Origin: new in this work, an incomplete fix of the owner's decision. — Add "what AMC's agents, scripts and tests write" to the Goals line, and a clause or pointer to `### Run boundaries` to the Constraints bullet. The scope clause there should say Claude Code's and Codex's own files are outside the rule.
