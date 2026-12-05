@@ -30,7 +30,8 @@ CI steps are cited by their `name:` in `.github/workflows/ci.yml` ("CI step").
 
 - Public CI green on the public snapshot before phase 1 branches, by hand: B119 (Codex's
   test) and B122 (pushes start no run).
-- A run writes nothing outside its project and nothing under `/tmp`, test runs included (B16).
+- What AMC's agents, scripts and tests write in a run stays inside its project and out of
+  `/tmp`, test runs included (B16).
 - Writers and builders follow a project's written conventions, not its existing code, and
   carry nothing over from other projects unless intake names a repo to resemble (B85).
 - AMC problems in a run reach the maintainer: a GitHub issue on the public snapshot from
@@ -70,8 +71,10 @@ CI steps are cited by their `name:` in `.github/workflows/ci.yml` ("CI step").
   lands only when every edition's tests pass, so a failing Codex suite blocks that phase's merge
   until Codex adapts in step on the phase branch from a Codex handoff (charter RULE-26; intake
   Q3's question text). The Codex brief covers only the new feature.
-- The run boundary: nothing written outside the project, setup included; nothing under `/tmp`,
-  Claude Code's scratchpad included (intake Q8, Q9).
+- The run boundary, over what AMC's agents, scripts and tests write, not Claude Code's or
+  Codex's own files (`## Decisions` → `### Run boundaries`): nothing written outside the
+  project, setup included; nothing under `/tmp`, Claude Code's scratchpad included (intake Q8,
+  Q9).
 - Every test run in a run, at the gate and the merge included, sets `TMPDIR` to the project's
   ignored temp folder (intake Q8). CI keeps its own `TMPDIR` (CI step "Set TMPDIR").
 - Here that temp folder is git-ignored by its own `.gitignore` (`*`), not the root one

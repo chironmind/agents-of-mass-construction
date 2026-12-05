@@ -85,3 +85,16 @@ A reviewer or plan writer who reads Goals or Constraints alone, and not `### Run
 
 notes:
 G4-1 [minor] `docs/deliverables/d0003-public-ci-and-marketplace/spec.md:33` — Trigger: a reader or reviewer takes the Goals line or the Constraints bullet at line 73 without `### Run boundaries`. Consequence: they read the rule as covering Claude Code's and Codex's own files, which the owner excluded, and may flag it on every lap. Evidence: code path, the diff changed only `### Run boundaries` and the glossary. Origin: new in this work, an incomplete fix of the owner's decision. — Add "what AMC's agents, scripts and tests write" to the Goals line, and a clause or pointer to `### Run boundaries` to the Constraints bullet. The scope clause there should say Claude Code's and Codex's own files are outside the rule.
+
+## Round 5 (recheck)
+
+- Checked: this commit
+- Send-backs: 0 of 2, revision: minor fix of lap 2
+
+G4-1 [minor] resolved. The Goals line now says "What AMC's agents, scripts and tests write in a run stays inside its project and out of `/tmp`". The Constraints bullet now says "over what AMC's agents, scripts and tests write, not Claude Code's or Codex's own files" and points to `## Decisions` → `### Run boundaries`. Both match the owner's answer, "Agents' writes only", and add nothing beyond it.
+
+No new notes. The glossary has no change in the diff since a7f8e00.
+
+read: docs/deliverables/d0003-public-ci-and-marketplace/spec.md (diff only), docs/GLOSSARY.md (diff only), docs/deliverables/d0003-public-ci-and-marketplace/supporting/decisions/20261205T223805Z-spec-candidate-c1-run-boundary-scope.md
+
+pass
