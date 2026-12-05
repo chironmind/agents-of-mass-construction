@@ -130,7 +130,7 @@ Entries keep their number and never move. Now means needed for the next release.
 
 ## B16 · Run boundaries: nothing outside the project, no /tmp, no cross-vendor authoring (map group 14)
 
-- Priority: Next
+- Priority: Now
 - Status: open
 - Date: 2026-11-14
 - Source: docs/supporting/claude-usage-feedback/interview.md (F3, F11, answer 1, 2026-11-15); docs/supporting/small-claude-items/plan.md
@@ -144,6 +144,8 @@ Entries keep their number and never move. Now means needed for the next release.
   > nothing under /tmp one could argue it's a good rule for everyone
 - 2026-11-15 · docs/supporting/claude-usage-feedback/interview.md · 2026-11-15
   > Letting it run Claude code itself was catastrophic and burnt an incredible amount of tokens for no reason.
+- 2026-12-05 · docs/supporting/project-decisions/20261205T172054Z-public-ci-and-marketplace-deliverable.md · the later answer
+  > Oh no let's bring all of your suggestions over
 
 ### What is known
 - No procedure says a run changes nothing outside its project.
@@ -157,6 +159,7 @@ Entries keep their number and never move. Now means needed for the next release.
 - 2026-11-29 (line 87): a writer applying a spec change wrote a helper script under `/tmp` though its task forbade it, and reported it.
 - 2026-11-29 (line 99): on the phase branch at 3057e897 the common suite fails one test (`StatusCommand.test_revision_tracks_head_independently_of_working_tree`) with `TMPDIR` under `docs/supporting/temp/`, and passes, 137 tests, with it under `~/Projects/amc-probes/`.
 - Line references at a717b1c5: the scratch rules are amc-builder.md:15-18, amc-writer.md:27-30, amc-checker.md:62-63, amc-scout.md:14-15 and host-claude.md:21-29; `common/` still has no `/tmp` line.
+- 2026-12-05: one deliverable, "Public CI and the marketplace" (the roadmap's first item), takes B119, B122, B116, B86, B30, B80, B16 and B85, in phases the spec settles; the last six moved from Next to Now for it (docs/supporting/project-decisions/20261205T172054Z-public-ci-and-marketplace-deliverable.md).
 
 ### What is still missing
 - What Codex CLI itself writes under `/tmp`.
@@ -181,7 +184,7 @@ Entries keep their number and never move. Now means needed for the next release.
 
 ## B30 · The release re-check for newer Claude Code and Codex versions (T14)
 
-- Priority: Next
+- Priority: Now
 - Status: open
 - Date: 2026-11-20
 - Source: docs/supporting/consistency-audit/pass-2-texts.md (T14); claude/AGENTS.md (At each new Claude Code or Codex release)
@@ -190,9 +193,12 @@ Entries keep their number and never move. Now means needed for the next release.
 
 ### Your words
 - none recorded · pass 2 (texts), T14
+- 2026-12-05 · docs/supporting/project-decisions/20261205T172054Z-public-ci-and-marketplace-deliverable.md · the answer
+  > and the small release recheck
 
 ### What is known
 - `risk-questions.md` is written for 2.1.317 and 0.166.0, so Q9 adds a risk line to every report. The facts were checked up to 2.1.328 and 0.167.2.
+- 2026-12-05: one deliverable, "Public CI and the marketplace" (the roadmap's first item), takes B119, B122, B116, B86, B30, B80, B16 and B85, in phases the spec settles; the last six moved from Next to Now for it (docs/supporting/project-decisions/20261205T172054Z-public-ci-and-marketplace-deliverable.md).
 
 ### What is still missing
 - nothing
@@ -1245,7 +1251,7 @@ Entries keep their number and never move. Now means needed for the next release.
 
 ## B80 · AMC problems seen in a run: a GitHub issue from other projects, the backlog here
 
-- Priority: Next
+- Priority: Now
 - Status: open
 - Date: 2026-12-01
 - Source: docs/supporting/release-3-feedback/feedback.md (the message, batch 5)
@@ -1257,12 +1263,15 @@ Entries keep their number and never move. Now means needed for the next release.
   > orchestrator needs to keep track of errors when someone is using the tool, when and outside repo uses it it gives users an opportunity to add it as a GitHub issue. When working on AMC it puts it in the backlog. I like what happened last deliverable where they were put into AMC notes, did we do anything with that document?
 - 2026-12-01 · docs/supporting/release-3-feedback/feedback.md · option you chose
   > All Next (Recommended)
+- 2026-12-05 · docs/supporting/project-decisions/20261205T172054Z-public-ci-and-marketplace-deliverable.md · the later answer
+  > Oh no let's bring all of your suggestions over
 
 ### What is known
 - Today agents write AMC's own problems to the project's `docs/supporting/amc-notes.md` (common/reference/stage-common.md:76-80; claude/agents/amc-writer.md:51-55). Here they are read into the backlog after each deliverable merges (`AGENTS.md` → "What a run notes").
 - Release 3's run left 105 notes and 3 ideas. They were read into the backlog on 2026-12-01, not at the merge (docs/supporting/release-3-feedback/feedback.md).
 - 5 of those notes were agents' own slips, not AMC problems; triage sorted them out.
 - The repository is public with issues on (GitHub API, 2026-12-01).
+- 2026-12-05: one deliverable, "Public CI and the marketplace" (the roadmap's first item), takes B119, B122, B116, B86, B30, B80, B16 and B85, in phases the spec settles; the last six moved from Next to Now for it (docs/supporting/project-decisions/20261205T172054Z-public-ci-and-marketplace-deliverable.md).
 
 ### What is still missing
 - When the user is offered the issue (each note, the end of a stage, the end of a deliverable), and what it carries without the project's private details.
@@ -1373,7 +1382,7 @@ Entries keep their number and never move. Now means needed for the next release.
 
 ## B85 · Agents don't copy a project's poor code or carry over other projects
 
-- Priority: Next
+- Priority: Now
 - Status: open
 - Date: 2026-12-01
 - Source: docs/supporting/release-3-feedback/feedback.md (the message, batch 1, batch 5)
@@ -1387,10 +1396,13 @@ Entries keep their number and never move. Now means needed for the next release.
   > both, unless the user makes it clear they want something similar to an existing repo
 - 2026-12-01 · docs/supporting/release-3-feedback/feedback.md · option you chose
   > All Next (Recommended)
+- 2026-12-05 · docs/supporting/project-decisions/20261205T172054Z-public-ci-and-marketplace-deliverable.md · the later answer
+  > Oh no let's bring all of your suggestions over
 
 ### What is known
 - The answer covers two things: writers and builders don't take a project's existing poor code as the pattern to follow, and nothing from earlier projects (memory, other repos) carries into a run, unless the user asks for something like an existing repo.
 - No text in `common/reference/`, `common/templates/` or `claude/agents/` speaks of following or avoiding a project's patterns (`git grep`, 2026-12-01).
+- 2026-12-05: one deliverable, "Public CI and the marketplace" (the roadmap's first item), takes B119, B122, B116, B86, B30, B80, B16 and B85, in phases the spec settles; the last six moved from Next to Now for it (docs/supporting/project-decisions/20261205T172054Z-public-ci-and-marketplace-deliverable.md).
 
 ### What is still missing
 - How a writer tells poor code from the project's settled conventions.
@@ -1398,7 +1410,7 @@ Entries keep their number and never move. Now means needed for the next release.
 
 ## B86 · A same-vendor reviewer, in a separate reviewer subagent
 
-- Priority: Next
+- Priority: Now
 - Status: open
 - Date: 2026-11-13
 - Source: docs/supporting/codex-usage-feedback/interview.md (I3); docs/supporting/claude-usage-feedback/interview.md (F20); docs/supporting/release-3-feedback/feedback.md (the message, batch 1, batch 5)
@@ -1416,12 +1428,15 @@ Entries keep their number and never move. Now means needed for the next release.
   > we need to consider self reviews when we're put of tokens
 - 2026-12-01 · docs/supporting/release-3-feedback/feedback.md · option you chose
   > All Next (Recommended)
+- 2026-12-05 · docs/supporting/project-decisions/20261205T172054Z-public-ci-and-marketplace-deliverable.md · the answer
+  > Definitely 4 same vendor reviewer
 
 ### What is known
 - Split on 2026-12-01 from the entry for a reviewer kept across laps, which keeps the continuation and review inputs.
 - The Claude edition reviews each lap with a fresh Codex session and no other reviewer (claude/CHARTER.md; `AGENTS.md`).
 - `/amc:settings` offers Claude users a review fallback this edition lacks (consistency audit, T1).
 - In release 3's run a lap waited about 3 hours on Codex's weekly limit (amc-notes.md line 86, 2026-11-29).
+- 2026-12-05: one deliverable, "Public CI and the marketplace" (the roadmap's first item), takes B119, B122, B116, B86, B30, B80, B16 and B85, in phases the spec settles; the last six moved from Next to Now for it (docs/supporting/project-decisions/20261205T172054Z-public-ci-and-marketplace-deliverable.md).
 
 ### What is still missing
 - When the same-vendor reviewer is used: always, as a fallback when the other vendor is out of usage or blocked, or as the user chooses.
@@ -2228,7 +2243,7 @@ Entries keep their number and never move. Now means needed for the next release.
 
 ## B116 · Both plugins ready for the marketplace
 
-- Priority: Next
+- Priority: Now
 - Status: open
 - Date: 2026-12-01
 - Source: docs/deliverables/d0002-release-4-open-source/supporting/intake.md (Q7, Q16)
@@ -2240,6 +2255,8 @@ Entries keep their number and never move. Now means needed for the next release.
   > So i would have been better off with two repos? Either way, yes, making this plugin ready for both vendors is an item for the backlog
 - 2026-12-01 · docs/deliverables/d0002-release-4-open-source/supporting/intake.md · option you chose
   > Right after this release
+- 2026-12-05 · docs/supporting/project-decisions/20261205T172054Z-public-ci-and-marketplace-deliverable.md · the answer
+  > ok, I think we should do 1 and 2 together, they can be different phases but they're both important
 
 ### What is known
 - Claude Code copies a marketplace-installed plugin into `cache/<marketplace>/<plugin>/<version>/`; files outside the plugin folder are not copied, so a read of `../shared` finds nothing. Only `--plugin-dir` and relative-path plugins of a marketplace added from a local path load in place (code.claude.com/docs/en/plugins/loading.md, "In-place and copied plugins", read 2026-12-01).
@@ -2248,6 +2265,7 @@ Entries keep their number and never move. Now means needed for the next release.
 - Anthropic's directory takes a submission at claude.ai/directory/manage, with a paid claude.ai plan; its official marketplace, `claude-plugins-official`, takes none through that portal. Its checklist blocks a plugin folder without a README of 40 words or more, without a `LICENSE` file or `license` in `plugin.json`, or with symbolic links, submodules or a path that climbs out of the folder; it warns without `description`, `author` and `version`. Each plugin folder of a repo is validated and submitted on its own (code.claude.com/docs/en/plugins/publish.md; claude.com/docs/plugins/pre-submission-checklist, read 2026-12-01).
 - `claude plugin validate claude --profile directory` exits 1 today for the missing README and licence (docs/supporting/amc-notes.md, 2026-11-29).
 - d0002 (release 4) adds a README and an MIT licence at the repo root, not inside either plugin folder.
+- 2026-12-05: one deliverable, "Public CI and the marketplace" (the roadmap's first item), takes B119, B122, B116, B86, B30, B80, B16 and B85, in phases the spec settles; the last six moved from Next to Now for it (docs/supporting/project-decisions/20261205T172054Z-public-ci-and-marketplace-deliverable.md).
 
 ### What is still missing
 - How the Claude edition's package is built, and where its regular files are committed so the directory can read them from the repo.
@@ -2302,6 +2320,7 @@ Entries keep their number and never move. Now means needed for the next release.
 - On this machine (git 2.43.0) the test passes, run alone on 2026-12-05.
 - The public repo has the same tree and CI and has had no run yet. Its first run, from the next push to `main`, is expected to fail on this test, and every PR's required `checks` with it; only the owner can bypass.
 - The fix is in `codex/`, Codex's area: Claude does not edit it.
+- 2026-12-05: one deliverable, "Public CI and the marketplace" (the roadmap's first item), takes B119, B122, B116, B86, B30, B80, B16 and B85, in phases the spec settles; the last six moved from Next to Now for it (docs/supporting/project-decisions/20261205T172054Z-public-ci-and-marketplace-deliverable.md).
 
 ### What is still missing
 - Why git 2.56.1 does not run the `pre-auto-gc` hook in this set-up; not investigated.
@@ -2382,6 +2401,7 @@ Entries keep their number and never move. Now means needed for the next release.
 - The events API is no evidence: the account's events stop at 2026-12-03 and miss the archive's pushes that did run CI.
 - The ruleset "main and release: PRs need CI and the code owner" requires the `checks` status on a PR. Whether a PR starts a run is not known; if not, an outside PR cannot merge. Until then, `gh workflow run CI --ref main` starts a run.
 - The known issues line for B118 says CI runs the leak check after a push to `main`; while this lasts, it runs only when started by hand.
+- 2026-12-05: one deliverable, "Public CI and the marketplace" (the roadmap's first item), takes B119, B122, B116, B86, B30, B80, B16 and B85, in phases the spec settles; the last six moved from Next to Now for it (docs/supporting/project-decisions/20261205T172054Z-public-ci-and-marketplace-deliverable.md).
 
 ### What is still missing
 - The cause: the repo's Settings → Actions → General page in the browser (not read: no browser in the session that found it), and GitHub Support if that shows nothing.
