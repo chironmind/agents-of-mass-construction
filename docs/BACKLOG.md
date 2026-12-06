@@ -2405,9 +2405,10 @@ Entries keep their number and never move. Now means needed for the next release.
 - 2026-12-06, read through the API: Actions is enabled, all actions allowed, SHA pinning off, fork PR approval for first-time contributors only (`.../actions/permissions`, `.../fork-pr-contributor-approval`). The repo's activity lists all four pushes, by the owner. The workflow was registered at 14:39:16, one second after the first push. No pushed commit has a skip-CI marker. The archive started no run after 14:33:47, so the pushes did not run there either.
 - 2026-12-06: a PR does not start a run either. PR #1 (`d0003-intake-and-spec`, opened 09:36 UTC) had no run and no check suite after 5 minutes. Only a run started through the API works.
 - 2026-12-06: the workflow was disabled and re-enabled at 09:58 UTC (`gh workflow disable CI`, `gh workflow enable CI`). The push that carried this line to PR #1 is the test.
+- 2026-12-06: re-registering did not help. The push of `a4aff03` to PR #1 at 09:59 UTC had no run and no check suite after 5 minutes.
 
 ### What is still missing
-- The cause. If re-registering the workflow does not bring back push and PR runs, GitHub Support, with the evidence above and the repo's reuse of the renamed archive's name.
+- The cause: GitHub Support, with the evidence above and the repo's reuse of the renamed archive's name.
 
 ## B123 · A stop approved in plan mode's dialog needs a second answer under auto mode
 
