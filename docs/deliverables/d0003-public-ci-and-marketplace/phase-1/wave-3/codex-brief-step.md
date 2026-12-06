@@ -7,7 +7,7 @@ model: sonnet
 effort: low
 depends_on: [wave-1/test-temp-folder-in-project, wave-2/plugin-glossary-terms]
 files: [common/reference/stages/briefs.md]
-test: "python3 -c \"import re,pathlib;t=pathlib.Path('common/reference/stages/briefs.md').read_text();d=t.split('## Draft')[1].split('## Plan corrections')[0];assert 'codex-brief.md' in d;assert '# AMC charter' in d;assert 'outside the table' in d;assert '<deliverable-root>/phase-<N>/codex-brief.md' in d;assert '### Codex brief' in d;assert 'handover document' in d;assert 'type: brief' in d;assert 'wave: 1' in d;assert 'depends_on: []' in d;assert 'status: draft' in d;assert 'codex/tests' in d;assert 'Codex edition' in d and 'model list' in d;assert 'frontmatter' in d;assert 'Inputs' in t.split('## Inputs')[1].split('## Draft')[0] and 'codex-brief.md' in t.split('## Inputs')[1].split('## Draft')[0]\""
+test: "python3 -c \"import pathlib;c=lambda s:' '.join(s.replace(chr(96),'').split());t=c(pathlib.Path('common/reference/stages/briefs.md').read_text());d=t.split('## Draft')[1].split('## Plan corrections')[0];assert '# AMC charter' in d;p=d[d.index('# AMC charter'):];assert all(s in p for s in ['# AMC charter','a clone or fork counts','offline','roles.writer','beside the briefs','outside the table','phase-<N>/codex-brief.md','### Codex brief','type: brief','phase: <N>','wave: 1','depends_on: []','effort','Codex edition','model list','files under codex/ only','codex/tests','status: draft','approved with the brief set','handover document','Other projects: no Codex brief']);assert 'gate of its own' not in p;assert not any(k in p for k in ['claude.ai','.claude/','CLAUDE.md','/amc:']);i=t.split('## Inputs')[1].split('## Draft')[0];assert 'codex-brief.md' in i and 'counts as missing' in i;r=t.split('## Review and approval')[1];r1=r.split('2. A duplicate')[0];assert 'Codex brief' in r1 and 'Codex edition' in r1 and 'model list' in r1;r4=r.split('4. Approve')[1].split('5. ')[0];assert 'its Codex brief' in r4\""
 status: draft
 ---
 
@@ -33,16 +33,20 @@ Current `common/reference/stages/briefs.md`:
 Changes:
 1. `## Draft`: add a paragraph after the writers' bullet list (after :37, before `## Plan corrections`):
    when the project root's `common/CHARTER.md` starts with `# AMC charter` (AMC's own repo; a clone
-   or fork counts; host-neutral, offline), a writer on `roles.writer` also drafts the phase's Codex
+   or fork counts; host-neutral, offline: write the word offline), a writer on `roles.writer` also drafts the phase's Codex
    brief, beside the briefs and outside the table (use those words), as `<deliverable-root>/phase-<N>/codex-brief.md`.
-   Its content comes from the plan's `### Codex brief` (write that heading name) when present. Format (user's decision, `docs/deliverables/d0003-public-ci-and-marketplace/supporting/decisions/20261206T144315Z-briefs-phase-1-codex-brief-format.md`; write it into the step): the brief template, frontmatter `type: brief`, `phase: <N>`, `wave: 1`, `depends_on: []`, a Codex `model` and `effort` taken from the Codex edition's model list (not the Claude edition's), `files` under `codex/` only, a `test` command over `codex/tests`, `status: draft`. The gate checks its frontmatter against the Codex edition's model list, because the Claude list has no Codex model. It is approved with the brief set. A handover document goes beside
-   it only when the brief alone is not enough. It is not a row: not in the plan's table, no pre-review
-   gate of its own beyond the frontmatter check above and what the stage already runs on the set, and nothing in the brief files'
-   `files` check. Other projects: no Codex brief.
+   Its content comes from the plan's `### Codex brief` (write that heading name) when present. Format (user's decision, `docs/deliverables/d0003-public-ci-and-marketplace/supporting/decisions/20261206T144315Z-briefs-phase-1-codex-brief-format.md`; write it into the step): the brief template, frontmatter `type: brief`, `phase: <N>`, `wave: 1`, `depends_on: []`, a Codex `model` and `effort` taken from the Codex edition's model list (not the Claude edition's), `files` under `codex/` only, a `test` command over `codex/tests`, `status: draft`. It is approved with the brief set. A handover document goes beside
+   it only when the brief alone is not enough. It is not a row: not in the plan's table and nothing in the brief files'
+   `files` check. Other projects: no Codex brief. Write no sentence about a gate in this paragraph.
 2. `## Inputs` step 2: the Codex brief counts as missing when `codex-brief.md` does not exist in an
    AMC repo; write it then, as "Draft" says. It is not required for the "every brief exists" test of the
    table's rows beyond that.
-3. Host-neutral wording: `common/tests/test_common_layer.py:17-23` forbids host-only tokens
+3. `## Review and approval`: in step 1's extra checks add one bullet: in AMC's own repo, the Codex brief's
+   frontmatter is checked against the Codex edition's model list, because the Claude edition's list has no
+   Codex model (write "Codex brief", "Codex edition" and "model list"). In step 4, "Awaiting: every brief of the
+   phase" becomes "Awaiting: every brief of the phase and its Codex brief" (write "its Codex brief").
+   Together with "approved with the brief set" in "Draft" this is the decision's option, no more.
+4. Host-neutral wording: `common/tests/test_common_layer.py:17-23` forbids host-only tokens
    (`claude.ai`, `.claude/`, `CLAUDE.md`, `/amc:` and the rest of `HOST_ONLY`) in `common/reference/`.
    Section references use the form `` `file.md` → "Heading" `` (`REFERENCE`, :26-27 of that test).
 
@@ -57,7 +61,13 @@ CLAUDE.md`: this change removes no name, so nothing is expected beyond `### Line
 ## Tests that pin this behaviour
 
 none (`git grep -n "briefs.md\|stages/briefs" -- common/tests claude/tests tools codex/tests`: no hit).
-Proving test: the `test` command above (fails before: `codex-brief.md` is absent from `briefs.md`).
+Proving test: the `test` command above (fails before: `codex-brief.md` is absent from `briefs.md`). It collapses
+whitespace and drops backticks, so each expected string below is written without backticks: in "Draft" from `# AMC charter` on:
+`# AMC charter`, `a clone or fork counts`, `offline`, `roles.writer`, `beside the briefs`, `outside the table`,
+`phase-<N>/codex-brief.md`, `### Codex brief`, `type: brief`, `phase: <N>`, `wave: 1`, `depends_on: []`, `effort`, `Codex edition`,
+`model list`, `files under codex/ only`, `codex/tests`, `status: draft`, `approved with the brief set`, `handover document`,
+`Other projects: no Codex brief`; no `gate of its own` and no `HOST_ONLY` token there; in "Inputs" `codex-brief.md` and
+`counts as missing`; in "Review and approval" step 1 `Codex brief`, `Codex edition`, `model list`, in step 4 `its Codex brief`.
 
 ## New names
 
