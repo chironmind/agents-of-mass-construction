@@ -25,3 +25,22 @@ G1-4 [minor] docs/deliverables/d0003-public-ci-and-marketplace/phase-1/codex-bri
 - that the typed numbers are "not an authorization answer" and are recorded verbatim;
 - that the "Subagent" sentence cites `<common-root>/reference/stage-common.md` → "Run boundary", and that the builder is told its path in the task.
 New in this work. — Add each of these as an expected string, taken from the brief or the plan and not from the new text.
+
+## Round 2 (recheck)
+
+- Checked: this commit
+- Send-backs: 0 of 2, revision: lap 1 fix
+- Commands before the checker: `frontmatter` ok, `caps` ok; the spec has no `doc_checks`; the decoded `test` parses with `bash -n -c` and holds no `rm`; the writers' stray check passed
+
+I settled all four open notes from the diff. Running the dotted target read-only from the project root shows it resolves and fails only because the class is missing.
+
+- **Dotted target:** `PYTHONDONTWRITEBYTECODE=1 python3 -m unittest codex.tests.test_host_layer.AgentRules` imports the module, which is a namespace package with no `__init__`. It then errors with `module 'codex.tests.test_host_layer' has no attribute 'AgentRules'`, so it fails for the right reason.
+- **`TMPDIR` and frontmatter:** `TMPDIR` is set to the `amc_check.py temp --label brief-test` folder for the unittest command. The frontmatter keeps the same shape as the decision's format. The heredoc anchors (`1. Work only inside`, `2. Read the brief`, `3. Do only the brief`, `4. A fake`, `End with exactly these lines`, `Deliverable scope`, `## Ask`, `## Approval`, `## Subagent`, `## Continue a subagent`, and the scout's two bullets) all exist in the current files, so a correct build reaches the check.
+
+L1-3 [blocking] resolved
+G1-1 [minor] resolved
+G1-2 [minor] resolved
+G1-3 [minor] resolved
+G1-4 [minor] resolved
+
+pass
