@@ -65,3 +65,11 @@ Verdict: "ready", "ready with edits" or "not ready".
 ## Open findings
 
 1. **L3-1** **BLOCKING** — `docs/deliverables/d0003-public-ci-and-marketplace/phase-1/plan.md:133` — New restriction introduced by this diff; runtime impact is untested: the previous 'read nothing outside the project' becomes 'read or run nothing', allowing only task-supplied files and the named tool build; row 3 adds the same execution prohibition at lines 102–106. When required checks use ordinary executables installed outside the checkout, an agent can plausibly refuse them because the exceptions never permit the normal installed toolchain. This conflicts with spec.md:137–146's mandatory checks and exceeds its write-focused run boundary at lines 74–79. BLOCKING because following the new wording can prevent builders from running required checks. **Fix:** Explicitly permit the normal installed toolchain in both rows while retaining the restrictions on outside-project data reads and requiring agent, script and test writes to remain inside the project.
+
+## Outcome
+
+2026-12-06
+- L3-1 [blocking]: fixed in 65060a6 (gate 8 on phase-1/plan, pass): the reads list and rows run-boundary-procedures and agents-follow-conventions permit installed tools; outside-project data reads stay restricted and writes stay in the project. Checker-verified; lap 4 reviews it.
+- Laps used: 3 of 5; left: 2.
+- Reviewed commit: 9f6304e. Fixed commit: 65060a6.
+- follow-up review: due
