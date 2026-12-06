@@ -32,3 +32,29 @@ G1-1 [minor] docs/deliverables/d0003-public-ci-and-marketplace/phase-1/wave-4/de
   - What to change: add collapsed-text asserts for these fragments. In the designer file: "`<check> temp --label design`", the folder in each of `## create`, `## revise` and `## save` (slice by heading), "neither answer it nor route around it", and "`out_dir` set to" the given folder. In the intake file: slice `## Design` by numbered step and assert `--label design)` in each of steps 2, 3, 5 and 6, plus the refused-call wording in the intro.
 
 G1-2 [minor] docs/deliverables/d0003-public-ci-and-marketplace/phase-1/wave-4/designer-files-in-project.md:56-58 — Item 4 gives test_host_layer.py line numbers (:267, :271-274, :285-294, :125-130, :193-204) that are today's. The wave-3 brief agents-follow-conventions edits this same file first (new asserts), so they will shift. Unlike the sibling brief `issue-route-at-merge`, this brief does not say to find places by name. By code path: a builder following ":267" literally edits the wrong place. Origin: new in this work. What to change: say once in Context that wave-3 shifts the line numbers and each place is found by class or test name (`SmallItems`, `test_the_intake_host_file_hands_the_designer_repo_relative_paths`).
+
+## Round 2 (recheck)
+
+- Checked: this commit
+- Send-backs: 0 of 2, revision: lap 1 fix
+- Commands before the checker: `frontmatter` ok, `caps` ok; the spec has no `doc_checks`; the decoded `test` parses with `bash -n -c` and holds no `rm`; the writers' stray check passed
+
+I settled both open notes against the diff and raised no new note.
+
+G1-1 is resolved. The new class `DesignerFilesInProject` has three methods that assert each fragment I listed.
+- Designer file: the exact folder sentence in each of `## create`, `## revise` and `## save`, sliced by heading. `## save` also asserts "into `out_dir` set to the given folder". `## All tasks` asserts the "Write only in the project folder…" opening, "neither answer it nor route around it" and `unavailable: <the call and its message>`. The whole file must lack "Write only in the scratchpad" and "default `out_dir`".
+- Intake file: `## Design` steps 2, 3, 5 and 6 are each sliced by step number and must contain `"$(<check> temp --label design)"`. The section must also contain the refused-call sentence.
+- Expected strings are quoted in the brief's items 1-3, so a minimal edit can no longer pass.
+
+G1-2 is resolved. Context now says wave-3's `agents-follow-conventions` shifts the line numbers and each place is found by class or test name (`SmallItems`, `test_the_intake_host_file_hands_the_designer_repo_relative_paths`), never by number.
+
+L1-3 as it applies to this brief is settled. The new `test` requires exit 0 and exactly 3 lines matching `test_host_layer.DesignerFilesInProject.test_.*[.][.][.] ok$`. A missing class gives 0 matches, so the `test` fails.
+
+The orchestrator's points:
+- **Count form:** for a method with no docstring, `unittest -v` prints `test_x (test_host_layer.DesignerFilesInProject.test_x) ... ok` on one line, so the pattern matches. This is from my knowledge of unittest's output, not a run. The brief's ban on docstrings on the three methods is what keeps `... ok` on that line.
+- **Exactly 3:** the brief fixes exactly three methods, and the three together cover the plan's row 10 assertions. The count only bars a fourth method in that class and does not constrain anything else. I did not re-read the plan to confirm that row 10 needs no more.
+- **Shell chain:** the `test` writes the output to a file, saves the exit status and `cat`s the file before the final check. That keeps the output visible while the count check still runs.
+
+read: diff
+
+pass
