@@ -43,7 +43,9 @@ path B and file name S (without `.md`):
    project's `git status` stays clean.
 2. **Build.** Spawn the builder (`<host>` → "Subagent") with B's `model` and `effort` as its
    model and effort. Give it B's path from the project root, the worktree's path
-   `<worktree-root>/phase-<N>-<S>`, `<branch-root>/phase-<N>` and the checks. Spawn every ready brief's builder in parallel,
+   `<worktree-root>/phase-<N>-<S>`, `<branch-root>/phase-<N>`, the checks and its test temp folder,
+   made with `<check> temp --root <worktree-root>/phase-<N>-<S> --label brief-test`; it sets `TMPDIR`
+   to that folder for every test run (`stage-common.md` → "Run boundary"). Spawn every ready brief's builder in parallel,
    as many at once as the usage gate admits (`stage-common.md` → "Usage gate").
 
 When a builder returns:
