@@ -26,3 +26,21 @@ G1-3 [minor] docs/deliverables/d0003-public-ci-and-marketplace/phase-1/wave-3/cl
 - the `<check> budget` sentence "its own ledger and Codex's session files under `~/.codex/sessions/`";
 - `session.md` step 3 keeping "it is idempotent" (the test only asserts "vendor split" is gone).
 Evidence: code path (the `ok` list in `test`). Origin: new in this work. — Change: add whitespace-collapsed asserts for each, with the expected phrases taken from the plan's row 9 and the brief's Context.
+
+## Round 2 (recheck)
+
+- Checked: this commit
+- Send-backs: 1 of 2, revision: draft
+- Commands before the checker: `frontmatter` ok, `caps` ok; the spec has no `doc_checks`; the decoded `test` parses with `bash -n -c` and holds no `rm`; the writers' stray check passed
+
+G1-1 [blocking] resolved
+G1-2 [minor] resolved
+G1-3 [minor] resolved
+
+G1-1: the new `test` has no apostrophes. The checks that held them now use "5-hour and weekly windows are unknown" and "status line at this checkout". The Python code sits in shell single quotes with newlines and double quotes inside. The gate reports that the decoded command parses.
+
+G1-2: the test now collapses whitespace with `n=lambda s:re.sub(...)`. It applies this to the `## Usage` slice and to `session.md` before the `in` tests. The existing `session.md` text "it is" / "idempotent" is split across lines 59 and 60, so the collapse makes `it is idempotent` match.
+
+G1-3: the test now asserts every item the note listed, and the brief lists the same strings for the builder. They are: "once per run", "amc_statusline.py", "deleting that", "AMC changes neither", "only that one key", "say nothing", "usage.default_lap_pct", "its own ledger and Codex", the session-files phrase, and "it is idempotent" kept. The phrases follow plan row 9 and the brief's Context.
+
+No new notes on the changed lines.
