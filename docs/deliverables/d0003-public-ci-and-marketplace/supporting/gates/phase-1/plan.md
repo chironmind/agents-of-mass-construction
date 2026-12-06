@@ -230,3 +230,23 @@ Round 8 recheck: L3-1 is resolved and I raised no new note. This is from reading
 read: diff
 
 pass
+
+## Round 9 (recheck)
+
+- Checked: this commit
+- Send-backs: 0 of 2, revision: small correction
+- Commands before the checker: `frontmatter` ok, `caps` ok (300 lines); the spec has no `doc_checks`
+
+I checked the plan's side of L1-2 against the diff. Row 1 pins test_usage.py and row 2 pins test_host_layer.py:142, which asserts both Claude labels gone. The new sentence in `### Lines that stay` exempts those literals from the leftover check:
+- `AMC_CLAUDE_USAGE`, `amc-usage.json` and `amc_statusline.py` in row 1's claude/tests/test_usage.py;
+- the Claude meter labels in row 2's claude/tests/test_host_layer.py.
+
+That covers every required negative literal that the plan's own rows demand. The briefs' leftover-check exceptions are being fixed in parallel; I did not check them.
+
+The reflow dropped and reworded nothing. The `### Lookups` bullets and the `### Open` paragraphs are joined with their words unchanged, apart from the line breaks. The meaning is kept, since a small correction is allowed to keep it, and the plan stays at 300 lines.
+
+One thing to watch for row 2, with no effect on this verdict. Its brief also asserts the keys `claude_five_hour` and `claude_weekly` absent, and the plan's sentence names only the labels. Bringing the brief's test back to the row's two labels, as its fix writer is told, is what closes it. If the keys stay in the test, the brief's own exception list would need them.
+
+L1-2 is resolved on the plan's side.
+
+pass
