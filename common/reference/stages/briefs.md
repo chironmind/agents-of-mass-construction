@@ -7,10 +7,11 @@ throughout. N is the active phase.
 
 1. Switch to `<branch-root>/phase-<N>`. If that branch does not exist or its plan is not approved,
    ask the user (a blocker).
-2. If every brief in the plan's table exists and is approved or merged, go to "Finishing".
-   If some drafts exist, keep them and write only the missing ones. In an AMC repo (see "Draft"),
-   the Codex brief counts as missing when `codex-brief.md` does not exist; write it then, as "Draft" says.
-   It is not required for the "every brief exists" test of the table's rows beyond that.
+2. If every brief in the plan's table exists and is approved or merged, and, in an AMC repo (see
+   "Draft"), `codex-brief.md` exists, go to "Finishing".
+   If some drafts exist, keep them and write only the missing ones. In an AMC repo, the Codex brief
+   counts as missing when `codex-brief.md` does not exist; write it then, as "Draft" says, and take it
+   through review and approval before "Finishing". It is not a row of the table.
 
 ## Draft
 
@@ -64,9 +65,10 @@ from its row:
    send-backs per brief. Each brief's checker gets as inputs the plan, its row,
    `<deliverable-root>/spec.md`, `docs/GLOSSARY.md` and every other brief of its wave. Extra checks:
    - for every brief except the Codex brief, its `wave`, title and `files` match its row (the Codex
-     brief is not a row and has no `phase-<N>/brief/<slug>` subject);
+     brief is not a row);
    - in AMC's own repo, the Codex brief's frontmatter is checked against the Codex edition's model
-     list in place of the row check, by the same gate, with the plan's `### Codex brief` as its input,
+     list in place of the row check, by the same gate, under the subject `phase-<N>/brief/codex-brief` (slug `codex-brief`, no separate
+     per-row subject), with the plan's `### Codex brief` as its input in place of the row,
      because the Claude edition's list has no Codex model;
    - it creates nothing another brief of its wave also creates, under any name: compare
      `## New names` and the tasks. A note names both briefs, and says whether a rename
@@ -82,6 +84,6 @@ from its row:
    fresh writer for that brief, then its gate (a recheck).
 4. Approve every brief as `stage-documents.md` → "Approval" says, with stop name `briefs`. The
    question: approve the set, or request changes, with the plan's table, each brief's model,
-   effort and test added. Awaiting: every brief of the phase and its Codex brief. Put a brief's text in the
+   effort and test added. Awaiting: every brief of the phase and, in AMC's own repo, its Codex brief. Put a brief's text in the
    question only if the user asks.
 5. "Finishing".
