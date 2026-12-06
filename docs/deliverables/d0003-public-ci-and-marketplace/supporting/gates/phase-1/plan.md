@@ -182,3 +182,27 @@ Recheck of `phase-1/plan` against `5dce98c`. I read the whole diff and the plan'
 
 notes:
 G6-1 [minor] docs/deliverables/d0003-public-ci-and-marketplace/phase-1/plan.md:59-70 and row 3 (line 97) — Problem: the reads-outside list, which becomes the `## Run boundary` reads list, does not name running a program from `~/Projects/amc-probes`. Row 3's "Hand-in" forbids unnamed outside reads, while row 6 permits "the files the task gives". The builder, the gate and the merge cannot tell whether running the 2.56.1 git is allowed. Evidence: code path (rows 3, 5, 6). Origin: new in this work. — Change: add to the reads list "a tool build the plan's proving test names, outside the project, in `~/Projects/amc-probes` (row 5's git 2.56.1)", and say the brief gives that path.
+
+## Round 7 (recheck)
+
+- Checked: this commit
+- Send-backs: 0 of 2, revision: minor fix of lap 2
+
+G6-1 [minor] resolved
+
+- Reads list: it now names "a tool build the plan names for a proving test, run only by that test's brief from the path it gives, writing only in the test temp folder (row 5's git 2.56.1)". It carries no machine path, so the `## Run boundary` text stays free of one.
+- Row run-boundary-procedures: it says the section's reads list includes the tool build as "a tool build the plan names for a proving test", with no machine path. "Hand-in" now forbids unnamed outside files "to be read or run", so the allowed run is distinguishable from a forbidden one.
+- Row test-temp-folder-in-project: it gives `~/Projects/amc-probes/git-2.56.1-build/install/bin` as the path the brief supplies. It also adds "writes only in `$T`", which matches the reads-list condition.
+- Row agents-follow-conventions: it now says the builder, writer and scout "read or run nothing outside the project but the files and tool build the task gives…". So the builder may run the 2.56.1 git when its task gives the path. The scout is unchanged: it runs no suite or build.
+- Agreement: the reads list and rows 3, 5 and 6 agree. The builder, the gate and the merge can now tell the run is allowed.
+- Dropped facts: the diff drops no fact, row, file, test or lookup.
+  - The RULE-28 quote is shortened to "loses 'three'", with the same meaning.
+  - The `--root <worktree>` command, the `Resembles:` line, the Test assert list and the pins are all kept.
+  - Row 5's "the two gits" still resolves, because 2.43.0 and 2.56.1 are named in the same row.
+- Length: the plan is exactly 300 lines, within the limit.
+- Table and summary: the diff did not touch them. I did not re-read the plan's table or summary, so I did not check them against the rows.
+- Glossary: there is no diff in `docs/GLOSSARY.md`.
+
+I found no new note.
+
+pass
