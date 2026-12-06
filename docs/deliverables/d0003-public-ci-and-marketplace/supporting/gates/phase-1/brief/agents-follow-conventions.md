@@ -36,3 +36,23 @@ The conventions rule is also left to "the exact phrases you write", so the expec
 G1-2 [minor] docs/deliverables/d0003-public-ci-and-marketplace/phase-1/wave-3/agents-follow-conventions.md:82 — Check 4, code path: `amc-writer.md` already names `docs/PROPOSALS.md` in its opening paragraph and in the "You may add an idea…" bullet. So "writer text names `docs/PROPOSALS.md` for a poor pattern" can pass without the task. Only the unspecified "conventions rule" half could fail. Origin: new in this work. — Assert the writer's new conventions sentence by its exact words (the same ones G1-1 fixes). Also assert a "poor pattern" sentence that sits next to `docs/PROPOSALS.md` and the `- YYYY-MM-DD — idea — why it is not planned` format.
 
 G1-3 [minor] docs/deliverables/d0003-public-ci-and-marketplace/phase-1/wave-3/agents-follow-conventions.md:93-99 — Check 5, code path: `claude/tests/test_host_layer.py:181-191` (`test_candidate_issues_keep_their_four_parts_and_carry_the_evidence`) reads the builder and writer text and pins the candidate-issue wording. The brief's edits to those files must keep it passing, but it is missing from `## Tests that pin this behaviour`. The `References.test_every_section_reference_resolves` test (:55-71) is cited in Context only and is also missing. The listed range ":193-204" does not match the "checker/builder wording" it describes: :193-204 is `test_the_agents_give_repo_relative_paths`. Origin: new in this work. — Add :181-191 and :55-71 to the list and correct the :193-204 description.
+
+## Round 2 (recheck)
+
+- Checked: this commit
+- Send-backs: 0 of 2, revision: lap 1 fix
+- Commands before the checker: `frontmatter` ok, `caps` ok; the spec has no `doc_checks`; the decoded `test` parses with `bash -n -c` and holds no `rm`; the writers' stray check passed
+
+read: git diff eacab7b for docs/deliverables/d0003-public-ci-and-marketplace/phase-1/wave-3/agents-follow-conventions.md, docs/deliverables/d0003-public-ci-and-marketplace/phase-1/plan.md (row 6), claude/agents/amc-scout.md, claude/agents/amc-writer.md (grep only), claude/agents/amc-builder.md (grep only), common/reference/stages/build.md (grep only)
+
+G1-1 resolved: the `python3 -c` block now asserts each phrase the note listed, and it also asserts the order of the builder report block (`commits:` … `unsettled:`, `proposal:`, `candidate issue:`).
+- Phrases asserted: the `TMPDIR` phrase, "for every command that writes temporary files", "none otherwise", the `proposal:` line, "One `proposal:` line per", the guide-files phrase, "to fit with, not a model to copy", the scout's phrases and build.md's "with the candidates file commit".
+- Fixed phrases: the brief now fixes the exact wording instead of leaving it to "the phrases you write".
+- Test fails when `AgentConventions` is missing or short: the `-v` run of that class is piped through `grep -c 'AgentConventions.*ok$'` and must show at least 5. A missing class gives an import error and a count of 0, so the `&&` chain fails. A class with fewer than 5 passing tests also fails.
+- Scout line: the reworded line ("reads the tools on the machine, never reads files of other projects, runs no suite or build, answered from briefs and records") says what plan row 6 says.
+
+G1-2 resolved: the writer now has to carry a "poor pattern" sentence followed within 200 characters by `docs/PROPOSALS.md`. A grep finds no "poor pattern" in the current writer text, so this assertion fails without the task. The writer also has to carry the same conventions-rule phrases as the builder.
+
+G1-3 resolved: `## Tests that pin this behaviour` now lists `test_host_layer.py:181-191` and `:55-71` (`References`). The `:193-204` description is corrected to the repo-relative paths test. `References` also runs in the `test`.
+
+pass

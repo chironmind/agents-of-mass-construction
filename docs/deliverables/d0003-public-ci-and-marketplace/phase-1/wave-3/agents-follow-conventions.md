@@ -7,7 +7,7 @@ model: sonnet
 effort: medium
 depends_on: [wave-1/test-temp-folder-in-project, wave-2/run-boundary-procedures, wave-2/progress-page-codex-meter]
 files: [claude/agents/amc-builder.md, claude/agents/amc-writer.md, claude/agents/amc-scout.md, common/reference/stages/build.md, claude/tests/test_host_layer.py]
-test: "T=\"$(python3 common/scripts/amc_check.py temp --label brief-test)\" && TMPDIR=\"$T\" python3 -m unittest claude.tests.test_host_layer.AgentConventions claude.tests.test_host_layer.AgentReplies claude.tests.test_host_layer.SmallItems"
+test: "T=\"$(python3 common/scripts/amc_check.py temp --label brief-test)\" && export TMPDIR=\"$T\" && [ \"$(python3 -m unittest -v claude.tests.test_host_layer.AgentConventions 2>&1 | grep -c 'AgentConventions.*ok$')\" -ge 5 ] && python3 -m unittest claude.tests.test_host_layer.AgentReplies claude.tests.test_host_layer.SmallItems claude.tests.test_host_layer.References && python3 -c 'import re\nn=lambda p:re.sub(r\"\\s+\",\" \",open(p).read())\nb=n(\"claude/agents/amc-builder.md\");w=n(\"claude/agents/amc-writer.md\");s=n(\"claude/agents/amc-scout.md\");d=n(\"common/reference/stages/build.md\")\nO=\"Read or run nothing outside the project except installed tools\"\nC=\"guide files, linters, formatters and checks\"\nF=\"to fit with, not a model to copy\"\nP=\"proposal: <path:line> — <the pattern> — <what the conventions say instead>\"\nfor x in (b,w,s):assert O in x,O\nfor x in (b,w):assert C in x and F in x,(C,F)\nfor k in (\"`TMPDIR` is the test temp folder your task gives\",\"for every command that writes temporary files\",\"none otherwise\",P,\"One `proposal:` line per\"):assert k in b,k\nassert \"make a folder under `docs/supporting/temp/`\" not in b\nr=open(\"claude/agents/amc-builder.md\").read()\nm=re.search(r\"```\\n(commits:.*?)```\",r,re.S).group(1)\nq=[m.index(\"\\n\"+k) for k in (\"test:\",\"checks:\",\"permission:\",\"unsettled:\",\"proposal:\",\"candidate issue:\")]\nassert m.startswith(\"commits:\") and q==sorted(q),q\nassert re.search(r\"poor pattern.{0,200}`docs/PROPOSALS.md`\",w)\nfor k in (\"runs no suite or build\",\"reads the tools on the machine\",\"never reads files of other projects\",\"answered from briefs and records\"):assert k in s,k\nh,t=d.split(\"Without them\",1)\nassert \"proposal:\" not in h\nfor k in (\"`proposal:`\",\"`docs/PROPOSALS.md`\",\"- YYYY-MM-DD — idea — why it is not planned\",\"with the candidates file commit\"):assert k in t,k\n'"
 status: draft
 ---
 
@@ -39,8 +39,8 @@ Text only, in the agent files and `build.md`; the new tests come first and fail 
    formatters and checks; existing code to fit with, not copy); a poor pattern goes as one line to
    `docs/PROPOSALS.md` in its existing format (`- YYYY-MM-DD — idea — why it is not planned`). The
    outside-the-project sentence as above.
-3. `claude/agents/amc-scout.md`: the "Inspect" bullet says it reads the machine's tools, never other
-   projects' files, and runs no suite or build (nothing that writes temporary files); question 5 is
+3. `claude/agents/amc-scout.md`: the "Inspect" bullet says it reads the tools on the machine, never reads files of other
+   projects, and runs no suite or build (nothing that writes temporary files); question 5 is
    answered from briefs and records. The outside-the-project sentence as above.
 4. `common/reference/stages/build.md` → "Waves" step 3, the **Report.** paragraph: after the
    "Without them … (a blocker) before the gate." sentences, add that each `proposal:` line goes to
@@ -70,19 +70,26 @@ AGENTS.md CLAUDE.md`, which may return only the lines in "Lines that stay" below
   scratchpad directory Claude Code names" in every agent file). The `ReferenceResolution` style test at
   :55-71 resolves every `<file>` → "<heading>" in agent and common files: any citation you add must
   resolve.
-- New tests: a class `AgentConventions` in claude/tests/test_host_layer.py after `AgentReplies`,
-  using its whitespace-collapsing `agent()` helper pattern. Expected strings are the plan's own words
-  (row 6), not read from the code. Each fails before the change:
-  - builder text has "test temp folder", no "make a folder under `docs/supporting/temp/`", has
-    `proposal: <path:line> — <the pattern> — <what the conventions say instead>`, and "to fit with" /
-    "not a model to copy" wording (assert on the exact phrases you write);
-  - the builder report block still has `commits:` … `unsettled:` in order and no `proposal:` among
-    build.md's required lines (the text before "Without them"); build.md names `proposal:` and
-    `docs/PROPOSALS.md` after "Without them";
-  - writer text names `docs/PROPOSALS.md` for a poor pattern and the conventions rule;
-  - scout text says it runs no suite or build and reads no other project's files;
-  - the outside-the-project sentence appears in all three agent files (assert one shared phrase you
-    use identically).
+- New tests: a class `AgentConventions` in claude/tests/test_host_layer.py after `AgentReplies`
+  (at least 5 tests, one per bullet below; the brief's `test` counts its `... ok` lines), using its
+  whitespace-collapsing `agent()` helper pattern. Each fails before the change. The phrases are fixed
+  here (from the plan's row 6 and the Task); write them exactly and assert each in the file named:
+  - builder: `` `TMPDIR` is the test temp folder your task gives``; "for every command that writes
+    temporary files"; "guide files, linters, formatters and checks" (after "follow the spec, the
+    project's"); "to fit with, not a model to copy"; "none otherwise"; the line `proposal: <path:line>
+    — <the pattern> — <what the conventions say instead>`; "One `proposal:` line per"; not "make a
+    folder under `docs/supporting/temp/`";
+  - builder report block: `commits:`, `test:`, `checks:`, `permission:`, `unsettled:`, `proposal:`,
+    `candidate issue:` in that order; no `proposal:` in build.md before "Without them";
+  - build.md after "Without them": `proposal:`, `docs/PROPOSALS.md`, `- YYYY-MM-DD — idea — why it is
+    not planned`, "with the candidates file commit";
+  - writer: the conventions rule ("guide files, linters, formatters and checks", "to fit with, not a
+    model to copy") and a "poor pattern" sentence followed within 200 characters by `docs/PROPOSALS.md`
+    (the file is named elsewhere in the writer already, so assert this sentence);
+  - scout: "runs no suite or build", "reads the tools on the machine", "never reads files of other
+    projects", "answered from briefs and records";
+  - all three agents: "Read or run nothing outside the project except installed tools" (continue
+    "…, the files and tool build your task gives, and the user's own instruction files.").
 - Update `SmallItems` only if its assertions need it (they should not).
 
 ### Lines that stay
@@ -93,7 +100,9 @@ The leftover check returns only: no new ones from this row. Rows 1 and 9's names
 ## Tests that pin this behaviour
 
 - claude/tests/test_host_layer.py:170-179: builder report lines match build.md's required lines in order.
-- claude/tests/test_host_layer.py:193-204: every agent's `pwd` sentence; checker/builder wording.
+- claude/tests/test_host_layer.py:181-191: builder and writer keep the candidate-issue wording (four parts, evidence, origins).
+- claude/tests/test_host_layer.py:193-204: every agent gives repo-relative paths (`pwd` sentence; no "absolute" phrases).
+- claude/tests/test_host_layer.py:55-71 (`References`): every `<file>` → "<heading>" citation in agent and common files resolves.
 - claude/tests/test_host_layer.py:285-294: every agent file keeps the `/tmp` line and the scratchpad phrase.
 - No other test file pins agent text (`git grep` of the agent names over `claude/tests common/tests
   tools codex`: only test_host_layer.py, and test_usage.py uses the names as data).
