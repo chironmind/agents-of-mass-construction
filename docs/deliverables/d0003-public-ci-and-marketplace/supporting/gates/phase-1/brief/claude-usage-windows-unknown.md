@@ -57,3 +57,22 @@ notes:
 G1-1 [minor] open — docs/deliverables/d0003-public-ci-and-marketplace/phase-1/wave-2/claude-usage-windows-unknown.md:46 — The old assertions (`"ok"`, `claude_five_hour` pct 50, the writer-pair test) are now fixed. The new blanket "`readings` equal to `{}`" for a Claude-role record is wrong in `test_ok_and_each_call_appends_a_record`, where a Codex session exists, so `readings` holds `codex_weekly`. Evidence: code path (`cmd_budget` records every window `read_windows` returns). Origin: incomplete earlier fix. Change: as stated above.
 G1-2 [minor] resolved
 L1-2 [blocking] resolved
+
+## Round 3 (recheck)
+
+- Checked: this commit
+- Send-backs: 0 of 2, revision: lap 2 fix
+- Commands before the checker: `frontmatter` ok, `caps` ok; the spec has no `doc_checks`; the decoded `test` parses with `bash -n -c` and holds no `rm`; the writers' stray check passed
+
+The diff settles G1-1. It changed two sentences in the brief's `BudgetCommand` bullet.
+
+- **Claude-role expectations:** `readings` now holds only the windows read. It is `{}` when no Codex session exists, as in `test_no_data_is_unknown` and `test_claude_windows_are_never_read`. It holds `codex_weekly` when a Codex session exists, and never a `claude_*` key.
+- **`test_ok_and_each_call_appends_a_record`:** the `log[1]` record's `readings` has `codex_weekly` (a Codex session exists) and no `claude_*` key.
+
+That matches what the code does. `claude/tests/test_usage.py` line 407 already asserts `codex_weekly` in `log[1]["readings"]`, and line 406 is the old `claude_five_hour` pct 50 assertion the brief replaces.
+
+I found no new note on the changed lines.
+
+G1-1 [minor] resolved
+
+pass
