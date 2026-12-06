@@ -496,7 +496,7 @@ def cmd_budget(args):
             print(f"stop: {where} (needs {est * count:g}% + reserve {reserve:g}%, max {maxima[window]:g}%)")
             raise Reported
         print(f"fits {fits} of {count}: {where} (needs {est:g}% each + reserve {reserve:g}%, "
-              f"max {maxima[window]:g}%)" + (f"; {unknown_text}" if unknown else ""))
+              f"max {maxima[window]:g}%)")
         return []
     print(unknown_text or "ok")
     return []
