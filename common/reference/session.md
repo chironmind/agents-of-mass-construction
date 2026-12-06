@@ -57,7 +57,7 @@ docs/
    the stages' settings (`stage-common.md` → "Setup").
 2. `amc:intake` only: read `<common-root>/GLOSSARY.md`.
 3. Set up usage as `<host>` → "Usage" says, before anything runs the usage gate: it is
-   idempotent, and it repairs a setup whose script moved (the vendor split, 2026-11-06).
+   idempotent.
 
 ## Reviewer preflight
 

@@ -12,4 +12,3 @@ the charter wins over this page.
 | **designer** | The subagent (`amc:amc-designer`) that makes, revises and saves the design artifact. |
 | **plugin root** | `claude/`: this edition's own files. A procedure names them as `<plugin-root>/…`; Claude Code loads it with `claude --plugin-dir <plugin root>`. |
 | **progress page** | A project's private claude.ai artifact showing its progress: opened at the start of every run and updated from the committed records at the points the procedures name; its address is `progress_url` in the settings file. |
-| **status line** | Claude Code's status line, set to `claude/scripts/amc_statusline.py`, which saves Claude's 5-hour and weekly usage for the usage gate. |
