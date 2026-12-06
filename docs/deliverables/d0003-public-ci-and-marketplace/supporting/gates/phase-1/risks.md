@@ -77,3 +77,15 @@ notes:
 G2-1 [minor] resolved
 G3-1 [minor] docs/deliverables/d0003-public-ci-and-marketplace/phase-1/risks.md:35 — the 2.56.1 failure is attributed to B119 and described as reproducing on 2.56.1, but it is the `TMPDIR`-in-project failure the Lookups already reproduced on 2.43.0 — rewrite the attribution as above and say it is not B119
 G3-2 [minor] docs/deliverables/d0003-public-ci-and-marketplace/phase-1/risks.md:36 — the mitigation should say the unchanged suite fails that test on both gits until row 5's `GIT_CEILING_DIRECTORIES` change is in — add that sentence
+
+## Round 4 (recheck)
+
+- Checked: this commit
+- Send-backs: 0 of 2, revision: minor fix of lap 2
+
+G3-1 [minor] resolved. Line 35 now says the failure is not B119. It says B119 was the Codex suite's auto-GC test, not in the common suite, and was fixed before phase 1. It attributes the failure to the `TMPDIR`-in-project problem the Lookups reproduced on 2.43.0, which row test-temp-folder-in-project fixes with `GIT_CEILING_DIRECTORIES`. The "reproduces on 2.56.1" wording is gone. The evidence line's earlier B119 mention is also corrected to "B119 was a Codex suite test that failed only on the newer git".
+G3-2 [minor] resolved. Line 36 now has the sentence "The unchanged suite fails that test on both gits until row 5's `GIT_CEILING_DIRECTORIES` change is in."
+
+Nothing else in the diff changed, and I found no new contradiction. The claim "fixed and removed from the backlog before phase 1" is new in the diff. I did not check it against the backlog, which is outside what the task let me read. It matches the facts the task gave: B119 is a Codex suite test and is not in the common suite.
+
+pass
