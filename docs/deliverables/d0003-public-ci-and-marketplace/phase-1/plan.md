@@ -2,7 +2,7 @@
 type: plan
 summary: Phase 1 (agent-rules) — run boundary (test TMPDIR in the project, AMC's own status test fixed, the statusLine write and the status-line script removed so Claude's windows are unknown), written conventions over existing code, intake's resemble-a-repo question, the issue route at the merge stop, the designer's Artifact files in the project, the briefs stage's Codex brief step; 11 briefs in 4 waves plus a Codex brief.
 phase: 1
-status: draft
+status: approved
 ui: yes
 ---
 
