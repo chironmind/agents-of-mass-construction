@@ -34,8 +34,8 @@ candidate issue: the issue route's commit on main after "Merge" (filed URLs, not
 
 - Source: the approval brief's writer (plan stage, phase 1, 2026-12-06)
 - Where: phase 1's plan (its length)
-- Disposition: open; it blocks nothing, so it is put to the user before the merge approval
-- Decision: none yet
+- Disposition: closed by the user's answer at the merge stage, 2026-12-06 ("Close it (Recommended)"): it no longer applies, since every brief of phase 1 is merged and an approved plan is not edited again; no known issues line
+- Decision: docs/deliverables/d0003-public-ci-and-marketplace/supporting/decisions/20261206T232833Z-merge-phase-1-candidate-c4-plan-at-cap.md
 
 candidate issue: the plan's cap is reached exactly (300 lines), so a later fix leaves no headroom — plan.md — not urgent — worth fixing when a later lap asks for more text.
 
