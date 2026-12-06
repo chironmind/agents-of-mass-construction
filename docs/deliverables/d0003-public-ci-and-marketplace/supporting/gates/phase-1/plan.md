@@ -206,3 +206,27 @@ G6-1 [minor] resolved
 I found no new note.
 
 pass
+
+## Round 8 (recheck)
+
+- Checked: this commit
+- Send-backs: 0 of 2, revision: fix of lap 3
+
+Round 8 recheck: L3-1 is resolved and I raised no new note. This is from reading the diff alone; I did not open the spec, so I did not check the fix against `### Run boundaries` or `## Checks`.
+
+**L3-1 resolved.** The fix names installed tools as permitted in each of the three places where the old wording barred them.
+- **Reads list:** it now has a "Runs: installed tools as usual" clause.
+- **Row test-temp-folder-in-project:** "Hand-in" now says only installed tools and what the section allows are read or run outside the project. The row still has "agents, scripts and tests write stays in the project".
+- **Row agents-follow-conventions:** builder, writer and scout may read or run installed tools, the files and tool build the task gives, and the user's own instruction files. Reads of outside-project data stay restricted.
+
+**Consistency across the three rows.**
+- Rows run-boundary-procedures, agents-follow-conventions and test-temp-folder-in-project agree on the reads list.
+- Row test-temp-folder-in-project now says "the reads list and what runs above", which matches the new "Runs:" clause.
+- The git 2.56.1 build stays allowed only to its proving test's brief, writing only in the test temp folder. Its path appears nowhere in the diff, and no machine path was added.
+- Writes stay inside the project: `TMPDIR` is still the test temp folder and `/tmp` is still barred.
+- The first hunk is a pure rewrap. No fact, row, file, test or lookup was dropped, and `docs/GLOSSARY.md` has no diff.
+- The plan is exactly 300 lines, which is within the limit.
+
+read: diff
+
+pass

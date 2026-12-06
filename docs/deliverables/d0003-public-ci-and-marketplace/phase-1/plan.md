@@ -60,15 +60,15 @@ removes text and code first; each brief deletes what its change leaves without a
   offline; a clone or fork of AMC counts as its own repo.
 - Reads outside the project, besides the plugin's own files, the user's own instruction files and a
   repo the spec names to resemble: the reviewer's session files, for the usage gate and a lap's
-  metadata (claude/scripts/amc_host.py:533-560); this project's own session transcripts, only for
-  the token report the user asks for (amc_host.py:109-110, 318-353); the leak check's run-time
-  inputs on the owner's machine, the private list and the project folder names, read only by it
+  metadata (claude/scripts/amc_host.py:533-560); this project's own session transcripts, only for the
+  token report the user asks for (amc_host.py:109-110, 318-353); the leak check's run-time inputs on
+  the owner's machine, the private list and the project folder names, read only by it
   (`docs/GLOSSARY.md` → "leak check", "private list"); Claude Code's `~/.claude/settings.json`, its
-  `statusLine` key only, for row 9's notice (in `common/` text: the settings `<host>` → "Usage"
-  reads, `.claude/` being host-only, `### Lookups`); a tool build the plan names for a proving test,
-  run only by that test's brief from the path it gives, writing only in the test temp folder
-  (row 5's git 2.56.1). The host loads its memory for this project itself, which counts as the
-  user's instruction files; no agent reads another project's files, memory or transcripts.
+  `statusLine` key only, for row 9's notice (in `common/` text: the settings `<host>` → "Usage" reads,
+  `.claude/` being host-only, `### Lookups`). Runs: installed tools as usual; a tool build the plan
+  names for a proving test, only by that test's brief from the path it gives, writing only in the test
+  temp folder (row 5's git 2.56.1). The host loads its memory for this project itself, which counts as
+  the user's instruction files; no agent reads another project's files, memory or transcripts.
 - Charter RULE-30 reworded (`### Wording for the maintainer`): the addendum must not contradict it.
 - The issue route runs only with `merge` in `stops`: the spec places it at the merge stop and
   adds no stop; without that stop the notes stay in the maintainer notes.
@@ -99,11 +99,11 @@ removes text and code first; each brief deletes what its change leaves without a
    agents, scripts and tests write stays in the project, setup included; nothing under `/tmp`, the
    host's scratch folder included; every test run and check, at the gate and the merge included, sets
    `TMPDIR` to the test temp folder (`<check> temp`; in a brief's worktree, with `--root <worktree>`);
-   the reads list above, a repo to resemble being the one on the spec's `Resembles:` line, the tool
-   build as "a tool build the plan names for a proving test", no machine path; a project's test
-   failing for want of a folder outside any repository gets a maintainer note naming it, then the
-   usual failure path. "Hand-in" names everything outside the project the section does not allow as
-   not to be read or run; "Pre-review gate" step 1's change commands run with that `TMPDIR`.
+   the reads list and what runs above, a repo to resemble being the one on the spec's `Resembles:`
+   line, the tool build as "a tool build the plan names for a proving test", no machine path; a
+   project's test failing for want of a folder outside any repository gets a maintainer note naming
+   it, then the usual failure path. "Hand-in": outside the project only installed tools and what the
+   section allows are read or run; "Pre-review gate" step 1's change commands run with that `TMPDIR`.
    common/reference/stages/build.md → "Waves" step 2 (**Build.**) gives the builder its test temp
    folder; merge.md → "Checks on the phase branch" sets it. Test: common/tests/test_common_layer.py
    asserts the heading, `/tmp`, `TMPDIR`, `<check> temp`, a `stage-common.md` → "Run boundary"
@@ -130,11 +130,11 @@ removes text and code first; each brief deletes what its change leaves without a
    a model to copy; a poor pattern goes on a new report line
    `proposal: <path:line> — <the pattern> — <what the conventions say instead>`, one per pattern,
    none otherwise. amc-writer.md: the same conventions rule; a poor pattern to `docs/PROPOSALS.md`.
-   Builder, writer and scout: read or run nothing outside the project but the files and tool build
-   the task gives and the user's own instruction files. amc-scout.md "Inspect" bullet: reads the
-   machine's tools, never other projects' files; runs no suite or build. build.md → "Waves" step 3's
-   **Report.** paragraph: each `proposal:` line goes to `docs/PROPOSALS.md`, committed with the
-   candidates; written after "Without them", so not a required line (test_host_layer.py:170-179)
+   Builder, writer and scout: read or run nothing outside the project but installed tools, the files
+   and tool build the task gives and the user's own instruction files. amc-scout.md "Inspect" bullet:
+   reads the machine's tools, never other projects' files; runs no suite or build. build.md → "Waves"
+   step 3's **Report.** paragraph: each `proposal:` line goes to `docs/PROPOSALS.md`, committed with
+   the candidates; written after "Without them", so not a required line (test_host_layer.py:170-179)
    and Codex's builder needs no new line in step. Pins: test_host_layer.py:170-179, :193-204,
    :285-294 (the `/tmp` line stays). New asserts there (fail before).
 7. **intake-resemble-question.** common/reference/stages/intake.md → "The interview": always ask once
