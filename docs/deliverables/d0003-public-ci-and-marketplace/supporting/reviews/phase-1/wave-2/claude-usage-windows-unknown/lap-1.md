@@ -54,3 +54,11 @@ Verdict: "ready", "ready with edits" or "not ready".
 ## Open findings
 
 1. **L1-1** **MINOR** — `claude/scripts/amc_host.py:499` — The brief requires removing code used only by the old Claude path. This change leaves the unknown-window suffix on the partial-fit output unreachable: Claude checks no windows, while Codex checks one window, which cannot both admit a partial batch and be unknown. Previously, this suffix handled one readable and one unknown Claude window, as the deleted test demonstrated. This is incomplete cleanup introduced by the change, not a behavioral regression; MINOR because output remains correct. **Fix:** Remove the conditional unknown-window suffix from the partial-fit print statement.
+
+## Outcome
+
+2026-12-06.
+- L1-1 (minor): fixed in 344c5ac (gate round 2, recheck, pass), committed 072b59e.
+- Laps used: 1 of 5; left: 4.
+- Reviewed: fbd795d; fixed: 344c5ac (after the phase branch was merged in at c3bad77).
+- follow-up review: due (lap 2).
