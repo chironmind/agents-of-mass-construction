@@ -101,5 +101,55 @@ class References(unittest.TestCase):
         self.assertGreater(seen, 30)
 
 
+class RunBoundary(unittest.TestCase):
+    def text(self, name):
+        return re.sub(r"\s+", " ", (COMMON / name).read_text())
+
+    def section(self, text, heading):
+        start = text.index(heading)
+        nxt = text.find(" ## ", start + len(heading))
+        return text[start:nxt if nxt != -1 else len(text)]
+
+    def test_section_and_order(self):
+        lines = (COMMON / "reference/stage-common.md").read_text().splitlines()
+        heads = [line for line in lines if line.startswith("## ")]
+        self.assertIn("## Run boundary", heads)
+        order = [heads.index(h) for h in ("## Hand-in", "## Run boundary", "## Usage gate")]
+        self.assertEqual(order, sorted(order))
+
+    def test_section_text(self):
+        sec = self.section(self.text("reference/stage-common.md"), "## Run boundary")
+        for want in ("/tmp", "TMPDIR", "<check> temp", "--root <worktree>", "Resembles:",
+                     "a tool build the plan names for a proving test", "maintainer note", '"Send-back"'):
+            self.assertIn(want, sec)
+
+    def test_reads_list(self):
+        sec = self.section(self.text("reference/stage-common.md"), "## Run boundary")
+        for want in ("user's own instruction files", "reviewer's session files", "session transcripts",
+                     "leak check", "private list", "host's user settings", '"Usage"'):
+            self.assertIn(want, sec)
+
+    def test_build_and_merge(self):
+        ref = '`stage-common.md` → "Run boundary"'
+        build = self.text("reference/stages/build.md")
+        merge = self.text("reference/stages/merge.md")
+        self.assertIn(ref, build)
+        self.assertIn("temp --root <worktree-root>/phase-<N>-<S> --label brief-test", build)
+        self.assertIn(ref, merge)
+        self.assertIn('T="$(<check> temp --label merge-checks)"', merge)
+        self.assertIn("TMPDIR", build)
+        self.assertIn("TMPDIR", merge)
+
+    def test_hand_in_and_gate(self):
+        text = self.text("reference/stage-common.md")
+        self.assertIn('"Run boundary"', self.section(text, "## Hand-in"))
+        gate = self.section(text, "## Pre-review gate")
+        start = gate.index("- Change,")
+        end = gate.find(" - ", start + 3)
+        bullet = gate[start:end]
+        self.assertIn("TMPDIR", bullet)
+        self.assertIn('"Run boundary"', bullet)
+
+
 if __name__ == "__main__":
     unittest.main()

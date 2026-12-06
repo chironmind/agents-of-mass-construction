@@ -50,7 +50,8 @@ checker's inputs are the writer's, the same commands included, with
 
 ## Checks on the phase branch
 
-Run every command in `checks` in the main checkout, on `<branch-root>/phase-<N>`. Changes that passed
+Run every command in `checks` in the main checkout, on `<branch-root>/phase-<N>`, each with `TMPDIR` set to
+`T="$(<check> temp --label merge-checks)"` (`stage-common.md` → "Run boundary"). Changes that passed
 alone can break each other.
 
 - If one fails, ask the user one question: add a fix brief to the plan, or stop.
