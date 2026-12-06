@@ -131,11 +131,11 @@ Entries keep their number and never move. Now means needed for the next release.
 ## B16 · Run boundaries: nothing outside the project, no /tmp, no cross-vendor authoring (map group 14)
 
 - Priority: Now
-- Status: open
+- Status: planned
 - Date: 2026-11-14
 - Source: docs/supporting/claude-usage-feedback/interview.md (F3, F11, answer 1, 2026-11-15); docs/supporting/small-claude-items/plan.md
 - Area: shared
-- Plan: none
+- Plan: docs/deliverables/d0003-public-ci-and-marketplace/supporting/intake.md
 
 ### Your words
 - 2026-11-14 · docs/supporting/claude-usage-feedback/interview.md · answer 1
@@ -185,11 +185,11 @@ Entries keep their number and never move. Now means needed for the next release.
 ## B30 · The release re-check for newer Claude Code and Codex versions (T14)
 
 - Priority: Now
-- Status: open
+- Status: planned
 - Date: 2026-11-20
 - Source: docs/supporting/consistency-audit/pass-2-texts.md (T14); claude/AGENTS.md (At each new Claude Code or Codex release)
 - Area: shared
-- Plan: none
+- Plan: docs/deliverables/d0003-public-ci-and-marketplace/supporting/intake.md
 
 ### Your words
 - none recorded · pass 2 (texts), T14
@@ -1252,11 +1252,11 @@ Entries keep their number and never move. Now means needed for the next release.
 ## B80 · AMC problems seen in a run: a GitHub issue from other projects, the backlog here
 
 - Priority: Now
-- Status: open
+- Status: planned
 - Date: 2026-12-01
 - Source: docs/supporting/release-3-feedback/feedback.md (the message, batch 5)
 - Area: shared
-- Plan: none
+- Plan: docs/deliverables/d0003-public-ci-and-marketplace/supporting/intake.md
 
 ### Your words
 - 2026-12-01 · docs/supporting/release-3-feedback/feedback.md · the message
@@ -1383,11 +1383,11 @@ Entries keep their number and never move. Now means needed for the next release.
 ## B85 · Agents don't copy a project's poor code or carry over other projects
 
 - Priority: Now
-- Status: open
+- Status: planned
 - Date: 2026-12-01
 - Source: docs/supporting/release-3-feedback/feedback.md (the message, batch 1, batch 5)
 - Area: shared
-- Plan: none
+- Plan: docs/deliverables/d0003-public-ci-and-marketplace/supporting/intake.md
 
 ### Your words
 - 2026-12-01 · docs/supporting/release-3-feedback/feedback.md · the message
@@ -1411,11 +1411,11 @@ Entries keep their number and never move. Now means needed for the next release.
 ## B86 · A same-vendor reviewer, in a separate reviewer subagent
 
 - Priority: Now
-- Status: open
+- Status: planned
 - Date: 2026-11-13
 - Source: docs/supporting/codex-usage-feedback/interview.md (I3); docs/supporting/claude-usage-feedback/interview.md (F20); docs/supporting/release-3-feedback/feedback.md (the message, batch 1, batch 5)
 - Area: shared
-- Plan: none
+- Plan: docs/deliverables/d0003-public-ci-and-marketplace/supporting/intake.md
 
 ### Your words
 - 2026-12-01 · docs/supporting/release-3-feedback/feedback.md · the message
@@ -2244,11 +2244,11 @@ Entries keep their number and never move. Now means needed for the next release.
 ## B116 · Both plugins ready for the marketplace
 
 - Priority: Now
-- Status: open
+- Status: planned
 - Date: 2026-12-01
 - Source: docs/deliverables/d0002-release-4-open-source/supporting/intake.md (Q7, Q16)
 - Area: shared
-- Plan: none
+- Plan: docs/deliverables/d0003-public-ci-and-marketplace/supporting/intake.md
 
 ### Your words
 - 2026-12-01 · docs/deliverables/d0002-release-4-open-source/supporting/intake.md · Q7
@@ -2350,39 +2350,6 @@ Entries keep their number and never move. Now means needed for the next release.
 - Where AMC struggled in project-v, from its records: only the two lines above were read.
 - How each edition's reviewer is given images: the tool-free Claude review, and the Codex review route with its image feature off.
 - What a spec states so that an image can be compared with it, and what a reviewer's finding on an image cites.
-
-## B122 · Pushes to the public repo start no CI run
-
-- Priority: Now
-- Status: open
-- Date: 2026-12-05
-- Source: docs/supporting/project-decisions/20261205T170531Z-push-starts-no-ci-run.md (the question, the answer and the placement question)
-- Area: repo
-- Plan: none
-
-### Your words
-- 2026-12-05 · docs/supporting/project-decisions/20261205T170531Z-push-starts-no-ci-run.md · the answer
-  > yes, please add it to the backlog
-- 2026-12-05 · docs/supporting/project-decisions/20261205T170531Z-push-starts-no-ci-run.md · option you chose
-  > Now, in Public CI passes (Recommended)
-
-### What is known
-- The public repo's three pushes to `main` on 2026-12-05 (the first public commit at 14:39 UTC, then 16:52 and 17:00) started no CI run: `gh api .../actions/runs` gave 0, and the pushed commits have no check suite at all.
-- `.github/workflows/ci.yml` runs on a push to `main` and on a PR. Its workflow is registered and `active`; Actions is enabled with all actions allowed; workflow permissions are read-only (`gh api .../actions/permissions`, `.../actions/permissions/workflow`). githubstatus.com showed Actions operational, and the repo is visible logged out.
-- The private archive, the renamed old repo, ran CI on its pushes the same afternoon (14:28 and 14:33 UTC). The public repo was made at 14:33 under the archive's old name, `chironmind/agents-of-mass-construction`.
-- A run started by hand works: `workflow_dispatch` was added (`b1c8641`), and `gh workflow run CI --ref main` started run 47545420768, which failed only on B119's test.
-- The events API is no evidence: the account's events stop at 2026-12-03 and miss the archive's pushes that did run CI.
-- The ruleset "main and release: PRs need CI and the code owner" requires the `checks` status on a PR. Whether a PR starts a run is not known; if not, an outside PR cannot merge. Until then, `gh workflow run CI --ref main` starts a run.
-- The known issues line for B118 says CI runs the leak check after a push to `main`; while this lasts, it runs only when started by hand.
-- 2026-12-05: one deliverable, "Public CI and the marketplace" (the roadmap's first item), takes B119, B122, B116, B86, B30, B80, B16 and B85, in phases the spec settles; the last six moved from Next to Now for it (docs/supporting/project-decisions/20261205T172054Z-public-ci-and-marketplace-deliverable.md).
-- 2026-12-06, read through the API: Actions is enabled, all actions allowed, SHA pinning off, fork PR approval for first-time contributors only (`.../actions/permissions`, `.../fork-pr-contributor-approval`). The repo's activity lists all four pushes, by the owner. The workflow was registered at 14:39:16, one second after the first push. No pushed commit has a skip-CI marker. The archive started no run after 14:33:47, so the pushes did not run there either.
-- 2026-12-06: a PR does not start a run either. PR #1 (`d0003-intake-and-spec`, opened 09:36 UTC) had no run and no check suite after 5 minutes. Only a run started through the API works.
-- 2026-12-06: the workflow was disabled and re-enabled at 09:58 UTC (`gh workflow disable CI`, `gh workflow enable CI`). The push that carried this line to PR #1 is the test.
-- 2026-12-06: re-registering did not help. The push of `a4aff03` to PR #1 at 09:59 UTC had no run and no check suite after 5 minutes.
-- 2026-12-06, the cause: the repo's Actions tab showed a banner asking to enable Actions, which the owner accepted. The API had reported Actions as enabled (`.../actions/permissions`: `enabled: true`), and the Settings → Actions → General page matched it. Closing and reopening PR #1 at 10:50:27 UTC then started run 47640585292 on the `pull_request` event within a second. It failed only on B119's test (315 Codex tests, 1 failure); every other step passed.
-
-### What is still missing
-- Whether a push to `main` starts a run too: the next merge to `main` shows it.
 
 ## B123 · A stop approved in plan mode's dialog needs a second answer under auto mode
 

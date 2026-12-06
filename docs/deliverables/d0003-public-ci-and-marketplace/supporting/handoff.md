@@ -1,20 +1,19 @@
 ---
 type: log
-summary: "plan phase 1: stopped before drafting; public CI is not fixed, which the spec puts before phase 1 branches."
+summary: "plan phase 1: not started; public CI is fixed by hand, as the spec asks before phase 1 branches."
 ---
 
 Deliverable: `d0003`. Stage: plan, phase 1 (`agent-rules`).
 
-Done: nothing for phase 1. The run created the branch `amc/d0003/phase-1` at main's commit,
-found the spec's precondition unmet (`## Constraints`, first point; `### Public CI`), asked the
-owner, and on the owner's answer stopped and deleted the empty branch.
+Done: public CI, by hand and outside the phases (`## Constraints`, first point; `### Public CI`).
+- B119: Codex fixed its auto-GC test on main (`a024b72`), from
+  `docs/supporting/public-ci/codex-handover.md`; its plan and review are in
+  `docs/supporting/public-ci/b119/`.
+- B122: Actions waited to be enabled on the public repo's Actions tab, though the API said it was
+  enabled; the owner enabled it on 2026-12-06. Pull request events and pushes to a pull
+  request's branch now start runs.
+- PR #1's check passed on `a024b72`. Both backlog entries and their roadmap lines are removed.
 
-Unmet on 2026-12-06: the public repo's last CI run (47545420768, 2026-12-05, `workflow_dispatch`)
-failed at its `Codex tests` step (B119 not fixed on main), and pushes still start no CI run
-(B122). Both backlog entries are open.
+In flight: nothing. No writer, gate or lap ran for phase 1.
 
-In flight: nothing. No writer, gate or lap ran.
-
-Next: the owner and Claude look into both by hand, outside the phases; B119 is Codex's to fix on
-main from a handover document. Once both are done, `/amc:pbbm` branches phase 1 from main and
-drafts its plan.
+Next: `/amc:pbbm` branches phase 1 from main and drafts its plan.

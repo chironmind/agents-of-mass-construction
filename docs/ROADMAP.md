@@ -8,8 +8,6 @@ summary: All work on AMC, both editions, as deliverables in priority order. Inta
 In priority order. Each item is one deliverable.
 
 1. Public CI and the marketplace
-   - A Codex test fails on GitHub's newer git (B119)
-   - Pushes to the public repo start no CI run (B122)
    - Each edition's plugin folder self-contained, passing its directory's validation (B116)
    - A same-vendor reviewer, in a separate reviewer subagent (B86)
    - The release re-check for newer Claude Code and Codex versions (B30)
