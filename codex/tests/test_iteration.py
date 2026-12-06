@@ -133,6 +133,8 @@ class Archive(Repo):
     def test_auto_gc_is_synchronous_and_releases_inherited_lock(self):
         self.git('config','gc.auto','1');self.git('config','gc.autoDetach','true')
         self.git('config','maintenance.auto','true')
+        # The default geometric strategy on Git 2.54+ skips the gc task that uses gc.auto.
+        self.git('config', 'maintenance.strategy', 'gc')
         hook=self.root/'.git/hooks/pre-auto-gc'
         hook.write_text('#!/bin/sh\nprintf ran > .git/auto-gc-observed\n');hook.chmod(0o755)
         # Git's auto-GC samples loose objects in 17/. Make its threshold deterministic.
