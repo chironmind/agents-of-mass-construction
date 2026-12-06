@@ -84,6 +84,36 @@ class TemplatesFollowReviewRules(unittest.TestCase):
             self.assertNotIn(gone, text)
 
 
+class IntakeResemblesQuestion(unittest.TestCase):
+    def test_intake_asks_which_repo_to_resemble_and_reads_only_that(self):
+        text = re.sub(r"\s+", " ", (COMMON / "reference" / "stages" / "intake.md").read_text())
+        interview = text[text.index("## The interview"):text.index("## Design")]
+        rule = interview[
+            interview.index("Always ask how each phase merges into main: a local `git merge` or a GitHub PR."):
+            interview.index("Right after each answer")
+        ]
+        for part in (
+            "whether the project should resemble an existing repo",
+            "by path, or none",
+            "only a repo named in the answer is read",
+            "no repo, file, memory or transcript of another project is read otherwise",
+            '`stage-common.md` → "Run boundary"',
+            "`## Q<n>`",
+            "`Resembles:`",
+        ):
+            self.assertIn(part, rule)
+
+    def test_spec_template_records_the_resembles_decision(self):
+        text = re.sub(r"\s+", " ", (COMMON / "templates" / "spec.md").read_text())
+        decisions = text[text.index("## Decisions"):]
+        first = "- <decision> (intake Q<n>)"
+        second = "- Resembles: <the repo by path, or none> (intake Q<n>)"
+        self.assertIn(first, decisions)
+        self.assertIn(second, decisions)
+        self.assertLess(decisions.index(first), decisions.index(second))
+        self.assertIn("## Checks", text)
+
+
 class References(unittest.TestCase):
     def test_common_references_resolve_in_common(self):
         seen = 0

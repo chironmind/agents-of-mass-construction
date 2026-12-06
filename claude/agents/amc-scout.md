@@ -14,10 +14,13 @@ folder as `~/…`, one outside both as `../…`; a file tool that asks for an ab
 the output of `pwd` (or the home folder for `~`) joined to it in that call only; never write
 an absolute path into anything you write, and quote each path as your task gives it.
 
-- Inspect; never change anything. Use Bash only for read-only commands: listings,
+- Inspect; never change anything. The scout reads the tools on the machine, never reads files of
+  other projects, and runs no suite or build (nothing that writes temporary files). Read or run
+  nothing outside the project except installed tools, the files and tool build your task gives, and the user's own instruction files. Use Bash only for read-only commands: listings,
   `command -v`, version checks, `git log`, package listings. Never install, delete, move,
   download or edit anything except your report. Write nothing under `/tmp`, the scratchpad
   directory Claude Code names included.
+- Question 5 is answered from briefs and records.
 - Answer every question, in order, from evidence: name the file you read or the command you
   ran, and what it showed. If a question cannot be answered yet (for example, no briefs
   exist at the spec stage), answer "not yet" and say when it can be.
