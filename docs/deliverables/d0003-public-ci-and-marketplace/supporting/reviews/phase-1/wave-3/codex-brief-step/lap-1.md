@@ -56,3 +56,12 @@ Verdict: "ready", "ready with edits" or "not ready".
 
 1. **L1-1** **BLOCKING** — `common/reference/stages/briefs.md:12` — New functionality gap: when all table briefs are approved or merged but codex-brief.md is absent, line 10 directs the agent to Finishing before the added missing-file instruction. The required Codex handover can therefore remain unwritten, blocking the next Codex stage. This follows from the instruction ordering; execution of this resume path was not tested. **Fix:** Make the Finishing shortcut conditional on the required Codex brief being present, routing a missing Codex brief through drafting, review and approval first.
 2. **L1-2** **BLOCKING** — `common/reference/stages/briefs.md:67` — The new gate route lacks necessary context: lines 63–65 require every brief to use a phase-<N>/brief/<slug> subject and supply its row, while lines 66–70 explicitly give the Codex brief neither a row nor that subject but still require the same gate. The replacement input is named, but the gate subject owning this check is not. The next agent must invent that routing before approval; actual command failure is unverified because the gate contract is outside the permitted reading scope. **Fix:** Specify in the new exception which existing gate subject owns the Codex brief's check, retaining the plan's ### Codex brief as its input and avoiding a separate per-row subject.
+
+## Outcome
+
+2026-12-06.
+- L1-1 (blocking), L1-2 (blocking): fixed in e95b68b (gate round 2, recheck, pass), committed 18fcbe8.
+- Gate notes G1-1, G1-2 (minor): fixed in the same commit, resolved in the same gate round.
+- Laps used: 1 of 5; left: 4.
+- Reviewed: 8b133c6; fixed: e95b68b (after the phase branch was merged in at 9545917).
+- follow-up review: due (lap 2).
