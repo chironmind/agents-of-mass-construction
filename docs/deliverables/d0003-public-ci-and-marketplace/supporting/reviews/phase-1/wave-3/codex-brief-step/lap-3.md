@@ -70,3 +70,13 @@ None.
 ## Open findings
 
 None.
+
+## Outcome
+
+2026-12-06.
+- L1-2 (blocking): RESOLVED in lap 3, against the brief corrected by the user's decision (`supporting/decisions/20261206T203459Z-build-phase-1-codex-brief-gate-subject.md`).
+- L2-1 (blocking): RESOLVED in lap 3 (fix 28962e1).
+- No new findings.
+- Laps used: 3 of 5; left: 2.
+- Reviewed: 28962e1; fixed: none.
+- follow-up review: complete.
