@@ -46,3 +46,34 @@ All four notes are resolved and I found no new note.
 The fix breaks nothing it touched.
 
 read: diff
+
+## Round 3 (recheck)
+
+- Checked: this commit
+- Send-backs: 0 of 2, revision: risk mitigations
+
+Round 3 recheck of `phase-1/plan`. Only the diff against 2c442fe was read, plus the targeted `git grep` checks you asked for.
+
+Question 5, the split, is applied as the report states it:
+- Row 1 keeps amc_host.py, the statusline script and its test, test_usage.py, defaults.json and test_amc_check.py:82. Row 9 (wave 2) takes host-claude.md, claude/AGENTS.md, claude/GLOSSARY.md, session.md, CLAUDE.md and KNOWN-ISSUES.md.
+- Row 9's test is a `python3 -c` check that fails before the change.
+- The `default_spawn_pct` line in host-claude.md (line 123) is now named in row 9.
+
+Rules for the split:
+- **Wave 1 and wave 2:** no file is shared. Row 9's files do not overlap any other wave-2 row, and root `AGENTS.md` is a different file from `claude/AGENTS.md`.
+- **Order:** row 9 sits after row 1, in wave 2.
+- **Existing tests:** a `git grep` over claude/tests, common/tests and tools finds no test pinning row 9's lines.
+  - test_host_layer.py:243 only checks `claude/GLOSSARY.md` and `claude/AGENTS.md` for the removed Codex-review names.
+  - test_common_layer.py:17-23 is respected by "naming no `.claude/` path".
+- **Names:** every file naming the removed items is listed across rows 1 and 9. These are `amc_statusline`, `amc-usage.json`, `AMC_CLAUDE_USAGE`, `default_spawn_pct`, "status line" and the B38 entry.
+- **Cross-references:** "Lines that stay", the summary ("9 briefs"), the reads line ("row 9's notice"), the Waves section and the closing table all match the rows.
+- **Length:** 279 lines, within 300.
+
+Question 2: row 8's test now asserts the `gh issue create` line and its failure path as text only, and no test runs `gh`. The unrun probe is recorded in the lookups and the Open section, with the reason (no Artifact tool, and a probe publishes). The docs page was read, and the Open section records what it says and what it leaves out.
+
+One new note:
+
+G3-1 [minor] docs/deliverables/d0003-public-ci-and-marketplace/phase-1/plan.md (Open section, the designer-files paragraph) — The plan says the exception "stands on the reads until a session with the Artifact tool probes both". That leaves the probe to an unnamed later session, which is what the task says not to do. Trigger: the user is asked at approval to accept the exception while the fact stays unprobed. Consequence: the user gets an open fact with no owner. Evidence: code path, the diff's added sentence; origin: new in this revision. — Change the sentence so it says who settles the fact and when. For example, say it is settled by the first run that has the Artifact tool, or state plainly that it stays a documented, unprobed fact the user accepts at approval. Do not leave it as work for a later session.
+
+notes:
+G3-1 [minor] docs/deliverables/d0003-public-ci-and-marketplace/phase-1/plan.md (Open section, the designer-files paragraph) — "until a session with the Artifact tool probes both" assigns the probe to an unnamed session and leaves the user an open fact — name who settles it and when, or state it stays documented and unprobed for the user to accept at approval.
