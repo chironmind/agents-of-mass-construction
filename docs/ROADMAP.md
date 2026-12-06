@@ -22,6 +22,7 @@ In priority order. Each item is one deliverable.
    - Overlap tracking and a release line, in the process (B60)
 3. Run flow
    - pbbm runs on without clearing; the single commands say "clear, then run X" (B78)
+   - A stop approved in plan mode's dialog needs a second answer under auto mode (B123)
    - Codex stops to ask too often, even under pbbm (B87)
    - A prioritised project list with intake questions, and plans with a one-page summary (B58)
    - Deliverables and their branches named in words (B76)
