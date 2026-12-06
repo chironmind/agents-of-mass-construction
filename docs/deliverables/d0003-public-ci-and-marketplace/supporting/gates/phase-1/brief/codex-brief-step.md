@@ -31,3 +31,19 @@ G1-1 [blocking] resolved
 G1-2 [minor] resolved
 G1-3 [minor] resolved
 G2-1 [minor] docs/deliverables/d0003-public-ci-and-marketplace/phase-1/wave-3/codex-brief-step.md:61 (Changes, item 3) — The Task adds a Codex-brief bullet to step 1's extra checks but leaves "its `wave`, title and `files` match its row" unscoped, so the written step contradicts itself. Evidence: code path, `briefs.md` "Review and approval" step 1 and the new "It is not a row" wording in "Draft". The new bullet gives no subject and no checker inputs for the Codex brief, which has no `phase-<N>/brief/<slug>`. The row check is a bullet of the same list, and step 1 runs the gate on "every brief" with each checker given "its row". Consequence: a gate checker that treats the Codex brief as a brief of the phase finds no row for it and raises a note that can never be settled. The same list then says the Codex brief is checked as a brief and is not a row. The `test` asserts only that "Codex brief", "Codex edition" and "model list" occur in step 1, so it passes without any scoping. Origin: new in this work, in the lines the fix added. Change item 3 so the row check reads "every brief except the Codex brief", and the new bullet says the Codex brief's frontmatter is checked against the Codex edition's model list in place of the row check, by the same gate with the plan's `### Codex brief` as its input. Add an assert for the scoping words to `test`.
+
+## Round 3 (recheck)
+
+- Checked: this commit
+- Send-backs: 0 of 2, revision: lap 1 fix
+- Commands before the checker: `frontmatter` ok, `caps` ok; the spec has no `doc_checks`; the decoded `test` parses with `bash -n -c` and holds no `rm`; the writers' stray check passed
+
+read: diff, docs/deliverables/d0003-public-ci-and-marketplace/supporting/decisions/20261206T144315Z-briefs-phase-1-codex-brief-format.md
+
+The fix settles G2-1. Item 3 now scopes the row check to "every brief except the Codex brief", with the reason that the Codex brief is not a row and has no `phase-<N>/brief/<slug>` subject. The new bullet checks the Codex brief's frontmatter against the Codex edition's model list "in place of the row check, by the same gate", with the plan's `### Codex brief` as its input. The step-1 assert now requires all of those words, so it fails on a `briefs.md` that lacks the scoping. I did not run the `test`.
+
+The scoping stays within the user's decision. The decision's option says the gate checks the frontmatter against the Codex edition's model list, and approval comes with the set. The fix adds no new stage or gate.
+
+I raised no new note on the changed lines.
+
+pass

@@ -7,7 +7,7 @@ model: sonnet
 effort: low
 depends_on: [wave-1/test-temp-folder-in-project, wave-2/plugin-glossary-terms]
 files: [common/reference/stages/briefs.md]
-test: "python3 -c \"import pathlib;c=lambda s:' '.join(s.replace(chr(96),'').split());t=c(pathlib.Path('common/reference/stages/briefs.md').read_text());d=t.split('## Draft')[1].split('## Plan corrections')[0];assert '# AMC charter' in d;p=d[d.index('# AMC charter'):];assert all(s in p for s in ['# AMC charter','a clone or fork counts','offline','roles.writer','beside the briefs','outside the table','phase-<N>/codex-brief.md','### Codex brief','type: brief','phase: <N>','wave: 1','depends_on: []','effort','Codex edition','model list','files under codex/ only','codex/tests','status: draft','approved with the brief set','handover document','Other projects: no Codex brief']);assert 'gate of its own' not in p;assert not any(k in p for k in ['claude.ai','.claude/','CLAUDE.md','/amc:']);i=t.split('## Inputs')[1].split('## Draft')[0];assert 'codex-brief.md' in i and 'counts as missing' in i;r=t.split('## Review and approval')[1];r1=r.split('2. A duplicate')[0];assert 'Codex brief' in r1 and 'Codex edition' in r1 and 'model list' in r1;r4=r.split('4. Approve')[1].split('5. ')[0];assert 'its Codex brief' in r4\""
+test: "python3 -c \"import pathlib;c=lambda s:' '.join(s.replace(chr(96),'').split());t=c(pathlib.Path('common/reference/stages/briefs.md').read_text());d=t.split('## Draft')[1].split('## Plan corrections')[0];assert '# AMC charter' in d;p=d[d.index('# AMC charter'):];assert all(s in p for s in ['# AMC charter','a clone or fork counts','offline','roles.writer','beside the briefs','outside the table','phase-<N>/codex-brief.md','### Codex brief','type: brief','phase: <N>','wave: 1','depends_on: []','effort','Codex edition','model list','files under codex/ only','codex/tests','status: draft','approved with the brief set','handover document','Other projects: no Codex brief']);assert 'gate of its own' not in p;assert not any(k in p for k in ['claude.ai','.claude/','CLAUDE.md','/amc:']);i=t.split('## Inputs')[1].split('## Draft')[0];assert 'codex-brief.md' in i and 'counts as missing' in i;r=t.split('## Review and approval')[1];r1=r.split('2. A duplicate')[0];assert all(k in r1 for k in ['every brief except the Codex brief','Codex brief','Codex edition','model list','in place of the row check','by the same gate','### Codex brief']);r4=r.split('4. Approve')[1].split('5. ')[0];assert 'its Codex brief' in r4\""
 status: draft
 ---
 
@@ -41,11 +41,14 @@ Changes:
 2. `## Inputs` step 2: the Codex brief counts as missing when `codex-brief.md` does not exist in an
    AMC repo; write it then, as "Draft" says. It is not required for the "every brief exists" test of the
    table's rows beyond that.
-3. `## Review and approval`: in step 1's extra checks add one bullet: in AMC's own repo, the Codex brief's
-   frontmatter is checked against the Codex edition's model list, because the Claude edition's list has no
-   Codex model (write "Codex brief", "Codex edition" and "model list"). In step 4, "Awaiting: every brief of the
-   phase" becomes "Awaiting: every brief of the phase and its Codex brief" (write "its Codex brief").
-   Together with "approved with the brief set" in "Draft" this is the decision's option, no more.
+3. `## Review and approval`, step 1's extra checks: scope the row check, "its `wave`, title and `files` match
+   its row", to "every brief except the Codex brief" (write those words), since the Codex brief is not a row and has
+   no `phase-<N>/brief/<slug>` subject. Add one bullet: in AMC's own repo, the Codex brief's frontmatter is checked
+   against the Codex edition's model list in place of the row check, by the same gate, with the plan's
+   `### Codex brief` as its input, because the Claude edition's list has no Codex model (write "Codex brief",
+   "Codex edition", "model list", "in place of the row check", "by the same gate" and "### Codex brief"). In step 4,
+   "Awaiting: every brief of the phase" becomes "Awaiting: every brief of the phase and its Codex brief" (write
+   "its Codex brief"). Together with "approved with the brief set" in "Draft" this is the decision's option, no more.
 4. Host-neutral wording: `common/tests/test_common_layer.py:17-23` forbids host-only tokens
    (`claude.ai`, `.claude/`, `CLAUDE.md`, `/amc:` and the rest of `HOST_ONLY`) in `common/reference/`.
    Section references use the form `` `file.md` → "Heading" `` (`REFERENCE`, :26-27 of that test).
@@ -67,7 +70,8 @@ whitespace and drops backticks, so each expected string below is written without
 `phase-<N>/codex-brief.md`, `### Codex brief`, `type: brief`, `phase: <N>`, `wave: 1`, `depends_on: []`, `effort`, `Codex edition`,
 `model list`, `files under codex/ only`, `codex/tests`, `status: draft`, `approved with the brief set`, `handover document`,
 `Other projects: no Codex brief`; no `gate of its own` and no `HOST_ONLY` token there; in "Inputs" `codex-brief.md` and
-`counts as missing`; in "Review and approval" step 1 `Codex brief`, `Codex edition`, `model list`, in step 4 `its Codex brief`.
+`counts as missing`; in "Review and approval" step 1 `every brief except the Codex brief`, `Codex brief`, `Codex edition`, `model list`,
+`in place of the row check`, `by the same gate`, `### Codex brief`, in step 4 `its Codex brief`.
 
 ## New names
 
