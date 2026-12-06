@@ -2406,9 +2406,10 @@ Entries keep their number and never move. Now means needed for the next release.
 - 2026-12-06: a PR does not start a run either. PR #1 (`d0003-intake-and-spec`, opened 09:36 UTC) had no run and no check suite after 5 minutes. Only a run started through the API works.
 - 2026-12-06: the workflow was disabled and re-enabled at 09:58 UTC (`gh workflow disable CI`, `gh workflow enable CI`). The push that carried this line to PR #1 is the test.
 - 2026-12-06: re-registering did not help. The push of `a4aff03` to PR #1 at 09:59 UTC had no run and no check suite after 5 minutes.
+- 2026-12-06, the cause: the repo's Actions tab showed a banner asking to enable Actions, which the owner accepted. The API had reported Actions as enabled (`.../actions/permissions`: `enabled: true`), and the Settings → Actions → General page matched it. Closing and reopening PR #1 at 10:50:27 UTC then started run 47640585292 on the `pull_request` event within a second. It failed only on B119's test (315 Codex tests, 1 failure); every other step passed.
 
 ### What is still missing
-- The cause: GitHub Support, with the evidence above and the repo's reuse of the renamed archive's name.
+- Whether a push to `main` starts a run too: the next merge to `main` shows it.
 
 ## B123 · A stop approved in plan mode's dialog needs a second answer under auto mode
 
