@@ -16,8 +16,8 @@ candidate issue: The run boundary, now a write rule, does not say whether the ho
 
 - Source: the plan writer's draft of phase 1's plan (plan stage, 2026-12-06)
 - Where: `common/reference/stages/briefs.md`
-- Disposition: open, to be put to the user
-- Decision: none yet
+- Disposition: fix within scope (the user's answer: "Fix it in phase 1 (Recommended)"): a row in phase 1's plan adds the step to the briefs stage
+- Decision: docs/deliverables/d0003-public-ci-and-marketplace/supporting/decisions/20261206T134746Z-plan-phase-1-candidate-c2-codex-brief-step.md
 
 candidate issue: the briefs stage has no step for writing a Codex brief outside the briefs table; impact: a phase's Codex brief depends on the plan saying so; evidence: code path (`common/reference/stages/briefs.md` has no such step); origin: existing limitation; recovery: the plan names it — common/reference/stages/briefs.md — outside phase 1's rows — when a phase's Codex brief is missed
 
@@ -25,7 +25,7 @@ candidate issue: the briefs stage has no step for writing a Codex brief outside 
 
 - Source: the plan writer's fix of plan review lap 1 (plan stage, phase 1, 2026-12-06)
 - Where: phase 1's plan, row 8 (issue-route-at-merge)
-- Disposition: open, to be fixed within scope or put to the user
+- Disposition: fix within scope: the plan's minor fix after lap 2 has row 8 rerun the checks after the issue route's commit on main
 - Decision: none yet
 
 candidate issue: the issue route's commit on main after "Merge" (filed URLs, notes removed) runs no checks; the drafts file and notes on main are left unchecked by the leak and backlog checks; code path; new functionality; recovery: run `checks` on main after that commit — plan row 8 — the fix asked only for pre-approval rechecks — worth fixing when the issue route is first used in another project
