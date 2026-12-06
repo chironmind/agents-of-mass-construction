@@ -8,7 +8,7 @@ effort: medium
 depends_on: [wave-1/test-temp-folder-in-project]
 files: [common/reference/stage-common.md, common/reference/stages/build.md, common/reference/stages/merge.md, common/tests/test_common_layer.py]
 test: "T=\"$(python3 common/scripts/amc_check.py temp --label brief-test)\" && TMPDIR=\"$T\" python3 -m unittest discover -v -s common/tests -p test_common_layer.py -k RunBoundary 2>\"$T/rb.txt\" && test \"$(grep -c 'RunBoundary.* ok$' \"$T/rb.txt\")\" -ge 5"
-status: approved
+status: merged
 ---
 
 # run-boundary-procedures
