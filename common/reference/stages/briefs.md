@@ -8,10 +8,10 @@ throughout. N is the active phase.
 1. Switch to `<branch-root>/phase-<N>`. If that branch does not exist or its plan is not approved,
    ask the user (a blocker).
 2. If every brief in the plan's table exists and is approved or merged, and, in an AMC repo (see
-   "Draft"), `codex-brief.md` exists, go to "Finishing".
+   "Draft"), `codex-brief.md` exists and is approved or merged, go to "Finishing".
    If some drafts exist, keep them and write only the missing ones. In an AMC repo, the Codex brief
    counts as missing when `codex-brief.md` does not exist; write it then, as "Draft" says, and take it
-   through review and approval before "Finishing". It is not a row of the table.
+   through review and approval before "Finishing", as an existing unapproved draft does too. It is not a row of the table.
 
 ## Draft
 
