@@ -20,9 +20,8 @@ removes text and code first; each brief deletes what its change leaves without a
 - Suites with `TMPDIR` in `docs/supporting/temp/` (scratch, removed after): common 137 tests, 1
   failure, `StatusCommand.test_revision_tracks_head_independently_of_working_tree`
   (common/tests/test_amc_check.py:622-637: "No repository yet" finds the enclosing repo); claude 59
-  OK; tools 27 OK. Same run with `GIT_CEILING_DIRECTORIES` set to that folder: 137 OK. So
-  tools/test_backlog.py:3's "TMPDIR outside this repo" and `AGENTS.md` → "Commands", its "Run every
-  suite" paragraph, are stale.
+  OK; tools 27 OK. With `GIT_CEILING_DIRECTORIES` set to that folder: 137 OK. So stale:
+  tools/test_backlog.py:3's "TMPDIR outside this repo", `AGENTS.md` → "Commands", "Run every suite".
 - git 2.43.0: `git worktree remove` removes a worktree whose only extra files sit under a
   `docs/supporting/temp/` holding its own `.gitignore` of `*` (probe repo in scratch, removed).
 - `python3 common/scripts/amc_check.py temp --label <x>` runs without `--host` and prints the new
@@ -40,22 +39,20 @@ removes text and code first; each brief deletes what its change leaves without a
   `claude/agents/amc-designer.md` → "save" step 3: saving outside `read`'s default `out_dir` asks
   the user; a project cannot move the scratchpad (`claude/AGENTS.md` → "Verified tool facts",
   "`CLAUDE_CODE_TMPDIR`'s scopes"). Claude Code's docs, page "Artifacts" → "When Claude Code asks
-  before publishing" (read 2026-12-06 with `curl`, Claude Code 2.1.337 installed): a publish
-  from a file Claude can read without approval, as a project file, raises no extra prompt
-  outside plan mode, runtime capabilities, public shares and scheduled turns; the page says
-  nothing of where `read` saves without asking. Documented, not probed. Setup already publishes
-  the progress page from a `<check> temp` folder (`claude/reference/host-claude-intake.md` →
-  "Create the progress page"); intake's stray check skips that git-ignored folder (`_dirty`'s
-  `git status`, common/scripts/amc_check.py:374-389).
+  before publishing" (read 2026-12-06 with `curl`, Claude Code 2.1.337 installed): a publish from
+  a file Claude can read without approval, as a project file, raises no extra prompt outside plan
+  mode, runtime capabilities, public shares and scheduled turns; nothing on where `read` saves
+  without asking. Setup already publishes the progress page from a `<check> temp` folder
+  (`claude/reference/host-claude-intake.md` → "Create the progress page"); intake's stray check
+  skips that git-ignored folder (`_dirty`'s `git status`, common/scripts/amc_check.py:374-389).
 - Public snapshot `chironmind/agents-of-mass-construction`: public, issues on, label `bug`
   exists (`gh repo view --json`, `gh label list`); `gh issue create` takes `-R`, `-t`, `-F`,
   `-l` (`gh issue create --help`, gh 2.45.0). Filing needs the user's own `gh` login.
 - `common/CHARTER.md`'s first line is `# AMC charter` (`head -1`).
 - common/tests/test_common_layer.py:17-23 forbids host-only tokens in `common/reference/`
   (`claude.ai`, `.claude/`, `CLAUDE.md`, `/amc:` …); claude/tests/test_host_layer.py:55-71 resolves
-  every `<file>` → "<heading>" in `claude/` and `common/reference/`; each edition's suite checks the
-  `<host>` actions against its own host file (test_common_layer.py:5-6), so no row adds a `<host>`
-  action.
+  every `<file>` → "<heading>" in `claude/` and `common/reference/`; each edition's suite checks
+  `<host>` actions against its own host file (test_common_layer.py:5-6): no row adds a `<host>` one.
 
 ### Decisions the spec left to this plan
 
@@ -117,11 +114,15 @@ removes text and code first; each brief deletes what its change leaves without a
 5. **test-temp-folder-in-project.** common/tests/test_amc_check.py:622-637: the test sets
    `GIT_CEILING_DIRECTORIES` to its temp folder's parent, so it passes with `TMPDIR` inside a repo
    and in CI (`$RUNNER_TEMP`). TempCommand (:581-605) adds: a temp folder that exists without
-   `.gitignore` gets one, and in a git worktree `temp --root <worktree>` gives a folder
-   `git check-ignore` accepts. tools/test_backlog.py:3 and `AGENTS.md` → "Commands", its "Run
-   every suite" paragraph: run each suite with `TMPDIR` set to a `<check> temp` folder. Proving test:
+   `.gitignore` gets one, and in a git worktree of a fresh repo `temp --root <worktree>` gives a
+   folder `git check-ignore` accepts. New asserts use only `GIT_CEILING_DIRECTORIES` and
+   `git check-ignore`, none on message text or defaults that differ between git 2.43.0 and 2.56.1.
+   tools/test_backlog.py:3 and `AGENTS.md` → "Commands", its "Run every suite" paragraph: run each
+   suite with `TMPDIR` set to a `<check> temp` folder. Proving test, each git version and result in
+   the builder's report: on this machine's git 2.43.0, then with `PATH` led by
+   `~/Projects/amc-probes/git-2.56.1-build/install/bin` (a local build, outside the project):
    `T="$(python3 common/scripts/amc_check.py temp --label brief-test)" && TMPDIR="$T" python3 -m unittest discover -s common/tests`
-   (fails before: reproduced, `### Lookups`).
+   (fails before: reproduced, `### Lookups`); passes on both.
 6. **agents-follow-conventions.** claude/agents/amc-builder.md: `TMPDIR` is the test temp folder its
    task gives (replaces step 1's hand-made folder, not ignored in a worktree); step 3 follows the
    spec, the project's guide files, linters, formatters and checks; existing code is to fit with, not
@@ -139,10 +140,9 @@ removes text and code first; each brief deletes what its change leaves without a
    whether the project should resemble an existing repo; only a repo named in the answer is read.
    common/templates/spec.md `## Decisions`: `- Resembles: <the repo by path, or none> (intake Q<n>)`.
    Test: test_common_layer.py (fails before). No existing test pins them.
-8. **issue-route-at-merge.** common/reference/stages/merge.md, a new `## Issue route` between
-   "Closeout" and "Checks on the phase branch", with `merge` in `stops`, so its commits on the phase
-   branch precede the checks; "Checks on the phase branch" adds: a phase-branch commit after every
-   check passed reruns them all before "Approval".
+8. **issue-route-at-merge.** common/reference/stages/merge.md: new `## Issue route` (only with
+   `merge` in `stops`) after "Closeout", before "Checks on the phase branch", which adds: a
+   phase-branch commit after every check passed reruns them all before "Approval".
    - New notes: lines `git diff main...<branch-root>/phase-<N> -- docs/supporting/amc-notes.md` adds;
      none: skip. Ask once (`<host>` → "Ask"), the notes numbered in the question: file none, all, or
      some (typed numbers); recorded as `stage-common.md` → "Commits" says.
@@ -183,16 +183,15 @@ removes text and code first; each brief deletes what its change leaves without a
    (`<check> temp --label design`) that the designer authors in, `read`s into (`out_dir`) and
    publishes from; "All tasks": write only there and in the output folder, nothing under `/tmp`, the
    scratchpad directory Claude Code names included. A call that asks the user: the designer neither
-   answers it nor routes around it; refused or failed, it ends with
-   `unavailable: <the call and its message>`, which intake records before going on
-   (`claude/reference/host-claude-intake.md` → "Design"). That file's "Design" steps 2, 3, 5, 6 give
-   each designer that folder (step 6's "the URL and the output folder `<deliverable-root>/design/`"
-   stays); host-claude.md → "Scratch": no agent uses the scratchpad. Unprobed: `### Open`. Pins:
-   claude/tests/test_host_layer.py:125-130, :193-204, :271-294 (C6's docstring loses "except the
-   designer's Artifact files"). Test (fails before): the designer file names that folder as `out_dir`
-   and `unavailable:` for a refused call, not "Write only in the scratchpad" or "default `out_dir`";
-   the intake host file names `<check> temp --label design`; "Scratch" lacks "only the designer uses
-   the scratchpad".
+   answers nor routes around it; refused or failed, ends in `unavailable: <the call and its message>`,
+   which intake records before going on (`claude/reference/host-claude-intake.md` → "Design"). That
+   file's "Design" steps 2, 3, 5, 6 give each designer that folder (step 6's "the URL and the output
+   folder `<deliverable-root>/design/`" stays); host-claude.md → "Scratch": no agent uses the
+   scratchpad. Unprobed: `### Open`. Pins: claude/tests/test_host_layer.py:125-130, :193-204,
+   :271-294 (C6's docstring loses "except the designer's Artifact files"). Test (fails before): the
+   designer file names that folder as `out_dir` and `unavailable:` for a refused call, not "Write
+   only in the scratchpad" or "default `out_dir`"; the intake host file names
+   `<check> temp --label design`; "Scratch" lacks "only the designer uses the scratchpad".
 11. **codex-brief-step.** common/reference/stages/briefs.md → "Draft": in AMC's own repo
    (`### Decisions …`), a writer also drafts the phase's Codex brief beside its briefs, outside the
    table, as `<deliverable-root>/phase-<N>/codex-brief.md`, from the plan's `### Codex brief` when
@@ -229,9 +228,7 @@ the merge question; if a `common/` change fails it, Codex adapts in step from a 
 ### Wording for the maintainer
 
 Only the maintainer edits the charter and addenda, before the merge; no brief does.
-- claude/CHARTER.md RULE-28, now "…with its source revision and update time, and the three usage
-  windows' meters." → "…with its source revision and update time, and Codex's weekly window's
-  meter."
+- claude/CHARTER.md RULE-28, now "…the three usage windows' meters." → "…Codex's weekly window's meter."
 - claude/CHARTER.md RULE-30, now "It is read from the status line (Claude's 5-hour and weekly
   windows) and from Codex's session files (its weekly window)." → "Codex's weekly window is read
   from Codex's session files. Claude's 5-hour and weekly windows are not read, since AMC writes
@@ -250,12 +247,15 @@ project folder asks the user (amc-designer.md → "save" step 3 says so), whethe
 the user from the designer, and whether quickstart's instructions author in a given folder. Only
 documented: a publish from a project file raises no extra prompt. Refused: unsaved, at its URL.
 
+CI's Claude Code 2.1.333 against this machine's 2.1.337 stays unproved until the first CI run, once
+the owner pushes main after the merge (`merge: local`); for git 2.56.1 it confirms row 5's run
+(`docs/deliverables/d0003-public-ci-and-marketplace/phase-1/risks.md` → `## 4. Missing tools`).
+
 ## User interface
 
-- Progress page, "Usage windows" panel (claude/templates/progress.html:200-203, :214): one meter,
-  "Codex weekly", same layout and look; the two Claude meters are gone. No new interaction.
-  Rendered by claude/templates/progress.html from `status`'s usage block
-  (claude/scripts/amc_host.py `usage_status`). Brief progress-page-codex-meter.
+- Progress page, "Usage windows" panel, rendered by claude/templates/progress.html (:200-203, :214)
+  from `status`'s usage block (claude/scripts/amc_host.py `usage_status`): one meter, "Codex weekly",
+  same layout and look; both Claude meters gone. No new interaction. Brief progress-page-codex-meter.
 
 ## Waves
 

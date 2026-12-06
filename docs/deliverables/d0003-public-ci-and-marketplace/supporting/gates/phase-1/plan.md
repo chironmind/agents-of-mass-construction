@@ -148,3 +148,37 @@ Recheck of round 5: no new note, and no note is open. The plan is at 300 lines (
 read: docs/deliverables/d0003-public-ci-and-marketplace/phase-1/plan.md (diff output, plus its Waves and Briefs sections), common/reference/stages/briefs.md, docs/deliverables/d0003-public-ci-and-marketplace/spec.md (grep), docs/GLOSSARY.md (grep), diff
 
 pass
+
+## Round 6 (recheck)
+
+- Checked: this commit
+- Send-backs: 0 of 2, revision: risk mitigations
+
+Recheck of `phase-1/plan` against `5dce98c`. I read the whole diff and the plan's reads-outside list and rows 3, 5 and 6. I also read the risks Mitigation line for section 4, the spec's run-boundary text, and the glossary entries for "other project" and "run boundary". `ls` and `--version` confirm `~/Projects/amc-probes/git-2.56.1-build/install/bin/git` exists and reports 2.56.1.
+
+1. Mitigation applied as brief work: yes.
+   - Row 5's proving test, in the builder's report, runs on git 2.43.0 and then with `PATH` led by the 2.56.1 build, and must pass on both.
+   - The new asserts are limited to `GIT_CEILING_DIRECTORIES` and `git check-ignore`, on a fresh repo and with no message-text asserts.
+   - `### Open` adds the CI 2.1.333 against 2.1.337 gap and says the first CI run after the owner's push confirms row 5's git 2.56.1 run.
+   - Nothing is left to the session or the user, and the path is given by the plan, so nothing needs looking up.
+   - One difference from the risk report: it says to record the result with the phase's merge evidence. The plan records it in the builder's report, which is acceptable.
+
+2. Run boundary on the local build: the plan's own text gives the builder an unclear answer. See G6-1.
+   - The spec's reads limit is "other repos on the machine"; `amc-probes` is not an other project, so the spec is not broken.
+   - Row 6 allows a builder to read "the files the task gives". The brief names the path, so the builder arguably may run it.
+   - The reads-outside list in `### Lookups` and row 3's `## Run boundary` do not name a tool build in `amc-probes`.
+   - Row 3's "Hand-in" names "everything outside the project the section does not allow as not to be read", so the section as written would forbid this read.
+   - Writes stay in the project: `TMPDIR` is still the test temp folder.
+
+3. Tightening dropped nothing:
+   - I compared every removed and added line. The stale-text list, the Artifacts documentation lookup, the test_common_layer lookup, row 10, the RULE-28 quote, and the User interface bullet keep all their facts, citations and tests.
+   - Row 8 keeps its order: after "Closeout", before "Checks on the phase branch", with the rerun rule and the `merge`-in-`stops` condition. It loses only the clause "so its commits on the phase branch precede the checks". That is a rationale and the order itself is stated.
+   - "Documented, not probed" is shortened, but `### Open` still says "Only documented".
+
+4. Plan rules:
+   - The plan is exactly 300 lines.
+   - The briefs table is unchanged and still matches the rows.
+   - The waves are unchanged and no brief shares a file within a wave. Row 5 is alone in wave 1.
+
+notes:
+G6-1 [minor] docs/deliverables/d0003-public-ci-and-marketplace/phase-1/plan.md:59-70 and row 3 (line 97) — Problem: the reads-outside list, which becomes the `## Run boundary` reads list, does not name running a program from `~/Projects/amc-probes`. Row 3's "Hand-in" forbids unnamed outside reads, while row 6 permits "the files the task gives". The builder, the gate and the merge cannot tell whether running the 2.56.1 git is allowed. Evidence: code path (rows 3, 5, 6). Origin: new in this work. — Change: add to the reads list "a tool build the plan's proving test names, outside the project, in `~/Projects/amc-probes` (row 5's git 2.56.1)", and say the brief gives that path.
