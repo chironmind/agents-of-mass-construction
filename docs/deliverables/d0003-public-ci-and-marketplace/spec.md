@@ -1,7 +1,7 @@
 ---
 type: spec
 summary: d0003, the Claude edition ready for the marketplace (run boundaries, no carry-over, issue route, Claude reviewer fallback, package branch, marketplace file, release re-check) after public CI is fixed by hand; Codex's half goes out as Codex briefs.
-status: draft
+status: approved
 phases: [agent-rules, same-vendor-reviewer, marketplace]
 checks: ["python3 -m unittest discover -s common/tests", "python3 -m unittest discover -s claude/tests", "python3 -m unittest discover -s tools", "python3 tools/backlog.py check", "claude plugin validate claude", "bash tools/leak-check.sh"]
 doc_checks: []
