@@ -54,3 +54,11 @@ None.
 ## Open findings
 
 None.
+
+## Outcome
+
+2026-12-06.
+- No findings in lap 1. The gate's open minor note G1-1 (round 1) was fixed in 98263d2 (minor fix of lap 1); gate round 2 (recheck) resolved it with no new notes.
+- Laps used: 1 of 5; left: 4.
+- Reviewed: 3fe18a3; fixed: 98263d2.
+- follow-up review: due (lap 2, on the fix).
