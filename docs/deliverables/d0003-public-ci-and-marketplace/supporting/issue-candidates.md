@@ -26,6 +26,15 @@ candidate issue: the briefs stage has no step for writing a Codex brief outside 
 - Source: the plan writer's fix of plan review lap 1 (plan stage, phase 1, 2026-12-06)
 - Where: phase 1's plan, row 8 (issue-route-at-merge)
 - Disposition: fix within scope: the plan's minor fix after lap 2 has row 8 rerun the checks after the issue route's commit on main
-- Decision: none yet
+- Decision: none: fixed within scope, no question asked (row issue-route-at-merge reruns `checks` on main after that commit; gate 5 on phase-1/plan)
 
 candidate issue: the issue route's commit on main after "Merge" (filed URLs, notes removed) runs no checks; the drafts file and notes on main are left unchecked by the leak and backlog checks; code path; new functionality; recovery: run `checks` on main after that commit — plan row 8 — the fix asked only for pre-approval rechecks — worth fixing when the issue route is first used in another project
+
+## C4
+
+- Source: the approval brief's writer (plan stage, phase 1, 2026-12-06)
+- Where: phase 1's plan (its length)
+- Disposition: open; it blocks nothing, so it is put to the user before the merge approval
+- Decision: none yet
+
+candidate issue: the plan's cap is reached exactly (300 lines), so a later fix leaves no headroom — plan.md — not urgent — worth fixing when a later lap asks for more text.
