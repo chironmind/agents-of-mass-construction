@@ -601,6 +601,31 @@ class TempCommand(TempDir):
         code, out = run("stray", "--since", snap, "--allow", "docs/deliverables/d0001-fixture/spec.md", "--root", self.dir)
         self.assertEqual((code, out.strip()), (0, "ok"))
 
+    def test_temp_adds_missing_gitignore(self):
+        subprocess.run(["git", "-C", self.dir, "init", "-q"], check=True)
+        (self.dir / "docs/supporting/temp").mkdir(parents=True)
+        code, out = run("temp", "--label", "x", "--root", self.dir)
+        self.assertEqual(code, 0)
+        self.assertTrue((self.dir / "docs/supporting/temp/.gitignore").exists())
+        file = Path(out.strip()) / "body.txt"
+        file.write_text("x")
+        self.assertEqual(subprocess.run(["git", "-C", self.dir, "check-ignore", "-q", file]).returncode, 0)
+
+    def test_temp_in_worktree_is_ignored(self):
+        subprocess.run(["git", "-C", self.dir, "init", "-q"], check=True)
+        subprocess.run(["git", "-C", self.dir, "-c", "user.name=t", "-c", "user.email=t@t",
+                        "-c", "commit.gpgsign=false", "commit", "-q", "--allow-empty", "-m", "first"],
+                       check=True, capture_output=True)
+        tree = self.dir / "wt"
+        subprocess.run(["git", "-C", self.dir, "worktree", "add", "-q", tree], check=True, capture_output=True)
+        code, out = run("temp", "--label", "x", "--root", tree)
+        self.assertEqual(code, 0)
+        folder = Path(out.strip())
+        self.assertTrue(folder.is_relative_to(tree.resolve()))
+        file = folder / "body.txt"
+        file.write_text("x")
+        self.assertEqual(subprocess.run(["git", "-C", tree, "check-ignore", "-q", file]).returncode, 0)
+
     def test_a_bad_label_fails(self):
         self.assertEqual(run("temp", "--label", "../x", "--root", self.dir)[0], 1)
 
@@ -620,6 +645,10 @@ class StatusCommand(TempDir):
         return amc.project_status(self.dir, "testing")
 
     def test_revision_tracks_head_independently_of_working_tree(self):
+        # TMPDIR may sit inside a repository (the project's temp folder, CI's $RUNNER_TEMP)
+        ceiling = mock.patch.dict(os.environ, {"GIT_CEILING_DIRECTORIES": str(self.dir.parent)})
+        ceiling.start()
+        self.addCleanup(ceiling.stop)
         self.assertIsNone(self.status()["revision"])  # No repository yet.
         self.git("init", "-q", "-b", "main")
         self.assertIsNone(self.status()["revision"])  # Unborn HEAD.
