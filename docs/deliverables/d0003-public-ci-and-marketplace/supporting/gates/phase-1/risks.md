@@ -44,3 +44,36 @@ G1-2 [minor] resolved
 G1-3 [minor] resolved
 L2-1 [minor] resolved
 G2-1 [minor] docs/deliverables/d0003-public-ci-and-marketplace/phase-1/risks.md:35 — the `git check-ignore` assertion is described as already run on 2.43.0, but the Lookups never ran it — say it has not run on either git version, so the CI run is its first proof
+
+## Round 3 (recheck)
+
+- Checked: this commit
+- Send-backs: 0 of 2, revision: minor fix of lap 2
+
+G2-1 [minor] resolved. The fix now says only the `GIT_CEILING_DIRECTORIES` run (137 tests OK) and the `git worktree remove` probe ran on 2.43.0, and that the `git check-ignore` assertion has run on neither git version. That matches the plan's `### Lookups` and row 5.
+
+The corrected mitigation's facts check out:
+- The spec has `merge: local` and excludes any push or pull request.
+- `.github/workflows/ci.yml` triggers only on a push to main, a pull request or a manual dispatch.
+- So no CI run happens on the phase branch.
+- The 2.56.1 build exists at the named path.
+
+The mitigation is one the project can carry out. It assigns nothing to the session and leaves the user no fact to look up. I did not rerun the scout's 137-test run, so I could not confirm those figures.
+
+Two notes remain, both on the attribution of the one failure.
+
+G3-1 [minor] docs/deliverables/d0003-public-ci-and-marketplace/phase-1/risks.md:35 — The fix says the one failure on 2.56.1, `test_revision_tracks_head_independently_of_working_tree`, "is B119 as the spec describes", and that "the failure reproduces on 2.56.1". This is wrong (code path: plan `### Lookups`, spec lines 15 and 60-62).
+- The plan's Lookups reproduced this same failure on git 2.43.0 with `TMPDIR` in the project folder: "No repository yet" finds the enclosing repo.
+- Setting `GIT_CEILING_DIRECTORIES` cleared it (137 tests OK).
+- B119 is Codex's auto-GC test failing on git 2.54 and later. It is not in the common suite.
+- So the scout's run shows only that the existing `TMPDIR`-in-project failure is still there on 2.56.1. It says nothing about B119 or a git-version difference.
+- "Reproduces on 2.56.1" also implies the failure is new to that version, when it was already failing on 2.43.0.
+- Origin: new in this fix.
+- Change: attribute the failure to the `TMPDIR`-in-project problem that test-temp-folder-in-project fixes, say it is not B119, and keep "the fix is unproved on 2.56.1". The earlier parenthetical about B119 failing only on the newer git can stay, as it describes Codex's test.
+
+G3-2 [minor] docs/deliverables/d0003-public-ci-and-marketplace/phase-1/risks.md:36 — The mitigation says the "No repository yet" test must pass on both gits, which is right. It rests on the wrong attribution in G3-1, so a reader may take a failure of the unchanged suite for a B119 regression (code path: the same Lookups). Origin: new in this fix. Change: say the unchanged suite fails that test on both 2.43.0 and 2.56.1 until row 5's `GIT_CEILING_DIRECTORIES` change is in.
+
+notes:
+G2-1 [minor] resolved
+G3-1 [minor] docs/deliverables/d0003-public-ci-and-marketplace/phase-1/risks.md:35 — the 2.56.1 failure is attributed to B119 and described as reproducing on 2.56.1, but it is the `TMPDIR`-in-project failure the Lookups already reproduced on 2.43.0 — rewrite the attribution as above and say it is not B119
+G3-2 [minor] docs/deliverables/d0003-public-ci-and-marketplace/phase-1/risks.md:36 — the mitigation should say the unchanged suite fails that test on both gits until row 5's `GIT_CEILING_DIRECTORIES` change is in — add that sentence
