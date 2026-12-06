@@ -69,3 +69,12 @@ Verdict: "ready", "ready with edits" or "not ready".
 ## Open findings
 
 1. **L2-1** **MINOR** — `docs/deliverables/d0003-public-ci-and-marketplace/phase-1/risks.md:23` — Incomplete revision of the review inputs, not a confirmed runtime regression: the risk report still describes withdrawn spec-change Changes 2–3 and requires an Artifact probe before approval (lines 23–24 and 47–48), whereas plan.md:188–201 prohibits scratchpad writes and :249–253 proposes accepting explicitly unprobed behavior because the tool is unavailable. Following the stale mitigation can send the next reviewer back to a prerequisite the revised plan cannot satisfy, creating avoidable review loops. MINOR because the operative boundary is clear; Artifact prompt handling and recovery remain untested. **Fix:** Update the risk report to assess row 10's project-only workflow and proposed acceptance of its untested Artifact behavior, removing the withdrawn exception and reconciling the preapproval probe requirement.
+
+## Outcome
+
+2026-12-06
+- L2-1 [minor]: fixed in the risk report (gate 2 on phase-1/risks, then its notes to gate 4, 329bdb0). Checker-verified; lap 3 reviews it.
+- Also changed in this revision, for lap 3: the plan's rows codex-brief-step (candidate C2, the user's decision) and issue-route-at-merge's rerun of the checks on main (candidate C3), the risk report's section 4 mitigation applied to row test-temp-folder-in-project, and the reads list's tool build (G6-1). Plan gates 5-7, last cd919e2.
+- Laps used: 2 of 5; left: 3.
+- Reviewed commit: 07fec45. Fixed commits: up to cd919e2.
+- follow-up review: due
