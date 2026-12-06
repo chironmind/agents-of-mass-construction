@@ -19,7 +19,7 @@ Every brief below passed the pre-review gate and Codex review within the 5-lap l
 
 - **Built:** setup's `statusLine` write and Claude's usage readings are gone. `claude/scripts/amc_statusline.py` and its test deleted; `claude/scripts/amc_host.py` drops the snapshot reads and the Claude maxima; `budget` prints `unknown: claude_five_hour (not read); claude_weekly (not read)` (Claude's windows unknown, exit 0, ledger still appended); `status` reports `codex_weekly` only; `claude/defaults.json` loses the three unread keys.
 - **Why:** intake Q9 (user: "I'm thinking 3 as users may not want an open source plugin to do this to their session"): the spec reads it as dropping the write; it also fixes B38 (the status line following the last checkout).
-- **Findings that changed something:** brief gate G1-1, G1-2 (minor) and lap 1 of the brief set L1-2 (the leftover check against the tests that assert removed names are gone): fixed in the brief. Lap 1 L1-1 (minor): a suffix on the partial-fit `budget` output could never print; removed, lap 2 resolved it.
+- **Findings that changed something:** brief gate G1-1, G1-2 (minor) and lap 1 of the brief set L1-2 (the leftover check against the tests that assert removed names are gone): fixed in the brief. Lap 1 L1-1 (minor): a suffix on the partial-fit `budget` output could never print; removed, lap 2 resolved it. Brief gate round 3's note (a Claude-role record's `readings` holds only the windows read) fixed in ad170e7 and resolved at that round.
 - **Findings the user chose to leave unfixed:** none
 
 ## docs/deliverables/d0003-public-ci-and-marketplace/phase-1/wave-2/progress-page-codex-meter.md
@@ -61,7 +61,7 @@ Every brief below passed the pre-review gate and Codex review within the 5-lap l
 
 - **Built:** `common/reference/stages/intake.md` → "The interview" always asks once whether the project should resemble an existing repo, and reads only a repo the answer names; `common/templates/spec.md` `## Decisions` has `- Resembles: <repo by path, or none> (intake Q<n>)`; `common/tests/test_common_layer.py` pins both.
 - **Why:** no carry-over (B85, intake Q10, Q11).
-- **Findings that changed something:** gate G1-1 to G1-3 (minor: unasserted items, wrong line numbers, "interview record" for the defined "intake record"): fixed in the brief. The build's lap 1: no findings.
+- **Findings that changed something:** gate G1-1 to G1-3 (minor: unasserted items, wrong line numbers, "interview record" for the defined "intake record"): fixed in the brief. Brief-set lap 1 L1-3 (blocking: the `-k` run exits 0 when the class is missing): the `test` now requires its new class by name (6607120). The build's lap 1: no findings.
 - **Findings the user chose to leave unfixed:** none
 
 ## docs/deliverables/d0003-public-ci-and-marketplace/phase-1/wave-3/codex-brief-step.md
@@ -75,7 +75,7 @@ Every brief below passed the pre-review gate and Codex review within the 5-lap l
 
 - **Built:** `claude/agents/amc-designer.md`: each task gives a project folder (`<check> temp --label design`) that the designer authors in, `read`s into (`out_dir`) and publishes from; nothing under `/tmp`, the scratchpad included; a call that would ask the user is neither answered nor routed around and ends in `unavailable: <call and message>`. `claude/reference/host-claude-intake.md` → "Design" gives each designer that folder and records `unavailable:`; `claude/reference/host-claude.md` → "Scratch": no agent uses the scratchpad; `DesignerFilesInProject` tests.
 - **Why:** run boundary (B16): the designer was the one agent still writing under the scratchpad.
-- **Findings that changed something:** gate G1-1, G1-2 (minor: unasserted items; line numbers that wave 3 shifts) fixed in the brief; brief-set lap 2 L2-1 (blocking: the leftover check and the required negative asserts contradicted) fixed. The build's gate round 1 was incomplete and raised no notes; round 2 passed; lap 1: no findings.
+- **Findings that changed something:** gate G1-1, G1-2 (minor: unasserted items; line numbers that wave 3 shifts) fixed in the brief; brief-set lap 1 L1-3 (blocking: the `-k` run exits 0 when the class is missing; the `test` now requires its new class by name, 15f24d4); brief-set lap 2 L2-1 (blocking: the leftover check and the required negative asserts contradicted) fixed. The build's gate round 1 was incomplete and raised no notes; round 2 passed; lap 1: no findings.
 - **Findings the user chose to leave unfixed:** none. The Artifact behaviour is unprobed by the user's plan approval (see Changes to the approved documents, plan approval); the first design stage is the probe.
 
 ## docs/deliverables/d0003-public-ci-and-marketplace/phase-1/wave-4/issue-route-at-merge.md
@@ -89,7 +89,7 @@ Every brief below passed the pre-review gate and Codex review within the 5-lap l
 
 - **Built:** not built. Codex builds it itself once phase 1 merges: `status: approved`, `model: gpt-6.1-sol`, `effort: medium`, files under `codex/`. It covers the run boundary, the reads list and conventions over existing code in Codex's agent files (its builder's `proposal:` line, its scout running no suite) and its host's "Ask" and builder hand-in carrying the pick question and the test temp folder; the `AgentRules` class is its test. Claude did not edit `codex/`.
 - **Why:** each phase has a Codex brief so the two editions differ on main by at most one phase (spec → `### Phases and Codex's half`; intake Q3, Q4).
-- **Findings that changed something:** gate G1-1 to G1-4 (minor: a wrong line range in `amc-scout.md`, a `rm` step, a wrong paragraph reference, unasserted items): fixed. Its format was the user's decision (below).
+- **Findings that changed something:** gate G1-1 to G1-4 (minor: a wrong line range in `amc-scout.md`, a `rm` step, a wrong paragraph reference, unasserted items): fixed. Brief-set lap 1 L1-3 (blocking: the `-k` run exits 0 when the class is missing): its `test` now requires its new class by name (e735e48). Its format was the user's decision (below).
 - **Findings the user chose to leave unfixed:** none
 
 ## Before this phase
@@ -117,7 +117,7 @@ Every brief below passed the pre-review gate and Codex review within the 5-lap l
 - **C3** (the issue route's commit on main ran no checks): resolved. Fixed within scope in row issue-route-at-merge (`checks` rerun on main after that commit); no decision record, no question asked. Untested in another project; worth revisiting when the issue route is first used there.
 - **C4** (the plan sat at exactly 300 lines): resolved by the user's answer at the merge stage, "Close it (Recommended)" (`docs/deliverables/d0003-public-ci-and-marketplace/supporting/decisions/20261206T232833Z-merge-phase-1-candidate-c4-plan-at-cap.md`, commit 65baadb): every brief is merged and an approved plan is not edited again. No known-issues line.
 - **C5** (`codex/tests` untested with `TMPDIR` inside the repo): resolved by measurement, no decision record: 315 tests OK with `TMPDIR` in a `<check> temp` folder, on git 2.43.0 and on the local git 2.56.1 build, about 2.5 minutes each.
-- **Not issues but open by the user's acceptance:** the designer's Artifact behaviour is unprobed (plan approval); CI's Claude Code 2.1.333 against this machine's 2.1.337 stays unproved until the first CI run after the owner pushes main.
+- **Not issues but open by the user's acceptance:** the designer's Artifact behaviour is unprobed (plan approval); CI's Claude Code 2.1.333 against this machine's 2.1.337 is unproved until the first CI run after the owner pushes main; its bump is scheduled for phase marketplace's release re-check, by the mitigation "the release re-check bumps the pin" that the spec approval accepted (spec approval record `docs/deliverables/d0003-public-ci-and-marketplace/supporting/decisions/20261206T052623Z-spec-approval.md` → "Risk mitigations applied"; none dropped). The plan approval (bc7f491) accepted only the "unproved" part.
 - **Maintainer note:** `docs/supporting/amc-notes.md` gained one line at the merge stage (00c53cd): the session had no Artifact or ArtifactData tools and used the claude-artifacts MCP tools for the progress page. It is a note for the maintainer, not a known issue.
 
 ## Extra review laps

@@ -35,3 +35,25 @@ G1-2 [minor] docs/deliverables/d0003-public-ci-and-marketplace/phase-1/closeout.
 - Brief-set lap 1's L1-3 outcome says the `test` of intake-resemble-question (6607120), designer-files-in-project (15f24d4) and codex-brief (e735e48) now requires its new class by name (the `-k` run exits 0 when the class is missing). The closeout names L1-3 only for run-boundary-procedures and issue-route-at-merge.
 - The gate note on claude-usage-windows-unknown (a Claude-role record's `readings` holds only the windows read, fixed in ad170e7 and resolved at gate round 3) is missing from that entry.
 Origin: new in this work. — Add those fixes to the four entries.
+
+## Round 2 (recheck)
+
+- Checked: this commit
+- Send-backs: 0 of 2, revision: minor fix of the gate's notes
+
+notes:
+G1-1 [minor] resolved
+G1-2 [minor] resolved
+
+Both notes check out against the records.
+
+G1-1: line 120 now says the pin mismatch is unproved until the first CI run after the push. It says the bump is scheduled for phase marketplace's release re-check, by the mitigation "the release re-check bumps the pin" that the spec approval accepted ("Not applied: none"). It cites the spec approval record and the plan approval (bc7f491). That matches the spec approval at lines 24, 98 and 99.
+
+G1-2: all four entries now carry the missing fixes.
+- intake-resemble-question names L1-3 and 6607120.
+- designer-files-in-project names L1-3 and 15f24d4.
+- codex-brief names L1-3 and e735e48.
+- claude-usage-windows-unknown names the gate round 3 `readings` fix (ad170e7), resolved at that round.
+The lap-1 outcome and the gate record show the same fixes at the same commits. The two L1-3 entries the closeout already had (run-boundary-procedures and issue-route-at-merge) are unchanged.
+
+No new notes.
