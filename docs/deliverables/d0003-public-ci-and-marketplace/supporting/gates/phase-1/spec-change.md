@@ -77,3 +77,30 @@ G4-1 [minor] docs/deliverables/d0003-public-ci-and-marketplace/phase-1/plan.md:4
 notes:
 G3-1 [minor] resolved
 G4-1 [minor] docs/deliverables/d0003-public-ci-and-marketplace/phase-1/plan.md:42 — unverified, new in this work. Changes 2 and 3 are withdrawn, so the plan must carry no leftover designer `/tmp` exception wording or reference to those changes. The plan's working-tree edit appears to remove them, but I did not read the plan in full — confirm in the plan gate or next review.
+
+## Round 5 (recheck)
+
+- Checked: this commit
+- Send-backs: 0 of 2, revision: minor fix of lap 2
+
+G4-1 [minor] resolved
+
+Evidence:
+- The fix's diff for the proposal file (`git diff f0b31b2 -- docs/deliverables/d0003-public-ci-and-marketplace/supporting/phase-1-spec-change.md`) is empty, as expected.
+- I read the plan in full, in its working-tree revision, and searched it for `/tmp`, "change 2", "change 3", "changes 2", "designer" and "exception".
+- The plan has no reference to Change 2 or Change 3 of the proposal.
+- The plan has no wording of a designer `/tmp` exception. Every `/tmp` mention forbids use:
+  - Row 3 (plan.md:101) says "nothing under `/tmp`, the host's scratch folder included".
+  - Row 10 (plan.md:184) says "nothing under `/tmp`, the scratchpad directory Claude Code names included". It also moves the designer's Artifact files into a `<check> temp --label design` project folder, and plan.md:190 says "no agent uses the scratchpad".
+  - Row 10's proposed edit to the test_host_layer.py docstring removes "except the designer's Artifact files" (plan.md:191-192).
+- The other `/tmp` hits are not exceptions:
+  - plan.md:78 is a dated fact from B16.
+  - plan.md:136 is a pin on an existing test line.
+- Against the spec, the plan matches:
+  - spec.md:34 says nothing under `/tmp`, test runs included.
+  - spec.md:76 says nothing under `/tmp`, Claude Code's scratchpad included, with no designer exception.
+  - spec.md:210 is the one line outside those two. It concerns Codex's `/tmp` use, and I did not read its context.
+
+No new notes. No blocking note is open.
+
+pass
