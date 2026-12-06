@@ -646,24 +646,22 @@ class StatusCommand(TempDir):
 
     def test_revision_tracks_head_independently_of_working_tree(self):
         # TMPDIR may sit inside a repository (the project's temp folder, CI's $RUNNER_TEMP)
-        ceiling = mock.patch.dict(os.environ, {"GIT_CEILING_DIRECTORIES": str(self.dir.parent)})
-        ceiling.start()
-        self.addCleanup(ceiling.stop)
-        self.assertIsNone(self.status()["revision"])  # No repository yet.
-        self.git("init", "-q", "-b", "main")
-        self.assertIsNone(self.status()["revision"])  # Unborn HEAD.
-        self.write("README.md", "First commit\n")
-        self.commit("first")
-        first = subprocess.check_output(["git", "-C", str(self.dir), "rev-parse", "HEAD"], text=True).strip()
-        self.assertEqual(self.status()["revision"], first)
-        self.write("README.md", "Uncommitted change\n")
-        self.assertEqual(self.status()["revision"], first)
-        self.commit("second")
-        second = subprocess.check_output(["git", "-C", str(self.dir), "rev-parse", "HEAD"], text=True).strip()
-        self.assertNotEqual(first, second)
-        self.assertEqual(self.status()["revision"], second)
-        self.git("checkout", "-q", "--detach", first)
-        self.assertEqual(self.status()["revision"], first)
+        with mock.patch.dict(os.environ, {"GIT_CEILING_DIRECTORIES": str(self.dir.parent)}):
+            self.assertIsNone(self.status()["revision"])  # No repository yet.
+            self.git("init", "-q", "-b", "main")
+            self.assertIsNone(self.status()["revision"])  # Unborn HEAD.
+            self.write("README.md", "First commit\n")
+            self.commit("first")
+            first = subprocess.check_output(["git", "-C", str(self.dir), "rev-parse", "HEAD"], text=True).strip()
+            self.assertEqual(self.status()["revision"], first)
+            self.write("README.md", "Uncommitted change\n")
+            self.assertEqual(self.status()["revision"], first)
+            self.commit("second")
+            second = subprocess.check_output(["git", "-C", str(self.dir), "rev-parse", "HEAD"], text=True).strip()
+            self.assertNotEqual(first, second)
+            self.assertEqual(self.status()["revision"], second)
+            self.git("checkout", "-q", "--detach", first)
+            self.assertEqual(self.status()["revision"], first)
 
     def test_walks_a_project_through_its_stages(self):
         self.git("init", "-q", "-b", "main")
