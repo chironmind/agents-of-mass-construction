@@ -58,3 +58,21 @@ The orchestrator's points:
 read: diff
 
 pass
+
+## Round 3 (recheck)
+
+- Checked: this commit
+- Send-backs: 0 of 2, revision: lap 2 fix
+- Commands before the checker: `frontmatter` ok, `caps` ok; the spec has no `doc_checks`; the decoded `test` parses with `bash -n -c` and holds no `rm`; the writers' stray check passed
+
+Settled against the diff: L2-1 is resolved. I read only the diff and the plan's `### Lines that stay` sentence, and did not re-read item 4.
+
+The brief's exemption stays within the plan as written, and the plan does not need to name row 10. The plan states the rule in general terms: "A row's own tests asserting a removed name is gone keep that name". Row 10's `DesignerFilesInProject` asserts are exactly that kind of test. The names after the colon (rows 1's and 2's cases) read as examples of the rule, not a closed list, and the plan has no wording saying the list is exhaustive.
+
+Item 5 cites that rule and limits the exemption to the three `assertNotIn` literals item 4 requires, in the new class in `claude/tests/test_host_layer.py`. Any other hit, in that file or another, fails the check. The required tests and the leftover check no longer conflict.
+
+The diff also drops the old sentence about rows 1 and 9, which was a separate statement about the plan's list. That removal creates no gap.
+
+read: diff, docs/deliverables/d0003-public-ci-and-marketplace/phase-1/plan.md
+
+pass

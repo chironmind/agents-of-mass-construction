@@ -83,8 +83,10 @@ first and shifts them: find each place there by class or test name (`SmallItems`
      and :285-294 (the `/tmp` and scratchpad-names line stays).
 5. Leftover check (`docs/GLOSSARY.md` → "leftover check") over `common claude codex tools docs AGENTS.md
    CLAUDE.md` for `only the designer uses the scratchpad`, `Write only in the scratchpad`, `default
-   \`out_dir\``: returns nothing in files this brief owns. `### Lines that stay`: none of its names are
-   in this brief's scope; the plan's list applies to rows 1 and 9 and still holds. Also run the spec's
+   \`out_dir\``: returns nothing in files this brief owns, except the three literals item 4 requires in
+   `assertNotIn` in the new `DesignerFilesInProject` class of `claude/tests/test_host_layer.py`: the plan's
+   `### Lines that stay` rule "A row's own tests asserting a removed name is gone keep that name" keeps
+   them. Exempt nothing wider: any other hit, in that file or another, fails the check. Also run the spec's
    `checks` (frontmatter `checks` of `spec.md`) after the proving test.
 6. Run boundary: set `TMPDIR` to the test temp folder (`<check> temp --label brief-test`, with
    `--root <worktree>` in a worktree); write nothing under `/tmp`.
