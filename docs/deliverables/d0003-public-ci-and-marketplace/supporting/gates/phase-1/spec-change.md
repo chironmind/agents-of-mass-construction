@@ -20,3 +20,20 @@ Checks I made on the draft, which has one change (Change 1):
 - **Glossary terms:** the proposed text uses no term other than as the three glossaries define it.
 
 pass
+
+## Round 2 (recheck)
+
+- Checked: this commit
+- Send-backs: 1 of 2, revision: draft
+
+Checks run:
+- Change 1 is untouched: the diff only adds lines after it (42 insertions, no deletions).
+- The current text of Change 2 and Change 3 matches `docs/deliverables/d0003-public-ci-and-marketplace/spec.md` word for word, in `## Constraints` and in `## Decisions` → `### Run boundaries`.
+- Neither change edits the spec's goals, non-goals or phases.
+- The plan needs both. Row 3 of `docs/deliverables/d0003-public-ci-and-marketplace/phase-1/plan.md` and its `### Open` section route the designer's `/tmp` writes through them. The agent file (`claude/agents/amc-designer.md`, its save step and rules), `claude/reference/host-claude.md` → "Scratch" and `claude/AGENTS.md` → "Verified tool facts" confirm the designer writes under the scratchpad and that a project cannot move it.
+- Every citation uses a section heading, not line numbers.
+
+notes:
+G2-1 [minor] docs/deliverables/d0003-public-ci-and-marketplace/supporting/phase-1-spec-change.md:21 — Change 2 reverses part of an owner decision, not just a wording. The spec's constraint says "nothing under `/tmp`, Claude Code's scratchpad included (intake Q8, Q9)". Change 2 adds "but the designer's Artifact files in that scratchpad", and Change 3 adds an exception to the run-boundary bullet. The owner decided at intake that the scratchpad is inside the boundary, so the user must see this as an exception to Q8 and Q9 at the plan's approval. The user's other decision, `…/decisions/20261205T223805Z-spec-candidate-c1-run-boundary-scope.md`, only excludes Claude Code's and Codex's own files; the designer is an AMC agent, so that decision does not cover it. It is not blocking: it only proposes text, the user decides at approval, and the plan's `### Open` says what happens if refused. A second effect: the spec's Goals bullet ("stays inside its project and out of `/tmp`, test runs included (B16)") stays unqualified. After approval it contradicts the new exception, and these changes may not touch goals. Evidence: code path (comparing the spec's constraint and goal with Change 2's proposed text). Origin: new in this work. What to change: add one sentence to Change 2's Why saying that this narrows the owner's Q8/Q9 decision, so the approval question names it as a reversal. Also say there that the Goals bullet keeps its wording and is read with the exception.
+
+read: diff, docs/deliverables/d0003-public-ci-and-marketplace/spec.md, docs/deliverables/d0003-public-ci-and-marketplace/phase-1/plan.md, claude/agents/amc-designer.md, claude/AGENTS.md, claude/reference/host-claude.md
