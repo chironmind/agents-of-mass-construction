@@ -54,3 +54,11 @@ None.
 ## Open findings
 
 None.
+
+## Outcome
+
+2026-12-06.
+- No findings in lap 1. Gate note G1-1 (minor): fixed in bb85c46 (gate round 2, recheck, pass), committed bce585f.
+- Laps used: 1 of 5; left: 4.
+- Reviewed: e0d29de; fixed: bb85c46 (after the phase branch was merged in at f82e1c0).
+- follow-up review: due (lap 2).
