@@ -108,3 +108,43 @@ Touched-boundary checks, all clean:
 - **Session work:** the plan assigns none to the session.
 
 pass
+
+## Round 5 (recheck)
+
+- Checked: this commit
+- Send-backs: 0 of 2, revision: minor fix of lap 2
+
+Recheck of round 5: no new note, and no note is open. The plan is at 300 lines (`wc -l`).
+
+**Fixes**
+- **C2 / row 11, codex-brief-step:** it does what the candidate asks, and it fits the spec.
+  - Row 11 adds a step to `common/reference/stages/briefs.md` → "Draft", plus "Inputs" step 2, which writes the brief when it is missing.
+  - The Codex brief is `<deliverable-root>/phase-<N>/codex-brief.md`, outside the table, as the spec's `## Constraints` says.
+  - Phase 1's `### Codex brief` section already exists, and row 4 now adds "Codex brief" to `common/GLOSSARY.md`. `docs/GLOSSARY.md` already has it.
+  - `git grep` finds no test pinning `briefs.md`. The only hit is a prose pointer in `merge.md:61`. The tests that read stage files read `build.md` only, in `claude/tests/test_host_layer.py:171`. The pinning-test search covered the codex suite and the `tools` suite, and found nothing there either.
+- **C3 / row 8, issue-route-at-merge:** it does what the candidate asks.
+  - After the one commit on main, every `checks` command runs again. A failure asks the user, as a blocker.
+  - The row's test asserts both rerun lines: the phase-branch rerun, and `checks` on main after that commit.
+  - The failure path "that note stays" is still asserted.
+  - The spec's `## Checks` lists six commands, and all of them are `checks`.
+
+**Tightening:** I compared every removed and added line, and found only rewrapping and shorter wording. Nothing was dropped.
+- Row 1: all of the line numbers, the keys, the proving test and the pins are kept.
+- Rows 3, 6, 7, 9 and 10: all of the files, tests and pins are kept. "No existing test pins these lines" became "pins them", with the same meaning.
+- Lookups, Decisions, "Lines that stay", `### Codex brief` and the RULE-30 wording: every fact and lookup is kept. The "scratch" and "scout runs nothing" rewordings keep the B16 date and the question 5 reference.
+
+**Plan rules**
+- **Waves and files:** `codex-brief-step` is in wave 3. Its only file, `briefs.md`, appears in no other row. It runs after `plugin-glossary-terms` in wave 2, which owns `common/GLOSSARY.md`. The Wave 3 text lists this dependency.
+- **Counts:** the summary says 11 briefs in 4 waves plus a Codex brief, and the closing table has 11 rows matching the rows.
+- **Session work:** no work is assigned to the session.
+
+**The two open points**
+- **The Codex brief and the gate, review and approval:** the briefs stage's gate, review laps and approval run on table briefs only, so the Codex brief is not gated or approved with the set.
+  - The spec's `## Constraints` and `## Decisions` ask only that the brief be written beside the briefs, outside the table.
+  - The next stage can still act. Row 11's builder has a clear step to write, and the build stage builds table briefs only.
+  - This is not blocking. It is a design choice the spec leaves open.
+- **A phase with no Codex half:** row 11 says "from the plan's `### Codex brief` when present", and the spec gives every phase a Codex brief. It is not blocking: the builder can act, and a phase with no Codex half yields only a brief the writer judges empty.
+
+read: docs/deliverables/d0003-public-ci-and-marketplace/phase-1/plan.md (diff output, plus its Waves and Briefs sections), common/reference/stages/briefs.md, docs/deliverables/d0003-public-ci-and-marketplace/spec.md (grep), docs/GLOSSARY.md (grep), diff
+
+pass
