@@ -20,7 +20,6 @@ Read `AGENTS.md` first, then `claude/AGENTS.md` (the Claude edition), `common/CH
   a run, agents never write to the plugin's folder, which for a run here is
   `~/Projects/amc-release`; AMC problems go to the project's
   `docs/supporting/amc-notes.md`, which becomes backlog entries when read.
-- A trial points the user's status line at this checkout until the next run from the release.
 - The progress page uses the Artifact and ArtifactData tools. Load
   `ArtifactData` with ToolSearch when it is deferred.
 
