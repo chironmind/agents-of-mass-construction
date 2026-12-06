@@ -49,6 +49,11 @@ same Bash call as your first command: it marks intake in the transcript for toke
   phases, the commands that check the code and, optionally, any commands that check
   documents, and the decisions those depend on.
   Always ask how each phase merges into main: a local `git merge` or a GitHub PR.
+  Always ask once whether the project should resemble an existing repo (the user names one
+  by path, or none); only a repo named in the answer is read, and no repo, file, memory or
+  transcript of another project is read otherwise (the reads list is `stage-common.md` →
+  "Run boundary"). The answer is recorded as the `## Q<n>` block below and appears in the
+  spec as the `Resembles:` decision.
 - Right after each answer, before the next question, append to the record:
 
   ```
