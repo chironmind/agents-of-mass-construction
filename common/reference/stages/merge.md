@@ -48,6 +48,30 @@ checker's inputs are the writer's, the same commands included, with
 `<check> issues --base main` among them. The checker reads each newly linked decision record, matches its issue, where it is and the user's actual answer, and confirms no candidate is undecided; a link alone is no consent. Confirm required checks still pass and no required regression stays open without the user's recorded decision. An `issues` failure, or missing consent, follows `stage-common.md` → "Known issues", not a send-back: ask the user to fix it within scope, leave it open with a reason (a committed decision record, then `issues` and the check again), or stop. A scope change goes back through the rule on changes to approved documents. Keep the rejected line's history in the candidates file. Then commit the closeout:
 `merge phase <N>: closeout`, with `--allow-empty` (its gate round committed it).
 
+## Issue route
+
+Runs only with `merge` in `stops`; without it the notes stay in the maintainer notes.
+
+New notes are the lines added by
+`git diff main...<branch-root>/phase-<N> -- docs/supporting/amc-notes.md`. With none, skip this
+section. Otherwise ask once (`<host>` → "Ask"), the notes numbered in the question: file none, all,
+or some (typed numbers). Record the answer as `stage-common.md` → "Commits" says.
+
+- AMC's own repo: the project root's `common/CHARTER.md` starts with `# AMC charter` (a clone or
+  fork counts). Spawn the writer on `roles.writer` to turn each picked note into a backlog entry,
+  as the Backlog section of the project's AGENTS.md says, with the user's answer as its words. The
+  picked lines leave the notes. Commit on the phase branch before "Approval".
+- Another project: the writer drafts each picked note as an issue (a title and a body) with none of
+  the project's names, paths, files or people (AMC's own file names are allowed), into
+  `<deliverable-root>/supporting/issues/phase-<N>.md`, and it is committed on the phase branch. The
+  "Approval" question carries each draft word for word. After "Merge", for each draft run
+  `gh issue create -R chironmind/agents-of-mass-construction -t <title> -F <body file> -l bug`;
+  each URL goes in the drafts file, and the filed lines leave the notes. Make one commit on main,
+  then run every command in `checks` on main again. If one fails, ask the user (a blocker). If
+  filing fails, say what failed; that note stays in the notes.
+- On a rerun of this stage (a fix brief, or a fresh context acting on the stop), notes already in
+  `supporting/issues/phase-<N>.md` are not asked again and not redrafted.
+
 ## Checks on the phase branch
 
 Run every command in `checks` in the main checkout, on `<branch-root>/phase-<N>`, each with `TMPDIR` set to
@@ -65,13 +89,15 @@ alone can break each other.
   `B` holding the same question and answer. Then go to "Finishing": the loop runs the build
   stage, then this stage again (`amc:pbbm`). A rerun redrafts the closeout and runs the
   checks again.
-- Only when every check passes, go on.
+- Only when every check passes, go on. A phase-branch commit made after every check passed
+  reruns them all before "Approval".
 
 ## Approval
 
 With `merge` in `stops`, ask the user: approve merging phase N into main? Put the check
 results in the question, and the minor checker notes still open on the
-closeout and phase changes (the last round of each gate record), and say the closeout is on the
+closeout and phase changes (the last round of each gate record), and each drafted issue word for
+word, and say the closeout is on the
 progress page. Awaiting: `<deliverable-root>/phase-<N>/closeout.md`. If `merge` is `pr`, say that
 approving pushes the branch and opens and merges a pull request, and give two counts, taken
 after the stage's last commit: the commits on `main` not yet pushed

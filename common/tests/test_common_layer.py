@@ -181,5 +181,58 @@ class RunBoundary(unittest.TestCase):
         self.assertIn('"Run boundary"', bullet)
 
 
+class IssueRoute(unittest.TestCase):
+    def merge_text(self):
+        return re.sub(r"\s+", " ", (COMMON / "reference" / "stages" / "merge.md").read_text())
+
+    def route(self):
+        t = self.merge_text()
+        return t[t.index("## Issue route"):t.index("## Checks on the phase branch")]
+
+    def test_section_sits_between_closeout_and_checks(self):
+        t = self.merge_text()
+        order = ["## Closeout", "## Issue route", "## Checks on the phase branch", "## Approval"]
+        places = [t.index(h) for h in order]
+        self.assertEqual(places, sorted(places))
+
+    def test_route_offers_the_notes_once_and_files_in_amc_repo(self):
+        r = self.route()
+        for part in (
+            "`merge` in `stops`", "the notes stay in the maintainer notes",
+            "git diff main...<branch-root>/phase-<N> -- docs/supporting/amc-notes.md",
+            "skip", "ask once", "numbered", "file none, all, or some", "typed numbers",
+            '`<host>` → "Ask"', '`stage-common.md` → "Commits"', "common/CHARTER.md",
+            "# AMC charter", "backlog entry", "roles.writer", "Backlog", "AGENTS.md",
+            "answer as its words", "leave the notes", 'before "Approval"',
+        ):
+            self.assertIn(part, r)
+        self.assertNotIn("`AGENTS.md`", r)
+
+    def test_route_drafts_and_files_issues_elsewhere(self):
+        r = self.route()
+        for part in (
+            "supporting/issues/phase-<N>.md", "names, paths, files or people", "a rerun",
+            "not asked again and not redrafted", "that note stays",
+        ):
+            self.assertIn(part, r)
+        seq = [
+            "supporting/issues/phase-<N>.md", 'After "Merge"',
+            "gh issue create -R chironmind/agents-of-mass-construction -t <title> -F <body file> -l bug",
+            "URL", "leave the notes", "one commit on main", "checks", "on main again",
+            "ask the user", "a blocker", "that note stays",
+        ]
+        pos = -1
+        for part in seq:
+            pos = r.index(part, pos + 1)
+
+    def test_checks_rerun_and_approval_carries_drafts(self):
+        t = self.merge_text()
+        checks = t[t.index("## Checks on the phase branch"):t.index("## Approval")]
+        approval = t[t.index("## Approval"):t.index("## Merge")]
+        self.assertIn("phase-branch commit", checks)
+        self.assertIn('reruns them all before "Approval"', checks)
+        self.assertIn("word for word", approval)
+
+
 if __name__ == "__main__":
     unittest.main()
