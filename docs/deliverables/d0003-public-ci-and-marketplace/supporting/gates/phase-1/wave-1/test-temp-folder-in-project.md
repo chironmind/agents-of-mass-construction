@@ -20,3 +20,13 @@ The leftover check over `common`, `claude`, `tools`, `AGENTS.md` and `CLAUDE.md`
 The diff adds no suppression and no code under `common/scripts/`.
 
 pass
+
+## Round 2 (full)
+
+- Checked: a465561
+- Send-backs: 0 of 2, revision: draft
+- Commands: round 1's, at the same commit, all ok. Round 1's incomplete reply raised no notes.
+
+read: docs/deliverables/d0003-public-ci-and-marketplace/phase-1/wave-1/test-temp-folder-in-project.md, docs/deliverables/d0003-public-ci-and-marketplace/spec.md, docs/deliverables/d0003-public-ci-and-marketplace/phase-1/plan.md, .git/amc-worktrees/d0003/phase-1-test-temp-folder-in-project/common/scripts/amc_check.py, docs/GLOSSARY.md, diff, .git/amc-worktrees/d0003/phase-1-test-temp-folder-in-project/AGENTS.md, .git/amc-worktrees/d0003/phase-1-test-temp-folder-in-project/common/tests/test_amc_check.py, .git/amc-worktrees/d0003/phase-1-test-temp-folder-in-project/tools/test_backlog.py
+notes:
+G2-1 [minor] .git/amc-worktrees/d0003/phase-1-test-temp-folder-in-project/common/tests/test_amc_check.py:649 — Trigger: the test starts its `mock.patch.dict` after `TempDir.setUp` has already patched `os.environ`, so the saved copy includes the three `AMC_CLAUDE_*`/`AMC_CODEX_*` values pointing into `self.dir`. unittest runs `tearDown` (which stops `_env` and removes the folder) before cleanups, so `ceiling.stop` (via `addCleanup`) then restores that saved copy. Consequence: `AMC_CLAUDE_PROJECTS`, `AMC_CODEX_SESSIONS` and `AMC_CLAUDE_USAGE` stay set to deleted folders for every test that runs afterwards. A test that does not go through `TempDir.setUp` and reads the default usage paths would see the leaked values. Evidence: code path (`patch.dict` stop restores its start-time copy; the cleanup order is tearDown, then doCleanups). Not reproduced. Origin: new in this work. — Make the ceiling not outlive `tearDown`. For example, add `GIT_CEILING_DIRECTORIES` to the dict in `TempDir.setUp`, or have this test use `with mock.patch.dict(...)` around its body. Alternatively, stop it from `tearDown` before `_env.stop`, so that the order is last in, first out.
