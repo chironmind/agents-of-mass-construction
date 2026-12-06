@@ -1,0 +1,28 @@
+---
+type: log
+summary: Pre-review gate of phase-1/brief/claude-usage-windows-text: each round's checker notes, word for word.
+---
+
+## Round 1 (full)
+
+- Checked: this commit
+- Send-backs: 0 of 2, revision: draft
+- Commands before the checker: `frontmatter` ok, `caps` ok; the spec has no `doc_checks`; the orchestrator also decoded the `test` value with `json.loads` and parsed it with `bash -n -c`: ok
+
+read: docs/deliverables/d0003-public-ci-and-marketplace/phase-1/wave-3/claude-usage-windows-text.md, docs/deliverables/d0003-public-ci-and-marketplace/phase-1/plan.md, docs/deliverables/d0003-public-ci-and-marketplace/spec.md, docs/GLOSSARY.md, docs/deliverables/d0003-public-ci-and-marketplace/phase-1/wave-3/agents-follow-conventions.md, docs/deliverables/d0003-public-ci-and-marketplace/phase-1/wave-3/intake-resemble-question.md, docs/deliverables/d0003-public-ci-and-marketplace/phase-1/wave-3/codex-brief-step.md, ~/Projects/amc-release/common/GLOSSARY.md, ~/Projects/amc-release/claude/GLOSSARY.md, ~/Projects/amc-release/common/CHARTER.md, ~/Projects/amc-release/claude/CHARTER.md
+
+Checks 1 to 3 and 5 hold: the wave, title and `files` match the plan's `## Briefs` row; it creates nothing another wave-3 brief creates; `depends_on` covers `claude-usage-windows-unknown`, plus `test-temp-folder-in-project`, which the plan's wave 1 puts before it. The `host-claude.md`, `session.md`, `claude/AGENTS.md`, `claude/GLOSSARY.md`, `CLAUDE.md` and `docs/KNOWN-ISSUES.md` line citations match the files. The test has no `rm`.
+
+notes:
+G1-1 [blocking] docs/deliverables/d0003-public-ci-and-marketplace/phase-1/wave-3/claude-usage-windows-text.md:10 — Trigger: the `test` is `python3 -c '…'` in shell single quotes, but the Python code holds apostrophes: `"Claude's 5-hour and weekly windows are unknown"` and `"user's status line"`. The first `'` ends the shell quote. The command then breaks, or runs a mangled script, so the proving test cannot run as written and the gate cannot use it. Evidence: code path (the shell quoting of the `test` value once YAML has decoded it). Origin: new in this work. — Change: avoid the apostrophe. Put the check in a heredoc or in double quotes with `\"` escapes, or match without it (`"5-hour and weekly windows are unknown"`, `"status line at this checkout"`). Check that the decoded command parses.
+
+G1-2 [minor] docs/deliverables/d0003-public-ci-and-marketplace/phase-1/wave-3/claude-usage-windows-text.md:10 — Check 7: the `in u` tests for `Claude's 5-hour and weekly windows are unknown` and `no longer` run on raw text, with no whitespace collapse. `host-claude.md` is hard-wrapped at about 100 columns, so a correct bullet that wraps inside either phrase fails. A false failure forces the builder to arrange line breaks around the test. Evidence: code path (`u` is the raw `## Usage` slice). Origin: new in this work. — Change: collapse first (`u=re.sub(r"\s+"," ",u)`) before the `in` tests.
+
+G1-3 [minor] docs/deliverables/d0003-public-ci-and-marketplace/phase-1/wave-3/claude-usage-windows-text.md:10 — Check 6: the Task and Context tell the builder to write items the `test` does not assert, so a minimal text that skips them passes. Not asserted:
+- the notice's once-per-run wording and its naming of `amc_statusline.py`;
+- that deleting the key and `amc-usage.json` removes it, and that AMC changes neither;
+- that the notice reads only that one key and says nothing when it is missing;
+- the usage gate bullet keeping `usage.default_lap_pct` (the test only asserts `default_spawn_pct` is gone);
+- the `<check> budget` sentence "its own ledger and Codex's session files under `~/.codex/sessions/`";
+- `session.md` step 3 keeping "it is idempotent" (the test only asserts "vendor split" is gone).
+Evidence: code path (the `ok` list in `test`). Origin: new in this work. — Change: add whitespace-collapsed asserts for each, with the expected phrases taken from the plan's row 9 and the brief's Context.
