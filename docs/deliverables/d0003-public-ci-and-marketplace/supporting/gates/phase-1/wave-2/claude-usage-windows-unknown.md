@@ -31,3 +31,15 @@ I found no new notes. The diff matches the brief on every point I checked, and I
 read: docs/deliverables/d0003-public-ci-and-marketplace/phase-1/wave-2/claude-usage-windows-unknown.md, docs/deliverables/d0003-public-ci-and-marketplace/spec.md, docs/deliverables/d0003-public-ci-and-marketplace/phase-1/plan.md, docs/GLOSSARY.md, diff, .git/amc-worktrees/d0003/phase-1-claude-usage-windows-unknown/claude/defaults.json, .git/amc-worktrees/d0003/phase-1-claude-usage-windows-unknown/claude/scripts/amc_host.py, .git/amc-worktrees/d0003/phase-1-claude-usage-windows-unknown/claude/tests/test_usage.py, .git/amc-worktrees/d0003/phase-1-claude-usage-windows-unknown/common/tests/test_amc_check.py
 
 pass
+
+## Round 2 (recheck)
+
+- Checked: 344c5ac
+- Send-backs: 0 of 2, revision: minor fix of lap 1
+- Commands before the checker, in the worktree at 344c5ac: the brief's `test` (whole), the spec's six `checks` and `amc_check.py diff` against `amc/d0003/phase-1`, all ok; suites ran with `TMPDIR` in a `temp --root <worktree>` folder and `PYTHONDONTWRITEBYTECODE=1`. Notes given: lap 1's L1-1. Diff: `git -C .git/amc-worktrees/d0003/phase-1-claude-usage-windows-unknown diff fbd795d..HEAD -- <the brief's files>`, with `cmd_budget` as boundary evidence. The phase branch was merged into the worktree before the fix (c3bad77).
+
+L1-1 [minor] resolved. The diff removes the unknown-window suffix from the partial-fit print in `cmd_budget`. `unknown_text` and `unknown` are still used: `unknown` is filled in the loop, and `unknown_text` feeds the final `print(unknown_text or "ok")`. A partial fit needs `held`, which is set only for a readable window. Codex checks one window, so `unknown` is empty whenever a partial fit is possible.
+
+I raised no new note.
+
+pass
