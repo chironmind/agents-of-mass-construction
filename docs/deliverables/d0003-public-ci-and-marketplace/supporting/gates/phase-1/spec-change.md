@@ -56,3 +56,24 @@ G3-1 [minor] docs/deliverables/d0003-public-ci-and-marketplace/supporting/phase-
 notes:
 G2-1 [minor] resolved
 G3-1 [minor] docs/deliverables/d0003-public-ci-and-marketplace/supporting/phase-1-spec-change.md:21 — the added docs fact omits the plan's limits and is not marked documented, not probed — add "(documented, not probed)" and the plan's limits to that sentence
+
+## Round 4 (recheck)
+
+- Checked: this commit
+- Send-backs: 0 of 2, revision: fix of lap 1
+
+Change 1 holds and G3-1 is resolved. I found one new minor note and no blocking note.
+
+- **G3-1:** The fix removes the sentence the note was about. It sat in Change 2's "Why", and Change 2 no longer exists. Nothing in the file asks for "(documented, not probed)" or the plan's limits any more.
+- **Change 1 against the glossary:** The "Current text" row matches the `window meters` row at line 57 of `docs/GLOSSARY.md` word for word. The proposed row is unchanged by the fix.
+- **Spec goals, non-goals and phases:** No change left in the file touches them. Change 1 edits only the glossary.
+- **References to withdrawn changes in the file:** None. The file now holds Change 1 alone.
+- **Breakage in what the fix touched:** The fix only deletes Change 2 and Change 3, so nothing in the file depends on them.
+
+G3-1 [minor] resolved
+
+G4-1 [minor] docs/deliverables/d0003-public-ci-and-marketplace/phase-1/plan.md:42 — unverified, new in this work. With Changes 2 and 3 withdrawn, the spec's run-boundary constraint still reads "nothing under `/tmp`, Claude Code's scratchpad included". The plan's working-tree edit appears to drop the "spec-change `## Change 2`, `## Change 3`" reference in brief 3 and to move the designer's Artifact files into the project. I only grepped part of the plan, so I did not confirm that nothing there still contradicts the spec. The plan's `### Open` section and its designer rows are what I did not read in full. — Have the plan gate or the next review confirm that the plan carries no leftover exception wording or reference to Change 2 or Change 3.
+
+notes:
+G3-1 [minor] resolved
+G4-1 [minor] docs/deliverables/d0003-public-ci-and-marketplace/phase-1/plan.md:42 — unverified, new in this work. Changes 2 and 3 are withdrawn, so the plan must carry no leftover designer `/tmp` exception wording or reference to those changes. The plan's working-tree edit appears to remove them, but I did not read the plan in full — confirm in the plan gate or next review.
