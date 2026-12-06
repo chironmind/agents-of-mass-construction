@@ -59,7 +59,9 @@ When a builder returns:
    subagent"), asking for its report in that shape and nothing else. Still without them: ask
    the user (a blocker) before the gate. Each `candidate issue:` line goes to the candidates file, committed at once as
    `build phase <N>: candidate issues from <S>`, and then as `stage-common.md` → "Known
-   issues" says; never straight into `docs/KNOWN-ISSUES.md`.
+   issues" says; never straight into `docs/KNOWN-ISSUES.md`. Each `proposal:` line goes to
+   `docs/PROPOSALS.md` (the format `- YYYY-MM-DD — idea — why it is not planned`), committed
+   with the candidates file commit (`build phase <N>: candidate issues from <S>`).
 4. **Gate.** Run the pre-review gate in the worktree (subject `phase-<N>/wave-<M>/<S>`, its
    gate record in the main checkout), using `diff B --base <branch-root>/phase-<N> --repo <worktree>`.
    The checker's task also gives the builder's `suppression:` lines, word for word.

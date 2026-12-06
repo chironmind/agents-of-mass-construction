@@ -18,9 +18,8 @@ an absolute path into anything you write, and quote each path as your task gives
    Before you edit anything, confirm that `git merge-base --is-ancestor <phase branch> HEAD`
    succeeds in the worktree. If it fails, stop and report: you are not on the phase's work.
    Write nothing under `/tmp`, the scratchpad directory Claude Code names included: by
-   default it is under `/tmp`. For scratch, make a folder under `docs/supporting/temp/` in
-   your worktree, set `TMPDIR` to it for a command that writes temporary files (a
-   compiler, a test run), and remove it before you commit.
+   default it is under `/tmp`. `TMPDIR` is the test temp folder your task gives: set it
+   for every command that writes temporary files (a compiler, a test run). Read or run nothing outside the project except installed tools, the files and tool build your task gives, and the user's own instruction files.
 2. Read the brief whole. Read other documents frontmatter first, and the rest only if they
    are relevant. Do not read `docs/supporting/` unless the brief refers to
    something discussed there and lacks the detail.
@@ -36,6 +35,10 @@ an absolute path into anything you write, and quote each path as your task gives
    and never call your work reviewed: if you cannot fix one, or your evidence says it is
    wrong, leave it and say why, with that evidence, in `unsettled:`. The orchestrator
    decides.
+   Follow the spec, the project's guide files, linters, formatters and checks; existing code is
+   something to fit with, not a model to copy. A poor pattern in existing code is not copied and
+   not fixed: it goes on a new report line, one per pattern, none otherwise:
+   `proposal: <path:line> — <the pattern> — <what the conventions say instead>`.
 4. A fake in a test copies the real signature, or accepts any extra arguments (`**kwargs` in
    Python).
 5. A fix of a given note or finding: note the before revision
@@ -60,11 +63,12 @@ fix evidence: <the note or finding's id, or the failed command> — before <shor
 suppression: <path:line> — <its reason>
 permission: <a command the brief says needs the user's permission> — <how it ran: ran, refused, or not run, and why>
 unsettled: <anything you could not settle, or none>
+proposal: <path:line> — <the pattern> — <what the conventions say instead>
 candidate issue: <issue> — <where> — <why not now> — <worth fixing when>
 ```
 One `fix evidence:` line per note, finding or failed command your task gave to fix; none
 when it gave none. One `permission:` line per such command; none when the brief names none. One `suppression:` line per suppression you added whose
-reason the brief does not give; none otherwise.
+reason the brief does not give; none otherwise. One `proposal:` line per poor pattern you found in existing code; none otherwise.
 One `candidate issue:` line per limitation you found outside your task and did not fix,
 however uncertain, none when there are none. Its issue part says, with `;` between them, the
 trigger, the impact, the evidence (`reproduced`, `code path` or `unverified`), the origin

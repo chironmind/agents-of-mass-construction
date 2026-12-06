@@ -222,6 +222,61 @@ ADDENDUM = """- **RULE-3, RULE-12 The reviewer.** It is Codex. Each lap is a fre
 """
 
 
+class AgentConventions(unittest.TestCase):
+    """The builder, writer and scout follow the project's conventions, stay inside the project, and
+    the builder reports poor patterns as `proposal:` lines."""
+
+    def agent(self, name):
+        return re.sub(r"\s+", " ", (CLAUDE / "agents" / name).read_text())
+
+    def test_the_builder_uses_the_test_temp_folder_its_task_gives(self):
+        text = self.agent("amc-builder.md")
+        self.assertIn("`TMPDIR` is the test temp folder your task gives", text)
+        self.assertIn("for every command that writes temporary files", text)
+        self.assertNotIn("make a folder under `docs/supporting/temp/`", text)
+
+    def test_the_builder_and_writer_follow_conventions_over_existing_code(self):
+        for name in ["amc-builder.md", "amc-writer.md"]:
+            text = self.agent(name)
+            self.assertIn("guide files, linters, formatters and checks", text, name)
+            self.assertIn("to fit with, not a model to copy", text, name)
+
+    def test_the_builder_reports_a_poor_pattern_as_a_proposal_line(self):
+        text = self.agent("amc-builder.md")
+        self.assertIn("proposal: <path:line> — <the pattern> — <what the conventions say instead>", text)
+        self.assertIn("One `proposal:` line per", text)
+        self.assertIn("none otherwise", text)
+        raw = (CLAUDE / "agents" / "amc-builder.md").read_text()
+        block = re.search(r"```\ncommits:.*?```", raw, re.S).group(0)
+        order = ["commits:", "test:", "checks:", "permission:", "unsettled:", "proposal:", "candidate issue:"]
+        at = [block.index("\n" + key) if key != "commits:" else 0 for key in order]
+        self.assertEqual(at, sorted(at), at)
+
+    def test_build_routes_proposal_lines_to_the_proposals_list(self):
+        build = re.sub(r"\s+", " ", (COMMON / "reference" / "stages" / "build.md").read_text())
+        before, after = build.split("Without them", 1)
+        self.assertNotIn("proposal:", before)
+        for phrase in ["`proposal:`", "`docs/PROPOSALS.md`", "- YYYY-MM-DD — idea — why it is not planned",
+                       "with the candidates file commit"]:
+            self.assertIn(phrase, after)
+
+    def test_the_writer_puts_a_poor_pattern_on_the_proposals_list(self):
+        text = self.agent("amc-writer.md")
+        self.assertRegex(text, r"poor pattern.{0,200}`docs/PROPOSALS.md`")
+
+    def test_the_scout_inspects_without_running_or_leaving_the_project(self):
+        text = self.agent("amc-scout.md")
+        for phrase in ["runs no suite or build", "reads the tools on the machine",
+                       "never reads files of other projects", "answered from briefs and records"]:
+            self.assertIn(phrase, text)
+
+    def test_every_agent_that_reads_code_stays_inside_the_project(self):
+        for name in ["amc-builder.md", "amc-writer.md", "amc-scout.md"]:
+            self.assertIn("Read or run nothing outside the project except installed tools, the files and "
+                          "tool build your task gives, and the user's own instruction files.",
+                          self.agent(name), name)
+
+
 class ReviewLap(unittest.TestCase):
     """Review lap (docs/supporting/reviewer-route-removal/plan.md): a review lap is one `codex exec`
     command with the reviewer's model, effort and window as flags, then `codex-meta`; the app-server route is gone."""
