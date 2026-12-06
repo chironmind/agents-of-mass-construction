@@ -139,8 +139,10 @@ class Deliverables(unittest.TestCase):
             self.assertIn(needed, page)
         for gone in ("u.tokens", "renderClaude", "renderCodex", "Token use"):
             self.assertNotIn(gone, page)
-        for meters in ('id="meters"', "Claude 5-hour", "Claude weekly", "Codex weekly", "Usage windows"):
+        for meters in ('id="meters"', "Codex weekly", "Usage windows"):
             self.assertIn(meters, page)
+        for gone in ("Claude 5-hour", "Claude weekly"):
+            self.assertNotIn(gone, page)
         self.assertNotIn("start_blockers", page)
         self.assertNotIn(".indexed", page)
         self.assertIn("names the active deliverable", HOST.read_text())

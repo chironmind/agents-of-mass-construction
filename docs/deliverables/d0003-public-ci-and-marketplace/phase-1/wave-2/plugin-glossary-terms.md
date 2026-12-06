@@ -8,7 +8,7 @@ effort: low
 depends_on: [wave-1/test-temp-folder-in-project]
 files: [common/GLOSSARY.md]
 test: "python3 -I -c \"import re;t=open('common/GLOSSARY.md').read();r={m.group(1):re.sub(r'\\\\s+',' ',m.group(2)) for m in re.finditer(r'^\\\\| \\\\*\\\\*(.+?)\\\\*\\\\* \\\\| (.*) \\\\|$',t,re.M)}\ndef has(k,*s):\n    for x in s:assert x in r[k],(k,x)\nhas('usage gate','addendum','unknown','the part that fits may start','when nothing fits, the run stops with its work saved');assert 'both providers' not in r['usage gate']\nhas('maintainer notes','problems with AMC itself found during a run, for the maintainer. Agents never write to the plugin','issue route','merge stop')\nhas('run boundary','/tmp','TMPDIR','test temp folder','own settings','own files','outside','reads','stage-common.md','Run boundary');assert 'instruction files' not in r['run boundary'] and 'resemble' not in r['run boundary']\nhas('test temp folder','TMPDIR','<check> temp','--root','docs/supporting/temp','.gitignore','builder')\nhas('issue route','merge','stops','backlog','GitHub issue','before it is filed','unpicked')\nhas('Codex brief','codex-brief.md','briefs table','handover','not in step','once that phase merges')\nfor k in ['usage gate','maintainer notes','run boundary','test temp folder','issue route','Codex brief']:\n    for b in ['d0003','.claude/','intake Q','/amc:']:assert b not in r[k],(k,b)\nks=[k for k in re.findall(r'^\\\\| \\\\*\\\\*(.+?)\\\\*\\\\*',t,re.M) if k!='Term'];assert len(ks)==len(set(ks))\""
-status: approved
+status: merged
 ---
 
 # plugin-glossary-terms
