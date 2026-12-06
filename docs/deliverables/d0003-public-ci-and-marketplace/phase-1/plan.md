@@ -31,17 +31,16 @@ removes text and code first; each brief deletes what its change leaves without a
   one key; `ls`). Users of release 4 have the same key from setup's `--install`.
 - The Codex edition installs no status-line hook (`git grep -n status-line -- '*.md'`:
   `codex/reference/host-codex.md` → "Usage" and "Project files"); its "Usage" still sets up its
-  sidecar (`amc_manage.py … init`; `git grep -n -A24 '^## Usage$' -- '*host-*.md'`); nothing
-  outside `claude/` imports `amc_statusline.py`.
-- The designer's Artifact files: no probe can run before the plan's approval, as no session or
-  agent of this run has the Artifact tool (this session has none, so neither do its subagents;
-  `claude -p` offers none, `claude/AGENTS.md` → "Verified tool facts", "Headless runs").
-  `claude/agents/amc-designer.md` → "save" step 3: saving outside `read`'s default `out_dir` asks
-  the user; a project cannot move the scratchpad (`claude/AGENTS.md` → "Verified tool facts",
-  "`CLAUDE_CODE_TMPDIR`'s scopes"). Claude Code's docs, page "Artifacts" → "When Claude Code asks
-  before publishing" (read 2026-12-06 with `curl`, Claude Code 2.1.337 installed): a publish from
-  a file Claude can read without approval, as a project file, raises no extra prompt outside plan
-  mode, runtime capabilities, public shares and scheduled turns; nothing on where `read` saves
+  sidecar (`amc_manage.py … init`; `git grep -n -A24 '^## Usage$' -- '*host-*.md'`); nothing outside
+  `claude/` imports `amc_statusline.py`. The designer's Artifact files: no probe can run before the
+  plan's approval, as no session or agent of this run has the Artifact tool (this session has none,
+  so neither do its subagents; `claude -p` offers none, `claude/AGENTS.md` → "Verified tool facts",
+  "Headless runs"). `claude/agents/amc-designer.md` → "save" step 3: saving outside `read`'s default
+  `out_dir` asks the user; a project cannot move the scratchpad (`claude/AGENTS.md` → "Verified tool
+  facts", "`CLAUDE_CODE_TMPDIR`'s scopes"). Claude Code's docs, page "Artifacts" → "When Claude Code
+  asks before publishing" (read 2026-12-06 with `curl`, Claude Code 2.1.337 installed): a publish
+  from a file Claude can read without approval, as a project file, raises no extra prompt outside
+  plan mode, runtime capabilities, public shares and scheduled turns; nothing on where `read` saves
   without asking. Setup already publishes the progress page from a `<check> temp` folder
   (`claude/reference/host-claude-intake.md` → "Create the progress page"); intake's stray check
   skips that git-ignored folder (`_dirty`'s `git status`, common/scripts/amc_check.py:374-389).
@@ -211,10 +210,12 @@ Row 1's `git grep` of `amc_statusline`, `amc-usage.json`, `AMC_CLAUDE_USAGE`, `S
 (common/scripts/amc_check.py:202-203, common/tests/fixture_host/defaults.json:5-6,
 common/tests/test_amc_check.py:1387, :1401) and Codex's usage gate (codex/defaults.json:22-25,
 codex/scripts/amc_usage.py:334-340). No other row 1 or row 9 name in `codex/` (`git grep -n`,
-2026-12-06). Row 9's returns only: the host-claude.md "Usage" notice; claude/AGENTS.md "Verified tool
-facts" → "The status line" (a Claude Code fact); docs/BACKLOG.md B16 → "What is known" (its
-open-questions line), B84 → "What is known" and "What is still missing" (dated facts);
-`docs/deliverables/` records; claude/CHARTER.md RULE-30 until the maintainer's edit.
+2026-12-06). A row's own tests asserting a removed name is gone keep that name: `AMC_CLAUDE_USAGE`,
+`amc-usage.json`, `amc_statusline.py` in row 1's claude/tests/test_usage.py, the Claude meter labels
+in row 2's claude/tests/test_host_layer.py. Row 9's returns only: the host-claude.md "Usage" notice;
+claude/AGENTS.md "Verified tool facts" → "The status line" (a Claude Code fact); docs/BACKLOG.md B16
+→ "What is known" (its open-questions line), B84 → "What is known" and "What is still missing"
+(dated facts); `docs/deliverables/` records; claude/CHARTER.md RULE-30 until the maintainer's edit.
 
 ### Codex brief
 
@@ -245,10 +246,9 @@ Row 10's Artifact behaviour stays documented and unprobed, for the user to accep
 approval: nobody in this run can probe it first (`### Lookups`). Unprobed: whether a `read` into a
 project folder asks the user (amc-designer.md → "save" step 3 says so), whether that prompt reaches
 the user from the designer, and whether quickstart's instructions author in a given folder. Only
-documented: a publish from a project file raises no extra prompt. Refused: unsaved, at its URL.
-
-CI's Claude Code 2.1.333 against this machine's 2.1.337 stays unproved until the first CI run, once
-the owner pushes main after the merge (`merge: local`); for git 2.56.1 it confirms row 5's run
+documented: a publish from a project file raises no extra prompt. Refused: unsaved, at its URL. CI's
+Claude Code 2.1.333 against this machine's 2.1.337 stays unproved until the first CI run, once the
+owner pushes main after the merge (`merge: local`); for git 2.56.1 it confirms row 5's run
 (`docs/deliverables/d0003-public-ci-and-marketplace/phase-1/risks.md` → `## 4. Missing tools`).
 
 ## User interface
