@@ -54,3 +54,11 @@ Verdict: "ready", "ready with edits" or "not ready".
 ## Open findings
 
 1. **L1-1** **MINOR** — `common/tests/test_amc_check.py:651` — Confirmed regression in test isolation: unittest runs TempDir.tearDown (lines 85–87) before registered cleanups, so the outer environment patch stops before ceiling.stop. The latter restores its saved snapshot, reintroducing AMC_CLAUDE_PROJECTS, AMC_CODEX_SESSIONS and AMC_CLAUDE_USAGE pointing at the deleted fixture. Previously teardown restored the incoming environment; subsequent tests now inherit stale overrides. An in-memory reproduction confirms this leak despite a passing test. MINOR because no downstream suite failure or stage blocker is demonstrated. **Fix:** Wrap this test's body in a mock.patch.dict context manager so the ceiling patch exits before TempDir.tearDown restores the outer environment.
+
+## Outcome
+
+2026-12-06.
+- L1-1 (minor): fixed in eebee739d0974da153af7ea876587da23e37194f (the ceiling patch is a `with` block around the test's body, so it ends before `TempDir.tearDown`); gate round 3 (recheck, pass), which also resolved the gate's minor note G2-1, the same problem.
+- Laps used: 1 of 5; left: 4.
+- Reviewed: a46556117816dc5e712a02bd915ecf80672e9739; fixed: eebee739d0974da153af7ea876587da23e37194f.
+- follow-up review: due (lap 2, on the fixed change).
