@@ -38,3 +38,12 @@ candidate issue: the issue route's commit on main after "Merge" (filed URLs, not
 - Decision: none yet
 
 candidate issue: the plan's cap is reached exactly (300 lines), so a later fix leaves no headroom — plan.md — not urgent — worth fixing when a later lap asks for more text.
+
+## C5
+
+- Source: the writer of wave-1/test-temp-folder-in-project (briefs stage, phase 1, 2026-12-06)
+- Where: codex/tests (the Codex suite), run with `TMPDIR` in the project
+- Disposition: open; an observation that blocks nothing now (the Codex suite runs on the phase branch before the merge question), so it is put to the user before the merge approval unless fixed within scope
+- Decision: none yet
+
+candidate issue: codex/tests untested with TMPDIR inside the repo — codex/tests — a full run exceeded 2 minutes in this agent's shell, so not run — worth fixing before the Codex brief for phase 1 is built (unverified; new functionality; unknown recovery)
