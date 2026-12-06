@@ -74,3 +74,13 @@ Verdict: "ready", "ready with edits" or "not ready".
 
 1. **L2-1** **BLOCKING** — `docs/deliverables/d0003-public-ci-and-marketplace/phase-1/wave-4/designer-files-in-project.md:84` — The designer brief contains another conflict between required tests and its leftover check. Lines 74–80 require negative assertions containing all three phrases searched at lines 84–86, but that check requires zero hits in owned files, including claude/tests/test_host_layer.py. Implementing the required tests therefore makes acceptance fail. This blocks faithful completion of new functionality; its revision origin is unknown, and no regression is established. **Fix:** Explicitly exempt the required DesignerFilesInProject negative-test literals in claude/tests/test_host_layer.py from this brief's leftover check.
 2. **L2-2** **BLOCKING** — `docs/deliverables/d0003-public-ci-and-marketplace/phase-1/wave-2/progress-page-codex-meter.md:10` — The completion command can pass without removing either Claude meter: it runs only the existing test, which lines 24–26 describe as asserting that the existing Claude labels are present. Leaving both the page and test unchanged therefore satisfies this command. The instruction to rewrite the assertions does not make the command enforce that rewrite. This is a blocking completion-proof gap in new functionality, newly identified rather than a confirmed regression. **Fix:** Add a direct assertion to the frontmatter command that WINDOWS contains only the Codex weekly entry, so the unchanged page fails.
+
+## Outcome
+
+2026-12-06. Fix round after lap 2: a fresh writer per brief took its lap 2 finding and its gate's open minor note; each fix passed its gate as a recheck. Checker-verified, not yet reviewed: lap 3 reviews them.
+
+- L2-1: designer-files-in-project's leftover check exempts only the three `assertNotIn` literals of its new `DesignerFilesInProject` class, under the plan's `### Lines that stay` rule "A row's own tests asserting a removed name is gone keep that name" (eb08055, gate 3 on phase-1/brief/designer-files-in-project).
+- L2-2: progress-page-codex-meter's `test` adds a direct check of the page's `WINDOWS` line and the absence of both Claude labels (01b66bf, gate 3).
+- Gate minor note fixed in the same round and resolved: claude-usage-windows-unknown G1-1, a Claude-role record's `readings` holds only the windows read (ad170e7, gate 3). No gate note is open.
+- Laps: 2 of 5 used, 3 left. Reviewed: 67337fc. Fixed: ad170e7 to eb08055.
+- follow-up review: due (lap 3).
