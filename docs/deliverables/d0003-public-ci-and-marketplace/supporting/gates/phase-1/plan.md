@@ -30,3 +30,19 @@ G1-2 [minor] docs/deliverables/d0003-public-ci-and-marketplace/phase-1/plan.md:4
 G1-3 [minor] docs/deliverables/d0003-public-ci-and-marketplace/phase-1/plan.md:79-80 — Row 1 edits `common/reference/session.md:59-60` but not `:78`. In the "Setup" step list, line 78 reads "Usage: set up what the usage gate reads, as `<host>` → "Usage" says". After row 1, the Claude "Usage" section sets up nothing. Evidence: code path (`common/reference/session.md:59,78`). Origin: new in this work. — Change: have row 1 also reword `:78`, or say why it stays (the Codex edition's "Usage" may still set something up).
 
 G1-4 [minor] docs/deliverables/d0003-public-ci-and-marketplace/phase-1/plan.md:23-32, :63-120, :156-157, :189-191 — Several citations into other documents use line numbers with no section heading, which breaks the citation rule. Examples: `AGENTS.md:145-147`, `claude/AGENTS.md:36`, `common/reference/session.md:59-60`, `docs/KNOWN-ISSUES.md:14`, `CLAUDE.md:23`, `docs/BACKLOG.md:153, :1375, :1380`, `claude/CHARTER.md:39`, `claude/agents/amc-designer.md:52-55` and `claude/reference/host-claude.md:21-29`. Some rows pair a heading with lines, but these do not. Evidence: code path (the plan text). Origin: new in this work. — Change: cite each document section by its heading (for example `AGENTS.md` → the "Run every suite" paragraph under its commands section, or the entry's id for `docs/BACKLOG.md` and `docs/KNOWN-ISSUES.md`). Line numbers may stay only for source code.
+
+## Round 2 (recheck)
+
+- Checked: this commit
+- Send-backs: 1 of 2, revision: draft
+
+All four notes are resolved and I found no new note.
+
+- G1-1 [blocking] resolved. The plan's `### Open` no longer says the spec leaves the designer's `/tmp` writes unsettled. It now records the exception as spec-change `## Change 2` (the `## Constraints` bullet) and `## Change 3` (the `### Run boundaries` bullet), and row 3's `## Run boundary` text names it. Both changes exist in the spec-change file and match the spec's current wording at those two places. The plan also says who decides: the user, at plan approval, with a fallback row if refused. The existing pin at `test_host_layer.py:285-294` is kept ("the `/tmp` line stays").
+- G1-2 [minor] resolved. The reads list now includes `~/.claude/settings.json`, its `statusLine` key only, for row 1's notice. Row 1 places the notice at `common/reference/session.md` → "Setup" step 3, once per run. That step exists and is where "Usage" is set up.
+- G1-3 [minor] resolved. Row 1 now keeps "Project setup" step 2 unchanged and says why: Codex's "Usage" still sets up its sidecar. The plan's Lookups cite the Codex host file's "Usage" for this. Row 1 also drops the moved-script clause from "Setup" step 3, as it did before.
+- G1-4 [minor] resolved. A grep of the plan for `.md:<line>` citations finds none left. Each one the note named is now cited by section heading or entry id. Line numbers remain only for source and test code.
+
+The fix breaks nothing it touched.
+
+read: diff

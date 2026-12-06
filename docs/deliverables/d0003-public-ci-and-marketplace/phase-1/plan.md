@@ -21,7 +21,8 @@ removes text and code first; each brief deletes what its change leaves without a
   tests, 1 failure, `StatusCommand.test_revision_tracks_head_independently_of_working_tree`
   (common/tests/test_amc_check.py:622-637: "No repository yet" finds the enclosing repo);
   claude 59 OK; tools 27 OK. Same run with `GIT_CEILING_DIRECTORIES` set to that folder: 137 OK.
-  So tools/test_backlog.py:3's "TMPDIR outside this repo" and AGENTS.md:145-147 are stale.
+  So tools/test_backlog.py:3's "TMPDIR outside this repo" and `AGENTS.md` → "Commands", its
+  "Run every suite" paragraph, are stale.
 - git 2.43.0: `git worktree remove` removes a worktree whose only extra files sit under a
   `docs/supporting/temp/` holding its own `.gitignore` of `*` (probe repo in scratch, removed).
 - `python3 common/scripts/amc_check.py temp --label <x>` runs without `--host` and prints the
@@ -31,7 +32,14 @@ removes text and code first; each brief deletes what its change leaves without a
   `claude/scripts/amc_statusline.py`, and `~/.claude/amc-usage.json` exists (Python read of that
   one key; `ls`). Users of release 4 have the same key from setup's `--install`.
 - The Codex edition installs no status-line hook (`git grep -n status-line -- '*.md'`:
-  `codex/reference/host-codex.md:207,387`); nothing outside `claude/` imports `amc_statusline.py`.
+  `codex/reference/host-codex.md` → "Usage" and "Project files"); its "Usage" still sets up its
+  sidecar (`amc_manage.py … init`; `git grep -n -A24 '^## Usage$' -- '*host-*.md'`); nothing
+  outside `claude/` imports `amc_statusline.py`.
+- The designer's Artifact files: whether the Artifact tool reads into and publishes from a folder
+  in the project without a prompt is not probed (this writer has no Artifact tool);
+  `claude/agents/amc-designer.md` → "save" step 3: saving elsewhere asks the user, whom it cannot
+  ask; a project cannot move the scratchpad (`claude/AGENTS.md` → "Verified tool facts",
+  "`CLAUDE_CODE_TMPDIR`'s scopes").
 - Public snapshot `chironmind/agents-of-mass-construction`: public, issues on, label `bug`
   exists (`gh repo view --json`, `gh label list`); `gh issue create` takes `-R`, `-t`, `-F`,
   `-l` (`gh issue create --help`, gh 2.45.0). Filing needs the user's own `gh` login.
@@ -49,7 +57,10 @@ removes text and code first; each brief deletes what its change leaves without a
 - Reads outside the project, besides the plugin's own files, the user's own instruction files
   and a repo the spec names to resemble: the reviewer's session files, for the usage gate and a
   lap's metadata (claude/scripts/amc_host.py:533-560); this project's own session transcripts,
-  only for the token report the user asks for (amc_host.py:109-110, 318-353). The host's memory
+  only for the token report the user asks for (amc_host.py:109-110, 318-353); the user's Claude
+  Code settings `~/.claude/settings.json`, its `statusLine` key only, for row 1's notice (in
+  `common/` text: the settings `<host>` → "Usage" reads, `.claude/` being host-only,
+  `### Lookups`). The host's memory
   for this project is loaded by the host itself and counts as the user's instruction files; no
   agent reads another project's files, memory or transcripts.
 - Charter RULE-30's wording: changed (`### Wording for the maintainer`), since the addendum must
@@ -72,13 +83,16 @@ removes text and code first; each brief deletes what its change leaves without a
    usage block is `{"windows": {"codex_weekly": …}}`. claude/defaults.json:5-6 loses
    `claude_five_hour_max`, `claude_weekly_max` and `default_spawn_pct` once unread; common's
    closed key list (common/scripts/amc_check.py:202-203) stays: the Codex edition shares it.
-   host-claude.md → "Usage" (:106-128): Claude's windows are unknown, nothing is written; one
-   notice per run when `~/.claude/settings.json`'s `statusLine` names `amc_statusline.py`: AMC no
-   longer uses it, and deleting that key and `~/.claude/amc-usage.json` removes it; AMC changes
-   neither (incident: this machine, `### Lookups`). Also: claude/AGENTS.md:36 (layout row);
-   claude/GLOSSARY.md:15 ("status line" entry removed); common/reference/session.md:59-60 (drop
-   the moved-script clause, the status-line install's); CLAUDE.md:23; docs/KNOWN-ISSUES.md:14
-   (B38, fixed by the removal); common/tests/test_amc_check.py:82 (dead env key).
+   host-claude.md → "Usage": Claude's windows are unknown, nothing is written; at
+   `common/reference/session.md` → "Setup" step 3, once per run, when `~/.claude/settings.json`'s
+   `statusLine` names `amc_statusline.py`, a notice: AMC no longer uses it, and deleting that key
+   and `~/.claude/amc-usage.json` removes it; AMC changes neither (incident: this machine,
+   `### Lookups`). Also: claude/AGENTS.md → "Layout", the `amc_statusline.py` row;
+   claude/GLOSSARY.md, the "status line" entry removed; session.md → "Setup" step 3 (drop the
+   moved-script clause, the status-line install's); its "Project setup" step 2 stays: Codex's
+   "Usage" still sets up its sidecar (`### Lookups`); CLAUDE.md, its "A trial points the user's
+   status line" bullet; docs/KNOWN-ISSUES.md, the B38 entry (fixed by the removal);
+   common/tests/test_amc_check.py:82 (dead env key).
    Tests that pin it: claude/tests/test_usage.py (:39, :74-85, :112, :385-390, :393-548),
    test_amc_statusline.py (deleted), test_amc_check.py:82. Proving test (fails before): with
    `AMC_CLAUDE_USAGE` and `HOME/.claude/amc-usage.json` at 99%, `budget --role writer --count 1`
@@ -88,15 +102,16 @@ removes text and code first; each brief deletes what its change leaves without a
    labels are gone (fails before).
 3. **run-boundary-procedures.** common/reference/stage-common.md gets `## Run boundary`: what
    AMC's agents, scripts and tests write stays in the project, setup included; nothing under
-   `/tmp`; every test run and check, at the gate and the merge included, sets `TMPDIR` to the
-   test temp folder (`<check> temp`; in a brief's worktree `<check> temp --root <worktree>`); the
-   reads list above, a repo to resemble being the one the spec's `## Decisions` names on its
-   `Resembles:` line; a project's test that fails because it needs a folder outside any
-   repository gets a maintainer note naming it, then follows the usual failure path. The Hand-in
-   (:82-92) names everything outside the project the section does not allow as not to be read;
-   the gate's change commands (:133-134) run with that `TMPDIR`. common/reference/stages/build.md
-   step 2 (:44-47) gives the builder its test temp folder; merge.md → "Checks on the phase
-   branch" (:51-54) sets it. Test: common/tests/test_common_layer.py asserts the heading, `/tmp`,
+   `/tmp` but the designer's files for the host's design tool, as its agent file says
+   (spec-change `## Change 2`, `## Change 3`); every test run and check, at the gate and the merge
+   included, sets `TMPDIR` to the test temp folder (`<check> temp`; in a brief's worktree
+   `<check> temp --root <worktree>`); the reads list above, a repo to resemble being the one the
+   spec's `## Decisions` names on its `Resembles:` line; a project's test that fails because it
+   needs a folder outside any repository gets a maintainer note naming it, then follows the usual
+   failure path. "Hand-in" names everything outside the project the section does not allow as not
+   to be read; "Pre-review gate" step 1's change commands run with that `TMPDIR`.
+   common/reference/stages/build.md → "Waves" step 2 (**Build.**) gives the builder its test temp
+   folder; merge.md → "Checks on the phase branch" sets it. Test: common/tests/test_common_layer.py asserts the heading, `/tmp`,
    `TMPDIR`, `<check> temp`, and a `stage-common.md` → "Run boundary" reference in build.md,
    merge.md and the gate (fails before). No existing test pins these lines.
 4. **plugin-glossary-terms.** common/GLOSSARY.md: "usage gate" says the usage windows the
@@ -107,24 +122,25 @@ removes text and code first; each brief deletes what its change leaves without a
    `GIT_CEILING_DIRECTORIES` to its temp folder's parent, so it passes with `TMPDIR` inside a repo
    and in CI (`$RUNNER_TEMP`). TempCommand (:581-605) adds: a temp folder that exists without
    `.gitignore` gets one, and in a git worktree `temp --root <worktree>` gives a folder
-   `git check-ignore` accepts. tools/test_backlog.py:3 and AGENTS.md:145-147: run each suite with
-   `TMPDIR` set to a `<check> temp` folder. Proving test:
+   `git check-ignore` accepts. tools/test_backlog.py:3 and `AGENTS.md` → "Commands", its "Run
+   every suite" paragraph: run each suite with `TMPDIR` set to a `<check> temp` folder. Proving test:
    `T="$(python3 common/scripts/amc_check.py temp --label brief-test)" && TMPDIR="$T" python3 -m unittest discover -s common/tests`
    (fails before: reproduced, `### Lookups`).
 6. **agents-follow-conventions.** claude/agents/amc-builder.md: `TMPDIR` is the test temp folder
-   its task gives (replaces :20-23's hand-made folder, not ignored in a worktree); step 3 follows
+   its task gives (replaces step 1's hand-made folder, not ignored in a worktree); step 3 follows
    the spec, the project's guide files, linters, formatters and checks; existing code is to fit
    with, not a model to copy; a poor pattern goes on a new report line
    `proposal: <path:line> — <the pattern> — <what the conventions say instead>`, one per pattern,
    none otherwise. amc-writer.md: the same conventions rule; a poor pattern to
    `docs/PROPOSALS.md`. Builder, writer and scout: read nothing outside the project but the
-   files the task gives and the user's own instruction files. amc-scout.md (:14-15): reads the
-   machine's tools, never other projects' files; runs no suite or build. build.md → "Report"
-   (:53-60): each `proposal:` line goes to `docs/PROPOSALS.md`, committed with the candidates;
+   files the task gives and the user's own instruction files. amc-scout.md, its "Inspect" bullet:
+   reads the machine's tools, never other projects' files; runs no suite or build. build.md →
+   "Waves" step 3's **Report.** paragraph: each `proposal:` line goes to `docs/PROPOSALS.md`,
+   committed with the candidates;
    written after "Without them", so it is not a required line (test_host_layer.py:170-179) and
    Codex's builder needs no new line in step. Pins: test_host_layer.py:170-179, :193-204,
    :285-294 (the `/tmp` line stays). New asserts there (fail before).
-7. **intake-resemble-question.** common/reference/stages/intake.md → "The interview" (:51): always
+7. **intake-resemble-question.** common/reference/stages/intake.md → "The interview": always
    ask once whether the project should resemble an existing repo; only a repo named in the answer
    is read. common/templates/spec.md `## Decisions`: `- Resembles: <the repo by path, or none>
    (intake Q<n>)`. Test: test_common_layer.py (fails before). No existing test pins them.
@@ -153,8 +169,9 @@ Every brief: `checks` from the spec; a `git grep` of each name it removes, over
 
 Row 1's `git grep` of `amc_statusline`, `amc-usage.json`, `AMC_CLAUDE_USAGE`,
 `SNAPSHOT_MAX_AGE`, `statusLine` returns only: the host-claude.md "Usage" notice; claude/AGENTS.md
-"Verified tool facts" → "The status line" (a Claude Code fact); docs/BACKLOG.md:153, :1375, :1380
-(dated facts); `docs/deliverables/` records; claude/CHARTER.md:39 until the maintainer's edit.
+"Verified tool facts" → "The status line" (a Claude Code fact); docs/BACKLOG.md B16 → "What is
+known" (its open-questions line), B84 → "What is known" and "What is still missing" (dated
+facts); `docs/deliverables/` records; claude/CHARTER.md RULE-30 until the maintainer's edit.
 
 ### Codex brief
 
@@ -187,8 +204,14 @@ Only the maintainer edits the charter and addenda, before the merge; no brief do
 ### Open
 
 The designer writes its Artifact files in Claude Code's scratchpad under `/tmp`
-(claude/agents/amc-designer.md:52-55; claude/reference/host-claude.md:21-29), which the run
-boundary forbids; the spec does not settle it, so no row changes it.
+(`claude/agents/amc-designer.md` → "All tasks"; `claude/reference/host-claude.md` → "Scratch";
+pinned by claude/tests/test_host_layer.py:271-294), against the spec's `## Constraints` and
+`### Run boundaries`. No row can move them: whether the Artifact tool works from a project folder
+without a prompt is not probed (`### Lookups`). So the plan records the exception as spec-change
+`## Change 2` and `## Change 3`
+(`docs/deliverables/d0003-public-ci-and-marketplace/supporting/phase-1-spec-change.md`), and row
+3 names it. The user decides at the plan's approval; if refused, the designer needs a row of its
+own, after a probe of the Artifact tool, before the plan is approved.
 
 ## User interface
 
