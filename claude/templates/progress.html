@@ -211,7 +211,7 @@ footer { font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap; g
 <script>
 (function () {
   const STAGES = ["plan", "briefs", "build", "merge"];
-  const WINDOWS = [["claude_five_hour", "Claude 5-hour"], ["claude_weekly", "Claude weekly"], ["codex_weekly", "Codex weekly"]];
+  const WINDOWS = [["codex_weekly", "Codex weekly"]];
   const VERDICT = { "ready": "c-ok", "ready with edits": "c-info", "not ready": "c-bad" };
   const STATUS = { merged: "c-ok", approved: "c-info", draft: "c-mute" };
   let state = null, usage = null, awaitKey;
