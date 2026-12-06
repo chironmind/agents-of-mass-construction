@@ -2321,10 +2321,10 @@ Entries keep their number and never move. Now means needed for the next release.
 - The public repo has the same tree and CI and has had no run yet. Its first run, from the next push to `main`, is expected to fail on this test, and every PR's required `checks` with it; only the owner can bypass.
 - The fix is in `codex/`, Codex's area: Claude does not edit it.
 - 2026-12-05: one deliverable, "Public CI and the marketplace" (the roadmap's first item), takes B119, B122, B116, B86, B30, B80, B16 and B85, in phases the spec settles; the last six moved from Next to Now for it (docs/supporting/project-decisions/20261205T172054Z-public-ci-and-marketplace-deliverable.md).
+- 2026-12-06, the cause: from git 2.54, automatic maintenance uses the "geometric" strategy by default, which has no `gc` task, and `gc.auto=1` lowers only the `gc` task's threshold. So no task runs and the hook does not fire. Reproduced on a git 2.56.1 built in `~/Projects/amc-probes`: the test fails there and passes on 2.43.0. With `maintenance.strategy=gc`, `maintenance.gc.enabled=true` or `maintenance.geometric-repack.auto=1` it passes on both, so only the test's trigger is out of date (docs/supporting/public-ci/codex-handover.md).
 
 ### What is still missing
-- Why git 2.56.1 does not run the `pre-auto-gc` hook in this set-up; not investigated.
-- Whether the code the test guards still behaves right on git 2.56.1, or only the test's set-up is out of date.
+- The fix: Codex's, on main, under its own reviewed plan, from docs/supporting/public-ci/codex-handover.md.
 
 ## B120 · The leak check reads binary files as text
 
@@ -2402,10 +2402,12 @@ Entries keep their number and never move. Now means needed for the next release.
 - The ruleset "main and release: PRs need CI and the code owner" requires the `checks` status on a PR. Whether a PR starts a run is not known; if not, an outside PR cannot merge. Until then, `gh workflow run CI --ref main` starts a run.
 - The known issues line for B118 says CI runs the leak check after a push to `main`; while this lasts, it runs only when started by hand.
 - 2026-12-05: one deliverable, "Public CI and the marketplace" (the roadmap's first item), takes B119, B122, B116, B86, B30, B80, B16 and B85, in phases the spec settles; the last six moved from Next to Now for it (docs/supporting/project-decisions/20261205T172054Z-public-ci-and-marketplace-deliverable.md).
+- 2026-12-06, read through the API: Actions is enabled, all actions allowed, SHA pinning off, fork PR approval for first-time contributors only (`.../actions/permissions`, `.../fork-pr-contributor-approval`). The repo's activity lists all four pushes, by the owner. The workflow was registered at 14:39:16, one second after the first push. No pushed commit has a skip-CI marker. The archive started no run after 14:33:47, so the pushes did not run there either.
+- 2026-12-06: a PR does not start a run either. PR #1 (`d0003-intake-and-spec`, opened 09:36 UTC) had no run and no check suite after 5 minutes. Only a run started through the API works.
+- 2026-12-06: the workflow was disabled and re-enabled at 09:58 UTC (`gh workflow disable CI`, `gh workflow enable CI`). The push that carried this line to PR #1 is the test.
 
 ### What is still missing
-- The cause: the repo's Settings → Actions → General page in the browser (not read: no browser in the session that found it), and GitHub Support if that shows nothing.
-- Whether a PR starts a run.
+- The cause. If re-registering the workflow does not bring back push and PR runs, GitHub Support, with the evidence above and the repo's reuse of the renamed archive's name.
 
 ## B123 · A stop approved in plan mode's dialog needs a second answer under auto mode
 
