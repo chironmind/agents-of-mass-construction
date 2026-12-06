@@ -78,8 +78,7 @@ class TempDir(unittest.TestCase):
         # usage paths never reach the real home (status reads them without options)
         self._env = mock.patch.dict(os.environ, {
             "AMC_CLAUDE_PROJECTS": str(self.dir / ".empty-claude"),
-            "AMC_CODEX_SESSIONS": str(self.dir / ".empty-codex"),
-            "AMC_CLAUDE_USAGE": str(self.dir / ".empty-claude-usage.json")})
+            "AMC_CODEX_SESSIONS": str(self.dir / ".empty-codex")})
         self._env.start()
 
     def tearDown(self):
