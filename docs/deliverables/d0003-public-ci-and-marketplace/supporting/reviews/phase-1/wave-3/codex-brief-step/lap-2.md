@@ -66,3 +66,12 @@ Verdict: "ready", "ready with edits" or "not ready".
 
 1. **L1-2** **BLOCKING** — `common/reference/stages/briefs.md:67` — The new gate route lacks necessary context: lines 63–65 require every brief to use a phase-<N>/brief/<slug> subject and supply its row, while lines 66–70 explicitly give the Codex brief neither a row nor that subject but still require the same gate. The replacement input is named, but the gate subject owning this check is not. The next agent must invent that routing before approval; actual command failure is unverified because the gate contract is outside the permitted reading scope. **Fix:** Specify in the new exception which existing gate subject owns the Codex brief's check, retaining the plan's ### Codex brief as its input and avoiding a separate per-row subject.
 2. **L2-1** **BLOCKING** — `common/reference/stages/briefs.md:10` — New functionality gap: when all table briefs are approved or merged but codex-brief.md exists as a draft, the existence-only condition sends the run directly to Finishing, bypassing the review and approval required at lines 49–50 and 81–87. This can occur when resuming after drafting the previously missing Codex brief. Blocking because the next Codex stage lacks an approved handover; this recovery path was not executed, and the finding follows from the instruction ordering. **Fix:** Require the Codex brief to be approved before taking the Finishing shortcut, routing an existing unapproved draft through review and approval.
+
+## Outcome
+
+2026-12-06.
+- L1-2 (blocking): settled by the user's decision to correct the brief (`supporting/decisions/20261206T203459Z-build-phase-1-codex-brief-gate-subject.md`, commit df154b7; brief gate round 4, pass); `briefs.md` already named `phase-<N>/brief/codex-brief` from e95b68b, so no code change; confirmed in gate round 3, committed b946c66.
+- L2-1 (blocking): fixed in 28962e1 (gate round 3, recheck, pass), committed b946c66.
+- Laps used: 2 of 5; left: 3.
+- Reviewed: e95b68b; fixed: 28962e1 (after the phase branch, with the corrected brief, was merged in at 0fbdf35).
+- follow-up review: due (lap 3).
