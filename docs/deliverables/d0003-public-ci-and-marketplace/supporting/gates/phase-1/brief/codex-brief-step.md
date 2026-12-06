@@ -47,3 +47,15 @@ The scoping stays within the user's decision. The decision's option says the gat
 I raised no new note on the changed lines.
 
 pass
+
+## Round 4 (recheck)
+
+- Checked: this commit
+- Send-backs: 0 of 2, revision: user's edits
+- Commands before the checker: `frontmatter` and `caps` ok; the spec has no `doc_checks`. The edit is the change approved by user in decision record `supporting/decisions/20261206T203459Z-build-phase-1-codex-brief-gate-subject.md` (commit df154b7).
+
+The diff makes exactly the approved change and nothing else of substance. Item 3 now says "since the Codex brief is not a row; its gate subject is `phase-<N>/brief/codex-brief`" and no longer says the Codex brief has no `phase-<N>/brief/<slug>` subject. The only other changed line is frontmatter `status: draft` to `status: approved`, which is the approval itself; the test command does not check `status`, so I raised no note on it. Item 3 still reads whole. All the phrases it tells the writer to write are still present: "every brief except the Codex brief", "Codex brief", "Codex edition", "model list", "in place of the row check", "by the same gate" and "### Codex brief". The test's step-1 assertions on `## Review and approval` therefore still hold. I did not rerun the test.
+
+read: diff, docs/deliverables/d0003-public-ci-and-marketplace/phase-1/wave-3/codex-brief-step.md (grep of its subject lines only)
+
+pass

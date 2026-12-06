@@ -42,8 +42,8 @@ Changes:
    AMC repo; write it then, as "Draft" says. It is not required for the "every brief exists" test of the
    table's rows beyond that.
 3. `## Review and approval`, step 1's extra checks: scope the row check, "its `wave`, title and `files` match
-   its row", to "every brief except the Codex brief" (write those words), since the Codex brief is not a row and has
-   no `phase-<N>/brief/<slug>` subject. Add one bullet: in AMC's own repo, the Codex brief's frontmatter is checked
+   its row", to "every brief except the Codex brief" (write those words), since the Codex brief is not a row; its
+   gate subject is `phase-<N>/brief/codex-brief`. Add one bullet: in AMC's own repo, the Codex brief's frontmatter is checked
    against the Codex edition's model list in place of the row check, by the same gate, with the plan's
    `### Codex brief` as its input, because the Claude edition's list has no Codex model (write "Codex brief",
    "Codex edition", "model list", "in place of the row check", "by the same gate" and "### Codex brief"). In step 4,
