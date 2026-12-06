@@ -37,3 +37,22 @@ notes:
 G2-1 [minor] docs/deliverables/d0003-public-ci-and-marketplace/supporting/phase-1-spec-change.md:21 — Change 2 reverses part of an owner decision, not just a wording. The spec's constraint says "nothing under `/tmp`, Claude Code's scratchpad included (intake Q8, Q9)". Change 2 adds "but the designer's Artifact files in that scratchpad", and Change 3 adds an exception to the run-boundary bullet. The owner decided at intake that the scratchpad is inside the boundary, so the user must see this as an exception to Q8 and Q9 at the plan's approval. The user's other decision, `…/decisions/20261205T223805Z-spec-candidate-c1-run-boundary-scope.md`, only excludes Claude Code's and Codex's own files; the designer is an AMC agent, so that decision does not cover it. It is not blocking: it only proposes text, the user decides at approval, and the plan's `### Open` says what happens if refused. A second effect: the spec's Goals bullet ("stays inside its project and out of `/tmp`, test runs included (B16)") stays unqualified. After approval it contradicts the new exception, and these changes may not touch goals. Evidence: code path (comparing the spec's constraint and goal with Change 2's proposed text). Origin: new in this work. What to change: add one sentence to Change 2's Why saying that this narrows the owner's Q8/Q9 decision, so the approval question names it as a reversal. Also say there that the Goals bullet keeps its wording and is read with the exception.
 
 read: diff, docs/deliverables/d0003-public-ci-and-marketplace/spec.md, docs/deliverables/d0003-public-ci-and-marketplace/phase-1/plan.md, claude/agents/amc-designer.md, claude/AGENTS.md, claude/reference/host-claude.md
+
+## Round 3 (recheck)
+
+- Checked: this commit
+- Send-backs: 0 of 2, revision: risk mitigations
+
+G2-1 [minor] resolved. Change 2's Why now says the change narrows the owner's Q8/Q9 decision. It says the approval question names it as a reversal, that the later decision covers only Claude Code's and Codex's own files, and that the designer is an AMC agent. It also says the Goals bullet keeps its wording and is read with the exception.
+
+Checks:
+- Current texts: the spec's constraint bullet (the spec's `## Constraints`) and its `### Run boundaries` bullet are word for word. The Goals quote ("stays inside its project and out of `/tmp`…") matches. Change 1's current text matches `docs/GLOSSARY.md`, the window meters row.
+- Goals, non-goals and phases: no change touches them.
+- The diff changed one line (Change 2's Why) and nothing else in the file.
+
+New note:
+G3-1 [minor] docs/deliverables/d0003-public-ci-and-marketplace/supporting/phase-1-spec-change.md:21 — The added sentence "Claude Code's docs say a publish from a project file raises no extra prompt" claims more than the plan's `### Lookups` records, and it does not itself mark the fact as documented, not probed. The plan says the docs page "Artifacts" → "When Claude Code asks before publishing" gives no extra prompt only for a file Claude can read without approval, and only outside plan mode, runtime capabilities, public shares and scheduled turns. The plan ends that line "Documented, not probed". The spec-change drops those limits. The "not probed" earlier in the same Why covers only the tool reading into and publishing from a project folder, not this docs fact. A reader at approval could take the publish side as settled. Evidence: code path (comparing plan lines 43-47 with Change 2's Why). Origin: new in this fix. What to change: in that sentence add "(documented, not probed)" and the limit "for a file Claude can read without approval, outside plan mode, runtime capabilities, public shares and scheduled turns".
+
+notes:
+G2-1 [minor] resolved
+G3-1 [minor] docs/deliverables/d0003-public-ci-and-marketplace/supporting/phase-1-spec-change.md:21 — the added docs fact omits the plan's limits and is not marked documented, not probed — add "(documented, not probed)" and the plan's limits to that sentence
