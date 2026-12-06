@@ -44,3 +44,13 @@ G1-2: the test now collapses whitespace with `n=lambda s:re.sub(...)`. It applie
 G1-3: the test now asserts every item the note listed, and the brief lists the same strings for the builder. They are: "once per run", "amc_statusline.py", "deleting that", "AMC changes neither", "only that one key", "say nothing", "usage.default_lap_pct", "its own ledger and Codex", the session-files phrase, and "it is idempotent" kept. The phrases follow plan row 9 and the brief's Context.
 
 No new notes on the changed lines.
+
+## Round 3 (recheck)
+
+- Checked: this commit
+- Send-backs: 0 of 2, revision: lap 1 fix
+- Commands before the checker: `frontmatter` ok, `caps` ok; the spec has no `doc_checks`; the decoded `test` parses with `bash -n -c` and holds no `rm`; the writers' stray check passed
+
+L1-2 [blocking] resolved. The diff adds claude/tests/test_usage.py to this brief's leftover-check exceptions, for `AMC_CLAUDE_USAGE`, `amc-usage.json` and `amc_statusline.py`. That matches the plan's `### Lines that stay`. Row 2's labels are rightly left out, since this brief's leftover names don't include them. The `test` is unchanged. I raised no new note.
+
+pass
