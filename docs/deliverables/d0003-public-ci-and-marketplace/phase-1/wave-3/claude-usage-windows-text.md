@@ -8,7 +8,7 @@ effort: medium
 depends_on: [wave-1/test-temp-folder-in-project, wave-2/claude-usage-windows-unknown]
 files: [claude/reference/host-claude.md, claude/AGENTS.md, claude/GLOSSARY.md, common/reference/session.md, CLAUDE.md, docs/KNOWN-ISSUES.md]
 test: "python3 -c 'import re,sys\nn=lambda s:re.sub(r\"\\s+\",\" \",s)\nr=lambda p:open(p).read()\nu=n(r(\"claude/reference/host-claude.md\").split(\"\\n## Usage\\n\")[1].split(\"\\n## \")[0])\na=r(\"claude/AGENTS.md\")\nlay=a[a.index(\"\\n## Layout\"):].split(\"\\n## \")[1]\ns=n(r(\"common/reference/session.md\"))\nok=[\"--install\" not in u,\"5-hour and weekly windows are unknown\" in u,\"once per run\" in u,\"amc_statusline.py\" in u,\"no longer\" in u,\"statusLine\" in u,\"deleting that\" in u,\"amc-usage.json\" in u,\"AMC changes neither\" in u,\"only that one key\" in u,\"say nothing\" in u,\"usage.default_lap_pct\" in u,\"default_spawn_pct\" not in u,\"its own ledger and Codex\" in u,\"session files under `~/.codex/sessions/`\" in u,\"status-line snapshot\" not in u,\"amc_statusline\" not in lay,\"amc_statusline\" not in r(\"claude/GLOSSARY.md\"),\"vendor split\" not in s,\"it is idempotent\" in s,\"status line at this checkout\" not in r(\"CLAUDE.md\"),\"B38\" not in r(\"docs/KNOWN-ISSUES.md\")]\nprint(ok)\nsys.exit(0 if all(ok) else 1)' && T=\"$(python3 common/scripts/amc_check.py temp --label brief-test)\" && TMPDIR=\"$T\" python3 -m unittest discover -s common/tests && TMPDIR=\"$T\" python3 -m unittest discover -s claude/tests && TMPDIR=\"$T\" python3 -m unittest discover -s tools && python3 tools/backlog.py check"
-status: approved
+status: merged
 ---
 
 # claude-usage-windows-text
