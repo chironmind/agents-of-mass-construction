@@ -126,6 +126,8 @@ same Bash call (`stage-common.md` → "Commits").
   that has diverged fails loudly instead of being rebased; on that failure, ask the
   user (a blocker).
 
-The phase is complete once its closeout is on main. Go to "Finishing", except when
+For a project with drafted issues, the "Issue route" steps after "Merge" (filing the
+drafts, recording the URLs, the commit on main and the rerun of `checks`) run before
+"Finishing". The phase is complete once its closeout is on main. Go to "Finishing", except when
 the host acted on the approval in the next stage's context (`<host>` → "Approval"): it says
 how the run goes on.

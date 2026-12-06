@@ -233,6 +233,15 @@ class IssueRoute(unittest.TestCase):
         self.assertIn('reruns them all before "Approval"', checks)
         self.assertIn("word for word", approval)
 
+    def test_merge_section_points_to_the_route_steps_after_merge(self):
+        t = self.merge_text()
+        merge = t[t.index("## Merge"):]
+        self.assertIn("drafted issues", merge)
+        self.assertLess(
+            merge.index('the "Issue route" steps after "Merge"'),
+            merge.index('Go to "Finishing"'),
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
