@@ -37,3 +37,19 @@ L1-2 [blocking] resolved
 L1-4 [minor] resolved
 
 pass
+
+## Round 3 (recheck)
+
+- Checked: this commit
+- Send-backs: 0 of 2, revision: lap 2 fix
+- Commands before the checker: `frontmatter` ok, `caps` ok; the spec has no `doc_checks`; the decoded `test` parses with `bash -n -c` and holds no `rm`; the writers' stray check passed
+
+The fix settles L2-2, and I found no new note.
+
+- **Whole `test` on today's repo:** it fails. The unittest run passes on the unchanged page and test. The `grep -qF` then finds no `const WINDOWS = [["codex_weekly", "Codex weekly"]];`, because `claude/templates/progress.html:214` still lists all three meters. The `&&` chain stops there.
+- **Target line match:** the `grep -qF` string is exactly the brief's target `[["codex_weekly", "Codex weekly"]]` with the `const WINDOWS =` prefix and trailing `;`. It is a substring match, so the page's two-space indent doesn't matter. The `\"` escapes in the YAML double-quoted `test` are valid, and the single quotes around the grep arguments are fine.
+- **Negative grep:** `Claude (5-hour|weekly)` matches only line 214 on today's page. After the edit it matches nothing, so the `!` passes. No other page text carries those labels.
+
+L2-2 [blocking] resolved
+
+pass
