@@ -7,7 +7,7 @@ model: sonnet
 effort: medium
 depends_on: [wave-1/test-temp-folder-in-project, wave-2/run-boundary-procedures, wave-2/plugin-glossary-terms, wave-3/intake-resemble-question]
 files: [common/reference/stages/merge.md, common/tests/test_common_layer.py]
-test: "T=\"$(python3 common/scripts/amc_check.py temp --label brief-test)\" && TMPDIR=\"$T\" python3 -m unittest discover -s common/tests -p test_common_layer.py -k IssueRoute -v && TMPDIR=\"$T\" python3 -m unittest discover -s common/tests -p test_common_layer.py"
+test: "T=\"$(python3 common/scripts/amc_check.py temp --label brief-test)\" && O=\"$(TMPDIR=\"$T\" PYTHONPATH=common/tests python3 -m unittest test_common_layer.IssueRoute -v 2>&1)\" && [ \"$(printf \"%s\\n\" \"$O\" | grep -c \"IssueRoute.*ok$\")\" -ge 3 ] && python3 -c 'import pathlib, functools\nt=\" \".join(pathlib.Path(\"common/reference/stages/merge.md\").read_text().split())\ndef sl(a,b):\n    i=t.index(a)\n    return t[i:t.index(b,i+1)]\nassert t.index(\"## Closeout\")<t.index(\"## Issue route\")<t.index(\"## Checks on the phase branch\")<t.index(\"## Approval\")\nr=sl(\"## Issue route\",\"## Checks on the phase branch\")\nc=sl(\"## Checks on the phase branch\",\"## Approval\")\na=sl(\"## Approval\",\"## Merge\")\nfor s in [\"`merge` in `stops`\",\"the notes stay in the maintainer notes\",\"git diff main...<branch-root>/phase-<N> -- docs/supporting/amc-notes.md\",\"skip\",\"ask once\",\"numbered\",\"file none, all, or some\",\"typed numbers\",\"`<host>` → \\\"Ask\\\"\",\"`stage-common.md` → \\\"Commits\\\"\",\"common/CHARTER.md\",\"# AMC charter\",\"backlog entry\",\"roles.writer\",\"Backlog\",\"AGENTS.md\",\"answer as its words\",\"leave the notes\",\"before \\\"Approval\\\"\",\"supporting/issues/phase-<N>.md\",\"names, paths, files or people\",\"a rerun\",\"not asked again and not redrafted\",\"that note stays\"]:\n    assert s in r, s\nassert \"`AGENTS.md`\" not in r\nseq=[\"supporting/issues/phase-<N>.md\",\"After \\\"Merge\\\"\",\"gh issue create -R chironmind/agents-of-mass-construction -t <title> -F <body file> -l bug\",\"URL\",\"leave the notes\",\"one commit on main\",\"checks\",\"on main again\",\"ask the user\",\"a blocker\",\"that note stays\"]\nfunctools.reduce(lambda p,s: r.index(s,p+1), seq, -1)\nassert \"phase-branch commit\" in c and \"reruns them all before \\\"Approval\\\"\" in c\nassert \"word for word\" in a\n' && TMPDIR=\"$T\" python3 -m unittest discover -s common/tests -p test_common_layer.py"
 status: draft
 ---
 
@@ -17,9 +17,10 @@ status: draft
 
 In `common/reference/stages/merge.md` add `## Issue route` (between "Closeout" and "Checks on the
 phase branch"; it runs only with `merge` in `stops`), and add to "Checks on the phase branch" the
-rule that a phase-branch commit after every check passed reruns them all before "Approval". Add a
-text test to `common/tests/test_common_layer.py` first; it must fail before the edit. Delete
-whatever the change leaves without a caller.
+rule that a phase-branch commit after every check passed reruns them all before "Approval". In "Approval" the question carries each drafted issue word for
+word. Add a text test to `common/tests/test_common_layer.py` first: class `IssueRoute` with at least
+three test methods (no docstrings); it must fail before the edit. Delete whatever the change leaves
+without a caller.
 
 ## Context
 
@@ -49,8 +50,10 @@ Text of the section (wording is yours; content is fixed):
    file none, all, or some (typed numbers). Record the answer as `stage-common.md` → "Commits" says.
 3. AMC's own repo: the project root's `common/CHARTER.md` starts with `# AMC charter` (a clone or
    fork counts; host-neutral, offline). Each picked note becomes a backlog entry written by a writer
-   (`roles.writer`) as the project's `AGENTS.md` → "Backlog" says, the user's answer as its words;
-   the picked lines leave the notes; committed on the phase branch before "Approval".
+   (`roles.writer`) as the Backlog section of the project's AGENTS.md says, the user's answer as its
+   words; the picked lines leave the notes; committed on the phase branch before "Approval". Write
+   that pointer as plain words: no backticked `AGENTS.md`, no arrow form (`resolve()` in the
+   References test cannot resolve a file outside `common/`, so the full suite would fail).
 4. Another project: a writer drafts each picked note as an issue (title and body) with none of the
    project's names, paths, files or people (AMC's own file names allowed) into
    `<deliverable-root>/supporting/issues/phase-<N>.md`, committed on the phase branch. The "Approval"
@@ -59,20 +62,39 @@ Text of the section (wording is yours; content is fixed):
    each URL goes in the drafts file; filed lines leave the notes; one commit on main; then every
    `checks` command runs on main again (one fails: ask the user, a blocker). A filing failure: say
    what failed; that note stays in the notes.
-5. "Checks on the phase branch": a phase-branch commit after every check passed (the issue route's
-   included) reruns them all before "Approval".
+   On a rerun of the merge stage (a fix brief, or a fresh context acting on the stop), notes already
+   in `supporting/issues/phase-<N>.md` are not asked again and not redrafted.
+5. "Checks on the phase branch": a phase-branch commit after every check passed reruns them all
+   before "Approval". (The route's own commit lands before the checks first run; say nothing of it.)
 
 ## Test (write first; expected values from the plan's row 8, not from running merge.md)
 
-Assert on the collapsed text: `## Issue route` appears before `## Checks on the phase branch`;
-`merge` in `stops` named in the section; the rerun-on-phase-branch line and the "`checks` on main
-again after that commit" line; `chironmind/agents-of-mass-construction`; `# AMC charter`;
-`common/CHARTER.md`; `supporting/issues/phase-<N>.md`; the drafts carried word for word in the
-approval question (assert `word for word` in the "## Approval" slice); `gh issue create`, `-l bug`;
-the failure path (`that note stays`). Do not assert on exact whole sentences: assert key
-fragments. No test runs `gh` or touches the network. If a test needs example notes, use neutral
-synthetic text only, never a real project's.
-Check fail-before: run it against the unedited merge.md and show it failing in your report.
+The frontmatter `test` runs the class by name (`test_common_layer.IssueRoute`; a missing class
+fails, and fewer than three `... ok` lines for it fail), then asserts merge.md itself on the
+whitespace-collapsed text, then the full suite. Write the strings below into merge.md exactly
+(case, backticks and straight quotes as shown). Slices: `## Issue route` to `## Checks on the phase
+branch`; the latter to `## Approval`; `## Approval` to `## Merge`.
+- Heading order: `## Closeout`, `## Issue route`, `## Checks on the phase branch`, `## Approval`.
+- In the Issue route slice: `` `merge` in `stops` ``; `the notes stay in the maintainer notes`;
+  `git diff main...<branch-root>/phase-<N> -- docs/supporting/amc-notes.md`; `skip`; `ask once`;
+  `numbered`; `file none, all, or some`; `typed numbers`; `` `<host>` → "Ask" ``;
+  `` `stage-common.md` → "Commits" ``; `common/CHARTER.md`; `# AMC charter`; `backlog entry`;
+  `roles.writer`; `Backlog`; `AGENTS.md` (never backticked); `answer as its words`;
+  `leave the notes`; `before "Approval"`; `supporting/issues/phase-<N>.md`;
+  `names, paths, files or people`; `a rerun`; `not asked again and not redrafted`;
+  `that note stays`.
+- In that slice, in this order: `supporting/issues/phase-<N>.md`, `After "Merge"`, the whole
+  `gh issue create -R chironmind/agents-of-mass-construction -t <title> -F <body file> -l bug`,
+  `URL`, `leave the notes`, `one commit on main`, `checks`, `on main again`, `ask the user`,
+  `a blocker`, `that note stays`.
+- In the Checks slice: `phase-branch commit` and `reruns them all before "Approval"`.
+- In the Approval slice: `word for word`.
+
+Your `IssueRoute` methods assert the same strings (key fragments, not whole sentences), plus that
+merge.md adds no `` `x.md` → "Heading" `` reference that fails to resolve (the References test
+covers it). No test runs `gh` or touches the network; example notes, if any, are neutral
+synthetic text.
+Check fail-before: run `IssueRoute` against the unedited merge.md and show it failing in your report.
 
 ## Tests that pin this behaviour
 

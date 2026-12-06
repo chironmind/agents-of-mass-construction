@@ -25,3 +25,32 @@ G1-3 [minor] docs/deliverables/d0003-public-ci-and-marketplace/phase-1/wave-4/is
 G1-4 [minor] docs/deliverables/d0003-public-ci-and-marketplace/phase-1/wave-4/issue-route-at-merge.md:62-63 — Content item 5 says the rerun rule covers a phase-branch commit "the issue route's included". The section sits before "Checks on the phase branch" (line 18), and the route's commit lands before the checks first run. That commit therefore never follows a passing check, except on a rerun of the merge stage. The wording cannot be applied as written. Evidence: code path (merge.md's section order, plus the plan's row 8 order). Origin: new in this work. — Drop "the issue route's included", or say it applies to the commit made on a rerun of the merge stage. Align the test's rerun-line assertion with the choice.
 
 G1-5 [minor] docs/deliverables/d0003-public-ci-and-marketplace/phase-1/wave-4/issue-route-at-merge.md:56-61 — The other-project path does not say what happens when the merge stage reruns (a check failure leads to a fix brief, then the merge stage runs again), or when a stop is acted on in the next stage's fresh context (`<host>` → "Approval"). The notes' lines stay in `amc-notes.md` until the filing after "Merge", so the user would be asked again about the same notes. Nothing says whether a drafts file already committed for them is reused. The brief leaves the next agent to decide this. Evidence: code path (merge.md "Checks on the phase branch" fix-brief loop). Origin: new in this work. — Add one sentence to the content list: on a rerun, notes already in `supporting/issues/phase-<N>.md` are not asked again and not redrafted. Assert that sentence in the test.
+
+## Round 2 (recheck)
+
+- Checked: this commit
+- Send-backs: 0 of 2, revision: lap 1 fix
+- Commands before the checker: `frontmatter` ok, `caps` ok; the spec has no `doc_checks`; the decoded `test` parses with `bash -n -c` and holds no `rm`; the writers' stray check passed
+
+All five open notes are settled by the diff. I raised no new notes, and I did not rerun anything.
+
+- **G1-1 [minor] resolved.** Context item 3 now says "the Backlog section of the project's AGENTS.md" and forbids a backticked `AGENTS.md` and the arrow form, giving the reason. The `test` asserts `AGENTS.md` and `Backlog` are in the slice and that the backticked form is not. The `IssueRoute` methods also check that merge.md adds no unresolvable reference.
+- **G1-2 [minor] resolved.** The `test` now asserts each item you listed in the Issue route slice:
+  - the "ask once" and numbered fragments;
+  - the `git diff main...<branch-root>/phase-<N> -- docs/supporting/amc-notes.md` source and "skip";
+  - the backlog-entry fragments (`roles.writer`, "answer as its words", "leave the notes", `before "Approval"`);
+  - the whole `gh issue create -R chironmind/agents-of-mass-construction -t <title> -F <body file> -l bug` line, which covers `-R`, `-t` and `-F`.
+  It also asserts the order of the other-project steps with `functools.reduce` over `r.index`.
+- **G1-3 [minor] resolved.** The Task now includes "In 'Approval' the question carries each drafted issue word for word".
+- **G1-4 [minor] resolved.** "the issue route's included" is gone, and item 5 says to say nothing of the route's commit. The `test` asserts only `phase-branch commit` and `reruns them all before "Approval"` in the Checks slice.
+- **G1-5 [minor] resolved.** Item 4 adds the rerun sentence, and the `test` asserts `a rerun` and `not asked again and not redrafted`.
+
+**Orchestrator's points**
+- **Class run and temp folder:** The `test` runs `TMPDIR="$T" PYTHONPATH=common/tests python3 -m unittest test_common_layer.IssueRoute -v`. A missing class makes the command exit non-zero, so the `&&` chain stops. It then requires at least three lines matching `IssueRoute.*ok$`. This holds because the Task now requires "no docstrings"; a docstring would split the `... ok` line.
+- **Full suite:** The full suite still runs at the end, also with `TMPDIR="$T"`.
+- **Repo name in `-R`:** It matches plan.md line 156, `-R chironmind/agents-of-mass-construction -t <title> -F <body file> -l bug`.
+- **Exact strings:** The Context and Test sections give the exact strings the `test` expects: `a rerun`, `not asked again and not redrafted`, `leave the notes`, `After "Merge"`, `on main again` and the others. Each one appears verbatim in the Context text. `<host>` → "Ask" and the "Merge" heading are both in the Context.
+
+read: diff, docs/deliverables/d0003-public-ci-and-marketplace/phase-1/wave-4/issue-route-at-merge.md, docs/deliverables/d0003-public-ci-and-marketplace/phase-1/plan.md, common/reference/stages/merge.md
+
+pass
