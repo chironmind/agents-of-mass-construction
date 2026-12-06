@@ -8,7 +8,7 @@ effort: medium
 depends_on: []
 files: [common/tests/test_amc_check.py, tools/test_backlog.py, AGENTS.md]
 test: "T=\"$(python3 common/scripts/amc_check.py temp --label brief-test)\" && O=\"$(TMPDIR=\"$T\" python3 -m unittest discover -s common/tests -v 2>&1)\" && printf '%s\\n' \"$O\" | grep -q '^OK' && [ \"$(printf '%s\\n' \"$O\" | grep -cE '^test_temp_(adds_missing_gitignore|in_worktree_is_ignored) .* [.][.][.] ok$')\" = 2 ] && for X in \"$(awk -v RS= '/Run every suite/' AGENTS.md | tr -s '[:space:]' ' ')\" \"$(sed -n 1,5p tools/test_backlog.py | tr -s '[:space:]' ' ')\"; do for S in 'temp --label' TMPDIR 'nothing under /tmp' 'no suite needs a folder outside the repository'; do printf '%s' \"$X\" | grep -qF -- \"$S\" || exit 1; done; if printf '%s' \"$X\" | grep -qE -e 'outside this repo([^a-z]|$)' -e 'amc-probes/<dir>'; then exit 1; fi; done"
-status: approved
+status: merged
 ---
 
 # test-temp-folder-in-project
