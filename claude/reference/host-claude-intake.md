@@ -17,23 +17,23 @@ the usage gate (`design_writer`, 1), with the description
 `amc intake: designer <model>/<effort>` (`host-claude.md` → "Subagent"), and
 `model` and `effort` from `roles.design_writer`. Its last line is
 `url: <url>` or `unavailable: <why>`. Any `unavailable`: append `**Unavailable:** <why>` to
-the record, say so once to the user, and go back to `stages/intake.md` → "Finish".
+the record, say so once to the user, and go back to `stages/intake.md` → "Finish". An `unavailable:` may be a refused call and is recorded as any other.
 
 1. The offer. The question: the answers describe a user interface; make a Claude Design
    artifact of it now, so the spec, the plans and the builders work from it? Options: make a
    design; go on without one. "without": go back to `stages/intake.md` → "Finish".
-2. "make": a designer, task `create`: the intake record's path from the project root, as its hand-in, and the repository's name (the project root's folder name). With a
+2. "make": a designer, task `create`: the intake record's path from the project root, as its hand-in, and the repository's name (the project root's folder name). Its task also gives a folder, `"$(<check> temp --label design)"`, made for that designer. With a
    URL, append to the record `## Design`, a blank line, then `**Artifact:** <url>`.
 3. Gaps: of the gaps the designer names, ask each one the spec needs as an intake question,
    with options. If any were asked, a designer, task `revise`: the URL and those questions
-   with their answers, word for word, as the user's words.
+   with their answers, word for word, as the user's words. Its task also gives a folder, `"$(<check> temp --label design)"`, made for that designer.
 4. Ask: the design is at <url>; change it there, or tell me what to change; Done saves it to
    `<deliverable-root>/design/` for the spec, the plans and the builders; Skip goes on without it. Options:
    Done; Skip. A change request is the user's own words, the free-text answer.
-5. A change request: a designer, task `revise`: the URL and the user's words, word for word.
+5. A change request: a designer, task `revise`: the URL and the user's words, word for word. Its task also gives a folder, `"$(<check> temp --label design)"`, made for that designer.
    Then step 4 again.
 6. Done: take a snapshot (`S0="$(<check> temp --label design-save)/before.json"` and
-   `<check> snapshot --out "$S0"`), then a designer, task `save`: the URL and the output folder `<deliverable-root>/design/`. Stray check:
+   `<check> snapshot --out "$S0"`), then a designer, task `save`: the URL and the output folder `<deliverable-root>/design/`, and a folder `"$(<check> temp --label design)"` made for that designer. Stray check:
    `<check> stray --since "$S0" --allow <deliverable-root>/design/` passes and
    `<deliverable-root>/design/` holds at least one file: the intake record and decision records already on disk are not the
    designer's (plan lap 1, finding 5). Otherwise ask the user (a blocker) with what it shows.

@@ -23,8 +23,8 @@ here (the skills in `skills/`); `<check> status` gives `next` in that form.
 This session writes nothing under `/tmp`, the scratchpad directory Claude Code names
 included: by default it is `/tmp/claude-<uid>/<project>/<session>/scratchpad`. Its
 scratch is the folder `<check> temp` makes, as the procedures say; an `ArtifactData` read
-returns its document inline when given no `out_dir`. Each agent's file says what it may
-write; only the designer uses the scratchpad, for its Artifact files. Claude Code's own
+returns its document inline when given no `out_dir`. No agent uses the scratchpad; each agent's file says what it may
+write. Claude Code's own
 files there, such as a background command's output, stay where it puts them and are read
 there.
 
