@@ -1,0 +1,22 @@
+---
+type: log
+summary: "Pre-review gate of phase-1/wave-1/test-temp-folder-in-project: each round's checker notes, word for word."
+---
+
+## Round 1 (full, incomplete)
+
+- Checked: a465561
+- Send-backs: 0 of 2, revision: draft
+- Missing: every path under the task's `Must read:` (the reply has no `read:` line): docs/deliverables/d0003-public-ci-and-marketplace/phase-1/wave-1/test-temp-folder-in-project.md, docs/deliverables/d0003-public-ci-and-marketplace/spec.md, docs/deliverables/d0003-public-ci-and-marketplace/phase-1/plan.md, .git/amc-worktrees/d0003/phase-1-test-temp-folder-in-project/common/scripts/amc_check.py, docs/GLOSSARY.md, diff, .git/amc-worktrees/d0003/phase-1-test-temp-folder-in-project/AGENTS.md, .git/amc-worktrees/d0003/phase-1-test-temp-folder-in-project/common/tests/test_amc_check.py, .git/amc-worktrees/d0003/phase-1-test-temp-folder-in-project/tools/test_backlog.py
+- Commands before the checker, in the worktree: the brief's `test` (whole; it holds no removal), the spec's six `checks` and `amc_check.py diff` against `amc/d0003/phase-1`, all ok; suites ran with `TMPDIR` set to a `temp --root <worktree>` folder inside the worktree (git-ignored) and `PYTHONDONTWRITEBYTECODE=1`.
+
+I found no new notes. The diff matches the brief's three items:
+- **Ceiling patch:** `StatusCommand.test_revision_tracks_head_independently_of_working_tree` now patches `GIT_CEILING_DIRECTORIES` to `self.dir.parent` with `mock.patch.dict` and stops it with `addCleanup`.
+- **New tests:** `TempCommand` gains `test_temp_adds_missing_gitignore` and `test_temp_in_worktree_is_ignored`, named and built as the brief says. They assert only exit codes, file existence and `git check-ignore`. Both would fail if `cmd_temp` stopped writing the `.gitignore`.
+- **Text edits:** the `tools/test_backlog.py` docstring and the AGENTS.md "Run every suite" paragraph carry `temp --label`, `TMPDIR`, `nothing under /tmp` and `no suite needs a folder outside the repository`. Each is on one line or wrapped at a space, with no backticks inside the strings. The AGENTS.md text stays one paragraph, and neither file keeps `outside this repo` or `amc-probes/<dir>`.
+
+The leftover check over `common`, `claude`, `tools`, `AGENTS.md` and `CLAUDE.md` returns only AGENTS.md:60, which the brief says stays. I did not search `docs` or `codex`.
+
+The diff adds no suppression and no code under `common/scripts/`.
+
+pass
