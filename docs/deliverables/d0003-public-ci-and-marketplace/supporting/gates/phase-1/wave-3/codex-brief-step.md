@@ -35,3 +35,18 @@ The diff settles all four open notes, and I found no new note on the changed lin
 - G1-2 [minor] resolved. Line 70 gives the same subject and input as the L1-2 fix.
 
 pass
+
+## Round 3 (recheck)
+
+- Checked: 28962e1
+- Send-backs: 0 of 2, revision: fix of lap 2
+- Commands before the checker, in the worktree: the brief's `test`, the spec's six `checks` and `amc_check.py diff` against `amc/d0003/phase-1`, all ok; suites ran with `TMPDIR` set to a `temp --root <worktree>` folder inside the worktree (git-ignored) and `PYTHONDONTWRITEBYTECODE=1`.
+
+L1-2 [blocking] resolved
+L2-1 [blocking] resolved
+
+The diff touches only the Inputs step 2 lines, and I found no new note. Line 11 now requires `codex-brief.md` to be approved or merged before the Finishing shortcut. Line 14 sends an existing unapproved draft through review and approval, which settles L2-1. For L1-2, the Review and approval section (lines 69-72) already names the gate subject `phase-<N>/brief/codex-brief`, with the plan's `### Codex brief` as input in place of the row. That is the fix from lap 1. I did not read the brief's Changes item 3.
+
+read: diff, common/reference/stages/briefs.md
+
+pass
