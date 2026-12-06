@@ -7,7 +7,7 @@ model: sonnet
 effort: medium
 depends_on: [wave-1/test-temp-folder-in-project]
 files: [common/reference/stage-common.md, common/reference/stages/build.md, common/reference/stages/merge.md, common/tests/test_common_layer.py]
-test: "T=\"$(python3 common/scripts/amc_check.py temp --label brief-test)\" && TMPDIR=\"$T\" python3 -m unittest discover -s common/tests -p test_common_layer.py -k RunBoundary"
+test: "T=\"$(python3 common/scripts/amc_check.py temp --label brief-test)\" && TMPDIR=\"$T\" python3 -m unittest discover -v -s common/tests -p test_common_layer.py -k RunBoundary 2>\"$T/rb.txt\" && test \"$(grep -c 'RunBoundary.* ok$' \"$T/rb.txt\")\" -ge 5"
 status: draft
 ---
 
@@ -33,12 +33,15 @@ Spec: `docs/deliverables/d0003-public-ci-and-marketplace/spec.md` → `## Constr
    - Every test run and check, at the gate and the merge included, sets `TMPDIR` to the test temp
      folder: `T="$(<check> temp --label <x>)"`, then `TMPDIR="$T" <command>`. In a brief's worktree:
      `<check> temp --root <worktree> --label <x>`. (`<check> temp` is already used in this file: :55, :239, :347, :438.)
-   - Reads outside the project, besides the plugin's own files: the user's own instruction files; a repo to
-     resemble, being the one on the spec's `Resembles:` line; the reviewer's session files for the usage gate
-     and a lap's metadata; this project's own session transcripts only for a token report the user asks for;
-     the leak check's run-time inputs (the private list and the project folder names), read only by it. Runs:
-     installed tools as usual; "a tool build the plan names for a proving test", only by that test's brief,
-     from the path it gives, writing only in the test temp folder. No machine path in the text.
+   - Reads outside the project, besides the plugin's own files. This list is the authoritative one (the
+     glossary defers to it): the user's own instruction files; a repo to resemble, being the one on the
+     spec's `Resembles:` line; the reviewer's session files for the usage gate and a lap's metadata; this
+     project's own session transcripts only for a token report the user asks for; the leak check's run-time
+     inputs (the private list and the project folder names), read only by it; the host's user settings
+     file, one key only, only where the host file's "Usage" names it (host-neutral: no `.claude/`, no
+     file name). Runs: installed tools as usual; "a tool build the plan names for a proving test", only
+     by that test's brief, from the path it gives, writing only in the test temp folder. No machine path
+     in the text.
    - A project's test failing for want of a folder outside any repository: a maintainer note naming the test
      (`docs/supporting/amc-notes.md`'s usual line), then the usual failure path
      ("Send-back").
@@ -53,11 +56,21 @@ Spec: `docs/deliverables/d0003-public-ci-and-marketplace/spec.md` → `## Constr
    `TMPDIR` set to `T="$(<check> temp --label merge-checks)"`, with a `stage-common.md` → "Run boundary" reference.
    Wave 4's issue-route brief edits this file later: touch only that one place.
 5. `common/tests/test_common_layer.py`: add class `RunBoundary(unittest.TestCase)`, using `COMMON`,
-   whitespace collapsed as :74 does. Assert (each fails before):
-   - `## Run boundary` is a heading in `reference/stage-common.md`;
-   - that section's text contains `/tmp`, `TMPDIR`, `<check> temp`, `Resembles:` and `a tool build the plan names for a proving test`;
-   - `reference/stages/build.md` and `reference/stages/merge.md` each contain `` `stage-common.md` → "Run boundary" `` and `TMPDIR`;
-   - the gate: the "Pre-review gate" section of stage-common.md contains `TMPDIR`; "Hand-in" section contains `"Run boundary"`.
+   whitespace collapsed as :74 does, with exactly these five test methods (the `test` counts five `ok`
+   lines for the class). Section text = from its `## ` heading to the next `## `; "Change bullet" = the
+   `**Change**` bullet of "Pre-review gate" step 1, up to the next bullet. Each assert fails before:
+   - `test_section_and_order`: `## Run boundary` is a heading of `reference/stage-common.md`, and the
+     headings run `## Hand-in`, `## Run boundary`, `## Usage gate` in that order.
+   - `test_section_text`: the section contains `/tmp`, `TMPDIR`, `<check> temp`, `--root <worktree>`,
+     `Resembles:`, `a tool build the plan names for a proving test`, `maintainer note` and `"Send-back"`.
+   - `test_reads_list`: the section contains `user's own instruction files`, `reviewer's session files`,
+     `session transcripts`, `leak check`, `private list`, `host's user settings` and `"Usage"`.
+   - `test_build_and_merge`: `reference/stages/build.md` contains `` `stage-common.md` → "Run boundary" ``
+     and `temp --root <worktree-root>/phase-<N>-<S> --label brief-test`; `reference/stages/merge.md`
+     contains `` `stage-common.md` → "Run boundary" `` and `T="$(<check> temp --label merge-checks)"`;
+     both contain `TMPDIR`.
+   - `test_hand_in_and_gate`: the "Hand-in" section contains `"Run boundary"`; the Change bullet contains
+     `TMPDIR` and `"Run boundary"`.
    Expected strings come from this brief and the spec, not from the new text. The existing
    `SharedFiles.test_no_host_only_step` (:17-23, :48-57) keeps the new text host-neutral: no `.claude/`, `CLAUDE.md`,
    `claude.ai`, `/amc:`, no model alias. `References` (:74-90) must still resolve the new references.
