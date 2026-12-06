@@ -77,3 +77,34 @@ G3-1 [minor] docs/deliverables/d0003-public-ci-and-marketplace/phase-1/plan.md (
 
 notes:
 G3-1 [minor] docs/deliverables/d0003-public-ci-and-marketplace/phase-1/plan.md (Open section, the designer-files paragraph) — "until a session with the Artifact tool probes both" assigns the probe to an unnamed session and leaves the user an open fact — name who settles it and when, or state it stays documented and unprobed for the user to accept at approval.
+
+## Round 4 (recheck)
+
+- Checked: this commit
+- Send-backs: 0 of 2, revision: fix of lap 1
+
+All open items are resolved and the fix adds no new note. I read only the diff and the evidence you named, plus merge.md's headings, the GLOSSARY lines for "leftover check", and a git grep of the tests for designer pins.
+
+- L1-1 [blocking] resolved. The plan no longer carries Changes 2–3 or the `/tmp` exception.
+  - Row 3 now says nothing under `/tmp`, the host's scratch folder included.
+  - New row 10, designer-files-in-project, keeps the designer's files in a project folder (`<check> temp --label design`). It bars writing under `/tmp`, the scratchpad included.
+  - A call that asks the user ends with `unavailable: …`, which intake records.
+  - This agrees with the spec's goal and the GLOSSARY's run-boundary definition.
+  - The Artifact behaviour is still unprobed, but `### Lookups` says why: no session or agent of this run has the tool.
+  - `### Open` hands the open fact to the user at approval.
+  - Intake's stray check already skips the git-ignored `<check> temp` folder (`_dirty`, common/scripts/amc_check.py:374-389).
+- L1-2 [blocking] resolved. test-temp-folder-in-project is now alone in wave 1. claude-usage-windows-unknown moves to wave 2, so the two briefs that touch `test_amc_check.py` are in different waves.
+- L1-3 [blocking] resolved. The outside-read list now allows the leak check's private list and project folder names, read only by that check, citing the GLOSSARY entries "leak check" and "private list".
+- L1-4 [blocking] resolved. The issue route now sits between "Closeout" and "Checks on the phase branch", both of which exist in merge.md. "Checks on the phase branch" gains a rerun line: a commit after every check passed runs them all again before "Approval". The brief's test asserts the heading order and the rerun line. The work after "Merge" only files issues and makes one commit on main, so it is not the approved tree.
+- L1-5 [minor] resolved. The leftover check now covers `common claude codex tools docs AGENTS.md CLAUDE.md`. `### Lines that stay` lists the intended surviving codex/ lines (`codex/defaults.json:22-25`, `codex/scripts/amc_usage.py:334-340`).
+- G3-1 [minor] resolved. `### Open` now says the behaviour stays documented and unprobed for the user to accept at approval, and that nobody in this run can probe it first.
+
+Touched-boundary checks, all clean:
+- **Shared files:** no brief shares a file with another brief in its wave (waves 2, 3 and 4 checked file by file).
+- **Ordering:** every brief that needs another file comes after the brief that changes it. designer-files-in-project is in wave 4, after agents-follow-conventions (`test_host_layer.py`) and claude-usage-windows-text (host-claude.md).
+- **Pinning tests:** row 10 lists the existing designer pins (`test_host_layer.py:125-130`, `:193-204`, `:271-294`) and states the C6 docstring change. The phrase "the scratchpad directory Claude Code names" that the tests at lines 289–294 require survives in row 10's wording. My git grep found no other test that pins the designer.
+- **Closing table:** it matches the rows, with 10 briefs in 4 waves, and the summary says the same.
+- **Length:** the plan is exactly 300 lines, so it is within the limit.
+- **Session work:** the plan assigns none to the session.
+
+pass

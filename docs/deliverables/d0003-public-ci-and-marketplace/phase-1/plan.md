@@ -1,6 +1,6 @@
 ---
 type: plan
-summary: Phase 1 (agent-rules) — run boundary (test TMPDIR in the project, AMC's own status test fixed, the statusLine write and the status-line script removed so Claude's windows are unknown), written conventions over existing code, intake's resemble-a-repo question, the issue route at the merge stop; 9 briefs in 3 waves plus a Codex brief.
+summary: Phase 1 (agent-rules) — run boundary (test TMPDIR in the project, AMC's own status test fixed, the statusLine write and the status-line script removed so Claude's windows are unknown), written conventions over existing code, intake's resemble-a-repo question, the issue route at the merge stop, the designer's Artifact files in the project; 10 briefs in 4 waves plus a Codex brief.
 phase: 1
 status: draft
 ui: yes
@@ -35,16 +35,19 @@ removes text and code first; each brief deletes what its change leaves without a
   `codex/reference/host-codex.md` → "Usage" and "Project files"); its "Usage" still sets up its
   sidecar (`amc_manage.py … init`; `git grep -n -A24 '^## Usage$' -- '*host-*.md'`); nothing
   outside `claude/` imports `amc_statusline.py`.
-- The designer's Artifact files: whether the Artifact tool reads into and publishes from a folder
-  in the project without a prompt is not probed (this writer has no Artifact tool; `claude -p`
-  offers none, `claude/AGENTS.md` → "Verified tool facts", "Headless runs");
-  `claude/agents/amc-designer.md` → "save" step 3: saving elsewhere asks the user, whom it cannot
-  ask; a project cannot move the scratchpad (`claude/AGENTS.md` → "Verified tool facts",
+- The designer's Artifact files: no probe can run before the plan's approval, as no session or
+  agent of this run has the Artifact tool (this session has none, so neither do its subagents;
+  `claude -p` offers none, `claude/AGENTS.md` → "Verified tool facts", "Headless runs").
+  `claude/agents/amc-designer.md` → "save" step 3: saving outside `read`'s default `out_dir` asks
+  the user; a project cannot move the scratchpad (`claude/AGENTS.md` → "Verified tool facts",
   "`CLAUDE_CODE_TMPDIR`'s scopes"). Claude Code's docs, page "Artifacts" → "When Claude Code asks
   before publishing" (read 2026-12-06 with `curl`, Claude Code 2.1.337 installed): a publish
   from a file Claude can read without approval, as a project file, raises no extra prompt
   outside plan mode, runtime capabilities, public shares and scheduled turns; the page says
-  nothing of where `read` saves without asking. Documented, not probed.
+  nothing of where `read` saves without asking. Documented, not probed. Setup already publishes
+  the progress page from a `<check> temp` folder (`claude/reference/host-claude-intake.md` →
+  "Create the progress page"); intake's stray check skips that git-ignored folder (`_dirty`'s
+  `git status`, common/scripts/amc_check.py:374-389).
 - Public snapshot `chironmind/agents-of-mass-construction`: public, issues on, label `bug`
   exists (`gh repo view --json`, `gh label list`); `gh issue create` takes `-R`, `-t`, `-F`,
   `-l` (`gh issue create --help`, gh 2.45.0). Filing needs the user's own `gh` login.
@@ -62,7 +65,9 @@ removes text and code first; each brief deletes what its change leaves without a
 - Reads outside the project, besides the plugin's own files, the user's own instruction files
   and a repo the spec names to resemble: the reviewer's session files, for the usage gate and a
   lap's metadata (claude/scripts/amc_host.py:533-560); this project's own session transcripts,
-  only for the token report the user asks for (amc_host.py:109-110, 318-353); the user's Claude
+  only for the token report the user asks for (amc_host.py:109-110, 318-353); the leak check's
+  run-time inputs on the owner's machine, the private list and the project folder names, read
+  only by that check (`docs/GLOSSARY.md` → "leak check", "private list"); the user's Claude
   Code settings `~/.claude/settings.json`, its `statusLine` key only, for row 9's notice (in
   `common/` text: the settings `<host>` → "Usage" reads, `.claude/` being host-only,
   `### Lookups`). The host's memory
@@ -100,8 +105,7 @@ removes text and code first; each brief deletes what its change leaves without a
    labels are gone (fails before).
 3. **run-boundary-procedures.** common/reference/stage-common.md gets `## Run boundary`: what
    AMC's agents, scripts and tests write stays in the project, setup included; nothing under
-   `/tmp` but the designer's files for the host's design tool, as its agent file says
-   (spec-change `## Change 2`, `## Change 3`); every test run and check, at the gate and the merge
+   `/tmp`, the host's scratch folder included; every test run and check, at the gate and the merge
    included, sets `TMPDIR` to the test temp folder (`<check> temp`; in a brief's worktree
    `<check> temp --root <worktree>`); the reads list above, a repo to resemble being the one the
    spec's `## Decisions` names on its `Resembles:` line; a project's test that fails because it
@@ -143,7 +147,9 @@ removes text and code first; each brief deletes what its change leaves without a
    is read. common/templates/spec.md `## Decisions`: `- Resembles: <the repo by path, or none>
    (intake Q<n>)`. Test: test_common_layer.py (fails before). No existing test pins them.
 8. **issue-route-at-merge.** common/reference/stages/merge.md, a new `## Issue route` between
-   "Checks on the phase branch" and "Approval", with `merge` in `stops`:
+   "Closeout" and "Checks on the phase branch", with `merge` in `stops`, so its commits on the
+   phase branch precede the checks; "Checks on the phase branch" adds: a commit on the phase
+   branch after every check passed runs them all again before "Approval".
    - New notes: lines `git diff main...<branch-root>/phase-<N> -- docs/supporting/amc-notes.md`
      adds; none: skip. Ask once (`<host>` → "Ask"), the notes numbered in the question: file
      none, all, or some (typed numbers); recorded as `stage-common.md` → "Commits" says.
@@ -157,9 +163,9 @@ removes text and code first; each brief deletes what its change leaves without a
      `gh issue create -R chironmind/agents-of-mass-construction -t <title> -F <body file> -l bug`
      per draft; each URL goes in the drafts file, filed lines leave the notes, one commit on
      main. A failure: say what failed; that note stays.
-   Test: test_common_layer.py asserts the heading, the repo, `# AMC charter`, the drafts in the
-   approval question, the `gh issue create` line and the failure path (that note stays) as text
-   (fails before); no test runs `gh` or needs network
+   Test: test_common_layer.py asserts the heading before "Checks on the phase branch", the rerun
+   line, the repo, `# AMC charter`, the drafts in the approval question, the `gh issue create` line
+   and the failure path (that note stays) as text (fails before); no test runs `gh` or needs network
    (`docs/deliverables/d0003-public-ci-and-marketplace/phase-1/risks.md` → `## 2. Live content
    and sandbox limits`); its host-only token check holds the text host-neutral.
 9. **claude-usage-windows-text.** After row 1, whose script, keys and status-line test it stops
@@ -179,15 +185,33 @@ removes text and code first; each brief deletes what its change leaves without a
    files). Test: a `python3 -c` check (fails before): host-claude.md → "Usage" has no `--install`
    and says Claude's windows are unknown; it carries the notice;
    claude/AGENTS.md → "Layout" and claude/GLOSSARY.md name no `amc_statusline.py`.
+10. **designer-files-in-project.** claude/agents/amc-designer.md: each task gives a project folder
+   (`<check> temp --label design`) that the designer authors in, `read`s into (`out_dir`) and
+   publishes from; "All tasks": write only there and in the output folder, nothing under `/tmp`,
+   the scratchpad directory Claude Code names included. A call that asks the user: the designer
+   neither answers it nor routes around it; refused or failed, it ends with
+   `unavailable: <the call and its message>`, which intake records before going on
+   (`claude/reference/host-claude-intake.md` → "Design"). That file's "Design" steps 2, 3, 5, 6
+   give each designer that folder (step 6's "the URL and the output folder
+   `<deliverable-root>/design/`" stays); host-claude.md → "Scratch": no agent uses the scratchpad.
+   Unprobed: `### Open`. Pins: claude/tests/test_host_layer.py:125-130, :193-204, :271-294 (C6's
+   docstring loses "except the designer's Artifact files"). Test (fails before): the designer file
+   names that folder as `out_dir` and `unavailable:` for a refused call, not "Write only in the
+   scratchpad" or "default `out_dir`"; the intake host file names `<check> temp --label design`;
+   "Scratch" lacks "only the designer uses the scratchpad".
 
-Every brief: `checks` from the spec; a `git grep` of each name it removes, over
-`common claude tools docs AGENTS.md CLAUDE.md` (no Codex file names them, `### Lookups`).
+Every brief: `checks` from the spec, then the leftover check (`docs/GLOSSARY.md` → "leftover check")
+over `common claude codex tools docs AGENTS.md CLAUDE.md`, returning only `### Lines that stay`.
 
 ### Lines that stay
 
 Row 1's `git grep` of `amc_statusline`, `amc-usage.json`, `AMC_CLAUDE_USAGE`,
-`SNAPSHOT_MAX_AGE`, `statusLine` also returns the files row 9 changes. Row 9's returns only:
-the host-claude.md "Usage" notice; claude/AGENTS.md
+`SNAPSHOT_MAX_AGE`, `statusLine` also returns the files row 9 changes; of `claude_five_hour_max`,
+`claude_weekly_max`, `default_spawn_pct`, also host-claude.md:123 (row 9's) and, staying, the
+shared key list (common/scripts/amc_check.py:202-203, common/tests/fixture_host/defaults.json:5-6,
+common/tests/test_amc_check.py:1387, :1401) and Codex's usage gate (codex/defaults.json:22-25,
+codex/scripts/amc_usage.py:334-340). No other row 1 or row 9 name in `codex/` (`git grep -n`,
+2026-12-06). Row 9's returns only: the host-claude.md "Usage" notice; claude/AGENTS.md
 "Verified tool facts" → "The status line" (a Claude Code fact); docs/BACKLOG.md B16 → "What is
 known" (its open-questions line), B84 → "What is known" and "What is still missing" (dated
 facts); `docs/deliverables/` records; claude/CHARTER.md RULE-30 until the maintainer's edit.
@@ -222,58 +246,55 @@ Only the maintainer edits the charter and addenda, before the merge; no brief do
 
 ### Open
 
-The designer writes its Artifact files in Claude Code's scratchpad under `/tmp`
-(`claude/agents/amc-designer.md` → "All tasks"; `claude/reference/host-claude.md` → "Scratch";
-pinned by claude/tests/test_host_layer.py:271-294), against the spec's `## Constraints` and
-`### Run boundaries`. No row can move them: whether the Artifact tool works from a project folder
-without a prompt is not probed (`### Lookups`). The docs (`### Lookups`) say publishing from a
-project file raises no extra prompt, but `read` saves into the scratchpad unless the user is
-asked (amc-designer.md → "save" step 3), so the exception stands on the reads until a session
-with the Artifact tool probes both. So the plan records the exception as spec-change
-`## Change 2` and `## Change 3`
-(`docs/deliverables/d0003-public-ci-and-marketplace/supporting/phase-1-spec-change.md`), and row
-3 names it. The user decides at the plan's approval; if refused, the designer needs a row of its
-own, after a probe of the Artifact tool, before the plan is approved.
+Row 10's Artifact behaviour stays documented and unprobed, for the user to accept at the plan's
+approval: nobody in this run can probe it first (`### Lookups`). Unprobed: whether a `read` into a
+project folder asks the user (amc-designer.md → "save" step 3 says so), whether that prompt reaches
+the user from the designer, and whether quickstart's instructions author in a given folder. Only
+documented: a publish from a project file raises no extra prompt. Refused: unsaved, at its URL.
 
 ## User interface
 
 - Progress page, "Usage windows" panel (claude/templates/progress.html:200-203, :214): one meter,
   "Codex weekly", same layout and look; the two Claude meters are gone. No new interaction.
   Rendered by claude/templates/progress.html from `status`'s usage block
-  (claude/scripts/amc_host.py `usage_status`). Brief 2.
+  (claude/scripts/amc_host.py `usage_status`). Brief progress-page-codex-meter.
 
 ## Waves
 
 ### Wave 1
 
-claude-usage-windows-unknown, progress-page-codex-meter, run-boundary-procedures,
-plugin-glossary-terms: no shared file.
+test-temp-folder-in-project alone: every other brief's common suite needs it (row 5).
 
 ### Wave 2
 
-- claude-usage-windows-text: after claude-usage-windows-unknown (the text names what that brief
-  removes).
-- test-temp-folder-in-project: after claude-usage-windows-unknown (test_amc_check.py).
-- agents-follow-conventions: after run-boundary-procedures (build.md, the test temp folder it
-  hands the builder) and progress-page-codex-meter (test_host_layer.py).
-- intake-resemble-question: after run-boundary-procedures (test_common_layer.py, `Resembles:`).
-No shared file within the wave.
+claude-usage-windows-unknown (after test-temp-folder-in-project: test_amc_check.py),
+progress-page-codex-meter, run-boundary-procedures, plugin-glossary-terms: no shared file.
 
 ### Wave 3
 
-issue-route-at-merge: after run-boundary-procedures (merge.md), plugin-glossary-terms ("issue
-route") and intake-resemble-question (test_common_layer.py).
+claude-usage-windows-text, after claude-usage-windows-unknown (its text names what that removes);
+agents-follow-conventions, after run-boundary-procedures (build.md, the test temp folder it hands
+the builder) and progress-page-codex-meter (test_host_layer.py); intake-resemble-question, after
+run-boundary-procedures (test_common_layer.py, `Resembles:`): no shared file.
+
+### Wave 4
+
+issue-route-at-merge, after run-boundary-procedures (merge.md), plugin-glossary-terms ("issue
+route") and intake-resemble-question (test_common_layer.py); designer-files-in-project, after
+agents-follow-conventions (test_host_layer.py) and claude-usage-windows-text (host-claude.md): no
+shared file.
 
 ## Briefs
 
 | Wave | Title | Files |
 |---|---|---|
-| 1 | claude-usage-windows-unknown | claude/scripts/amc_host.py, claude/scripts/amc_statusline.py, claude/tests/test_amc_statusline.py, claude/tests/test_usage.py, claude/defaults.json, common/tests/test_amc_check.py |
-| 1 | progress-page-codex-meter | claude/templates/progress.html, claude/tests/test_host_layer.py |
-| 1 | run-boundary-procedures | common/reference/stage-common.md, common/reference/stages/build.md, common/reference/stages/merge.md, common/tests/test_common_layer.py |
-| 1 | plugin-glossary-terms | common/GLOSSARY.md |
-| 2 | claude-usage-windows-text | claude/reference/host-claude.md, claude/AGENTS.md, claude/GLOSSARY.md, common/reference/session.md, CLAUDE.md, docs/KNOWN-ISSUES.md |
-| 2 | test-temp-folder-in-project | common/tests/test_amc_check.py, tools/test_backlog.py, AGENTS.md |
-| 2 | agents-follow-conventions | claude/agents/amc-builder.md, claude/agents/amc-writer.md, claude/agents/amc-scout.md, common/reference/stages/build.md, claude/tests/test_host_layer.py |
-| 2 | intake-resemble-question | common/reference/stages/intake.md, common/templates/spec.md, common/tests/test_common_layer.py |
-| 3 | issue-route-at-merge | common/reference/stages/merge.md, common/tests/test_common_layer.py |
+| 1 | test-temp-folder-in-project | common/tests/test_amc_check.py, tools/test_backlog.py, AGENTS.md |
+| 2 | claude-usage-windows-unknown | claude/scripts/amc_host.py, claude/scripts/amc_statusline.py, claude/tests/test_amc_statusline.py, claude/tests/test_usage.py, claude/defaults.json, common/tests/test_amc_check.py |
+| 2 | progress-page-codex-meter | claude/templates/progress.html, claude/tests/test_host_layer.py |
+| 2 | run-boundary-procedures | common/reference/stage-common.md, common/reference/stages/build.md, common/reference/stages/merge.md, common/tests/test_common_layer.py |
+| 2 | plugin-glossary-terms | common/GLOSSARY.md |
+| 3 | claude-usage-windows-text | claude/reference/host-claude.md, claude/AGENTS.md, claude/GLOSSARY.md, common/reference/session.md, CLAUDE.md, docs/KNOWN-ISSUES.md |
+| 3 | agents-follow-conventions | claude/agents/amc-builder.md, claude/agents/amc-writer.md, claude/agents/amc-scout.md, common/reference/stages/build.md, claude/tests/test_host_layer.py |
+| 3 | intake-resemble-question | common/reference/stages/intake.md, common/templates/spec.md, common/tests/test_common_layer.py |
+| 4 | issue-route-at-merge | common/reference/stages/merge.md, common/tests/test_common_layer.py |
+| 4 | designer-files-in-project | claude/agents/amc-designer.md, claude/reference/host-claude-intake.md, claude/reference/host-claude.md, claude/tests/test_host_layer.py |
