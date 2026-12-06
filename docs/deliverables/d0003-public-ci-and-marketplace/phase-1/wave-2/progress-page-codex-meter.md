@@ -8,7 +8,7 @@ effort: low
 depends_on: [wave-1/test-temp-folder-in-project]
 files: [claude/templates/progress.html, claude/tests/test_host_layer.py]
 test: "T=\"$(python3 common/scripts/amc_check.py temp --label brief-test)\" && TMPDIR=\"$T\" python3 -m unittest discover -s claude/tests -k test_the_progress_page_reads_the_deliverable_fields && grep -qF 'const WINDOWS = [[\"codex_weekly\", \"Codex weekly\"]];' claude/templates/progress.html && ! grep -qE 'Claude (5-hour|weekly)' claude/templates/progress.html"
-status: draft
+status: approved
 ---
 
 # progress-page-codex-meter

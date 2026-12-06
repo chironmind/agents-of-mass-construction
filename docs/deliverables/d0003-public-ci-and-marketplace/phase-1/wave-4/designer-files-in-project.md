@@ -8,7 +8,7 @@ effort: medium
 depends_on: [wave-1/test-temp-folder-in-project, wave-3/agents-follow-conventions, wave-3/claude-usage-windows-text]
 files: [claude/agents/amc-designer.md, claude/reference/host-claude-intake.md, claude/reference/host-claude.md, claude/tests/test_host_layer.py]
 test: "T=\"$(python3 common/scripts/amc_check.py temp --label brief-test)\" && TMPDIR=\"$T\" python3 -m unittest discover -s claude/tests -p test_host_layer.py -v -k DesignerFilesInProject -k SmallItems -k test_the_intake_host_file_hands_the_designer_repo_relative_paths > \"$T/out.txt\" 2>&1; r=$?; cat \"$T/out.txt\"; [ \"$r\" = 0 ] && [ \"$(grep -c 'test_host_layer.DesignerFilesInProject.test_.*[.][.][.] ok$' \"$T/out.txt\")\" = 3 ]"
-status: draft
+status: approved
 ---
 
 # designer-files-in-project

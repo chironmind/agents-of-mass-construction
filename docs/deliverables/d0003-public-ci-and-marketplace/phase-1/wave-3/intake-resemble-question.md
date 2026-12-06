@@ -8,7 +8,7 @@ effort: medium
 depends_on: [wave-1/test-temp-folder-in-project, wave-2/run-boundary-procedures]
 files: [common/reference/stages/intake.md, common/templates/spec.md, common/tests/test_common_layer.py]
 test: "T=\"$(python3 common/scripts/amc_check.py temp --label brief-test)\" && export TMPDIR=\"$T\" && python3 -m unittest common.tests.test_common_layer.IntakeResemblesQuestion && python3 -m unittest discover -s common/tests -p test_common_layer.py && python3 -c 'import re\ndef n(p): return re.sub(r\"\\s+\", \" \", open(p).read())\ni = n(\"common/reference/stages/intake.md\")\ns = i[i.index(\"## The interview\"):i.index(\"## Design\")]\nm = s[s.index(\"Always ask how each phase merges into main: a local `git merge` or a GitHub PR.\"):s.index(\"Right after each answer\")]\nfor x in [\"whether the project should resemble an existing repo\", \"by path, or none\", \"only a repo named in the answer is read\", \"no repo, file, memory or transcript of another project is read otherwise\", \"`stage-common.md` \u2192 \\x22Run boundary\\x22\", \"`## Q<n>`\", \"`Resembles:`\"]:\n    assert x in m, x\nt = n(\"common/templates/spec.md\")\nd = t[t.index(\"## Decisions\"):]\na = \"- <decision> (intake Q<n>)\"\nb = \"- Resembles: <the repo by path, or none> (intake Q<n>)\"\nassert a in d and b in d and d.index(a) < d.index(b)\nassert \"## Checks\" in t'"
-status: draft
+status: approved
 ---
 
 # intake-resemble-question

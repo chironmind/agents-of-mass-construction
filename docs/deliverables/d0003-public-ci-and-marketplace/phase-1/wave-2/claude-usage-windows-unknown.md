@@ -8,7 +8,7 @@ effort: medium
 depends_on: [wave-1/test-temp-folder-in-project]
 files: [claude/scripts/amc_host.py, claude/scripts/amc_statusline.py, claude/tests/test_amc_statusline.py, claude/tests/test_usage.py, claude/defaults.json, common/tests/test_amc_check.py]
 test: "T=\"$(python3 common/scripts/amc_check.py temp --root . --label brief-test)\" && (cd claude/tests && TMPDIR=\"$T\" python3 -m unittest test_usage.StatusUsage.test_status_usage_has_only_codex_weekly test_usage.UsageCommand.test_epoch_reads_numbers_and_iso_times test_usage.BudgetCommand.test_claude_windows_are_never_read test_usage.BudgetCommand.test_the_status_line_script_is_gone test_usage.BudgetCommand.test_dead_usage_keys_and_snapshot_age_are_gone) && TMPDIR=\"$T\" python3 -m unittest discover -s claude/tests -p test_usage.py && TMPDIR=\"$T\" python3 -m unittest discover -s common/tests -p test_amc_check.py && ! test -e claude/scripts/amc_statusline.py && ! test -e claude/tests/test_amc_statusline.py && ! grep -q AMC_CLAUDE_USAGE common/tests/test_amc_check.py && grep -q \"^def _epoch\" claude/scripts/amc_host.py"
-status: draft
+status: approved
 ---
 
 # claude-usage-windows-unknown
