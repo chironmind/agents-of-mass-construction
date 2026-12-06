@@ -17,3 +17,23 @@ read: docs/deliverables/d0003-public-ci-and-marketplace/phase-1/wave-2/progress-
 
 notes:
 G1-1 [minor] docs/deliverables/d0003-public-ci-and-marketplace/phase-1/wave-2/progress-page-codex-meter.md:25 — The "Leave unchanged" line cites wrong line ranges in claude/templates/progress.html. It gives `meter()` as :437-454, `renderMeters` as :459-462 and the `.meters` CSS as :131-. In the file `meter()` starts at :436 and ends at :451, `renderMeters` is :452-455, and `.meters` is :132 (:131 is the `/* Usage windows */` comment). The heading at :200-203 and the WINDOWS line at :214 are correct. Trigger: the builder follows the ranges. Consequence: they are off by one to seven lines, so the builder is pointed at the wrong lines, though the names let it find the right code. Evidence: code path, `sed` of claude/templates/progress.html at those lines. Origin: new in this work. Fix: change the ranges to `meter()` :436-451, `renderMeters` :452-455 and `.meters` :132.
+
+## Round 2 (recheck)
+
+- Checked: this commit
+- Send-backs: 0 of 2, revision: lap 1 fix
+- Commands before the checker: `frontmatter` ok, `caps` ok; the spec has no `doc_checks`; the decoded `test` parses with `bash -n -c` and holds no `rm`; the writers' stray check passed
+
+I ran the diff and checked the new line ranges against claude/templates/progress.html and the check list against the spec's `checks`. Both L1-2 and L1-4 are settled, and so is G1-1.
+
+- **G1-1:** the ranges now match the file. `meter()` runs :436-451 and `renderMeters` starts at :452. `.meters` is at :132. The heading section at :200-203 is also right.
+- **L1-2:** the negative assertions now name only `Claude 5-hour` and `Claude weekly`, as plan row 2 pins. The leftover-check line excepts exactly those two labels in claude/tests/test_host_layer.py. It no longer excepts `claude_five_hour` or `claude_weekly` there, so the builder must remove any such hits.
+- **L1-4:** the brief now requires all six spec checks after the proving test, with `TMPDIR` set. The six commands match the spec's frontmatter `checks` exactly.
+
+No new note on the changed lines.
+
+G1-1 [minor] resolved
+L1-2 [blocking] resolved
+L1-4 [minor] resolved
+
+pass
