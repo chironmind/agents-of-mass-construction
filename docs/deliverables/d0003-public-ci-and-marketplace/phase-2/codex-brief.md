@@ -8,7 +8,7 @@ effort: high
 depends_on: []
 files: [codex/codex-defaults.json, codex/reference/host-codex.md, codex/scripts/amc_codex_review_policy.py, codex/scripts/amc_state.py, codex/scripts/amc_review.py, codex/scripts/amc_preflight.py, codex/scripts/amc_review_records.py, codex/scripts/amc_review_session.py, codex/tests/test_review_policy.py, codex/tests/test_review_migration.py, codex/tests/test_review_sessions.py, codex/tests/test_host_layer.py]
 test: "T=\"$(python3 common/scripts/amc_check.py temp --label brief-test)\" && cd codex/tests && TMPDIR=\"$T\" PYTHONDONTWRITEBYTECODE=1 python3 -m unittest test_review_policy.CodexReviewerChoice test_host_layer.CodexReviewerSettings test_review_policy.Policy test_review_migration test_host_layer.References test_review_policy.RoutedReview test_review_sessions"
-status: draft
+status: approved
 ---
 
 # codex-reviews-every-lap

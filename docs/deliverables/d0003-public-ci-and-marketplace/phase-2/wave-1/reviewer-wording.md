@@ -8,7 +8,7 @@ effort: low
 depends_on: []
 files: [claude/GLOSSARY.md, claude/templates/progress.html, AGENTS.md, claude/tests/test_host_layer.py]
 test: "PYTHONPATH=claude/tests python3 -m unittest test_host_layer.ReviewerWording"
-status: draft
+status: approved
 ---
 
 # reviewer-wording

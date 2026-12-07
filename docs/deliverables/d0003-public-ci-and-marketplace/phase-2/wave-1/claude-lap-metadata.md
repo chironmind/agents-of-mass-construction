@@ -8,7 +8,7 @@ effort: medium
 depends_on: []
 files: [claude/scripts/amc_host.py, claude/tests/test_usage.py]
 test: "python3 -m unittest claude.tests.test_usage.ClaudeMeta claude.tests.test_usage.BudgetCommand"
-status: draft
+status: approved
 ---
 
 # claude-lap-metadata
