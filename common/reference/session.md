@@ -86,8 +86,8 @@ the user's answers (`settings.md` → "Write the settings").
    alone as `settings: unchanged by user`.
 5. `AGENTS.md` from `<plugin-root>/templates/project-agents.md`, and the host's pointer file
    from its template (`<host>` → "Project files"), at the project root, with `<project>`
-   replaced by the repository's name, `<plugin-root>` by the plugin root and `<common-root>` by
-   the common root. For
+   replaced by the repository's name, `<plugin-root>` and `<common-root>` as
+   `<host>` → "Project files" says. For
    each:
    - missing: write it from its template;
    - it has AMC's section, between `<!-- AMC:START -->` and `<!-- AMC:END -->` (or, written
