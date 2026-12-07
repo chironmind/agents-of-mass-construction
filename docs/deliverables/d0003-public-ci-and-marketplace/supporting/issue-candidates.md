@@ -83,3 +83,12 @@ candidate issue: CI installs Codex 0.172.0 while 0.174.0 is installed here; trig
 - Decision: none: no issue found, no question asked
 
 candidate issue: `claude/AGENTS.md` Layout says the plugin has five agents, but `claude plugin validate claude --profile directory --json` lists six (`amc:amc-reviewer` is the sixth). Brief 1 already edits that Layout table, so it can fix the count there.
+
+## C10
+
+- Source: the plan writer's fix of gate note N3-1 on phase 3's plan (plan stage, phase 3, 2026-12-07)
+- Where: phase 3's plan, row `release-script`, its tests (the missing-identity run)
+- Disposition: fix within scope: the plan's next revision, before the reviewer's first lap, adds `GIT_CONFIG_NOSYSTEM=1` to that test's environment
+- Decision: none: fixed within the plan's own row, no question asked
+
+candidate issue: under `useConfigOnly`, a `user.email` in the runner's system gitconfig still counts as configured, so the identity test would pass `commit-tree` there; the test does not set `GIT_CONFIG_NOSYSTEM=1`; code path; new functionality; recovery is to add `GIT_CONFIG_NOSYSTEM=1` to the test's environment — phase-3 plan, row 3 tests — outside N3-1's wording — worth fixing at the reviewer's first lap or in the brief
