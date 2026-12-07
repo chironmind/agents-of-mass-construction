@@ -36,3 +36,28 @@ G1-2 [minor] resolved. "Remove it before you finish" is gone. The brief now says
 No new notes.
 
 pass
+
+## Round 3 (recheck)
+
+- Checked: this commit
+- Send-backs: 0 of 2, revision: fix of lap 2
+- Commands before the checker: `frontmatter` ok; `caps` ok; the `test` value decoded with `json.loads` and parsed with `bash -n -c`: ok (no `rm`)
+- Diff: `git diff 3f5904c -- docs/deliverables/d0003-public-ci-and-marketplace/phase-3/wave-3/tool-facts-recheck.md`; notes given: L2-1 (review lap 2)
+
+L2-1 resolved. The frontmatter `test` now names both `test_the_tool_facts_name_the_reviewer` and the new `test_the_tool_facts_are_rechecked_at_phase_3`, each by full dotted name. If the new method is missing, the command fails with an AttributeError.
+
+Boundary evidence, all from the diff:
+- The new method's name is in `## New names`, and in `test` by dotted name.
+- The Test paragraph says the new method holds every phase-3 assertion round 2 settled. These are:
+  - the new `Checked` line with its versions;
+  - phase 2's block by its full start;
+  - the "not in v1" absence;
+  - the five lookup tokens (`"ref": 5`, `README_MISSING`, `commit-tree`, `installPath`, `README_TRIVIAL`);
+  - the 12 older-block mark assertions on the unflattened text.
+- It also says the existing method is left unchanged, and the Task and "Tests that pin this behaviour" sections agree with that.
+- `files` is unchanged and still the row's.
+- The diff does not touch `claude/tests/test_host_layer.py`, so that file's existing method is untouched.
+
+New notes: none.
+
+pass

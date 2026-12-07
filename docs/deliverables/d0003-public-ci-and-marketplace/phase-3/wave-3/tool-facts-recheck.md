@@ -7,7 +7,7 @@ model: opus
 effort: high
 depends_on: [wave-1/plugin-manifest-readme, wave-2/install-route-texts]
 files: [claude/AGENTS.md, claude/tests/test_host_layer.py, docs/PROPOSALS.md]
-test: "python3 -m unittest claude.tests.test_host_layer.ReviewLapFallback.test_the_tool_facts_name_the_reviewer"
+test: "python3 -m unittest claude.tests.test_host_layer.ReviewLapFallback.test_the_tool_facts_name_the_reviewer claude.tests.test_host_layer.ReviewLapFallback.test_the_tool_facts_are_rechecked_at_phase_3"
 status: draft
 ---
 
@@ -15,7 +15,7 @@ status: draft
 
 ## Task
 
-Do row 6 of the release re-check for Claude Code 2.1.337 and Codex CLI 0.174.0: re-check each fact in `claude/AGENTS.md` → "Verified tool facts", mark each of the 12 older blocks, add one new `Checked` block, add step 3's simplifications to `docs/PROPOSALS.md`, and extend `test_the_tool_facts_name_the_reviewer`.
+Do row 6 of the release re-check for Claude Code 2.1.337 and Codex CLI 0.174.0: re-check each fact in `claude/AGENTS.md` → "Verified tool facts", mark each of the 12 older blocks, add one new `Checked` block, add step 3's simplifications to `docs/PROPOSALS.md`, and add the test `test_the_tool_facts_are_rechecked_at_phase_3` (the existing `test_the_tool_facts_name_the_reviewer` stays as it is).
 
 ## Context
 
@@ -42,15 +42,15 @@ Re-verify each against 2.1.337 before writing it (read-only; the lookups are 202
 
 **Proposals (decision 6).** Re-checking may show steps a new capability makes simpler (step 3). Add each as one line to `docs/PROPOSALS.md`: `- YYYY-MM-DD — idea — why it is not planned` (build date). Do not act on them; none found: add none and say so in the final message. Never add backlog entries.
 
-**Test** in `claude/tests/test_host_layer.py`, `ReviewLapFallback.test_the_tool_facts_name_the_reviewer` (lines 473-481, on the current tree): keep its flattened phrases and `Checked 2026-11-01`-to-`Checked 2026-11-02` slice; add the new `Checked <build date> with Claude Code 2.1.337 and Codex CLI 0.174.0` line (assert the versions); assert phase 2's block by its full start `Checked 2026-12-07 with Claude Code 2.1.337 (transcript facts` (not the bare date, which the new block may share); assert `marketplace distribution is not in v1` absent from the section; and assert one distinctive token of each new-block lookup inside the new block's text, from the plan's `### Lookups`: `"ref": 5` (1), `README_MISSING` (2), `commit-tree` (4), `installPath` (6), `README_TRIVIAL` (7); and, on the unflattened section text, for each of the 12 older `Checked` starts (dates in order above; expected values are the plan's, not read from the file) assert the line after the first blank line past the start begins `Re-checked ` + a `YYYY-MM-DD` date + ` with Claude Code 2.1.337` or `Not re-checked at 2.1.337:`. Whitespace collapse only for the existing flattened asserts. Fails before the build: today `marketplace distribution is not in v1` is still in the section (claude/AGENTS.md, 2026-11-06 block), the lookup tokens are absent, and the line after the first blank line is a `- ` bullet, so the mark assertion fails on the 2026-11-01 block first, and the new `Checked` line is absent. No other test; no `rm` in the test.
+**Test** in `claude/tests/test_host_layer.py`: a new method `test_the_tool_facts_are_rechecked_at_phase_3` in `ReviewLapFallback`, beside `test_the_tool_facts_name_the_reviewer` (lines 473-481, on the current tree), which is left unchanged. The `test` command names both methods by dotted name, so a missing new method fails. The new method holds every phase-3 assertion, reading the section as the old one does (flattened for the phrases): assert the new `Checked <build date> with Claude Code 2.1.337 and Codex CLI 0.174.0` line (assert the versions); assert phase 2's block by its full start `Checked 2026-12-07 with Claude Code 2.1.337 (transcript facts` (not the bare date, which the new block may share); assert `marketplace distribution is not in v1` absent from the section; and assert one distinctive token of each new-block lookup inside the new block's text, from the plan's `### Lookups`: `"ref": 5` (1), `README_MISSING` (2), `commit-tree` (4), `installPath` (6), `README_TRIVIAL` (7); and, on the unflattened section text, for each of the 12 older `Checked` starts (dates in order above; expected values are the plan's, not read from the file) assert the line after the first blank line past the start begins `Re-checked ` + a `YYYY-MM-DD` date + ` with Claude Code 2.1.337` or `Not re-checked at 2.1.337:`. Whitespace collapse only for the existing flattened asserts. Fails before the build (the method does not exist, and today `marketplace distribution is not in v1` is still in the section (claude/AGENTS.md, 2026-11-06 block), the lookup tokens are absent, and the line after the first blank line is a `- ` bullet, so the mark assertion fails on the 2026-11-01 block first, and the new `Checked` line is absent). No other test; no `rm` in the test.
 
 ## Tests that pin this behaviour
 
-- `claude/tests/test_host_layer.py` `test_the_tool_facts_name_the_reviewer`: pins `Checked 2026-12-07`, `agentId:`, `amc:amc-reviewer`, and the `Checked 2026-11-01` to `Checked 2026-11-02` slice (so the 11-01 words, and the `Checked 2026-11-02` start, stay as is). Waves 1 and 2 also edit this file; read it as merged.
+- `claude/tests/test_host_layer.py` `test_the_tool_facts_name_the_reviewer` (unchanged): pins `Checked 2026-12-07`, `agentId:`, `amc:amc-reviewer`, and the `Checked 2026-11-01` to `Checked 2026-11-02` slice (so the 11-01 words, and the `Checked 2026-11-02` start, stay as is). Waves 1 and 2 also edit this file; read it as merged.
 - `claude/tests/test_host_layer.py` ~lines 262-268: pins the `proposal:` and `docs/PROPOSALS.md` wording of a skill, not the proposals list's lines.
 - No test reads `docs/PROPOSALS.md` values; `common/scripts/amc_check.py` only counts its items (`_list_items`).
 - No `codex/tests` file reads `claude/AGENTS.md`.
 
 ## New names
 
-none (the existing test is extended; the new `Checked` block and mark paragraphs are text).
+`ReviewLapFallback.test_the_tool_facts_are_rechecked_at_phase_3` in `claude/tests/test_host_layer.py`. Text only otherwise (the new `Checked` block and mark paragraphs are text).
