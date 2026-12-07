@@ -505,6 +505,9 @@ class ReviewLapFallback(unittest.TestCase):
             at = section.index("\nChecked " + date, at) + 1
             after = section[section.index("\n\n", at) + 2:]
             self.assertTrue(mark.match(after.splitlines()[0]), date)
+        for bullet in ["- Context can't be cleared programmatically.", "- **Plan-mode clear.**"]:
+            at = facts.index(bullet)
+            self.assertIn("needs the owner's session", facts[at:facts.find(" - ", at + 1)], bullet)
 
 
 class ReviewerWording(unittest.TestCase):

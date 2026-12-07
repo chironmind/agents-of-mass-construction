@@ -107,7 +107,8 @@ Re-checked 2026-12-07 with Claude Code 2.1.337 and Codex CLI 0.174.0.
   stage agent instead; demo run 2 showed it hid the work and cut nothing, so from v1.3 the
   session runs each stage and asks the user to type `/clear` at each stop. From
   v1.4 every stage ends the run, and plan mode's clear-context approval carries it on to the
-  next stage (see 2026-11-04 below).
+  next stage (see 2026-11-04 below). That the approval carries the run on is not re-checked
+  at 2.1.337: needs the owner's session.
 - Artifacts need a Pro, Max, Team or Enterprise plan, a claude.ai login and the Anthropic
   API provider. Where they aren't available, the progress page is skipped. Not re-checked
   at 2.1.337: needs the owner's session.
@@ -201,7 +202,9 @@ Re-checked 2026-12-07 with Claude Code 2.1.337 and Codex CLI 0.174.0.
   where plan files go. From v1.4, AMC turns the setting on per project and ends every stage
   with that approval (`reference/host-claude.md` → "Clear"). Untested: whether the
   fresh context carries on by itself and keeps the plugin; the fallback is typing `/clear`
-  and the next command.
+  and the next command. At 2.1.337 only the documented settings are re-checked; the option
+  on screen and what the approval does are not re-checked at 2.1.337: needs the owner's
+  session.
 - **Shell variables.** A session may call the script through a variable
   (`C="python3 …/amc_check.py"; $C stage …`, run 3); the usage markers match that form.
   Not re-checked at 2.1.337: a run's record, which no probe repeats.
