@@ -42,11 +42,16 @@ reviews", "Settings") and `### Rows` row 2.
   `test_review_fallback_is_an_unknown_setting` (1415-1417) as is. In `Settings` add:
   - `test_claude_reviewer_always_passes`: `passes({"claude_reviewer": "always"})["claude_reviewer"] == "always"`;
     `passes({})` has no `claude_reviewer` key (fixture host).
-  - `test_claude_reviewer_other_values_fail`: `fails` for `"sometimes"`, `"Always"`, `None`, `True`.
+  - `test_claude_reviewer_other_values_fail`: for each of `"sometimes"`, `"Always"`, `None`, `True`,
+    `self.assertIn("amc.json: `claude_reviewer` must be one of ['fallback', 'always']", self.fails({"claude_reviewer": value}))`
+    (`fails` returns the output; a different `CheckError` must not pass).
   - `test_reviewer_role_passes`: `passes({"roles": {"reviewer": {"model": "opus", "effort": "xhigh"}}})`
     gives `roles.reviewer == {"model": "opus", "effort": "xhigh"}`; `fails` for
-    `{"roles": {"reviewer": {"model": "gpt", "effort": "xhigh"}}}` and for
-    `{"roles": {"reviewer": {"model": "opus", "effort": "xhigh", "extra": 1}}}`.
+    `{"roles": {"reviewer": {"model": "gpt", "effort": "xhigh"}}}` with `assertIn` of
+    ``amc.json: `roles.reviewer.model` must be one of ['sonnet', 'opus', 'haiku', 'fable']`` (the fixture
+    host's `models`; the text of 213-214 with `role` = `reviewer`), and for
+    `{"roles": {"reviewer": {"model": "opus", "effort": "xhigh", "extra": 1}}}` with `assertIn` of
+    ``amc.json: `roles.reviewer` must have exactly `model` and `effort``` (212).
 - New `claude/tests/test_settings.py`, standard library only, docstring with
   `Run: python3 -m unittest discover -s claude/tests`. Copy the loader and `run` helper from
   `claude/tests/test_usage.py:10-30` (`core` loaded from `common/scripts/amc_check.py`,

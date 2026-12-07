@@ -23,3 +23,21 @@ Checks 1, 2, 3, 5, 7 and 8 pass. Check 4 passes: the `test` fails before the cha
 
 notes:
 G1-1 [minor] docs/deliverables/d0003-public-ci-and-marketplace/phase-2/wave-1/reviewer-settings.md:45 — The Context tells the builder to raise the exact error `amc.json: `claude_reviewer` must be one of ['fallback', 'always']`. `test_claude_reviewer_other_values_fail` is specified only as `fails` for four values. The `fails` helper asserts exit 1 and `FAIL`, so a builder who raised any other `CheckError`, or whose check broke elsewhere, would pass (code path: `Settings.fails` in `common/tests/test_amc_check.py:1390-1395`). Check 6 requires each error and its text to be asserted. Origin: new in this work. Change: have the test `assertIn` the quoted message in the output `fails` returns, for each of the four values. Optionally also assert the `roles.reviewer` bad-model message `roles.reviewer.model` and the extra-key message `roles.reviewer` must have exactly `model` and `effort`.
+
+## Round 2 (recheck)
+
+- Checked: this commit
+- Send-backs: 0 of 2, revision: minor fix of lap 1
+- Commands before the checker: `frontmatter` ok; `caps` ok; the `test` value decoded with `json.loads` and parsed with `bash -n -c`: ok
+- Diff: `git diff 1d12334 -- docs/deliverables/d0003-public-ci-and-marketplace/phase-2/wave-1/reviewer-settings.md`; notes given: G1-1
+
+The fix settles G1-1: the diff adds the `assertIn` assertions the note asked for.
+
+- **`claude_reviewer` values:** `test_claude_reviewer_other_values_fail` now `assertIn`s the quoted message in the output `fails` returns, for each of `"sometimes"`, `"Always"`, `None` and `True`.
+- **Bad reviewer model:** the `roles.reviewer` model message matches line 214 of `common/scripts/amc_check.py`. The list `['sonnet', 'opus', 'haiku', 'fable']` matches the fixture host's `models`.
+- **Extra key:** the `roles.reviewer` "must have exactly `model` and `effort`" message matches line 212 of `common/scripts/amc_check.py`.
+- **New diff lines:** I found nothing to note on them.
+
+G1-1 [minor] resolved
+
+pass
