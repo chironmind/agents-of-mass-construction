@@ -25,3 +25,28 @@ G1-4 [minor] docs/deliverables/d0003-public-ci-and-marketplace/phase-2/wave-2/re
 G1-5 [minor] docs/deliverables/d0003-public-ci-and-marketplace/phase-2/wave-2/reviewer-agent.md:92-99 — `## Tests that pin this behaviour` omits `ReviewLap.test_the_removed_route_is_named_nowhere`. It scans every file under `claude/agents` and fails on the words `codex-review`, `codex-qualify`, `reviewer_cwd` and similar, so it pins the new agent file's text. It is not in the `test` command either. Check 5 applies. Evidence: `claude/tests/test_host_layer.py:300-310`. — List it, and add `test_host_layer.ReviewLap.test_the_removed_route_is_named_nowhere` to the `test` command or say why it is excluded. Say the agent file must not use those words.
 
 G1-6 [minor] docs/deliverables/d0003-public-ci-and-marketplace/phase-2/wave-2/reviewer-agent.md:80-83 — Extending the `SmallItems` subset and the `AgentReplies` name list is not in the plan's row 4, which says the glob tests "then cover the new file". The brief does not say it is a choice the plan left open. The `AgentReplies` extension fits the plan's design, since that list is named and not a glob. The `SmallItems` subset assertion is already covered by the glob loop. Check 10 applies. — Say that the plan leaves this open and the brief chooses it. State whether it fits the design: `AgentReplies` yes, `SmallItems` redundant but harmless.
+
+## Round 2 (recheck)
+
+- Checked: this commit
+- Send-backs: 0 of 2, revision: minor fix of lap 1
+- Commands before the checker: `frontmatter` ok; `caps` ok; the `test` value decoded with `json.loads` and parsed with `bash -n -c`: ok
+- Diff: `git diff 5977927 -- docs/deliverables/d0003-public-ci-and-marketplace/phase-2/wave-2/reviewer-agent.md`; notes given: G1-1 to G1-6
+
+Recheck r=2, subject phase-2/brief/reviewer-agent. Every open note is settled by the diff, and I found no new note on a changed line.
+
+- G1-1: the Subagent check now requires the backticked `reviewer` in the `<role>` list, and "Line 43" is corrected to lines 43-44 (matches `claude/reference/host-claude.md`).
+- G1-2: the brief names the exact closing sentence, and the test asserts the collapsed text ends with it.
+- G1-3: the test now also asserts the four paths, "never `cd`", the prompt-is-authority sentence, the keys `verdict`, `resolved`, `findings`, and the description phrases "reviews one lap" and "reply file".
+- G1-4: the scope is stated. The no-`Edit` check is on the `tools` line. The whole text is checked only for `NotebookEdit` and `\bEdit\b`, which does not match inside `NotebookEdit`.
+- G1-5: `ReviewLap.test_the_removed_route_is_named_nowhere` is in the `test` command and in "Tests that pin this behaviour". The banned words are listed, and the citation `claude/tests/test_host_layer.py:300-310` matches the test.
+- G1-6: the brief says the plan's row 4 leaves the extension open and the brief chooses it. It says it fits the design for `AgentReplies` and is redundant but harmless for `SmallItems`.
+
+G1-1 [minor] resolved
+G1-2 [minor] resolved
+G1-3 [minor] resolved
+G1-4 [minor] resolved
+G1-5 [minor] resolved
+G1-6 [minor] resolved
+
+pass
