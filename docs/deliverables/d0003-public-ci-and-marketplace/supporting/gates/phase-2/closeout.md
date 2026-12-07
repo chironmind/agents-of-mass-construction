@@ -35,3 +35,66 @@ notes:
 G1-1 [minor] docs/deliverables/d0003-public-ci-and-marketplace/phase-2/closeout.md:9 — The opening line says every brief had "Codex lap 1 ready with no findings", but the Codex brief's brief-set lap 1 was "ready with edits" (finding L1-1, fixed before lap 2) — reword line 9 to cover the five Claude briefs' build laps and name the Codex brief's L1-1 as the exception.
 G1-2 [minor] docs/deliverables/d0003-public-ci-and-marketplace/phase-2/closeout.md:62 — The brief set approval (f1c704a) is listed as a user approval with no question or answer in any commit body or decision record — say the answer is not recorded, or cite the record if one exists.
 G1-3 [minor] docs/deliverables/d0003-public-ci-and-marketplace/phase-2/closeout.md:66 — the known issues line was added in 82fd39b and only reworded in a008d90 — say "added in 82fd39b, reworded in a008d90".
+
+## Round 2 (full)
+
+- Checked: this commit
+- Send-backs: 0 of 2, revision: draft
+
+Round 1's notes: all three are still open, because the draft is unchanged. Round 2 has three new minor notes.
+
+Round 1's notes (settled):
+
+G1-1 [minor] open. Line 9 of the draft still says "Every brief below passed its gate and Codex lap 1 ready with no findings". The Codex brief's brief-set lap 1 was "ready with edits" (the lap-1 file under supporting/reviews/phase-2/briefs/ and commit 89758d2). Its finding L1-1 was fixed in db0f8ca and resolved by lap 2. Fix: limit the sentence to the five Claude briefs' build laps and name L1-1 as the Codex brief's exception.
+
+G1-2 [minor] open, and the problem is bigger than round 1 said.
+- Line 62 lists "the brief set (f1c704a, approved after review lap 2)" under "User approvals". f1c704a has no body, and no decision record for a brief-set answer exists. Of the decisions whose names hold `phase-2`, only the C6, charter-wording, plan-approval and three build-wave records exist.
+- amc.json has `stops: [plan, wave, merge]`, so `briefs` is not a stop in this project. `stage-documents.md` → "Approval" says only a stop asks the user, and the glossary entry "status" says a brief set is approved once the review passes when there is no stop.
+- So the user was not asked and gave no approval, and the line misstates it.
+- Fix: remove the brief set from "User approvals". Say instead that it was approved by f1c704a once review lap 2 passed, because `briefs` is not among the project's stops, so no user answer exists for it.
+
+G1-3 [minor] open. Line 66 still says "One line added (a008d90 ...)". `git log -p` on docs/KNOWN-ISSUES.md shows the line was added in 82fd39b, the commit holding the user's answer. a008d90 only reworded it. Fix: say "added in 82fd39b, reworded in a008d90".
+
+New notes:
+
+G2-1 [minor] docs/deliverables/d0003-public-ci-and-marketplace/phase-2/closeout.md:50 — The Codex brief's gate notes are mis-described.
+- The draft calls G1-3 "the receipt/`policy_config` wording". The gate record (gates/phase-2/brief/codex-brief.md) says G1-3 was a test gap: the `test` asserted nothing about the key in the receipt, `policy_config`, a `validate_receipt` round trip, the records check, or the `review_budget_preflight` behaviour under `always`.
+- G1-5's second part (the `test` omitted `RoutedReview` and `test_review_sessions`) is not mentioned.
+- Fix: reword to "G1-3 (the test left receipt, `policy_config`, records-check and preflight behaviour unasserted)" and add G1-5's omitted test classes.
+
+G2-2 [minor] docs/deliverables/d0003-public-ci-and-marketplace/phase-2/closeout.md:41 — "11 new `ReviewLapFallback` tests (mutation check: each asserted phrase removed once, each failing)" states the builder's claim as fact.
+- The source is commit 60ae9bb's body: "every other phrase ... was removed the same way and each failed".
+- The wave-3 gate record (gates/phase-2/wave-3/review-lap-fallback.md) says "I could not verify that".
+- The "11" comes only from the wave-3 approval question.
+- Fix: say "mutation check as the builder reports it in 60ae9bb (the gate could not verify it)", and say where the 11 comes from.
+
+G2-3 [minor] docs/deliverables/d0003-public-ci-and-marketplace/phase-2/closeout.md:66 — "Left open when the owner wants fallback laps visible on the page" reads as a condition under which the issue is left open. The KNOWN-ISSUES line gives it as the revisit condition. Fix: "Revisit when the owner wants fallback laps visible on the progress page."
+
+Checked and sound:
+- Frontmatter, caps and `issues --base main` all print ok. The first frontmatter run failed only on a wrong working folder, and the rerun from the project root printed ok.
+- The draft is 72 lines against the cap of 200.
+- Each of the six briefs has all four fields.
+- Gate note ids, rounds and resolutions match the gate records.
+- Lap counts and verdicts match the lap files: plan 2 of 5, brief set 2 of 5, and 1 of 5 for each build brief.
+- No `## User decision` section exists in any lap file or gate record.
+- C6 is the only candidate raised in the phase. It is decided: answer "Leave it open (Recommended)", recorded in 82fd39b and in the decision record.
+- The KNOWN-ISSUES line matches the decision record and the user's actual answer.
+- docs/PROPOSALS.md has no line from this phase.
+- The charter-wording answer (20a1e6c) and the plan approval (7d0e8b2) match their commit bodies and decision records.
+- The three wave approvals (035a003, 5c3a5b8, d327d00) match their commit bodies and decision records, including the 97% and 10 December facts.
+- Every build gate ended in pass, and every Codex lap 1 was ready, so no required regression is open.
+- No change to the plan or risk report after 7d0e8b2.
+- The diff touches nothing under the Codex edition's folder.
+- The charter and both glossaries show no contradiction with the draft.
+
+I also opened supporting/gates/phase-2/closeout.md (round 1's record), which is not on the Must read list, to see round 1's notes in context.
+
+read: docs/deliverables/d0003-public-ci-and-marketplace/phase-2/closeout.md, ~/Projects/amc-release/common/templates/closeout.md, docs/deliverables/d0003-public-ci-and-marketplace/phase-2/plan.md, docs/deliverables/d0003-public-ci-and-marketplace/phase-2/wave-1/reviewer-wording.md, docs/deliverables/d0003-public-ci-and-marketplace/phase-2/wave-1/reviewer-settings.md, docs/deliverables/d0003-public-ci-and-marketplace/phase-2/wave-1/claude-lap-metadata.md, docs/deliverables/d0003-public-ci-and-marketplace/phase-2/wave-2/reviewer-agent.md, docs/deliverables/d0003-public-ci-and-marketplace/phase-2/wave-3/review-lap-fallback.md, docs/deliverables/d0003-public-ci-and-marketplace/phase-2/codex-brief.md, docs/deliverables/d0003-public-ci-and-marketplace/supporting/reviews/phase-2/ (all 9 files: briefs/lap-1.md, briefs/lap-2.md, plan/lap-1.md, plan/lap-2.md, and the five wave lap-1.md files), docs/deliverables/d0003-public-ci-and-marketplace/supporting/gates/phase-2/ (plan.md, risks.md, brief/ six files, wave-1/ three files, wave-2/reviewer-agent.md, wave-3/review-lap-fallback.md; closeout.md also opened), docs/deliverables/d0003-public-ci-and-marketplace/supporting/issue-candidates.md, docs/KNOWN-ISSUES.md, docs/deliverables/d0003-public-ci-and-marketplace/supporting/decisions/20261207T072132Z-plan-phase-2-candidate-c6-claude-lap-on-progress-page.md, docs/PROPOSALS.md, ~/Projects/amc-release/common/CHARTER.md, ~/Projects/amc-release/claude/CHARTER.md, ~/Projects/amc-release/common/GLOSSARY.md, ~/Projects/amc-release/claude/GLOSSARY.md, docs/GLOSSARY.md, git log --format='%h %s%n%b' main..amc/d0003/phase-2 (output), git log -p main..amc/d0003/phase-2 -- docs/KNOWN-ISSUES.md (output); also the decision records for charter wording, plan approval and wave 3 (opened in part), amc.json, ~/Projects/amc-release/common/reference/stage-documents.md and ~/Projects/amc-release/common/reference/stages/briefs.md (grep and short sections), git show --stat for f1c704a and 6f9e916.
+
+notes:
+G1-1 [minor] open — line 9 still says every brief had Codex lap 1 ready with no findings; the Codex brief's brief-set lap 1 was "ready with edits" (L1-1, fixed db0f8ca, resolved by lap 2) — limit it to the five Claude briefs' build laps and name L1-1 as the exception
+G1-2 [minor] open — line 62 lists the brief set (f1c704a) as a user approval, but f1c704a has no body, no decision record exists, and `briefs` is not a stop in amc.json (`stops`: plan, wave, merge), so the set was approved once review passed and the user gave no answer — remove it from "User approvals" and state that
+G1-3 [minor] open — line 66 says the known issues line was added in a008d90; it was added in 82fd39b and reworded in a008d90 — say "added in 82fd39b, reworded in a008d90"
+G2-1 [minor] docs/deliverables/d0003-public-ci-and-marketplace/phase-2/closeout.md:50 — the Codex brief's gate notes G1-3 ("receipt/`policy_config` wording") and G1-4 are mis-described (G1-3 was unasserted receipt, `policy_config`, records-check and preflight behaviour in the test) and G1-5's second part (`RoutedReview` and `test_review_sessions` missing from the `test`) is omitted — reword per gates/phase-2/brief/codex-brief.md
+G2-2 [minor] docs/deliverables/d0003-public-ci-and-marketplace/phase-2/closeout.md:41 — the mutation check is stated as fact, but it is the builder's claim in 60ae9bb, which the wave-3 gate record says it could not verify, and "11 tests" comes only from the wave-3 approval question — attribute both to their source
+G2-3 [minor] docs/deliverables/d0003-public-ci-and-marketplace/phase-2/closeout.md:66 — "Left open when the owner wants fallback laps visible" misstates the revisit condition as a condition for being left open — write "Revisit when the owner wants fallback laps visible on the progress page"
