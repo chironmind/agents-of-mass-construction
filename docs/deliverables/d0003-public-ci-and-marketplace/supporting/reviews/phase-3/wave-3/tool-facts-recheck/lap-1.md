@@ -54,3 +54,11 @@ Verdict: "ready", "ready with edits" or "not ready".
 ## Open findings
 
 1. **L1-1** **MINOR** — `claude/AGENTS.md:196` — New verification-record defect, not a confirmed tool regression: the brief explicitly requires plan-mode clear-context approval to remain marked 'needs the owner's session'. The new Re-checked paragraph covers the Plan-mode clear bullet without that caveat; the 2026-11-01 continuation claim likewise lacks it. This overstates the current-release verification scope, while the 2026-11-05 block correctly records that interactive behavior still needs the owner. MINOR because this mislabels verification rather than establishing broken runtime behavior; interactive continuation remains untested. **Fix:** Add the owner-session caveat to the clear-context behavior bullets in the 2026-11-01 and 2026-11-04 blocks, distinguishing documented settings from untested interactive behavior.
+
+## Outcome
+
+2026-12-07.
+- L1-1 (minor): fixed in c6f6a22 (minor fix of lap 1), checker-verified by gate round 2 (recheck, pass); a follow-up lap is due.
+- Laps used: 1 of 5; left: 4.
+- Reviewed: ed12cd49fd27b0d5e063e065cc050f5469f0f1eb; fixed: c6f6a22d4914ac5913713c2f53d8a220641fe4eb.
+- follow-up review: due.
