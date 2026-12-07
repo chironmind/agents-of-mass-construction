@@ -7,7 +7,7 @@ model: sonnet
 effort: medium
 depends_on: [wave-1/plugin-manifest-readme, wave-1/marketplace-file]
 files: [AGENTS.md, claude/reference/host-claude.md, claude/reference/host-claude-stops.md, claude/templates/project-claude.md, claude/GLOSSARY.md, common/reference/session.md, claude/tests/test_host_layer.py]
-test: "python3 -m unittest discover -s claude/tests -k InstallRouteTexts"
+test: "cd claude/tests && python3 -m unittest test_host_layer.InstallRouteTexts"
 status: draft
 ---
 
@@ -46,10 +46,12 @@ Edits, each section by heading, the heading kept:
      place (`--plugin-dir`, reads `../common`) or from the marketplace's package branch, where
      `common/` is inside the plugin root (`--host <plugin root>` as now). Keep the `register`
      hook sentences.
-   - "Branches and releases" (lines 107-124): after the release merge, to publish the Claude
-     package: bump `version` in `claude/.claude-plugin/plugin.json` by hand (users get a
-     change only when `version` changes), `git fetch`, `python3 tools/release_package.py --from
-     origin/release`, `git push origin claude-package` (the maintainer pushes). Correct the last
+   - "Branches and releases" (lines 107-124): to publish the Claude package: bump `version` in
+     `claude/.claude-plugin/plugin.json` by hand and commit it into the release candidate before
+     its merge (users get a change only when `version` changes; the script packages the committed
+     tree, so an uncommitted or later bump is left out); after the release merge, `git fetch`,
+     `python3 tools/release_package.py --from origin/release` (the fetched `origin/release`
+     holds the bump), `git push origin claude-package` (the maintainer pushes). Correct the last
      bullet: the Claude edition also installs from the marketplace.
    - "Commands" (lines 126-138): add one line for the release script.
    Keep line 10-13's reviewer sentence and the AMC section unchanged (pinned, see below).
@@ -60,10 +62,11 @@ Edits, each section by heading, the heading kept:
      `claude` for the marketplace install (`amc@amc`), `claude --plugin-dir <plugin root>` for a
      local copy. Keep both `Deliverable:` lines and `check the Deliverable line` as they are.
    - "Project files" (lines 230-242), one new bullet: a root inside Claude Code's
-     `plugins/cache/` (a marketplace install) is never written into a project file:
-     `<plugin-root>` becomes the `installPath` of `amc@amc` in `claude plugin list --json`,
-     `<common-root>` becomes that `installPath` plus `/common`; a local copy's (`--plugin-dir`)
-     roots are the absolute paths, as now. `project-agents.md` is unchanged. Keep the
+     `plugins/cache/` (a marketplace install) never has its resolved path written into a project file:
+     setup writes the literal descriptive text `<installPath of amc@amc in claude plugin list
+     --json>` for `<plugin-root>` and `<that installPath>/common` for `<common-root>`, and the
+     agent resolves it when it runs a command; a local copy's (`--plugin-dir`) roots are the
+     absolute paths, as now. `project-agents.md` is unchanged. Keep the
      heading "Project files" (the Codex suite needs it in `host-codex.md`, and the References test).
 3. `claude/reference/host-claude-stops.md` "Approve form" (lines 17-39): the restart hint at lines
    37-38 names both routes as in "Clear". Keep both counted `Deliverable` strings.
