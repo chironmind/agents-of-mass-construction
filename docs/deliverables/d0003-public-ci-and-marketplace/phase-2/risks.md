@@ -32,9 +32,7 @@ low: 3
   transcripts there: each first assistant record has top-level `effort` and `message.model`,
   matching lookup 1. A live Opus xhigh lap is not run by any test.
 - **Mitigation:** Row 4's brief must add a test that the agent's `tools` line has no `Edit`
-  and that its text names `$P.json` as the only write. Row 5's host text must have the session
-  run `git -C <dir> status --porcelain` after each Claude lap and treat any change beyond the
-  reply file as a blocker, with a test asserting that sentence. Row 3's `claude-meta` tests must
+  and that its text names `$P.json` as the only write. Row 3's `claude-meta` tests must
   use a fixture copied in shape from a real `agent-<id>.jsonl` (first assistant record).
 
 ## 3. Secrets
