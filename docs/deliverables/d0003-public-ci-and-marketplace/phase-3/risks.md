@@ -98,14 +98,16 @@ low: 4
 
 - **Risk level:** low
 - **Evidence:** `questions_for` (Claude Code 2.1.317, Codex 0.166.0) and `checked_with` (2.1.337,
-  0.174.0) differ. Read `claude/AGENTS.md` "Verified tool facts": its latest Claude Code checks are
-  2.1.328 (2026-11-19) and Codex 0.172.0 (2026-12-03). Facts this plan relies on, and how they stand:
+  0.174.0) differ. Read the repo's `claude/AGENTS.md` "Verified tool facts": its latest checks are
+  Claude Code 2.1.337 (2026-12-07, transcript and subagent facts) and Codex 0.172.0 (2026-12-03).
+  Facts this plan relies on, and how they stand (those older than 2.1.337 are stale):
   `${CLAUDE_PLUGIN_ROOT}` substituted in `SKILL.md` text (the rewrite to `${CLAUDE_PLUGIN_ROOT}/common`
-  depends on it, last checked 2.1.316; the real-content test only proves the validator and the
+  depends on it, last checked 2.1.318; the real-content test only proves the validator and the
   check script, not a skill reading `common/reference` through the rewritten path); agents loading
   as `amc:amc-*` (`claude plugin validate claude --profile directory --json` today lists 8 skills and
-  6 agents on 2.1.337, matching the plan's test numbers; the Layout row in `claude/AGENTS.md` says five
-  agents, which brief 1 edits); a marketplace `github` source with `ref` (plan lookup 1, 2.1.337);
+  6 agents on 2.1.337, matching the plan's test numbers; the repo's 2026-11-06 fact, "8 skills, 5 agents"
+  (2.1.318), is stale, and the plan's row `tool-facts-recheck` re-checks it); a marketplace `github`
+  source with `ref` (plan lookup 1, 2.1.337);
   the 14-day cache cleanup and `installPath` (docs, plan lookup 6, 2.1.337). The re-check this phase
   runs (rows 5 and 6) is the mitigation for the rest. A fact not covered: no test or probe in the
   plan loads the built package as a marketplace install and runs a skill from it.
