@@ -194,21 +194,21 @@ installed stops and reports it. `claude/AGENTS.md` → "At each new Claude Code 
   `@anthropic-ai/claude-code@2.1.337` (spec → `### Marketplace`) and `@openai/codex@0.174.0`
   (decision 5). No new test: no incident ties the two files; `RisksReport` pins only the keys
   and passes unchanged, and the brief reads both pins with `git grep`.
-- Row 6: "Verified tool facts" re-checked as decision 2 says. Facts are dated on paragraph lines
-  `Checked <date> with …` (two `… on …`), no headings. The 12 before phase 2's `Checked 2026-12-07
-  …` (`claude/AGENTS.md` lines 85-268) keep their words, each followed by one new line: `Re-checked
-  <build date> with Claude Code 2.1.337 and Codex CLI 0.174.0.`, or `Not re-checked at 2.1.337:
-  <reason>` naming the owner's session, the usage gate or the sandbox (risk report → `## 5. Size and
-  time`, `## 6. Tool facts`); a fact skipped in a re-checked block takes that mark. After the
-  2026-12-07 block (not re-checked) a new block `Checked <build date> with` those versions holds
-  lookups 1, 2, 4, 6, 7 (`ref`; the repo-root README fallback; symlinks not flagged; unknown source
-  keys pass `--strict`; `commit-tree` ignoring `commit.gpgsign` on 2.43.0; `installPath`, the 14-day
-  cleanup; icon size unchecked). A fact no longer true is rewritten, 2026-11-06's "not in v1" goes.
-  `test_the_tool_facts_name_the_reviewer` keeps its `Checked 2026-11-01`-to-`2026-11-02` slice,
-  gains the new `Checked` line, and asserts the next non-blank line after each of the 12 starts
-  `Re-checked <date> with Claude Code 2.1.337` or `Not re-checked at 2.1.337:`, either (none today:
-  it fails before the build). Step 3's simplifications: one dated `docs/PROPOSALS.md` line each
-  (decision 6; `AGENTS.md` → "How changes are made", "What a run notes").
+- Row 6: "Verified tool facts" re-checked per decision 2. The 12 dated lines (`Checked <date> with …`,
+  two `… on …`; no headings) before phase 2's `Checked 2026-12-07 …` (`claude/AGENTS.md` lines 85-268)
+  keep their words; each gains a mark paragraph between the `Checked` paragraph (wrapped lines too) and
+  the bullets: `Re-checked <build date> with Claude Code 2.1.337 and Codex CLI 0.174.0.` or `Not
+  re-checked at 2.1.337: <reason>` naming the owner's session, the usage gate or the sandbox (risk
+  report → `## 5. Size and time`, `## 6. Tool facts`); a fact skipped in a re-checked block takes that
+  mark. After the 2026-12-07 block (not re-checked) a new block `Checked <build date> with` those
+  versions holds lookups 1, 2, 4, 6, 7 (`ref`; the repo-root README fallback; symlinks not flagged;
+  unknown source keys pass `--strict`; `commit-tree` ignoring `commit.gpgsign` on 2.43.0; `installPath`,
+  the 14-day cleanup; icon size unchecked). A fact no longer true is rewritten, 2026-11-06's "not in v1"
+  goes. `test_the_tool_facts_name_the_reviewer` keeps its `Checked 2026-11-01`-to-`2026-11-02` slice,
+  gains the new `Checked` line and, unflattened, asserts the line after the first blank line past each
+  of the 12 starts `Re-checked <date> with Claude Code 2.1.337` or `Not re-checked at 2.1.337:` (a
+  bullet today: fails before the build). Step 3's simplifications: one dated `docs/PROPOSALS.md` line
+  each (decision 6; `AGENTS.md` → "How changes are made", "What a run notes").
 
 ### Decisions (the owner, 2026-12-07)
 
