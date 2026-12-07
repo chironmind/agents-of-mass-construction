@@ -20,7 +20,7 @@ Paths below are from the repo root (the areas: `AGENTS.md` → "Areas and who ed
 | `claude/.claude-plugin/plugin.json` | Plugin manifest (`name: amc`) |
 | `common/defaults.json`, `claude/defaults.json` | Default limits and settings: the common ones, then this host's (models, roles, design, usage), merged by `amc_check.py --host`; a project's `amc.json` overrides them |
 | `claude/skills/<command>/SKILL.md` | The commands: `intake`, `spec`, `plan`, `briefs`, `build`, `merge`, `pbbm` (those four in order), `settings`. Thin entry points: plugin root, common root, host file, the procedure, and `$ARGUMENTS` where the command takes one |
-| `claude/agents/` | `amc-writer`, `amc-builder`, `amc-checker`, `amc-scout` and `amc-designer`, seen as `amc:amc-*` when loaded |
+| `claude/agents/` | `amc-writer`, `amc-builder`, `amc-checker`, `amc-scout`, `amc-designer` and `amc-reviewer`, seen as `amc:amc-*` when loaded |
 | `common/reference/session.md` | The orchestrator session: the loop, project setup, run lock, resume, questions, the page, clearing context at the end of each stage |
 | `claude/reference/host-claude.md` | The host file for Claude Code: how each host action is done (ask, subagents, review laps, the page, usage, clear, design, project files, models) |
 | `claude/reference/host-claude-stops.md` | The host file's part read at a stop and after its approval |
