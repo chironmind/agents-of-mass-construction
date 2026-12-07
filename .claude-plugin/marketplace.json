@@ -1,0 +1,18 @@
+{
+  "name": "amc",
+  "owner": {
+    "name": "ChironMind"
+  },
+  "description": "Spec-driven development with an audit trail: Claude Code orchestrates and builds through subagents, Codex reviews, and every decision stays queryable in committed markdown.",
+  "plugins": [
+    {
+      "name": "amc",
+      "description": "Spec-driven development with an audit trail: Claude Code orchestrates and builds through subagents, Codex reviews, and every decision stays queryable in committed markdown.",
+      "source": {
+        "source": "github",
+        "repo": "chironmind/agents-of-mass-construction",
+        "ref": "claude-package"
+      }
+    }
+  ]
+}
