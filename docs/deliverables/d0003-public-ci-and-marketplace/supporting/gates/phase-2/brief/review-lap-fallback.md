@@ -43,3 +43,29 @@ G1-2 [minor] docs/deliverables/d0003-public-ci-and-marketplace/phase-2/wave-3/re
 G1-3 [minor] docs/deliverables/d0003-public-ci-and-marketplace/phase-2/wave-3/review-lap-fallback.md:29 — The reason text for the non-zero `codex exec` trigger is the brief's own choice, and the brief does not say so. It is also spelled two ways: `<command and exit>` for trigger 3, `<failed command and exit>` for trigger 1 and in §1's reason list. The test says "every Claude-lap reason string … exactly as spelled" and asserts only `Codex cannot run`. Evidence: code path. The plan's Design leaves trigger 3's reason open and lists only `Codex cannot run: <failed command and exit>`. Reusing that string fits the design. Origin: new in this work. Change: use the one spelling `Codex cannot run: <failed command and exit>` for triggers 1 and 3, say once that trigger 3's reason is the brief's choice (the plan gives none), and assert the full string.
 
 G1-4 [minor] docs/deliverables/d0003-public-ci-and-marketplace/phase-2/wave-3/review-lap-fallback.md:57 — The "Verified tool facts" entry is not what the plan's row says ("a dated entry with lookup 1"), and the brief does not say so. It adds lookup 2 and 3 content (docs from curl) and lookup 6 content (`perTurnEffort`, `requestedModel`, record types) under the header "python3 over this repo's transcripts". That header misdescribes the docs-derived facts. The closing sentence, "add `amc-reviewer` to this entry list", is ambiguous: "this entry" is the new entry, but the list at lines 93-95 is in the 2026-11-01 entry. The wave-2 reviewer-agent brief updates only the Layout row, not that list. Evidence: code path, comparing the row, the lookups and the wave-2 brief. The extension fits the Design, which cites lookups 2 and 3 under "Read-only by text". Origin: new in this work. Change: say the entry carries lookups 1-3 and 6 by choice; make the header cover both sources (transcripts via python3, docs via curl) or split into two dated lines; replace the last sentence with "add `amc:amc-reviewer` to the 2026-11-01 entry's list of plugin agents (lines 93-95), since wave 2 does not".
+
+## Round 2 (recheck)
+
+- Checked: this commit
+- Send-backs: 0 of 2, revision: minor fix of lap 1
+- Commands before the checker: `frontmatter` ok; `caps` ok; the `test` value decoded with `json.loads` and parsed with `bash -n -c`: ok
+- Diff: `git diff 6cf458d -- docs/deliverables/d0003-public-ci-and-marketplace/phase-2/wave-3/review-lap-fallback.md`; notes given: G1-1 to G1-4
+
+read: diff
+
+I read only the fix's diff, as the recheck requires. It settles all four open notes, and I found no new note on a changed line.
+
+- G1-1 [minor] resolved. The new "Further tests" bullet asserts each item the note listed:
+  - the Claude reviewer bullet's four paths and `writes only`;
+  - `not run` beside `budget --codex-laps` under `always`;
+  - the Preflight bullet's `tells the user what failed` and `Claude reviewer takes the laps`;
+  - `session.md` keeping `AMC v1 requires the reviewer` with the replaced sentence gone;
+  - Settings holding `reviewer` and `claude_reviewer` with `top level`;
+  - the Usage bullet's citation text;
+  - the `claude/AGENTS.md` entry's `Checked 2026-12-07`, `agentId:` and `amc:amc-reviewer`, plus `amc:amc-reviewer` in the 2026-11-01 entry's plugin-agent list.
+  The brief also states that nothing is left untested on purpose.
+- G1-2 [minor] resolved. The order test names three exact strings: `codex --version`, `budget --codex-laps 1` and `` `codex exec` exits non-zero ``. It searches from the start of the "Who reviews" bullet. §1 places that bullet first and the kept Codex bullets after it, so no kept bullet can match earlier.
+- G1-3 [minor] resolved. Triggers 1 and 3 now both use `Codex cannot run: <failed command and exit>`. §1 says the reuse is this brief's choice because the plan gives trigger 3 no reason. The test asserts the full reason strings.
+- G1-4 [minor] resolved. §6 says the entry carries lookups 1-3 and 6 by this brief's choice. Its header now names both sources, transcripts via python3 and docs via curl. The closing sentence now says to add `amc:amc-reviewer` to the 2026-11-01 entry's plugin-agent list (lines 93-95), since wave 2 does not.
+
+pass
