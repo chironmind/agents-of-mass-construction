@@ -15,8 +15,8 @@ status: approved
 
 ## Task
 
-Add `author` to the plugin manifest, write the plugin's README, copy the owner's icon into the
-plugin folder, update `claude/AGENTS.md` (Layout rows, "Commands" sentence), and add the test class
+Add `author` to the plugin manifest, write the plugin's README, write the owner's icon into the
+plugin folder as a lossless re-encode of the owner's PNG, update `claude/AGENTS.md` (Layout rows, "Commands" sentence), and add the test class
 `PluginManifest` to `claude/tests/test_host_layer.py`. Write the test first and see it fail.
 
 ## Context
@@ -45,11 +45,18 @@ directory's checklist), `### Marketplace`.
   - the licence: MIT, file `LICENSE`.
   Terse; no path in it outside the repo. Use terms as `common/GLOSSARY.md` and
   `claude/GLOSSARY.md` define them.
-- `claude/.claude-plugin/icon.png` (new): copy `~/Downloads/amc-icon.png` byte for byte (`cp`).
-  Expected: PNG 1024 x 1024 RGB, 1,378,017 bytes, sha256
-  `03bf61b90345777885d46a9d8f070547e024d394fd5200a06800bafa330751df`. Check the sha256 of the
-  source before and of the copy after. **If the source is missing or its sha256 differs, stop and
-  report it; do not substitute another image.** Do not edit, resize or recompress it.
+- `claude/.claude-plugin/icon.png` (new): a lossless re-encode of `~/Downloads/amc-icon.png`, not
+  a copy: copied bytes hold a run-time name the leak check flags (decision record
+  `docs/deliverables/d0003-public-ci-and-marketplace/supporting/decisions/20261207T154136Z-build-phase-3-icon-lossless-reencode.md`).
+  - Before: the source is PNG 1024 x 1024 RGB, 1,378,017 bytes, sha256
+    `03bf61b90345777885d46a9d8f070547e024d394fd5200a06800bafa330751df`. **If it is missing or its
+    sha256 differs, stop and report it; do not substitute another image.**
+  - Re-encode with Python: decompress the source's IDAT chunks' data joined, recompress the result
+    with `zlib.compress(data, 6)` into one IDAT chunk, and write the PNG signature, the source's
+    IHDR unchanged, that one IDAT and IEND, each chunk with its CRC (`zlib.crc32`). No resizing
+    or other change.
+  - After: the new file's IDAT data decompressed equals the source's; it is 1,437,475 bytes,
+    sha256 `03e906c7b3bb9ffb754088ae4f5948eb2673d20669a3b64ea45f3bf6b85dc768` (re-encode sha256).
 - `claude/AGENTS.md`:
   - Layout table (lines 18-40): add a row for `claude/README.md` (the plugin's README, which is
     the package's README) and one for `claude/.claude-plugin/icon.png` (the listing icon, the
@@ -76,7 +83,9 @@ directory's checklist), `### Marketplace`.
     each of the eight command names above; `Codex`; `MIT`.
   - the icon: first 8 bytes `\x89PNG\r\n\x1a\n`; IHDR chunk type at bytes 12-16; width and height
     (big-endian `>II` at bytes 16-24) equal each other and lie in 512..2048; size under 2,000,000
-    bytes; sha256 equals the value above (written in the test as a literal).
+    bytes; sha256 equals the re-encode sha256 above,
+    `03e906c7b3bb9ffb754088ae4f5948eb2673d20669a3b64ea45f3bf6b85dc768` (a literal in the test),
+    never the source's.
   Fails on the current tree: the manifest test at `author` (KeyError), the README test and icon
   tests at the missing files (`FileNotFoundError`).
 - Whole-folder check afterwards (not in `test`): `claude plugin validate claude` exits 0.

@@ -119,3 +119,21 @@ Recheck, round 7: the change is applied as decided, and no new note.
    - I found no other statement of "codex only" scope in the plan that contradicts the root file.
 
 pass
+
+## Round 8 (recheck)
+
+- Checked: 9219485
+- Send-backs: 0 of 2, revision: user's edits
+- Commands before the checker: `frontmatter` ok; `caps` ok
+- Diff: `git diff 9219485^ 9219485 -- docs/deliverables/d0003-public-ci-and-marketplace/phase-3/plan.md`; notes given: none; evidence: the decision record `20261207T154136Z-build-phase-3-icon-lossless-reencode.md` and the brief `plugin-manifest-readme`'s icon item
+
+The diff matches the user's decision and the brief, so I raise no new note.
+
+- **Decision:** the plan now re-encodes the PNG losslessly instead of copying it. It cites the decision record and gives the leak-check reason. This is what the user chose, and the plan adds nothing beyond it.
+- **Brief agreement:** the plan and the brief agree on the method and the sha256 (03e906c7…dc768). Both say to confirm the source's sha256 first, stop and report if it differs, and write one IDAT at zlib level 6 with the same IHDR and pixels. Both keep the no `icon` field rule.
+- **Size:** the plan does not state the re-encode's 1,437,475 bytes. It keeps the "under 2 MB" test and the sha256 pin. This is an omission, not a contradiction, since the sha256 fixes the bytes.
+- **Stale copy wording:** no "byte for byte" or copy wording about the icon remains elsewhere in the plan. Its other icon mentions (the lookup-7 scratch icon, the `ICON_MISSING` finding, the row 1 and 3 descriptions) don't contradict the change.
+
+read: diff, docs/deliverables/d0003-public-ci-and-marketplace/supporting/decisions/20261207T154136Z-build-phase-3-icon-lossless-reencode.md, docs/deliverables/d0003-public-ci-and-marketplace/phase-3/wave-1/plugin-manifest-readme.md, docs/deliverables/d0003-public-ci-and-marketplace/phase-3/plan.md
+
+pass

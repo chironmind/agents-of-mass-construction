@@ -215,11 +215,11 @@ installed stops and reports it. `claude/AGENTS.md` → "At each new Claude Code 
 1. **Icon: a PNG** (`docs/deliverables/d0003-public-ci-and-marketplace/supporting/decisions/20261207T134515Z-plan-phase-3-icon.md`,
    path in `docs/deliverables/d0003-public-ci-and-marketplace/supporting/decisions/20261207T135132Z-plan-phase-3-icon-path.md`):
    `~/Downloads/amc-icon.png`, PNG 1024 x 1024 RGB, 1,378,017 bytes, IHDR, IDAT, IEND only, sha256
-   `03bf61b90345777885d46a9d8f070547e024d394fd5200a06800bafa330751df` (re-read here). Row 1 copies
-   it byte for byte to `claude/.claude-plugin/icon.png` (no `icon` field), confirming the sha256
-   (moved or different: it stops and reports); its test checks the signature, a square IHDR of 512
-   to 2048 px, under 2 MB (the fix text; lookup 7) and the sha256. Row 3: no directory findings,
-   `--strict` exit 0. It is the listing icon from the first portal save.
+   `03bf61b90345777885d46a9d8f070547e024d394fd5200a06800bafa330751df` (re-read here). Row 1 confirms that sha256 (moved or different: it stops
+   and reports), then writes its lossless re-encode (same IHDR and pixels, one IDAT at zlib level 6) to `claude/.claude-plugin/icon.png` (no `icon`
+   field), as the copied bytes hold a run-time name the leak check flags (`docs/deliverables/d0003-public-ci-and-marketplace/supporting/decisions/20261207T154136Z-build-phase-3-icon-lossless-reencode.md`).
+   Its test checks the signature, a square IHDR of 512 to 2048 px, under 2 MB (the fix text; lookup 7) and the re-encode's sha256
+   `03e906c7b3bb9ffb754088ae4f5948eb2673d20669a3b64ea45f3bf6b85dc768`. Row 3: no directory findings, `--strict` exit 0. It is the listing icon from the first portal save.
 2. **Tool facts: marked not re-checked** (`docs/deliverables/d0003-public-ci-and-marketplace/supporting/decisions/20261207T134515Z-plan-phase-3-tool-facts.md`):
    row 6 re-checks by docs, binary strings, `plugin details`, git, `claude -p` in a scratch repo in
    its temp folder, one small `codex exec --json -s read-only --output-schema` probe after the usage
