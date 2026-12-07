@@ -181,8 +181,9 @@ else names the incident that justifies it, or it goes.
   never works around a safeguard. When the risk check runs is a setting.
 - **RULE-30 Usage is checked.** Before each batch of subagents or review laps, the orchestrator
   checks the usage windows its edition's addendum names against the settings, reporting any it
-  cannot read as unknown; a batch that would not fit is not started. A stop saves the work: it commits the work in progress with a handoff note and
-  gives the one-line command that resumes it. Token use is reported only when the user asks.
+  cannot read as unknown; a batch that would not fit is not started. A stop saves the work: it
+  commits the work in progress with a handoff note and gives the one-line command that resumes it.
+  Token use is reported only when the user asks.
 - **RULE-31 One command runs a phase.** Plan, briefs, build and merge run in order for one
   deliverable from one command, pausing only for the questions RULE-4 allows and each stage's
   fresh context. A project-wide run lock keeps two runs from working at once. An interrupted run
