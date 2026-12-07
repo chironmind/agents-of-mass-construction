@@ -56,3 +56,21 @@ candidate issue: codex/tests untested with TMPDIR inside the repo — codex/test
 - Decision: docs/deliverables/d0003-public-ci-and-marketplace/supporting/decisions/20261207T072132Z-plan-phase-2-candidate-c6-claude-lap-on-progress-page.md
 
 candidate issue: a lap taken by the Claude reviewer can't be told apart on the progress page; trigger: any Claude lap; impact: the reviews panel shows laps and verdict only, not who reviewed; evidence: code path (`common/scripts/amc_check.py` `_reviews` → status `reviews`); origin: new functionality; recovery: the lap file's `reviewer:` field — `claude/templates/progress.html` and common status — not asked for by the spec — worth fixing when users want to see fallback laps on the page.
+
+## C7
+
+- Source: the plan writer's draft of phase 3's plan (plan stage, phase 3, 2026-12-07)
+- Where: `common/reference/session.md` → "Project setup" step 5; `claude/templates/project-agents.md`; `claude/templates/project-claude.md`
+- Disposition: open: to be fixed within scope or put to the user
+- Decision: none yet
+
+candidate issue: setup writes the absolute plugin root into a project's AGENTS.md and CLAUDE.md, and for a marketplace install that is `~/.claude/plugins/cache/<marketplace>/<plugin>/<version>/`, which Claude Code deletes 14 days after an update; trigger: a marketplace install followed by an update; impact: the project's `<check> status` line names a folder that is gone, and setup does not rewrite an existing AMC section; evidence: code path (plugin loading docs, "orphaned"; common/reference/session.md "Project setup" step 5); origin: new functionality; recovery: rewrite the AMC section by hand — common/reference/session.md, claude/templates/project-agents.md, claude/templates/project-claude.md — not in the spec's marketplace phase — worth fixing before the first marketplace release is announced
+
+## C8
+
+- Source: the plan writer's draft of phase 3's plan (plan stage, phase 3, 2026-12-07)
+- Where: `.github/workflows/ci.yml` → CI step "Install the CLIs"
+- Disposition: open: to be fixed within scope or put to the user
+- Decision: none yet
+
+candidate issue: CI installs Codex 0.172.0 while 0.174.0 is installed here; trigger: CI's Codex tests step; impact: the Codex suite in CI can differ from local runs; evidence: code path (.github/workflows/ci.yml "Install the CLIs", `codex --version`); origin: existing limitation; recovery: bump the pin — .github/workflows/ci.yml — the spec names only Claude Code's pin — worth fixing when Codex next adapts or at the next release re-check
