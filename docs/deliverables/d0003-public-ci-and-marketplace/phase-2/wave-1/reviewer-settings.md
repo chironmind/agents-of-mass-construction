@@ -8,7 +8,7 @@ effort: medium
 depends_on: []
 files: [common/scripts/amc_check.py, common/tests/test_amc_check.py, claude/defaults.json, claude/tests/test_settings.py]
 test: "cd common/tests && python3 -m unittest test_amc_check.Settings.test_claude_reviewer_always_passes test_amc_check.Settings.test_claude_reviewer_other_values_fail test_amc_check.Settings.test_reviewer_role_passes test_amc_check.Settings.test_review_fallback_is_an_unknown_setting && cd ../../claude/tests && python3 -m unittest test_settings.ClaudeSettings"
-status: approved
+status: merged
 ---
 
 # reviewer-settings
