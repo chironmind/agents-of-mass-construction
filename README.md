@@ -1,3 +1,5 @@
+![AMC: two robots build blocks and eat tokens](docs/images/readme-banner.jpg)
+
 # AMC
 
 Builder of worlds, devourer of tokens
