@@ -7,7 +7,7 @@ model: opus
 effort: high
 depends_on: [wave-1/plugin-manifest-readme, wave-1/marketplace-file]
 files: [tools/release_package.py, tools/test_release_package.py]
-test: "python3 -m unittest discover -s tools -p test_release_package.py"
+test: "cd tools && python3 -m unittest test_release_package.ReleasePackageTests"
 status: draft
 ---
 
@@ -33,8 +33,8 @@ for that version), or `git` or `python3` is missing. Standard library only.
 
 - CLI: `python3 tools/release_package.py --from <ref>`, run in the repo it is run in (a bare clone
   included: use `git rev-parse --git-dir`, no work tree needed). Constant `BRANCH = "claude-package"`
-  (equal to the marketplace file's `ref`, plan row 2). Prints the new commit's full sha and the line
-  `git push origin claude-package`. It never pushes, fetches or tags. `--from` missing, unresolvable,
+  (equal to the marketplace file's `ref`, plan row 2). Prints to stdout: line 1 the new commit's full
+  sha, line 2 `git push origin claude-package`. It never pushes, fetches or tags. `--from` missing, unresolvable,
   or a source with no `claude/` → non-zero exit, a message on stderr, no ref written.
 - Tree: read `git ls-tree -r -z <from>` (the commit's tree, never the working tree). Keep every entry
   under `claude/` at the package root (`claude/x` → `x`) and under `common/` as `common/…`
@@ -44,7 +44,7 @@ for that version), or `git` or `python3` is missing. Standard library only.
   guard code for `120000`/`160000` (none exist, lookup 5).
 - One rewrite: in files named `SKILL.md` directly under `skills/<name>/` only, every
   `${CLAUDE_PLUGIN_ROOT}/../common` becomes `${CLAUDE_PLUGIN_ROOT}/common` (8 files now:
-  `claude/skills/*/SKILL.md`, lines 7 and 12-14 in each, e.g. `claude/skills/intake/SKILL.md:8,13,14`).
+  `claude/skills/*/SKILL.md`; the lines vary by file, within 7-14, e.g. `claude/skills/intake/SKILL.md:8,13,14`).
   Every other blob is reused by sha, byte-identical (also `claude/reference/host-claude.md:12`, which
   keeps `../common`).
 - Commit by plumbing: `hash-object -w --stdin` for rewritten blobs; `GIT_INDEX_FILE` a temp file inside
@@ -86,7 +86,8 @@ and a body line `${CLAUDE_PLUGIN_ROOT}/../common/reference/x.md`; `claude/refere
 `claude/scripts/run.sh` mode `100755`; `claude/tests/t.py`; `common/reference/x.md`; `common/tests/t.py`;
 `LICENSE`; `README.md`; `codex/c.txt`; `docs/d.md`. Committed on `main`. Bare clone of it
 (`git clone --bare`), repo-local `user.name`/`user.email`/`commit.gpgsign false` set in the bare clone
-(a bare clone copies none, lookup 8), plus remote `origin` to a second `git init --bare` repo.
+(a bare clone copies none, lookup 8), plus `origin` (the clone already has it) repointed with `git remote set-url origin <path>` to a second
+`git init --bare` repo.
 
 ### Tests (each fails before the build: the script file does not exist, so every script run errors)
 
@@ -100,7 +101,7 @@ Expected values are written out by hand from the plan, not from the script's out
    `${CLAUDE_PLUGIN_ROOT}/../common` replaced by `${CLAUDE_PLUGIN_ROOT}/common` and nothing else; every
    other package blob equals its source blob byte for byte (`reference/r.md` keeps `../common`).
 4. **Root then child**: first run → `git rev-list --parents` shows a root commit (no parent); a source
-   change and a second run → a commit whose one parent is the first; the branch tip is the second;
+   change (committed in the source repo, pushed to the bare clone's `main` by path) and a second run → a commit whose one parent is the first; the branch tip is the second;
    the printed first line is that commit's sha and the push line is
    `git push origin claude-package`.
 5. **Message**: `git log -1 --format=%s` is `package: main <full sha of main>`; with `--from <that
@@ -142,4 +143,5 @@ the script reads main, never edits it); no test reads `tools/` outside `tools/te
 
 - `tools/release_package.py`: the release script (`--from <ref>`; builds and commits the package to
   `claude-package`; module constant `BRANCH`).
-- `tools/test_release_package.py`: its tests (class names the builder chooses; nine tests above).
+- `tools/test_release_package.py`: its tests (one class, `ReleasePackageTests`, holding the nine tests above; the `test` command names it, so a
+  missing file or class fails).

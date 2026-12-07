@@ -34,3 +34,17 @@ G1-3 [minor] docs/deliverables/d0003-public-ci-and-marketplace/phase-3/wave-2/re
   - `git clone --bare` already creates `remote.origin.url`, so `git remote add origin` would fail; the brief does not say whether to `set-url`.
   - The script never fetches, and the bare clone's `origin` is the second bare repo. So the brief does not say how the source change reaches the repo the script runs in (for example, commit in the source and `git push <bare clone> main`).
   Evidence: code path (`git clone --bare` config; the script's no-fetch rule). Origin: new in this work. — Say that `origin` is repointed with `remote set-url`, and that the second-run source change is committed in the source repo and pushed to the bare clone's `main` by path.
+
+## Round 2 (recheck)
+
+- Checked: this commit
+- Send-backs: 0 of 2, revision: fix of lap 1
+- Commands before the checker: `frontmatter` ok; `caps` ok; the `test` value decoded with `json.loads` and parsed with `bash -n -c`: ok (no `rm`)
+- Diff: `git diff 7638d83 -- docs/deliverables/d0003-public-ci-and-marketplace/phase-3/wave-2/release-script.md`; notes given: G1-1, G1-2, G1-3, and L1-2 (review lap 1)
+
+G1-1 resolved: line 47 now says the lines vary by file within 7-14 and keeps the intake example 8,13,14. The `git grep` output shows every file's `../common` lines inside 7-14.
+G1-2 resolved: the CLI paragraph now says line 1 of stdout is the sha and line 2 is `git push origin claude-package`, which matches test 4.
+G1-3 resolved: Fixture A now repoints the clone's existing `origin` with `git remote set-url origin <path>`. Test 4 now says the source change is committed in the source repo and pushed to the bare clone's `main` by path.
+L1-2 resolved for this brief: the frontmatter `test` is now `cd tools && python3 -m unittest test_release_package.ReleasePackageTests`. The Deliver section names the single class `ReleasePackageTests` holding all nine tests and says a missing file or class fails. Running from `tools` fits line 70, where the script path comes from `Path(__file__).resolve().parent`, so the cwd does not matter. I did not read the test bodies, so I did not check that they will sit in that class. The other three briefs named in L1-2 are outside this diff and I did not check them.
+No new notes.
+pass
