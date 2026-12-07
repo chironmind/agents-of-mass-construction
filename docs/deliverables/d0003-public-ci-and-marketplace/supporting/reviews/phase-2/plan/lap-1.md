@@ -53,3 +53,12 @@ Verdict: "ready", "ready with edits" or "not ready".
 ## Open findings
 
 1. **L1-1** **BLOCKING** — `docs/deliverables/d0003-public-ci-and-marketplace/phase-2/plan.md:189` — New planning contradiction, not a confirmed regression: every brief must run the global leftover check and return only the listed exceptions. However, wave 1 necessarily retains the host's “No fallback reviewer” and “no settings of its own” wording, whose removal belongs to wave 3 (lines 152–156). Neither occurrence is an allowed exception (lines 192–198). Following the plan therefore blocks earlier briefs or forces agents to edit files outside their assigned scope. **Fix:** Scope each brief's leftover check to its own removals, allowing explicitly identified occurrences owned by later briefs until those briefs land.
+
+## Outcome
+
+2026-12-07
+- L1-1: fixed in 4bed956 (the plan's `### Lines that stay`: each brief's leftover check covers only its own row's removals, with wave 3's occurrences allowed until it lands; gate 4 on phase-2/plan, pass). Checker-verified; lap 2 reviews it.
+- Gate notes: none open on phase-2/plan.
+- Laps used: 1 of 5; left: 4.
+- Reviewed commit: 1e13cd4. Fixed commit: 4bed956.
+- follow-up review: due
