@@ -69,3 +69,14 @@ The changed lines state the decision, its answer, c95f7b0 and ab8c5d7 correctly.
 
 notes:
 G3-1 [minor] docs/deliverables/d0003-public-ci-and-marketplace/phase-1/closeout.md:111 — The new entry records c95f7b0 and says the writer changed nothing else. It does not mention 038dae2, a later merge-stage commit that rewrapped one `common/CHARTER.md` RULE-30 line (whitespace only). Both closeout line 9 and this entry give c95f7b0 as the only charter-touching commit. So a reader who runs `git log` on the charter finds a second commit that the closeout never names. The section's own form records such corrections: c48fc7b and 9d32088 each have a "Small correction" entry. Evidence: code path, `git show --stat 038dae2` (common/CHARTER.md, 3 insertions and 2 deletions). Origin: new in this work. — Add a clause to the entry, or a "Small correction at the merge stage (038dae2)" bullet, saying that 038dae2 rewrapped `common/CHARTER.md` RULE-30 to the file's line width with whitespace and line breaks only. Line 9 can cite it too.
+
+## Round 4 (recheck)
+
+- Checked: this commit
+- Send-backs: 0 of 2, revision: user's edits
+
+G3-1 [minor] resolved
+
+Line 9 now cites 038dae2 as a later whitespace-only rewrap of a `common/CHARTER.md` RULE-30 line. A new "Small correction at the merge stage (038dae2)" bullet at line 112 records it. `git log main..HEAD` on the two charters lists only c95f7b0 and 038dae2, so the closeout now names both.
+
+pass

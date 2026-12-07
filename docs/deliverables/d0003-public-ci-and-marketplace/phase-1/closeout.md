@@ -6,7 +6,7 @@ phase: 1
 
 # Phase 1 closeout
 
-Every brief below passed the pre-review gate and Codex review within the 5-lap limit; none needed an extra lap. The user left no finding unfixed anywhere in the phase. No `## User decision` section exists in any lap file or gate record (`supporting/reviews/`, `supporting/gates/`); every user decision below is from a commit body or a decision record. `docs/PROPOSALS.md` is unchanged by the phase. The plan's `### Wording for the maintainer` (charter RULE-28 and RULE-30 in `common/CHARTER.md` and `claude/CHARTER.md`) was applied at the merge stage, at the maintainer's word, in c95f7b0 (decision record `docs/deliverables/d0003-public-ci-and-marketplace/supporting/decisions/20261207T001128Z-merge-phase-1-charter-wording.md`, ab8c5d7).
+Every brief below passed the pre-review gate and Codex review within the 5-lap limit; none needed an extra lap. The user left no finding unfixed anywhere in the phase. No `## User decision` section exists in any lap file or gate record (`supporting/reviews/`, `supporting/gates/`); every user decision below is from a commit body or a decision record. `docs/PROPOSALS.md` is unchanged by the phase. The plan's `### Wording for the maintainer` (charter RULE-28 and RULE-30 in `common/CHARTER.md` and `claude/CHARTER.md`) was applied at the merge stage, at the maintainer's word, in c95f7b0 (decision record `docs/deliverables/d0003-public-ci-and-marketplace/supporting/decisions/20261207T001128Z-merge-phase-1-charter-wording.md`, ab8c5d7); 038dae2 later rewrapped one `common/CHARTER.md` RULE-30 line, whitespace only.
 
 ## docs/deliverables/d0003-public-ci-and-marketplace/phase-1/wave-1/test-temp-folder-in-project.md
 
@@ -109,6 +109,7 @@ Every brief below passed the pre-review gate and Codex review within the 5-lap l
 - **Wave approvals** (each "Continue (Recommended)"): wave 1 (1f49e5b), wave 2 (067331f), wave 3 (978a3c5), wave 4 to the merge stage (332b059). No wave reported a candidate issue.
 - **Merge stage:** the user's answer on C4 (65baadb), below. Candidate C5 was measured, not asked.
 - **Charter wording (c95f7b0):** asked how to handle the plan's `### Wording for the maintainer` (charter RULE-28 and RULE-30 in `claude/CHARTER.md` and `common/CHARTER.md`), not yet applied; answer "Apply all four now (Recommended)": a writer put the plan's exact wording into both charters, changing nothing else (decision record `docs/deliverables/d0003-public-ci-and-marketplace/supporting/decisions/20261207T001128Z-merge-phase-1-charter-wording.md`, commit ab8c5d7).
+- **Small correction at the merge stage (038dae2):** rewrapped `common/CHARTER.md` RULE-30 to the file's line width (c95f7b0 left one 147-character line; the file's others are at most 98); whitespace and line breaks only.
 
 ## Known issues
 
