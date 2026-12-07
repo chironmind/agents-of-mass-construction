@@ -43,3 +43,23 @@ L1-2 resolved (for this brief). The test is now `cd claude/tests && python3 -m u
 The same finding also covers the other three briefs. I only checked this brief's diff, so their fixes need their own rechecks.
 
 pass
+
+## Round 3 (recheck)
+
+- Checked: 9219485
+- Send-backs: 0 of 2, revision: user's edits
+- Commands before the checker: `frontmatter` ok; `caps` ok
+- Diff: `git diff 9219485^ 9219485 -- docs/deliverables/d0003-public-ci-and-marketplace/phase-3/wave-1/plugin-manifest-readme.md`; notes given: none; evidence: the decision record `20261207T154136Z-build-phase-3-icon-lossless-reencode.md` and the plan's decision 1
+
+The diff matches the user's decision and the plan, and I have no new notes.
+
+- **Method:** the plan row says "one IDAT at zlib level 6" with the same IHDR and pixels. The brief says the same: the source's joined IDAT data recompressed with `zlib.compress(data, 6)` into one IDAT, the source's IHDR unchanged, and no other change.
+- **Size and sha256:** both agree with the plan. The size is 1,437,475 bytes, and the sha256 is 03e906c7b3bb9ffb754088ae4f5948eb2673d20669a3b64ea45f3bf6b85dc768.
+- **Source guard:** the brief keeps the source's size and sha256 as the "Before" check, with a stop-and-report if the source is missing or different.
+- **Test pin:** the test pins the re-encode sha256 as a literal and not the source's, as the plan says.
+- **Enough to act:** a builder can follow the re-encode steps. They name the chunks to write (PNG signature, IHDR, one IDAT, IEND), the CRC (`zlib.crc32`), the compression level and the check afterwards.
+- **Leftovers:** a grep of the brief found no remaining `cp` or "byte for byte" wording and no stale old sha256 in a pin.
+
+read: diff, docs/deliverables/d0003-public-ci-and-marketplace/supporting/decisions/20261207T154136Z-build-phase-3-icon-lossless-reencode.md, docs/deliverables/d0003-public-ci-and-marketplace/phase-3/plan.md
+
+pass
