@@ -177,7 +177,7 @@ def _name_list(value, where):
 def validate_settings(s):
     """Closed list of settings keys and their values."""
     top = {"send_backs", "review_laps", "caps", "models", "efforts", "stops", "risk_check",
-           "design", "usage", "roles", "progress_url"}
+           "design", "usage", "roles", "progress_url", "claude_reviewer"}
     for key in s:
         if key not in top:
             raise CheckError(f"amc.json: unknown key `{key}` (allowed: {sorted(top)})")
@@ -206,7 +206,7 @@ def validate_settings(s):
         if not _is_num(value) or not (0 <= value <= 100 if low_ok else 0 < value <= 100):
             raise CheckError(f"amc.json: `usage.{key}` must be a number in "
                              f"{'[0, 100]' if low_ok else '(0, 100]'}")
-    _closed_dict(s["roles"], {"design_writer", "writer", "checker", "scout"}, "roles")
+    _closed_dict(s["roles"], {"design_writer", "writer", "checker", "scout", "reviewer"}, "roles")
     for role, value in s["roles"].items():
         if not isinstance(value, dict) or set(value) != {"model", "effort"}:
             raise CheckError(f"amc.json: `roles.{role}` must have exactly `model` and `effort`")
@@ -216,6 +216,9 @@ def validate_settings(s):
             raise CheckError(f"amc.json: `roles.{role}.effort` must be one of {s['efforts']}")
     if "progress_url" in s and not (s["progress_url"] is None or isinstance(s["progress_url"], str)):
         raise CheckError("amc.json: `progress_url` must be text or null")
+    if "claude_reviewer" in s and not (isinstance(s["claude_reviewer"], str)
+                                       and s["claude_reviewer"] in ("fallback", "always")):
+        raise CheckError("amc.json: `claude_reviewer` must be one of ['fallback', 'always']")
 
 
 def load_settings(root, raw=False):

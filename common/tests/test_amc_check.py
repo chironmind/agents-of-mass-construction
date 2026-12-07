@@ -1416,6 +1416,23 @@ class Settings(TempDir):
         self.assertNotIn("review_fallback", self.passes({}))
         self.fails({"review_fallback": "never"})
 
+    def test_claude_reviewer_always_passes(self):
+        self.assertEqual(self.passes({"claude_reviewer": "always"})["claude_reviewer"], "always")
+        self.assertNotIn("claude_reviewer", self.passes({}))
+
+    def test_claude_reviewer_other_values_fail(self):
+        for value in ("sometimes", "Always", None, True):
+            self.assertIn("amc.json: `claude_reviewer` must be one of ['fallback', 'always']",
+                          self.fails({"claude_reviewer": value}))
+
+    def test_reviewer_role_passes(self):
+        data = self.passes({"roles": {"reviewer": {"model": "opus", "effort": "xhigh"}}})
+        self.assertEqual(data["roles"]["reviewer"], {"model": "opus", "effort": "xhigh"})
+        self.assertIn("amc.json: `roles.reviewer.model` must be one of ['sonnet', 'opus', 'haiku', 'fable']",
+                      self.fails({"roles": {"reviewer": {"model": "gpt", "effort": "xhigh"}}}))
+        self.assertIn("amc.json: `roles.reviewer` must have exactly `model` and `effort`",
+                      self.fails({"roles": {"reviewer": {"model": "opus", "effort": "xhigh", "extra": 1}}}))
+
     def test_bad_settings_fail(self):
         for override in [{"clear_context": "phase"}, {"caps": {"hurdles": 100}},
                          {"stops": ["deploy"]}, {"stops": ["plan", "plan"]},
