@@ -31,3 +31,12 @@ Extra change, `${CLAUDE_PLUGIN_ROOT}` "last checked 2.1.318": this holds. The 20
 R2-1 [minor] section 6 Evidence — "latest checks are Claude Code 2.1.337 (2026-12-07, transcript and subagent facts)" is fine, but the stale-list parenthetical covers only the `${CLAUDE_PLUGIN_ROOT}` fact and the skill and agent count. Its "older than 2.1.337 are stale" rule also makes the `${CLAUDE_PLUGIN_ROOT}` fact (2.1.318) stale, and the text doesn't say so. Evidence: code path, `claude/AGENTS.md` lines 200–203. Change: add "(stale: 2.1.318)" to that fact. This is optional and unrelated to the two notes.
 
 The frontmatter counts (`low: 4` and the surrounding lines) are outside this diff and I did not recount them.
+
+## Round 3 (recheck)
+
+- Checked: this commit
+- Send-backs: 0 of 2, revision: minor fix of round 2
+
+read: docs/deliverables/d0003-public-ci-and-marketplace/phase-3/risks.md (diff only), claude/AGENTS.md (lines 196-207)
+R2-1 resolved — "last checked 2.1.318, stale: 2.1.318" states clearly that the fact is stale. The repetition is redundant but not unclear, and it matches the 2.1.318 check recorded in claude/AGENTS.md.
+no new notes

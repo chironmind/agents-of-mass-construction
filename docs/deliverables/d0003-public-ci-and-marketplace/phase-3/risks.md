@@ -102,7 +102,7 @@ low: 4
   Claude Code 2.1.337 (2026-12-07, transcript and subagent facts) and Codex 0.172.0 (2026-12-03).
   Facts this plan relies on, and how they stand (those older than 2.1.337 are stale):
   `${CLAUDE_PLUGIN_ROOT}` substituted in `SKILL.md` text (the rewrite to `${CLAUDE_PLUGIN_ROOT}/common`
-  depends on it, last checked 2.1.318; the real-content test only proves the validator and the
+  depends on it, last checked 2.1.318, stale: 2.1.318; the real-content test only proves the validator and the
   check script, not a skill reading `common/reference` through the rewritten path); agents loading
   as `amc:amc-*` (`claude plugin validate claude --profile directory --json` today lists 8 skills and
   6 agents on 2.1.337, matching the plan's test numbers; the repo's 2026-11-06 fact, "8 skills, 5 agents"
