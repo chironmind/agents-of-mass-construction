@@ -47,3 +47,11 @@ candidate issue: the plan's cap is reached exactly (300 lines), so a later fix l
 - Decision: none: no issue found, no question asked
 
 candidate issue: codex/tests untested with TMPDIR inside the repo — codex/tests — a full run exceeded 2 minutes in this agent's shell, so not run — worth fixing before the Codex brief for phase 1 is built (unverified; new functionality; unknown recovery)
+
+## C6
+
+- Source: the plan writer's draft of phase 2's plan (plan stage, phase 2, 2026-12-07)
+- Where: `common/scripts/amc_check.py` `_reviews` → status `reviews`; `claude/templates/progress.html`
+- Disposition: open: not yet settled
+
+candidate issue: a lap taken by the Claude reviewer can't be told apart on the progress page; trigger: any Claude lap; impact: the reviews panel shows laps and verdict only, not who reviewed; evidence: code path (`common/scripts/amc_check.py` `_reviews` → status `reviews`); origin: new functionality; recovery: the lap file's `reviewer:` field — `claude/templates/progress.html` and common status — not asked for by the spec — worth fixing when users want to see fallback laps on the page.
