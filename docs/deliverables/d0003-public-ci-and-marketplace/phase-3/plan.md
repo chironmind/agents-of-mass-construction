@@ -2,7 +2,7 @@
 type: plan
 summary: Phase 3 (marketplace) - author, README and the owner's icon in the plugin, the repo's marketplace file pointing at branch claude-package, tools/release_package.py building that package offline with git plumbing and proving it passes the directory profile, install texts for both routes with project files naming no versioned plugin folder, then the release re-check last (risk questions, CI's Claude Code and Codex pins, tool facts); plus its Codex brief; the owner's six decisions applied.
 phase: 3
-status: draft
+status: approved
 ui: no
 ---
 
