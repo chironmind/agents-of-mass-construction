@@ -73,3 +73,14 @@ C10 fixed — GIT_CONFIG_NOSYSTEM=1 is now in the environment of every script ru
 Standing checks: the plan is 300 lines, at the cap. I found no absolute home path, user name, host name or non-noreply email in the diff. The tests use no behaviour that differs between 2.43.0 and 2.56.1 on my reading.
 no new notes
 Scratch folder removed.
+
+## Round 5 (recheck)
+
+- Checked: this commit
+- Send-backs: 0 of 2, revision: fix of lap 1
+
+read: docs/deliverables/d0003-public-ci-and-marketplace/phase-3/plan.md (the diff and its context), docs/deliverables/d0003-public-ci-and-marketplace/supporting/decisions/20261207T134515Z-plan-phase-3-tool-facts.md, claude/AGENTS.md (the `Checked` lines and the start of two blocks), diff
+L1-1 resolved. The skip is now a legal outcome. Each of the 12 blocks ends in `Re-checked …` or `Not re-checked at 2.1.337: <reason>`, and the test accepts either. I did not open `risks.md` or `test_host_layer.py`, so that reasoning rests on the plan's own text.
+Addition (a fact skipped in a re-checked block takes the mark): consistent with decision 2 and the owner's "keep their dates, marked needs the owner's session". It extends the mark from whole blocks to single facts and the plan names no test for it. That is a minor gap, not a change the owner did not ask for.
+N5-1 [minor] plan.md:204-211 — Placement conflict. The test asserts "the next non-blank line after each of the 12" `Checked` lines starts with the mark. In `claude/AGENTS.md` each `Checked` line heads a block, and its bullets follow it (lines 85-92 and 105-110 show this). Some `Checked` lines wrap onto a second line, for example 141-142. The mark "followed by" a block would then fall after the bullets, where the test cannot find it. A mark placed right after the `Checked` line would split a wrapped line. A builder cannot satisfy both — evidence: code path in the AGENTS.md layout. Fix: say where the mark goes, for example "on its own line directly after the `Checked` line's paragraph", and have the test look there.
+Standing checks: the plan is exactly 300 lines, at the cap. The test fails before the build, since no mark exists yet. The plan assigns no work to the session. I found no home path, user name or non-noreply email in the diff. The decision 2 wording is still faithful to the owner's answer.

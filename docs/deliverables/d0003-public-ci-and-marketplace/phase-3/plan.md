@@ -194,20 +194,21 @@ installed stops and reports it. `claude/AGENTS.md` → "At each new Claude Code 
   `@anthropic-ai/claude-code@2.1.337` (spec → `### Marketplace`) and `@openai/codex@0.174.0`
   (decision 5). No new test: no incident ties the two files; `RisksReport` pins only the keys
   and passes unchanged, and the brief reads both pins with `git grep`.
-- Row 6: "Verified tool facts" re-checked as decision 2 says. The section has no headings; it
-  dates facts on paragraph lines `Checked <date> with …` (two `Checked <date> on …`). The 12 older
-  than phase 2's `Checked 2026-12-07 with Claude Code 2.1.337` (`claude/AGENTS.md` lines 85-268
-  today) keep their words, each followed by a new line `Re-checked <build date> with Claude Code
-  2.1.337 and Codex CLI 0.174.0.`; the 2026-12-07 block is not re-checked. A fact that no longer
-  holds is rewritten, the 2026-11-06 fact's "not in v1" goes; a new `Checked <build date> with
-  Claude Code 2.1.337 and Codex CLI 0.174.0` block after the 2026-12-07 one holds lookups 1, 2,
-  4, 6 and 7's facts (`ref`; the repo-root README fallback; symlinks not flagged; unknown source
-  keys pass `--strict`; `commit-tree` ignoring `commit.gpgsign` on 2.43.0; `installPath` and the
-  14-day cleanup; icon size not checked). Step 3's simplifications go to `docs/PROPOSALS.md`, one
-  dated line each (decision 6; `AGENTS.md` → "How changes are made", "What a run notes").
-  `test_the_tool_facts_name_the_reviewer` slices between the `Checked 2026-11-01` and `Checked
-  2026-11-02` lines, which stay; it gains the new block's `Checked` line and a check that each
-  `Checked` line before `Checked 2026-12-07` is followed by its `Re-checked … 2.1.337` line.
+- Row 6: "Verified tool facts" re-checked as decision 2 says. Facts are dated on paragraph lines
+  `Checked <date> with …` (two `… on …`), no headings. The 12 before phase 2's `Checked 2026-12-07
+  …` (`claude/AGENTS.md` lines 85-268) keep their words, each followed by one new line: `Re-checked
+  <build date> with Claude Code 2.1.337 and Codex CLI 0.174.0.`, or `Not re-checked at 2.1.337:
+  <reason>` naming the owner's session, the usage gate or the sandbox (risk report → `## 5. Size and
+  time`, `## 6. Tool facts`); a fact skipped in a re-checked block takes that mark. After the
+  2026-12-07 block (not re-checked) a new block `Checked <build date> with` those versions holds
+  lookups 1, 2, 4, 6, 7 (`ref`; the repo-root README fallback; symlinks not flagged; unknown source
+  keys pass `--strict`; `commit-tree` ignoring `commit.gpgsign` on 2.43.0; `installPath`, the 14-day
+  cleanup; icon size unchecked). A fact no longer true is rewritten, 2026-11-06's "not in v1" goes.
+  `test_the_tool_facts_name_the_reviewer` keeps its `Checked 2026-11-01`-to-`2026-11-02` slice,
+  gains the new `Checked` line, and asserts the next non-blank line after each of the 12 starts
+  `Re-checked <date> with Claude Code 2.1.337` or `Not re-checked at 2.1.337:`, either (none today:
+  it fails before the build). Step 3's simplifications: one dated `docs/PROPOSALS.md` line each
+  (decision 6; `AGENTS.md` → "How changes are made", "What a run notes").
 
 ### Decisions (the owner, 2026-12-07)
 
@@ -220,11 +221,10 @@ installed stops and reports it. `claude/AGENTS.md` → "At each new Claude Code 
    to 2048 px, under 2 MB (the fix text; lookup 7) and the sha256. Row 3: no directory findings,
    `--strict` exit 0. It is the listing icon from the first portal save.
 2. **Tool facts: marked not re-checked** (`docs/deliverables/d0003-public-ci-and-marketplace/supporting/decisions/20261207T134515Z-plan-phase-3-tool-facts.md`):
-   row 6 re-checks by docs, binary strings, `plugin details`, git, `claude -p` in a scratch repo
-   in its temp folder, one small `codex exec --json -s read-only --output-schema` probe after the
-   usage gate; screen facts (Remote Control on the phone, plan mode's clear-context approval,
-   Artifacts, the design artifact) keep their dates, marked `Not re-checked at 2.1.337: needs the
-   owner's session`.
+   row 6 re-checks by docs, binary strings, `plugin details`, git, `claude -p` in a scratch repo in
+   its temp folder, one small `codex exec --json -s read-only --output-schema` probe after the usage
+   gate; screen facts (Remote Control on the phone, plan mode's clear-context approval, Artifacts,
+   the design artifact) keep their dates, marked as row 6 says: `needs the owner's session`.
 3. **Install texts: both routes** (`docs/deliverables/d0003-public-ci-and-marketplace/supporting/decisions/20261207T134516Z-plan-phase-3-install-texts.md`):
    row 4 rewords "Clear", "Approve form", `project-claude.md` and `claude/GLOSSARY.md` "plugin
    root" to name the marketplace install (plain `claude`) and the local copy (`claude --plugin-dir
