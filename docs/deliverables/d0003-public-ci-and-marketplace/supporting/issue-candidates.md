@@ -70,7 +70,7 @@ candidate issue: setup writes the absolute plugin root into a project's AGENTS.m
 
 - Source: the plan writer's draft of phase 3's plan (plan stage, phase 3, 2026-12-07)
 - Where: `.github/workflows/ci.yml` → CI step "Install the CLIs"
-- Disposition: open: to be fixed within scope or put to the user
-- Decision: none yet
+- Disposition: fix within scope (the user's answer at the plan stage, 2026-12-07: "Bump in this phase (Recommended)"): phase 3's release re-check brief sets CI's Codex install to 0.174.0
+- Decision: docs/deliverables/d0003-public-ci-and-marketplace/supporting/decisions/20261207T133122Z-plan-phase-3-candidate-c8-ci-codex-pin.md
 
 candidate issue: CI installs Codex 0.172.0 while 0.174.0 is installed here; trigger: CI's Codex tests step; impact: the Codex suite in CI can differ from local runs; evidence: code path (.github/workflows/ci.yml "Install the CLIs", `codex --version`); origin: existing limitation; recovery: bump the pin — .github/workflows/ci.yml — the spec names only Claude Code's pin — worth fixing when Codex next adapts or at the next release re-check
