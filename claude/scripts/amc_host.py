@@ -15,6 +15,9 @@ looks for:
     codex-meta --session ID --out FILE    a Codex review lap's metadata for `review --meta`: the
                                           provider, session, and the model and effort Codex's
                                           session file records
+    claude-meta --agent ID --out FILE     a Claude reviewer lap's metadata for `review --meta`: the
+                                          provider, agent id, and the model and effort its subagent
+                                          transcript records
   usage_status(root)                    the one usage window (Codex's weekly) for `status`
 
 It has no `effective_settings` or `git` hook: the common defaults apply.
@@ -42,7 +45,7 @@ COMMAND_PREFIX = "/amc:"
 # A launch's description starts with its stage, then ":" and its role, model and effort, or ends there
 # (docs/supporting/launches-and-usage/plan.md, design 3); applied with match, so a label counts by its start.
 STAGE_DESCRIPTION = re.compile(r"amc (intake|spec|plan|briefs|build|merge)( phase \d+)?(?=:|\Z)")
-BUDGET_ROLES = ("design_writer", "writer", "checker", "scout", "builder")
+BUDGET_ROLES = ("design_writer", "writer", "checker", "scout", "builder", "reviewer")
 # The gate's learning (docs/supporting/launches-and-usage/plan.md, design 4). project-a, 2026-11-07: one
 # writer pair of +4 made a writer "4%" and refused 26 writers; this repo, 2026-11-14 to 19: a lap pair
 # spanning 59 hours made a Codex lap "39.5%".
@@ -540,6 +543,36 @@ def cmd_codex_meta(args):
     return []
 
 
+def claude_lap_meta(projects, root, agent_id):
+    """The model and effort a Claude reviewer lap ran with, from its subagent transcript: the first
+    `assistant` record carries `effort` and `message.model`. A later record never fills a gap."""
+    if not re.fullmatch(r"[0-9A-Za-z]{8,}", agent_id or ""):
+        raise CheckError(f"--agent must be a Claude subagent id, got {agent_id!r}")
+    files = sorted((Path(projects) / claude_slug(root)).glob(f"*/subagents/agent-{agent_id}.jsonl"))
+    if not files:
+        raise CheckError(f"no Claude subagent transcript for {agent_id} under {projects}")
+    meta = {"provider": "claude", "session_id": agent_id}
+    for d in _json_lines(files[-1]):
+        if d.get("type") != "assistant":
+            continue
+        message = d.get("message") if isinstance(d.get("message"), dict) else {}
+        for key, value in (("model", message.get("model")), ("effort", d.get("effort"))):
+            if isinstance(value, str) and value:
+                meta[key] = value
+        break
+    missing = [k for k in ("model", "effort") if k not in meta]
+    if missing:
+        raise CheckError(f"{files[-1]}: the transcript records no {' or '.join(missing)}")
+    return meta
+
+
+def cmd_claude_meta(args):
+    meta = claude_lap_meta(_usage_paths()["claude_projects"], args.root, args.agent)
+    Path(args.out).write_text(json.dumps(meta, indent=1) + "\n")
+    print(args.out)
+    return []
+
+
 def register(sub):
     """This host's subcommands, added to the common script's parser; returns name -> function."""
     p = sub.add_parser("usage")
@@ -556,4 +589,9 @@ def register(sub):
     p = sub.add_parser("codex-meta")
     p.add_argument("--session", required=True, help="the lap's Codex thread id")
     p.add_argument("--out", required=True)
-    return {"usage": cmd_usage, "budget": cmd_budget, "codex-meta": cmd_codex_meta}
+    p = sub.add_parser("claude-meta")
+    p.add_argument("--agent", required=True, help="the lap's Claude subagent id")
+    p.add_argument("--out", required=True)
+    p.add_argument("--root", default=".")
+    return {"usage": cmd_usage, "budget": cmd_budget, "codex-meta": cmd_codex_meta,
+            "claude-meta": cmd_claude_meta}
