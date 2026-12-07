@@ -61,3 +61,12 @@ None.
 ## Open findings
 
 None.
+
+## Outcome
+
+2026-12-07
+- L1-1: RESOLVED at lap 2 (fixed in 541e47a, gate 5 on phase-3/plan).
+- Gate notes: none open on phase-3/plan (N5-1 resolved at gate 6, bc0dcd3); none open on phase-3/risks (gate 3).
+- Laps used: 2 of 5; left: 3.
+- Reviewed commit: bc0dcd3. Fixed commit: none after the lap.
+- follow-up review: complete
