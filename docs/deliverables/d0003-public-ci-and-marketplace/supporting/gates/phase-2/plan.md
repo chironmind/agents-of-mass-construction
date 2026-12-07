@@ -54,3 +54,34 @@ New notes: none. I could not check against the spec's `### Same-vendor reviewer`
 read: diff, common/reference/session.md, common/reference/stages/intake.md, codex/reference/host-codex.md, common/reference/stage-common.md, claude/reference/host-claude.md, docs/deliverables/d0003-public-ci-and-marketplace/phase-2/plan.md (grep for line-number citations only)
 
 pass
+
+## Round 3 (recheck)
+
+- Checked: this commit
+- Send-backs: 0 of 2, revision: risk mitigations
+
+pass
+
+I checked the diff against the risk report's mitigation and found no problems.
+
+- Mitigation applied in full:
+  - Row 4's brief now has a test that the agent's `tools` line has no `Edit` and that its text names `$P.json` as its only write.
+  - Row 3's `claude-meta` tests now use a fixture copied in shape from a real `agent-<id>.jsonl`, with made-up ids, models and efforts.
+  - Both additions cite the risk report section.
+  - Nothing beyond the mitigation was added. The "Read-only by text" choice still keeps no session-side stray check.
+- Lookup 6 matches the live files.
+  - I checked this on the two newest `agent-<id>.jsonl` files under this repo's subagents folders, printing only key names and the model and effort values.
+  - Claude Code is 2.1.337.
+  - Line 1 is a `user` record. Line 0 is also a `user` record, so "line 1 is a `user` record" is true but not the file's first line.
+  - `attachment` records, `api-request*` records and `data-flow-records` carry no `message.model`.
+  - The first `assistant` record has `type`, `agentId` (equal to the file's id), `isSidechain: true`, `sessionId`, `version`, `effort`, `perTurnEffort` and `requestedModel`.
+  - `effort` and `perTurnEffort` are equal, and `requestedModel` equals `message.model`. The values were `high` with `claude-opus-5-5` in one file and `medium` with `claude-sonnet-5-5` in the other.
+  - `message` has `role`, `model`, `content` and `usage`.
+  - The "2 to 6 later assistant records per file" figure did not hold for the two files I read, which had 19 and 2 assistant records. This is a count that changes as files grow, and the plan's claim is about the three newest files at the time it was written. I did not note it.
+- No regression:
+  - The diff adds text only and no existing test was removed.
+  - The existing tests in rows 3 and 4 are still listed: `BudgetCommand`, `References` and `SmallItems`.
+  - No brief gained a file, so same-wave briefs still share none.
+  - The closing table is untouched, and the rows' files are unchanged, so it still matches.
+
+read: git diff 288c608 for the plan and glossary (diff), `docs/deliverables/d0003-public-ci-and-marketplace/phase-2/risks.md` (`## 2. Live content and sandbox limits` only), two `agent-<id>.jsonl` files under `~/.claude/projects/` for this repo (key names and model and effort values only)

@@ -77,7 +77,8 @@ or the usage gate stops it").
   report names a Claude reviewer's tokens `reviewer` from its `agentType`
   (`claude/scripts/amc_host.py:153-192`); `common/GLOSSARY.md` "reviewer", common RULE-3 allow it.
 - **Read-only by text.** Plugin subagents ignore `permissionMode` (lookup 2): the reviewer is
-  limited by its `tools` line and its file, as `amc-checker` is. No stray check: no incident.
+  limited by its `tools` line and its file, as `amc-checker` is; row 4's test pins both. No stray
+  check: no incident.
 
 ### Lookups (2026-12-07)
 
@@ -98,6 +99,13 @@ or the usage gate stops it").
 5. Codex couples to none of the common text or keys this phase touches: `git grep` of `codex/tests`
    and `codex/scripts` for `allowed: [`, `progress_url`, `stage-common`, `Usage gate`: none.
    `codex/scripts/amc_manage.py:112-127` calls common `validate_settings`, which only gains optional keys.
+6. Claude Code 2.1.337, python3 printing only key names and the model and effort values of the
+   three newest `agent-<id>.jsonl` under this repo's `~/.claude/projects/<slug>/*/subagents/`:
+   line 1 is a `user` record; `attachment`, `api-request*` and `data-flow-records` records carry
+   no `message.model`; the first `assistant` record has top-level `type`, `agentId` (the file's
+   id), `isSidechain: true`, `sessionId`, `version`, `effort`, `perTurnEffort` and
+   `requestedModel` (both equal to `effort` and `message.model` there), and `message` with `role:
+   assistant`, `model`, `content`, `usage`; later assistant records follow (2 to 6 per file).
 
 ### Rows
 
@@ -124,18 +132,23 @@ or the usage gate stops it").
    path option; `BUDGET_ROLES` (45) gains `reviewer`; the docstring (1-20) names `claude-meta`.
    Tests in `claude/tests/test_usage.py`: a new `ClaudeMeta` class beside `CodexMeta` (512-555):
    reads model and effort, output passes `core.validate_meta`, no file or no effort fails, a hidden
-   path option is refused; `BudgetCommand` (384-510): `--role reviewer --count 1` prints the
+   path option is refused; its fixture `agent-<id>.jsonl` is copied in shape from a real one
+   (lookup 6: a `user` line, then an `attachment` line, then the first `assistant` record with
+   those keys, then a later one), with made-up ids, models and efforts (risk report → `## 2. Live
+   content and sandbox limits`); `BudgetCommand` (384-510): `--role reviewer --count 1` prints the
    unknown line, exit 0.
 4. **reviewer-agent.** New `claude/agents/amc-reviewer.md`: `name: amc-reviewer`, a description
    ending "not for general use", `tools: Read, Glob, Grep, Bash, Write`; the task's four paths;
    the prompt is its authority, it reads only what the prompt lists; "this worktree" is the
    directory its task gives, git run as `git -C <dir>`; Bash only for read-only commands, no
-   suite or check; writes only the reply, one JSON object valid against the schema; the paths
-   paragraph with "the output of `pwd`"; nothing under `/tmp`, "the scratchpad directory Claude
-   Code names" included; ends `reply: <path>`. `claude/reference/host-claude.md` → "Subagent"
+   suite or check; writes only the reply `$P.json`, one JSON object valid against the schema; the
+   paths paragraph with "the output of `pwd`"; nothing under `/tmp`, "the scratchpad directory
+   Claude Code names" included; ends `reply: <path>`. `claude/reference/host-claude.md` → "Subagent"
    adds `amc:amc-reviewer` and role `reviewer`; `claude/AGENTS.md` → "Layout", the `claude/agents/`
-   row, adds `amc-reviewer`. Tests in `claude/tests/test_host_layer.py`; its glob tests
-   (`References`, `SmallItems` 389-398) then cover the new file.
+   row, adds `amc-reviewer`. Tests in `claude/tests/test_host_layer.py`, among them: the agent's
+   `tools` line has no `Edit`, and its text names `$P.json` as its only write (risk report → `## 2.
+   Live content and sandbox limits`); its glob tests (`References`, `SmallItems` 389-398) then
+   cover the new file.
 5. **review-lap-fallback.** `claude/reference/host-claude.md` → "Review lap": the Design's
    "Who reviews" to "Neither can review", replacing its last bullet "No fallback reviewer…"; →
    "Usage": the reviewer's gate and `claude-meta`'s one read; → "Settings": the Design's
