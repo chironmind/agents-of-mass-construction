@@ -93,3 +93,29 @@ Standing checks: the plan is exactly 300 lines, at the cap. The test fails befor
 read: diff, claude/AGENTS.md (lines 83-280), claude/tests/test_host_layer.py (test_the_tool_facts_name_the_reviewer), docs/deliverables/d0003-public-ci-and-marketplace/phase-3/plan.md (grep only, for line count and privacy)
 N5-1 resolved. In `claude/AGENTS.md`, each of the 12 `Checked` paragraphs, wrapped ones included, is followed by a blank line and then a `- ` bullet. So the first line after the first blank past each `Checked` line is a bullet today and the new test fails before the build. After the build, with the mark paragraph there, the rule and the test agree for all 12. The existing test flattens whitespace and takes `Plugin agents load as` up to the next " - "; the new mark paragraph sits before the first bullet and doesn't touch that slice, so it still holds.
 no new notes. plan.md is exactly 300 lines, at the cap. The only `@` hits are npm package pins and `owner/repo[@ref]`. No home path, user name, host name or non-noreply email.
+
+## Round 7 (recheck)
+
+- Checked: ea7e18f (the plan change, committed before this round)
+- Send-backs: 0 of 2, revision: the user's change of 2026-12-07 during the briefs stage (decision 20261207T152427Z-briefs-phase-3-codex-root-marketplace-file.md)
+- Commands before the checker: `frontmatter` ok; `caps` ok (300 lines, at the cap)
+- Diff: `git diff ea7e18f~1 ea7e18f -- docs/deliverables/d0003-public-ci-and-marketplace/phase-3/plan.md`; notes given: none (the user's decision)
+
+Recheck, round 7: the change is applied as decided, and no new note.
+
+1. Codex brief files: applied. Line 247-249 now reads "files under `codex/` plus the one repo-root file `.agents/plugins/marketplace.json`, which Codex creates", and cites the decision record by path. "Claude edits nothing in `codex/`" is kept.
+2. "Missing" bullet: applied. It calls "the marketplace (that root file)" and says `codex plugin marketplace add` clones the default branch, reads only its root, in the order `.agents/plugins/{marketplace,api_marketplace}.json`, then `{.claude-plugin,.cursor-plugin}/marketplace.json`, never `codex/`. That matches the record's facts. The record itself names only `.agents/plugins/marketplace.json` first and `.claude-plugin/marketplace.json` as the fallback. The fuller order is as supplied in the task.
+3. Scope: the diff touches only lines 244-272, inside `### Codex brief`. The diff stat shows only this file. `status` is not in the diff, so it is unchanged.
+4. Requirements kept, old against new:
+   - Directory look-up: kept, reworded to "checks read-only ... or records none".
+   - "Project files" match (C7, row 4): kept unchanged.
+   - "Not Codex's" list: `claude-package`, root `.claude-plugin/marketplace.json` and `tools/release_package.py` all kept.
+   - Root `AGENTS.md` and `README.md` wording goes to the maintainer: kept.
+   - Branch, script and source left to Codex: kept as "Where and how the package is built at release is Codex's to settle". The branch of its own (never `claude-package`) is kept.
+   - Breakage line: kept, with "no Codex test reads row 5's common file" and the `session.md` heading kept (lookup 5).
+5. `codex/` across the plan:
+   - Lines 78, 82 and 163-164 concern common files and the release script, so they don't conflict.
+   - Line 249 ("Claude edits nothing in `codex/`") is consistent.
+   - I found no other statement of "codex only" scope in the plan that contradicts the root file.
+
+pass
