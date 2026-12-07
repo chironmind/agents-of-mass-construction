@@ -8,7 +8,7 @@ effort: medium
 depends_on: [wave-1/reviewer-wording]
 files: [claude/agents/amc-reviewer.md, claude/reference/host-claude.md, claude/AGENTS.md, claude/tests/test_host_layer.py]
 test: "cd claude/tests && python3 -m unittest test_host_layer.ReviewerAgent test_host_layer.References test_host_layer.SmallItems test_host_layer.AgentReplies test_host_layer.Deliverables test_host_layer.ReviewLap.test_the_removed_route_is_named_nowhere"
-status: approved
+status: merged
 ---
 
 # reviewer-agent
