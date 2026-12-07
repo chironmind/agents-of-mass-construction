@@ -27,3 +27,31 @@ I also read the cited line ranges in `codex/scripts/amc_package.py`, `codex/.age
 
 notes:
 G1-1 [minor] docs/deliverables/d0003-public-ci-and-marketplace/phase-3/codex-brief.md:9 — Trigger: the plan wants `codex plugin marketplace add chironmind/agents-of-mass-construction`, with no `--ref`, to find the marketplace, and the brief leaves the marketplace file's place to Codex. The existing file is `codex/.agents/plugins/marketplace.json`, and today's install points `marketplace add` at the `codex/` folder (`codex/README.md:13`). An `owner/repo` add would need the file at the repo root or on the default branch, outside `codex/`. `files` allows only `codex/` paths, and the brief names no route if the place falls outside. Consequence: Codex could settle on a root-level file, find it is out of its `files`, and have no instruction. Evidence: code path, `codex/README.md:13` and `codex/.agents/plugins/marketplace.json:1-17` against Task item 1 and `files`. Origin: new in this work. — Change: add one sentence to Task item 1. If the marketplace file must sit outside `codex/` (a repo-root `.agents/plugins/marketplace.json`, say), Codex does not create it. It records the path and content in its plan and final message for the maintainer, as it does for root `AGENTS.md`/`README.md` wording, and either meets the install command another way or reports that it can't be met, with the reason.
+
+## Round 2 (recheck)
+
+- Checked: this commit
+- Send-backs: 0 of 2, revision: fix of lap 1
+- Commands before the checker: `frontmatter` with the Codex edition's host: ok; `caps` ok (135 lines); the `test` value decoded with `json.loads` and parsed with `bash -n -c`: ok (no `rm`)
+- Diff: `git diff 37d3c4c -- docs/deliverables/d0003-public-ci-and-marketplace/phase-3/codex-brief.md`; notes given: G1-1, and L1-3 (review lap 1)
+
+Round 2 recheck of phase-3/codex-brief
+
+G1-1 [minor] resolved. Task item 1 now says the marketplace file sits at the repo root of the default branch (`.agents/plugins/marketplace.json`). Codex does not create it, since `files` is `codex/` only. Codex records the path and content for the maintainer, and either meets the install command another way or reports that it cannot be met, with the reason.
+
+L1-3 [blocking] resolved. The brief now carries a "Discovery layout" fact in Context, and the allowed files are aligned with it. The new test class `CodexMarketplaceDiscovery` proves discovery and is required by name in `test`.
+- I re-ran `codex plugin marketplace add --help` (read-only). It confirms the source forms `owner/repo[@ref]`, `--ref` and `--sparse <PATH>`, repeatable.
+- I re-ran `strings` over the native binary. It shows all four manifest paths (`.agents/plugins/marketplace.json`, `.agents/plugins/api_marketplace.json`, `.claude-plugin/marketplace.json`, `.cursor-plugin/marketplace.json`) and the message "marketplace root does not contain a supported manifest".
+- Only the strings are checked. The lookup order, the clone at the root, the symlink refusal and the `ref`/`sha` behaviour come from the public source on main, which I did not re-fetch. The brief says so: it names the public source on main (not the 0.174.0 tag) and lists as unverified that a real `add` installs end to end and the `ref`/`sha` behaviour at 0.174.0. That is stated correctly as unverified, not as fact.
+
+Other checks:
+- `files` is unchanged and stays under `codex/` only.
+- `test` requires `CodexMarketplaceDiscovery` by name.
+- The test is offline and uses a temporary folder only. If it runs `codex`, `CODEX_HOME` is set under the temporary folder and a local fixture path is used.
+- The brief does not conflict with the plan's `### Codex brief`.
+
+I found no new notes.
+
+read: diff, docs/deliverables/d0003-public-ci-and-marketplace/phase-3/codex-brief.md (headings only), docs/deliverables/d0003-public-ci-and-marketplace/phase-3/plan.md (lines 244-271)
+
+pass

@@ -1,13 +1,13 @@
 ---
 type: brief
-summary: Codex's half of phase 3 (marketplace): a Codex package a remote marketplace fetches from its own branch of the public repo, found by `codex plugin marketplace add chironmind/agents-of-mass-construction`; a read-only look-up of OpenAI's plugin directory and what it requires, met in `codex/plugin.json` or recorded as none; and "Project files" naming the roots by how to find them when the installed copy sits in a folder an update removes.
+summary: Codex's half of phase 3 (marketplace): a Codex package a remote marketplace fetches from its own branch of the public repo, found by `codex plugin marketplace add chironmind/agents-of-mass-construction` through a root `.agents/plugins/marketplace.json` (outside `codex/`, so recorded for the maintainer) with a discovery test; a read-only look-up of OpenAI's plugin directory and what it requires, met in `codex/plugin.json` or recorded as none; and "Project files" naming the roots by how to find them when the installed copy sits in a folder an update removes.
 phase: 3
 wave: 1
 model: gpt-6.1-sol
 effort: high
 depends_on: []
 files: [codex/scripts/amc_package.py, codex/scripts/amc_package_*.py, codex/.agents/plugins/marketplace.json, codex/plugin.json, codex/README.md, codex/reference/host-codex.md, codex/templates/project-agents.md, codex/tests/test_shared_runtime.py, codex/tests/test_host_layer.py]
-test: "T=\"$(python3 common/scripts/amc_check.py temp --label brief-test)\" && cd codex/tests && TMPDIR=\"$T\" PYTHONDONTWRITEBYTECODE=1 python3 -m unittest test_shared_runtime.CodexMarketplacePackage test_host_layer.CodexProjectRoots test_shared_runtime.Bundle test_host_layer.References"
+test: "T=\"$(python3 common/scripts/amc_check.py temp --label brief-test)\" && cd codex/tests && TMPDIR=\"$T\" PYTHONDONTWRITEBYTECODE=1 python3 -m unittest test_shared_runtime.CodexMarketplacePackage test_shared_runtime.CodexMarketplaceDiscovery test_host_layer.CodexProjectRoots test_shared_runtime.Bundle test_host_layer.References"
 status: draft
 ---
 
@@ -23,11 +23,15 @@ Delete what the edits leave without a caller. Do not edit `common/`, `claude/`, 
 
 1. **A remote package.** A package that a remote marketplace fetches, committed where the public
    repo serves it, on a branch of its own that is never `claude-package`, and a marketplace file
-   so `codex plugin marketplace add chironmind/agents-of-mass-construction` finds it. Where and
-   how it is built at release (the branch's name, the script, the marketplace file's place and
-   `ref`/`--sparse` use) is Codex's to settle in its plan; this brief does not choose. The release
-   step never pushes, fetches or tags (the owner pushes; spec → `## Non-goals`), and the package
-   holds no symbolic link or submodule.
+   so `codex plugin marketplace add chironmind/agents-of-mass-construction` (no `--ref`) finds it.
+   Discovery is fixed by Context "Discovery layout": Codex looks for the file at the repo root of
+   the default branch, `.agents/plugins/marketplace.json`, outside `codex/`. Codex does not create
+   it (`files` is `codex/` only); it records the path and content in its plan and final message
+   for the maintainer, as for root `AGENTS.md`/`README.md` wording, and either meets the install
+   command another way or reports that it cannot be met, with the reason. Still Codex's to settle
+   in its plan: the branch's name, the script, and the marketplace file's plugin `source` (`url`
+   or `git-subdir`, its `ref`). The release step never pushes, fetches or tags (the owner pushes;
+   spec → `## Non-goals`), and the package holds no symbolic link or submodule.
 2. **The directory.** Look up, with read-only commands (`codex plugin --help`, `codex plugin
    marketplace --help`, docs read, no write, no login), whether OpenAI's plugin directory exists
    and what it requires. If it exists, meet its requirements in `codex/plugin.json` (and the
@@ -56,7 +60,31 @@ Delete what the edits leave without a caller. Do not edit `common/`, `claude/`, 
   `codex/plugin.json:1-6` (`$schema`, `name`, `version`, `description`). Install from a clone:
   `codex/README.md:7-20` ("Install locally").
 - Fact: codex-cli 0.174.0 `codex plugin marketplace add` takes "a local path, owner/repo[@ref],
-  HTTPS Git URL, or SSH Git URL", with `--ref` and `--sparse` (`--help`, 2026-12-07).
+  HTTPS Git URL, or SSH Git URL", with `--ref` ("Git ref to fetch for Git marketplace sources") and
+  `--sparse <PATH>` ("Sparse checkout path for Git marketplace sources", repeatable) (`--help`,
+  2026-12-07).
+- Discovery layout (verified read-only, 2026-12-07): `owner/repo[@ref]` becomes
+  `https://github.com/owner/repo.git` cloned at `ref` (default branch when none); the manifest is
+  looked for at the clone's root, in order `.agents/plugins/marketplace.json`,
+  `.agents/plugins/api_marketplace.json`, `.claude-plugin/marketplace.json`,
+  `.cursor-plugin/marketplace.json`; none found: "marketplace root does not contain a supported
+  manifest"; a symlinked manifest or parent is refused. Sources: strings over the installed
+  native `codex` binary (the four relative paths, "failed to read marketplace file"); the public
+  openai/codex `codex-rs/core-plugins/src/marketplace.rs` (`MARKETPLACE_MANIFEST_RELATIVE_PATHS`,
+  `find_marketplace_manifest_path`) and `marketplace_add/source.rs` (`parse_marketplace_source`,
+  `stage_marketplace_source`), read with `curl -s` GET on main, not the 0.174.0 tag. So the
+  existing `codex/.agents/plugins/marketplace.json` is found only by a local-path add of `codex/`
+  (`codex/README.md:13`), never by `owner/repo`. A root `.claude-plugin/marketplace.json` (the
+  Claude side's) is found too, but only when no root `.agents/plugins/marketplace.json` exists.
+  A plugin entry's `source` is an object `local` (`path`), `url` (`url`, `path`, `ref`, `sha`) or
+  `git-subdir` (`url`, `path`, `ref`, `sha`), or `npm`; a git source needs a fetch from the
+  public remote. `--sparse` limits the checkout to its paths, so the manifest's directory must be
+  among them. Not verified, as no read-only command shows it: that a real `add` against the
+  public repo installs the package end to end, and the `ref`/`sha` behaviour at 0.174.0. Codex's
+  first step is to confirm these in its plan from the same sources; it may run `codex --version`
+  and the `--help` commands and read public pages with `curl -s` GET; it may not run
+  `codex plugin marketplace add` against any path or url outside a test's temporary
+  `CODEX_HOME`, `codex exec`, or anything that writes Codex's config or state.
 - The roots today: `codex/reference/host-codex.md:8-16` ("Plugin root": `<common-root>` is
   `common/` in the bundle or `../common` in the checkout); `:380-395` ("Project files");
   `codex/templates/project-agents.md:15-16` (status line uses `<common-root>` and
@@ -72,10 +100,18 @@ Delete what the edits leave without a caller. Do not edit `common/`, `claude/`, 
   - `CodexMarketplacePackage` in `codex/tests/test_shared_runtime.py`: the package branch is
     built in a fixture bare repo from a fixture source tree, its branch name is not
     `claude-package`, its tree holds the shared runtime and the manifest, no mode `120000` or
-    `160000`, no `tests/`; the marketplace file's source names `chironmind/agents-of-mass-construction`
+    `160000`, no `tests/`; the marketplace file's plugin source names `chironmind/agents-of-mass-construction`
     and that branch; the script leaves the source repo's and `origin`'s refs unchanged; the
     directory finding's outcome (a requirement met in `plugin.json`, or the record that there is
     none) as Codex's plan fixes it.
+  - `CodexMarketplaceDiscovery` in `codex/tests/test_shared_runtime.py`: offline, in a temporary
+    folder only; a fixture repo whose default branch holds the marketplace file at the verified
+    root path (`.agents/plugins/marketplace.json`) is found by the discovery rule (the four paths
+    in the order above, root of the checkout), parses, names the plugin, and its `source` resolves
+    to the package branch's tree; the file at `codex/.agents/plugins/marketplace.json` alone is
+    not found from the repo root; no symlink in it. If the test runs `codex`, Codex's home folder
+    (`CODEX_HOME`) is set under the temporary folder and a local fixture path is used, never the
+    public remote; its exact form is Codex's to choose in its plan.
   - `CodexProjectRoots` in `codex/tests/test_host_layer.py`: "Project files" says how the roots
     are named and, if the installed copy sits in a removable folder, the template names no
     absolute root; `References` still passes.
@@ -92,7 +128,8 @@ Delete what the edits leave without a caller. Do not edit `common/`, `claude/`, 
 ## New names
 
 - `CodexMarketplacePackage` (class, `codex/tests/test_shared_runtime.py`): package branch and marketplace tests.
+- `CodexMarketplaceDiscovery` (class, `codex/tests/test_shared_runtime.py`): marketplace discovery test.
 - `CodexProjectRoots` (class, `codex/tests/test_host_layer.py`): roots text tests.
-- The branch's name, the release script or function, and the marketplace file's place: Codex's to
+- The branch's name, the release script or function, and the plugin `source` in the marketplace file: Codex's to
   choose in its plan, none named here (any script as `codex/scripts/amc_package_*.py`, or in
   `amc_package.py`).
