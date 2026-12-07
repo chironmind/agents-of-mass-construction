@@ -45,3 +45,19 @@ Checks on the five decisions:
 - Decision 5 (C8): applied. The CI pin is bumped to 0.174.0 and the Claude Code pin to 2.1.337; `ci.yml` today has 2.1.333 and 0.172.0.
 Standing checks: the plan is 276 lines, under the cap of 300. No absolute home path, user name or email appears. Briefs in one wave share no file. The plan assigns no work to the session.
 no new notes
+
+## Round 3 (recheck)
+
+- Checked: this commit
+- Send-backs: 0 of 2, revision: risk mitigations
+- Redacted: the checker quoted this machine's user name and host name in N3-1; they are written here as `user@host` (the repo is public). The rest is word for word.
+
+read: docs/deliverables/d0003-public-ci-and-marketplace/phase-3/plan.md (diff and surrounding sections), docs/deliverables/d0003-public-ci-and-marketplace/supporting/decisions/20261207T140002Z-plan-phase-3-gate-note-n1-2-ideas-route.md, claude/AGENTS.md (grep of Checked lines and headings), claude/tests/test_host_layer.py (test_the_tool_facts_name_the_reviewer), git diff 73c04b8 -- plan.md docs/GLOSSARY.md
+
+N1-2 resolved — the owner's recorded answer is "Proposals list (Recommended)". Decision 6 records it, row 6 cites it, and `docs/PROPOSALS.md` is in brief 3's files.
+O2-1 resolved — row 6 now speaks of the `Checked <date> with …` paragraph lines. I counted 12 `Checked` lines before 2026-12-07, and the "lines 85-268" range fits. The test slice `Checked 2026-11-01` to `Checked 2026-11-02` is unaffected by the added `Re-checked` lines, because the capital "C" does not match "Re-checked".
+
+Mitigation applied faithfully: the tests set the identity in the bare clone, one run has an empty `HOME` and `GIT_CONFIG_GLOBAL=/dev/null`, and the script exits non-zero with git's message. Lookup 8 holds on this machine. I probed in `docs/supporting/temp/` with git 2.43.0 and empty `HOME`, `GIT_CONFIG_GLOBAL=/dev/null` and `LC_ALL=C`. `commit-tree` in a bare clone without identity exits 128 with `*** Please tell me who you are.`. The v2.56.1 string is unverified (I could not check it).
+The plan is 296 lines, under the cap. Brief 3's files hold the test that pins the section. I found no absolute path, user name or non-noreply email.
+
+N3-1 [minor] plan.md lookup 8 and the row 3 tests — the "bare clone without identity exits non-zero" test depends on git failing to auto-detect an identity. Git builds one from the passwd name and an FQDN hostname. On a runner where both resolve, `commit-tree` succeeds, the test fails, and the "missing identity" claim holds only in the environment checked. Evidence: code path in git's `ident.c`. Here the failure came from `user@host.(none)`, a bogus hostname; unverified for CI. Change: have that test also set `user.useConfigOnly=true` in the clone, which git 2.43.0 and 2.56.1 should handle alike (unverified). Then assert only a non-zero exit, no new ref and a non-empty stderr. The `Please tell me who you are` string would no longer appear, because the message differs under `useConfigOnly`.

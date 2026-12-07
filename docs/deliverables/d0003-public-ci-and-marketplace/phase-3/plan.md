@@ -1,6 +1,6 @@
 ---
 type: plan
-summary: Phase 3 (marketplace) - author, README and the owner's icon in the plugin, the repo's marketplace file pointing at branch claude-package, tools/release_package.py building that package offline with git plumbing and proving it passes the directory profile, install texts for both routes with project files naming no versioned plugin folder, then the release re-check last (risk questions, CI's Claude Code and Codex pins, tool facts); plus its Codex brief; the owner's five decisions applied.
+summary: Phase 3 (marketplace) - author, README and the owner's icon in the plugin, the repo's marketplace file pointing at branch claude-package, tools/release_package.py building that package offline with git plumbing and proving it passes the directory profile, install texts for both routes with project files naming no versioned plugin folder, then the release re-check last (risk questions, CI's Claude Code and Codex pins, tool facts); plus its Codex brief; the owner's six decisions applied.
 phase: 3
 status: draft
 ui: no
@@ -92,6 +92,11 @@ Scratch only in the folder `<check> temp --label package-lookup` made under
    with the install line and a generated 512 px PNG at `.claude-plugin/icon.png`, no `icon` field:
    `--profile directory --json` exit 0, `findings` and `advice` empty; `--strict` exit 0. A 400 px
    PNG drew no finding either. A 38-word README: `README_TRIVIAL`, blocking, exit 1.
+8. **Commit identity (git 2.43.0; risk report → `## 4. Missing tools`).** `git clone --bare` of a
+   repo with repo-local `user.name`/`user.email` has neither. With `HOME` an empty folder,
+   `GIT_CONFIG_GLOBAL=/dev/null`, no `EMAIL`/`GIT_AUTHOR_*`/`GIT_COMMITTER_*`: `commit-tree` in a
+   bare repo with repo-local identity exits 0; without it, exit 128, stderr `*** Please tell me who
+   you are.` (`LC_ALL=C`; the same string in `ident.c` at v2.43.0 and v2.56.1), no ref written.
 
 ### The package and its branch (rows 1, 3)
 
@@ -114,6 +119,8 @@ Scratch only in the folder `<check> temp --label package-lookup` made under
   = the branch's tip when it exists, `update-ref` with the old value, message
   `package: <from> <full source sha>`. `-S` is passed when `git config --bool commit.gpgsign` is
   true, so the package commit is signed as the owner's other commits are (lookup 4: not otherwise).
+  Identity from the repo's config as git resolves it; when `commit-tree` fails (no identity,
+  lookup 8) the script exits non-zero with git's message and writes no ref.
 - **CLI:** `python3 tools/release_package.py --from <ref>` in the repo it is run in; prints the new
   commit and the push command `git push origin claude-package`. It never pushes, fetches or tags.
 - **Versions reach users only when `version` changes** (lookup 6:
@@ -145,14 +152,21 @@ Scratch only in the folder `<check> temp --label package-lookup` made under
 
 Fixture repos as `claude/tests/test_usage.py` makes them: `init -q -b main`, repo-local
 `user.name`, `user.email`, `commit.gpgsign false`; nothing parses porcelain output or relies on
-`init.defaultBranch`. The validator tests use `claude` on `PATH` (installed in CI).
+`init.defaultBranch`. Row 3 sets the same repo-local identity in the bare clone the script runs in
+(a bare clone copies none, lookup 8; CI's runner has no global identity), in both its tests. The
+validator tests use `claude` on `PATH` (installed in CI).
 - Row 3, fixture: a source repo with a small `claude/` (one skill with the `../common` lines, a
   `tests/` file, an executable script), `common/` (with `tests/`), `LICENSE`, `README.md`,
   `codex/`, `docs/`; bare clone with an `origin` remote to a second bare repo. Assert: the tree's
   paths equal the mapped `git ls-tree -r` of the source minus `tests/`, `README.md`, `codex/`,
   `docs/`; modes kept; the SKILL.md rewrite and no other change; first run a root commit, second
   run its child; the message; `origin`'s refs unchanged; with `commit.gpgsign=true` and
-  `gpg.program=false` the script exits non-zero and the branch is unchanged.
+  `gpg.program=false` the script exits non-zero and the branch is unchanged. Every script run,
+  here and in the real-content test, has `HOME` an empty folder in the test's temp folder,
+  `GIT_CONFIG_GLOBAL=/dev/null`, `LC_ALL=C` and no `EMAIL`, `GIT_AUTHOR_*` or `GIT_COMMITTER_*`,
+  so the identity comes from the clone; one run
+  in a bare clone without identity exits non-zero, stderr has `Please tell me who you are`, and
+  `git for-each-ref` lists nothing new.
 - Row 3, real content: the working tree's tracked `claude/`, `common/`, `README.md`, `LICENSE`
   copied into a fixture repo and committed; script run in its bare clone; `git clone --branch
   claude-package` into the test's temp folder; there `claude plugin validate <clone> --profile
@@ -176,16 +190,20 @@ installed stops and reports it. `claude/AGENTS.md` → "At each new Claude Code 
   `@anthropic-ai/claude-code@2.1.337` (spec → `### Marketplace`) and `@openai/codex@0.174.0`
   (decision 5). No new test: no incident ties the two files; `RisksReport` pins only the keys
   and passes unchanged, and the brief reads both pins with `git grep`.
-- Row 6: "Verified tool facts" re-checked as decision 2 says; each dated heading gains
-  `Re-checked <date> with Claude Code 2.1.337 and Codex CLI 0.174.0`, a fact that no longer holds
-  is rewritten, the 2026-11-06 fact's "not in v1" goes; a new dated block holds lookups 1, 2, 4,
-  6 and 7's facts (`ref`; the repo-root README fallback; symlinks not flagged; unknown source keys
-  pass `--strict`; `commit-tree` ignoring `commit.gpgsign` on 2.43.0; `installPath` and the
+- Row 6: "Verified tool facts" re-checked as decision 2 says. The section has no headings; it
+  dates facts on paragraph lines `Checked <date> with …` (two `Checked <date> on …`). The 12 older
+  than phase 2's `Checked 2026-12-07 with Claude Code 2.1.337` (`claude/AGENTS.md` lines 85-268
+  today) keep their words, each followed by a new line `Re-checked <build date> with Claude Code
+  2.1.337 and Codex CLI 0.174.0.`; the 2026-12-07 block is not re-checked. A fact that no longer
+  holds is rewritten, the 2026-11-06 fact's "not in v1" goes; a new `Checked <build date> with
+  Claude Code 2.1.337 and Codex CLI 0.174.0` block after the 2026-12-07 one holds lookups 1, 2,
+  4, 6 and 7's facts (`ref`; the repo-root README fallback; symlinks not flagged; unknown source
+  keys pass `--strict`; `commit-tree` ignoring `commit.gpgsign` on 2.43.0; `installPath` and the
   14-day cleanup; icon size not checked). Step 3's simplifications go to `docs/PROPOSALS.md`, one
-  dated line each, not `docs/BACKLOG.md`: `AGENTS.md` → "How changes are made" ("What a run
-  notes") sends a run's ideas there, read into the backlog after the merge; an entry needs the
-  maintainer's words and an intake priority (→ "Backlog", "Entries").
-  `test_the_tool_facts_name_the_reviewer` follows the headings.
+  dated line each (decision 6; `AGENTS.md` → "How changes are made", "What a run notes").
+  `test_the_tool_facts_name_the_reviewer` slices between the `Checked 2026-11-01` and `Checked
+  2026-11-02` lines, which stay; it gains the new block's `Checked` line and a check that each
+  `Checked` line before `Checked 2026-12-07` is followed by its `Re-checked … 2.1.337` line.
 
 ### Decisions (the owner, 2026-12-07)
 
@@ -211,6 +229,8 @@ installed stops and reports it. `claude/AGENTS.md` → "At each new Claude Code 
    "Project files after an update".
 5. **C8: CI's Codex pin bumped** (`docs/deliverables/d0003-public-ci-and-marketplace/supporting/decisions/20261207T133122Z-plan-phase-3-candidate-c8-ci-codex-pin.md`):
    row 5 sets it to 0.174.0 beside Claude Code's.
+6. **Re-check ideas: the proposals list** (`docs/deliverables/d0003-public-ci-and-marketplace/supporting/decisions/20261207T140002Z-plan-phase-3-gate-note-n1-2-ideas-route.md`):
+   row 6 adds them to `docs/PROPOSALS.md`, read into the backlog after the merge, not as entries.
 
 ### Not in this phase
 
