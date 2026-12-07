@@ -8,7 +8,7 @@ effort: high
 depends_on: [wave-1/plugin-manifest-readme, wave-2/install-route-texts]
 files: [common/reference/risk-questions.md, .github/workflows/ci.yml]
 test: "f=common/reference/risk-questions.md; c=.github/workflows/ci.yml; grep -qx 'claude_code: 2.1.337' $f && grep -qx 'codex: 0.174.0' $f && grep -Eqx 'reviewed: (2026-12-(0[7-9]|[12][0-9]|3[01])|20(2[7-9]|[3-9][0-9])-[01][0-9]-[0-3][0-9])' $f && ! grep -Eq '2\\.1\\.317|0\\.166\\.0' $f && grep -Fqx '        run: npm install -g @anthropic-ai/claude-code@2.1.337 @openai/codex@0.174.0' $c && ! grep -Eq '2\\.1\\.333|0\\.172\\.0' $c && python3 -m unittest discover -s common/tests -k test_shipped_template_and_questions_are_well_formed"
-status: approved
+status: merged
 ---
 
 # risk-questions-ci-pin
