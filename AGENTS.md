@@ -8,7 +8,8 @@ summary: The AMC repo - its areas (common/, claude/, codex/, tools/), who may ed
 AMC is a plugin for spec-driven development with an audit trail, in two editions: the Claude
 Code edition (`claude/`: Claude builds, Codex reviews) and the Codex edition (`codex/`:
 Codex builds, Claude is the preferred reviewer). The Claude edition reviews each lap with a fresh Codex
-session and no other reviewer (`claude/CHARTER.md`); the Codex edition's reviewer route is its own
+session, or with the Claude reviewer when Codex cannot run, the usage gate stops it or the settings choose it
+(`claude/CHARTER.md`); the Codex edition's reviewer route is its own
 (`codex/reference/host-codex.md` → "Review lap"). Every decision stays queryable in committed markdown.
 **`common/CHARTER.md` is the authority**; each edition's addendum (`claude/CHARTER.md`,
 `codex/CHARTER.md`) says how its host meets the rules and adds none. `common/GLOSSARY.md`

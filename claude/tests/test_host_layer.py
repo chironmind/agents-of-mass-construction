@@ -328,6 +328,36 @@ class ReviewLap(unittest.TestCase):
             self.assertIn(name, files)
 
 
+class ReviewerWording(unittest.TestCase):
+    def flat(self, path):
+        return re.sub(r"\s+", " ", path.read_text())
+
+    def test_the_glossary_rows(self):
+        text = self.flat(CLAUDE / "GLOSSARY.md")
+        self.assertIn("| **Codex** | The reviewer in this edition by default: each lap is a fresh read-only Codex session "
+                      "on a document, brief set or change; the Claude reviewer takes a lap when Codex cannot run or "
+                      "the usage gate stops it, or every lap when `claude_reviewer` is `always`. |", text)
+        row = ("| **Claude reviewer** | The subagent (`amc:amc-reviewer`) that reviews a lap in Codex's place: fresh for "
+               "each lap, never the orchestrator or an agent that wrote, built or checked the work, on "
+               "`roles.reviewer` (Opus at xhigh by default); the chat and the lap's summary say why it took the lap. |")
+        self.assertIn(row, text)
+        self.assertLess(text.index(row), text.index("| **clear** |"))
+        self.assertNotIn("fallback reviewer", text)
+
+    def test_agents_opening_names_the_claude_reviewer(self):
+        text = self.flat(CLAUDE.parent / "AGENTS.md")
+        self.assertIn("session, or with the Claude reviewer when Codex cannot run, the usage gate stops it or the "
+                      "settings choose it (`claude/CHARTER.md`)", text)
+        self.assertNotIn("no other reviewer", text)
+
+    def test_the_progress_page_labels(self):
+        text = self.flat(CLAUDE / "templates" / "progress.html")
+        self.assertIn('<h2 id="h-rev">Reviews</h2>', text)
+        self.assertIn("No review laps yet.", text)
+        self.assertNotIn("Codex reviews", text)
+        self.assertNotIn("No Codex review laps", text)
+
+
 class DesignerFilesInProject(unittest.TestCase):
     @staticmethod
     def _flat(text):
