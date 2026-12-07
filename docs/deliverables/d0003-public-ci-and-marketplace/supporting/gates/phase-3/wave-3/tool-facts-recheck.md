@@ -19,3 +19,12 @@ My `git grep` for "not in v1" matched files under `docs/supporting/`. That is ou
 read: docs/deliverables/d0003-public-ci-and-marketplace/phase-3/wave-3/tool-facts-recheck.md, docs/deliverables/d0003-public-ci-and-marketplace/phase-3/plan.md, docs/GLOSSARY.md, diff, .git/amc-worktrees/d0003/phase-3-tool-facts-recheck/claude/AGENTS.md, .git/amc-worktrees/d0003/phase-3-tool-facts-recheck/claude/tests/test_host_layer.py, .git/amc-worktrees/d0003/phase-3-tool-facts-recheck/docs/PROPOSALS.md
 
 pass
+
+## Round 2 (recheck)
+
+- Checked: c6f6a22
+- Send-backs: 0 of 2, revision: minor fix of lap 1
+
+L1-1 [minor] resolved. The diff adds the owner-session caveat to both bullets. The 2026-11-01 "Context can't be cleared programmatically" bullet now says the approval carrying the run on is "not re-checked at 2.1.337: needs the owner's session". The 2026-11-04 "Plan-mode clear" bullet separates the documented settings, which were re-checked, from the on-screen option and the approval's effect, which were not and "needs the owner's session". The brief's line 30 requires exactly this mark for plan mode's clear-context approval. The test change asserts the phrase on both bullets. I did not read the block mark paragraphs themselves, so I did not confirm the new text agrees with them; I confirmed it only against the brief's requirement. No new notes.
+
+pass
