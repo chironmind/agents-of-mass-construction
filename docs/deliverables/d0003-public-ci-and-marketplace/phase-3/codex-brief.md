@@ -8,7 +8,7 @@ effort: high
 depends_on: []
 files: [.agents/plugins/marketplace.json, codex/scripts/amc_package.py, codex/scripts/amc_package_*.py, codex/.agents/plugins/marketplace.json, codex/plugin.json, codex/README.md, codex/reference/host-codex.md, codex/templates/project-agents.md, codex/tests/test_shared_runtime.py, codex/tests/test_host_layer.py]
 test: "T=\"$(python3 common/scripts/amc_check.py temp --label brief-test)\" && cd codex/tests && TMPDIR=\"$T\" PYTHONDONTWRITEBYTECODE=1 python3 -m unittest test_shared_runtime.CodexMarketplacePackage test_shared_runtime.CodexMarketplaceDiscovery test_host_layer.CodexProjectRoots test_shared_runtime.Bundle test_host_layer.References"
-status: draft
+status: approved
 ---
 
 # codex-marketplace-package

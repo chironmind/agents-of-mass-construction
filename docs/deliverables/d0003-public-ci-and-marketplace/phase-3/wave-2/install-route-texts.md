@@ -8,7 +8,7 @@ effort: medium
 depends_on: [wave-1/plugin-manifest-readme, wave-1/marketplace-file]
 files: [AGENTS.md, claude/reference/host-claude.md, claude/reference/host-claude-stops.md, claude/templates/project-claude.md, claude/GLOSSARY.md, common/reference/session.md, claude/tests/test_host_layer.py]
 test: "cd claude/tests && python3 -m unittest test_host_layer.InstallRouteTexts"
-status: draft
+status: approved
 ---
 
 # install-route-texts

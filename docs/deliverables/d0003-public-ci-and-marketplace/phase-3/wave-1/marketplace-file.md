@@ -8,7 +8,7 @@ effort: medium
 depends_on: []
 files: [.claude-plugin/marketplace.json, README.md, tools/test_marketplace.py]
 test: "cd tools && python3 -m unittest test_marketplace.MarketplaceFileTest"
-status: draft
+status: approved
 ---
 
 # marketplace-file
