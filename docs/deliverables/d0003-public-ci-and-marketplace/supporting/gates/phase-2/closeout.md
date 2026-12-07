@@ -98,3 +98,26 @@ G1-3 [minor] open — line 66 says the known issues line was added in a008d90; i
 G2-1 [minor] docs/deliverables/d0003-public-ci-and-marketplace/phase-2/closeout.md:50 — the Codex brief's gate notes G1-3 ("receipt/`policy_config` wording") and G1-4 are mis-described (G1-3 was unasserted receipt, `policy_config`, records-check and preflight behaviour in the test) and G1-5's second part (`RoutedReview` and `test_review_sessions` missing from the `test`) is omitted — reword per gates/phase-2/brief/codex-brief.md
 G2-2 [minor] docs/deliverables/d0003-public-ci-and-marketplace/phase-2/closeout.md:41 — the mutation check is stated as fact, but it is the builder's claim in 60ae9bb, which the wave-3 gate record says it could not verify, and "11 tests" comes only from the wave-3 approval question — attribute both to their source
 G2-3 [minor] docs/deliverables/d0003-public-ci-and-marketplace/phase-2/closeout.md:66 — "Left open when the owner wants fallback laps visible" misstates the revisit condition as a condition for being left open — write "Revisit when the owner wants fallback laps visible on the progress page"
+
+## Round 3 (recheck)
+
+- Checked: this commit
+- Send-backs: 0 of 2, revision: minor fix of the gate's notes
+
+All six notes are resolved. I found no new notes on the changed lines.
+
+- G1-1 [minor] resolved. The opening line now limits "no findings" to the five Claude briefs' build gate and Codex lap 1. It names the Codex brief's lap 1 as "ready with edits", with L1-1 fixed in db0f8ca and resolved by lap 2. The closeout has five Claude brief sections plus codex-brief. The lap-1 file's verdict is "ready with edits". db0f8ca changed the Codex brief and its gate record.
+- G1-2 [minor] resolved. The brief set is gone from the approvals list. The line now says it has no user approval, because `briefs` is not among the `stops` in amc.json, and that f1c704a approved it once lap 2 passed. This matches the glossary's rule for a brief set with no stop.
+- G1-3 [minor] resolved. The line now reads "added in 82fd39b, reworded in a008d90". `git log` on docs/KNOWN-ISSUES.md lists both commits, with 82fd39b the one that added the line.
+- G2-1 [minor] resolved.
+  - G1-3 is now described as a test gap: the test left receipt, `policy_config`, records-check and preflight behaviour unasserted. That matches the gate record.
+  - G1-4 is now "a `role` the receipt does not hold".
+  - G1-5 now names the omitted `RoutedReview` and `test_review_sessions`. It also keeps the two unsettled `always` cases as Codex's choice, which is the gate record's part (a).
+- G2-2 [minor] resolved. The line now says the 11 comes from the wave-3 approval question. It gives the mutation check "as the builder reports it in 60ae9bb" and says the gate could not verify it. The 60ae9bb body and the wave-3 gate record both support this, and the approval question contains "11 new tests".
+- G2-3 [minor] resolved. The line now reads "Revisit when the owner wants fallback laps visible on the progress page", matching the KNOWN-ISSUES wording.
+
+The new wording is consistent with its sources. I did not run the three check commands. The task said they print ok for the session.
+
+pass
+
+read: docs/deliverables/d0003-public-ci-and-marketplace/phase-2/closeout.md (diff, plus a heading list), docs/deliverables/d0003-public-ci-and-marketplace/supporting/gates/phase-2/brief/codex-brief.md, docs/deliverables/d0003-public-ci-and-marketplace/supporting/gates/phase-2/wave-3/review-lap-fallback.md, docs/deliverables/d0003-public-ci-and-marketplace/supporting/reviews/phase-2/briefs/lap-1.md (grep only), docs/deliverables/d0003-public-ci-and-marketplace/supporting/decisions/20261207T114304Z-build-phase-2-wave-3.md (grep only), docs/KNOWN-ISSUES.md (grep only), amc.json (grep only), git show of 60ae9bb, 82fd39b, a008d90, db0f8ca and 89758d2 (subject, body or stat only), git log of docs/KNOWN-ISSUES.md
