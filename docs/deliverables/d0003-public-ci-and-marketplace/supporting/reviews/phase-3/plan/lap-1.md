@@ -53,3 +53,12 @@ Verdict: "ready", "ready with edits" or "not ready".
 ## Open findings
 
 1. **L1-1** **BLOCKING** — `docs/deliverables/d0003-public-ci-and-marketplace/phase-3/plan.md:210` — The new release re-check instructions require every older Checked block to receive a Re-checked marker (lines 198–210), and require a test enforcing that. However, decision 2 (lines 222–227 and its cited owner record) explicitly leaves screen-dependent facts not re-checked; risks.md:94–95 also permits skipping the Codex probe when usage blocks it. When either authorized skip occurs, truthful reporting fails the prescribed test, or the builder adds a misleading verification claim. This blocks a consistent build gate; it is a contradiction in planned functionality, not a confirmed regression. **Fix:** Make the instructions and test distinguish successfully re-checked facts from skipped facts, requiring an explicit Not re-checked reason for each skipped check instead of an unconditional Re-checked marker.
+
+## Outcome
+
+2026-12-07
+- L1-1: fixed in 541e47a (row 6: each older `Checked …` line is followed by either a `Re-checked …` or a `Not re-checked at 2.1.337: <reason>` line, and its test accepts either; gate 5 on phase-3/plan, pass). Checker-verified; lap 2 reviews it.
+- Gate notes: N5-1 (minor, where row 6's mark goes) open from round 5; it goes to a fresh writer before lap 2.
+- Laps used: 1 of 5; left: 4.
+- Reviewed commit: d9c09cf. Fixed commit: 541e47a.
+- follow-up review: due
