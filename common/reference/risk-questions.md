@@ -1,9 +1,9 @@
 ---
 type: risk-questions
 summary: The fixed questions the scout answers after a spec or plan is drafted, before the reviewer's first lap, written for named Claude Code and Codex releases.
-claude_code: 2.1.317
-codex: 0.166.0
-reviewed: 2026-11-03
+claude_code: 2.1.337
+codex: 0.174.0
+reviewed: 2026-12-07
 ---
 
 # Risk questions

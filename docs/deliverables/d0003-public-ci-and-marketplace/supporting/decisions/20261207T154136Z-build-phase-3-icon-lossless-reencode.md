@@ -1,0 +1,10 @@
+---
+type: log
+summary: build-phase-3-icon-lossless-reencode: the user's answer, word for word.
+---
+
+**Asked:** Wave 1's plugin-manifest-readme brief fails the leak check. Your icon PNG, copied byte for byte as the plan's icon decision says, holds the three bytes "[run-time name]" (a run-time name; the placeholder replaces it here, as the leak check requires) at one spot in its compressed image data. It's a false positive. The PNG has no metadata, only header, image data and end chunks. CI wouldn't flag it, because CI reads no run-time names. The leak check reads binary files as text on purpose (a d0002 phase 3 plan decision, pinned by a test), so a builder can't fix this within the brief. I tested lossless re-encodes in a probe: same pixels, different compression. Levels 2 and 4 to 7 pass; 1, 3, 8 and 9 hit. Every fix changes the approved plan's icon decision and the brief, which pin the file's bytes and checksum. Meanwhile marketplace-file passed its gate. What should happen to the icon?
+
+**Options:** Re-encode losslessly (Recommended) — A fresh builder re-encodes your PNG with identical pixels at a compression level that passes (the default, level 6, does today: 1,437,475 bytes). The test pins the new size and checksum. Small edits to the plan's icon decision and the brief. A later new project folder or private-list name could flag it again; the check would then fail loudly. | Exempt the icon — tools/leak-check.sh skips this one file, a test pins that, and the plan and brief gain the script. Robust to new names, but that file is never scanned, so a later icon with metadata would pass unseen. It drops behaviour, so it also gets a known issues line. | New export from you — You export the icon again. I check it against the leak check before a builder copies it, and the plan and brief get its new size and checksum. | Stop — Save the work (marketplace-file's gate is committed) and end the run; wave 1 resumes later with /amc:pbbm.
+
+**Answer:** Re-encode losslessly (Recommended)

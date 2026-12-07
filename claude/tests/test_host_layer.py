@@ -8,7 +8,10 @@ entry point, the only place it is substituted. The common files' own host-neutra
 tested in common/tests/test_common_layer.py.
 """
 
+import hashlib
+import json
 import re
+import struct
 import unittest
 from pathlib import Path
 
@@ -480,6 +483,32 @@ class ReviewLapFallback(unittest.TestCase):
         agents = first[first.index("Plugin agents load as"):]
         self.assertIn("`amc:amc-reviewer`", agents[:agents.index(" - ")])
 
+    def test_the_tool_facts_are_rechecked_at_phase_3(self):
+        text = (CLAUDE / "AGENTS.md").read_text()
+        start = text.index("\n## Verified tool facts")
+        section = text[start:text.find("\n## ", start + 1)]
+        facts = re.sub(r"\s+", " ", section)
+        new = "Checked 2026-12-07 with Claude Code 2.1.337 and Codex CLI 0.174.0"
+        self.assertIn(new, facts)
+        self.assertIn("Checked 2026-12-07 with Claude Code 2.1.337 (transcript facts", facts)
+        self.assertNotIn("marketplace distribution is not in v1", facts)
+        block = facts[facts.index(new):]
+        for token in ['"ref": 5', "README_MISSING", "commit-tree", "installPath", "README_TRIVIAL"]:
+            self.assertIn(token, block)
+        mark = re.compile(r"(Re-checked \d{4}-\d{2}-\d{2} with Claude Code 2\.1\.337"
+                          r"|Not re-checked at 2\.1\.337:)")
+        dates = ["2026-11-01", "2026-11-02", "2026-11-02", "2026-11-03", "2026-11-03",
+                 "2026-11-04", "2026-11-05", "2026-11-06", "2026-11-17", "2026-11-18",
+                 "2026-11-19", "2026-12-03"]
+        at = 0
+        for date in dates:
+            at = section.index("\nChecked " + date, at) + 1
+            after = section[section.index("\n\n", at) + 2:]
+            self.assertTrue(mark.match(after.splitlines()[0]), date)
+        for bullet in ["- Context can't be cleared programmatically.", "- **Plan-mode clear.**"]:
+            at = facts.index(bullet)
+            self.assertIn("needs the owner's session", facts[at:facts.find(" - ", at + 1)], bullet)
+
 
 class ReviewerWording(unittest.TestCase):
     def flat(self, path):
@@ -588,6 +617,69 @@ class SmallItems(unittest.TestCase):
         self.assertIn('"lap 2 prompt ready" is not worth saying', text)
         self.assertLess(text.index("lap 2 prompt ready"), text.index("A reviewer's prompt is its authority"))
         self.assertLess(text.index("lap 2 prompt ready"), text.index("<!-- AMC:END -->"))
+
+
+class PluginManifest(unittest.TestCase):
+    """The plugin folder's own files for the directory: manifest author, README, icon."""
+
+    def test_manifest_author(self):
+        manifest = json.loads((CLAUDE / ".claude-plugin" / "plugin.json").read_text())
+        self.assertEqual(manifest["author"], {"name": "ChironMind", "url": "https://github.com/chironmind"})
+        licence = (CLAUDE.parent / "LICENSE").read_text()
+        holder = next(l for l in licence.splitlines() if l.startswith("Copyright (c) 2026 "))
+        self.assertEqual(manifest["author"]["name"], holder[len("Copyright (c) 2026 "):].strip())
+        self.assertEqual(manifest["name"], "amc")
+        self.assertNotIn("icon", manifest)
+
+    def test_readme(self):
+        raw = (CLAUDE / "README.md").read_text()
+        text = re.sub(r"\s+", " ", raw)
+        self.assertGreaterEqual(len(text.split()), 40)
+        self.assertTrue(any(l.startswith("/plugin install amc --marketplace chironmind/agents-of-mass-construction")
+                            for l in raw.splitlines()))
+        self.assertIn("/plugin marketplace add chironmind/agents-of-mass-construction", text)
+        self.assertIn("/plugin install amc@amc", text)
+        for name in ("intake", "spec", "plan", "briefs", "build", "merge", "pbbm", "settings"):
+            self.assertIn("/amc:" + name, text)
+        self.assertIn("Codex", text)
+        self.assertIn("MIT", text)
+
+    def test_icon(self):
+        data = (CLAUDE / ".claude-plugin" / "icon.png").read_bytes()
+        self.assertEqual(data[:8], b"\x89PNG\r\n\x1a\n")
+        self.assertEqual(data[12:16], b"IHDR")
+        width, height = struct.unpack(">II", data[16:24])
+        self.assertEqual(width, height)
+        self.assertTrue(512 <= width <= 2048)
+        self.assertLess(len(data), 2000000)
+        self.assertEqual(hashlib.sha256(data).hexdigest(),
+                         "03e906c7b3bb9ffb754088ae4f5948eb2673d20669a3b64ea45f3bf6b85dc768")
+
+
+class InstallRouteTexts(unittest.TestCase):
+    @staticmethod
+    def section(text, heading):
+        start = text.index(heading)
+        return text[start:text.index("\n## ", start)]
+
+    def test_texts_name_both_install_routes(self):
+        collapse = lambda text: re.sub(r"\s+", " ", text)
+        session = collapse((COMMON / "reference" / "session.md").read_text())
+        self.assertIn('`<plugin-root>` and `<common-root>` as `<host>` → "Project files" says', session)
+        self.assertNotIn("`<plugin-root>` by the plugin root", session)
+        host = HOST.read_text()
+        files = collapse(self.section(host, "## Project files"))
+        for needed in ("plugins/cache/", "installPath", "claude plugin list --json"):
+            self.assertIn(needed, files)
+        template = (CLAUDE / "templates" / "project-claude.md").read_text()
+        self.assertNotIn("<plugin-root>", template)
+        stops = HOST_STOPS.read_text()
+        glossary = next(line for line in (CLAUDE / "GLOSSARY.md").read_text().splitlines()
+                        if line.startswith("| **plugin root** |"))
+        for text in (self.section(host, "## Clear"), self.section(stops, "## Approve form"), template, glossary):
+            text = collapse(text)
+            self.assertIn("amc@amc", text)
+            self.assertIn("claude --plugin-dir", text)
 
 
 if __name__ == "__main__":

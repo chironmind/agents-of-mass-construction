@@ -18,6 +18,8 @@ Paths below are from the repo root (the areas: `AGENTS.md` → "Areas and who ed
 | Path | What it is |
 |---|---|
 | `claude/.claude-plugin/plugin.json` | Plugin manifest (`name: amc`) |
+| `claude/README.md` | The plugin's README, which is the package's README |
+| `claude/.claude-plugin/icon.png` | The listing icon, the owner's PNG |
 | `common/defaults.json`, `claude/defaults.json` | Default limits and settings: the common ones, then this host's (models, roles, design, usage), merged by `amc_check.py --host`; a project's `amc.json` overrides them |
 | `claude/skills/<command>/SKILL.md` | The commands: `intake`, `spec`, `plan`, `briefs`, `build`, `merge`, `pbbm` (those four in order), `settings`. Thin entry points: plugin root, common root, host file, the procedure, and `$ARGUMENTS` where the command takes one |
 | `claude/agents/` | `amc-writer`, `amc-builder`, `amc-checker`, `amc-scout`, `amc-designer` and `amc-reviewer`, seen as `amc:amc-*` when loaded |
@@ -49,8 +51,9 @@ claude --plugin-dir claude plugin details amc    # skills and agents as loaded
 cd <project> && claude --plugin-dir ~/Projects/amc-release/claude   # use the release on a project, this repo included; then /amc:intake
 ```
 
-`claude plugin validate` also lists directory-submission problems (README, LICENSE, icon).
-Marketplace distribution is not in v1, so those are expected.
+`claude plugin validate claude --profile directory` on Claude Code 2.1.337 exits 0. It takes
+README.md and LICENSE from the repo root when the plugin folder has none (the plugin folder has a
+README now; `LICENSE` is still the repo root's), and reports no `ICON_MISSING` while the icon is present.
 
 ## How changes are made
 
@@ -85,6 +88,8 @@ Marketplace distribution is not in v1, so those are expected.
 Checked 2026-11-01 with Claude Code 2.1.316 and Codex CLI 0.165.0. Re-check them at each
 release.
 
+Re-checked 2026-12-07 with Claude Code 2.1.337 and Codex CLI 0.174.0.
+
 - The Agent tool's `isolation: worktree` starts from the default branch, not the current
   one. The build stage therefore creates its worktrees with `git worktree add` from the phase
   branch, under `.git/amc-worktrees/`.
@@ -102,22 +107,30 @@ release.
   stage agent instead; demo run 2 showed it hid the work and cut nothing, so from v1.3 the
   session runs each stage and asks the user to type `/clear` at each stop. From
   v1.4 every stage ends the run, and plan mode's clear-context approval carries it on to the
-  next stage (see 2026-11-04 below).
+  next stage (see 2026-11-04 below). That the approval carries the run on is not re-checked
+  at 2.1.337: needs the owner's session.
 - Artifacts need a Pro, Max, Team or Enterprise plan, a claude.ai login and the Anthropic
-  API provider. Where they aren't available, the progress page is skipped.
+  API provider. Where they aren't available, the progress page is skipped. Not re-checked
+  at 2.1.337: needs the owner's session.
 
 Checked 2026-11-02 with Claude Code 2.1.316 and Codex CLI 0.165.0 (v1.2 step 0 probes):
+
+Re-checked 2026-12-07 with Claude Code 2.1.337 and Codex CLI 0.174.0.
 
 - **Nesting.** A background subagent can spawn its own subagent with a per-invocation
   `model`; the nested agent ran on Haiku and also had the Agent tool. Background subagents
   are given Agent, Artifact, Bash, Edit, Read, Skill, ToolSearch and Write directly. Nested
   transcripts sit flat in the session's `subagents/` folder, and their `.meta.json` carries
-  `parentAgentId` and `spawnDepth`.
+  `parentAgentId` and `spawnDepth`. On 2.1.337 (`claude -p`) a background general-purpose
+  agent had Agent, Bash, Edit, Read, Skill, ToolSearch and Write and the session's MCP tools,
+  no Artifact (`-p` offers none); its nested agent ran on Haiku with `spawnDepth` 2.
 - **Artifacts in subagents.** `ArtifactData` loads through ToolSearch inside a background
-  subagent, and a `get` succeeds.
+  subagent, and a `get` succeeds. Not re-checked at 2.1.337: needs the owner's session.
 - **The write guard.** The harness refuses a subagent's Write to a file named `summary.md`
   ("Subagents should return findings as text, not write report files"). `closeout.md`,
-  `risks.md`, `plan.md` and `phase-record.md` are written normally.
+  `risks.md`, `plan.md` and `phase-record.md` are written normally. On 2.1.337 it refused
+  `summary.md` again; the binary refuses any `.md` name starting `report`, `summary`,
+  `findings` or `analysis`, in any case.
 - **The status line.** Its stdin JSON carries `rate_limits.five_hour` and
   `rate_limits.seven_day`, each with `used_percentage` and `resets_at`. It also carries
   `context_window.used_percentage`, `session_id` and `transcript_path`. `refreshInterval`
@@ -126,20 +139,26 @@ Checked 2026-11-02 with Claude Code 2.1.316 and Codex CLI 0.165.0 (v1.2 step 0 p
   first, and the session file `~/.codex/sessions/…/rollout-*-<thread_id>.jsonl` carries the
   same id. A final `turn.completed` event gives that run's token usage.
 - **Design artifacts.** `Artifact list scope:"types"` offers a Design type on this account.
+  Not re-checked at 2.1.337: needs the owner's session.
 
 Checked 2026-11-02 with Claude Code 2.1.316 (v1.2 step 3 probes, `claude -p --plugin-dir .`):
+
+Re-checked 2026-12-07 with Claude Code 2.1.337 and Codex CLI 0.174.0.
 
 - **Agent tool lists.** A plugin agent with a `tools:` list gets only the listed tools this
   release has, and not ToolSearch even when listed: `amc-stage` listing Read, Write, Edit,
   Glob, Grep, Bash, Agent, ToolSearch and ArtifactData got Read, Write, Edit, Bash and
   Agent. Without a `tools:` list it got Agent, Bash, Edit, Read, Skill, ToolSearch and
-  Write, so `amc-stage` and `amc-designer` (which needs Artifact) have none. Glob and Grep
-  are not tools in this release.
+  Write (on 2.1.337 also ListAgents, ReportFindings and the session's MCP tools), so
+  `amc-stage` and `amc-designer` (which needs Artifact) have none. Glob and Grep are not
+  tools in this release.
 - **Headless runs.** `claude -p` offers neither Artifact nor ArtifactData, so the progress
   page can't be probed headless.
 
 Checked 2026-11-03 with Claude Code 2.1.317 and Codex CLI 0.166.0 (v1.3 step 0 probes and
 the Claude Code docs):
+
+Re-checked 2026-12-07 with Claude Code 2.1.337 and Codex CLI 0.174.0.
 
 - **Release re-check.** `plugin details` loaded the six v1.2 `amc:amc-*` agents as before.
   `codex exec --json -s read-only --output-schema schemas/review.schema.json -o <file>`
@@ -154,6 +173,8 @@ the Claude Code docs):
 Checked 2026-11-03 on runs 1 and 2's transcripts (Claude Code 2.1.316) and a 2.1.317 probe
 (`claude -p`). The format is internal and "changes between versions"
 (docs: sessions):
+
+Re-checked 2026-12-07 with Claude Code 2.1.337 and Codex CLI 0.174.0.
 
 - **Usage per message.** Each `assistant` line carries `message.id` and `message.usage`;
   one response spans several lines with the same id. Its context is input + cache_read +
@@ -173,17 +194,24 @@ Checked 2026-11-03 on runs 1 and 2's transcripts (Claude Code 2.1.316) and a 2.1
 Checked 2026-11-04 with Claude Code 2.1.317 (the binary's strings and the settings docs; not
 probed, the maintainer waived the probe):
 
+Re-checked 2026-12-07 with Claude Code 2.1.337 and Codex CLI 0.174.0.
+
 - **Plan-mode clear.** Setting `showClearContextOnPlanAccept` (default false) adds a
   "Yes, clear context (<n>% used) and …" option to plan mode's approval, documented as
   approving, clearing context and implementing "from the plan alone"; `plansDirectory` sets
   where plan files go. From v1.4, AMC turns the setting on per project and ends every stage
   with that approval (`reference/host-claude.md` → "Clear"). Untested: whether the
   fresh context carries on by itself and keeps the plugin; the fallback is typing `/clear`
-  and the next command.
+  and the next command. At 2.1.337 only the documented settings are re-checked; the option
+  on screen and what the approval does are not re-checked at 2.1.337: needs the owner's
+  session.
 - **Shell variables.** A session may call the script through a variable
   (`C="python3 …/amc_check.py"; $C stage …`, run 3); the usage markers match that form.
+  Not re-checked at 2.1.337: a run's record, which no probe repeats.
 
 Checked 2026-11-05 on demo run 4's transcripts (Claude Code 2.1.318; `v1.5-build/run4-report.md`):
+
+Not re-checked at 2.1.337: needs the owner's session, but for "Deny rules", re-probed and rewritten.
 
 - **The clear carries on.** With `showClearContextOnPlanAccept`, `Yes, clear context …`
   started a fresh session whose first message is "Implement the following plan:" with the
@@ -193,30 +221,40 @@ Checked 2026-11-05 on demo run 4's transcripts (Claude Code 2.1.318; `v1.5-build
 - **Remote Control.** Plan mode's approval answered through Remote Control (phone or
   claude.ai) offers only approve or reject, never the clear option (maintainer).
 - **`No, keep planning`** leaves the session in plan mode, where it cannot write or commit.
-- **Deny rules.** A `Read(<path>)` deny in `.claude/settings.json` refuses any Bash command
-  naming the path, one using `--exclude-dir` to skip it too, and the refusal does not name
-  the rule (run 4: 5 refusals of `archive`; run 3: 4).
+- **Deny rules.** On 2.1.318 a `Read(<path>)` deny in `.claude/settings.json` refused any Bash
+  command naming the path, one using `--exclude-dir` to skip it too, and the refusal did not
+  name the rule (run 4: 5 refusals of `archive`; run 3: 4). On 2.1.337 (`claude -p` in a
+  scratch repo, `Read(./archive/**)`) `ls archive` was refused without naming the rule, and
+  `grep -r --exclude-dir=archive` ran.
 
 Checked 2026-11-06 with Claude Code 2.1.318 and Codex CLI 0.166.0 (the vendor split):
 
+Re-checked 2026-12-07 with Claude Code 2.1.337 and Codex CLI 0.174.0.
+
 - **The plugin from `claude/`.** `claude --plugin-dir claude` loads it in place (8 skills,
-  5 agents); `${CLAUDE_PLUGIN_ROOT}/../common` on a SKILL.md line reaches the shared files
-  (a read-only headless `/amc:settings` read `common/reference/settings.md` through it).
-  Component paths may not leave the plugin root, and a marketplace install would copy only
-  `claude/` (docs: plugins reference, loading); marketplace distribution is not in v1.
+  6 agents on 2.1.337); `${CLAUDE_PLUGIN_ROOT}/../common` on a SKILL.md line reaches the
+  shared files (a read-only headless `/amc:settings` read `common/reference/settings.md`
+  through it). Component paths may not leave the plugin root, and a marketplace install would
+  copy only `claude/` (docs: plugins reference, loading). A marketplace install copies the
+  branch `claude-package` instead, which `tools/release_package.py` builds with `common/`
+  inside the package and its SKILL.md lines reading `${CLAUDE_PLUGIN_ROOT}/common`.
 - **The `codex/` deny.** `"deny": ["Edit(/codex/**)"]` in `.claude/settings.json` refuses
   Edit and Write there (proved first in a throwaway repo; `Write(…)` rules are not matched
-  for file tools). It also refused a `sed -n` reading `codex/`: read the other area with
-  `grep`, `cat` or the Read tool.
+  for file tools). On 2.1.318 it also refused a `sed -n` reading `codex/`; on 2.1.337 the
+  same rule form in a scratch repo refused Edit and Write but let `sed -n` and `cat` read
+  there. Read the other area with `grep`, `cat` or the Read tool.
 - **A lap's model and effort.** Codex's session file
   `~/.codex/sessions/…/rollout-*-<thread_id>.jsonl` records them in its `turn_context`
   (`model`, `effort`); `<check> codex-meta` reads them.
 - **Background `codex exec`.** Run from a background Bash call it waits on stdin forever
   unless given `< /dev/null` (a 65-minute stall, no session file); check that a session
-  file appears within a minute or two.
+  file appears within a minute or two. Not re-probed at 0.174.0: the re-check runs one
+  `codex exec` probe, which took its prompt from stdin.
 
 Checked 2026-11-17 with Codex CLI 0.167.2 (two real review laps of the plugin's own work,
 run with the host file's "Review lap" line; `reviewer-route-removal/`):
+
+Re-checked 2026-12-07 with Claude Code 2.1.337 and Codex CLI 0.174.0.
 
 - **The reviewer's flags on `codex exec`.** `-m gpt-6-astra -c model_reasoning_effort=xhigh
   -c model_context_window=500000` take effect: each lap's session file records
@@ -226,10 +264,13 @@ run with the host file's "Review lap" line; `reviewer-route-removal/`):
   both sessions, and `validate_meta` accepted its output.
 - **A lap's cost.** The two laps took 1.29M and 1.21M tokens, about 89% of them cached
   input, and 4 min 38 s and 3 min 58 s. The first moved Codex's weekly reading from 92% to
-  93%; the second left it at 93%.
+  93%; the second left it at 93%. Not re-checked at 0.174.0: a probe is not a lap (the
+  0.174.0 probe took 20,253 input tokens and 6 s).
 
 Checked 2026-11-18 with Claude Code 2.1.325 (one probe session on Sonnet 5.5, permission
 mode `auto`; `docs/supporting/away-from-desk/probe-results.md`):
+
+Not re-checked at 2.1.337: needs the owner's session.
 
 - **What the phone shows.** Through Remote Control, an option question and plan mode's
   approval both showed in the phone app and were answered there; the approval was still
@@ -251,12 +292,16 @@ mode `auto`; `docs/supporting/away-from-desk/probe-results.md`):
 Checked 2026-11-19 with Claude Code 2.1.328 (the binary's strings and the docs `env-vars` and
 `settings-reference`; not probed; `docs/supporting/small-claude-items/plan.md`):
 
+Re-checked 2026-12-07 with Claude Code 2.1.337 and Codex CLI 0.174.0.
+
 - **The scratchpad.** Every session's prompt carries "Scratchpad directory: <path> — always
   use it for temporary files (intermediate results, scripts, outputs that don't belong in
   the project) instead of `/tmp` or other system temp directories; … A reboot or routine
   cleanup can clear it … Only use `/tmp` if the user explicitly asks." The path is
-  `<temp root>/claude-<uid>/<project>/<session>/scratchpad`; the temp root is
-  `CLAUDE_CODE_TMPDIR`, else the OS temp directory: `/tmp` here.
+  `<temp root>/claude-<uid>/<project>/<session>/scratchpad`, or on 2.1.337 also
+  `<temp root>/claude-<uid>/s/<12 digits>/scratchpad` (the form in this re-check's own
+  prompt; the binary accepts both); the temp root is `CLAUDE_CODE_TMPDIR`, else the OS temp
+  directory: `/tmp` here.
 - **Background output.** Background commands' output lands in `…/<session>/tasks/` under
   the same root.
 - **`CLAUDE_CODE_TMPDIR`'s scopes.** Documented: "Set it in your shell, user settings, or
@@ -266,6 +311,8 @@ Checked 2026-11-19 with Claude Code 2.1.328 (the binary's strings and the docs `
   commands inherit your shell's `$TMPDIR`."
 
 Checked 2026-12-03 with Codex CLI 0.172.0 (d0002 phase 3 plan):
+
+Re-checked 2026-12-07 with Claude Code 2.1.337 and Codex CLI 0.174.0.
 
 - **Codex's sandbox.** `codex sandbox -c 'sandbox_mode="read-only"' -- bash -c …` (a command
   in Codex's sandbox, no model call) listed `~/Projects`, read `~/.config/amc/leak-check-private.txt`;
@@ -289,6 +336,28 @@ fact):
   (docs: sub-agents), so `amc-reviewer`'s limit is its `tools` line and its text.
 - **Effort levels.** Opus 5.5 takes `low` to `max`; an unsupported level runs lower, so the lap
   records the effort from the transcript (docs: model-config).
+
+Checked 2026-12-07 with Claude Code 2.1.337 and Codex CLI 0.174.0 (phase 3 lookups of d0003):
+
+- **A marketplace source on a branch.** A `github` plugin source takes `repo`, `ref` and `sha`;
+  `ref` is a branch or tag, by default the repo's default branch, and there is no `path`, so the
+  plugin sits at the branch's root (docs `plugins/marketplace-reference.md` → "Plugin sources").
+  `claude plugin validate --strict` fails `"ref": 5` (`plugins.0.source: Invalid input`), but an
+  unknown key (`"rev"` for `"ref"`) passes even `--strict`.
+- **The directory profile.** `claude plugin validate <pkg> --profile directory` takes README.md
+  and LICENSE from the enclosing repo's root (a note says so) unless the folder is its own git
+  repo; then it exits 1 with `README_MISSING` and `LICENSE_MISSING`. A symlink inside the
+  package is not flagged.
+- **`commit-tree` and signing.** On git 2.43.0 `git commit-tree` does not sign from
+  `commit.gpgsign=true` (it exited 0 with `gpg.program=false`); it signs only with `-S`.
+- **A marketplace copy.** It is `cache/<marketplace>/<plugin>/<version>/`, so the root changes
+  each version, and the old one is removed 14 days after an update (docs `plugins/loading.md` →
+  "Find plugins on disk"); `claude plugin list --json` gives each install's `installPath`. A
+  plugin whose `version` is unchanged is not updated (docs `plugins/publish.md` → "Release a new
+  version").
+- **The icon and the README.** A 512 px and a 400 px PNG at `.claude-plugin/icon.png`, no `icon`
+  field, drew no directory finding, `--strict` too: icon size limits are not checked. A README
+  under 40 words (38) gives `README_TRIVIAL`, blocking, exit 1.
 
 ## After a run on a project
 
