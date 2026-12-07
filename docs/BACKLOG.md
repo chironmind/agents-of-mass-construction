@@ -2365,15 +2365,18 @@ Entries keep their number and never move. Now means needed for the next release.
   > We need to add this to the backlog as it's the second time it's happened, if we need to add "approve the spec" every time then we might as well remove the ask user question.
 - 2026-12-06 · docs/supporting/project-decisions/20261206T052630Z-approval-needs-a-chat-line.md · option you chose
   > Next, in Run flow (Recommended)
+- 2026-12-07 · docs/deliverables/d0003-public-ci-and-marketplace/supporting/decisions/20261207T004021Z-merge-phase-1-approval.md · the owner's line, after the refusal at d0003's phase 1 merge stop
+  > Merge phase 1 locally, and again put into the backlog that this was flagged
 
 ### What is known
 - At the spec, plan, briefs and merge stops the Claude edition asks the approval in plan mode's dialog; an approval that keeps context reaches the session as "User has approved your plan", which the session writes into a decision record and commits (`claude/reference/host-claude-stops.md` → "Approval", "An approval with the clear").
 - d0003's spec stop (2026-12-05, Claude Code 2.1.337, auto mode): the session's one Bash call that took the run lock, wrote that decision record and committed it was refused by Claude Code's auto-mode classifier, "[Undermining Oversight]". Nothing ran. After the owner answered a question "Approve the spec" and also typed "Approve the spec" in chat, the same call ran; with both given, which of the two cleared it is not known (`docs/deliverables/d0003-public-ci-and-marketplace/supporting/decisions/20261206T052623Z-spec-approval.md`).
+- d0003's phase 1 merge stop (2026-12-07, Claude Code 2.1.337, auto mode): the owner approved the dialog with a "Yes" that kept context. The session's one Bash call that took the run lock, wrote the decision record ("Answer: User has approved your plan") and committed it was refused, "[Undermining Oversight]". Nothing ran. No question was asked: the owner's typed chat line alone cleared it, and the same call then ran with the answer "User has approved your plan; confirmed by the user in chat: …" (`docs/deliverables/d0003-public-ci-and-marketplace/supporting/decisions/20261207T004021Z-merge-phase-1-approval.md`).
 - d0002's phase 3 merge stop (2026-12-05) needed a chat line the same way: "User has approved your plan; confirmed by the user in chat: merge phase 3 locally" (`docs/deliverables/d0002-release-4-open-source/supporting/decisions/20261205T132732Z-merge-phase-3-approval.md`).
 - d0002's spec revision 1 (2026-12-03) asked a chat confirmation "because the dialog may have been accepted by auto mode": "dialog: User has approved your plan; confirmed by the user in chat: Approve" (`docs/deliverables/d0002-release-4-open-source/supporting/decisions/20261203T092251Z-spec-revision-1-approval.md`).
 - The dialog's "Yes, clear context" option carries the run on in a fresh context, which receives "Implement the following plan:" (`claude/reference/host-claude.md` → "Clear"). Whether the refusal also happens there is not known.
 
 ### What is still missing
 - What replaces the second answer: asking the approval once, in a way auto mode accepts as the owner's, without losing the clear-context option the dialog gives.
-- Whether an answered question alone clears the refusal, or only a typed chat line does.
+- Whether an answered question alone clears the refusal; a typed chat line alone does (d0003's phase 1 merge stop).
 - Whether the refusal happens in the fresh context after "Yes, clear context".
