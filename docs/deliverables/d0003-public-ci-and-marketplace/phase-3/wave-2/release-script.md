@@ -8,7 +8,7 @@ effort: high
 depends_on: [wave-1/plugin-manifest-readme, wave-1/marketplace-file]
 files: [tools/release_package.py, tools/test_release_package.py]
 test: "cd tools && python3 -m unittest test_release_package.ReleasePackageTests"
-status: approved
+status: merged
 ---
 
 # release-script
