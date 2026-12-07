@@ -18,6 +18,8 @@ Paths below are from the repo root (the areas: `AGENTS.md` → "Areas and who ed
 | Path | What it is |
 |---|---|
 | `claude/.claude-plugin/plugin.json` | Plugin manifest (`name: amc`) |
+| `claude/README.md` | The plugin's README, which is the package's README |
+| `claude/.claude-plugin/icon.png` | The listing icon, the owner's PNG |
 | `common/defaults.json`, `claude/defaults.json` | Default limits and settings: the common ones, then this host's (models, roles, design, usage), merged by `amc_check.py --host`; a project's `amc.json` overrides them |
 | `claude/skills/<command>/SKILL.md` | The commands: `intake`, `spec`, `plan`, `briefs`, `build`, `merge`, `pbbm` (those four in order), `settings`. Thin entry points: plugin root, common root, host file, the procedure, and `$ARGUMENTS` where the command takes one |
 | `claude/agents/` | `amc-writer`, `amc-builder`, `amc-checker`, `amc-scout`, `amc-designer` and `amc-reviewer`, seen as `amc:amc-*` when loaded |
@@ -49,8 +51,9 @@ claude --plugin-dir claude plugin details amc    # skills and agents as loaded
 cd <project> && claude --plugin-dir ~/Projects/amc-release/claude   # use the release on a project, this repo included; then /amc:intake
 ```
 
-`claude plugin validate` also lists directory-submission problems (README, LICENSE, icon).
-Marketplace distribution is not in v1, so those are expected.
+`claude plugin validate claude --profile directory` on Claude Code 2.1.337 exits 0. It takes
+README.md and LICENSE from the repo root when the plugin folder has none (the plugin folder has a
+README now; `LICENSE` is still the repo root's), and reports no `ICON_MISSING` while the icon is present.
 
 ## How changes are made
 

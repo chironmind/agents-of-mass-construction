@@ -8,7 +8,10 @@ entry point, the only place it is substituted. The common files' own host-neutra
 tested in common/tests/test_common_layer.py.
 """
 
+import hashlib
+import json
 import re
+import struct
 import unittest
 from pathlib import Path
 
@@ -588,6 +591,43 @@ class SmallItems(unittest.TestCase):
         self.assertIn('"lap 2 prompt ready" is not worth saying', text)
         self.assertLess(text.index("lap 2 prompt ready"), text.index("A reviewer's prompt is its authority"))
         self.assertLess(text.index("lap 2 prompt ready"), text.index("<!-- AMC:END -->"))
+
+
+class PluginManifest(unittest.TestCase):
+    """The plugin folder's own files for the directory: manifest author, README, icon."""
+
+    def test_manifest_author(self):
+        manifest = json.loads((CLAUDE / ".claude-plugin" / "plugin.json").read_text())
+        self.assertEqual(manifest["author"], {"name": "ChironMind", "url": "https://github.com/chironmind"})
+        licence = (CLAUDE.parent / "LICENSE").read_text()
+        holder = next(l for l in licence.splitlines() if l.startswith("Copyright (c) 2026 "))
+        self.assertEqual(manifest["author"]["name"], holder[len("Copyright (c) 2026 "):].strip())
+        self.assertEqual(manifest["name"], "amc")
+        self.assertNotIn("icon", manifest)
+
+    def test_readme(self):
+        raw = (CLAUDE / "README.md").read_text()
+        text = re.sub(r"\s+", " ", raw)
+        self.assertGreaterEqual(len(text.split()), 40)
+        self.assertTrue(any(l.startswith("/plugin install amc --marketplace chironmind/agents-of-mass-construction")
+                            for l in raw.splitlines()))
+        self.assertIn("/plugin marketplace add chironmind/agents-of-mass-construction", text)
+        self.assertIn("/plugin install amc@amc", text)
+        for name in ("intake", "spec", "plan", "briefs", "build", "merge", "pbbm", "settings"):
+            self.assertIn("/amc:" + name, text)
+        self.assertIn("Codex", text)
+        self.assertIn("MIT", text)
+
+    def test_icon(self):
+        data = (CLAUDE / ".claude-plugin" / "icon.png").read_bytes()
+        self.assertEqual(data[:8], b"\x89PNG\r\n\x1a\n")
+        self.assertEqual(data[12:16], b"IHDR")
+        width, height = struct.unpack(">II", data[16:24])
+        self.assertEqual(width, height)
+        self.assertTrue(512 <= width <= 2048)
+        self.assertLess(len(data), 2000000)
+        self.assertEqual(hashlib.sha256(data).hexdigest(),
+                         "03bf61b90345777885d46a9d8f070547e024d394fd5200a06800bafa330751df")
 
 
 if __name__ == "__main__":
