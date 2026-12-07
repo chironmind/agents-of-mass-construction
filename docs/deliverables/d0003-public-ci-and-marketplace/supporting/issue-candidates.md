@@ -61,8 +61,8 @@ candidate issue: a lap taken by the Claude reviewer can't be told apart on the p
 
 - Source: the plan writer's draft of phase 3's plan (plan stage, phase 3, 2026-12-07)
 - Where: `common/reference/session.md` → "Project setup" step 5; `claude/templates/project-agents.md`; `claude/templates/project-claude.md`
-- Disposition: open: to be fixed within scope or put to the user
-- Decision: none yet
+- Disposition: fix within scope (the user's answer at the plan stage, 2026-12-07: "Fix in this phase (Recommended)"): phase 3's plan adds it before Codex's first review
+- Decision: docs/deliverables/d0003-public-ci-and-marketplace/supporting/decisions/20261207T133000Z-plan-phase-3-candidate-c7-plugin-path-after-update.md
 
 candidate issue: setup writes the absolute plugin root into a project's AGENTS.md and CLAUDE.md, and for a marketplace install that is `~/.claude/plugins/cache/<marketplace>/<plugin>/<version>/`, which Claude Code deletes 14 days after an update; trigger: a marketplace install followed by an update; impact: the project's `<check> status` line names a folder that is gone, and setup does not rewrite an existing AMC section; evidence: code path (plugin loading docs, "orphaned"; common/reference/session.md "Project setup" step 5); origin: new functionality; recovery: rewrite the AMC section by hand — common/reference/session.md, claude/templates/project-agents.md, claude/templates/project-claude.md — not in the spec's marketplace phase — worth fixing before the first marketplace release is announced
 
