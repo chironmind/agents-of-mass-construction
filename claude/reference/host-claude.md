@@ -61,9 +61,25 @@ returns a new final message.
 
 ## Review lap
 
-- Preflight: `codex --version` and `codex login status`; both must succeed. A preflight
-  result is never reused: it runs at the start of every run.
-- The usage gate: `<check> budget --codex-laps 1`.
+- **Who reviews.** `claude_reviewer` from the settings: `fallback` or `always`. With `always`,
+  every lap is the Claude reviewer's, reason `setting: always`; the Codex preflight and
+  `budget --codex-laps` are not run. With `fallback`, Codex takes each lap; the Claude reviewer
+  takes a lap for the first of these that holds, one reason per lap:
+  1. the preflight failed (`codex --version` or `codex login status`): then every lap of the
+     run is the Claude reviewer's, with no `budget --codex-laps`; reason
+     `Codex cannot run: <failed command and exit>`;
+  2. `<check> budget --codex-laps 1` prints `stop:`: no `codex exec` runs; reason
+     `usage stop: <stop line>`;
+  3. the lap's `codex exec` exits non-zero; reason `Codex cannot run: <failed command and exit>`.
+
+  An invalid reply or metadata stays a blocker (`stage-common.md` → "Review lap", step 3),
+  never a trigger.
+- **Preflight.** `codex --version` and `codex login status`; both must succeed. A preflight
+  result is never reused: it runs at the start of every run. Under `always` this host names
+  no preflight. Under `fallback` a failed preflight is not a stop (`session.md` → "Reviewer
+  preflight"): the run tells the user what failed and that the Claude reviewer takes the laps,
+  and goes on.
+- The usage gate for a Codex lap: `<check> budget --codex-laps 1`.
 - A lap, with the filled prompt in `$P`, from `<dir>` (the project root, or the brief's
   worktree for a change):
   `codex exec --json -s read-only -C <dir> -m gpt-6-astra -c model_reasoning_effort=xhigh -c model_context_window=500000 --output-schema <common-root>/schemas/review.schema.json -o "$P.json" - < "$P" > "$P.events"`
@@ -76,8 +92,23 @@ returns a new final message.
   edition.
 - A lap past the limit needs only the user's recorded answer (`stage-common.md` → "Review
   lap", step 6). This host keeps no record for it.
-- No fallback reviewer. When the usage gate prints `stop:`, the run saves its work and
-  stops (`stage-common.md` → "Stopping").
+- **The Claude reviewer.** A fresh `amc:amc-reviewer` Agent call per lap ("Subagent": role
+  `reviewer` in its `description`, model and effort from `roles.reviewer`), never continued,
+  never the orchestrator or an agent that wrote, built or checked the work. Its task gives the
+  filled prompt `$P`, the directory under review (`<dir>`: the project root, or the brief's
+  worktree for a change), the reply path `$P.json` and
+  `<common-root>/schemas/review.schema.json`. It writes only `$P.json` and ends with
+  `reply: <path>`.
+- **Said and recorded.** One chat line per Claude lap:
+  `Claude reviewer takes lap <k> of <subject>: <reason>`. The lap's metadata is
+  `<check> claude-meta --agent <id> --out "$P.meta.json"`, `<id>` being the `agentId:` in the
+  Agent result's text; on `FAIL`, ask the user (a blocker) with that line. The `--summary` of
+  `<check> review` starts `Claude reviewer (<reason>): `. Reasons: `setting: always`,
+  `Codex cannot run: <failed command and exit>`, `usage stop: <stop line>`.
+- **Usage gate for a Claude lap.** `<check> budget --role reviewer --count 1`, run in place of
+  `budget --codex-laps 1`: it prints `unknown …`, exits 0 and appends the ledger record.
+- **Neither can review.** When the Agent call fails or leaves no `$P.json`, the run saves its
+  work and stops (`stage-common.md` → "Stopping").
 
 ## Versions
 
@@ -113,7 +144,9 @@ when the status it shows was generated.
   `~/.claude/amc-usage.json` removes it; AMC changes neither. Read only that one key of that
   file; if the file or key is missing or unreadable, say nothing.
 - The usage gate (`stage-common.md` → "Usage gate"): for a batch,
-  `<check> budget --role <role> --count <n>`; before a review lap, `<check> budget --codex-laps 1`.
+  `<check> budget --role <role> --count <n>`; before a review lap, `<check> budget --codex-laps 1`
+  for a Codex lap and `<check> budget --role reviewer --count 1` for a Claude lap ("Review lap"
+  says which).
   It prints `ok`, `unknown …` (the windows it could not read),
   `fits <k> of <n>: <window> <pct>% resets <time>` (only k of the batch fit that window; exit 0)
   or `stop: <window> <pct>% resets <time>` (exit 1). A role's cost per launch, or a lap's, is
@@ -123,6 +156,9 @@ when the status it shows was generated.
 - `<check> budget` reads its own ledger and Codex's
   session files under `~/.codex/sessions/`. `<check> usage [--from T] [--to T]`, the token report, runs only when
   the user asks; it also reads the session transcripts under `~/.claude/projects/`.
+- `<check> claude-meta` reads one file, the reviewer subagent's `agent-<id>.jsonl` under
+  `~/.claude/projects/<slug>/*/subagents/`, as `stage-common.md` → "Run boundary" allows: "the
+  reviewer's session files, for the usage gate and a lap's metadata".
 
 ## Approval
 
@@ -207,8 +243,19 @@ The design step's host actions are `host-claude-intake.md` → "Design".
 
 ## Settings
 
-This host has no settings of its own to ask about and no overlay on `<check> settings`: the
-progress page's `progress_url` is written by project setup ("Progress page"), never asked.
+This host's own settings are `claude_reviewer` and `roles.reviewer`, asked as `settings.md` →
+"The questions" step 1 says: offered as `reviewer` in "Which to change"; then one question
+each, the current value first, ` (Recommended)` on the default:
+- "Who reviews each lap?": `fallback`, the default (Codex; the Claude reviewer when Codex
+  cannot run or the usage gate stops it), or `always` (the Claude reviewer every lap; Codex
+  neither checked nor run).
+- "The Claude reviewer's model and effort": `roles.reviewer` from the settings' `models` and
+  `efforts`; default `opus`/`xhigh`.
+
+They are written as `settings.md` → "Write the settings" says: only a changed key,
+`claude_reviewer` at `amc.json`'s top level, `reviewer` under its `roles`; `<check> settings`
+validates them. This host has no overlay on `<check> settings`: the progress page's
+`progress_url` is written by project setup ("Progress page"), never asked.
 
 ## Models
 

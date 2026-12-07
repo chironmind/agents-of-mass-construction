@@ -64,8 +64,9 @@ docs/
 Check that the reviewer can run before the first stage's work, as `<host>` → "Review lap"
 says (its preflight), as one Bash call with
 nothing else in it: any other command in the same call can get the whole call refused. If
-it fails, stop and tell the user that AMC v1 requires the reviewer and what failed. Do
-nothing else.
+it fails, stop only when `<host>` → "Review lap" names no other reviewer for the failure: tell
+the user that AMC v1 requires the reviewer and what failed, and do nothing else. Otherwise
+tell the user what failed and who takes the laps, and go on.
 
 ## Project setup
 
