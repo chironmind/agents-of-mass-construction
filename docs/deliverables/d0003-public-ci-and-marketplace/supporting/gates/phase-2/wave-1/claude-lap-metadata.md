@@ -26,3 +26,13 @@ I read only parts of `claude/scripts/amc_host.py` (lines 1-140) and `claude/test
 read: docs/deliverables/d0003-public-ci-and-marketplace/phase-2/wave-1/claude-lap-metadata.md, docs/deliverables/d0003-public-ci-and-marketplace/phase-2/plan.md, docs/deliverables/d0003-public-ci-and-marketplace/spec.md, docs/GLOSSARY.md, diff, .git/amc-worktrees/d0003/phase-2-claude-lap-metadata/claude/scripts/amc_host.py, .git/amc-worktrees/d0003/phase-2-claude-lap-metadata/claude/tests/test_usage.py
 
 pass
+
+## Round 2 (full)
+
+- Checked: 66ebe41
+- Send-backs: 0 of 2, revision: draft
+- A retry of incomplete round 1, which raised no notes; the checker was told to read each `Must read:` file whole and to mark any read in part on its `read:` line.
+
+read: docs/deliverables/d0003-public-ci-and-marketplace/phase-2/wave-1/claude-lap-metadata.md, docs/deliverables/d0003-public-ci-and-marketplace/phase-2/plan.md, docs/deliverables/d0003-public-ci-and-marketplace/spec.md, docs/GLOSSARY.md, diff, .git/amc-worktrees/d0003/phase-2-claude-lap-metadata/claude/scripts/amc_host.py, .git/amc-worktrees/d0003/phase-2-claude-lap-metadata/claude/tests/test_usage.py
+
+pass
