@@ -16,3 +16,15 @@ read: docs/deliverables/d0003-public-ci-and-marketplace/phase-3/wave-3/risk-ques
 notes:
 G1-1 [minor] docs/deliverables/d0003-public-ci-and-marketplace/phase-3/wave-3/risk-questions-ci-pin.md:10 — The test accepts `reviewed: 2026-12-(07-31)`, but the plan fixes only "the build date" (`### The release re-check` row 5). Trigger: a build run on or after 2027-01-01 writes the correct date and the test fails. Consequence: a valid build is rejected. The range also accepts dates after the day of the edit, which the plan does not fix. Evidence: code path, the `grep -Eqx 'reviewed: 2026-12-(0[7-9]|[12][0-9]|3[01])'` clause. Origin: new in this work. Change: assert the build date exactly (`grep -qx "reviewed: $(date +%F)"`, matching the brief's own `date +%F` instruction), or accept any `reviewed: 20[0-9][0-9]-[01][0-9]-[0-3][0-9]` date that is not `2026-11-03`.
 G1-2 [minor] docs/deliverables/d0003-public-ci-and-marketplace/phase-3/wave-3/risk-questions-ci-pin.md:8 — `depends_on: []` does not match the plan's `## Waves` → "Wave 3": "Rows 5 and 6, the release re-check, over waves 1 and 2's content". The other wave-3 brief gives `[wave-1/plugin-manifest-readme, wave-2/install-route-texts]`. Trigger: the build stage reads `depends_on` as the order and the wave's content. Consequence: this brief states no dependency on the earlier waves, although the plan says the re-check, which includes reading the questions, runs over their final content. Evidence: plan lines 286-289 against brief line 8. Origin: new in this work. Change: set `depends_on` to the same four waves-1-and-2 briefs the other brief names, or keep `[]` and add a line to the brief saying why the files need no earlier wave (it touches no file of waves 1 and 2).
+
+## Round 2 (recheck)
+
+- Checked: this commit
+- Send-backs: 0 of 2, revision: fix of lap 1
+- Commands before the checker: `frontmatter` ok; `caps` ok; the `test` value decoded with `json.loads` and parsed with `bash -n -c`: ok (no `rm`)
+- Diff: `git diff 93c66e0 -- docs/deliverables/d0003-public-ci-and-marketplace/phase-3/wave-3/risk-questions-ci-pin.md`; notes given: G1-1, G1-2
+
+G1-1 resolved. The `reviewed:` clause now accepts 2026-12-07 to 2026-12-31 or any 2027-2099 date. A build after 2027-01-01 no longer fails, and the old date 2026-11-03 is still rejected. The fixer's reason for a range holds: the `test` also runs in later gate rounds. The pattern is loose (month `[01][0-9]`), but nothing in the plan needs it tighter.
+G1-2 resolved. `depends_on` is now `[wave-1/plugin-manifest-readme, wave-2/install-route-texts]`. That is identical to `tool-facts-recheck.md` line 8, and it matches the plan's `### Wave 3` ("over waves 1 and 2's content"). Your note's "four" was a miscount, as the task said.
+No new notes.
+pass
