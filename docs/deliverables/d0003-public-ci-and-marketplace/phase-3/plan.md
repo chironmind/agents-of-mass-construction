@@ -244,31 +244,31 @@ in the script.
 ### Codex brief
 
 `phase-3/codex-brief.md`, written with the briefs, outside the table, in phase 2's shape: `type:
-brief`, wave 1, a Codex model and effort from its model list, files under `codex/` only, a
-`codex/tests` command requiring its new class by name; Claude edits nothing in `codex/`. It covers
-Codex's own marketplace package and whatever Codex's directory requires (spec → `### Phases and
-Codex's half`):
-- In place, kept: `codex/scripts/amc_package.py` builds `codex/.package/amc` (git-ignored) with
-  the shared runtime and a hash manifest; `codex/.agents/plugins/marketplace.json` (`amc-local`)
-  lists it as a local source; install is from a clone (`codex/README.md` → "Install locally").
-- Missing: a package a remote marketplace fetches, committed where the public repo serves it, on
-  a branch of its own (never `claude-package`), and a marketplace found by `codex plugin
-  marketplace add chironmind/agents-of-mass-construction`; codex-cli 0.174.0 takes "a local path,
-  owner/repo[@ref], HTTPS Git URL, or SSH Git URL", `--ref` and `--sparse` (`--help`, 2026-12-07).
-  Where and how it is built at release is Codex's to settle.
-- Missing: Codex looks up whether OpenAI's plugin directory exists and what it requires, with
-  read-only commands, and meets it in `codex/plugin.json` (today `$schema`, name, version,
-  description), or records that there is none.
+brief`, wave 1, a Codex model and effort from its model list, files under `codex/` plus the one
+repo-root file `.agents/plugins/marketplace.json`, which Codex creates (`docs/deliverables/d0003-public-ci-and-marketplace/supporting/decisions/20261207T152427Z-briefs-phase-3-codex-root-marketplace-file.md`),
+a `codex/tests` command requiring its new class by name; Claude edits nothing in `codex/`. Scope:
+Codex's marketplace package and what its directory requires (spec → `### Phases and Codex's half`):
+- In place, kept: `codex/scripts/amc_package.py` builds `codex/.package/amc` (git-ignored) with the
+  shared runtime and a hash manifest; `codex/.agents/plugins/marketplace.json` (`amc-local`) lists
+  it as a local source; install is from a clone (`codex/README.md` → "Install locally").
+- Missing: a package a remote marketplace fetches, committed where the public repo serves it, on a
+  branch of its own (never `claude-package`), and the marketplace (that root file): `codex plugin
+  marketplace add chironmind/agents-of-mass-construction` clones the default branch, reads only its
+  root, in order `.agents/plugins/{marketplace,api_marketplace}.json`, then
+  `{.claude-plugin,.cursor-plugin}/marketplace.json`, never `codex/`; codex-cli 0.174.0 takes "a
+  local path, owner/repo[@ref], HTTPS Git URL, or SSH Git URL", `--ref` and `--sparse` (`--help`,
+  strings, source; 2026-12-07). Where and how the package is built at release is Codex's to settle.
+- Missing: Codex checks read-only whether OpenAI's plugin directory exists and what it requires, and
+  meets it in `codex/plugin.json` (today `$schema`, name, version, description) or records none.
 - To match (C7, row 4): step 5 of `session.md` → "Project setup" writes the roots "as `<host>` →
   "Project files" says", so `codex/reference/host-codex.md` → "Project files" says how (today the
   absolute roots, in `codex/templates/project-agents.md`'s status line); if Codex's installed copy
   sits in a folder an update removes (its lookup), it names the roots by how to find them.
-- Not Codex's: `claude-package`, the root `.claude-plugin/marketplace.json`,
-  `tools/release_package.py`. Root `AGENTS.md` or `README.md` wording it needs goes to the
-  maintainer.
-Breakage is separate: the Codex suite runs on the phase branch before the merge question (spec →
-`## Checks`); row 5 changes a common file no Codex test reads, and row 4's `session.md` keeps the
-heading the Codex suite checks (lookup 5).
+- Not Codex's: `claude-package`, root `.claude-plugin/marketplace.json`, `tools/release_package.py`;
+  root `AGENTS.md` or `README.md` wording it needs goes to the maintainer.
+Breakage is separate: the Codex suite runs on the phase branch before the merge question (spec → `##
+Checks`); no Codex test reads row 5's common file; row 4's `session.md` keeps the heading it checks
+(lookup 5).
 
 ## Waves
 
