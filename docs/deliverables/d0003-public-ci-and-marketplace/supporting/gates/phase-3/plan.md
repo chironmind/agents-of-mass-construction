@@ -25,3 +25,23 @@ N1-4 [minor] plan.md, `### The package and its branch`, last bullet — it cites
 C7 (setup writes the absolute plugin root, wrong for a marketplace install): the plan does not settle it. Decision 3 and row 4 reword the `--plugin-dir` restart texts and the `project-claude.md` load line, but rows 1-6 leave setup's substitution (`common/reference/session.md` Setup step 5) unchanged. The candidate is real: `claude/templates/project-claude.md` and `claude/reference/host-claude-stops.md` carry `<plugin-root>` as an absolute path. Scope: the spec's marketplace phase covers the package, the marketplace file, validation and the re-check, and names no setup change. So it is outside phase 3 as worded. It needs a backlog entry or a spec change, and the owner's choice at the plan stop; the plan should say which.
 
 C8 (CI's Codex pin is 0.172.0, local is 0.174.0): the plan settles it. `### Not in this phase` says the spec names only Claude Code's pin, and `### The release re-check` says Codex's pin is "not named there". It is outside phase 3: the spec's only bump is Claude Code's. Row 5 records `codex: 0.174.0` in `risk-questions.md` while CI stays on 0.172.0, which is a stated, accepted gap.
+
+## Round 2 (recheck)
+
+- Checked: this commit
+- Send-backs: 0 of 2, revision: user's edits
+
+read: the diff (git diff 8c3d8e7 for phase-3/plan.md and docs/GLOSSARY.md), docs/deliverables/d0003-public-ci-and-marketplace/phase-3/plan.md (line count only), the six decision records you named, AGENTS.md, claude/AGENTS.md, common/CHARTER.md, docs/GLOSSARY.md, common/reference/session.md, claude/reference/host-claude.md, claude/templates/project-claude.md, claude/templates/project-agents.md, .github/workflows/ci.yml, claude/tests/test_host_layer.py, common/tests/test_common_layer.py, codex/tests/test_host_layer.py (all three via git grep), docs/PROPOSALS.md (ls only)
+N1-1 resolved
+N1-2 open — the writer's reason comes from the maintainer's guide, `AGENTS.md` → "What a run notes" (a writer's idea goes to `docs/PROPOSALS.md`). It is not a recorded answer of the owner, so the note's second option is not met. The first option is not taken either: the row still has no `docs/BACKLOG.md`. The conflict with the glossary's "backlog" (ideas go in `docs/BACKLOG.md`) and RULE-25 is still there. Send them to `docs/BACKLOG.md` (add the file to row 6, run `python3 tools/backlog.py check`), or put the question to the owner and record the answer.
+N1-3 resolved
+N1-4 resolved — lookup 6 gives the `publish.md` URL and its headings.
+O2-1 open — row 6 still says "each dated heading gains `Re-checked <date> …`", and "`test_the_tool_facts_name_the_reviewer` follows the headings". The section has none, only paragraphs starting `Checked <date> with …` (claude/AGENTS.md lines 85-276). Say what the brief changes in terms of those `Checked …` lines.
+Checks on the five decisions:
+- Decision 1 (icon): applied faithfully. It copies the PNG byte for byte, confirms the sha256, and sets `--strict` exit 0 and no findings. The size, path and hash match the record.
+- Decision 2 (tool facts): applied faithfully.
+- Decision 3 (install texts): applied faithfully. The four texts are all in row 4's files.
+- Decision 4 (C7): applied as a text-only fix. It matches the record's first option (texts stop naming the versioned folder). Every existing test that pins the behaviour is untouched by it: `claude/tests/test_host_layer.py` and `common/tests/test_common_layer.py` do not pin step 5's words or `project-claude.md`. `codex/tests/test_host_layer.py` needs only the "Project files" heading, which stays.
+- Decision 5 (C8): applied. The CI pin is bumped to 0.174.0 and the Claude Code pin to 2.1.337; `ci.yml` today has 2.1.333 and 0.172.0.
+Standing checks: the plan is 276 lines, under the cap of 300. No absolute home path, user name or email appears. Briefs in one wave share no file. The plan assigns no work to the session.
+no new notes

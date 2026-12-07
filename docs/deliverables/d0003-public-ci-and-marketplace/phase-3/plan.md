@@ -1,6 +1,6 @@
 ---
 type: plan
-summary: Phase 3 (marketplace) - author and a README in the plugin, the repo's marketplace file pointing at branch claude-package, tools/release_package.py building that package offline with git plumbing and proving it passes the directory profile, then the release re-check last (risk questions, CI's Claude Code pin, tool facts); plus its Codex brief; three decisions for the owner.
+summary: Phase 3 (marketplace) - author, README and the owner's icon in the plugin, the repo's marketplace file pointing at branch claude-package, tools/release_package.py building that package offline with git plumbing and proving it passes the directory profile, install texts for both routes with project files naming no versioned plugin folder, then the release re-check last (risk questions, CI's Claude Code and Codex pins, tool facts); plus its Codex brief; the owner's five decisions applied.
 phase: 3
 status: draft
 ui: no
@@ -17,7 +17,8 @@ Six briefs in three waves (rows 1-6 below are the briefs table's rows, in order)
 is wave 3. Nothing is pushed, tagged or opened as a PR: the release script only writes a local
 branch, and the owner pushes it at release (spec → `### Checks and merge`). Phase 2 left no open
 candidate; its one known issue (Claude laps on the progress page) is not this phase's (phase-2
-closeout → `## Known issues`).
+closeout → `## Known issues`). The owner's answers of 2026-12-07 add the C7 fix, CI's Codex pin,
+the icon and the install texts ("Decisions (the owner, 2026-12-07)").
 
 ### Lookups (2026-12-07, read-only, network allowed)
 
@@ -75,7 +76,22 @@ Scratch only in the folder `<check> temp --label package-lookup` made under
    `test_the_tool_facts_name_the_reviewer` ("Checked 2026-11-01", "Checked 2026-11-02",
    "Checked 2026-12-07"). `risk-questions.md` keys are pinned by `common/tests/test_amc_check.py`
    `RisksReport`; no test reads its values or CI's pin. No `codex/tests` file reads
-   `risk-questions.md`, the root `.claude-plugin/` or `tools/`.
+   `risk-questions.md`, the root `.claude-plugin/` or `tools/`. C7: only `session.md` → "Project
+   setup" step 5 writes the roots, into `claude/templates/project-agents.md`'s status line and
+   `project-claude.md`'s summary and load line; no test pins them or step 5's words.
+   `codex/tests/test_host_layer.py` needs each `common/reference` `<host>` → heading in
+   `host-codex.md` ("Project files" is there).
+6. **Versions, plugin cache (`curl`).** `https://code.claude.com/docs/en/plugins/publish.md` →
+   "Release a new version" (with `version` set, "increment it and push") and "Prepare your plugin
+   for release" step 2 (unchanged, "users keep the old copy"); `plugin.json` has `0.1.0`.
+   `https://code.claude.com/docs/en/plugins/loading.md` → "Find plugins on disk": a copy in
+   `cache/<marketplace>/<plugin>/<version>/`, "a plugin's root path changes with every version";
+   "Cleanup of previous versions": the old one removed 14 days after an update. 2.1.337's
+   `claude plugin list --json` gives each install's `installPath`, that folder (read here).
+7. **Icon (2.1.337).** Lookup 2's scratch package, own git repo, with `author`, a 40-word README
+   with the install line and a generated 512 px PNG at `.claude-plugin/icon.png`, no `icon` field:
+   `--profile directory --json` exit 0, `findings` and `advice` empty; `--strict` exit 0. A 400 px
+   PNG drew no finding either. A 38-word README: `README_TRIVIAL`, blocking, exit 1.
 
 ### The package and its branch (rows 1, 3)
 
@@ -100,9 +116,30 @@ Scratch only in the folder `<check> temp --label package-lookup` made under
   true, so the package commit is signed as the owner's other commits are (lookup 4: not otherwise).
 - **CLI:** `python3 tools/release_package.py --from <ref>` in the repo it is run in; prints the new
   commit and the push command `git push origin claude-package`. It never pushes, fetches or tags.
-- **Versions reach users only when `version` changes** (`host-marketplace.md` → "Release a new
-  version", read 2026-12-07); a release bumps `claude/.claude-plugin/plugin.json` `version` by
+- **Versions reach users only when `version` changes** (lookup 6:
+  `https://code.claude.com/docs/en/plugins/publish.md` → "Release a new version" and "Prepare
+  your plugin for release"); a release bumps `claude/.claude-plugin/plugin.json` `version` by
   hand, said in `AGENTS.md` (row 4). No script check: no incident yet.
+
+### Project files after an update (row 4; C7, decision 4)
+
+- **Reason:** a marketplace install's root is versioned, the old one deleted 14 days after an
+  update (lookup 6); setup writes the roots into `AGENTS.md` and `CLAUDE.md` and never rewrites
+  an AMC section. Not yet seen in a run: no marketplace install exists before this release.
+- **Choice: the texts stop naming the versioned folder**; a refresh would need setup re-run after
+  each update and a rewrite setup never does. Text only, no code.
+- `common/reference/session.md` → "Project setup" step 5: "`<plugin-root>` by the plugin root
+  and `<common-root>` by the common root" becomes "`<plugin-root>` and `<common-root>` as `<host>`
+  → "Project files" says" (same line count; the Codex brief says what Codex matches).
+- `claude/reference/host-claude.md` → "Project files", one bullet: a root inside Claude Code's
+  `plugins/cache/` (a marketplace install) is never written: `<plugin-root>` becomes `<installPath
+  of amc@amc in claude plugin list --json>`, `<common-root>` `<that installPath>/common`; a local
+  copy's (`--plugin-dir`) absolute roots as now. `project-agents.md` is unchanged.
+- `claude/templates/project-claude.md` names no root; summary and load line give both routes
+  (decision 3): the marketplace's two commands, or `claude --plugin-dir` on a local `claude/`.
+- Test (row 4, `test_host_layer.py`, failing before the build): step 5's new words, not the old;
+  "Project files" names `plugins/cache/`, `installPath`, `claude plugin list --json`;
+  `project-claude.md` has no `<plugin-root>`; decision 3's four texts each name both routes.
 
 ### Tests that prove it (rows 2, 3)
 
@@ -119,8 +156,8 @@ Fixture repos as `claude/tests/test_usage.py` makes them: `init -q -b main`, rep
 - Row 3, real content: the working tree's tracked `claude/`, `common/`, `README.md`, `LICENSE`
   copied into a fixture repo and committed; script run in its bare clone; `git clone --branch
   claude-package` into the test's temp folder; there `claude plugin validate <clone> --profile
-  directory --json` exits 0 with lookup 2's second outcome (findings per decision 1),
-  `provides.skills` 8 and `provides.agents` 6; no tree mode `120000`/`160000`;
+  directory --json` exits 0 with lookup 2's second outcome but `directory.findings` empty, and
+  `--strict` exits 0 (decision 1, lookup 7); `provides.skills` 8 and `provides.agents` 6; no tree mode `120000`/`160000`;
   `amc_check.py --host <clone> settings --raw` from the clone exits 0; the script's branch name
   equals the marketplace file's `ref`.
 - Row 2: `.claude-plugin/marketplace.json` parsed: `name` `amc`, `owner.name` the `LICENSE`
@@ -136,48 +173,49 @@ For Claude Code 2.1.337 and Codex CLI 0.174.0 (lookup 3); a builder seeing anoth
 installed stops and reports it. `claude/AGENTS.md` → "At each new Claude Code or Codex release":
 - Row 5: `risk-questions.md` frontmatter to those versions and the build date; each question read
   for problems newly known or fixed, a change only with its reason. CI step "Install the CLIs":
-  `@anthropic-ai/claude-code@2.1.337` (spec → `### Marketplace`); Codex's pin is not named there.
-  A `RisksReport` test: the questions' `claude_code` equals CI's Claude Code pin.
+  `@anthropic-ai/claude-code@2.1.337` (spec → `### Marketplace`) and `@openai/codex@0.174.0`
+  (decision 5). No new test: no incident ties the two files; `RisksReport` pins only the keys
+  and passes unchanged, and the brief reads both pins with `git grep`.
 - Row 6: "Verified tool facts" re-checked as decision 2 says; each dated heading gains
   `Re-checked <date> with Claude Code 2.1.337 and Codex CLI 0.174.0`, a fact that no longer holds
-  is rewritten, the 2026-11-06 fact's "not in v1" goes; a new dated block holds lookups 1, 2 and
-  4's facts (`ref`; the repo-root README fallback; symlinks not flagged; unknown source keys pass
-  `--strict`; `commit-tree` ignoring `commit.gpgsign` on 2.43.0). Step 3's simplifications found
-  go to `docs/PROPOSALS.md`, one line each. `test_the_tool_facts_name_the_reviewer` follows the
-  headings.
+  is rewritten, the 2026-11-06 fact's "not in v1" goes; a new dated block holds lookups 1, 2, 4,
+  6 and 7's facts (`ref`; the repo-root README fallback; symlinks not flagged; unknown source keys
+  pass `--strict`; `commit-tree` ignoring `commit.gpgsign` on 2.43.0; `installPath` and the
+  14-day cleanup; icon size not checked). Step 3's simplifications go to `docs/PROPOSALS.md`, one
+  dated line each, not `docs/BACKLOG.md`: `AGENTS.md` → "How changes are made" ("What a run
+  notes") sends a run's ideas there, read into the backlog after the merge; an entry needs the
+  maintainer's words and an intake priority (→ "Backlog", "Entries").
+  `test_the_tool_facts_name_the_reviewer` follows the headings.
 
-### Decisions for the owner (plan stop)
+### Decisions (the owner, 2026-12-07)
 
-1. **Icon.** Facts (lookup 2's fix text, 2.1.337): `ICON_MISSING` is a warning, not blocking;
-   only `--strict` fails on it. An icon is a square PNG or JPEG, 512 to 2048 px, under 2 MB, at
-   `claude/.claude-plugin/icon.png` or named by `icon`; "That file may become the listing icon
-   only once: the first time the plugin is saved or submitted in the developer portal." The repo
-   has no image. Needs you: it is a brand image, and it is fixed at your first submission.
-   - No icon now (recommended): you can add one by hand before you submit. Row 1 adds none; row 3
-     asserts findings exactly `["ICON_MISSING"]`.
-   - You give a PNG by path at the stop: row 1 copies it to `claude/.claude-plugin/icon.png` and
-     tests its PNG header (square, 512 to 2048 px) and size; row 3 asserts no findings and
-     `--strict` exit 0.
-2. **Tool facts a builder cannot probe.** Remote Control on the phone, plan mode's clear-context
-   approval, Artifacts and the design artifact need you at the screen; `codex exec` facts use
-   Codex's weekly window (97% at phase 2's wave-3 stop, resets 10 December).
-   - Recommended: row 6 re-checks by docs, binary strings, `plugin details`, git, `claude -p` in a
-     scratch repo under its temp folder, and one small `codex exec --json -s read-only
-     --output-schema` probe after the usage gate; the on-screen facts keep their dates, marked
-     `Not re-checked at 2.1.337: needs the owner's session`.
-   - Or you run the on-screen probes at the wave-2 stop and paste the results; row 6 records them.
-3. **Texts that assume `--plugin-dir`** (lookup 5): a marketplace user is told to "restart with
-   `claude --plugin-dir <plugin root>`", a route they did not use (its effect on an installed
-   copy not probed); the spec names no such text.
-   - Recommended: row 4 also rewords them for both routes: `host-claude.md` "Clear",
-     `host-claude-stops.md` "Approve form", `project-claude.md` (its load line and summary) and the
-     Claude glossary's "plugin root"; a `test_host_layer.py` test asserts both routes are named.
-   - Or leave them: row 4 changes only "Plugin root" and `AGENTS.md`.
+1. **Icon: a PNG** (`docs/deliverables/d0003-public-ci-and-marketplace/supporting/decisions/20261207T134515Z-plan-phase-3-icon.md`,
+   path in `docs/deliverables/d0003-public-ci-and-marketplace/supporting/decisions/20261207T135132Z-plan-phase-3-icon-path.md`):
+   `~/Downloads/amc-icon.png`, PNG 1024 x 1024 RGB, 1,378,017 bytes, IHDR, IDAT, IEND only, sha256
+   `03bf61b90345777885d46a9d8f070547e024d394fd5200a06800bafa330751df` (re-read here). Row 1 copies
+   it byte for byte to `claude/.claude-plugin/icon.png` (no `icon` field), confirming the sha256
+   (moved or different: it stops and reports); its test checks the signature, a square IHDR of 512
+   to 2048 px, under 2 MB (the fix text; lookup 7) and the sha256. Row 3: no directory findings,
+   `--strict` exit 0. It is the listing icon from the first portal save.
+2. **Tool facts: marked not re-checked** (`docs/deliverables/d0003-public-ci-and-marketplace/supporting/decisions/20261207T134515Z-plan-phase-3-tool-facts.md`):
+   row 6 re-checks by docs, binary strings, `plugin details`, git, `claude -p` in a scratch repo
+   in its temp folder, one small `codex exec --json -s read-only --output-schema` probe after the
+   usage gate; screen facts (Remote Control on the phone, plan mode's clear-context approval,
+   Artifacts, the design artifact) keep their dates, marked `Not re-checked at 2.1.337: needs the
+   owner's session`.
+3. **Install texts: both routes** (`docs/deliverables/d0003-public-ci-and-marketplace/supporting/decisions/20261207T134516Z-plan-phase-3-install-texts.md`):
+   row 4 rewords "Clear", "Approve form", `project-claude.md` and `claude/GLOSSARY.md` "plugin
+   root" to name the marketplace install (plain `claude`) and the local copy (`claude --plugin-dir
+   <plugin root>`); its test checks both in each.
+4. **C7: fixed in this phase** (`docs/deliverables/d0003-public-ci-and-marketplace/supporting/decisions/20261207T133000Z-plan-phase-3-candidate-c7-plugin-path-after-update.md`):
+   "Project files after an update".
+5. **C8: CI's Codex pin bumped** (`docs/deliverables/d0003-public-ci-and-marketplace/supporting/decisions/20261207T133122Z-plan-phase-3-candidate-c8-ci-codex-pin.md`):
+   row 5 sets it to 0.174.0 beside Claude Code's.
 
 ### Not in this phase
 
-Submitting to the directory, pushing anything, the tag (spec → `## Non-goals`); CI's Codex pin
-(0.172.0, installed 0.174.0: the spec names only Claude Code's); a version check in the script.
+Submitting to the directory, pushing anything, the tag (spec → `## Non-goals`); a version check
+in the script.
 
 ### Codex brief
 
@@ -197,23 +235,29 @@ Codex's half`):
 - Missing: Codex looks up whether OpenAI's plugin directory exists and what it requires, with
   read-only commands, and meets it in `codex/plugin.json` (today `$schema`, name, version,
   description), or records that there is none.
+- To match (C7, row 4): step 5 of `session.md` → "Project setup" writes the roots "as `<host>` →
+  "Project files" says", so `codex/reference/host-codex.md` → "Project files" says how (today the
+  absolute roots, in `codex/templates/project-agents.md`'s status line); if Codex's installed copy
+  sits in a folder an update removes (its lookup), it names the roots by how to find them.
 - Not Codex's: `claude-package`, the root `.claude-plugin/marketplace.json`,
   `tools/release_package.py`. Root `AGENTS.md` or `README.md` wording it needs goes to the
   maintainer.
 Breakage is separate: the Codex suite runs on the phase branch before the merge question (spec →
-`## Checks`); rows 5 and 6 change common files no Codex test reads (lookup 5).
+`## Checks`); row 5 changes a common file no Codex test reads, and row 4's `session.md` keeps the
+heading the Codex suite checks (lookup 5).
 
 ## Waves
 
 ### Wave 1
 
-Rows 1 and 2: the manifest and plugin README, and the marketplace file. Independent: row 2's test
-reads `plugin.json`'s `name` and `description`, which row 1 leaves as they are; no shared file.
+Rows 1 and 2: the manifest, plugin README and icon, and the marketplace file. Independent: row
+2's test reads `plugin.json`'s `name` and `description`, which row 1 leaves as they are; no
+shared file.
 
 ### Wave 2
 
-Rows 3 and 4. Row 3's real-content test needs row 1's `author` and README and row 2's `ref`.
-Row 4 names the script and branch the plan fixes; no shared file with row 3.
+Rows 3 and 4. Row 3's real-content test needs row 1's `author`, README and icon and row 2's
+`ref`. Row 4 names the script, branch and marketplace the plan fixes; no shared file with row 3.
 
 ### Wave 3
 
@@ -224,9 +268,9 @@ plan fixes, not the other's file; no shared file.
 
 | Wave | Title | Files |
 |---|---|---|
-| 1 | plugin manifest and readme | `claude/.claude-plugin/plugin.json` (`author`: `name` as `LICENSE`'s copyright line, `url` `https://github.com/chironmind`), `claude/README.md` (new: 40 words or more, the one-step install line, the commands, Codex as reviewer, the licence), `claude/AGENTS.md` (Layout row for `README.md`; "Commands"' "not in v1" sentence replaced by what `--profile directory` reports now), `claude/tests/test_host_layer.py` (new class: those fields and README facts); with decision 1's second answer, `claude/.claude-plugin/icon.png` |
-| 1 | marketplace file | `.claude-plugin/marketplace.json` (new: `name` `amc`, `owner`, `description`, the one entry), `README.md` ("Claude Code edition": both marketplace install lines before the clone route), `tools/test_marketplace.py` (new) |
-| 2 | release script | `tools/release_package.py` (new), `tools/test_release_package.py` (new) |
-| 2 | install route texts | `AGENTS.md` (Areas `tools/` row; "How an edition reaches `common/`"; "Branches and releases": bump `version`, `git fetch`, `python3 tools/release_package.py --from origin/release`, `git push origin claude-package`; Commands), `claude/reference/host-claude.md` ("Plugin root": `../common` in place, `common` in the package), `claude/tests/test_host_layer.py`; with decision 3's first answer also `claude/reference/host-claude-stops.md`, `claude/templates/project-claude.md`, `claude/GLOSSARY.md` |
-| 3 | risk questions and ci pin | `common/reference/risk-questions.md`, `.github/workflows/ci.yml`, `common/tests/test_amc_check.py` |
-| 3 | tool facts re check | `claude/AGENTS.md`, `claude/tests/test_host_layer.py`, `docs/PROPOSALS.md` |
+| 1 | plugin-manifest-readme | `claude/.claude-plugin/plugin.json` (`author`: `name` as `LICENSE`'s copyright line, `url` `https://github.com/chironmind`), `claude/README.md` (new: 40 words or more, the one-step install line, the commands, Codex as reviewer, the licence), `claude/.claude-plugin/icon.png` (new: decision 1's PNG), `claude/AGENTS.md` (Layout rows for `README.md` and `icon.png`; "Commands"' "not in v1" sentence replaced by what `--profile directory` reports now), `claude/tests/test_host_layer.py` (new class: those fields, README facts, the icon's header, size and sha256) |
+| 1 | marketplace-file | `.claude-plugin/marketplace.json` (new: `name` `amc`, `owner`, `description`, the one entry), `README.md` ("Claude Code edition": both marketplace install lines before the clone route), `tools/test_marketplace.py` (new) |
+| 2 | release-script | `tools/release_package.py` (new), `tools/test_release_package.py` (new) |
+| 2 | install-route-texts | `AGENTS.md` (Areas `tools/` row; "How an edition reaches `common/`"; "Branches and releases": bump `version`, `git fetch`, `python3 tools/release_package.py --from origin/release`, `git push origin claude-package`; Commands), `claude/reference/host-claude.md` ("Plugin root": `../common` in place, `common` in the package; "Clear"; "Project files"), `claude/reference/host-claude-stops.md` ("Approve form"), `claude/templates/project-claude.md`, `claude/GLOSSARY.md` ("plugin root"), `common/reference/session.md` ("Project setup" step 5), `claude/tests/test_host_layer.py` |
+| 3 | risk-questions-ci-pin | `common/reference/risk-questions.md`, `.github/workflows/ci.yml` |
+| 3 | tool-facts-recheck | `claude/AGENTS.md`, `claude/tests/test_host_layer.py`, `docs/PROPOSALS.md` |
