@@ -32,3 +32,25 @@ Other checks that passed:
 - The `ui: yes` section names the screen, content, layout and file. The plan is 260 lines against the 300 cap.
 
 read: docs/deliverables/d0003-public-ci-and-marketplace/phase-2/plan.md, docs/GLOSSARY.md, docs/deliverables/d0003-public-ci-and-marketplace/spec.md, docs/deliverables/d0003-public-ci-and-marketplace/phase-1/closeout.md, docs/BACKLOG.md lines 1411-1445, docs/deliverables/d0003-public-ci-and-marketplace/supporting/intake.md lines 10-57, docs/PROPOSALS.md, ~/Projects/amc-release/common/CHARTER.md, ~/Projects/amc-release/claude/CHARTER.md, ~/Projects/amc-release/common/GLOSSARY.md, ~/Projects/amc-release/claude/GLOSSARY.md
+
+## Round 2 (recheck)
+
+- Checked: this commit
+- Send-backs: 1 of 2, revision: draft
+
+G1-1 [blocking] resolved. The plan's Design now has a "Preflight" bullet. It says `common/reference/session.md` → "Reviewer preflight" stops the run only when `<host>` → "Review lap" names no other reviewer for the failure. Otherwise it tells the user what failed and who takes the laps, and goes on. Row 5 names that edit, and the Briefs table adds `common/reference/session.md` to the review-lap-fallback row's files. "Who reviews" now states:
+- Under `always`, the reason is `setting: always`, and the Codex preflight and `budget --codex-laps` are not run.
+- Under `fallback`, the Claude reviewer takes a lap for the first of three reasons that holds, one reason per lap: a failed preflight, then a `stop:` from `budget --codex-laps 1`, then a non-zero `codex exec`.
+I checked the plan against the current text. `common/reference/session.md` → "Reviewer preflight" does stop the run today, so the row-5 edit is needed. `codex/reference/host-codex.md` → "Review lap" says an authentication error is never a fallback trigger. Its preflight text says required reviewer failures stop before the interview. So Codex runs still stop as before, and the shared edit changes nothing for the Codex edition. I read no test pinning the "Reviewer preflight" wording; the plan's own test list says there is none.
+
+G1-2 [minor] resolved. The Design's "Usage gate" bullet says the reviewer's gate is the lap's gate and is named by `<host>` → "Usage". It also says stage-common → "Usage gate"'s list of batch roles stays as it is. Row 5 repeats that the role list stays. The Design's "Settings" bullet says the questions are asked by `claude/reference/host-claude.md` → "Settings". That bullet gives the question wording, the options, the default marked ` (Recommended)`, and how the keys are written to `amc.json`. It also says settings.md's "Roles" bullet keeps the four shared roles. This matches the current text. `claude/reference/host-claude.md` → "Settings" says the host has no settings of its own, and stage-common's batch list is for batches. The review lap is not a batch, so the two lists no longer conflict.
+
+G1-3 [minor] resolved. Every document citation I found now uses a section heading or table row. Examples: the "Codex" row of `claude/GLOSSARY.md`, the opening paragraph of `AGENTS.md`, `claude/AGENTS.md` → "Layout" (the `claude/agents/` row and the `claude/scripts/amc_host.py` row), and the RULE-2 and RULE-3, RULE-12 entries of `claude/CHARTER.md`. Only code, tests and `progress.html` keep line numbers (plan lines 240-241). The note at the top says so.
+
+Reflow check: I compared every removed and added hunk. Nothing is lost; the changes are reflows plus the intended fixes for the three notes. The only dropped text is the line-number citations replaced by section names. The new trigger order, the Codex edition's stop behaviour and the `References` test constraint are consistent. Row 5 names only the "Review lap" section in both hosts, and `claude/reference/host-claude.md` and `codex/reference/host-codex.md` each have a `## Review lap` heading, so the `References` tests are satisfied.
+
+New notes: none. I could not check against the spec's `### Same-vendor reviewer` text, since it is outside what I was told to read. The plan's quoted triggers match what the task describes.
+
+read: diff, common/reference/session.md, common/reference/stages/intake.md, codex/reference/host-codex.md, common/reference/stage-common.md, claude/reference/host-claude.md, docs/deliverables/d0003-public-ci-and-marketplace/phase-2/plan.md (grep for line-number citations only)
+
+pass
