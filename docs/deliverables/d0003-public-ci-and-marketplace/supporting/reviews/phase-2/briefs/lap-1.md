@@ -57,3 +57,13 @@ Verdict: "ready", "ready with edits" or "not ready".
 ## Open findings
 
 1. **L1-1** **MINOR** — `docs/deliverables/d0003-public-ci-and-marketplace/phase-2/codex-brief.md:82` — New completion-check conflict, not a confirmed regression: lines 98–101 require negative assertions for `claude_reviewer` and `roles.reviewer`, but this leftover check forbids both strings throughout `codex/`, including tests. Normal literal assertions therefore produce forbidden hits even when the implementation is correct, making the handoff check reject its own required coverage. MINOR because this concerns the acceptance instructions; no runtime defect is established. **Fix:** Explicitly allow these literals in the required negative tests while retaining the zero-hit requirement for production files.
+
+## Outcome
+
+2026-12-07. Minor fix after lap 1: a fresh writer per brief took its lap 1 finding and its gate's open minor notes; each fix passed its gate as a recheck. Checker-verified, not yet reviewed: lap 2 reviews them.
+
+- L1-1: the Codex brief's leftover check keeps zero hits in codex/ production files, allows only the negative-assertion lines in codex/tests/test_host_layer.py, and anchors `roles\.reviewer` (db0f8ca, gate 2 on phase-2/brief/codex-brief).
+- Gate minor notes fixed and resolved in each gate's round 2: codex-brief G1-1 to G1-5 (db0f8ca); reviewer-settings G1-1 (70ebe79); claude-lap-metadata G1-1 to G1-4 (36083df); reviewer-agent G1-1 to G1-6 (17a6903); review-lap-fallback G1-1 to G1-4 (856934b). reviewer-wording had none.
+- Still open: none.
+- Laps: 1 of 5 used, 4 left. Reviewed: 7bf6061. Fixed: db0f8ca to 856934b (milestone 640243b).
+- follow-up review: due (lap 2).
