@@ -21,3 +21,18 @@ G1-1 [minor] docs/deliverables/d0003-public-ci-and-marketplace/phase-3/wave-3/to
 - Evidence: code path, the test text as the brief describes it. The existing test checks only the phrase `Checked 2026-12-07`. Origin: new in this work.
 - Change: add the not-in-v1 absence assertion. Add one assertion per lookup on a distinctive token of the new block (for example `ref`, `README_MISSING`, `commit-tree`, `installPath`, `README_TRIVIAL`). Assert phase 2's block by its full start `Checked 2026-12-07 with Claude Code 2.1.337 (transcript facts`.
 G1-2 [minor] docs/deliverables/d0003-public-ci-and-marketplace/phase-3/wave-3/tool-facts-recheck.md:33 — The step says to remove the scratch folder before finishing, which is a step that removes files. The plan's lookups (plan lines 25-26) leave the folder in place, and the folder is git-ignored by its own `.gitignore`. The run-boundary check treats any removal by a step as a note. Origin: new in this work. Evidence: code path, the Context's "How to re-check" paragraph. Change: drop "remove it before you finish" and leave the git-ignored scratch folder, or state who removes it, given that no brief step or test may remove files.
+
+## Round 2 (recheck)
+
+- Checked: this commit
+- Send-backs: 0 of 2, revision: fix of lap 1
+- Commands before the checker: `frontmatter` ok; `caps` ok; the `test` value decoded with `json.loads` and parsed with `bash -n -c`: ok (no `rm`)
+- Diff: `git diff 92f6be1 -- docs/deliverables/d0003-public-ci-and-marketplace/phase-3/wave-3/tool-facts-recheck.md`; notes given: G1-1, G1-2
+
+G1-1 [minor] resolved. The diff adds all three assertions to the Test paragraph. First, phase 2's block is asserted by its full start `Checked 2026-12-07 with Claude Code 2.1.337 (transcript facts`, which matches `claude/AGENTS.md:276`. Second, `marketplace distribution is not in v1` must be absent from the section, and the brief says it is still present today. Third, the new block must hold one token per lookup: `"ref": 5`, `README_MISSING`, `commit-tree`, `installPath`, `README_TRIVIAL`. Each token appears in the plan's lookups 1, 2, 4, 6 and 7.
+
+G1-2 [minor] resolved. "Remove it before you finish" is gone. The brief now says "Leave the folder: it is git-ignored by its own `.gitignore`; no step here removes files."
+
+No new notes.
+
+pass
