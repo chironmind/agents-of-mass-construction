@@ -97,7 +97,7 @@ candidate issue: under `useConfigOnly`, a `user.email` in the runner's system gi
 
 - Source: the writer's fix of the Codex brief for brief-set review lap 1 (L1-3) and gate note G1-1 (briefs stage, phase 3, 2026-12-07)
 - Where: phase 3's plan `### Codex brief` and phase 3's files: a repo-root `.agents/plugins/marketplace.json`, outside `codex/` and `claude/`; `docs/deliverables/d0003-public-ci-and-marketplace/phase-3/codex-brief.md` Task item 1
-- Disposition: open, to be put to the user before the merge approval: it blocks no phase 3 Claude brief, and the Codex brief (after this fix) has Codex record the file's path and content for the maintainer instead of creating it
-- Decision: none yet
+- Disposition: fixed within scope by the user's answer, 2026-12-07 ("Codex creates it (Recommended)"), asked when review lap 2 on the brief set still blocked on it: the Codex brief's files gain the repo-root `.agents/plugins/marketplace.json`, as an approved change to phase 3's plan `### Codex brief`
+- Decision: docs/deliverables/d0003-public-ci-and-marketplace/supporting/decisions/20261207T152427Z-briefs-phase-3-codex-root-marketplace-file.md
 
 candidate issue: a root-level Codex marketplace file has no owner — plan `### Codex brief` / phase 3 files — it sits outside `codex/` and `claude/`, so neither edition's brief may create it — worth fixing when phase 3 is planned or merged, before the `owner/repo` install line is documented; trigger: `codex plugin marketplace add chironmind/agents-of-mass-construction`; impact: the command fails with "marketplace root does not contain a supported manifest"; evidence: code path (public source on main plus the binary strings); origin: new functionality; recovery: the maintainer or Claude's phase adds root `.agents/plugins/marketplace.json`.
