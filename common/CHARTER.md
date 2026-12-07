@@ -170,7 +170,7 @@ else names the incident that justifies it, or it goes.
   commits everything, so nothing a later stage needs is left uncommitted. Each stage's handoff
   names the active deliverable. How the next stage gets its fresh context is the host's.
 - **RULE-28 Progress is visible.** It shows the stages, phases, waves, briefs, review laps, risks,
-  the meters of the three usage windows the addendum names, the document or question awaiting the
+  the meters of the usage windows the addendum names, the document or question awaiting the
   user (readable on a phone), the proposals and known issues, and what is happening now; it
   computes and shows no token use. It comes from the committed records (frontmatter and git),
   names the active and completed deliverables, and the host shows it.
@@ -180,8 +180,8 @@ else names the incident that justifies it, or it goes.
   approval question lists so the user can drop any. A mitigation changes the project's design; it
   never works around a safeguard. When the risk check runs is a setting.
 - **RULE-30 Usage is checked.** Before each batch of subagents or review laps, the orchestrator
-  checks the usage windows of both providers against the settings; a batch that would not fit is
-  not started. A stop saves the work: it commits the work in progress with a handoff note and
+  checks the usage windows its edition's addendum names against the settings, reporting any it
+  cannot read as unknown; a batch that would not fit is not started. A stop saves the work: it commits the work in progress with a handoff note and
   gives the one-line command that resumes it. Token use is reported only when the user asks.
 - **RULE-31 One command runs a phase.** Plan, briefs, build and merge run in order for one
   deliverable from one command, pausing only for the questions RULE-4 allows and each stage's

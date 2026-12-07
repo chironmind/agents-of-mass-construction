@@ -34,7 +34,8 @@ Only the maintainer changes it. Entries are keyed by the common rule they serve.
 - **RULE-28 The progress page.** It is a private claude.ai artifact. It is opened at the start of
   every run and updated from the committed records at the points the procedures name. Where
   artifacts are not available, the orchestrator says so once and carries on without it. It shows
-  the active deliverable and the completed ones, with its source revision and update time, and the
-  three usage windows' meters.
-- **RULE-30 Usage.** It is read from the status line (Claude's 5-hour and weekly windows) and from
-  Codex's session files (its weekly window).
+  the active deliverable and the completed ones, with its source revision and update time, and
+  Codex's weekly window's meter.
+- **RULE-30 Usage.** Codex's weekly window is read from Codex's session files. Claude's 5-hour and
+  weekly windows are not read, since AMC writes nothing to the user's Claude Code settings: the
+  usage gate reports them as unknown.
