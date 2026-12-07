@@ -101,3 +101,12 @@ candidate issue: under `useConfigOnly`, a `user.email` in the runner's system gi
 - Decision: docs/deliverables/d0003-public-ci-and-marketplace/supporting/decisions/20261207T152427Z-briefs-phase-3-codex-root-marketplace-file.md
 
 candidate issue: a root-level Codex marketplace file has no owner — plan `### Codex brief` / phase 3 files — it sits outside `codex/` and `claude/`, so neither edition's brief may create it — worth fixing when phase 3 is planned or merged, before the `owner/repo` install line is documented; trigger: `codex plugin marketplace add chironmind/agents-of-mass-construction`; impact: the command fails with "marketplace root does not contain a supported manifest"; evidence: code path (public source on main plus the binary strings); origin: new functionality; recovery: the maintainer or Claude's phase adds root `.agents/plugins/marketplace.json`.
+
+## C12
+
+- Source: the builder of phase 3, wave-3/tool-facts-recheck (build stage, phase 3, 2026-12-07)
+- Where: `claude/reference/host-claude.md` → "Scratch"
+- Disposition: open: outside the brief's files and blocks nothing; put to the user before phase 3's merge approval
+- Decision: none yet
+
+candidate issue: claude/reference/host-claude.md → "Scratch" gives the scratchpad only as `/tmp/claude-<uid>/<project>/<session>/scratchpad`; trigger: a subagent on 2.1.337 gets the form `claude-<uid>/s/<12 digits>/scratchpad`; impact: the description is incomplete, but the rule still holds because nothing under `/tmp` is written; evidence: reproduced in this builder's own prompt and in the binary's strings; origin: existing limitation; recovery: name both forms — host-claude.md, outside this brief's files — not in this brief's files — at the next edit of "Scratch"
