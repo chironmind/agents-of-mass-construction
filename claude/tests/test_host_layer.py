@@ -214,11 +214,14 @@ class AgentReplies(unittest.TestCase):
         self.assertNotIn("legacy", text)
 
 
-ADDENDUM = """- **RULE-3, RULE-12 The reviewer.** It is Codex. Each lap is a fresh read-only Codex session in
-  the project's checkout, or in the brief's worktree for a change, started with the model, effort
-  and context window the host file names; the lap records the session and the model and effort it
-  ran with. This edition has no fallback reviewer and continues no reviewer session: when Codex
-  cannot review, the run saves its work and stops.
+ADDENDUM = """- **RULE-3, RULE-12 The reviewer.** It is Codex by default. Each lap is a fresh read-only Codex
+  session in the project's checkout, or in the brief's worktree for a change, started with the
+  model, effort and context window the host file names; the lap records the session and the model
+  and effort it ran with. When Codex cannot run or the usage gate stops it, the Claude reviewer
+  takes that lap, and a setting can choose it for every lap: a fresh Claude subagent, never the
+  orchestrator or an agent that wrote, built or checked the work, on its role's model and effort;
+  the run says so in chat and the lap records it. No reviewer session is continued; when neither
+  can review, the run saves its work and stops.
 """
 
 
