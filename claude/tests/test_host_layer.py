@@ -195,7 +195,7 @@ class AgentReplies(unittest.TestCase):
     def test_the_agents_give_repo_relative_paths(self):
         removed = ["gives absolute paths", "absolute paths under it", "worktree's absolute path",
                    "absolute output folder"]
-        for name in ["amc-builder.md", "amc-checker.md", "amc-designer.md", "amc-scout.md", "amc-writer.md"]:
+        for name in ["amc-builder.md", "amc-checker.md", "amc-designer.md", "amc-reviewer.md", "amc-scout.md", "amc-writer.md"]:
             text = self.agent(name)
             self.assertIn("the output of `pwd`", text, name)
             for phrase in removed:
@@ -278,6 +278,64 @@ class AgentConventions(unittest.TestCase):
             self.assertIn("Read or run nothing outside the project except installed tools, the files and "
                           "tool build your task gives, and the user's own instruction files.",
                           self.agent(name), name)
+
+
+class ReviewerAgent(unittest.TestCase):
+    """The Claude reviewer: a read-only subagent whose only write is the reply file."""
+
+    PATH = CLAUDE / "agents" / "amc-reviewer.md"
+
+    def raw(self):
+        self.assertTrue(self.PATH.exists())
+        return self.PATH.read_text()
+
+    def text(self):
+        return re.sub(r"\s+", " ", self.raw())
+
+    def front(self):
+        return self.raw().split("---")[1].strip().splitlines()
+
+    def line(self, key):
+        return next(l for l in self.front() if l.startswith(key + ":"))
+
+    def test_the_frontmatter(self):
+        self.assertEqual("name: amc-reviewer", self.line("name"))
+        description = self.line("description")
+        self.assertTrue(description.endswith("not for general use."))
+        self.assertIn("reviews one lap", description)
+        self.assertIn("reply file", description)
+        for key in ("permissionMode", "model", "effort", "hooks", "mcpServers"):
+            self.assertFalse([l for l in self.front() if l.startswith(key + ":")], key)
+
+    def test_the_tools_line_has_no_edit(self):
+        tools = self.line("tools")
+        self.assertEqual("tools: Read, Glob, Grep, Bash, Write", tools)
+        self.assertNotIn("Edit", [t.strip() for t in tools.split(":", 1)[1].split(",")])
+        self.assertNotIn("NotebookEdit", self.text())
+        self.assertIsNone(re.search(r"\bEdit\b", self.text()))
+
+    def test_the_body_says_what_it_may_read_and_write(self):
+        text = self.text()
+        for phrase in ["the output of `pwd`", "`git -C <dir>`", "never `cd`",
+                       "`<common-root>/schemas/review.schema.json`", "Bash only for read-only commands",
+                       "`/tmp`", "the scratchpad directory Claude Code names", "the filled prompt",
+                       "the directory under review", "the reply path",
+                       "The prompt is your authority: read what it lists, nothing else",
+                       "only write is the reply `$P.json`", "`verdict`", "`resolved`", "`findings`"]:
+            self.assertIn(phrase, text)
+
+    def test_it_ends_with_the_reply_line_instruction(self):
+        self.assertTrue(self.text().strip().endswith(
+            "End with exactly one line `reply: <path>`, the `$P.json` path as your task gave it, "
+            "and nothing after."))
+
+    def test_the_host_file_and_layout_name_it(self):
+        host = re.sub(r"\s+", " ", HOST.read_text())
+        section = host.split("## Subagent", 1)[1].split(" ## ", 1)[0]
+        self.assertIn("`amc:amc-reviewer`", section)
+        self.assertIn("`reviewer`", section)
+        layout = next(l for l in (CLAUDE / "AGENTS.md").read_text().splitlines() if "`claude/agents/`" in l)
+        self.assertIn("amc-reviewer", layout)
 
 
 class ReviewLap(unittest.TestCase):
@@ -423,7 +481,7 @@ class SmallItems(unittest.TestCase):
         self.assertIn("\n## Scratch\n", HOST.read_text())
         agents = sorted((CLAUDE / "agents").glob("*.md"))
         # every agent, an added one included, must carry the line; these five at least exist
-        self.assertLessEqual({"amc-builder", "amc-checker", "amc-designer", "amc-scout", "amc-writer"},
+        self.assertLessEqual({"amc-builder", "amc-checker", "amc-designer", "amc-reviewer", "amc-scout", "amc-writer"},
                              {p.stem for p in agents})
         for path in [HOST, *agents]:
             text = re.sub(r"\s+", " ", path.read_text())

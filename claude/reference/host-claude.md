@@ -37,11 +37,11 @@ where a question lets the user tick several (`settings.md`).
 ## Subagent
 
 - An Agent call with `subagent_type` `amc:amc-<role>`: `amc:amc-writer`, `amc:amc-builder`,
-  `amc:amc-checker`, `amc:amc-scout`, `amc:amc-designer` (the plugin's `agents/`).
+  `amc:amc-checker`, `amc:amc-scout`, `amc:amc-designer`, `amc:amc-reviewer` (the plugin's `agents/`).
 - It passes `model` and `effort` as the procedure gives them, and `description`
   as `<start>: <role> <model>/<effort>[ <brief>]`: `<start>` exactly as the procedure
   gives it (`amc <stage>[ phase <N>]`, or `amc intake`); `<role>` the agent's (`writer`,
-  `checker`, `builder`, `scout`, `designer`); `<model>` and `<effort>` the values it
+  `checker`, `builder`, `scout`, `designer`, `reviewer`); `<model>` and `<effort>` the values it
   passes; `<brief>` the brief's `wave-<M>/<slug>` when the task is about one brief (its
   writer, checker or builder, a fix's too), otherwise nothing. For example
   `amc build phase 2: builder opus/high wave-3/parse-config`. Token use is attributed by
