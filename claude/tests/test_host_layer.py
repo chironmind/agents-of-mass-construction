@@ -483,6 +483,32 @@ class ReviewLapFallback(unittest.TestCase):
         agents = first[first.index("Plugin agents load as"):]
         self.assertIn("`amc:amc-reviewer`", agents[:agents.index(" - ")])
 
+    def test_the_tool_facts_are_rechecked_at_phase_3(self):
+        text = (CLAUDE / "AGENTS.md").read_text()
+        start = text.index("\n## Verified tool facts")
+        section = text[start:text.find("\n## ", start + 1)]
+        facts = re.sub(r"\s+", " ", section)
+        new = "Checked 2026-12-07 with Claude Code 2.1.337 and Codex CLI 0.174.0"
+        self.assertIn(new, facts)
+        self.assertIn("Checked 2026-12-07 with Claude Code 2.1.337 (transcript facts", facts)
+        self.assertNotIn("marketplace distribution is not in v1", facts)
+        block = facts[facts.index(new):]
+        for token in ['"ref": 5', "README_MISSING", "commit-tree", "installPath", "README_TRIVIAL"]:
+            self.assertIn(token, block)
+        mark = re.compile(r"(Re-checked \d{4}-\d{2}-\d{2} with Claude Code 2\.1\.337"
+                          r"|Not re-checked at 2\.1\.337:)")
+        dates = ["2026-11-01", "2026-11-02", "2026-11-02", "2026-11-03", "2026-11-03",
+                 "2026-11-04", "2026-11-05", "2026-11-06", "2026-11-17", "2026-11-18",
+                 "2026-11-19", "2026-12-03"]
+        at = 0
+        for date in dates:
+            at = section.index("\nChecked " + date, at) + 1
+            after = section[section.index("\n\n", at) + 2:]
+            self.assertTrue(mark.match(after.splitlines()[0]), date)
+        for bullet in ["- Context can't be cleared programmatically.", "- **Plan-mode clear.**"]:
+            at = facts.index(bullet)
+            self.assertIn("needs the owner's session", facts[at:facts.find(" - ", at + 1)], bullet)
+
 
 class ReviewerWording(unittest.TestCase):
     def flat(self, path):
