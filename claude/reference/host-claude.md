@@ -9,8 +9,8 @@ this host's tools.
 ## Plugin root
 
 The entry point's `Plugin root:` line gives it, and its `Common root:` line gives the shared
-files' root, `${CLAUDE_PLUGIN_ROOT}/../common`: `--plugin-dir` loads the plugin in place, so
-the folder next to it is there. Claude Code substitutes `${CLAUDE_PLUGIN_ROOT}` on both lines,
+files' root, `${CLAUDE_PLUGIN_ROOT}/../common` in place (`--plugin-dir` loads the plugin where it is, so
+the folder next to it is there); in the marketplace package it is `${CLAUDE_PLUGIN_ROOT}/common`. Claude Code substitutes `${CLAUDE_PLUGIN_ROOT}` on both lines,
 and `$ARGUMENTS` with the command's argument. Both are
 substituted in `SKILL.md` and agent text only: not in files read later, and they are not Bash
 environment variables. So the shared procedures use `<plugin-root>`, `<common-root>` and "the
@@ -191,7 +191,8 @@ its stage (`stage-documents.md` → "Approval"): there the dialog is the stop's 
    On approval: read <common root>/reference/session.md and follow "The loop" for
    <next command> from step 1; after its "Setup", check the Deliverable line as the host
    file's "Clear" says. If the amc:amc-* agents are not available, tell the user to
-   restart with `claude --plugin-dir <plugin root>` and type <next command>.
+   restart with plain `claude` (marketplace install, `amc@amc`) or `claude --plugin-dir
+   <plugin root>` (local copy) and type <next command>.
    ```
    `Deliverable:` is the `id` from `<check> context` (`none` before the first deliverable):
    the scope this stage ran in. The fresh context compares it with
@@ -231,6 +232,11 @@ The design step's host actions are `host-claude-intake.md` → "Design".
 
 - The host's pointer file is `CLAUDE.md`, from `<plugin-root>/templates/project-claude.md`:
   it points to `AGENTS.md` and adds what only Claude Code needs.
+- A root inside Claude Code's `plugins/cache/` (a marketplace install) never has its resolved
+  path written into a project file: setup writes the literal text `<installPath of amc@amc in
+  claude plugin list --json>` for `<plugin-root>` and `<that installPath>/common` for
+  `<common-root>`, and the agent resolves it when it runs a command. A local copy's
+  (`--plugin-dir`) roots are the absolute paths.
 - The project settings: `.claude/settings.json` at the project root has
   `"showClearContextOnPlanAccept": true`, which adds the `Yes, clear context …` option to plan
   mode's approval that each stage ends with ("Clear"). Add the key, keeping every other key;

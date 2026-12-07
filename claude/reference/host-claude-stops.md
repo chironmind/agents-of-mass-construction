@@ -34,8 +34,8 @@ Steps 1, 2 and 4 of `host-claude.md` → "Clear" apply to the approve form.
    (<Resume> when Next is none) from step 1; after its "Setup", check the Deliverable line
    as `host-claude.md` → "Clear" says; after step 4,
    `<plugin root>/reference/host-claude-stops.md` → "An approval with the clear" records this approval. If it fails before the approval is committed, or the amc:amc-*
-   agents are not available, tell the user to restart with
-   `claude --plugin-dir <plugin root>` and type <Resume>.
+   agents are not available, tell the user to restart with plain `claude` (marketplace
+   install, `amc@amc`) or `claude --plugin-dir <plugin root>` (local copy) and type <Resume>.
    ```
 
 Any other answer:

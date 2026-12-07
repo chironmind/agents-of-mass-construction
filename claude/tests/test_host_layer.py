@@ -630,5 +630,31 @@ class PluginManifest(unittest.TestCase):
                          "03e906c7b3bb9ffb754088ae4f5948eb2673d20669a3b64ea45f3bf6b85dc768")
 
 
+class InstallRouteTexts(unittest.TestCase):
+    @staticmethod
+    def section(text, heading):
+        start = text.index(heading)
+        return text[start:text.index("\n## ", start)]
+
+    def test_texts_name_both_install_routes(self):
+        collapse = lambda text: re.sub(r"\s+", " ", text)
+        session = collapse((COMMON / "reference" / "session.md").read_text())
+        self.assertIn('`<plugin-root>` and `<common-root>` as `<host>` → "Project files" says', session)
+        self.assertNotIn("`<plugin-root>` by the plugin root", session)
+        host = HOST.read_text()
+        files = collapse(self.section(host, "## Project files"))
+        for needed in ("plugins/cache/", "installPath", "claude plugin list --json"):
+            self.assertIn(needed, files)
+        template = (CLAUDE / "templates" / "project-claude.md").read_text()
+        self.assertNotIn("<plugin-root>", template)
+        stops = HOST_STOPS.read_text()
+        glossary = next(line for line in (CLAUDE / "GLOSSARY.md").read_text().splitlines()
+                        if line.startswith("| **plugin root** |"))
+        for text in (self.section(host, "## Clear"), self.section(stops, "## Approve form"), template, glossary):
+            text = collapse(text)
+            self.assertIn("amc@amc", text)
+            self.assertIn("claude --plugin-dir", text)
+
+
 if __name__ == "__main__":
     unittest.main()
