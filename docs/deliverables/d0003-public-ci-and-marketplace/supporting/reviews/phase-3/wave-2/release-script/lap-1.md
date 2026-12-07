@@ -54,3 +54,11 @@ None.
 ## Open findings
 
 None.
+
+## Outcome
+
+2026-12-07.
+- No findings in lap 1; the gate's round 2 (full, a retry of the incomplete round 1) raised no notes.
+- Laps used: 1 of 5; left: 4.
+- Reviewed: 7700f80ca82740d976f182c857a87ce0c738ba19; fixed: none.
+- follow-up review: complete.
