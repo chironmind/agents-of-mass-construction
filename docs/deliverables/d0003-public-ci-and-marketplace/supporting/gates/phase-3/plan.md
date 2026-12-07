@@ -1,0 +1,27 @@
+---
+type: log
+summary: "Pre-review gate of phase-3/plan: each round's checker notes, word for word."
+---
+
+## Round 1 (full)
+
+- Checked: this commit
+- Send-backs: 0 of 2, revision: draft
+
+read: docs/deliverables/d0003-public-ci-and-marketplace/phase-3/plan.md, docs/GLOSSARY.md, docs/deliverables/d0003-public-ci-and-marketplace/spec.md, docs/deliverables/d0003-public-ci-and-marketplace/phase-2/closeout.md, docs/BACKLOG.md (the two ranges), docs/deliverables/d0003-public-ci-and-marketplace/supporting/intake.md (the two ranges), docs/deliverables/d0003-public-ci-and-marketplace/risks.md (the two sections), docs/PROPOSALS.md, ~/Projects/amc-release/common/CHARTER.md, ~/Projects/amc-release/claude/CHARTER.md, ~/Projects/amc-release/common/GLOSSARY.md, ~/Projects/amc-release/claude/GLOSSARY.md, diff
+
+Two more files I read were not on the "Must read" list: docs/deliverables/d0003-public-ci-and-marketplace/phase-2/plan.md (the table and `### Codex brief`) and docs/deliverables/d0003-public-ci-and-marketplace/phase-2/codex-brief.md (frontmatter only). I read the second only to compare the table format and the Codex brief shape.
+
+I also ran `git grep`, `git ls-files` and short reads of `.github/workflows/ci.yml`, `claude/AGENTS.md`, the Claude and common test files and `claude plugin validate --help`. These confirmed the CI pins (claude-code 2.1.333, codex 0.172.0), `claude --version` 2.1.337, no tracked symlink or submodule, the `../common` locations the plan lists, and that no test reads `ci.yml`.
+
+The glossary addition "release script" is a new row, not a change to an existing entry. The plan is 233 lines, under the 300 cap, and has no `## User interface` section. The wave and file-sharing checks pass.
+
+notes:
+N1-1 [minor] plan.md, `## Briefs` table, Title column — the titles are spaced phrases ("plugin manifest and readme", "marketplace file", "release script", "install route texts", "risk questions and ci pin", "tool facts re check"); the stage requires kebab-case, and phase 2's table uses `reviewer-wording` style — Retitle as `plugin-manifest-readme`, `marketplace-file`, `release-script`, `install-route-texts`, `risk-questions-ci-pin`, `tool-facts-recheck`.
+N1-2 [minor] plan.md, `### The release re-check`, row 6 — step 3's simplifications go to `docs/PROPOSALS.md`, but `docs/GLOSSARY.md` → "backlog" says ideas go in `docs/BACKLOG.md`, and the charter's RULE-25 says the plugin's own ideas are its repository's backlog entries. `claude/AGENTS.md` → "At each new Claude Code or Codex release" step 3 says only "Plan those changes". Code path: RULE-25; `claude/PROPOSALS.md` is a pointer to the backlog. The row also lists `docs/PROPOSALS.md` and no backlog file — Send them to `docs/BACKLOG.md` as entries (add the file to row 6, run `python3 tools/backlog.py check`), or record the owner's reason for using `docs/PROPOSALS.md`.
+N1-3 [minor] plan.md, `### The release re-check`, row 5, and `### The package and its branch` ("No script check: no incident yet") — row 5 adds a `RisksReport` test that ties `risk-questions.md` `claude_code` to CI's pin. That is a new guard with no incident named, and it sits beside the plan's own "no incident yet" stance on version checks. The spec asks only for the bump. Code path: RULE-23 and the stage's guard rule — Drop the test, or name the incident it answers.
+N1-4 [minor] plan.md, `### The package and its branch`, last bullet — it cites "`host-marketplace.md` → 'Release a new version', read 2026-12-07" for "versions reach users only when `version` changes". No such file is tracked here (`git grep` finds nothing) and no URL is given. Row 4's `AGENTS.md` text relies on the claim, and a builder cannot look it up — Give the docs URL and heading, as lookup 1 does for the marketplace reference.
+
+C7 (setup writes the absolute plugin root, wrong for a marketplace install): the plan does not settle it. Decision 3 and row 4 reword the `--plugin-dir` restart texts and the `project-claude.md` load line, but rows 1-6 leave setup's substitution (`common/reference/session.md` Setup step 5) unchanged. The candidate is real: `claude/templates/project-claude.md` and `claude/reference/host-claude-stops.md` carry `<plugin-root>` as an absolute path. Scope: the spec's marketplace phase covers the package, the marketplace file, validation and the re-check, and names no setup change. So it is outside phase 3 as worded. It needs a backlog entry or a spec change, and the owner's choice at the plan stop; the plan should say which.
+
+C8 (CI's Codex pin is 0.172.0, local is 0.174.0): the plan settles it. `### Not in this phase` says the spec names only Claude Code's pin, and `### The release re-check` says Codex's pin is "not named there". It is outside phase 3: the spec's only bump is Claude Code's. Row 5 records `codex: 0.174.0` in `risk-questions.md` while CI stays on 0.172.0, which is a stated, accepted gap.
