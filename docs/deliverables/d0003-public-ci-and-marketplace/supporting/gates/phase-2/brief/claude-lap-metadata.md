@@ -38,3 +38,20 @@ G1-2 [minor] docs/deliverables/d0003-public-ci-and-marketplace/phase-2/wave-1/cl
   — Add these assertions: the missing-file output contains the id; the bad-id case writes no file; a two-session fixture where the sorted-last file's model is expected; the missing-model fixture has a later assistant record with a model and `effort`, and still fails.
 G1-3 [minor] docs/deliverables/d0003-public-ci-and-marketplace/phase-2/wave-1/claude-lap-metadata.md:37 — The error text is ambiguous. It gives the literal `f"{file}: the transcript records no model or effort"` and also says to name which is missing, "like `:~535`". Trigger: a builder who copies the literal prints the same text whichever field is absent. Consequence: the test line 58, "output names what is missing", cannot tell the cases apart, because a single-field failure would still contain both words. The real `codex_lap_meta` builds `' or '.join(missing)`. Evidence: code path, `codex_lap_meta` at `claude/scripts/amc_host.py:513-531`. — Write the message as `f"{file}: the transcript records no {' or '.join(missing)}"`, and have the test assert `records no effort` for the missing-effort case and `records no model` for the missing-model case.
 G1-4 [minor] docs/deliverables/d0003-public-ci-and-marketplace/phase-2/wave-1/claude-lap-metadata.md:30 — The line reference is wrong: `_json_lines` is cited as `:76` but is at `claude/scripts/amc_host.py:96` (`git grep -n`). Line 76 falls inside `_epoch`. Trigger: a builder following the line. Consequence: they read the wrong function. Evidence: code path. The other cited lines (`:45`, `:55-61`, `:117-118`, `:446-502`, `register` `:543-559`) match. — Change `:76` to `:96`.
+
+## Round 2 (recheck)
+
+- Checked: this commit
+- Send-backs: 0 of 2, revision: minor fix of lap 1
+- Commands before the checker: `frontmatter` ok; `caps` ok; the `test` value decoded with `json.loads` and parsed with `bash -n -c`: ok
+- Diff: `git diff 9d49df5 -- docs/deliverables/d0003-public-ci-and-marketplace/phase-2/wave-1/claude-lap-metadata.md`; notes given: G1-1 to G1-4
+
+read: git diff 9d49df5 for docs/deliverables/d0003-public-ci-and-marketplace/phase-2/wave-1/claude-lap-metadata.md, plus a git grep of claude/scripts/amc_host.py for _json_lines.
+
+The diff settles all four notes. I did not open codex_lap_meta or the other boundary files, so the claim "in that order, as codex_lap_meta does" is unchecked.
+
+notes:
+G1-1 [minor] resolved
+G1-2 [minor] resolved
+G1-3 [minor] resolved
+G1-4 [minor] resolved
