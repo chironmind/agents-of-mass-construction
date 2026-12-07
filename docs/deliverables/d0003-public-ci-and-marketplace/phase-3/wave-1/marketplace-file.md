@@ -7,7 +7,7 @@ model: sonnet
 effort: medium
 depends_on: []
 files: [.claude-plugin/marketplace.json, README.md, tools/test_marketplace.py]
-test: "python3 -m unittest discover -s tools -p test_marketplace.py"
+test: "cd tools && python3 -m unittest test_marketplace.MarketplaceFileTest"
 status: draft
 ---
 
@@ -62,9 +62,10 @@ no test reads the root README or a root marketplace file; `codex/tests` hits are
     entry `source` == `{"source": "github", "repo": "chironmind/agents-of-mass-construction", "ref": "claude-package"}`
     (dict equality); no `version` key in the entry or top level. Expected values are the plan's literals,
     `LICENSE` and `plugin.json`, never the new file. Fails now: `FileNotFoundError`.
-  - `test_validate_strict`: `claude plugin validate .claude-plugin/marketplace.json --strict` run from
-    the repo root exits 0 (plan lookup 1; `claude` on `PATH`; do not skip when missing). Fails now: exit 1, file absent.
-  - `test_readme_install_lines`: README text with whitespace collapsed; inside the `## Claude Code edition`
+  - `test_validate_strict`: `claude plugin validate .claude-plugin/marketplace.json --strict` run with
+    `cwd` the repo root (from `Path(__file__)`, as the `test` runs from `tools`) exits 0 (plan lookup 1; `claude` on `PATH`; do not skip when missing). Fails now: exit 1, file absent.
+  - `test_readme_install_lines`: README split into lines, whitespace collapsed within each line only
+    (newlines kept: `re.sub(r"\s+", " ", line).strip()` per line; the index of each match is its line number); inside the `## Claude Code edition`
     section (up to `## Codex edition`) each of `/plugin marketplace add chironmind/agents-of-mass-construction`,
     `/plugin install amc@amc` and `/plugin install amc --marketplace chironmind/agents-of-mass-construction`
     is found as a whole line (anchored with `^...$` per line, not a substring of another), and each index

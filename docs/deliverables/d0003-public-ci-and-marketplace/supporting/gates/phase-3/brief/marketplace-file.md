@@ -27,3 +27,22 @@ notes:
 G1-1 [minor] docs/deliverables/d0003-public-ci-and-marketplace/phase-3/wave-1/marketplace-file.md:67-70 — The `test_readme_install_lines` spec says "README text with whitespace collapsed" and then requires whole-line matches anchored with `^...$` per line. Collapsing whitespace across the whole text turns newlines into spaces, so no line anchor could match. A builder could implement either reading, and the whole-text one would make the test fail after the build. Evidence is the code path in the brief's own wording; the origin is new in this work. — State that whitespace is collapsed within each line only (newlines kept), for example `re.sub(r"\s+", " ", line).strip()` per line, and that the index of each match is its line number.
 
 read: docs/deliverables/d0003-public-ci-and-marketplace/phase-3/wave-1/marketplace-file.md, docs/deliverables/d0003-public-ci-and-marketplace/phase-3/plan.md, docs/deliverables/d0003-public-ci-and-marketplace/spec.md, docs/GLOSSARY.md, docs/deliverables/d0003-public-ci-and-marketplace/phase-3/wave-1/plugin-manifest-readme.md, common/CHARTER.md, claude/CHARTER.md, ~/Projects/amc-release/common/GLOSSARY.md, ~/Projects/amc-release/claude/GLOSSARY.md, README.md, claude/.claude-plugin/plugin.json, LICENSE, tools/test_leak_grep.py, .github/workflows/ci.yml
+
+## Round 2 (recheck)
+
+- Checked: this commit
+- Send-backs: 0 of 2, revision: fix of lap 1
+- Commands before the checker: `frontmatter` ok; `caps` ok; the `test` value decoded with `json.loads` and parsed with `bash -n -c`: ok (no `rm`)
+- Diff: `git diff 5e64ee1 -- docs/deliverables/d0003-public-ci-and-marketplace/phase-3/wave-1/marketplace-file.md`; notes given: G1-1, and L1-2 (review lap 1)
+
+G1-1 resolved: the diff now says the README is split into lines and whitespace is collapsed within each line only (newlines kept, `re.sub(r"\s+", " ", line).strip()` per line, match index = line number), which matches the `^...$` per-line anchoring.
+
+L1-2 resolved for this brief's `test` (line 10): the command is now `cd tools && python3 -m unittest test_marketplace.MarketplaceFileTest`. With `tools/test_marketplace.py` absent, this fails with an ImportError. Line 58 of the brief names the class `MarketplaceFileTest`, so the explicit class name is defined. The other three briefs named in L1-2 were not in this diff and were not checked.
+
+Boundary checks:
+- Strict validation: line 66 says the test sets `cwd` to the repo root from `Path(__file__)`, so `claude plugin validate .claude-plugin/marketplace.json --strict` still runs against the repo root even though the `test` runs from `tools`.
+- CI: `.github/workflows/ci.yml:38` runs `python3 -m unittest discover -s tools`. Its default `test*.py` pattern picks up `test_marketplace.py`, so CI still finds the file.
+
+No new notes.
+
+pass
