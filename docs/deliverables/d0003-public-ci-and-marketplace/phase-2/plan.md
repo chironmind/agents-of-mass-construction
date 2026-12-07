@@ -2,7 +2,7 @@
 type: plan
 summary: Phase 2 (same-vendor-reviewer) - the Claude reviewer (amc:amc-reviewer, roles.reviewer on Opus at xhigh) takes a lap when Codex cannot run or the usage gate stops it, or every lap when claude_reviewer is always; claude-meta records its lap; the addendum wording for the maintainer; the Codex brief's coverage.
 phase: 2
-status: draft
+status: approved
 ui: yes
 ---
 
