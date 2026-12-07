@@ -64,3 +64,13 @@ None.
 ## Open findings
 
 None.
+
+## Outcome
+
+2026-12-07. Lap 2 reviewed the minor fix of lap 1 (db0f8ca to 856934b, milestone 640243b).
+
+- L1-1: RESOLVED by lap 2 (the Codex brief's leftover check allows only the negative-test literals and keeps zero hits in production files; fix db0f8ca, gate 2 on phase-2/brief/codex-brief).
+- Gate minor notes: all resolved in each gate's round 2 (see lap 1's outcome); none open on any brief's gate record.
+- No finding was accepted or left unfixed; no user decision was needed.
+- Laps: 2 of 5 used, 3 left. Reviewed: fa2e6af. Fixed: none after lap 2.
+- follow-up review: complete.
