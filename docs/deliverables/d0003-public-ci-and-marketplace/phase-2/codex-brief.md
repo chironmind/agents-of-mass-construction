@@ -7,7 +7,7 @@ model: gpt-6.1-sol
 effort: high
 depends_on: []
 files: [codex/codex-defaults.json, codex/reference/host-codex.md, codex/scripts/amc_codex_review_policy.py, codex/scripts/amc_state.py, codex/scripts/amc_review.py, codex/scripts/amc_preflight.py, codex/scripts/amc_review_records.py, codex/scripts/amc_review_session.py, codex/tests/test_review_policy.py, codex/tests/test_review_migration.py, codex/tests/test_review_sessions.py, codex/tests/test_host_layer.py]
-test: "T=\"$(python3 common/scripts/amc_check.py temp --label brief-test)\" && cd codex/tests && TMPDIR=\"$T\" PYTHONDONTWRITEBYTECODE=1 python3 -m unittest test_review_policy.CodexReviewerChoice test_host_layer.CodexReviewerSettings test_review_policy.Policy test_review_migration test_host_layer.References"
+test: "T=\"$(python3 common/scripts/amc_check.py temp --label brief-test)\" && cd codex/tests && TMPDIR=\"$T\" PYTHONDONTWRITEBYTECODE=1 python3 -m unittest test_review_policy.CodexReviewerChoice test_host_layer.CodexReviewerSettings test_review_policy.Policy test_review_migration test_host_layer.References test_review_policy.RoutedReview test_review_sessions"
 status: draft
 ---
 
@@ -25,13 +25,21 @@ maintainer`; list any you think it needs in your final message).
 1. **Reviewer for every lap.** A new `amc-codex.json` key (name below) chosen between the default
    (as today: Claude is preferred, the Codex fallback reviewer takes a lap per `review_fallback`) and
    `always` (the Codex reviewer, bound by `reviewer_fallback`, takes every lap; Claude's windows are
-   not read and no Claude session is started). It sits in `codex/codex-defaults.json`, is validated
+   not read and no Claude session is started; `reviewer_fallback` is the model-and-effort binding,
+   not `review_fallback`, the usage-only|never policy). It sits in `codex/codex-defaults.json`, is validated
    by `settings()`, travels in the review receipt and `policy_config` so a recorded lap proves it,
    and is asked in `codex/reference/host-codex.md` → "Settings". It is never a value of
    `review_fallback`: that key stays `usage-only|never`, and `amc.json` never holds it. Announce the
-   provider and reason as "Review lap" does today, with reason `setting: always`.
+   provider and reason as "Review lap" does today, with reason `setting: always`. The route of an
+   `always` lap must not be `preferred` (`amc_review_records.py:138` derives role `reviewer` from
+   it), so that `policy_config` holds the Codex binding `reviewer_fallback` and the records check
+   passes; the new route value is Codex's choice. Two interactions are Codex's to settle in its
+   plan, which adds the test for its choice; this brief does not choose: `always` with
+   `review_fallback: never`, and the Codex reviewer's own usage admission giving `stop:`. Facts:
+   `select()` returns a stopped route for `never` once the preferred side is unavailable, and
+   stops when the fallback's usage is `stop:` (`amc_codex_review_policy.py:25-28`).
 2. **Claude unable to run as a trigger.** Today a Claude failure other than a measured usage stop or
-   an explicit native quota refusal is never a trigger (`host-codex.md:183-184`). Which failures
+   an explicit native quota refusal is never a trigger (`host-codex.md` → "Review lap"). Which failures
    count (a failed Claude preflight, a failed `claude` command, others) is Codex's to settle in its
    plan: this brief gives the facts and does not choose. Facts: the spec asks the same-vendor
    fallback to cover "cannot run" and a usage stop; the Claude side's triggers are a failed
@@ -57,7 +65,7 @@ maintainer`; list any you think it needs in your final message).
 - Already in place, kept: fresh Codex fallback reviewer on a measured Claude usage stop or native
   quota refusal; `review_fallback: usage-only|never` (`codex/codex-defaults.json:12`) and
   `reviewer_fallback` (`:13-16`, `gpt-6.1-sol`/`xhigh`) in `amc-codex.json`; the announced provider
-  and reason (`host-codex.md:180-185`, `amc_review.py:827`).
+  and reason (`host-codex.md` → "Review lap", `amc_review.py:827`).
 - Where the route is decided and recorded: `codex/scripts/amc_codex_review_policy.py:12-45`
   (`select`, `receipt`, `validate_receipt`: `validate_receipt` rebuilds the receipt from `basis`, so
   a new basis field must be in it); `codex/scripts/amc_state.py:109-140` (`settings()`: unknown keys
@@ -70,16 +78,19 @@ maintainer`; list any you think it needs in your final message).
   builds a route and `config` the same way, and must still work under the default).
 - Shared settings: `common/scripts/amc_check.py` `validate_settings` rejects unknown `amc.json` keys,
   so the new key cannot live there; `amc.json`'s `review_fallback` is migrated into the sidecar
-  (`host-codex.md:185-190`, `codex/scripts/amc_manage.py:70-160`; `test_review_migration.py:276-283`).
+  (`host-codex.md` → "Review lap", `codex/scripts/amc_manage.py:70-160`; `test_review_migration.py:276-283`).
   Do not add `claude_reviewer` or `roles.reviewer` anywhere in `codex/`.
-- Settings text to extend: `host-codex.md:396-405` (offers orchestrator, reviewer, mode; writes only
+- Settings text to extend: `host-codex.md` → "Settings" (offers orchestrator, reviewer, mode; writes only
   answered changes to the sidecar). Add the question there: "Who reviews each lap?", current value
   first, ` (Recommended)` on the default. `References` (`codex/tests/test_host_layer.py:51`) needs
   every `<host>` → "<heading>" to resolve; keep "Review lap", "Usage" and "Settings".
-- Usage: under `always` the Claude window is not checked (`host-codex.md:210-215`); say so in
+- Usage: under `always` the Claude window is not checked (`host-codex.md` → "Usage"); say so in
   "Usage" if its wording needs it.
 - Leftover check (`docs/GLOSSARY.md` → "leftover check"): removes and renames no name, so
-  `git grep -n -e 'claude_reviewer' -e 'roles.reviewer' -- codex` must return nothing; report any hit.
+  `git grep -n -e 'claude_reviewer' -e 'roles\.reviewer' -- codex` must return no hit in a production
+  file; its only hits are the negative-assertion lines of `CodexReviewerSettings` in
+  `codex/tests/test_host_layer.py` (the plan's `### Lines that stay` allows a row's own tests);
+  report any other hit.
 - Run `python3 -m unittest discover -s codex/tests` once, with `TMPDIR` set to a
   `python3 common/scripts/amc_check.py temp --label brief-test` folder and `PYTHONDONTWRITEBYTECODE=1`;
   nothing under `/tmp`.
@@ -91,8 +102,13 @@ maintainer`; list any you think it needs in your final message).
     `policy.select('claude','always','ok','ok')` still raises (`review_fallback` stays
     `usage-only|never`); under `always`, `review_selected` (patch `usage.budget` to raise for
     provider `claude`, `native.run` to fail if called, as `test_usage_stop_preserves_an_attempt…`
-    patches) takes the Codex route, the lap's receipt names provider `codex`, role
-    `reviewer_fallback` and reason `setting: always`; under the default a Claude `stop:` still
+    patches) takes the Codex route, the lap's receipt names provider `codex`, a route
+    other than `preferred` and reason `setting: always`, and its `policy_config` holds the Codex
+    binding `reviewer_fallback` (role per `amc_review_records.py:138`);
+    the key is in `policy_config` and the receipt `basis`, `validate_receipt` round-trips an `always`
+    receipt and the lap-record check (`amc_review_records.py:125-142`) accepts that lap;
+    `review_budget_preflight` under `always` does not call `budget` for `claude` and selects the
+    Codex binding `reviewer_fallback`; under the default a Claude `stop:` still
     falls back and `never` still stops; and the trigger Codex's plan settles for Claude unable to run
     has a test for it and one for a negative verdict staying no trigger.
   - `CodexReviewerSettings` in `codex/tests/test_host_layer.py`: "Settings" holds `Who reviews each

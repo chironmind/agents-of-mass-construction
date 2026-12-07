@@ -21,3 +21,19 @@ G1-2 [minor] docs/deliverables/d0003-public-ci-and-marketplace/phase-2/codex-bri
 G1-3 [minor] docs/deliverables/d0003-public-ci-and-marketplace/phase-2/codex-brief.md:25-31,86-103 — Task item 1 says the new key "travels in the review receipt and `policy_config` so a recorded lap proves it", and the Context lists `amc_review_records.py` and `amc_preflight.py` as places to change. The `test` asserts neither: nothing checks the key in `policy_config`, a `validate_receipt` round trip (the receipt rebuilds from `basis`), the records check at `amc_review_records.py:125-142` accepting an `always` lap, or `review_budget_preflight` not reading Claude's window under `always`. Trigger: a builder skips the receipt, `policy_config` and preflight work. Consequence: the `test` still passes with an unprovable lap or a preflight that still reads Claude (check 7). Evidence: code path (`amc_preflight.py:20-32` and `amc_review.py:764-830` both call `budget(root,'claude',...)`). Origin: new in this work. Change: add to `CodexReviewerChoice`: the `policy_config` and receipt basis of an `always` lap carry the key, and `validate_receipt` and the lap-record check accept that lap; `review_budget_preflight` under `always` does not call `budget` for `claude` and selects the Codex binding `reviewer_fallback`.
 G1-4 [minor] docs/deliverables/d0003-public-ci-and-marketplace/phase-2/codex-brief.md:94-95 — The test bullet has the lap's receipt "name provider `codex`, role `reviewer_fallback`". A receipt holds only `provider`, `route`, `reason`, `basis` and `policy_hash` (`amc_codex_review_policy.py:32-35`). The role is derived in `amc_review_records.py:138` as `reviewer` for route `preferred`, else `reviewer_fallback`. Trigger: the builder looks for a `role` in the receipt. Consequence: the assertion is unwritable as stated, or it pushes an invented field into the receipt. Evidence: code path. Origin: new in this work. Change: say the `always` route must not be `preferred`, so `policy_config` holds the Codex binding `reviewer_fallback` and the records check passes; give the new route value as Codex's choice.
 G1-5 [minor] docs/deliverables/d0003-public-ci-and-marketplace/phase-2/codex-brief.md:25-31,10 — Two points. (a) Two cases under `always` are neither settled nor named as Codex's choice (check 6): `always` together with `review_fallback: never`, and the Codex reviewer's own usage admission giving `stop:`. `select()` today stops on a `stop:` fallback usage. The brief says only "bound by `reviewer_fallback`", a model-and-effort key easily confused with `review_fallback`. (b) The `test` omits `test_review_policy.RoutedReview` and `test_review_sessions`, which the brief names as pinning the receipt and trigger. A new `basis` field or a changed `select` signature can break them and the `test` still passes. Evidence: code path (`amc_codex_review_policy.py:12-45`; `test_review_sessions.py:130-132` builds `routing.receipt('claude','usage-only','ok','ok')` and the `policy` dict by hand). Origin: new in this work. Change: (a) state both interactions as Codex's to settle, with the `select()` facts, and test them. (b) Add `test_review_policy.RoutedReview` and `test_review_sessions` to `test`, or say why `discover` alone covers them.
+
+## Round 2 (recheck)
+
+- Checked: this commit
+- Send-backs: 0 of 2, revision: minor fix of lap 1
+- Commands before the checker: `frontmatter` with the Codex edition's host: ok; `caps` ok; the `test` value decoded with `json.loads` and parsed with `bash -n -c`: ok
+- Diff: `git diff 7bf6061 -- docs/deliverables/d0003-public-ci-and-marketplace/phase-2/codex-brief.md`; notes given: L1-1 (review lap 1) and G1-1 to G1-5
+
+G1-1 [minor] resolved
+G1-2 [minor] resolved
+G1-3 [minor] resolved
+G1-4 [minor] resolved
+G1-5 [minor] resolved
+L1-1 [minor] resolved
+
+pass
