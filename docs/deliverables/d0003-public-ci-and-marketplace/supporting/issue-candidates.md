@@ -106,7 +106,7 @@ candidate issue: a root-level Codex marketplace file has no owner — plan `### 
 
 - Source: the builder of phase 3, wave-3/tool-facts-recheck (build stage, phase 3, 2026-12-07)
 - Where: `claude/reference/host-claude.md` → "Scratch"
-- Disposition: open: outside the brief's files and blocks nothing; put to the user before phase 3's merge approval
-- Decision: none yet
+- Disposition: left open by the user's answer at the merge stage, 2026-12-07 ("Leave it open (Recommended)"); a known issues line
+- Decision: docs/deliverables/d0003-public-ci-and-marketplace/supporting/decisions/20261207T165639Z-merge-phase-3-candidate-c12-scratchpad-path.md
 
 candidate issue: claude/reference/host-claude.md → "Scratch" gives the scratchpad only as `/tmp/claude-<uid>/<project>/<session>/scratchpad`; trigger: a subagent on 2.1.337 gets the form `claude-<uid>/s/<12 digits>/scratchpad`; impact: the description is incomplete, but the rule still holds because nothing under `/tmp` is written; evidence: reproduced in this builder's own prompt and in the binary's strings; origin: existing limitation; recovery: name both forms — host-claude.md, outside this brief's files — not in this brief's files — at the next edit of "Scratch"
