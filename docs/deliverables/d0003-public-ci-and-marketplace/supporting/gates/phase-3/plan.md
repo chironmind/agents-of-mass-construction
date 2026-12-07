@@ -61,3 +61,15 @@ Mitigation applied faithfully: the tests set the identity in the bare clone, one
 The plan is 296 lines, under the cap. Brief 3's files hold the test that pins the section. I found no absolute path, user name or non-noreply email.
 
 N3-1 [minor] plan.md lookup 8 and the row 3 tests — the "bare clone without identity exits non-zero" test depends on git failing to auto-detect an identity. Git builds one from the passwd name and an FQDN hostname. On a runner where both resolve, `commit-tree` succeeds, the test fails, and the "missing identity" claim holds only in the environment checked. Evidence: code path in git's `ident.c`. Here the failure came from `user@host.(none)`, a bogus hostname; unverified for CI. Change: have that test also set `user.useConfigOnly=true` in the clone, which git 2.43.0 and 2.56.1 should handle alike (unverified). Then assert only a non-zero exit, no new ref and a non-empty stderr. The `Please tell me who you are` string would no longer appear, because the message differs under `useConfigOnly`.
+
+## Round 4 (recheck)
+
+- Checked: this commit
+- Send-backs: 0 of 2, revision: minor fix of round 3
+
+read: diff, docs/deliverables/d0003-public-ci-and-marketplace/phase-3/plan.md (line count only)
+N3-1 resolved — the writer's departure meets the note's intent. Probed on git 2.43.0 with HOME empty, GIT_CONFIG_GLOBAL=/dev/null, LC_ALL=C and GIT_CONFIG_NOSYSTEM=1: with user.useConfigOnly=true and no identity, commit-tree exits 128 and stderr has both `Please tell me who you are` and `fatal: no email was given and auto-detection is disabled`. With repo-local identity it exits 0. Asserting `auto-detection is disabled` is stricter than the note's non-empty stderr, and it fails before the script exists, because Python's "can't open file" error lacks it. I did not check git 2.56.1 (it is not installed here); the plan cites `ident.c` and `config/user.adoc` for it.
+C10 fixed — GIT_CONFIG_NOSYSTEM=1 is now in the environment of every script run in the row's tests, and lookup 8 records the system-identity probe (exit 0, then 128 with NOSYSTEM). I did not re-run the GIT_CONFIG_SYSTEM probe.
+Standing checks: the plan is 300 lines, at the cap. I found no absolute home path, user name, host name or non-noreply email in the diff. The tests use no behaviour that differs between 2.43.0 and 2.56.1 on my reading.
+no new notes
+Scratch folder removed.

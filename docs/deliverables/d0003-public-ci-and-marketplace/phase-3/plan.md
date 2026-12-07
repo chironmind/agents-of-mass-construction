@@ -94,9 +94,12 @@ Scratch only in the folder `<check> temp --label package-lookup` made under
    PNG drew no finding either. A 38-word README: `README_TRIVIAL`, blocking, exit 1.
 8. **Commit identity (git 2.43.0; risk report → `## 4. Missing tools`).** `git clone --bare` of a
    repo with repo-local `user.name`/`user.email` has neither. With `HOME` an empty folder,
-   `GIT_CONFIG_GLOBAL=/dev/null`, no `EMAIL`/`GIT_AUTHOR_*`/`GIT_COMMITTER_*`: `commit-tree` in a
-   bare repo with repo-local identity exits 0; without it, exit 128, stderr `*** Please tell me who
-   you are.` (`LC_ALL=C`; the same string in `ident.c` at v2.43.0 and v2.56.1), no ref written.
+   `GIT_CONFIG_GLOBAL=/dev/null`, `LC_ALL=C`, no `EMAIL`/`GIT_AUTHOR_*`/`GIT_COMMITTER_*`:
+   `commit-tree` in a bare repo with repo-local identity exits 0; without it, 128 only as the
+   auto-detected host name was bogus. Repo-local `user.useConfigOnly=true` too: 128 on any host, no
+   ref, stderr `*** Please tell me who you are.` and `fatal: no email was given and auto-detection
+   is disabled` (`ident.c` `fmt_ident` and `config/user.adoc` alike at v2.43.0 and v2.56.1).
+   A system `user.email` (via `GIT_CONFIG_SYSTEM`): exit 0; plus `GIT_CONFIG_NOSYSTEM=1`: 128 (`git.txt`/`git.adoc` alike at both tags).
 
 ### The package and its branch (rows 1, 3)
 
@@ -163,10 +166,11 @@ validator tests use `claude` on `PATH` (installed in CI).
   run its child; the message; `origin`'s refs unchanged; with `commit.gpgsign=true` and
   `gpg.program=false` the script exits non-zero and the branch is unchanged. Every script run,
   here and in the real-content test, has `HOME` an empty folder in the test's temp folder,
-  `GIT_CONFIG_GLOBAL=/dev/null`, `LC_ALL=C` and no `EMAIL`, `GIT_AUTHOR_*` or `GIT_COMMITTER_*`,
-  so the identity comes from the clone; one run
-  in a bare clone without identity exits non-zero, stderr has `Please tell me who you are`, and
-  `git for-each-ref` lists nothing new.
+  `GIT_CONFIG_GLOBAL=/dev/null`, `GIT_CONFIG_NOSYSTEM=1` (all runs: a system `commit.gpgsign` or
+  identity, the runner's too, would change any), `LC_ALL=C`, no `EMAIL`, `GIT_AUTHOR_*` or
+  `GIT_COMMITTER_*`, so the identity comes from the clone; one run in a bare clone without identity,
+  with repo-local `user.useConfigOnly=true` (lookup 8), exits non-zero, stderr has git's
+  `auto-detection is disabled` (absent before the script exists), and `git for-each-ref` lists nothing new.
 - Row 3, real content: the working tree's tracked `claude/`, `common/`, `README.md`, `LICENSE`
   copied into a fixture repo and committed; script run in its bare clone; `git clone --branch
   claude-package` into the test's temp folder; there `claude plugin validate <clone> --profile

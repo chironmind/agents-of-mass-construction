@@ -88,7 +88,7 @@ candidate issue: `claude/AGENTS.md` Layout says the plugin has five agents, but 
 
 - Source: the plan writer's fix of gate note N3-1 on phase 3's plan (plan stage, phase 3, 2026-12-07)
 - Where: phase 3's plan, row `release-script`, its tests (the missing-identity run)
-- Disposition: fix within scope: the plan's next revision, before the reviewer's first lap, adds `GIT_CONFIG_NOSYSTEM=1` to that test's environment
+- Disposition: fixed within scope, 2026-12-07: the plan's row `release-script` sets `GIT_CONFIG_NOSYSTEM=1` on every script run in its tests (gate round 4 on phase-3/plan: "C10 fixed")
 - Decision: none: fixed within the plan's own row, no question asked
 
 candidate issue: under `useConfigOnly`, a `user.email` in the runner's system gitconfig still counts as configured, so the identity test would pass `commit-tree` there; the test does not set `GIT_CONFIG_NOSYSTEM=1`; code path; new functionality; recovery is to add `GIT_CONFIG_NOSYSTEM=1` to the test's environment — phase-3 plan, row 3 tests — outside N3-1's wording — worth fixing at the reviewer's first lap or in the brief
