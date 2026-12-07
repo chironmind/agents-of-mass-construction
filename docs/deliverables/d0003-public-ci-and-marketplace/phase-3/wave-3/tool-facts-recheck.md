@@ -8,7 +8,7 @@ effort: high
 depends_on: [wave-1/plugin-manifest-readme, wave-2/install-route-texts]
 files: [claude/AGENTS.md, claude/tests/test_host_layer.py, docs/PROPOSALS.md]
 test: "python3 -m unittest claude.tests.test_host_layer.ReviewLapFallback.test_the_tool_facts_name_the_reviewer claude.tests.test_host_layer.ReviewLapFallback.test_the_tool_facts_are_rechecked_at_phase_3"
-status: approved
+status: merged
 ---
 
 # tool-facts-recheck
