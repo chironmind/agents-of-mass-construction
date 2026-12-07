@@ -74,3 +74,12 @@ candidate issue: setup writes the absolute plugin root into a project's AGENTS.m
 - Decision: docs/deliverables/d0003-public-ci-and-marketplace/supporting/decisions/20261207T133122Z-plan-phase-3-candidate-c8-ci-codex-pin.md
 
 candidate issue: CI installs Codex 0.172.0 while 0.174.0 is installed here; trigger: CI's Codex tests step; impact: the Codex suite in CI can differ from local runs; evidence: code path (.github/workflows/ci.yml "Install the CLIs", `codex --version`); origin: existing limitation; recovery: bump the pin — .github/workflows/ci.yml — the spec names only Claude Code's pin — worth fixing when Codex next adapts or at the next release re-check
+
+## C9
+
+- Source: the scout's risk report on phase 3's plan (plan stage, phase 3, 2026-12-07)
+- Where: `claude/AGENTS.md` → `## Layout`, the `claude/agents/` row
+- Disposition: closed by measurement, 2026-12-07: the repo's `claude/AGENTS.md` Layout row already names six agents, `amc-reviewer` included (phase 2 added it); the scout read the released copy under `~/Projects/amc-release/`, which predates phase 2; nothing to fix
+- Decision: none: no issue found, no question asked
+
+candidate issue: `claude/AGENTS.md` Layout says the plugin has five agents, but `claude plugin validate claude --profile directory --json` lists six (`amc:amc-reviewer` is the sixth). Brief 1 already edits that Layout table, so it can fix the count there.
