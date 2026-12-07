@@ -8,7 +8,7 @@ effort: high
 depends_on: [wave-1/reviewer-wording, wave-1/reviewer-settings, wave-1/claude-lap-metadata, wave-2/reviewer-agent]
 files: [claude/reference/host-claude.md, common/reference/session.md, common/reference/stage-common.md, claude/AGENTS.md, claude/tests/test_host_layer.py]
 test: "cd claude/tests && python3 -m unittest test_host_layer.ReviewLapFallback test_host_layer.ReviewLap test_host_layer.References test_host_layer.HostFile && cd ../../common/tests && python3 -m unittest test_common_layer"
-status: approved
+status: merged
 ---
 
 # review-lap-fallback
