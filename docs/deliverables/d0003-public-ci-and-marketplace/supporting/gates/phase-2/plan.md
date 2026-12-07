@@ -85,3 +85,38 @@ I checked the diff against the risk report's mitigation and found no problems.
   - The closing table is untouched, and the rows' files are unchanged, so it still matches.
 
 read: git diff 288c608 for the plan and glossary (diff), `docs/deliverables/d0003-public-ci-and-marketplace/phase-2/risks.md` (`## 2. Live content and sandbox limits` only), two `agent-<id>.jsonl` files under `~/.claude/projects/` for this repo (key names and model and effort values only)
+
+## Round 4 (recheck)
+
+- Checked: this commit
+- Send-backs: 0 of 2, revision: fix of lap 1
+
+L1-1 [blocking] resolved.
+
+Evidence:
+- The `### Lines that stay` section now scopes each brief's check to the phrases its row removes. Rows 2-4 run no check.
+- reviewer-wording (wave 1) checks "fallback reviewer" in `claude/GLOSSARY.md`, "no other reviewer" in `AGENTS.md`, and "Codex reviews" and "No Codex review laps" in `claude/templates/progress.html`. These match what row 1 and `## User interface` change.
+- review-lap-fallback (wave 3) checks "fallback reviewer" and "no settings of its own", matching row 5.
+- The wave-1 occurrences owned by wave 3 are named as allowed until it lands: `claude/reference/host-claude.md` line 79 ("No fallback reviewer…") and `claude/tests/test_host_layer.py:294`.
+- I ran `git grep -n -i` over tracked files for each phrase, leaving out the ignored stale copy under `codex/.package/` and `docs/supporting/`. The live occurrences are:
+  - "fallback reviewer": `claude/CHARTER.md:17`, `claude/GLOSSARY.md:10`, `claude/reference/host-claude.md:79`, `claude/tests/test_host_layer.py:220` and `:294`, and `codex/CHARTER.md:14`.
+  - "no other reviewer": `AGENTS.md:11`.
+  - "Codex reviews": `AGENTS.md:9`, `README.md:7` and `:15`, `claude/.claude-plugin/plugin.json`, `claude/AGENTS.md:9`, and `claude/templates/progress.html:196`.
+  - "No Codex review laps": `claude/templates/progress.html:390`.
+  - "no settings of its own": `claude/reference/host-claude.md:210`.
+- Each of these is either removed by a row or listed as allowed:
+  - `claude/CHARTER.md:17` and `claude/tests/test_host_layer.py:220` are covered by the maintainer's-edit bullet.
+  - `codex/CHARTER.md:14` is covered by the Codex-edition bullet.
+  - The "Codex reviews" occurrences in `README.md`, `claude/.claude-plugin/plugin.json`, `claude/AGENTS.md` and `AGENTS.md` are covered by the default-reviewer-summary bullet. The `AGENTS.md:9` match sits in the opening paragraph that bullet names.
+- The two exceptions the writer narrowed hold up:
+  - `codex/` is narrowed to `codex/CHARTER.md`, and no other file under `codex/` matches a listed phrase.
+  - The four `SKILL.md` descriptions and "has Codex review" match none of the five listed phrases (no `SKILL.md` appeared in the grep), so dropping them is correct.
+- The row text matches the table: row 1 is wave 1, row 5 is wave 3, and the table lists `claude/GLOSSARY.md`, `claude/templates/progress.html`, `AGENTS.md` and `claude/tests/test_host_layer.py` for wave 1.
+
+Open point on row 5's copy of "names no other reviewer": no note.
+- The phrase is the Design's Preflight wording at plan line 39. It means the host's "Review lap" names no other reviewer for a failure. That is a different sense from `AGENTS.md`'s removed sentence.
+- Row 5 checks only "fallback reviewer" and "no settings of its own", so the phrase never causes a check hit. No global check runs after wave 3 that would hit it.
+
+No new notes.
+
+read: diff, docs/deliverables/d0003-public-ci-and-marketplace/phase-2/plan.md (lines 108-215 and the waves/table headings), git grep output of the five phrases

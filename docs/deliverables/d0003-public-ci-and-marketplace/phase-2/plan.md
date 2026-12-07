@@ -186,15 +186,21 @@ So `claude/tests/test_host_layer.py` puts rows 1, 4 and 5 in three waves.
 
 ### Lines that stay
 
-Each brief's leftover check (`git grep -n -i` over the non-record files and `codex/`) of
-"fallback reviewer", "no other reviewer", "Codex reviews", "No Codex review laps" and "no
-settings of its own" returns only:
-- `codex/` lines on the Codex edition's own fallback reviewer (`codex/CHARTER.md`, its host file);
-- "Codex reviews" / "has Codex review" as the default reviewer's summary: `README.md`,
-  `claude/.claude-plugin/plugin.json`, the opening paragraphs of `claude/AGENTS.md` and
-  `AGENTS.md`, the `description` of `claude/skills/{spec,plan,briefs,build}/SKILL.md`;
+A brief's leftover check (`git grep -n -i` over the non-record files and `codex/`) covers only
+the phrases its row removes. reviewer-wording: "fallback reviewer" (`claude/GLOSSARY.md`'s
+"Codex" row), "no other reviewer" (`AGENTS.md`), "Codex reviews" and "No Codex review laps"
+(`claude/templates/progress.html`). review-lap-fallback: "fallback reviewer"
+(`claude/reference/host-claude.md` → "Review lap", `ReviewLap`'s list) and "no settings of its
+own" (host-claude → "Settings"). Rows 2-4 remove none of them and run no leftover check. A check
+returns only:
+- `codex/CHARTER.md`'s fallback reviewer, the Codex edition's own;
+- "Codex reviews" as the default reviewer's summary: `README.md`,
+  `claude/.claude-plugin/plugin.json`, the opening paragraphs of `claude/AGENTS.md` and `AGENTS.md`;
+- until review-lap-fallback (wave 3) lands, in reviewer-wording's check: host-claude → "Review
+  lap"'s bullet "No fallback reviewer…" and "No fallback reviewer" in `ReviewLap`'s list in
+  `claude/tests/test_host_layer.py`;
 - until the maintainer's edit is applied: `claude/CHARTER.md`'s RULE-3, RULE-12 entry and
-  `claude/tests/test_host_layer.py:220`;
+  the `ADDENDUM` constant in `claude/tests/test_host_layer.py`;
 - a row's own tests asserting a removed phrase is gone.
 
 ### Wording for the maintainer
