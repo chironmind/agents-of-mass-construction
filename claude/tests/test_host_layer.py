@@ -139,8 +139,10 @@ class Deliverables(unittest.TestCase):
             self.assertIn(needed, page)
         for gone in ("u.tokens", "renderClaude", "renderCodex", "Token use"):
             self.assertNotIn(gone, page)
-        for meters in ('id="meters"', "Claude 5-hour", "Claude weekly", "Codex weekly", "Usage windows"):
+        for meters in ('id="meters"', "Codex weekly", "Usage windows"):
             self.assertIn(meters, page)
+        for gone in ("Claude 5-hour", "Claude weekly"):
+            self.assertNotIn(gone, page)
         self.assertNotIn("start_blockers", page)
         self.assertNotIn(".indexed", page)
         self.assertIn("names the active deliverable", HOST.read_text())
@@ -220,6 +222,61 @@ ADDENDUM = """- **RULE-3, RULE-12 The reviewer.** It is Codex. Each lap is a fre
 """
 
 
+class AgentConventions(unittest.TestCase):
+    """The builder, writer and scout follow the project's conventions, stay inside the project, and
+    the builder reports poor patterns as `proposal:` lines."""
+
+    def agent(self, name):
+        return re.sub(r"\s+", " ", (CLAUDE / "agents" / name).read_text())
+
+    def test_the_builder_uses_the_test_temp_folder_its_task_gives(self):
+        text = self.agent("amc-builder.md")
+        self.assertIn("`TMPDIR` is the test temp folder your task gives", text)
+        self.assertIn("for every command that writes temporary files", text)
+        self.assertNotIn("make a folder under `docs/supporting/temp/`", text)
+
+    def test_the_builder_and_writer_follow_conventions_over_existing_code(self):
+        for name in ["amc-builder.md", "amc-writer.md"]:
+            text = self.agent(name)
+            self.assertIn("guide files, linters, formatters and checks", text, name)
+            self.assertIn("to fit with, not a model to copy", text, name)
+
+    def test_the_builder_reports_a_poor_pattern_as_a_proposal_line(self):
+        text = self.agent("amc-builder.md")
+        self.assertIn("proposal: <path:line> — <the pattern> — <what the conventions say instead>", text)
+        self.assertIn("One `proposal:` line per", text)
+        self.assertIn("none otherwise", text)
+        raw = (CLAUDE / "agents" / "amc-builder.md").read_text()
+        block = re.search(r"```\ncommits:.*?```", raw, re.S).group(0)
+        order = ["commits:", "test:", "checks:", "permission:", "unsettled:", "proposal:", "candidate issue:"]
+        at = [block.index("\n" + key) if key != "commits:" else 0 for key in order]
+        self.assertEqual(at, sorted(at), at)
+
+    def test_build_routes_proposal_lines_to_the_proposals_list(self):
+        build = re.sub(r"\s+", " ", (COMMON / "reference" / "stages" / "build.md").read_text())
+        before, after = build.split("Without them", 1)
+        self.assertNotIn("proposal:", before)
+        for phrase in ["`proposal:`", "`docs/PROPOSALS.md`", "- YYYY-MM-DD — idea — why it is not planned",
+                       "with the candidates file commit"]:
+            self.assertIn(phrase, after)
+
+    def test_the_writer_puts_a_poor_pattern_on_the_proposals_list(self):
+        text = self.agent("amc-writer.md")
+        self.assertRegex(text, r"poor pattern.{0,200}`docs/PROPOSALS.md`")
+
+    def test_the_scout_inspects_without_running_or_leaving_the_project(self):
+        text = self.agent("amc-scout.md")
+        for phrase in ["runs no suite or build", "reads the tools on the machine",
+                       "never reads files of other projects", "answered from briefs and records"]:
+            self.assertIn(phrase, text)
+
+    def test_every_agent_that_reads_code_stays_inside_the_project(self):
+        for name in ["amc-builder.md", "amc-writer.md", "amc-scout.md"]:
+            self.assertIn("Read or run nothing outside the project except installed tools, the files and "
+                          "tool build your task gives, and the user's own instruction files.",
+                          self.agent(name), name)
+
+
 class ReviewLap(unittest.TestCase):
     """Review lap (docs/supporting/reviewer-route-removal/plan.md): a review lap is one `codex exec`
     command with the reviewer's model, effort and window as flags, then `codex-meta`; the app-server route is gone."""
@@ -268,10 +325,57 @@ class ReviewLap(unittest.TestCase):
             self.assertIn(name, files)
 
 
+class DesignerFilesInProject(unittest.TestCase):
+    @staticmethod
+    def _flat(text):
+        return re.sub(r"\s+", " ", text)
+
+    @staticmethod
+    def _section(text, heading, end="\n## "):
+        start = text.index(heading)
+        stop = text.find(end, start + len(heading))
+        return text[start:stop if stop != -1 else len(text)]
+
+    @staticmethod
+    def _step(section, n):
+        start = section.index("\n%d. " % n)
+        stop = section.find("\n%d. " % (n + 1), start)
+        return section[start:stop if stop != -1 else len(section)]
+
+    def test_designer_file_gives_a_project_folder_and_ends_refused_calls(self):
+        # The designer authors, reads and publishes in a project folder; a call that asks the user ends the run.
+        text = (CLAUDE / "agents" / "amc-designer.md").read_text()
+        for heading in ("\n## create\n", "\n## revise\n", "\n## save\n"):
+            self.assertIn("Your task also gives a project folder (`<check> temp --label design`)",
+                          self._flat(self._section(text, heading)), heading)
+        self.assertIn("into `out_dir` set to the given folder", self._flat(self._section(text, "\n## save\n")))
+        tasks = self._flat(self._section(text, "\n## All tasks\n"))
+        self.assertIn("Write only in the project folder your task gives and in the output folder", tasks)
+        self.assertIn("neither answer it nor route around it", tasks)
+        self.assertIn("`unavailable: <the call and its message>`", tasks)
+        whole = self._flat(text)
+        self.assertNotIn("Write only in the scratchpad", whole)
+        self.assertNotIn("default `out_dir`", whole)
+
+    def test_intake_design_steps_give_each_designer_a_folder(self):
+        # Steps 2, 3, 5 and 6 each hand their designer a folder made for it.
+        text = HOST_INTAKE.read_text()
+        design = self._section(text, "\n## Design\n", "\n## Create the progress page")
+        for n in (2, 3, 5, 6):
+            self.assertIn('"$(<check> temp --label design)"', self._flat(self._step(design, n)), n)
+        self.assertIn("An `unavailable:` may be a refused call and is recorded as any other.", self._flat(design))
+
+    def test_scratch_names_no_agent_scratchpad(self):
+        # No agent uses the scratchpad any more.
+        text = self._flat(HOST.read_text())
+        scratch = text[text.index("## Scratch "):text.index("## Ask ")]
+        self.assertIn("No agent uses the scratchpad", scratch)
+        self.assertNotIn("only the designer uses the scratchpad", scratch)
+
+
 class SmallItems(unittest.TestCase):
     """Small Claude-edition items (docs/supporting/small-claude-items/plan.md): C5, each phase line shows its plan's
-    summary; C6, the session and every agent write nothing under /tmp, the scratchpad included, except the
-    designer's Artifact files; C7, a new project's AGENTS.md asks for brevity."""
+    summary; C6, the session and every agent write nothing under /tmp, the scratchpad included; C7, a new project's AGENTS.md asks for brevity."""
 
     def test_each_phase_line_shows_its_plan_summary(self):
         """Static: the page's script was also run under Node against project-a's real status (the plan, step 1)."""

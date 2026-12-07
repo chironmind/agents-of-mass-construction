@@ -142,9 +142,9 @@ home folder; never an absolute home path, the user name, an email other than a G
 address, or another project's name, in prose too; the leak check passes an ordinary-word
 folder name in prose, so this line is what keeps it out.
 
-Run every suite with `TMPDIR` outside `/tmp` and outside this repo (on this machine
-`~/Projects/amc-probes/<dir>`, removed after). A test that needs a folder outside any
-repository fails when `TMPDIR` is inside this one.
+Run every suite with `TMPDIR` set to a `<check> temp` folder
+(`T="$(python3 common/scripts/amc_check.py temp --label <x>)"`), nothing under /tmp; no suite
+needs a folder outside the repository.
 
 Each edition's own commands (validate, load) are in its guide.
 

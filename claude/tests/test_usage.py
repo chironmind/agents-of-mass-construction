@@ -35,8 +35,7 @@ class TempDir(unittest.TestCase):
         # usage paths never reach the real home (status reads them without options)
         self._env = mock.patch.dict(os.environ, {
             "AMC_CLAUDE_PROJECTS": str(self.dir / ".empty-claude"),
-            "AMC_CODEX_SESSIONS": str(self.dir / ".empty-codex"),
-            "AMC_CLAUDE_USAGE": str(self.dir / ".empty-claude-usage.json")})
+            "AMC_CODEX_SESSIONS": str(self.dir / ".empty-codex")})
         self._env.start()
 
     def tearDown(self):
@@ -71,9 +70,13 @@ class StatusUsage(TempDir):
         subprocess.run(["git", "-C", self.dir, "init", "-q", "-b", "main"], check=True, capture_output=True)
         status = core.project_status(self.dir, "testing")
         usage = status["usage"]
-        self.assertEqual(usage, {"windows": {"claude_five_hour": None, "claude_weekly": None,
-                                             "codex_weekly": None}})
+        self.assertEqual(usage, {"windows": {"codex_weekly": None}})
         self.assertEqual(status["next"], "/amc:intake")
+
+    def test_status_usage_has_only_codex_weekly(self):
+        subprocess.run(["git", "-C", self.dir, "init", "-q", "-b", "main"], check=True, capture_output=True)
+        usage = core.project_status(self.dir, "testing")["usage"]
+        self.assertEqual(list(usage["windows"]), ["codex_weekly"])
 
     def test_status_reads_no_transcript_and_builds_no_report(self):
         subprocess.run(["git", "-C", self.dir, "init", "-q", "-b", "main"], check=True, capture_output=True)
@@ -81,8 +84,7 @@ class StatusUsage(TempDir):
                 mock.patch.object(amc, "read_codex_sessions", side_effect=AssertionError("codex sessions read")), \
                 mock.patch.object(amc, "usage_report", side_effect=AssertionError("report built")):
             usage = core.project_status(self.dir, "testing")["usage"]
-        self.assertEqual(usage, {"windows": {"claude_five_hour": None, "claude_weekly": None,
-                                             "codex_weekly": None}})
+        self.assertEqual(usage, {"windows": {"codex_weekly": None}})
 
 
 NOW = "2026-11-02T12:00:00+00:00"
@@ -106,10 +108,8 @@ class UsageFixture(GitRepo):
         self.git("-c", "commit.gpgsign=false", "commit", "-q", "-m", "root", cwd=self.root)
         self.claude = self.dir / "claude"
         self.codex = self.dir / "codex"
-        self.snap = self.dir / "snap.json"
         self.folder = self.claude / amc.claude_slug(self.root)
-        os.environ.update({"AMC_CLAUDE_PROJECTS": str(self.claude), "AMC_CODEX_SESSIONS": str(self.codex),
-                           "AMC_CLAUDE_USAGE": str(self.snap)})  # the patch in TempDir restores them
+        os.environ.update({"AMC_CLAUDE_PROJECTS": str(self.claude), "AMC_CODEX_SESSIONS": str(self.codex)})  # the patch in TempDir restores them
 
     def jl(self, path, rows):
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -144,11 +144,6 @@ class UsageFixture(GitRepo):
         day = start[:10].replace("-", "/")
         self.jl(self.codex / day / f"rollout-{start}-{tid}.jsonl", events)
 
-    def snapshot(self, five=50, week=40, time=NOW, reset=RESET):
-        self.snap.write_text(json.dumps({"time": time, "rate_limits": {
-            "five_hour": {"used_percentage": five, "resets_at": reset},
-            "seven_day": {"used_percentage": week, "resets_at": NEXT_WEEK}}}))
-
     def budget(self, *argv, now=NOW):
         return run("budget", "--root", self.root, *argv, "--now", now)
 
@@ -161,10 +156,8 @@ class StatusUsageCodex(UsageFixture):
     def test_status_reports_a_codex_weekly_reading(self):
         self.codex_session("T1", self.root, "2026-11-02T10:00:00Z", 5, weekly=(37, 4102444800))
         usage = core.project_status(self.root, "testing")["usage"]
-        self.assertEqual(usage["windows"]["codex_weekly"],
-                         {"pct": 37, "resets_at": "2100-01-01T00:00:00+00:00"})
-        self.assertIsNone(usage["windows"]["claude_five_hour"])
-        self.assertIsNone(usage["windows"]["claude_weekly"])
+        self.assertEqual(usage["windows"],
+                         {"codex_weekly": {"pct": 37, "resets_at": "2100-01-01T00:00:00+00:00"}})
 
 
 class UsageCommand(UsageFixture):
@@ -378,90 +371,82 @@ class UsageCommand(UsageFixture):
         self.assertEqual([(e["subject"], e["lap"], e["session"]) for e in laps],
                          [("spec", 1, "T1"), ("spec", 1, "T2")])
         self.assertIn("  spec  lap-1  T2  ", self.usage())
-        self.snapshot()
         self.assertEqual(self.budget("--role", "writer", "--count", "1")[0], 0)
         self.assertNotIn("deliverable", self.log()[-1])
 
-    def test_epoch_is_the_status_lines(self):
+    def test_epoch_reads_numbers_and_iso_times(self):
         self.assertEqual(amc._epoch(1794000000), 1794000000.0)
         self.assertEqual(amc._epoch("2026-11-02T15:00:00+00:00"), 1793631600.0)
         self.assertIs(amc._epoch(True), None)
         self.assertIs(amc._epoch("soon"), None)
-        self.assertNotIn("def _epoch", (CLAUDE / "scripts" / "amc_host.py").read_text())
 
 
 class BudgetCommand(UsageFixture):
+    UNKNOWN = "unknown: claude_five_hour (not read); claude_weekly (not read)"
+
     def test_ok_and_each_call_appends_a_record(self):
-        self.snapshot(five=50, week=40)
         code, out = self.budget("--codex-laps", "1")  # no Codex data yet
         self.assertEqual((code, out.split()[0]), (0, "unknown:"))
         self.assertIn("codex_weekly (no Codex rate limits)", out)
         self.codex_session("T1", self.root, "2026-11-02T10:00:00Z", 5, weekly=(10, 1794000000))
         code, out = self.budget("--role", "writer", "--count", "2")
-        self.assertEqual((code, out.strip()), (0, "ok"))
+        self.assertEqual((code, out.strip()), (0, self.UNKNOWN))
         log = self.log()
         self.assertEqual(len(log), 2)
         self.assertEqual((log[1]["kind"], log[1]["role"], log[1]["count"], log[1]["admitted"]),
                          ("claude", "writer", 2, True))
-        self.assertEqual(log[1]["readings"]["claude_five_hour"]["pct"], 50)
-        self.assertIn("codex_weekly", log[1]["readings"])
+        self.assertEqual(list(log[1]["readings"]), ["codex_weekly"])
         self.assertEqual(self.budget("--codex-laps", "1")[1].strip(), "ok")
         self.assertEqual(self.log()[-1]["kind"], "codex")
 
-    def test_stop_over_the_max(self):
-        self.snapshot(five=95)
-        code, out = self.budget("--role", "writer", "--count", "1")
+    def test_claude_windows_are_never_read(self):
+        home = self.dir / "home"
+        old = home / ".claude" / "amc-usage.json"
+        named = self.dir / "named.json"
+        snap = json.dumps({"time": NOW, "rate_limits": {
+            "five_hour": {"used_percentage": 99, "resets_at": RESET},
+            "seven_day": {"used_percentage": 99, "resets_at": NEXT_WEEK}}})
+        old.parent.mkdir(parents=True)
+        old.write_text(snap)
+        named.write_text(snap)
+        with mock.patch.dict(os.environ, {"HOME": str(home), "AMC_CLAUDE_USAGE": str(named)}):
+            code, out = self.budget("--role", "writer", "--count", "1")
+        self.assertEqual((code, out.strip()), (0, self.UNKNOWN))
+        log = self.log()
+        self.assertEqual(len(log), 1)
+        self.assertTrue(log[0]["admitted"])
+        self.assertFalse([k for k in log[0]["readings"] if k.startswith("claude_")])
+
+    def test_the_status_line_script_is_gone(self):
+        self.assertFalse((CLAUDE / "scripts" / "amc_statusline.py").exists())
+
+    def test_dead_usage_keys_and_snapshot_age_are_gone(self):
+        defaults = json.loads((CLAUDE / "defaults.json").read_text())
+        self.assertEqual(sorted(defaults["usage"]), ["codex_weekly_max", "default_lap_pct", "save_reserve_pct"])
+        self.assertNotIn("SNAPSHOT_MAX_AGE", (CLAUDE / "scripts" / "amc_host.py").read_text())
+
+    def test_codex_stop_over_the_max(self):
+        self.codex_session("T1", self.root, "2026-11-02T10:00:00Z", 5, weekly=(92, 1794000000))
+        code, out = self.budget("--codex-laps", "1")  # 92 + 1 + 3 = 96 >= 95
         self.assertEqual(code, 1)
-        self.assertTrue(out.startswith("stop: claude_five_hour 95% resets 2026-11-02T15:00:00+00:00"), out)
+        self.assertTrue(out.startswith("stop: codex_weekly 92% "), out)
         self.assertFalse(self.log()[0]["admitted"])
 
-    def test_the_largest_batch_that_fits_starts(self):
-        """launches-and-usage/plan.md, design 5: the part that fits starts; nothing fits, a stop."""
-        self.snapshot(five=85)  # below the 90 max; 85 + 0.75*2 + 3 = 89.5 fits, 85 + 0.75*3 + 3 = 90.25 does not
-        code, out = self.budget("--role", "writer", "--count", "3")
-        self.assertEqual((code, out.strip()), (0, "fits 2 of 3: claude_five_hour 85% resets 2026-11-02T15:00:00+00:00 "
-                                                  "(needs 0.75% each + reserve 3%, max 90%)"))
+    def test_the_largest_codex_batch_that_fits_starts(self):
+        self.codex_session("T1", self.root, "2026-11-02T10:00:00Z", 5, weekly=(90, 1794000000))
+        code, out = self.budget("--codex-laps", "1")  # 90 + 1 + 3 = 94 < 95
+        self.assertEqual((code, out.strip()), (0, "ok"))
+        code, out = self.budget("--codex-laps", "3")  # 90 + 2 + 3 = 95 does not fit; one does
+        self.assertEqual((code, out.strip()), (0, "fits 1 of 3: codex_weekly 90% resets 2026-11-06T21:20:00+00:00 "
+                                                  "(needs 1% each + reserve 3%, max 95%)"))
         log = self.log()
-        self.assertEqual((log[0]["count"], log[0]["asked"], log[0]["admitted"]), (2, 3, True))
-        self.snapshot(five=88)  # 88 + 0.75 + 3 = 91.75: not even one
-        code, out = self.budget("--role", "writer", "--count", "3")
-        self.assertEqual(code, 1)
-        self.assertEqual(out.strip(), "stop: claude_five_hour 88% resets 2026-11-02T15:00:00+00:00 "
-                                      "(needs 2.25% + reserve 3%, max 90%)")
-        self.assertEqual((self.log()[1]["count"], "asked" in self.log()[1], self.log()[1]["admitted"]), (3, False, False))
-        self.snapshot(five=85)
-        self.assertEqual(self.budget("--role", "writer", "--count", "2")[1].strip(), "ok")
-        self.assertNotIn("asked", self.log()[2])
-        # an unknown window is told after the part that fits
-        self.snap.write_text(json.dumps({"time": NOW, "rate_limits": {
-            "five_hour": {"used_percentage": 85, "resets_at": RESET}}}))
-        code, out = self.budget("--role", "writer", "--count", "3")
-        self.assertEqual(code, 0)
-        self.assertTrue(out.startswith("fits 2 of 3: claude_five_hour 85% "), out)
-        self.assertIn("; unknown: claude_weekly (window absent from the snapshot)", out)
+        self.assertEqual((log[1]["count"], log[1]["asked"], log[1]["admitted"]), (1, 3, True))
 
-    def test_the_window_that_admits_fewest_holds_the_batch(self):
-        """Design 5 and the build's choice 2: the batch gets the smallest k over the windows, and
-        the answer names the window that holds it (here the weekly, max 95%)."""
-        self.snapshot(five=85, week=91)  # five-hour admits 2; weekly 91 + 0.75 + 3 = 94.75 admits 1
-        code, out = self.budget("--role", "writer", "--count", "3")
+    def test_an_expired_codex_window_is_unknown(self):
+        self.codex_session("T1", self.root, "2026-11-02T10:00:00Z", 5, weekly=(99, 1793000000))
+        code, out = self.budget("--codex-laps", "1")
         self.assertEqual(code, 0)
-        self.assertTrue(out.startswith("fits 1 of 3: claude_weekly 91% "), out)
-        self.assertIn("max 95%", out)
-        self.snapshot(five=85, week=92)  # weekly 92 + 0.75 + 3 = 95.75: none, though five-hour admits 2
-        code, out = self.budget("--role", "writer", "--count", "3")
-        self.assertEqual(code, 1)
-        self.assertTrue(out.startswith("stop: claude_weekly 92% "), out)
-
-    def test_a_writer_pair_of_four_points_no_longer_refuses_26(self):
-        """project-a, 2026-11-07, ledger record 34: one writer pair of +4 refused 26 writers ("104% over 26")."""
-        def rec(time, role, five, admitted=True):
-            return {"time": time, "kind": "claude", "role": role, "count": 1, "admitted": admitted,
-                    "readings": {"claude_five_hour": {"pct": five, "resets_at": RESET}}}
-        self.jl(self.root / ".git" / "amc-usage-log.jsonl",
-                [rec("2026-11-02T11:00:00+00:00", "writer", 0), rec("2026-11-02T11:10:00+00:00", "checker", 4)])
-        self.snapshot(five=4)
-        self.assertEqual(self.budget("--role", "writer", "--count", "26")[1].strip(), "ok")  # 1 launch: the default
+        self.assertIn("codex_weekly (Codex snapshot expired", out)
 
     def test_a_lap_pair_over_five_hours_is_not_measured(self):
         """This repo, 2026-11-14 to 19: lap pairs 13 -> 22 (3 h 28 min) and 22 -> 92 (59 h) made a lap "39.5%"."""
@@ -476,7 +461,6 @@ class BudgetCommand(UsageFixture):
         self.assertEqual(amc._estimate(records, "codex", "codex", "codex_weekly", 1), 1)
         with mock.patch.object(amc, "LEARN_AFTER", 1):  # the 5-hour rule alone: only 13 -> 22 is measured
             self.assertEqual(amc._estimate(records, "codex", "codex", "codex_weekly", 1), 9)
-        self.snapshot()
         self.codex_session("T1", self.root, "2026-11-02T10:00:00Z", 5, weekly=(50, reset))
         self.assertEqual(self.budget("--codex-laps", "1")[1].strip(), "ok")
         self.codex_session("T2", self.root, "2026-11-02T11:00:00Z", 5, weekly=(92, reset))
@@ -485,36 +469,12 @@ class BudgetCommand(UsageFixture):
         self.assertIn("stop: codex_weekly 92% ", out)
         self.assertIn("(needs 1% + reserve 3%, max 95%)", out)
 
-    def test_expired_snapshot_is_unknown(self):
-        self.snapshot(five=99, reset="2026-11-02T11:00:00+00:00")
-        code, out = self.budget("--role", "writer", "--count", "1")
-        self.assertEqual(code, 0)
-        self.assertIn("claude_five_hour (snapshot expired", out)
-
-    def test_stale_snapshot_is_unknown(self):
-        self.snapshot(five=99, time="2026-11-02T11:49:00+00:00")  # 11 minutes old
-        code, out = self.budget("--role", "writer", "--count", "1")
-        self.assertEqual(code, 0)
-        self.assertTrue(out.startswith("unknown:"))
-        self.assertIn("stale", out)
-
-    def test_each_window_ages_on_its_own_observed_time(self):
-        self.snap.write_text(json.dumps({"time": NOW, "rate_limits": {
-            "five_hour": {"used_percentage": 99, "resets_at": RESET, "observed": "2026-11-02T11:00:00+00:00"},
-            "seven_day": {"used_percentage": 40, "resets_at": NEXT_WEEK, "observed": NOW}}}))
-        code, out = self.budget("--role", "writer", "--count", "1")
-        self.assertEqual(code, 0)  # the stale 99% is not trusted
-        self.assertIn("claude_five_hour (window reading is stale)", out)
-        self.assertNotIn("claude_weekly", out)
-        windows = amc.read_windows({"claude_usage": self.snap, "codex_sessions": self.codex},
-                                   amc._parse_time(NOW))
-        self.assertEqual(windows["claude_weekly"][0]["pct"], 40)
-
     def test_no_data_is_unknown(self):
         code, out = self.budget("--role", "scout", "--count", "1")
-        self.assertEqual(code, 0)
-        self.assertIn("claude_five_hour (no status-line snapshot)", out)
-        self.assertEqual(len(self.log()), 1)
+        self.assertEqual((code, out.strip()), (0, self.UNKNOWN))
+        log = self.log()
+        self.assertEqual(len(log), 1)
+        self.assertEqual(log[0]["readings"], {})
 
     def test_bad_arguments(self):
         self.assertEqual(self.budget("--role", "writer")[0], 1)

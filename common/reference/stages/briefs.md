@@ -7,8 +7,11 @@ throughout. N is the active phase.
 
 1. Switch to `<branch-root>/phase-<N>`. If that branch does not exist or its plan is not approved,
    ask the user (a blocker).
-2. If every brief in the plan's table exists and is approved or merged, go to "Finishing".
-   If some drafts exist, keep them and write only the missing ones.
+2. If every brief in the plan's table exists and is approved or merged, and, in an AMC repo (see
+   "Draft"), `codex-brief.md` exists and is approved or merged, go to "Finishing".
+   If some drafts exist, keep them and write only the missing ones. In an AMC repo, the Codex brief
+   counts as missing when `codex-brief.md` does not exist; write it then, as "Draft" says, and take it
+   through review and approval before "Finishing", as an existing unapproved draft does too. It is not a row of the table.
 
 ## Draft
 
@@ -36,6 +39,17 @@ Inputs: the plan, `<deliverable-root>/spec.md`, `docs/GLOSSARY.md`. Tell each wr
   says renders the interface, `## Context` lists `<deliverable-root>/design/` as an input;
 - `status: draft`, and the cap is `caps.brief` lines.
 
+When the project root's `common/CHARTER.md` starts with `# AMC charter` (AMC's own repo; a clone or
+fork counts), a writer on `roles.writer` also drafts the phase's Codex brief, beside the briefs and
+outside the table, as `<deliverable-root>/phase-<N>/codex-brief.md`. This is host-neutral and works
+offline. Its content comes from the plan's `### Codex brief` when present. Format (the user's decision,
+`docs/deliverables/d0003-public-ci-and-marketplace/supporting/decisions/20261206T144315Z-briefs-phase-1-codex-brief-format.md`):
+the brief template, frontmatter `type: brief`, `phase: <N>`, `wave: 1`, `depends_on: []`, a Codex
+`model` and `effort` taken from the Codex edition's model list (not the Claude edition's), `files`
+under `codex/` only, a `test` command over `codex/tests`, `status: draft`. It is approved with the
+brief set. A handover document goes beside it only when the brief alone is not enough. It is not a
+row: not in the plan's table and nothing in the brief files' `files` check. Other projects: no Codex brief.
+
 ## Plan corrections
 
 After every writer returns and before the gate, for each test a writer named as missing
@@ -50,7 +64,12 @@ from its row:
 1. Run the pre-review gate on every brief (subject `phase-<N>/brief/<slug>`), with
    send-backs per brief. Each brief's checker gets as inputs the plan, its row,
    `<deliverable-root>/spec.md`, `docs/GLOSSARY.md` and every other brief of its wave. Extra checks:
-   - its `wave`, title and `files` match its row;
+   - for every brief except the Codex brief, its `wave`, title and `files` match its row (the Codex
+     brief is not a row);
+   - in AMC's own repo, the Codex brief's frontmatter is checked against the Codex edition's model
+     list in place of the row check, by the same gate, under the subject `phase-<N>/brief/codex-brief` (slug `codex-brief`, no separate
+     per-row subject), with the plan's `### Codex brief` as its input in place of the row,
+     because the Claude edition's list has no Codex model;
    - it creates nothing another brief of its wave also creates, under any name: compare
      `## New names` and the tasks. A note names both briefs, and says whether a rename
      settles it or one brief must create it and the other reuse it;
@@ -65,6 +84,6 @@ from its row:
    fresh writer for that brief, then its gate (a recheck).
 4. Approve every brief as `stage-documents.md` → "Approval" says, with stop name `briefs`. The
    question: approve the set, or request changes, with the plan's table, each brief's model,
-   effort and test added. Awaiting: every brief of the phase. Put a brief's text in the
+   effort and test added. Awaiting: every brief of the phase and, in AMC's own repo, its Codex brief. Put a brief's text in the
    question only if the user asks.
 5. "Finishing".

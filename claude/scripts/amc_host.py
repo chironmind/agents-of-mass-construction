@@ -15,13 +15,12 @@ looks for:
     codex-meta --session ID --out FILE    a Codex review lap's metadata for `review --meta`: the
                                           provider, session, and the model and effort Codex's
                                           session file records
-  usage_status(root)                    the three usage windows for `status`
+  usage_status(root)                    the one usage window (Codex's weekly) for `status`
 
 It has no `effective_settings` or `git` hook: the common defaults apply.
 """
 import argparse
 import datetime
-import importlib.util
 import json
 import os
 import re
@@ -44,7 +43,6 @@ COMMAND_PREFIX = "/amc:"
 # (docs/supporting/launches-and-usage/plan.md, design 3); applied with match, so a label counts by its start.
 STAGE_DESCRIPTION = re.compile(r"amc (intake|spec|plan|briefs|build|merge)( phase \d+)?(?=:|\Z)")
 BUDGET_ROLES = ("design_writer", "writer", "checker", "scout", "builder")
-SNAPSHOT_MAX_AGE = 600  # seconds: a status-line snapshot older than this is not trusted
 # The gate's learning (docs/supporting/launches-and-usage/plan.md, design 4). project-a, 2026-11-07: one
 # writer pair of +4 made a writer "4%" and refused 26 writers; this repo, 2026-11-14 to 19: a lap pair
 # spanning 59 hours made a Codex lap "39.5%".
@@ -55,13 +53,12 @@ TOKEN_KINDS = ("input", "cache_write", "cache_read", "output")
 
 
 def _usage_paths():
-    """Where usage data lives. Tests point these at temp dirs with the AMC_CLAUDE_PROJECTS,
-    AMC_CODEX_SESSIONS and AMC_CLAUDE_USAGE variables."""
+    """Where usage data lives. Tests point these at temp dirs with the AMC_CLAUDE_PROJECTS
+    and AMC_CODEX_SESSIONS variables."""
     def pick(env, default):
         return Path(os.environ.get(env) or default).expanduser()
     return {"claude_projects": pick("AMC_CLAUDE_PROJECTS", "~/.claude/projects"),
-            "codex_sessions": pick("AMC_CODEX_SESSIONS", "~/.codex/sessions"),
-            "claude_usage": pick("AMC_CLAUDE_USAGE", "~/.claude/amc-usage.json")}
+            "codex_sessions": pick("AMC_CODEX_SESSIONS", "~/.codex/sessions")}
 
 
 def _parse_time(text):
@@ -73,12 +70,23 @@ def _parse_time(text):
     return t.astimezone() if t.tzinfo is None else t
 
 
-# LINE's `_epoch` (epoch seconds from epoch seconds or an ISO string; None when unreadable): LINE stays standalone,
-# so it is loaded by path, not imported.
-_line_spec = importlib.util.spec_from_file_location("amc_statusline", Path(__file__).with_name("amc_statusline.py"))
-_line = importlib.util.module_from_spec(_line_spec)
-_line_spec.loader.exec_module(_line)
-_epoch = _line._epoch
+def _epoch(value):
+    """Epoch seconds from a number, a numeric string or an ISO 8601 string; None for a bool or
+    anything unreadable."""
+    if isinstance(value, bool):
+        return None
+    if isinstance(value, (int, float)):
+        return float(value)
+    if isinstance(value, str):
+        try:
+            return float(value)
+        except ValueError:
+            try:
+                t = datetime.datetime.fromisoformat(value.strip().replace("Z", "+00:00"))
+                return (t.astimezone() if t.tzinfo is None else t).timestamp()
+            except ValueError:
+                return None
+    return None
 
 
 def _iso(epoch):
@@ -396,36 +404,8 @@ def cmd_usage(args):
 
 
 def read_windows(paths, now):
-    """{window: ({pct, resets_at (epoch)}, None) or (None, why)} for the three windows."""
+    """{"codex_weekly": ({pct, resets_at (epoch)}, None) or (None, why)}: Claude's windows are never read."""
     result = {}
-    snap, why = None, "no status-line snapshot"
-    try:
-        snap = json.loads(Path(paths["claude_usage"]).read_text())
-        if not isinstance(snap, dict):
-            snap, why = None, "snapshot is not an object"
-    except (OSError, ValueError):
-        snap = None
-    taken = _epoch(snap.get("time")) if snap is not None else None
-    limits = snap.get("rate_limits") if isinstance(snap, dict) else None
-    for name, key in (("claude_five_hour", "five_hour"), ("claude_weekly", "seven_day")):
-        w = limits.get(key) if isinstance(limits, dict) else None
-        pct = w.get("used_percentage") if isinstance(w, dict) else None
-        reset = _epoch(w.get("resets_at")) if isinstance(w, dict) else None
-        # each window ages on its own `observed`; old snapshots only have the snapshot's `time`
-        seen = _epoch(w.get("observed")) if isinstance(w, dict) else None
-        seen = taken if seen is None else seen
-        if snap is None:
-            result[name] = (None, why)
-        elif not _is_num(pct) or reset is None:
-            result[name] = (None, "window absent from the snapshot")
-        elif seen is None:
-            result[name] = (None, "window has no observation time")
-        elif now.timestamp() - seen >= SNAPSHOT_MAX_AGE:
-            result[name] = (None, "window reading is stale")
-        elif reset <= now.timestamp():
-            result[name] = (None, "snapshot expired: the window has reset")
-        else:
-            result[name] = ({"pct": pct, "resets_at": reset}, None)
     cw = latest_codex_weekly(paths["codex_sessions"])
     if cw is None:
         result["codex_weekly"] = (None, "no Codex rate limits")
@@ -479,15 +459,15 @@ def cmd_budget(args):
     usage = load_settings(root)["usage"]
     now = _parse_time(args.now) if args.now else datetime.datetime.now(datetime.timezone.utc)
     readings = read_windows(_usage_paths(), now)
-    checked = ("codex_weekly",) if codex else ("claude_five_hour", "claude_weekly")
-    maxima = {"claude_five_hour": usage["claude_five_hour_max"], "claude_weekly": usage["claude_weekly_max"],
-              "codex_weekly": usage["codex_weekly_max"]}
-    default = usage["default_lap_pct"] if codex else usage["default_spawn_pct"]
+    checked = ("codex_weekly",) if codex else ()
+    maxima = {"codex_weekly": usage["codex_weekly_max"]}
+    default = usage["default_lap_pct"]
     common = _require_common(root)
     log = common / "amc-usage-log.jsonl"
     records = _read_log(log)
     reserve = usage["save_reserve_pct"]
-    held, unknown = None, []  # held: (k, window, reading, est) for the window that admits the fewest
+    held = None  # held: (k, window, reading, est) for the window that admits the fewest
+    unknown = [] if codex else ["claude_five_hour (not read)", "claude_weekly (not read)"]
     for window in checked:
         reading, why = readings[window]
         if reading is None:
@@ -516,7 +496,7 @@ def cmd_budget(args):
             print(f"stop: {where} (needs {est * count:g}% + reserve {reserve:g}%, max {maxima[window]:g}%)")
             raise Reported
         print(f"fits {fits} of {count}: {where} (needs {est:g}% each + reserve {reserve:g}%, "
-              f"max {maxima[window]:g}%)" + (f"; {unknown_text}" if unknown else ""))
+              f"max {maxima[window]:g}%)")
         return []
     print(unknown_text or "ok")
     return []

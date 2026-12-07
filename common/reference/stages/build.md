@@ -43,7 +43,9 @@ path B and file name S (without `.md`):
    project's `git status` stays clean.
 2. **Build.** Spawn the builder (`<host>` → "Subagent") with B's `model` and `effort` as its
    model and effort. Give it B's path from the project root, the worktree's path
-   `<worktree-root>/phase-<N>-<S>`, `<branch-root>/phase-<N>` and the checks. Spawn every ready brief's builder in parallel,
+   `<worktree-root>/phase-<N>-<S>`, `<branch-root>/phase-<N>`, the checks and its test temp folder,
+   made with `<check> temp --root <worktree-root>/phase-<N>-<S> --label brief-test`; it sets `TMPDIR`
+   to that folder for every test run (`stage-common.md` → "Run boundary"). Spawn every ready brief's builder in parallel,
    as many at once as the usage gate admits (`stage-common.md` → "Usage gate").
 
 When a builder returns:
@@ -57,7 +59,9 @@ When a builder returns:
    subagent"), asking for its report in that shape and nothing else. Still without them: ask
    the user (a blocker) before the gate. Each `candidate issue:` line goes to the candidates file, committed at once as
    `build phase <N>: candidate issues from <S>`, and then as `stage-common.md` → "Known
-   issues" says; never straight into `docs/KNOWN-ISSUES.md`.
+   issues" says; never straight into `docs/KNOWN-ISSUES.md`. Each `proposal:` line goes to
+   `docs/PROPOSALS.md` (the format `- YYYY-MM-DD — idea — why it is not planned`), committed
+   with the candidates file commit (`build phase <N>: candidate issues from <S>`).
 4. **Gate.** Run the pre-review gate in the worktree (subject `phase-<N>/wave-<M>/<S>`, its
    gate record in the main checkout), using `diff B --base <branch-root>/phase-<N> --repo <worktree>`.
    The checker's task also gives the builder's `suppression:` lines, word for word.

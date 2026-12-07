@@ -23,8 +23,8 @@ here (the skills in `skills/`); `<check> status` gives `next` in that form.
 This session writes nothing under `/tmp`, the scratchpad directory Claude Code names
 included: by default it is `/tmp/claude-<uid>/<project>/<session>/scratchpad`. Its
 scratch is the folder `<check> temp` makes, as the procedures say; an `ArtifactData` read
-returns its document inline when given no `out_dir`. Each agent's file says what it may
-write; only the designer uses the scratchpad, for its Artifact files. Claude Code's own
+returns its document inline when given no `out_dir`. No agent uses the scratchpad; each agent's file says what it may
+write. Claude Code's own
 files there, such as a background command's output, stay where it puts them and are read
 there.
 
@@ -105,25 +105,22 @@ when the status it shows was generated.
 
 ## Usage
 
-- Claude's 5-hour and weekly windows come from the status line: run
-  `python3 <plugin-root>/scripts/amc_statusline.py --install`.
-  - `installed`: tell the user once that `statusLine` was added to `~/.claude/settings.json`,
-    outside the repo, and that deleting that key undoes it.
-  - `present`: nothing.
-  - `updated`: the AMC status line named a moved script; tell the user once that it now runs
-    this one (`~/.claude/settings.json`).
-  - `other`: tell the user once that the usage gate will report Claude's windows as unknown
-    unless their status line also writes `~/.claude/amc-usage.json`.
-  - `FAIL`: say what failed and carry on.
+- Claude's 5-hour and weekly windows are unknown: AMC reads and writes nothing for them and
+  changes nothing in `~/.claude`.
+- Notice, once per run (the first time the usage gate runs in a run): when
+  `~/.claude/settings.json`'s `statusLine` command names `amc_statusline.py`, tell the user once
+  that AMC no longer uses it, and that deleting that `statusLine` key and
+  `~/.claude/amc-usage.json` removes it; AMC changes neither. Read only that one key of that
+  file; if the file or key is missing or unreadable, say nothing.
 - The usage gate (`stage-common.md` → "Usage gate"): for a batch,
   `<check> budget --role <role> --count <n>`; before a review lap, `<check> budget --codex-laps 1`.
   It prints `ok`, `unknown …` (the windows it could not read),
   `fits <k> of <n>: <window> <pct>% resets <time>` (only k of the batch fit that window; exit 0)
   or `stop: <window> <pct>% resets <time>` (exit 1). A role's cost per launch, or a lap's, is
-  the settings' `usage.default_spawn_pct` or `default_lap_pct` until 10 of its launches or laps
+  the settings' `usage.default_lap_pct` until 10 of its launches or laps
   are measured on that window. A measurement whose next ledger record came more than 5 hours
   later is not counted.
-- `<check> budget` reads the status-line snapshot, its own ledger and Codex's
+- `<check> budget` reads its own ledger and Codex's
   session files under `~/.codex/sessions/`. `<check> usage [--from T] [--to T]`, the token report, runs only when
   the user asks; it also reads the session transcripts under `~/.claude/projects/`.
 

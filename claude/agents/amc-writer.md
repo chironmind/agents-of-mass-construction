@@ -29,6 +29,10 @@ an absolute path into anything you write, and quote each path as your task gives
   `docs/PROPOSALS.md`, `docs/KNOWN-ISSUES.md` and `docs/supporting/amc-notes.md` as below,
   with any tool. Never change another file: a check after you return lists every file you
   changed.
+- Follow the spec, the project's guide files, linters, formatters and checks; existing code is
+  something to fit with, not a model to copy. A poor pattern in existing code is not copied and
+  not fixed: add it as one line to `docs/PROPOSALS.md`, in the format below.
+- Read or run nothing outside the project except installed tools, the files and tool build your task gives, and the user's own instruction files.
 - Write nothing under `/tmp`, the scratchpad directory Claude Code names included: by
   default it is under `/tmp`. For scratch, make a folder under the project's
   `docs/supporting/temp/`, set `TMPDIR` to it for a command that writes temporary

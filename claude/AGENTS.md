@@ -33,7 +33,6 @@ Paths below are from the repo root (the areas: `AGENTS.md` → "Areas and who ed
 | `common/templates/`, `claude/templates/` | Document templates and review prompts (common); the progress page, a project's `AGENTS.md` and `CLAUDE.md` (this host's) |
 | `common/schemas/review.schema.json` | The shape of the reviewer's JSON reply |
 | `common/scripts/amc_check.py` | Deterministic checks and the state snapshot (stdlib only); `--host claude` binds it to this edition |
-| `claude/scripts/amc_statusline.py` | The status line command: prints one line (5h, week and context percentages) and saves the rate limits to `~/.claude/amc-usage.json`, which the usage gate reads; `--install` adds it to `~/.claude/settings.json` when no status line is set |
 | `claude/scripts/amc_host.py` | This host's part of the checks: `usage`, `budget`, `codex-meta`, status's usage block, the `/amc:` prefix |
 | `common/tests/`, `claude/tests/` | `unittest` suites: the common checks, and this edition's |
 | `common/demo/rough-idea.md` | The demo project's rough idea (given to `/amc:intake`) |

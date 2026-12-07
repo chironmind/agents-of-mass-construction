@@ -11,3 +11,39 @@ summary: Candidate issues raised in d0003's runs, each with its source, where it
 - Decision: docs/deliverables/d0003-public-ci-and-marketplace/supporting/decisions/20261205T223805Z-spec-candidate-c1-run-boundary-scope.md
 
 candidate issue: The run boundary, now a write rule, does not say whether the hosts' own writes outside the project count (Claude Code's transcripts, Codex's session files and its `/tmp` use) — spec → `### Run boundaries`, `docs/GLOSSARY.md` "run boundary" — outside L1-1's scope, and the intake does not settle it — worth fixing at phase agent-rules' plan. Trigger: a checker or reviewer reading "nothing written outside the project" literally; impact: a finding that no run can meet; evidence: unverified; origin: existing limitation (B16 → "What is still missing": what Codex CLI writes under `/tmp`); recovery: the plan scopes the rule to what agents write.
+
+## C2
+
+- Source: the plan writer's draft of phase 1's plan (plan stage, 2026-12-06)
+- Where: `common/reference/stages/briefs.md`
+- Disposition: fix within scope (the user's answer: "Fix it in phase 1 (Recommended)"): a row in phase 1's plan adds the step to the briefs stage
+- Decision: docs/deliverables/d0003-public-ci-and-marketplace/supporting/decisions/20261206T134746Z-plan-phase-1-candidate-c2-codex-brief-step.md
+
+candidate issue: the briefs stage has no step for writing a Codex brief outside the briefs table; impact: a phase's Codex brief depends on the plan saying so; evidence: code path (`common/reference/stages/briefs.md` has no such step); origin: existing limitation; recovery: the plan names it — common/reference/stages/briefs.md — outside phase 1's rows — when a phase's Codex brief is missed
+
+## C3
+
+- Source: the plan writer's fix of plan review lap 1 (plan stage, phase 1, 2026-12-06)
+- Where: phase 1's plan, row 8 (issue-route-at-merge)
+- Disposition: fix within scope: the plan's minor fix after lap 2 has row 8 rerun the checks after the issue route's commit on main
+- Decision: none: fixed within scope, no question asked (row issue-route-at-merge reruns `checks` on main after that commit; gate 5 on phase-1/plan)
+
+candidate issue: the issue route's commit on main after "Merge" (filed URLs, notes removed) runs no checks; the drafts file and notes on main are left unchecked by the leak and backlog checks; code path; new functionality; recovery: run `checks` on main after that commit — plan row 8 — the fix asked only for pre-approval rechecks — worth fixing when the issue route is first used in another project
+
+## C4
+
+- Source: the approval brief's writer (plan stage, phase 1, 2026-12-06)
+- Where: phase 1's plan (its length)
+- Disposition: closed by the user's answer at the merge stage, 2026-12-06 ("Close it (Recommended)"): it no longer applies, since every brief of phase 1 is merged and an approved plan is not edited again; no known issues line
+- Decision: docs/deliverables/d0003-public-ci-and-marketplace/supporting/decisions/20261206T232833Z-merge-phase-1-candidate-c4-plan-at-cap.md
+
+candidate issue: the plan's cap is reached exactly (300 lines), so a later fix leaves no headroom — plan.md — not urgent — worth fixing when a later lap asks for more text.
+
+## C5
+
+- Source: the writer of wave-1/test-temp-folder-in-project (briefs stage, phase 1, 2026-12-06)
+- Where: codex/tests (the Codex suite), run with `TMPDIR` in the project
+- Disposition: closed by measurement, 2026-12-06: the session ran `python3 -m unittest discover -s codex/tests` with `TMPDIR` set to a `<check> temp` folder in the project, on git 2.43.0 (this machine) and on the local git 2.56.1 build (CI's version): 315 tests, OK, on both (about 2.5 minutes each); nothing to fix
+- Decision: none: no issue found, no question asked
+
+candidate issue: codex/tests untested with TMPDIR inside the repo — codex/tests — a full run exceeded 2 minutes in this agent's shell, so not run — worth fixing before the Codex brief for phase 1 is built (unverified; new functionality; unknown recovery)

@@ -1,6 +1,7 @@
 """Tests for tools/backlog.py, the backlog check (docs/supporting/backlog/plan.md, design 2).
 
-Run from the repo root with TMPDIR outside /tmp and outside this repo (here ~/Projects/amc-probes/<dir>):
+Run from the repo root with TMPDIR set to a folder from `temp --label <x>` (nothing under /tmp;
+no suite needs a folder outside the repository):
     python3 -m unittest discover -s tools
 """
 import contextlib
