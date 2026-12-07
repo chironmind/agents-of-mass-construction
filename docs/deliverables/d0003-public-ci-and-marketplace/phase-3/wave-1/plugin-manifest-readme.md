@@ -7,7 +7,7 @@ model: sonnet
 effort: medium
 depends_on: []
 files: [claude/.claude-plugin/plugin.json, claude/README.md, claude/.claude-plugin/icon.png, claude/AGENTS.md, claude/tests/test_host_layer.py]
-test: "python3 -m unittest discover -s claude/tests -p test_host_layer.py -k PluginManifest -v"
+test: "cd claude/tests && python3 -m unittest test_host_layer.PluginManifest -v"
 status: draft
 ---
 
