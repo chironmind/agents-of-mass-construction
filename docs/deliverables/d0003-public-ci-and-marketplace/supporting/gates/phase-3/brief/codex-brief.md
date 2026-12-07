@@ -55,3 +55,23 @@ I found no new notes.
 read: diff, docs/deliverables/d0003-public-ci-and-marketplace/phase-3/codex-brief.md (headings only), docs/deliverables/d0003-public-ci-and-marketplace/phase-3/plan.md (lines 244-271)
 
 pass
+
+## Round 3 (recheck)
+
+- Checked: this commit
+- Send-backs: 0 of 2, revision: fix of lap 2, after the user's decision (20261207T152427Z-briefs-phase-3-codex-root-marketplace-file.md)
+- Commands before the checker: `frontmatter` with the Codex edition's host: ok; `caps` ok (138 lines); the `test` value decoded with `json.loads` and parsed with `bash -n -c`: ok (no `rm`)
+- Diff: `git diff 788ab43 -- docs/deliverables/d0003-public-ci-and-marketplace/phase-3/codex-brief.md`; notes given: L1-3 (review lap 1, not resolved in lap 2)
+
+L1-3 resolved. The diff adds `.agents/plugins/marketplace.json` at the repo root to `files` (line 9). Task item 1 now has Codex create it with `source` pointing at the package branch, and the "cannot be met" route is gone (grep finds none). `CodexMarketplaceDiscovery` (lines 108-118) reads the real root file by the discovery order. It checks the file is found ahead of `.claude-plugin/marketplace.json`, and checks its `source` against the package branch and not `claude-package`. It keeps a fixture only for the case where `codex/.agents/plugins/marketplace.json` alone finds no manifest.
+
+Checks against the evidence list:
+- The root `.claude-plugin/`, `claude-package` and `tools/release_package.py` stay not Codex's. The edit to line 18-19 widens only for the one root file, and the plan's "Codex brief" section says the same.
+- Expected values come from the plan, spec or decision, never from running the code under test.
+- The unverified items are still stated at lines 83-84 (a real `add` end to end, and `ref`/`sha` at 0.174.0).
+- `test` still requires `CodexMarketplacePackage` and `CodexMarketplaceDiscovery` by name, and both classes are listed at lines 133-134.
+- The brief agrees with the changed plan section.
+
+No new note.
+
+pass
