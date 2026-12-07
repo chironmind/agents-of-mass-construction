@@ -481,6 +481,14 @@ class BudgetCommand(UsageFixture):
         self.assertEqual(self.budget("--role", "nope", "--count", "1")[0], 1)
         self.assertEqual(self.budget("--codex-laps", "1", "--role", "writer", "--count", "1")[0], 1)
 
+    def test_reviewer_role_is_unknown_and_logged(self):
+        code, out = self.budget("--role", "reviewer", "--count", "1")
+        self.assertEqual((code, out.strip()), (0, self.UNKNOWN))
+        log = self.log()
+        self.assertEqual(len(log), 1)
+        self.assertEqual((log[0]["kind"], log[0]["role"], log[0]["count"], log[0]["admitted"]),
+                         ("claude", "reviewer", 1, True))
+
     def test_estimate_is_a_ratio_of_sums_and_ignores_resets(self):
         def rec(time, role, count, five, reset=RESET, admitted=True, kind="claude"):
             return {"time": time, "kind": kind, "role": role, "count": count, "admitted": admitted,
@@ -552,6 +560,82 @@ class CodexMeta(TempDir):
         code, text, meta = self.meta(tid)
         self.assertEqual((code, meta), (1, None))
         self.assertIn("records no model", text)
+
+
+class ClaudeMeta(UsageFixture):
+    """A Claude reviewer lap's model and effort come from its subagent transcript, never a guess."""
+
+    AID = "a1b2c3d4e5f60718"
+
+    def transcript(self, session, rows, aid=None):
+        path = self.folder / session / "subagents" / f"agent-{aid or self.AID}.jsonl"
+        self.jl(path, rows)
+
+    def assistant(self, model, effort, aid=None):
+        message = {"role": "assistant", "content": [], "usage": {"input_tokens": 1, "output_tokens": 1}}
+        if model:
+            message["model"] = model
+        row = {"type": "assistant", "agentId": aid or self.AID, "isSidechain": True, "sessionId": "s1",
+               "version": "0.0.0", "perTurnEffort": "high", "requestedModel": "x", "message": message}
+        if effort:
+            row["effort"] = effort
+        return row
+
+    def head(self):
+        return [{"type": "user", "message": {"role": "user", "content": "go"}},
+                {"type": "attachment", "attachment": {"type": "x"}}]
+
+    def meta(self, aid=None, extra=()):
+        out = self.dir / "meta.json"
+        code, text = run("claude-meta", "--agent", aid or self.AID, "--out", out, "--root", self.root, *extra)
+        return code, text, (json.loads(out.read_text()) if out.exists() else None)
+
+    def test_reads_the_first_assistant_record(self):
+        self.transcript("sess1", self.head() + [self.assistant("claude-test-model-a", "xhigh"),
+                                                self.assistant("claude-test-model-b", "low")])
+        code, _, meta = self.meta()
+        self.assertEqual(code, 0)
+        self.assertEqual(meta, {"provider": "claude", "session_id": self.AID,
+                                "model": "claude-test-model-a", "effort": "xhigh"})
+        core.validate_meta(meta)
+
+    def test_no_file_fails(self):
+        code, text, meta = self.meta()
+        self.assertEqual((code, meta), (1, None))
+        self.assertIn(self.AID, text)
+
+    def test_several_files_use_the_last_sorted(self):
+        self.transcript("sess1", self.head() + [self.assistant("claude-test-model-a", "xhigh")])
+        self.transcript("sess2", self.head() + [self.assistant("claude-test-model-c", "high")])
+        code, _, meta = self.meta()
+        self.assertEqual(code, 0)
+        self.assertEqual(meta["model"], "claude-test-model-c")
+
+    def test_no_model_or_no_effort_fails(self):
+        self.transcript("sess1", self.head() + [self.assistant("claude-test-model-a", None),
+                                                self.assistant("claude-test-model-b", "low")])
+        code, text, meta = self.meta()
+        self.assertEqual((code, meta), (1, None))
+        self.assertIn("records no effort", text)
+        self.transcript("sess1", self.head() + [self.assistant(None, "xhigh"),
+                                                self.assistant("claude-test-model-b", "low")])
+        code, text, meta = self.meta()
+        self.assertEqual((code, meta), (1, None))
+        self.assertIn("records no model", text)
+
+    def test_bad_agent_id_is_refused(self):
+        self.transcript("sess1", self.head() + [self.assistant("claude-test-model-a", "xhigh")])
+        for bad in ("../x", "abc"):
+            code, _, meta = self.meta(bad)
+            self.assertEqual((code, meta), (1, None))
+
+    def test_hidden_path_options_are_refused(self):
+        self.transcript("sess1", self.head() + [self.assistant("claude-test-model-a", "xhigh")])
+        code, _, meta = self.meta()
+        self.assertEqual(code, 0)
+        self.assertIsNotNone(meta)
+        with self.assertRaises(SystemExit):
+            self.meta(extra=("--claude-projects", self.dir))
 
 
 if __name__ == "__main__":

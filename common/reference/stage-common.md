@@ -132,6 +132,9 @@ lap. The answer is one of:
 - `unknown …`: go on; tell the user once per stage which windows are unknown.
 - `stop: <window> <pct>% resets <time>` (exit 1): start nothing; follow "Stopping".
 
+Before a review lap, `<host>` → "Review lap" says first whether another reviewer takes the lap;
+only when none can, follow "Stopping".
+
 ## Pre-review gate
 
 Every draft and change passes it before review, approval or a merge. It runs in

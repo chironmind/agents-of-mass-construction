@@ -20,7 +20,7 @@ Paths below are from the repo root (the areas: `AGENTS.md` → "Areas and who ed
 | `claude/.claude-plugin/plugin.json` | Plugin manifest (`name: amc`) |
 | `common/defaults.json`, `claude/defaults.json` | Default limits and settings: the common ones, then this host's (models, roles, design, usage), merged by `amc_check.py --host`; a project's `amc.json` overrides them |
 | `claude/skills/<command>/SKILL.md` | The commands: `intake`, `spec`, `plan`, `briefs`, `build`, `merge`, `pbbm` (those four in order), `settings`. Thin entry points: plugin root, common root, host file, the procedure, and `$ARGUMENTS` where the command takes one |
-| `claude/agents/` | `amc-writer`, `amc-builder`, `amc-checker`, `amc-scout` and `amc-designer`, seen as `amc:amc-*` when loaded |
+| `claude/agents/` | `amc-writer`, `amc-builder`, `amc-checker`, `amc-scout`, `amc-designer` and `amc-reviewer`, seen as `amc:amc-*` when loaded |
 | `common/reference/session.md` | The orchestrator session: the loop, project setup, run lock, resume, questions, the page, clearing context at the end of each stage |
 | `claude/reference/host-claude.md` | The host file for Claude Code: how each host action is done (ask, subagents, review laps, the page, usage, clear, design, project files, models) |
 | `claude/reference/host-claude-stops.md` | The host file's part read at a stop and after its approval |
@@ -33,7 +33,7 @@ Paths below are from the repo root (the areas: `AGENTS.md` → "Areas and who ed
 | `common/templates/`, `claude/templates/` | Document templates and review prompts (common); the progress page, a project's `AGENTS.md` and `CLAUDE.md` (this host's) |
 | `common/schemas/review.schema.json` | The shape of the reviewer's JSON reply |
 | `common/scripts/amc_check.py` | Deterministic checks and the state snapshot (stdlib only); `--host claude` binds it to this edition |
-| `claude/scripts/amc_host.py` | This host's part of the checks: `usage`, `budget`, `codex-meta`, status's usage block, the `/amc:` prefix |
+| `claude/scripts/amc_host.py` | This host's part of the checks: `usage`, `budget`, `codex-meta`, `claude-meta`, status's usage block, the `/amc:` prefix |
 | `common/tests/`, `claude/tests/` | `unittest` suites: the common checks, and this edition's |
 | `common/demo/rough-idea.md` | The demo project's rough idea (given to `/amc:intake`) |
 | `common/PROPOSALS.md`, `claude/PROPOSALS.md` | The proposals lists, now pointers: ideas are entries in `docs/BACKLOG.md` |
@@ -91,8 +91,9 @@ release.
 - Git refuses a branch `amc/<id>/phase-1/<slug>` while `amc/<id>/phase-1` exists, so brief branches
   are `amc/<id>/brief/phase-<N>/<slug>` beside `amc/<id>/phase-<N>`.
 - Plugin agents load as `amc:amc-<name>`: `amc:amc-writer`, `amc:amc-checker`,
-  `amc:amc-builder`, `amc:amc-scout` and `amc:amc-designer` (rechecked 2026-11-03 with
-  `plugin details`; `amc-stage` was removed in v1.3).
+  `amc:amc-builder`, `amc:amc-scout`, `amc:amc-designer` and `amc:amc-reviewer` (rechecked
+  2026-11-03 with `plugin details`; `amc-stage` was removed in v1.3; `amc:amc-reviewer`
+  added 2026-12-07).
 - `${CLAUDE_PLUGIN_ROOT}` and `$ARGUMENTS` are substituted in `SKILL.md` and agent text
   only. They are not substituted in files read later, and they are not Bash environment
   variables.
@@ -271,6 +272,23 @@ Checked 2026-12-03 with Codex CLI 0.172.0 (d0002 phase 3 plan):
   `test -w` was false for `~/.config`, `~/.config/amc` and `~/Projects` (true outside it); `/` is
   mounted `ro` (`/proc/self/mountinfo`). Not re-probed inside a `codex exec -s read-only` lap.
   First probed while planning d0002 phase 1.
+
+Checked 2026-12-07 with Claude Code 2.1.337 (transcript facts: python3 over this repo's
+transcripts in ~/.claude/projects/<slug>/; docs facts: curl of Claude Code's docs, named per
+fact):
+
+- **Subagent transcripts.** Each subagent has `<session>/subagents/agent-<id>.jsonl` and
+  `agent-<id>.meta.json`; the `.meta.json` keys are `agentType` (such as `amc:amc-writer`),
+  `model` (an alias) and `effort`. Plugin agents are `amc:<file name>`.
+- **A Claude lap's metadata.** Assistant records hold `message.model` and a top-level `effort`.
+  The Agent result's text has `agentId: <id>`, the file's id. The first `assistant` record has
+  top-level `type`, `agentId`, `isSidechain: true`, `sessionId`, `version`, `effort`,
+  `perTurnEffort` and `requestedModel`; `attachment`, `api-request*` and `data-flow-records`
+  records carry no `message.model`. `<check> claude-meta` reads them.
+- **Plugin subagents' frontmatter.** They ignore `hooks`, `mcpServers` and `permissionMode`
+  (docs: sub-agents), so `amc-reviewer`'s limit is its `tools` line and its text.
+- **Effort levels.** Opus 5.5 takes `low` to `max`; an unsupported level runs lower, so the lap
+  records the effort from the transcript (docs: model-config).
 
 ## After a run on a project
 

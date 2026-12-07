@@ -6,16 +6,19 @@ Only the maintainer changes it. Entries are keyed by the common rule they serve.
 
 - **RULE-1 The orchestrator.** It is one Claude Code session. Its subagents are the plugin's
   agents, `amc:amc-*`.
-- **RULE-2 Models.** Opus for writing the spec and plans and for the design, Sonnet for writing
-  other documents, checking and inspecting, and Sonnet or Opus for a builder as its brief says,
-  named by alias so new releases are picked up without a change. The session runs on the model the
-  user starts it with; Opus is recommended. Fable is used only when the settings say so. No rule
-  names a model version.
-- **RULE-3, RULE-12 The reviewer.** It is Codex. Each lap is a fresh read-only Codex session in
-  the project's checkout, or in the brief's worktree for a change, started with the model, effort
-  and context window the host file names; the lap records the session and the model and effort it
-  ran with. This edition has no fallback reviewer and continues no reviewer session: when Codex
-  cannot review, the run saves its work and stops.
+- **RULE-2 Models.** Opus for writing the spec and plans, for the design and for the Claude
+  reviewer, Sonnet for writing other documents, checking and inspecting, and Sonnet or Opus for a
+  builder as its brief says, named by alias so new releases are picked up without a change. The
+  session runs on the model the user starts it with; Opus is recommended. Fable is used only when
+  the settings say so. No rule names a model version.
+- **RULE-3, RULE-12 The reviewer.** It is Codex by default. Each lap is a fresh read-only Codex
+  session in the project's checkout, or in the brief's worktree for a change, started with the
+  model, effort and context window the host file names; the lap records the session and the model
+  and effort it ran with. When Codex cannot run or the usage gate stops it, the Claude reviewer
+  takes that lap, and a setting can choose it for every lap: a fresh Claude subagent, never the
+  orchestrator or an agent that wrote, built or checked the work, on its role's model and effort;
+  the run says so in chat and the lap records it. No reviewer session is continued; when neither
+  can review, the run saves its work and stops.
 - **RULE-4, RULE-27 One question at each stop.** Context can't be cleared programmatically, so at
   the end of each stage the session commits everything and has the user clear it: by approving the
   next step with plan mode's clear-context option, which carries the run on in the fresh context,

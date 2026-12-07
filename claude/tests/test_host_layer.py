@@ -195,7 +195,7 @@ class AgentReplies(unittest.TestCase):
     def test_the_agents_give_repo_relative_paths(self):
         removed = ["gives absolute paths", "absolute paths under it", "worktree's absolute path",
                    "absolute output folder"]
-        for name in ["amc-builder.md", "amc-checker.md", "amc-designer.md", "amc-scout.md", "amc-writer.md"]:
+        for name in ["amc-builder.md", "amc-checker.md", "amc-designer.md", "amc-reviewer.md", "amc-scout.md", "amc-writer.md"]:
             text = self.agent(name)
             self.assertIn("the output of `pwd`", text, name)
             for phrase in removed:
@@ -214,11 +214,14 @@ class AgentReplies(unittest.TestCase):
         self.assertNotIn("legacy", text)
 
 
-ADDENDUM = """- **RULE-3, RULE-12 The reviewer.** It is Codex. Each lap is a fresh read-only Codex session in
-  the project's checkout, or in the brief's worktree for a change, started with the model, effort
-  and context window the host file names; the lap records the session and the model and effort it
-  ran with. This edition has no fallback reviewer and continues no reviewer session: when Codex
-  cannot review, the run saves its work and stops.
+ADDENDUM = """- **RULE-3, RULE-12 The reviewer.** It is Codex by default. Each lap is a fresh read-only Codex
+  session in the project's checkout, or in the brief's worktree for a change, started with the
+  model, effort and context window the host file names; the lap records the session and the model
+  and effort it ran with. When Codex cannot run or the usage gate stops it, the Claude reviewer
+  takes that lap, and a setting can choose it for every lap: a fresh Claude subagent, never the
+  orchestrator or an agent that wrote, built or checked the work, on its role's model and effort;
+  the run says so in chat and the lap records it. No reviewer session is continued; when neither
+  can review, the run saves its work and stops.
 """
 
 
@@ -277,6 +280,64 @@ class AgentConventions(unittest.TestCase):
                           self.agent(name), name)
 
 
+class ReviewerAgent(unittest.TestCase):
+    """The Claude reviewer: a read-only subagent whose only write is the reply file."""
+
+    PATH = CLAUDE / "agents" / "amc-reviewer.md"
+
+    def raw(self):
+        self.assertTrue(self.PATH.exists())
+        return self.PATH.read_text()
+
+    def text(self):
+        return re.sub(r"\s+", " ", self.raw())
+
+    def front(self):
+        return self.raw().split("---")[1].strip().splitlines()
+
+    def line(self, key):
+        return next(l for l in self.front() if l.startswith(key + ":"))
+
+    def test_the_frontmatter(self):
+        self.assertEqual("name: amc-reviewer", self.line("name"))
+        description = self.line("description")
+        self.assertTrue(description.endswith("not for general use."))
+        self.assertIn("reviews one lap", description)
+        self.assertIn("reply file", description)
+        for key in ("permissionMode", "model", "effort", "hooks", "mcpServers"):
+            self.assertFalse([l for l in self.front() if l.startswith(key + ":")], key)
+
+    def test_the_tools_line_has_no_edit(self):
+        tools = self.line("tools")
+        self.assertEqual("tools: Read, Glob, Grep, Bash, Write", tools)
+        self.assertNotIn("Edit", [t.strip() for t in tools.split(":", 1)[1].split(",")])
+        self.assertNotIn("NotebookEdit", self.text())
+        self.assertIsNone(re.search(r"\bEdit\b", self.text()))
+
+    def test_the_body_says_what_it_may_read_and_write(self):
+        text = self.text()
+        for phrase in ["the output of `pwd`", "`git -C <dir>`", "never `cd`",
+                       "`<common-root>/schemas/review.schema.json`", "Bash only for read-only commands",
+                       "`/tmp`", "the scratchpad directory Claude Code names", "the filled prompt",
+                       "the directory under review", "the reply path",
+                       "The prompt is your authority: read what it lists, nothing else",
+                       "only write is the reply `$P.json`", "`verdict`", "`resolved`", "`findings`"]:
+            self.assertIn(phrase, text)
+
+    def test_it_ends_with_the_reply_line_instruction(self):
+        self.assertTrue(self.text().strip().endswith(
+            "End with exactly one line `reply: <path>`, the `$P.json` path as your task gave it, "
+            "and nothing after."))
+
+    def test_the_host_file_and_layout_name_it(self):
+        host = re.sub(r"\s+", " ", HOST.read_text())
+        section = host.split("## Subagent", 1)[1].split(" ## ", 1)[0]
+        self.assertIn("`amc:amc-reviewer`", section)
+        self.assertIn("`reviewer`", section)
+        layout = next(l for l in (CLAUDE / "AGENTS.md").read_text().splitlines() if "`claude/agents/`" in l)
+        self.assertIn("amc-reviewer", layout)
+
+
 class ReviewLap(unittest.TestCase):
     """Review lap (docs/supporting/reviewer-route-removal/plan.md): a review lap is one `codex exec`
     command with the reviewer's model, effort and window as flags, then `codex-meta`; the app-server route is gone."""
@@ -291,8 +352,9 @@ class ReviewLap(unittest.TestCase):
         for phrase in ["codex exec --json -s read-only -C <dir>", "-m gpt-6-astra", "-c model_reasoning_effort=xhigh",
                        "-c model_context_window=500000", "--output-schema <common-root>/schemas/review.schema.json",
                        '-o "$P.json" - < "$P" > "$P.events"', '<check> codex-meta --session <id> --out "$P.meta.json"',
-                       "<check> budget --codex-laps 1", "Every lap is a fresh session", "No fallback reviewer"]:
+                       "<check> budget --codex-laps 1", "Every lap is a fresh session"]:
             self.assertIn(phrase, lap)
+        self.assertNotIn("fallback reviewer", lap)
 
     def test_the_removed_route_is_named_nowhere(self):
         for name in ["amc_codex_review.py", "amc_codex_rpc.py"]:
@@ -321,8 +383,132 @@ class ReviewLap(unittest.TestCase):
         text = (CLAUDE / "AGENTS.md").read_text()
         start = text.index("\n## Layout")
         files = text[start:text.find("\n## ", start + 1)]
-        for name in ["scripts/amc_host.py", "`codex-meta`"]:
+        for name in ["scripts/amc_host.py", "`codex-meta`", "`claude-meta`"]:
             self.assertIn(name, files)
+
+
+class ReviewLapFallback(unittest.TestCase):
+    """The Claude reviewer takes a lap (d0003 phase 2, review-lap-fallback): who reviews and why, the
+    preflight that no longer stops a fallback run, the lap's chat line, record and usage gate, and the
+    host's own settings. Every expected string comes from the brief, not from the files under test."""
+
+    REASONS = ["setting: always", "Codex cannot run: <failed command and exit>", "usage stop: <stop line>"]
+
+    def section(self, name, path=HOST):
+        text = path.read_text()
+        start = text.index(f"\n## {name}\n")
+        return re.sub(r"\s+", " ", text[start:text.find("\n## ", start + 1)])
+
+    def bullet(self, label):
+        """The Review lap bullet that starts with `- **<label>`, its nested lines included."""
+        text = HOST.read_text()
+        start = text.index("\n## Review lap\n")
+        lap = text[start:text.find("\n## ", start + 1)]
+        at = lap.index(f"\n- **{label}")
+        end = lap.find("\n- ", at + 1)
+        return re.sub(r"\s+", " ", lap[at:end if end != -1 else len(lap)])
+
+    def test_the_review_lap_names_who_reviews_and_why(self):
+        lap = self.section("Review lap")
+        for phrase in ["`claude_reviewer`", "`setting: always`", *self.REASONS,
+                       "Claude reviewer takes lap <k> of <subject>: <reason>", "Claude reviewer (<reason>): ",
+                       "<check> budget --role reviewer --count 1",
+                       '<check> claude-meta --agent <id> --out "$P.meta.json"', "`amc:amc-reviewer`"]:
+            self.assertIn(phrase, lap)
+        self.assertRegex(lap, r"Neither can review.{0,200}\"Stopping\"")
+        self.assertRegex(lap, r"invalid reply or metadata.{0,120}never a trigger")
+
+    def test_the_three_triggers_come_in_order(self):
+        lap = self.section("Review lap")
+        who = lap[lap.index("**Who reviews."):]
+        at = [who.index(s) for s in ["codex --version", "budget --codex-laps 1", "`codex exec` exits non-zero"]]
+        self.assertEqual(at, sorted(set(at)), at)
+
+    def test_always_runs_no_codex_budget(self):
+        self.assertRegex(self.bullet("Who reviews"), r"`budget --codex-laps`[^.;]{0,20}not run")
+
+    def test_the_claude_reviewer_bullet_gives_the_four_paths(self):
+        text = self.bullet("The Claude reviewer")
+        for phrase in ["`$P`", "the directory under review", "`$P.json`", "review.schema.json", "writes only"]:
+            self.assertIn(phrase, text)
+
+    def test_a_failed_preflight_hands_the_laps_to_the_claude_reviewer(self):
+        text = self.bullet("Preflight")
+        for phrase in ["tells the user what failed", "Claude reviewer takes the laps"]:
+            self.assertIn(phrase, text)
+
+    def test_the_usage_section_names_the_claude_lap_gate_and_metadata_read(self):
+        usage = self.section("Usage")
+        for phrase in ["budget --role reviewer --count 1", "claude-meta",
+                       "the reviewer's session files, for the usage gate and a lap's metadata"]:
+            self.assertIn(phrase, usage)
+
+    def test_the_settings_ask_the_hosts_own_two(self):
+        settings = self.section("Settings")
+        for phrase in ["Who reviews each lap?", "The Claude reviewer's model and effort", "`fallback`", "`always`",
+                       "`roles.reviewer`", "(Recommended)"]:
+            self.assertIn(phrase, settings)
+        self.assertNotIn("no settings of its own", settings)
+        self.assertRegex(settings, r"`reviewer` in \"Which to change\"")
+        self.assertRegex(settings, r"`claude_reviewer` at `amc.json`'s top level")
+
+    def test_the_preflight_stops_only_when_no_other_reviewer_is_named(self):
+        text = self.section("Reviewer preflight", COMMON / "reference" / "session.md")
+        self.assertIn("names no other reviewer", text)
+        self.assertIn("AMC v1 requires the reviewer", text)
+        self.assertNotIn("If it fails, stop and tell the user that AMC v1 requires the reviewer and what failed. "
+                         "Do nothing else.", text)
+
+    def test_the_usage_gate_asks_the_host_first(self):
+        text = self.section("Usage gate", COMMON / "reference" / "stage-common.md")
+        self.assertIn('Before a review lap, `<host>` → "Review lap" says first whether another reviewer takes the '
+                      'lap; only when none can, follow "Stopping".', text)
+
+    def test_the_host_file_spells_each_reason_and_drops_the_old_phrase(self):
+        text = re.sub(r"\s+", " ", HOST.read_text())
+        self.assertNotIn("fallback reviewer", text.lower())
+        for reason in self.REASONS:
+            self.assertIn(f"`{reason}`", text)
+
+    def test_the_tool_facts_name_the_reviewer(self):
+        text = (CLAUDE / "AGENTS.md").read_text()
+        start = text.index("\n## Verified tool facts")
+        facts = re.sub(r"\s+", " ", text[start:text.find("\n## ", start + 1)])
+        for phrase in ["Checked 2026-12-07", "agentId:", "amc:amc-reviewer"]:
+            self.assertIn(phrase, facts)
+        first = facts[facts.index("Checked 2026-11-01"):facts.index("Checked 2026-11-02")]
+        agents = first[first.index("Plugin agents load as"):]
+        self.assertIn("`amc:amc-reviewer`", agents[:agents.index(" - ")])
+
+
+class ReviewerWording(unittest.TestCase):
+    def flat(self, path):
+        return re.sub(r"\s+", " ", path.read_text())
+
+    def test_the_glossary_rows(self):
+        text = self.flat(CLAUDE / "GLOSSARY.md")
+        self.assertIn("| **Codex** | The reviewer in this edition by default: each lap is a fresh read-only Codex session "
+                      "on a document, brief set or change; the Claude reviewer takes a lap when Codex cannot run or "
+                      "the usage gate stops it, or every lap when `claude_reviewer` is `always`. |", text)
+        row = ("| **Claude reviewer** | The subagent (`amc:amc-reviewer`) that reviews a lap in Codex's place: fresh for "
+               "each lap, never the orchestrator or an agent that wrote, built or checked the work, on "
+               "`roles.reviewer` (Opus at xhigh by default); the chat and the lap's summary say why it took the lap. |")
+        self.assertIn(row, text)
+        self.assertLess(text.index(row), text.index("| **clear** |"))
+        self.assertNotIn("fallback reviewer", text)
+
+    def test_agents_opening_names_the_claude_reviewer(self):
+        text = self.flat(CLAUDE.parent / "AGENTS.md")
+        self.assertIn("session, or with the Claude reviewer when Codex cannot run, the usage gate stops it or the "
+                      "settings choose it (`claude/CHARTER.md`)", text)
+        self.assertNotIn("no other reviewer", text)
+
+    def test_the_progress_page_labels(self):
+        text = self.flat(CLAUDE / "templates" / "progress.html")
+        self.assertIn('<h2 id="h-rev">Reviews</h2>', text)
+        self.assertIn("No review laps yet.", text)
+        self.assertNotIn("Codex reviews", text)
+        self.assertNotIn("No Codex review laps", text)
 
 
 class DesignerFilesInProject(unittest.TestCase):
@@ -390,7 +576,7 @@ class SmallItems(unittest.TestCase):
         self.assertIn("\n## Scratch\n", HOST.read_text())
         agents = sorted((CLAUDE / "agents").glob("*.md"))
         # every agent, an added one included, must carry the line; these five at least exist
-        self.assertLessEqual({"amc-builder", "amc-checker", "amc-designer", "amc-scout", "amc-writer"},
+        self.assertLessEqual({"amc-builder", "amc-checker", "amc-designer", "amc-reviewer", "amc-scout", "amc-writer"},
                              {p.stem for p in agents})
         for path in [HOST, *agents]:
             text = re.sub(r"\s+", " ", path.read_text())
