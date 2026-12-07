@@ -627,7 +627,7 @@ class PluginManifest(unittest.TestCase):
         self.assertTrue(512 <= width <= 2048)
         self.assertLess(len(data), 2000000)
         self.assertEqual(hashlib.sha256(data).hexdigest(),
-                         "03bf61b90345777885d46a9d8f070547e024d394fd5200a06800bafa330751df")
+                         "03e906c7b3bb9ffb754088ae4f5948eb2673d20669a3b64ea45f3bf6b85dc768")
 
 
 if __name__ == "__main__":
