@@ -1,7 +1,12 @@
 """Provider selection, complete native transport and one cross-provider review ledger."""
 import copy
+import errno
+import hashlib
+from contextlib import ExitStack
 import json
 import os
+import shutil
+import time
 import tempfile
 from pathlib import Path
 from types import SimpleNamespace
@@ -14,6 +19,7 @@ import amc_codex_review_policy as policy
 import amc_review_records as records
 from amc_evidence import Execution
 import amc_review_codex as native
+from amc_review_budget import cli_version as native_cli_version
 
 
 READY = {'verdict':'ready','resolved':[],'findings':[]}
@@ -379,6 +385,481 @@ class RoutedReview(Repo):
         review.observed_attempt(self.root,execution,'preflight',False)
         self.assertTrue(usage.budget(self.root,'claude',1,check.load_settings(self.root)['usage']).startswith('stop:'))
         self.assertFalse(usage.read_ledger(self.root)['sessions']['synthetic-quota']['accepted_review'])
+
+
+class CodexReviewerChoice(Repo):
+    """Approved direct choice, bounded absence evidence and retained policy contracts."""
+    save_lap = RoutedReview.save_lap
+
+    def setUp(self):
+        super().setUp()
+        manage.initialize(self.root)
+        self.start_fixture()
+
+    def configure(self, **changes):
+        config = state.settings(self.root)
+        config.update(changes)
+        state.atomic_json(self.root / 'amc-codex.json', config)
+        return config
+
+    def test_default_setting_sidecar_validation_and_shared_rejection(self):
+        defaults = json.loads((Path(__file__).parents[1] / 'codex-defaults.json').read_text())
+        self.assertEqual(defaults.get('codex_reviewer'), 'fallback')
+        self.assertEqual(state.settings(self.root).get('codex_reviewer'), 'fallback')
+        self.configure(codex_reviewer='always')
+        self.assertEqual(state.settings(self.root)['codex_reviewer'], 'always')
+        self.configure(codex_reviewer='invalid')
+        with self.assertRaises(ValueError): state.settings(self.root)
+
+    def test_shared_setting_and_fallback_policy_remain_separate(self):
+        config = check.load_settings(self.root)
+        config['codex_reviewer'] = 'always'
+        state.atomic_json(self.root / 'amc.json', config)
+        with self.assertRaises(check.CheckError): check.load_settings(self.root)
+        with self.assertRaises(ValueError): policy.select('claude', 'always', 'ok', 'ok')
+
+    def test_exact_receipts_and_legacy_hash_preservation(self):
+        for fallback in ('usage-only', 'never'):
+            selected = policy.receipt('claude', fallback, None, 'ok', codex_reviewer='always', cannot_run=None)
+            self.assertEqual({k:selected[k] for k in ('provider','route','reason')},
+                             {'provider':'codex','route':'configured','reason':'setting: always'})
+            self.assertEqual(selected['basis'], {'preferred':'claude','policy':fallback,'preferred_usage':None,
+                'fallback_usage':'ok','quota_refusal':False,'codex_reviewer':'always','cannot_run':None})
+            policy.validate_receipt(selected, 'codex')
+            stopped = policy.receipt('claude', fallback, None, 'stop: codex quota', codex_reviewer='always', cannot_run=None)
+            self.assertEqual(stopped['reason'], 'setting: always; stop: codex quota')
+            self.assertIsNone(stopped['provider'])
+        for fallback, admission, reason in (
+                ('usage-only','stop: codex quota','Claude cannot run: configured executable absent; stop: codex quota'),
+                ('never','ok','fallback disabled; Claude cannot run: configured executable absent'),
+                ('never','stop: codex quota','fallback disabled; Claude cannot run: configured executable absent')):
+            basis = {'preferred':'claude','policy':fallback,'preferred_usage':'ok',
+                     'fallback_usage':admission,'quota_refusal':False,
+                     'codex_reviewer':'fallback','cannot_run':'configured-executable-absent'}
+            expected = {'provider':None,'route':'stopped','reason':reason,'basis':basis,
+                        'policy_hash':hashlib.sha256(json.dumps(basis,sort_keys=True,separators=(',',':')).encode()).hexdigest()}
+            selected = policy.receipt(**basis)
+            self.assertEqual(selected,expected)
+            policy.validate_receipt(selected,None)
+        legacy = {'preferred':'claude','policy':'usage-only','preferred_usage':'ok','fallback_usage':'ok','quota_refusal':False}
+        old = {'provider':'claude','route':'preferred','reason':'ok','basis':legacy,'policy_hash':policy.policy_hash(legacy)}
+        policy.validate_receipt(old, 'claude')
+        self.assertEqual(policy.receipt(**legacy), old)
+        new = policy.receipt(**legacy, codex_reviewer='fallback', cannot_run=None)
+        for field in ('provider','route','reason','policy_hash'):
+            bad=copy.deepcopy(new);bad[field]='tampered'
+            with self.assertRaises(ValueError): policy.validate_receipt(bad, 'claude')
+        invalid = [dict(codex_reviewer='always'), dict(cannot_run=None),
+                   dict(codex_reviewer='other',cannot_run=None),
+                   dict(codex_reviewer='always',cannot_run='configured-executable-absent'),
+                   dict(codex_reviewer='fallback',cannot_run='error text')]
+        for extra in invalid:
+            with self.subTest(extra=extra), self.assertRaises(ValueError): policy.receipt(**legacy, **extra)
+        for choice, preferred, refusal, absent in [('fallback',None,False,None),('always',None,True,None),
+                ('fallback','stop: quota',False,'configured-executable-absent'),
+                ('fallback','ok',True,'configured-executable-absent')]:
+            with self.subTest(choice=choice, preferred=preferred, refusal=refusal), self.assertRaises(ValueError):
+                policy.receipt('claude','usage-only',preferred,'ok',refusal,codex_reviewer=choice,cannot_run=absent)
+
+    def codex_lap(self, fallback='usage-only', gate='ok', reply=READY, subject='spec'):
+        self.configure(codex_reviewer='always', review_fallback=fallback)
+        def budget(root, provider, *args):
+            if provider == 'claude': raise AssertionError('Claude admission read under always')
+            return gate
+        directory=self.root / 'docs/supporting/temp/native-cwd';directory.mkdir(exist_ok=True)
+        profile={'native_cli':'amc/0.167.2','state':'qualified','source_binding':native.source_binding(),
+                 'binding':{'model':'gpt-6.1-sol','effort':'xhigh'},'context_window':475000,'ceiling':600000}
+        import amc_review_session as sessions
+        with ExitStack() as stack:
+            for mocker in (patch.object(usage,'budget',side_effect=budget),
+                    patch.object(review,'executable_availability',side_effect=AssertionError('Claude executable probe')),
+                    patch.object(sessions,'qualification',side_effect=AssertionError('Claude continuity probe')),
+                    patch.object(review,'review',side_effect=AssertionError('Claude transport')),
+                    patch.object(native,'budget',return_value=gate),patch.object(native,'AppServer',FakeServer),
+                    patch.object(FakeServer,'final',reply),patch.object(native,'profile_for',return_value=profile),
+                    patch.object(review,'reviewer_cwd',return_value=(directory,dict(os.environ,TMPDIR=str(directory))))):
+                stack.enter_context(mocker)
+            if gate.startswith('stop:'):
+                stack.enter_context(patch.object(native,'run',side_effect=AssertionError('Stopped model call')))
+            return review.review_selected(self.root,'Review',['README.md'],model='explicit-claude-only',effort='low',subject=subject)
+
+    def test_always_actual_binding_receipt_and_canonical_lap_both_policies(self):
+        for fallback in ('usage-only','never'):
+            with self.subTest(fallback=fallback):
+                reply,meta,_=self.codex_lap(fallback,subject=fallback)
+                self.assertEqual(meta['provider'],'codex')
+                self.assertEqual(meta['selection']['route'],'configured')
+                self.assertEqual(meta['selection']['reason'],'setting: always')
+                self.assertEqual(meta['policy_config']['codex_reviewer'],'always')
+                self.assertEqual(meta['requested_binding'],state.settings(self.root)['reviewer_fallback'])
+                policy.validate_receipt(meta['selection'],'codex')
+                records.validate_metadata(meta)
+                for remove_from in ('selection','policy_config'):
+                    bad=copy.deepcopy(meta)
+                    target=bad['selection']['basis'] if remove_from=='selection' else bad['policy_config']
+                    target.pop('codex_reviewer')
+                    if remove_from=='selection':
+                        target.pop('cannot_run');bad['selection']['policy_hash']=policy.policy_hash(target)
+                    else: bad['policy_config_hash']=policy.policy_hash(target)
+                    with self.assertRaises(check.CheckError): records.validate_metadata(bad)
+        # Record one actual result through the canonical command and verify it.
+        reply,meta,_=self.codex_lap(subject='spec')
+        out=self.save_lap(reply,meta,'Review',1)
+        self.commit()
+        review.verify_lap(out,check)
+
+    def test_always_codex_stop_retains_attempt_without_call_even_with_never(self):
+        for fallback in ('usage-only','never'):
+            with self.subTest(fallback=fallback), self.assertRaises(review.ReviewFailure):
+                self.codex_lap(fallback,gate='stop: codex quota',subject=fallback)
+        manifests=[json.loads(p.read_text()) for p in (self.root/'docs/supporting/temp/amc').glob('review-*/manifest.json')]
+        self.assertEqual(len(manifests),2)
+        self.assertTrue(all(m['state']=='stopped' and m['selection']['reason']=='setting: always; stop: codex quota' for m in manifests))
+
+    def test_unrecorded_always_codex_result_blocks_both_choices_before_selection(self):
+        _, meta, _ = self.codex_lap(subject='pending-codex')
+        attempt = Path(meta['attempt_dir'])
+        retained = {name: (attempt/name).read_bytes() for name in ('manifest.json','reply.json','reply.meta.json')}
+        self.assertEqual(json.loads(retained['manifest.json'])['state'], 'validated')
+        self.assertEqual(meta['review_scope']['lap'], 1)
+        for choice in ('always','fallback'):
+            self.configure(codex_reviewer=choice)
+            with self.subTest(choice=choice), \
+                    patch.object(review,'select_reviewer',side_effect=AssertionError('Pending admission precedes selection')), \
+                    patch.object(native,'run',side_effect=AssertionError('No replacement Codex call')), \
+                    patch.object(review,'review',side_effect=AssertionError('No replacement Claude call')):
+                with self.assertRaisesRegex(ValueError,'completed review awaits recording'):
+                    review.review_selected(self.root,'Retry',['README.md'],subject='pending-codex',lap=1)
+            self.assertEqual({name:(attempt/name).read_bytes() for name in retained},retained)
+
+    def test_always_snapshots_only_measured_codex_windows_and_default_keeps_shared_snapshot(self):
+        now = time.time()
+        usage.windows(self.root,'claude',[(300,91,now+1800),(10080,92,now+86400)],now=now)
+        usage.windows(self.root,'codex',[(300,12,now+1800),(10080,23,now+86400)],now=now)
+        snapshot = usage.read_ledger(self.root)
+        windows = snapshot['windows']
+        class CodexWindowsOnly(dict):
+            def __getitem__(self,key):
+                if key.startswith('claude_'): raise AssertionError('Claude window value read under always')
+                return super().__getitem__(key)
+        with patch.object(usage,'read_ledger',return_value={**snapshot,'windows':CodexWindowsOnly(windows)}):
+            _, meta, _ = self.codex_lap()
+        expected = {key:windows[key] for key in ('codex_300','codex_10080')}
+        self.assertEqual(meta['usage_snapshot']['windows'],expected)
+        raw = json.loads((Path(meta['attempt_dir'])/'manifest.json').read_text())
+        self.assertEqual(raw['usage_snapshot']['windows'],expected)
+        out = self.save_lap(READY,meta,'Review',1)
+        public_meta = json.loads(out.with_suffix('.meta.json').read_text())
+        self.assertEqual(public_meta['usage_snapshot']['windows'],expected)
+        self.assertNotIn('claude_',json.dumps(public_meta['usage_snapshot']))
+        self.configure(codex_reviewer='fallback')
+        _, default_meta, _ = routed_fixture(self.root,subject='default-windows')
+        self.assertEqual(default_meta['usage_snapshot']['windows'],windows)
+
+    def test_always_two_fresh_sessions_continued_laps_and_carried_findings(self):
+        finding={'verdict':'not ready','resolved':[],'findings':[{'severity':'BLOCKING','file':'README.md','line':1,'problem':'retain me','fix':'correct'}]}
+        first,meta,_=self.codex_lap(reply=finding)
+        out=self.save_lap(first,meta,'Review',1);self.commit()
+        second,later,_=self.codex_lap()
+        self.assertNotEqual(meta['session_id'],later['session_id'])
+        self.assertEqual(later['review_scope']['lap'],2)
+        out=self.save_lap(second,later,'Review',2);self.commit()
+        self.assertIn('retain me',out.read_text())
+        self.assertEqual(review.subject_scope(self.root,'spec')['lap'],3)
+
+    @staticmethod
+    def missing_version(*args, **kwargs):
+        try: raise FileNotFoundError(errno.ENOENT,'synthetic missing executable')
+        except OSError as cause: raise ValueError('version unavailable') from cause
+
+    def test_executable_absence_requires_version_enoent_and_strict_filesystem_proof(self):
+        import amc_review_budget as budgets
+        path=self.root/'bin';path.mkdir()
+        missing=path/'claude'
+        with patch.object(budgets,'cli_version',side_effect=self.missing_version):
+            self.assertEqual(review.executable_availability(str(missing)),'absent')
+            self.assertEqual(review.executable_availability('claude',path=str(path)),'absent')
+            missing.write_text('not executable')
+            self.assertEqual(review.executable_availability(str(missing)),'indeterminate')
+            missing.unlink();missing.symlink_to(path/'missing-target')
+            self.assertEqual(review.executable_availability(str(missing)),'indeterminate')
+            missing.unlink()
+            self.assertEqual(review.executable_availability('claude',path=':relative',cwd=None),'indeterminate')
+            self.assertEqual(review.executable_availability('claude',path=str(path),cwd=str(path/'bad-cwd')),'indeterminate')
+        with patch.object(budgets,'cli_version',return_value='synthetic'):
+            self.assertEqual(review.executable_availability(str(missing)),'present')
+        with patch.object(budgets,'cli_version',side_effect=ValueError('ordinary failure')):
+            self.assertEqual(review.executable_availability(str(missing)),'indeterminate')
+
+    def test_usable_later_path_entry_wins_over_ambiguous_candidates(self):
+        first=self.root/'first';first.mkdir()
+        good=self.root/'good';good.mkdir();cli=good/'claude';cli.write_text('#!/bin/sh\n');cli.chmod(0o700)
+        candidate=first/'claude';candidate.write_text('non executable')
+        for prefix in (str(first),str(self.root/'missing'),'', 'relative'):
+            with self.subTest(prefix=prefix):
+                self.assertEqual(review.executable_availability('claude',path=prefix+os.pathsep+str(good),cwd=None),'present')
+        candidate.unlink();candidate.symlink_to(first/'gone')
+        self.assertEqual(review.executable_availability('claude',path=str(first)+os.pathsep+str(good)),'present')
+
+    def test_absence_routes_before_claude_profile_and_never_stops(self):
+        import amc_review_budget as budgets
+        directory=self.root/'empty-dispatch-path';directory.mkdir()
+        (directory/'git').symlink_to(shutil.which('git'))
+        for executable in ('claude',str(directory/'claude')):
+            for fallback in ('usage-only','never'):
+                self.configure(review_fallback=fallback)
+                with self.subTest(executable=executable,fallback=fallback), \
+                        patch.dict(os.environ,{'PATH':str(directory)}), \
+                        patch.object(usage,'budget',return_value='ok'), \
+                        patch.object(budgets,'cli_version',side_effect=native_cli_version) as version, \
+                        patch.object(review,'review',side_effect=AssertionError('No Claude profile/transport')), \
+                        patch.object(native,'run',side_effect=AssertionError('No real native launch')):
+                    with self.assertRaises(review.ReviewFailure) as caught:
+                        review.review_selected(self.root,'Review',[],subject='absence-'+fallback,executable=executable)
+                manifest=json.loads((Path(caught.exception.attempt_dir)/'manifest.json').read_text())
+                selected=manifest['selection']
+                basis={'preferred':'claude','policy':fallback,'preferred_usage':'ok','fallback_usage':'ok',
+                       'quota_refusal':False,'codex_reviewer':'fallback','cannot_run':'configured-executable-absent'}
+                self.assertEqual(selected,{'provider':None if fallback=='never' else 'codex',
+                    'route':'stopped' if fallback=='never' else 'fallback',
+                    'reason':('fallback disabled; ' if fallback=='never' else '')+'Claude cannot run: configured executable absent',
+                    'basis':basis,'policy_hash':hashlib.sha256(json.dumps(basis,sort_keys=True,separators=(',',':')).encode()).hexdigest()})
+                version.assert_any_call('claude',executable)
+                self.assertEqual(manifest['selection_evidence']['availability'],'absent')
+                self.assertEqual(manifest['selection_evidence']['errno'],errno.ENOENT)
+                self.assertFalse((directory/'claude').exists())
+
+    def test_measured_stop_wins_and_skips_executable_probe(self):
+        with patch.object(usage,'budget',return_value='stop: measured quota'), \
+                patch.object(review,'executable_availability',side_effect=AssertionError('must skip probe')), \
+                patch.object(native,'run',side_effect=AssertionError('must stop')):
+            with self.assertRaises(review.ReviewFailure) as caught: review.review_selected(self.root,'Review',[],subject='spec')
+        selected=json.loads((Path(caught.exception.attempt_dir)/'manifest.json').read_text())['selection']
+        self.assertEqual(selected['basis']['cannot_run'],None)
+        self.assertEqual(selected['reason'],'stop: measured quota; stop: measured quota')
+
+    def test_indeterminate_and_present_preserve_negative_verdict_and_failures(self):
+        for availability in ('present','indeterminate'):
+            for failure in ('authentication error','host approval denied','nonzero exit','timeout','malformed reply','bad metadata','packet overflow','unqualified profile'):
+                attempt=Execution(self.root,'review','failure-case')
+                attempt.update('failed',diagnostic='Synthetic blocked transport')
+                error=review.ReviewFailure(failure,attempt)
+                with self.subTest(availability=availability,failure=failure), \
+                        patch.object(usage,'budget',return_value='ok'), \
+                        patch.object(review,'executable_availability',return_value=availability), \
+                        patch.object(review,'review',side_effect=error), \
+                        patch.object(native,'run',side_effect=AssertionError('must not transfer')):
+                    with self.assertRaisesRegex(ValueError,failure): review.review_selected(self.root,'Review',[],subject='spec')
+            negative={'verdict':'not ready','resolved':[],'findings':[{'severity':'BLOCKING','file':'x','line':1,'problem':'Claude cannot run: quota_exceeded','fix':'correct'}]}
+            with patch.object(usage,'budget',return_value='ok'),patch.object(review,'executable_availability',return_value=availability), \
+                    patch.object(review,'review',return_value=(negative,{},'')),patch.object(native,'run',side_effect=AssertionError('no verdict shopping')):
+                self.assertEqual(review.review_selected(self.root,'Review',[],subject='spec')[0],negative)
+
+    def test_actual_missing_executable_selection_and_dispatch(self):
+        import amc_review_budget as budgets
+        directory=self.root/'empty-path';directory.mkdir()
+        config=state.settings(self.root);common=check.load_settings(self.root)
+        # Absolute and bare executable selection use the same real absence predicate.
+        with patch.dict(os.environ,{'PATH':str(directory)}),patch.object(usage,'budget',return_value='ok'), \
+                patch.object(budgets,'cli_version',side_effect=self.missing_version):
+            for executable in ('claude',str(directory/'claude')):
+                selected=review.select_reviewer(self.root,config,common,executable)
+                self.assertEqual(selected['provider'],'codex')
+                self.assertEqual(selected['basis']['preferred_usage'],'ok')
+                self.assertEqual(selected['reason'],'Claude cannot run: configured executable absent')
+        # Dispatch with an absolute missing CLI must transfer before Claude preparation.
+        with patch.object(usage,'budget',return_value='ok'),patch.object(budgets,'cli_version',side_effect=self.missing_version), \
+                patch.object(review,'review',side_effect=AssertionError('No Claude packet/profile admission')), \
+                patch.object(native,'run',side_effect=AssertionError('Codex profile is deliberately unqualified')):
+            with self.assertRaises(review.ReviewFailure) as caught:
+                review.review_selected(self.root,'Review',[],subject='absent',executable=str(directory/'claude'))
+        manifest=json.loads((Path(caught.exception.attempt_dir)/'manifest.json').read_text())
+        self.assertEqual(manifest['selection']['provider'],'codex')
+        self.assertEqual(manifest['selection_evidence']['availability'],'absent')
+        self.assertEqual(manifest['selection_evidence']['errno'],errno.ENOENT)
+
+    def test_real_absence_budget_preflight_commits_only_fixed_public_record(self):
+        import amc_preflight as preflight
+        import amc_review_budget as budgets
+        directory=self.root/'private-path-sentinel';directory.mkdir()
+        # Git alone permits the real public-record commit; the reviewer executable is absent.
+        (directory/'git').symlink_to(shutil.which('git'))
+        binding={'provider':'codex','binding':state.settings(self.root)['reviewer_fallback']}
+        for fallback in ('usage-only','never'):
+            self.configure(review_fallback=fallback)
+            with self.subTest(fallback=fallback),patch.dict(os.environ,{'PATH':str(directory)}), \
+                    patch.object(usage,'budget',return_value='ok'), \
+                    patch.object(budgets,'cli_version',side_effect=native_cli_version) as version, \
+                    patch.object(budgets,'binding_record',return_value=binding) as actual_binding, \
+                    patch.object(budgets,'qualified',return_value={'receipt':'safe-fixture','receipt_sha256':'safe-fixture-hash'}), \
+                    patch.object(budgets,'qualify',side_effect=AssertionError('No real qualification')), \
+                    patch.object(native,'run',side_effect=AssertionError('No review launch')):
+                result=preflight.review_budget_preflight(self.root)
+            self.assertEqual(result['state'],'stopped' if fallback=='never' else 'qualified')
+            selected=result['selection']
+            basis={'preferred':'claude','policy':fallback,'preferred_usage':'ok','fallback_usage':'ok',
+                   'quota_refusal':False,'codex_reviewer':'fallback','cannot_run':'configured-executable-absent'}
+            self.assertEqual(selected,{'provider':None if fallback=='never' else 'codex',
+                'route':'stopped' if fallback=='never' else 'fallback',
+                'reason':('fallback disabled; ' if fallback=='never' else '')+'Claude cannot run: configured executable absent',
+                'basis':basis,'policy_hash':hashlib.sha256(json.dumps(basis,sort_keys=True,separators=(',',':')).encode()).hexdigest()})
+            version.assert_called_once_with('claude','claude')
+            if fallback=='never': actual_binding.assert_not_called()
+            else: actual_binding.assert_called_once_with(self.root,'codex',state.settings(self.root)['reviewer_fallback'])
+            matches=[p for p in (self.root/'docs/supporting/temp/amc').glob('review-probe-*/manifest.json')
+                     if json.loads(p.read_text()).get('selection')==selected]
+            self.assertEqual(len(matches),1)
+            raw=matches[0];manifest=json.loads(raw.read_text())
+            probe=manifest['selection_evidence']
+            self.assertEqual(probe['availability'],'absent')
+            self.assertEqual(probe['path'],str(directory))
+            self.assertEqual(probe['candidates'],[str(directory/'claude')])
+            self.assertEqual(probe['errno'],errno.ENOENT)
+            self.assertEqual(self.git('check-ignore',str(raw.relative_to(self.root))),str(raw.relative_to(self.root)))
+            public=f'docs/supporting/executions/{manifest["id"]}.md'
+            content=self.git('show','HEAD:'+public) if fallback=='usage-only' else (self.root/public).read_text()
+            for private in (str(directory),str(directory/'claude'),'private-path-sentinel','selection_evidence','PATH='):
+                self.assertNotIn(private,content)
+            self.assertIn(str(raw.relative_to(self.root)),content)
+            self.assertNotIn(str(raw.relative_to(self.root)),self.git('ls-files'))
+
+    def test_absence_details_stay_private_when_lap_metadata_is_published(self):
+        import amc_review_budget as budgets
+        self.configure(codex_reviewer='fallback')
+        directory=self.root/'lap-private-path-sentinel';directory.mkdir()
+        (directory/'git').symlink_to(shutil.which('git'))
+        cwd=self.root/'docs/supporting/temp/empty-native-cwd';cwd.mkdir()
+        profile={'native_cli':'amc/0.167.2','state':'qualified','source_binding':native.source_binding(),
+                 'binding':{'model':'gpt-6.1-sol','effort':'xhigh'},'context_window':475000,'ceiling':600000}
+        def version(provider,executable=None):
+            if provider=='claude': return native_cli_version(provider,executable)
+            return 'synthetic-test-cli'
+        with patch.dict(os.environ,{'PATH':str(directory)}),patch.object(usage,'budget',return_value='ok'), \
+                patch.object(budgets,'cli_version',side_effect=version), \
+                patch.object(review,'review',side_effect=AssertionError('No Claude review')), \
+                patch.object(native,'budget',return_value='ok'),patch.object(native,'AppServer',FakeServer), \
+                patch.object(native,'profile_for',return_value=profile), \
+                patch.object(review,'reviewer_cwd',return_value=(cwd,dict(os.environ,TMPDIR=str(cwd)))):
+            reply,meta,_=review.review_selected(self.root,'Review',['README.md'],subject='spec')
+        raw=json.loads((Path(meta['attempt_dir'])/'manifest.json').read_text())
+        self.assertEqual(raw['selection_evidence']['path'],str(directory))
+        out=self.save_lap(reply,meta,'Review',1)
+        self.commit()
+        published=json.loads(self.git('show','HEAD:'+str(out.with_suffix('.meta.json').relative_to(self.root))))
+        self.assertEqual(published['selection']['basis']['cannot_run'],'configured-executable-absent')
+        self.assertNotIn('selection_evidence',published)
+        self.assertNotIn('lap-private-path-sentinel',json.dumps(published))
+        review.verify_lap(out,check)
+
+    def test_budget_preflight_always_binding_reuse_and_stop(self):
+        import amc_preflight as preflight
+        import amc_review_budget as budgets
+        self.configure(codex_reviewer='always')
+        def budget(root,provider,*args):
+            if provider=='claude':raise AssertionError('Claude admission')
+            return 'ok'
+        with patch.object(usage,'budget',side_effect=budget), \
+                patch.object(review,'executable_availability',side_effect=AssertionError('Claude probe')), \
+                patch.object(budgets,'qualified',return_value=None), \
+                patch.object(budgets,'qualify',return_value={'receipt':'synthetic','receipt_sha256':'hash'}) as qualify:
+            result=preflight.review_budget_preflight(self.root)
+            self.assertEqual(result['state'],'qualified')
+            self.assertEqual(result['selection']['provider'],'codex')
+            self.assertEqual(qualify.call_args.args[1:],('codex',state.settings(self.root)['reviewer_fallback']))
+        with patch.object(usage,'budget',return_value='stop: quota'),patch.object(budgets,'qualify',side_effect=AssertionError('Stopped qualification')):
+            self.assertEqual(preflight.review_budget_preflight(self.root)['state'],'stopped')
+
+    def test_production_selector_never_resolves_against_controller_cwd(self):
+        import amc_review_budget as budgets
+        path=self.root/'bin';path.mkdir()
+        cli=path/'claude';cli.write_text('project executable');cli.chmod(0o700)
+        for executable,lookup in (('./claude',str(path)),('claude',':relative')):
+            with self.subTest(executable=executable,lookup=lookup), \
+                    patch.dict(os.environ,{'PATH':lookup}),patch.object(usage,'budget',return_value='ok'), \
+                    patch.object(budgets,'cli_version',side_effect=AssertionError('Unknown invocation cwd; no version probe')):
+                selected=review.select_reviewer(self.root,executable=executable)
+                self.assertEqual(selected['provider'],'claude')
+                self.assertIsNone(selected['basis']['cannot_run'])
+        with patch.dict(os.environ,{'PATH':':'+str(path)}),patch.object(usage,'budget',return_value='ok'), \
+                patch.object(budgets,'cli_version',side_effect=AssertionError('Absolute executable already present')):
+            self.assertEqual(review.select_reviewer(self.root)['provider'],'claude')
+
+    def test_denied_candidate_or_parent_remains_indeterminate_but_later_executable_wins(self):
+        import amc_review_budget as budgets
+        path=self.root/'denied';path.mkdir()
+        good=self.root/'good';good.mkdir();cli=good/'claude';cli.write_text('executable');cli.chmod(0o700)
+        original=Path.stat
+        def denied(candidate,*args,**kwargs):
+            if candidate==path or candidate==path/'claude':raise PermissionError(errno.EACCES,'denied')
+            return original(candidate,*args,**kwargs)
+        with patch.object(Path,'stat',denied),patch.object(budgets,'cli_version',side_effect=self.missing_version):
+            self.assertEqual(review.executable_availability('claude',path=str(path)),'indeterminate')
+            self.assertEqual(review.executable_availability('claude',path=str(path)+os.pathsep+str(good)),'present')
+        with patch.object(review.os,'access',return_value=False),patch.object(budgets,'cli_version',side_effect=self.missing_version):
+            self.assertEqual(review.executable_availability(str(path/'claude')),'indeterminate')
+
+    def test_budget_preflight_absence_and_full_binding_receipt_reuse(self):
+        import amc_preflight as preflight
+        import amc_review_budget as budgets
+        seen=[]
+        expected={'provider':'codex','binding':state.settings(self.root)['reviewer_fallback'],
+                  'counter_method_version':2,'profile':{'ceiling':600000}}
+        def qualified(root,binding):
+            seen.append(binding)
+            return {'receipt':'saved','receipt_sha256':'saved-hash'} if binding==expected else None
+        with patch.object(usage,'budget',return_value='ok'),patch.object(review,'executable_availability',return_value='absent'), \
+                patch.object(budgets,'binding_record',return_value=expected),patch.object(budgets,'qualified',side_effect=qualified), \
+                patch.object(budgets,'qualify',side_effect=AssertionError('Matching receipt must be reused')):
+            result=preflight.review_budget_preflight(self.root)
+        self.assertEqual(result['state'],'qualified');self.assertEqual(result['receipt'],'saved')
+        self.assertEqual(result['selection']['reason'],'Claude cannot run: configured executable absent')
+        self.assertEqual(seen,[expected])
+        for change in ({'counter_method_version':3},{'binding':{'model':'changed','effort':'high'}}):
+            changed={**expected,**change}
+            with self.subTest(change=change),patch.object(usage,'budget',return_value='ok'), \
+                    patch.object(review,'executable_availability',return_value='absent'), \
+                    patch.object(budgets,'binding_record',return_value=changed),patch.object(budgets,'qualified',side_effect=qualified), \
+                    patch.object(budgets,'qualify',return_value={'receipt':'new','receipt_sha256':'new-hash'}) as qualify:
+                self.assertEqual(preflight.review_budget_preflight(self.root)['receipt'],'new')
+                qualify.assert_called_once_with(self.root,'codex',state.settings(self.root)['reviewer_fallback'])
+        self.configure(review_fallback='never')
+        with patch.object(usage,'budget',return_value='ok'),patch.object(review,'executable_availability',return_value='absent'), \
+                patch.object(budgets,'binding_record',side_effect=AssertionError('Stopped selection must not bind')):
+            self.assertEqual(preflight.review_budget_preflight(self.root)['state'],'stopped')
+
+    def test_ordinary_preflight_records_actual_selected_binding_and_configured_reviewer(self):
+        import amc_preflight as preflight
+        config=self.configure(codex_reviewer='always')
+        directory=self.root/'docs/supporting/temp/preflight-cwd';directory.mkdir()
+        profile={'native_cli':'amc/0.167.2','state':'qualified','source_binding':native.source_binding(),
+                 'binding':{'model':'gpt-6.1-sol','effort':'xhigh'},'context_window':475000,'ceiling':600000}
+        def gate(root,provider,*args):
+            if provider=='claude':raise AssertionError('Claude budget')
+            return 'ok'
+        with patch.object(usage,'budget',side_effect=gate),patch.object(native,'budget',return_value='ok'), \
+                patch.object(native,'AppServer',FakeServer),patch.object(native,'profile_for',return_value=profile), \
+                patch.object(review,'reviewer_cwd',return_value=(directory,dict(os.environ,TMPDIR=str(directory)))), \
+                patch.object(preflight,'confirmed_thread',return_value={'session_id':None}), \
+                patch.object(preflight,'refresh_limits',return_value={'state':'unverified'}), \
+                patch.object(review,'executable_availability',side_effect=AssertionError('Claude lookup')):
+            result=preflight.preflight(self.root,'synthetic','normal approval')
+        self.assertEqual(result['state'],'passed')
+        self.assertEqual(result['reviewer'],config['reviewer'])
+        actual=result['checks']['reviewer']
+        self.assertEqual(actual['provider'],'codex')
+        self.assertEqual(actual['selection']['route'],'configured')
+        self.assertEqual({key:actual[key] for key in ('model','effort')},config['reviewer_fallback'])
+        self.assertEqual(result['checks']['git']['state'],'verified')
+
+    def test_continuity_always_excludes_claude_binding_and_history(self):
+        import amc_review_session as sessions
+        import amc_review_budget as budgets
+        self.configure(codex_reviewer='always')
+        with patch.object(budgets,'binding_record',side_effect=AssertionError('Claude binding probe')), \
+                patch.object(usage,'budget',side_effect=AssertionError('Claude usage probe')), \
+                patch.object(sessions,'claude_history',side_effect=AssertionError('Claude history probe')):
+            result=sessions.qualify(self.root,state.settings(self.root)['reviewer'])
+        self.assertEqual(result['state'],'unavailable')
 
 
 if __name__=='__main__':unittest.main()

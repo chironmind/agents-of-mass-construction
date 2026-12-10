@@ -127,8 +127,8 @@ class ProductionSession(Repo):
         self.history = self.root / 'docs/supporting/temp/amc/native.jsonl'
         self.sid = str(uuid.uuid4()); self.leaf = None; self.calls = 0; self.reply = FINDING
         self.session = sessions.Session(self.root, self.scope, self.binding, None, [])
-        self.route = routing.receipt('claude', 'usage-only', 'ok', 'ok')
-        self.policy = {routing.SETTING: 'usage-only', 'review_laps': 5, 'reviewer': self.binding['binding'],
+        self.route = routing.receipt('claude', 'usage-only', 'ok', 'ok', codex_reviewer='fallback', cannot_run=None)
+        self.policy = {routing.SETTING: 'usage-only', routing.CHOICE:'fallback', 'review_laps': 5, 'reviewer': self.binding['binding'],
                        'reviewer_fallback': {'model': 'gpt-6.1-sol', 'effort': 'xhigh'}, 'usage': {}}
         for mocker in (patch.object(sessions, 'claude_history', return_value=self.history),
                        # Unit fixtures may have /tmp/.git as an ancestor. Native qualification
@@ -180,6 +180,42 @@ class ProductionSession(Repo):
         self.assertEqual(dispatch.call_count, 1)
         self.assertEqual(result['reason'], 'synthetic stop before native request')
         self.assertEqual(result['state'], 'unqualified')
+
+    def test_choice_switch_recovers_completed_result_without_selection_or_call(self):
+        _, meta, full = self.dispatch()
+        original = (Path(meta['attempt_dir'])/'reply.meta.json').read_bytes()
+        for choice in ('always','fallback'):
+            config=state.settings(self.root);config['codex_reviewer']=choice
+            state.atomic_json(self.root/'amc-codex.json',config)
+            with patch.object(review,'select_reviewer',side_effect=AssertionError('Recovery precedes selection')):
+                reply, recovered, packet=review.review_selected(self.root,'unused',[],subject=self.scope['subject'])
+            self.assertEqual(recovered,meta);self.assertEqual(packet,full)
+            self.assertEqual(self.calls,1)
+            self.assertEqual((Path(meta['attempt_dir'])/'reply.meta.json').read_bytes(),original)
+        out=self.record(meta);self.commit()
+        self.assertEqual(review.subject_scope(self.root,self.scope['subject'])['lap'],2)
+        review.verify_lap(out,check)
+
+    def test_always_stops_for_live_or_indeterminate_prior_claude_attempt(self):
+        _, meta, _=self.dispatch();directory=Path(meta['attempt_dir'])
+        config=state.settings(self.root);config['codex_reviewer']='always'
+        state.atomic_json(self.root/'amc-codex.json',config)
+        for name in ('reply.json','reply.meta.json','review.stdout.jsonl'):
+            (directory/name).unlink()
+        manifest=json.loads((directory/'manifest.json').read_text())
+        manifest.update(state='started',native_process_pid=os.getpid(),
+                        steps=[{'phase':'review','pid':os.getpid(),'state':'started'}])
+        state.atomic_json(directory/'manifest.json',manifest)
+        with patch.object(review,'select_reviewer',side_effect=AssertionError('No new selection')), \
+                patch.object(sessions.time,'monotonic',side_effect=[0,1000]):
+            with self.assertRaisesRegex(ValueError,'still running'):
+                review.review_selected(self.root,'unused',[],subject=self.scope['subject'])
+        manifest.update(state='failed',native_process_pid=None,pid=None,steps=[])
+        state.atomic_json(directory/'manifest.json',manifest)
+        with patch.object(review,'select_reviewer',side_effect=AssertionError('No new selection')):
+            with self.assertRaisesRegex(ValueError,'ambiguous'):
+                review.review_selected(self.root,'unused',[],subject=self.scope['subject'])
+        self.assertEqual(self.calls,1)
 
     def test_recording_lock_refuses_then_retries_without_native_resend(self):
         _, meta, _ = self.dispatch()

@@ -1,5 +1,7 @@
 """Upgrade projects whose old shared settings contain Codex's reviewer policy."""
 import json
+import copy
+import unittest
 from contextlib import contextmanager
 from pathlib import Path
 import shlex
@@ -395,3 +397,66 @@ class PendingReviewMigration(Repo):
         for key in ('selection', 'policy_config', 'policy_config_hash', 'submission'):
             self.assertEqual(saved[key], original[key])
         self.assertEqual(evidence(), retained)
+
+
+class LegacyReviewerReceipts(unittest.TestCase):
+    """Complete retained old-shape native fixtures, never stripped new metadata."""
+    def fixture(self):
+        from test_review_sessions import ProductionSession
+        fixture=ProductionSession()
+        self.addCleanup(fixture.doCleanups)
+        fixture.setUp()
+        # Literal receipt from the pre-choice contract, including its original hash.
+        fixture.route={'provider':'claude','route':'preferred','reason':'ok',
+            'basis':{'preferred':'claude','policy':'usage-only','preferred_usage':'ok',
+                     'fallback_usage':'ok','quota_refusal':False},
+            'policy_hash':'b298ac65e70147cc0f8e9429e98ca04ce5afa38e48bfc7255fea071d360f78f5'}
+        fixture.policy={'review_fallback':'usage-only','review_laps':5,
+            'reviewer':{'model':'claude-opus-5-5','effort':'xhigh'},
+            'reviewer_fallback':{'model':'gpt-6.1-sol','effort':'xhigh'},'usage':{}}
+        return fixture
+
+    def test_committed_old_receipt_verifies_byte_consistently_after_choice_change(self):
+        from test_runtime import review
+        fixture=self.fixture()
+        _, meta, _=fixture.dispatch()
+        out=fixture.record(meta);fixture.commit()
+        before=(out.read_bytes(),out.with_suffix('.meta.json').read_bytes())
+        config=state.settings(fixture.root);config['codex_reviewer']='always'
+        state.atomic_json(fixture.root/SIDECAR,config);fixture.commit()
+        review.verify_lap(out,check)
+        self.assertEqual((out.read_bytes(),out.with_suffix('.meta.json').read_bytes()),before)
+        self.assertEqual(meta['selection'],fixture.route)
+
+    def test_completed_old_native_attempt_survives_settings_migration_then_records(self):
+        from test_runtime import review
+        fixture=self.fixture()
+        _, meta, full=fixture.dispatch()
+        directory=Path(meta['attempt_dir'])
+        original=(directory/'reply.meta.json').read_bytes()
+        shared=check.load_settings(fixture.root);shared['review_fallback']='usage-only'
+        state.atomic_json(fixture.root/SHARED,shared)
+        sidecar=state.settings(fixture.root);sidecar.pop('codex_reviewer');sidecar.pop('review_fallback')
+        state.atomic_json(fixture.root/SIDECAR,sidecar);fixture.commit()
+        amc_manage.initialize(fixture.root)
+        with patch.object(review,'select_reviewer',side_effect=AssertionError('Do not resend legacy pending result')):
+            reply,recovered,packet=review.review_selected(fixture.root,'unused',[],subject=fixture.scope['subject'])
+        self.assertEqual(recovered,meta);self.assertEqual(packet,full);self.assertEqual(fixture.calls,1)
+        self.assertEqual((directory/'reply.meta.json').read_bytes(),original)
+        out=fixture.record(recovered);fixture.commit();review.verify_lap(out,check)
+        self.assertNotIn('codex_reviewer',recovered['policy_config'])
+        self.assertEqual(state.settings(fixture.root)['codex_reviewer'],'fallback')
+
+    def test_old_new_choice_omissions_and_contradictions_are_refused(self):
+        import amc_review_records as records
+        import amc_codex_review_policy as routing
+        fixture=self.fixture();_,meta,_=fixture.dispatch()
+        bad=copy.deepcopy(meta);bad['policy_config']['codex_reviewer']='fallback'
+        bad['policy_config_hash']=routing.policy_hash(bad['policy_config'])
+        with self.assertRaises(check.CheckError):records.validate_metadata(bad)
+        modern=routing.receipt('claude','usage-only','ok','ok',codex_reviewer='fallback',cannot_run=None)
+        bad=copy.deepcopy(meta);bad['selection']=modern
+        with self.assertRaises(check.CheckError):records.validate_metadata(bad)
+        bad['policy_config']['codex_reviewer']='always'
+        bad['policy_config_hash']=routing.policy_hash(bad['policy_config'])
+        with self.assertRaises(check.CheckError):records.validate_metadata(bad)

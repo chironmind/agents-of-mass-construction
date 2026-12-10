@@ -128,6 +128,8 @@ def settings(root, *, sidecar_only=False):
             if routing.SETTING in supplied and supplied[routing.SETTING] != legacy:
                 raise ValueError(f'Resolve conflicting {routing.SETTING} values in amc.json and {SIDECAR}')
             defaults[routing.SETTING] = legacy
+    if defaults[routing.CHOICE] not in ('fallback', 'always'):
+        raise ValueError('codex_reviewer must be fallback or always')
     if defaults[routing.SETTING] not in ('usage-only', 'never'):
         raise ValueError(f'{routing.SETTING} must be usage-only or never')
     if defaults['active_host'] not in ('codex', 'claude'):

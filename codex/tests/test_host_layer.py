@@ -188,5 +188,30 @@ class AgentRules(unittest.TestCase):
                 self.assertGreaterEqual(i, 0)
                 self.assertIn(expected, subagent[max(0, i - 500):i + 500])
 
+
+class CodexReviewerSettings(unittest.TestCase):
+    def section(self, heading):
+        text=HOST.read_text()
+        start=text.index('## '+heading+'\n')
+        end=text.find('\n## ',start+1)
+        return re.sub(r'\s+',' ',text[start:end if end>=0 else None])
+
+    def test_settings_offer_codex_choice_only(self):
+        text=self.section('Settings')
+        for expected in ('Who reviews each lap?', 'codex_reviewer', 'fallback', 'always', ' (Recommended)', 'current value first'):
+            with self.subTest(expected=expected): self.assertIn(expected,text)
+        self.assertIn("Skip the common settings page's Claude-edition reviewer choice and reviewer role binding", text)
+        for heading in ('Settings','Review lap'):
+            self.assertNotIn('claude_reviewer',self.section(heading))
+            self.assertNotIn('roles.reviewer',self.section(heading))
+
+    def test_review_choice_absence_predicate_and_safety_contract(self):
+        text=self.section('Review lap')
+        for expected in ('setting: always','configured executable absent','indeterminate','negative verdict','malformed reply',
+                'packet overflow','codex_reviewer','review_fallback: never','Codex usage stop','prior-attempt recovery',
+                'selected provider','binding_record','counter method','host approval'):
+            with self.subTest(expected=expected): self.assertIn(expected,text)
+        self.assertIn('Claude windows are not read',self.section('Usage'))
+
 if __name__ == "__main__":
     unittest.main()

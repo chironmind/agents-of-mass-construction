@@ -8,7 +8,7 @@ from pathlib import Path
 import amc_codex_review_policy as routing
 from amc_evidence import Execution
 from amc_package import identity as package_identity
-from amc_review import invoke, review_selected as review
+from amc_review import invoke, review_selected as review, select_reviewer
 from amc_state import git, require_migrated_settings, settings
 from amc_usage import confirmed_thread, refresh_limits
 
@@ -16,20 +16,21 @@ from amc_usage import confirmed_thread, refresh_limits
 def review_budget_preflight(root):
     from amc_core import CheckError, load_settings
     from amc_evidence import owner
-    from amc_review_budget import qualify, qualification_command
-    from amc_usage import budget
+    from amc_review_budget import binding_record, qualified, qualify, qualification_command
     require_migrated_settings(root)
     selected=None;run=Execution(root,'review-probe','budget-preflight')
     try:
         common=load_settings(root);config=settings(root)
-        selected=routing.receipt('claude',config[routing.SETTING],
-            budget(root,'claude',1,common['usage']),budget(root,'codex',1,common['usage']))
+        selection_evidence={}
+        selected=select_reviewer(root,config,common,evidence=selection_evidence)
+        run.update('prepared',selection=selected,selection_evidence=selection_evidence)
         provider=selected['provider']
         if provider is None:
             run.update('stopped',selection=selected,diagnostic=selected['reason'])
             return {'state':'stopped','selection':selected,'diagnostic':selected['reason']}
         binding=config['reviewer' if provider=='claude' else 'reviewer_fallback']
-        receipt=qualify(root,provider,binding)
+        actual=binding_record(root,provider,binding)
+        receipt=qualified(root,actual) or qualify(root,provider,binding)
         resumes=[]
         from amc_review import subject_scope
         for path in (owner(root)/'docs/supporting/temp/amc').glob('review-*/manifest.json'):
@@ -57,6 +58,7 @@ def preflight(root, host='unspecified', route='normal host policy; route not sup
     run = Execution(root, 'preflight', 'host')
     checks = {}
     run.update('started', host=host, route=route, package_hash=package_identity(), reviewer=settings(root)['reviewer'],
+               codex_reviewer=settings(root)[routing.CHOICE],
                sandbox_network_disabled=os.environ.get('CODEX_SANDBOX_NETWORK_DISABLED', 'unknown'))
     try:
         git(root, 'status', '--porcelain')
@@ -83,13 +85,14 @@ def preflight(root, host='unspecified', route='normal host policy; route not sup
             checks['signing'] = {'state':'verified','unreferenced_commit':sha}
         except (ValueError,OSError) as error:
             checks['signing'] = {'state':'unverified','error':type(error).__name__,'evidence':str(run.path)}
-    config = settings(root)['reviewer']
+    configured = settings(root)
+    config = configured['reviewer']
     try:
         reply, meta, _ = review(root,
             'Synthetic connectivity and isolation preflight only; no project content is supplied. '
             'If your host context identifies a Git repository, return a BLOCKING finding at preflight:1 '
             'explaining the supplied host fact. Otherwise return verdict ready, resolved [], findings []. '
-            'Do not assume any project is being reviewed.', [], config['model'], config['effort'],
+            'Do not assume any project is being reviewed.', [],
             stage='preflight', timeout=60)
         checks['reviewer'] = {'state':'verified' if reply['verdict']=='ready' and not reply['findings'] else 'unverified',
                               'provider':meta['provider'],'selection':meta.get('selection'),
@@ -105,7 +108,7 @@ def preflight(root, host='unspecified', route='normal host policy; route not sup
     ready = all(checks[k]['state']=='verified' for k in required)
     run.update('passed' if ready else 'failed', checks=checks,
                diagnostic=None if ready else 'Required preflight checks are unverified; inspect saved evidence before stage work')
-    return {'state':run.data['state'],'package_hash':run.data['package_hash'],'host':host,'route':route,'reviewer':config,'checks':checks,'record':str(run.record),'evidence':str(run.path),
+    return {'state':run.data['state'],'package_hash':run.data['package_hash'],'host':host,'route':route,'reviewer':config,'codex_reviewer':configured[routing.CHOICE],'checks':checks,'record':str(run.record),'evidence':str(run.path),
             'limitations':'Missing identity/account readings remain explicitly unverified under the existing unknown-window policy. Success applies only to this recorded host and route.'}
 
 
