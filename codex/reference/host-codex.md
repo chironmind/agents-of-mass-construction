@@ -69,6 +69,14 @@ after restoring a stable phase boundary, obtain a fresh scoped continuation deci
 Conflicting native choice responses remain unapplied and require a fresh correlated
 answer; never forward their raw approval label as an authorized native choice.
 
+For an issue-route pick, ask one question with only the notes numbered in it: file none, all, or some.
+Offer native selections or named choices for none, all and some; some supplies typed numbers
+for the notes in that same question. Tell terminal users that bare numbers select notes and
+named all/none are available. Record the raw answer verbatim and read typed numbers from it
+as the pick, independently of numbered-menu matching or the selected option ID: raw `2`
+picks note 2. This is not an authorization answer. Retain native none/all/some selections;
+the authorization-question rules above still apply to ordinary authorization questions.
+
 ## Approval
 
 For every approval, including a phase merge, follow
@@ -100,6 +108,9 @@ bounded inputs. These files are instructions, not automatically registered custo
 Use task names `amc_<role>_<slug>`, where role is writer, design_writer, checker, scout or
 builder. The description includes stage and phase. Give the role's absolute worktree
 path and require every shell command to use that directory; native spawn does not set cwd.
+For a builder, create its test temp folder with `<check> temp --root <worktree> --label brief-test`,
+give its path in the task and require the builder to set `TMPDIR` to it
+(`<common-root>/reference/stage-common.md` → "Run boundary").
 Create builder worktrees yourself from the phase branch, as the build procedure says.
 Dispatch only up to the host's actual available concurrency, budgeting that batch's count.
 In ordinary chat first run `amc_usage.py --root <project> identity`. It verifies the exposed

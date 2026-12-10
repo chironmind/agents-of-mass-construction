@@ -113,5 +113,80 @@ class EntryPoints(unittest.TestCase):
             if path.parent.name in stages:
                 self.assertIn("allow_implicit_invocation: false", (path.parent / "agents/openai.yaml").read_text())
 
+
+class AgentRules(unittest.TestCase):
+    """Pin new agent rules separately from the report and format they preserve."""
+
+    def text(self, path):
+        return re.sub(r"\s+", " ", (REPO / path).read_text(encoding="utf-8"))
+
+    def section(self, text, start, end, label):
+        with self.subTest(kind="preservation", section=label, check="anchors"):
+            self.assertIn(start, text)
+            self.assertIn(end, text[text.find(start) + len(start):])
+        i = text.find(start)
+        j = text.find(end, i + len(start)) if i >= 0 else -1
+        return text[i:j] if i >= 0 and j >= 0 else ""
+
+    def needs(self, label, text, strings, kind="new"):
+        for expected in strings:
+            with self.subTest(kind=kind, section=label, expected=expected):
+                self.assertIn(expected, text)
+
+    def test_agent_rules(self):
+        builder = self.text("agents/amc-builder.md")
+        writer = self.text("agents/amc-writer.md")
+        scout = self.text("agents/amc-scout.md")
+        host = self.text("reference/host-codex.md")
+        step1 = self.section(builder, "1. Work only inside", "2. Read the brief", "builder step 1")
+        self.needs("builder step 1", step1, (
+            "test temp folder", "<check> temp --root <worktree> --label brief-test",
+            "TMPDIR", "every command that writes temporary files", "Nothing under `/tmp`"))
+        step3 = self.section(builder, "3. Do only the brief", "4. A fake", "builder step 3")
+        self.needs("builder step 3", step3, (
+            "to fit with", "not a model to copy",
+            "proposal: <path:line> — <the pattern> — <what the conventions say instead>",
+            "one per pattern"))
+        report = self.section(builder, "End with exactly these lines", "Give one `suppression:`", "builder report")
+        preserved = ("commits", "test", "checks", "suppression", "permission", "unsettled", "candidate issue")
+        self.needs("builder report", report, tuple(k + ": <" for k in preserved), "preservation")
+        for left, right in zip(preserved, preserved[1:]):
+            with self.subTest(kind="preservation", section="builder report", order=(left, right)):
+                self.assertGreaterEqual(report.find(left + ": <"), 0)
+                self.assertGreater(report.find(right + ": <"), report.find(left + ": <"))
+        self.needs("builder report", report, ("proposal: <",))
+        for left, right in (("unsettled", "proposal"), ("proposal", "candidate issue")):
+            with self.subTest(kind="new", section="builder report", order=(left, right)):
+                self.assertGreaterEqual(report.find(left + ": <"), 0)
+                self.assertGreaterEqual(report.find(right + ": <"), 0)
+                self.assertLess(report.find(left + ": <"), report.find(right + ": <"))
+        closing = self.section(builder, "Replace every placeholder", "Deliverable scope", "builder closing")
+        self.needs("builder closing", closing, ("One `proposal:` line per",))
+        self.needs("writer", writer, ("to fit with", "not a model to copy"))
+        with self.subTest(kind="new", section="writer", check="poor pattern destination"):
+            self.assertRegex(writer, r"poor pattern[^.]{0,150}docs/PROPOSALS\.md")
+        self.needs("writer", writer, ("- YYYY-MM-DD — idea — why it is not planned",), "preservation")
+        inspect = self.section(scout, "- Inspect; never change anything", "- Answer every question", "scout Inspect")
+        self.needs("scout Inspect", inspect, (
+            "runs no suite or build", "never other projects' files", "question 5", "briefs and records"))
+        outside = ("read or run nothing outside the project except installed tools, the files and "
+                   "tool build the task gives, and the user's own instruction files")
+        for label, text in (("builder", builder), ("writer", writer), ("scout Inspect", inspect)):
+            self.needs(label, text, (outside,))
+        ask = self.section(host, "## Ask", "## Approval", "host Ask")
+        self.needs("host Ask", ask, ("file none, all, or some", "typed numbers", "not an authorization answer"))
+        with self.subTest(kind="new", section="host Ask", check="verbatim proximity"):
+            i = ask.find("typed numbers")
+            self.assertGreaterEqual(i, 0)
+            self.assertIn("verbatim", ask[max(0, i - 400):i + 400])
+        subagent = self.section(host, "## Subagent", "## Continue a subagent", "host Subagent")
+        self.needs("host Subagent", subagent, (
+            "test temp folder", "TMPDIR", "<check> temp --root <worktree> --label brief-test", "its path in the task"))
+        for expected in ("<common-root>/reference/stage-common.md", "Run boundary"):
+            with self.subTest(kind="new", section="host Subagent", proximity=expected):
+                i = subagent.find("test temp folder")
+                self.assertGreaterEqual(i, 0)
+                self.assertIn(expected, subagent[max(0, i - 500):i + 500])
+
 if __name__ == "__main__":
     unittest.main()

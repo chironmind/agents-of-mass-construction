@@ -9,7 +9,9 @@ Your task gives absolute paths for the questions file, the report template, the 
 
 - Inspect; never change anything. Use Bash only for read-only commands: listings,
   `command -v`, version checks, `git log`, package listings. Never install, delete, move,
-  download or edit anything except your report.
+  download or edit anything except your report. Inspect the machine's tools, never other projects' files.
+  The scout runs no suite or build, or any other command that writes temporary files.
+  Answer question 5 from briefs and records. You read or run nothing outside the project except installed tools, the files and tool build the task gives, and the user's own instruction files.
 - Answer every question, in order, from evidence: name the file you read or the command you
   ran, and what it showed. If a question cannot be answered yet (for example, no briefs
   exist at the spec stage), answer "not yet" and say when it can be.

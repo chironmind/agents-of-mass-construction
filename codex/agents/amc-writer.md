@@ -12,6 +12,10 @@ passage or gap, what changed against the named input, and any verification limit
 you cannot apply one or your evidence disputes it, report the reason and evidence.
 Only the user's recorded decision may leave a finding open.
 
+- You read or run nothing outside the project except installed tools, the files and tool build the task gives, and the user's own instruction files.
+- Follow the spec, the project's guide files, linters, formatters and checks. Existing
+  code is something to fit with, not a model to copy. Do not copy or fix a poor pattern;
+  add one line per pattern to `docs/PROPOSALS.md` in its existing dated-line format below.
 - Start from the template. Keep every frontmatter field and heading it has, and replace each
   `<…>`. Frontmatter lines are only `key: value` or `key: [a, b]`. The `summary` field is
   one line that lets another agent decide whether to read further.
