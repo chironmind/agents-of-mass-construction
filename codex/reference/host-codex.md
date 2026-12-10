@@ -429,6 +429,18 @@ the helper enforces that isolation. Binary images are linked evidence, never cla
 The pointer file is AGENTS.md itself. Missing project settings are committed as
 `settings: initialize Codex edition`; see "Host-specific files" for the setup boundary.
 
+Resolve roots before writing the project block and before running its commands. Start from the
+currently installed AMC skill at `skills/<stage>/SKILL.md` and ascend to its plugin root.
+Check for a valid `common/` child first (it must contain `scripts/amc_check.py` and `CHARTER.md`).
+When it exists, this is a built/installed bundle, even if a valid sibling `../common` also exists:
+keep the literal `<plugin-root>` and `<common-root>` tokens in this block. Resolve `<plugin-root>`
+from the active skill again after an update or in a fresh session, then `<common-root>` as its
+`common/` child. Never guess the newest cache folder or reuse an earlier session's root.
+Only if no valid child exists and a valid sibling `../common` exists, this is the source checkout:
+replace the tokens with the absolute plugin and sibling common roots, because updates do not
+remove that chosen checkout folder. With neither valid layout, stop as an incomplete package.
+Quote the resolved paths before running status or other commands.
+
 Write the marked AMC section from `templates/project-agents.md` to missing `AGENTS.md`.
 For an existing unmarked file, ask before appending; preserve owner text
 and existing `CLAUDE.md`. No CODEX.md, global config, status-line hooks or auto-policy edits.

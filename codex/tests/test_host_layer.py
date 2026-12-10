@@ -99,6 +99,23 @@ class References(unittest.TestCase):
         self.assertIsNone(resolve("stages/no-such-stage.md"))
 
 
+class CodexProjectRoots(unittest.TestCase):
+    def test_project_files_and_template_resolve_current_skill_and_child_common_first(self):
+        host = re.sub(r'\s+', ' ', HOST.read_text())
+        section = host.split('## Project files ', 1)[1].split('## Settings', 1)[0]
+        template = re.sub(r'\s+', ' ', (REPO / 'templates/project-agents.md').read_text())
+        for name, text in (('Project files', section), ('project template', template)):
+            with self.subTest(document=name):
+                for phrase in ('currently installed AMC skill', 'skills/<stage>/SKILL.md',
+                               'common/` child first', 'sibling', 'literal', '<plugin-root>', '<common-root>',
+                               'absolute', 'source checkout', 'incomplete package'):
+                    self.assertIn(phrase, text)
+                self.assertIn('even if', text)
+                self.assertIn('before running', text)
+                self.assertNotIn('/home/', text)
+        self.assertIn('## Project files', HOST.read_text())
+
+
 class EntryPoints(unittest.TestCase):
     def test_relocatable_explicit_entry_points(self):
         skills = sorted((REPO / "skills").glob("*/SKILL.md"))

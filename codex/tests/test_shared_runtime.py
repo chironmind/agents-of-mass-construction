@@ -2,6 +2,7 @@
 import hashlib
 import json
 import os
+import shutil
 from pathlib import Path
 import subprocess
 import sys
@@ -155,6 +156,343 @@ print(json.dumps(amc_core.load_settings('.'),sort_keys=True))
     def test_package_refuses_unmarked_or_source_destination(self):
         for dest in (self.root,PACKAGE,COMMON_ROOT):
             with self.assertRaises(ValueError):package.build(dest)
+
+
+class CodexMarketplacePackage(unittest.TestCase):
+    """Release packaging reads committed blobs and writes only an isolated bare repo."""
+
+    host_files = ('plugin.json', 'defaults.json', 'codex-defaults.json', 'CHARTER.md',
+                  'GLOSSARY.md', 'AGENTS.md', 'README.md', 'PROPOSALS.md', 'origin.json')
+    host_dirs = ('skills', 'agents', 'reference', 'templates', 'scripts')
+    common_files = ('CHARTER.md', 'GLOSSARY.md', 'PROPOSALS.md', 'defaults.json', 'demo/rough-idea.md')
+    common_dirs = ('reference', 'templates', 'schemas', 'scripts')
+    script = PACKAGE / 'scripts/amc_package_release.py'
+
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        self.source = self.root / 'source'
+        self.source.mkdir()
+        self.env = {k: v for k, v in os.environ.items()
+                    if not k.startswith(('GIT_', 'GIT_CONFIG_', 'GIT_AUTHOR_', 'GIT_COMMITTER_')) and k != 'EMAIL'}
+        self.env.update(GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM='1',
+                        PYTHONDONTWRITEBYTECODE='1', TMPDIR=str(self.root))
+        self.git(self.source, 'init', '-q', '-b', 'main')
+        self.configure(self.source)
+        for origin, prefix, files, dirs in ((PACKAGE, 'codex', self.host_files, self.host_dirs),
+                                            (COMMON_ROOT, 'common', self.common_files, self.common_dirs)):
+            for name in files:
+                target = self.source / prefix / name
+                target.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(origin / name, target)
+            for name in dirs:
+                shutil.copytree(origin / name, self.source / prefix / name,
+                                ignore=shutil.ignore_patterns('__pycache__', '*.pyc'))
+        self.write('LICENSE', (PACKAGE.parent / 'LICENSE').read_bytes())
+        self.write('claude/.claude-plugin/icon.png', (PACKAGE.parent / 'claude/.claude-plugin/icon.png').read_bytes())
+        self.write('codex/scripts/fixture-executable', b'#!/bin/sh\nexit 0\n')
+        (self.source / 'codex/scripts/fixture-executable').chmod(0o755)
+        for name in ('codex/tests/omitted', 'common/tests/omitted', 'codex/.package/omitted',
+                     'codex/scripts/__pycache__/omitted.pyc', 'unrelated'):
+            self.write(name, b'excluded\n')
+        self.write('.gitignore', b'codex/.package/\n')
+        self.commit()
+        self.origin = self.root / 'origin.git'
+        self.git(self.root, 'clone', '-q', '--bare', str(self.source), str(self.origin))
+        self.git(self.source, 'remote', 'add', 'origin', str(self.origin))
+        self.destination = self.root / 'destination.git'
+        self.new_bare(self.destination)
+        self.refs_before = self.refs(self.source), self.refs(self.origin)
+
+    def git(self, cwd, *args, data=None, check=True, env=None):
+        result = subprocess.run(['git', '-C', str(cwd), *args], input=data,
+                                env=env or self.env, capture_output=True)
+        if check:
+            self.assertEqual(result.returncode, 0, result.stderr.decode(errors='replace'))
+        return result.stdout.decode().strip() if check else result
+
+    def configure(self, root):
+        for key, value in (('user.name', 'Synthetic Test'), ('user.email', 'fixture@users.noreply.github.com'),
+                           ('commit.gpgsign', 'false')):
+            self.git(root, 'config', key, value)
+
+    def new_bare(self, path, identity=True):
+        self.git(self.root, 'init', '-q', '--bare', '-b', 'main', str(path))
+        if identity:
+            self.configure(path)
+        return path
+
+    def write(self, name, data):
+        path = self.source / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(data)
+
+    def commit(self):
+        self.git(self.source, 'add', '-f', '.')
+        self.git(self.source, 'commit', '-qm', 'synthetic package source')
+        return self.git(self.source, 'rev-parse', 'HEAD')
+
+    def refs(self, root):
+        return self.git(root, 'for-each-ref', '--format=%(refname) %(objectname)')
+
+    def release(self, destination=None, source='HEAD', env=None):
+        return subprocess.run([sys.executable, '-B', str(self.script), '--from', source,
+                               '--destination', str(destination or self.destination)], cwd=self.source,
+                              env=env or self.env, capture_output=True, text=True)
+
+    def built(self, destination=None, **kwargs):
+        result = self.release(destination, **kwargs)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        return json.loads(result.stdout.splitlines()[0])
+
+    def assert_source_refs(self):
+        self.assertEqual((self.refs(self.source), self.refs(self.origin)), self.refs_before)
+
+    def expected_payload(self):
+        expected = {}
+        for prefix, files, dirs in (('codex', self.host_files, self.host_dirs),
+                                    ('common', self.common_files, self.common_dirs)):
+            for path in (self.source / prefix).rglob('*'):
+                relative = path.relative_to(self.source / prefix).as_posix()
+                if not path.is_file() or '__pycache__' in path.parts or path.suffix == '.pyc':
+                    continue
+                if relative not in files and relative.split('/')[0] not in dirs:
+                    continue
+                target = relative if prefix == 'codex' else 'common/' + relative
+                expected[target] = (path.read_bytes(), '100755' if path.stat().st_mode & 0o111 else '100644')
+        expected['LICENSE'] = ((self.source / 'LICENSE').read_bytes(), '100644')
+        expected['assets/amc.png'] = ((self.source / 'claude/.claude-plugin/icon.png').read_bytes(), '100644')
+        return expected
+
+    def test_committed_tree_manifest_modes_and_portable_runtime(self):
+        expected = self.expected_payload()
+        source_sha = self.git(self.source, 'rev-parse', 'HEAD')
+        self.write('codex/README.md', b'dirty source must not be packaged')
+        self.write('codex/scripts/untracked.py', b'not committed')
+        record = self.built()
+        self.assertEqual(record['source'], source_sha)
+        tip = self.git(self.destination, 'rev-parse', 'refs/heads/codex-package')
+        self.assertEqual(record['commit'], tip)
+        self.assertEqual(record['tree'], self.git(self.destination, 'rev-parse', tip + '^{tree}'))
+        self.assertEqual(self.git(self.destination, 'rev-list', '--parents', '-n', '1', tip), tip)
+        listing = self.git(self.destination, 'ls-tree', '-r', tip)
+        actual = {line.split('\t')[1]: line.split()[0] for line in listing.splitlines()}
+        self.assertEqual(actual, {**{name: mode for name, (_, mode) in expected.items()}, 'amc-package.json': '100644'})
+        self.assertFalse({'120000', '160000'} & set(actual.values()))
+        hashes = {name: hashlib.sha256(data).hexdigest() for name, (data, _) in expected.items()}
+        marker = {'format': 1, 'files': hashes,
+                  'hash': hashlib.sha256(json.dumps(hashes, sort_keys=True).encode()).hexdigest()}
+        for name, (data, _) in expected.items():
+            blob = subprocess.run(['git', '-C', str(self.destination), 'show', tip + ':' + name],
+                                  env=self.env, capture_output=True, check=True).stdout
+            self.assertEqual(blob, data, name)
+        self.assertEqual(json.loads(self.git(self.destination, 'show', tip + ':amc-package.json')), marker)
+        installed = self.root / 'installed'
+        installed.mkdir()
+        for name in actual:
+            path = installed / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            blob = subprocess.run(['git', '-C', str(self.destination), 'show', tip + ':' + name],
+                                  env=self.env, capture_output=True, check=True).stdout
+            path.write_bytes(blob)
+        code = """import json
+import amc_package, amc_paths, amc_core, amc_manage, amc_review
+assert amc_paths.COMMON_ROOT == amc_paths.PLUGIN_ROOT / 'common'
+assert amc_package.identity() == json.load(open(amc_paths.PLUGIN_ROOT / 'amc-package.json'))['hash']
+print('portable')
+"""
+        result = subprocess.run([sys.executable, '-B', '-c', code], cwd=installed,
+                                env={**self.env, 'PYTHONPATH': str(installed / 'scripts')}, capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        local = self.root / 'local'
+        package.build(local, self.source / 'codex', self.source / 'common')
+        self.assertEqual((local / 'LICENSE').read_bytes(), expected['LICENSE'][0])
+        self.assertEqual((local / 'assets/amc.png').read_bytes(), expected['assets/amc.png'][0])
+        self.assertEqual(package.manifest(installed, installed / 'common'), marker)
+        self.assert_source_refs()
+
+    def test_repeat_is_idempotent_and_changed_tree_appends(self):
+        first = self.built()
+        self.assertEqual(self.built(), first)
+        self.git(self.destination, 'update-ref', 'refs/heads/unrelated', first['commit'])
+        self.write('codex/README.md', b'changed committed runtime\n')
+        self.commit()
+        self.refs_before = self.refs(self.source), self.refs(self.origin)
+        second = self.built()
+        self.assertNotEqual(first['tree'], second['tree'])
+        self.assertEqual(self.git(self.destination, 'rev-parse', second['commit'] + '^'), first['commit'])
+        self.assertEqual(self.git(self.destination, 'rev-parse', 'refs/heads/unrelated'), first['commit'])
+        self.assert_source_refs()
+
+    def test_rejects_missing_inputs_symlinks_and_submodules_without_advancing(self):
+        first = self.built()
+        baseline = self.git(self.source, 'rev-parse', 'HEAD')
+        for kind in ('missing', 'symlink', 'submodule', 'ancestor-submodule'):
+            with self.subTest(kind=kind):
+                self.git(self.source, 'reset', '--hard', baseline)
+                if kind == 'missing':
+                    self.git(self.source, 'rm', 'common/defaults.json')
+                elif kind == 'symlink':
+                    path = self.source / 'codex/scripts/link'
+                    path.symlink_to('amc_package.py')
+                    self.git(self.source, 'add', 'codex/scripts/link')
+                elif kind == 'submodule':
+                    self.git(self.source, 'update-index', '--add', '--cacheinfo', '160000', baseline, 'codex/scripts/submodule')
+                else:
+                    self.git(self.source, 'rm', '-r', 'codex/scripts')
+                    self.git(self.source, 'update-index', '--add', '--cacheinfo', '160000', baseline, 'codex/scripts')
+                self.git(self.source, 'commit', '-qm', 'invalid committed input')
+                result = self.release()
+                self.assertNotEqual(result.returncode, 0)
+                self.assertEqual(self.git(self.destination, 'rev-parse', 'refs/heads/codex-package'), first['commit'])
+                self.assertNotIn('Traceback', result.stderr)
+        self.git(self.source, 'reset', '--hard', baseline)
+
+    def test_destination_boundary_linked_worktree_and_nested_bare(self):
+        self.built()
+        git_dir = self.source / '.git'
+        link = self.root / 'linked'
+        self.git(self.source, 'worktree', 'add', '-q', '-b', 'linked', str(link))
+        self.refs_before = self.refs(self.source), self.refs(self.origin)
+        linked_git = Path(self.git(link, 'rev-parse', '--absolute-git-dir'))
+        alias = self.root / 'alias'
+        alias.symlink_to(self.destination, target_is_directory=True)
+        for bad in (self.source, git_dir, git_dir / 'objects', linked_git, alias, self.root):
+            with self.subTest(destination=str(bad)):
+                result = self.release(bad)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertNotIn('Traceback', result.stderr)
+        nested = self.source / 'codex/.package/release.git'
+        nested.parent.mkdir(parents=True, exist_ok=True)
+        self.new_bare(nested)
+        self.assertEqual(self.git(self.source, 'check-ignore', str(nested)), str(nested))
+        self.built(nested)
+        self.assert_source_refs()
+
+    def test_identity_and_signing_failures_preserve_destination_refs_and_cleanup_index(self):
+        missing = self.new_bare(self.root / 'missing.git', identity=False)
+        self.git(missing, 'config', 'user.useConfigOnly', 'true')
+        result = self.release(missing)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertEqual(self.refs(missing), '')
+        first = self.built()
+        self.write('codex/README.md', b'force new tree\n')
+        self.commit()
+        self.git(self.destination, 'config', 'commit.gpgsign', 'true')
+        self.git(self.destination, 'config', 'gpg.program', str(self.root / 'absent-signing-program'))
+        result = self.release()
+        self.assertNotEqual(result.returncode, 0)
+        self.assertEqual(self.git(self.destination, 'rev-parse', 'refs/heads/codex-package'), first['commit'])
+        self.assertFalse(list(self.destination.glob('amc-package-index.*')))
+
+    def test_destination_subfolder_is_not_a_bare_repository_root(self):
+        self.built()
+        self.write('codex/README.md', b'changed tree for boundary failure\n')
+        self.commit()
+        before = self.refs(self.destination)
+        subfolder = self.destination / 'objects'
+        self.assertEqual(self.git(subfolder, 'rev-parse', '--is-bare-repository'), 'true')
+        result = self.release(subfolder)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertEqual(self.refs(self.destination), before)
+
+    def test_symbolic_package_ref_cannot_advance_another_branch(self):
+        first = self.built()
+        self.write('codex/README.md', b'changed tree for symbolic ref failure\n')
+        self.commit()
+        self.git(self.destination, 'update-ref', 'refs/heads/other', first['commit'])
+        self.git(self.destination, 'symbolic-ref', 'refs/heads/codex-package', 'refs/heads/other')
+        before = self.refs(self.destination)
+        result = self.release()
+        self.assertNotEqual(result.returncode, 0)
+        self.assertEqual(self.refs(self.destination), before)
+        self.assertEqual(self.git(self.destination, 'symbolic-ref', 'refs/heads/codex-package'), 'refs/heads/other')
+
+    def test_invalid_signing_boolean_fails_without_advancing(self):
+        self.built()
+        self.write('codex/README.md', b'changed tree for signing configuration failure\n')
+        self.commit()
+        self.git(self.destination, 'config', 'commit.gpgsign', 'invalid-boolean')
+        before = self.refs(self.destination)
+        result = self.release()
+        self.assertNotEqual(result.returncode, 0)
+        self.assertEqual(self.refs(self.destination), before)
+
+    def test_package_selection_refuses_unsafe_paths(self):
+        for path in ('/codex/plugin.json', 'codex/scripts/../escape',
+                     'codex//scripts/file.py', 'codex/scripts/./file.py', 'codex/scripts\\file.py'):
+            with self.subTest(path=path):
+                with self.assertRaises(ValueError):
+                    package.package_path(path)
+
+    def test_environment_git_overrides_cannot_redirect_writes(self):
+        hostile = self.new_bare(self.root / 'hostile.git')
+        env = {**self.env, 'GIT_DIR': str(hostile), 'GIT_WORK_TREE': str(self.source),
+               'GIT_INDEX_FILE': str(hostile / 'redirected-index'),
+               'GIT_OBJECT_DIRECTORY': str(hostile / 'objects'), 'GIT_COMMON_DIR': str(hostile)}
+        self.built(env=env)
+        self.assertEqual(self.refs(hostile), '')
+        self.assertFalse((hostile / 'redirected-index').exists())
+        self.assert_source_refs()
+
+    def test_directory_metadata_icon_and_license(self):
+        metadata = json.loads((PACKAGE / 'plugin.json').read_text())
+        self.assertEqual(metadata['author'], {'name': 'ChironMind'})
+        self.assertEqual(metadata['license'], 'MIT')
+        interface = metadata['extensions']['com.openai']['interface']
+        for field, value, limit in (('displayName', 'AMC', 30), ('shortDescription', 'Auditable development', 30),
+                                    ('developerName', 'ChironMind', 80)):
+            self.assertEqual(interface[field], value)
+            self.assertLessEqual(len(value), limit)
+        self.assertTrue(interface['longDescription'])
+        self.assertLessEqual(len(interface['longDescription']), 4000)
+        self.assertEqual(interface['category'], 'Productivity')
+        self.assertEqual(interface['logo'], './assets/amc.png')
+        self.assertEqual(interface['composerIcon'], './assets/amc.png')
+        record = self.built()
+        for field in ('logo', 'composerIcon'):
+            path = interface[field].removeprefix('./')
+            self.assertTrue(self.git(self.destination, 'ls-tree', record['commit'], path).startswith('100644 blob '))
+        self.assertIn('MIT License', self.git(self.destination, 'show', record['commit'] + ':LICENSE'))
+        local = json.loads((PACKAGE / '.agents/plugins/marketplace.json').read_text())
+        self.assertEqual(local['name'], 'amc-local')
+        self.assertEqual(local['plugins'][0]['source'], {'source': 'local', 'path': './.package/amc'})
+
+
+class CodexMarketplaceDiscovery(unittest.TestCase):
+    candidates = ('.agents/plugins/marketplace.json', '.agents/plugins/api_marketplace.json',
+                  '.claude-plugin/marketplace.json', '.cursor-plugin/marketplace.json')
+
+    def discover(self, root):
+        for name in self.candidates:
+            path = root / name
+            if path.is_file():
+                for part in (path, path.parent, path.parent.parent):
+                    self.assertFalse(part.is_symlink())
+                return path
+        return None
+
+    def test_real_root_is_discovered_ahead_of_claude(self):
+        root = Path(__file__).resolve().parents[2]
+        self.assertEqual(self.discover(root), root / '.agents/plugins/marketplace.json')
+        self.assertTrue((root / '.claude-plugin/marketplace.json').is_file())
+        data = json.loads((root / '.agents/plugins/marketplace.json').read_text())
+        self.assertEqual(data['name'], 'amc-codex')
+        self.assertEqual(len(data['plugins']), 1)
+        self.assertEqual(data['plugins'][0]['name'], 'amc')
+        self.assertEqual(data['plugins'][0]['source'], {
+            'source': 'url', 'url': 'https://github.com/chironmind/agents-of-mass-construction.git',
+            'ref': 'codex-package'})
+        self.assertNotIn('claude-package', json.dumps(data))
+
+    def test_nested_local_marketplace_alone_does_not_discover(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            target = root / 'codex/.agents/plugins/marketplace.json'
+            target.parent.mkdir(parents=True)
+            target.write_text('{"name":"amc-local"}')
+            self.assertIsNone(self.discover(root))
 
 
 class Revision(Repo):
