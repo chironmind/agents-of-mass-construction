@@ -236,9 +236,9 @@ class CodexMarketplacePackage(unittest.TestCase):
     def refs(self, root):
         return self.git(root, 'for-each-ref', '--format=%(refname) %(objectname)')
 
-    def release(self, destination=None, source='HEAD', env=None):
+    def release(self, destination=None, source='HEAD', env=None, cwd=None):
         return subprocess.run([sys.executable, '-B', str(self.script), '--from', source,
-                               '--destination', str(destination or self.destination)], cwd=self.source,
+                               '--destination', str(destination or self.destination)], cwd=cwd or self.source,
                               env=env or self.env, capture_output=True, text=True)
 
     def built(self, destination=None, **kwargs):
@@ -370,6 +370,25 @@ print('portable')
         self.built(nested)
         self.assert_source_refs()
 
+    def test_bare_common_directory_and_descendant_are_rejected_from_its_linked_worktree(self):
+        linked = self.root / 'bare-linked-worktree'
+        self.git(self.origin, 'worktree', 'add', '-q', '-b', 'bare-linked', str(linked), 'main')
+        common = Path(self.git(linked, 'rev-parse', '--path-format=absolute', '--git-common-dir'))
+        private = Path(self.git(linked, 'rev-parse', '--absolute-git-dir'))
+        self.assertEqual(common.resolve(), self.origin.resolve())
+        self.assertNotEqual(private.resolve(), common.resolve())
+        self.assertEqual(self.git(common, 'rev-parse', '--is-bare-repository'), 'true')
+        descendant = self.new_bare(common / 'nested-destination.git')
+        before = self.refs(self.source), self.refs(common), self.refs(descendant)
+        for destination in (common, descendant):
+            with self.subTest(destination=destination.relative_to(self.root).as_posix()):
+                result = self.release(destination, cwd=linked)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn('isolated from the source Git repository', result.stderr)
+                self.assertNotIn('Traceback', result.stderr)
+                self.assertEqual((self.refs(self.source), self.refs(common), self.refs(descendant)), before)
+                self.assertFalse(list(destination.glob('amc-package-index.*')))
+
     def test_identity_and_signing_failures_preserve_destination_refs_and_cleanup_index(self):
         missing = self.new_bare(self.root / 'missing.git', identity=False)
         self.git(missing, 'config', 'user.useConfigOnly', 'true')
@@ -385,6 +404,32 @@ print('portable')
         self.assertNotEqual(result.returncode, 0)
         self.assertEqual(self.git(self.destination, 'rev-parse', 'refs/heads/codex-package'), first['commit'])
         self.assertFalse(list(self.destination.glob('amc-package-index.*')))
+
+    def test_destination_rejects_symlinked_loose_object_fanout(self):
+        outside = self.root / 'dummy-object-storage'
+        outside.mkdir()
+        fanout = self.destination / 'objects/ab'
+        fanout.symlink_to(outside, target_is_directory=True)
+        before = self.refs(self.destination)
+        code = """import sys
+from pathlib import Path
+import amc_package_release as release
+try:
+    release.validate_destination(Path.cwd(), Path(sys.argv[1]))
+except release.Failed as error:
+    print(error)
+    sys.exit(1)
+"""
+        result = subprocess.run([sys.executable, '-B', '-c', code, str(self.destination)],
+                                cwd=self.source,
+                                env={**self.env, 'PYTHONPATH': str(PACKAGE / 'scripts')},
+                                capture_output=True, text=True)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('storage cannot be symlinked', result.stdout)
+        self.assertEqual(self.refs(self.destination), before)
+        self.assert_source_refs()
+        self.assertTrue(fanout.is_symlink())
+        self.assertEqual(list(outside.iterdir()), [])
 
     def test_destination_subfolder_is_not_a_bare_repository_root(self):
         self.built()

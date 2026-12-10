@@ -16,12 +16,13 @@ Resolve roots before writing the project block and before running its commands. 
 currently installed AMC skill at `skills/<stage>/SKILL.md` and ascend to its plugin root.
 Check for a valid `common/` child first (it must contain `scripts/amc_check.py` and `CHARTER.md`).
 When it exists, this is a built/installed bundle, even if a valid sibling `../common` also exists:
-keep the literal `<plugin-root>` and `<common-root>` tokens in this block. Resolve `<plugin-root>`
+keep the literal `<plugin-root>` and `<common-root>` tokens in command lines. Resolve `<plugin-root>`
 from the active skill again after an update or in a fresh session, then `<common-root>` as its
 `common/` child. Never guess the newest cache folder or reuse an earlier session's root.
 Only if no valid child exists and a valid sibling `../common` exists, this is the source checkout:
-replace the tokens with the absolute plugin and sibling common roots, because updates do not
-remove that chosen checkout folder. With neither valid layout, stop as an incomplete package.
+replace root tokens only in command lines with the absolute plugin and sibling common roots,
+because updates do not remove that chosen checkout folder. Preserve this lookup paragraph literally
+for either layout. With neither valid layout, stop as an incomplete package.
 Quote the resolved paths before running status or other commands.
 
 `python3 <common-root>/scripts/amc_check.py --host <plugin-root> status --compact`, from the project root, prints the

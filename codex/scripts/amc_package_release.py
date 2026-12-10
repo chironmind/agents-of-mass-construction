@@ -72,6 +72,9 @@ def validate_destination(source, destination):
                  REF, 'logs', 'logs/refs', 'logs/refs/heads', 'logs/' + REF):
         if (target / name).is_symlink():
             raise Failed('Package destination storage cannot be symlinked')
+    for fanout in (target / 'objects').glob('[0-9a-fA-F][0-9a-fA-F]'):
+        if fanout.is_symlink():
+            raise Failed('Package destination storage cannot be symlinked')
     return top, target
 
 

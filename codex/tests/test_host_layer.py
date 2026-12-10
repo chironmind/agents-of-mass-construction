@@ -100,6 +100,13 @@ class References(unittest.TestCase):
 
 
 class CodexProjectRoots(unittest.TestCase):
+    status_command = 'python3 <common-root>/scripts/amc_check.py --host <plugin-root> status --compact'
+    absolute_location = re.compile(r"(?<![^\s`'\"(=])(?:~/|/)[^\s`'\"]*")
+
+    def assert_symbolic_roots(self, text):
+        self.assertIn('`' + self.status_command + '`', text)
+        self.assertIsNone(self.absolute_location.search(text), 'Literal absolute/cache location in template')
+
     def test_project_files_and_template_resolve_current_skill_and_child_common_first(self):
         host = re.sub(r'\s+', ' ', HOST.read_text())
         section = host.split('## Project files ', 1)[1].split('## Settings', 1)[0]
@@ -108,12 +115,41 @@ class CodexProjectRoots(unittest.TestCase):
             with self.subTest(document=name):
                 for phrase in ('currently installed AMC skill', 'skills/<stage>/SKILL.md',
                                'common/` child first', 'sibling', 'literal', '<plugin-root>', '<common-root>',
-                               'absolute', 'source checkout', 'incomplete package'):
+                               'absolute', 'source checkout', 'incomplete package',
+                               'replace root tokens only in command lines',
+                               'Preserve this lookup paragraph literally'):
                     self.assertIn(phrase, text)
                 self.assertIn('even if', text)
                 self.assertIn('before running', text)
-                self.assertNotIn('/home/', text)
+        self.assert_symbolic_roots(template)
         self.assertIn('## Project files', HOST.read_text())
+
+    def test_root_assertions_detect_literal_locations_and_missing_status_tokens(self):
+        template = re.sub(r'\s+', ' ', (REPO / 'templates/project-agents.md').read_text())
+        for location in ('/root/amc', '/Users/user/amc', '~/.codex/plugins/cache/amc/1', '/opt/amc'):
+            with self.subTest(location=location):
+                with self.assertRaises(AssertionError):
+                    self.assert_symbolic_roots(template + ' `' + location + '`')
+        for token in ('<common-root>', '<plugin-root>'):
+            with self.subTest(missing=token):
+                command = self.status_command.replace(token, 'previous-install')
+                mutated = template.replace(self.status_command, command)
+                with self.assertRaises(AssertionError):
+                    self.assert_symbolic_roots(mutated)
+        for relative in ('<common-root>/scripts/amc_check.py', 'skills/<stage>/SKILL.md',
+                         '../common', 'reference/host-codex.md', 'wave-*/*.md', 'https://example.org/plugins'):
+            with self.subTest(relative=relative):
+                self.assertIsNone(self.absolute_location.search(relative))
+
+    def test_checkout_substitution_preserves_lookup_prose(self):
+        template = (REPO / 'templates/project-agents.md').read_text()
+        lookup = template.split('Resolve roots ', 1)[1].split('`python3 ', 1)[0]
+        generated = template.replace(self.status_command,
+                                     'python3 /opt/amc/common/scripts/amc_check.py '
+                                     '--host /opt/amc/codex status --compact')
+        self.assertIn(lookup, generated)
+        self.assertIn('`<plugin-root>` and `<common-root>` tokens', generated)
+        self.assertIn('--host /opt/amc/codex status --compact', generated)
 
 
 class EntryPoints(unittest.TestCase):
