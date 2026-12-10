@@ -2448,3 +2448,26 @@ Entries keep their number and never move. Now means needed for the next release.
 - Whether the next release publishes the Codex package, and in what order with `claude-package`.
 - The route for the `AGENTS.md` step: a deliverable, or the release's own plan.
 - Whether `codex/README.md`'s install text changes with it (Codex's area).
+
+## B136 · Three small tidy-ups in the Codex edition's review tests
+
+- Priority: Later
+- Status: open
+- Date: 2026-12-10
+- Source: docs/supporting/after-d0003/codex-check-2.md (the check of Codex's B135 commits: "Three small things outside the handover", and the question)
+- Area: codex
+- Plan: none
+
+### Your words
+- 2026-12-10 · docs/supporting/after-d0003/codex-check-2.md · option you chose
+  > Backlog entry, release on (Recommended)
+
+### What is known
+- The check of Codex's commits `fdc8454` to `d404f4a` found all five items of the second handover met and every suite passing (common 154, Claude 96, Codex 373, tools 39). Three small things outside the handover remain; none changes what the product does or what a test decides. The owner chose that they wait for Codex's next change and the release goes on.
+- `codex/tests/test_review_policy.py:462` names a loop variable `usage`, the name of a module the file imports (`:19`). The method (`:424-471`) never uses the module. Commit `fcf3bdc` introduced it; the variable was `preferred` before.
+- `codex/tests/fixtures/pre-b133-configured/` and its parent remain in the main checkout's working tree, empty, after `fcf3bdc` deleted the two files in them. Git holds no empty folder: no commit has them and a clone has neither. Removing them needs no commit.
+- `codex/tests/test_review_policy.py:450` builds the expected receipt of a lap from before the choice existed with `policy.policy_hash`, the code under test, and `:452` compares `policy.receipt` with it. `:445` pins the same calculation with `hashlib` for another receipt. The line came in with `c17618e`, the phase 2 Codex brief.
+- The fixes are in `codex/`, Codex's area: Claude does not edit it.
+
+### What is still missing
+- nothing

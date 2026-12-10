@@ -115,3 +115,4 @@ In priority order. Each item is one deliverable.
     - CI's actions pinned by commit (B130)
     - The Codex edition's checked tool versions (B131)
     - Builder worktrees through the Agent tool (B132)
+    - Three small tidy-ups in the Codex edition's review tests (B136)
