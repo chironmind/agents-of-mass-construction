@@ -2448,3 +2448,30 @@ Entries keep their number and never move. Now means needed for the next release.
 - Whether the next release publishes the Codex package, and in what order with `claude-package`.
 - The route for the `AGENTS.md` step: a deliverable, or the release's own plan.
 - Whether `codex/README.md`'s install text changes with it (Codex's area).
+
+## B135 · Codex's second d0003 follow-ups
+
+- Priority: Now
+- Status: open
+- Date: 2026-12-10
+- Source: docs/supporting/after-d0003/codex-check.md (the check of Codex's B133 commits, questions 1 to 3); docs/supporting/after-d0003/codex-handover-2.md
+- Area: codex
+- Plan: docs/supporting/after-d0003/codex-handover-2.md
+
+### Your words
+- 2026-12-10 · docs/supporting/after-d0003/codex-check.md · option you chose
+  > Second handover (Recommended)
+- 2026-12-10 · docs/supporting/after-d0003/codex-check.md · option you chose
+  > Remove it (Recommended)
+- 2026-12-10 · docs/supporting/after-d0003/codex-check.md · option you chose
+  > Host file only (Recommended)
+
+### What is known
+- Codex fixed the nine gaps of the first handover in `7c4839c` to `99df76c` and removed B133. The Claude session's check found all nine met and every suite passing at `99df76c` (common 154, Claude 96, Codex 372, tools 39), with the tests failing on the code from before the fixes (`docs/supporting/after-d0003/codex-check.md`).
+- Three leftovers remain, none changing what the product does: two tests whose expected values are read from settings, one of them still faking a lookup preflight no longer calls; and a field in the private lookup record that nothing sets or reads. Each, with file and line, is in `docs/supporting/after-d0003/codex-handover-2.md`.
+- The owner's decisions: Codex fixes them before the release, and the release waits for them (question 1). The checker stops accepting an `always` lap that names Claude as preferred, and the frozen lap that pinned it goes: no lap on this machine has that format, and the commits that could write it are on no remote branch (question 2). The dated Codex CLI sentence stays in Codex's host file and leaves the paragraph the template copies into each project's `AGENTS.md` (question 3).
+- The fixes are in `codex/`, Codex's area: Claude does not edit it. Codex removes this entry and its roadmap item in its last commit.
+
+### What is still missing
+- Codex's plan, its review, the fixes and their tests, recorded in a `docs/supporting/` folder of Codex's own.
+- The Claude session's check of Codex's commits against the second handover, and the four suites rerun, before the release is planned.
