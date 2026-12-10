@@ -76,6 +76,8 @@ Entries keep their number and never move. Now means needed for the next release.
 - C9's three controls need an answer.
 - Its trial on one project-a subject is the first whole lap inside a project.
 - 2026-11-30 (amc-notes.md line 113): `common/templates/review-change.md:2-3` tells the change reviewer to read only the brief, the diff, the touched files and the glossary. In d0001 phase 8, wave 4, Codex returned ready on two changes whose safety rested on a record outside the diff (Codex's handback) and on callers in other folders, without opening either. The gate's checker and each brief's `test` covered them. The template has no place for a brief's own named inputs.
+- 2026-12-03 (amc-notes.md line 130): the change prompt has no slot for a user's standing decision made after the brief's approval and before lap 1 that changes the change's behaviour (a builder's candidate issue fixed within scope). In d0002 phase 3, wave 1, the session added one sentence naming the decision record to the prompt.
+- 2026-12-03 (amc-notes.md line 132): Codex's lap 1 on d0002 phase 3, wave 1 returned one blocking "missing necessary review context" finding and no review of the code: "Read only" leaves out the brief's own inputs (plan sections, the code it replaces), which a brief may say to follow. `common/reference/stage-common.md` → "Review lap" has no path for a finding only the prompt can fix: no builder fix, and a lap over an unchanged change.
 
 ### What is still missing
 - Everything; it is not planned. Codex adapts if the machinery moves.
@@ -260,6 +262,10 @@ Entries keep their number and never move. Now means needed for the next release.
 - Line 72 (2026-11-28): a checker read the 1,526-line `amc_check.py` as "lines 800-900, 1290-1310 only" and replied `pass`.
 - Line 111 (2026-11-30): a complete `read:` line, with a caveat in the same reply that the diff was seen only in part. The procedure has no word for that; the session checked it and recorded the round complete.
 - Line references at a717b1c5: "all of each" is amc-checker.md:14-19; the touched files are listed at stage-common.md:134-138; the incomplete-round rule is stage-common.md:148-155 (the "Now:" bullet above cites amc-checker.md:17-21, stage-common.md:145-147 and :157-158).
+- 2026-12-02 (amc-notes.md line 123): in d0002 phase 1, wave 4, bulk mechanical rewrites of 120 to 200 record files, with diffs of 0.6 to 3.7 MB, could be read whole neither by the change's checker nor by Codex. The owner chose a generated list of every distinct text swap plus the full diff of a sample of files.
+- 2026-12-02 (amc-notes.md line 126): d0002 phase 1, wave 5, round 2's checker listed every touched record but said it read them through the diff's hunks only; by the rule the round counts.
+- 2026-12-03 (amc-notes.md line 134): d0002 phase 3, wave 2, the agent files' round-1 checker listed the five agent files in `read:` and said it "did not open the five agent files separately". The session recorded the round incomplete from the reply's words, where for line 111's caveat a session recorded it complete: sessions handle the same case differently.
+- 2026-12-07 (amc-notes.md line 141): in d0003 phase 3 the round-1 `full` checker (sonnet/medium) returned `pass` with no `read:` line at all, twice (wave 1 plugin-manifest-readme, wave 2 release-script), though its task said the line names every path opened. Each cost an incomplete round and a second checker. `claude/agents/amc-checker.md:75-76` asks for the line just before the ending; `:78` "End with exactly one of these" lists `pass` alone.
 
 ### What is still missing
 - A whole-file rule the checker follows, a completeness test beyond the `read:` line, and a defined scope for very large files and for copy or vendoring briefs.
@@ -377,6 +383,8 @@ Entries keep their number and never move. Now means needed for the next release.
 - project-a, 2026-11-07, -09 and -10: writers paraphrased the issue and where parts. At the phase 1 merge, 10 of 14 lines failed; phase 2 hit it again. A second writer copied spans from the records.
 - project-a, 2026-11-11: a partial fix that rewords a line can never pass against the old record (phase 3, clean-up-common-cuh). A known issue the user raised unprompted needed a second question, and has no candidates entry.
 - Now: `common/reference/stage-common.md` → "Known issues" says a record "names" its issue and place, and `common/templates/known-issues.md` gives the line's shape and says nothing about the record, while `common/scripts/amc_check.py` `issue_provenance` (`mentions`) wants each of them word for word. No text covers rewording a line or an issue the user raises unprompted.
+- 2026-12-02 (amc-notes.md line 122): `common/reference/stage-common.md` → "Commits" gives the decision body as `Question:`, `Options:` and `Answer:` only, and the question rarely names the code location. Earlier records passed only through an unprompted `Scope:` line; in d0002 a record made as the procedure says had to be redone.
+- 2026-12-03 (amc-notes.md line 129): a line written in fresh words failed twice in d0002 (phase 1, candidate C14; phase 2's merge stage, candidate C20), each needing a correction commit.
 
 ### What is still missing
 - Say in the procedure, the template and the writer's task that the issue and where parts are copied word for word from the record. Then define a reworded line's provenance and how a user-raised issue is recorded.
@@ -585,6 +593,7 @@ Entries keep their number and never move. Now means needed for the next release.
 - project-a, 2026-11-10: every fixing brief lists `docs/KNOWN-ISSUES.md` (stage-common.md:522-523), so no two can share a wave (plan.md:28). Phase 3's four fixes took waves 1-4.
 - project-a, 2026-11-11: lines added at merge broke a project test that reads the list (`tests/pilot_table.rs`), which cost a fix brief and a second merge run.
 - Now: a line is added only by a user's decision (`common/reference/stage-common.md` → "Known issues"), not recorded at each gate. The brief that fixes a line still lists `docs/KNOWN-ISSUES.md` in its `files` (same section), so two fixes cannot share a wave.
+- 2026-12-03 (amc-notes.md line 133): in d0002 phase 3, a known issues line the user's decision added in wave 1 (C27), after the briefs' approval, made wave 2's removal brief `test` (entry and line counts of `docs/KNOWN-ISSUES.md`) fail on a correct build. The session found it from the builder's report and made two small corrections (that brief and wave 3's), with gate rechecks. Nothing tells the session, when it adds such a line, to check later briefs whose `files` or `test` name that file.
 
 ### What is still missing
 - A way for a fix to name its line for later removal without sharing the file, and a check run (or a plan-stage warning) once lines are added.
@@ -812,6 +821,7 @@ Entries keep their number and never move. Now means needed for the next release.
 - A wave stop's continue starts the next wave in a fresh context through the clear dialog (host-claude.md:177-180), and nothing checks that Codex's change is committed first (2026-11-24, line 54; again 2026-11-30, line 110).
 - Each time the session left the dialog out and told the owner the order by hand: 3 notes in d0001.
 - Line reference at a717b1c5: the brief `model` check is amc_check.py:316-317 (the bullet above cites :314).
+- 2026-12-07 (amc-notes.md line 140): the Codex brief format allows `files` under `codex/` only (`common/reference/stages/briefs.md:49`), but d0003 phase 3's Codex brief needed the repo-root `.agents/plugins/marketplace.json`, because `codex plugin marketplace add <owner/repo>` reads only the clone's root (codex-cli 0.174.0). Codex's review blocked on it in laps 1 and 2; the owner's answer let the brief list it (`docs/deliverables/d0003-public-ci-and-marketplace/supporting/decisions/20261207T152427Z-briefs-phase-3-codex-root-marketplace-file.md`, with a plan change). The format has no route for a file Codex owns outside `codex/`.
 
 ### What is still missing
 - How a brief names its vendor, and what the build stage does when it reaches one that is not its own.
@@ -1807,6 +1817,7 @@ Entries keep their number and never move. Now means needed for the next release.
 - In d0001 phase 8, wave 4, the task gave the rule in the session's own words, and both builders still failed (line 112).
 - Line 31: by its own account the builder handed back in the same step as its commit, before the commit had returned.
 - Unverified idea: the hand-back runs in parallel with the last command. `amc-builder.md` names no hand-back step after the last command returns (its steps 1-8 end with the commit).
+- 2026-12-03 (amc-notes.md line 127): recurs in d0002 phase 2, wave 1: the sonnet/medium builder of the issue forms brief committed its work and ended with the one word "placeholder"; one continue got the report lines. The 13th note, and the first case outside d0001.
 
 ### What is still missing
 - The cause.
@@ -2201,3 +2212,213 @@ Entries keep their number and never move. Now means needed for the next release.
 - What replaces the second answer: asking the approval once, in a way auto mode accepts as the owner's, without losing the clear-context option the dialog gives.
 - Whether an answered question alone clears the refusal; a typed chat line alone does (d0003's phase 1 merge stop).
 - Whether the refusal happens in the fresh context after "Yes, clear context".
+
+## B124 · Builders hand back while a command still runs
+
+- Priority: Next
+- Status: open
+- Date: 2026-12-02
+- Source: docs/supporting/amc-notes.md (line 124); docs/supporting/after-d0003/read-in.md (question 4)
+- Area: claude
+- Plan: none
+
+### Your words
+- none recorded · agents' notes in docs/supporting/amc-notes.md (line 124), read 2026-12-10
+- 2026-12-10 · docs/supporting/after-d0003/read-in.md · option you chose
+  > As proposed (Recommended)
+
+### What is known
+- d0002 phase 1, wave 5: the builder started its slow leftover dry run in the background, twice, then handed back with nothing committed while both runs went on; the session had to resume it to finish (amc-notes.md line 124).
+- `claude/agents/amc-builder.md` does not say to run long commands in the foreground with the tool's longest timeout, or to hand back only once every command has returned. No text under `claude/agents/` or `common/reference/` names the foreground, the background or a timeout (`git grep`, 2026-12-10).
+- Neighbours, not the same problem: B105's unverified idea that a builder's hand-back runs alongside its last command, and B40 (gate commands: time limits and commands still running).
+
+### What is still missing
+- The builder's rule: long commands in the foreground with the tool's longest timeout, and the hand-back only after every command has returned.
+- What the session does when a builder returns with nothing committed and a command still running.
+
+## B125 · Private names in records kept word for word
+
+- Priority: Next
+- Status: open
+- Date: 2026-12-02
+- Source: docs/supporting/amc-notes.md (lines 125, 131); docs/supporting/after-d0003/read-in.md (question 4)
+- Area: common
+- Plan: none
+
+### Your words
+- none recorded · agents' notes in docs/supporting/amc-notes.md (lines 125, 131), read 2026-12-10
+- 2026-12-10 · docs/supporting/after-d0003/read-in.md · option you chose
+  > As proposed (Recommended)
+
+### What is known
+- A gate record keeps each checker's reply word for word and never rewrites an earlier round (`common/reference/stage-common.md:195`, `:202`). No text tells a checker or reviewer not to quote a private name, or lets a session edit a record to remove one.
+- d0002, 2026-12-02 (its spec removes personal data from every tracked file): a wave-5 checker quoted a project name inside a compound and part of another despite its hand-in, and the next quoted the placeholder home path followed by a full stop, which the leak check flags. The session ran the leak check's rewrite and the leftover fix on that gate record, applied the owner's wording for the placeholder case, and noted each edit in its round (amc-notes.md line 125).
+- `common/templates/review-change.md` gives the reviewer the diff, which can hold a removed line with a private name (a leak fix in a record), and nothing tells the reviewer not to quote it. d0002 phase 3, wave 1: the session added that line to the prompt, and leak-checked the lap file before its commit (amc-notes.md line 131).
+- The absolute-path half is fixed: hand-ins give no absolute path (`common/reference/stage-common.md:93`, "Never an absolute path"; amc-notes.md line 121).
+- The leak check is in d0002's and d0003's `checks` and in CI's "Leak check" step, so a committed record that quotes a home path or a listed private name fails them.
+
+### What is still missing
+- A line telling checkers and reviewers never to quote a personal name or home path, a diff's removed lines included.
+- A rule for amending a word-for-word record to remove a leak, with the edit noted in the record.
+
+## B126 · The merge question says the merge is local
+
+- Priority: Next
+- Status: open
+- Date: 2026-12-05
+- Source: docs/supporting/amc-notes.md (line 135); docs/supporting/after-d0003/read-in.md (question 4)
+- Area: common
+- Plan: none
+
+### Your words
+- none recorded · an agent's note in docs/supporting/amc-notes.md (line 135), read 2026-12-10
+- 2026-12-05 · docs/supporting/amc-notes.md · line 135, the owner's words after declining the merge dialog
+  > so we not raise any PRs for this?
+- 2026-12-10 · docs/supporting/after-d0003/read-in.md · option you chose
+  > As proposed (Recommended)
+
+### What is known
+- `common/reference/stages/merge.md` → "Approval" asks "approve merging phase N into main?" (`merge.md:97`) and says what approving does only "If `merge` is `pr`" (`:101`). With `merge: local` the question's first line never says the merge is local, with nothing pushed and no PR.
+- `merge` is a default stop (`common/defaults.json:5`), so every phase asks this question.
+- d0002 phase 3's merge stop said "into main"; the owner read it as a merge on GitHub and declined the dialog to ask "so we not raise any PRs for this?", then "But you just asked to merge into main, not locally". It was asked again with "into your local main branch … nothing is pushed and no PR is opened" in its first line (amc-notes.md line 135).
+- d0003's three merge questions said "local main", in the session's own wording, not the procedure's (`docs/deliverables/d0003-public-ci-and-marketplace/supporting/decisions/20261207T171648Z-merge-phase-3-approval.md` and the phase 1 and 2 records beside it).
+
+### What is still missing
+- The first line's wording for `local`: the local branch, nothing pushed, no PR.
+- Whether the approval brief repeats it.
+
+## B127 · The progress page through the claude-artifacts tools
+
+- Priority: Next
+- Status: open
+- Date: 2026-12-06
+- Source: docs/supporting/amc-notes.md (lines 136, 137); docs/supporting/after-d0003/read-in.md (question 4)
+- Area: claude
+- Plan: none
+
+### Your words
+- none recorded · agents' notes in docs/supporting/amc-notes.md (lines 136, 137), read 2026-12-10
+- 2026-12-10 · docs/supporting/after-d0003/read-in.md · option you chose
+  > As proposed (Recommended)
+
+### What is known
+- `claude/reference/host-claude.md` → "Progress page" is written for the Artifact and ArtifactData tools (`:124`, `:128-131`); when ArtifactData cannot be loaded, the update is skipped. No text names the claude-artifacts MCP tools.
+- 2026-12-06: the session had neither tool, as on the run before it the same day. The claude-artifacts tools stood in: `get_artifact` on `progress_url` to open the page, then for an update `db_get` of `state/current` for its version and `db_write` with a `merge` of only the top-level fields that changed and `ifVersion`. A `set` of the whole status file (about 12 KB) failed on the earlier run: the call's JSON was cut off (amc-notes.md line 136).
+- 2026-12-07: an awaited document travels inline in the session's own call. The merge question's `awaiting` field, carrying the closeout's markdown, was 23 KB, and sending it would have had the session read the whole closeout. The page got the question with the closeout's path and summary only (amc-notes.md line 137). `common/scripts/amc_check.py` puts each awaited document's whole markdown into the status (`_awaiting`, `:1216`).
+- Related: B102 (what a progress-page update costs) asks whether an update can send only what changed; a `merge` of the changed fields worked.
+
+### What is still missing
+- A probe in the owner's session: which tools exist, and how large one write can be.
+- The route in `host-claude.md`: opening the page and reading its version, an update that merges only what changed, and awaited documents given by path and summary.
+
+## B128 · Charter and procedure changes a phase makes, in AMC's own runs
+
+- Priority: Next
+- Status: open
+- Date: 2026-12-07
+- Source: docs/supporting/amc-notes.md (lines 138, 139); docs/supporting/after-d0003/read-in.md (question 4)
+- Area: common
+- Plan: none
+
+### Your words
+- none recorded · agents' notes in docs/supporting/amc-notes.md (lines 138, 139), read 2026-12-10
+- 2026-12-10 · docs/supporting/after-d0003/read-in.md · option you chose
+  > As proposed (Recommended)
+
+### What is known
+- `claude/tests/test_host_layer.py` pins the Claude addendum's RULE-3/RULE-12 text word for word (`ADDENDUM`, `:220`, asserted at `:376`), and only the maintainer changes the addendum (`AGENTS.md` → "How changes are made"). So addendum wording a plan proposes for the maintainer also needs a test edit that is outside every brief, and `common/reference/stages/plan.md` → "Draft" does not say who makes it. d0003 phase 2's plan writer met it (amc-notes.md line 138).
+- A gate reads the charter as `<common-root>/CHARTER.md` and `<plugin-root>/CHARTER.md` (`common/reference/stage-common.md:13`). In AMC's own repo the plugin root is the release checkout, so a gate reads the release's charter even after the maintainer has applied a phase's addendum wording in the repo. At d0003 phase 2's briefs stage the release addendum still said "no fallback reviewer" while the repo's `claude/CHARTER.md` (20a1e6c) named the Claude reviewer; the checkers were given the repo's copies, on the plan's word (amc-notes.md line 139).
+- The same lag hit `stages/briefs.md`: release 4 has no Codex brief step, so the session followed the step d0003 phase 1 merged into the repo (amc-notes.md line 139).
+
+### What is still missing
+- Who edits a test that pins wording only the maintainer changes, and when.
+- Which copy of the charter and the procedures later phases read once the repo's copy differs from the release.
+
+## B129 · The release re-check bumps CI's version pins
+
+- Priority: Next
+- Status: open
+- Date: 2026-12-07
+- Source: docs/PROPOSALS.md (line of 2026-12-07 on CI's version pins, removed when read); docs/supporting/after-d0003/read-in.md (the ideas, question 4)
+- Area: claude
+- Plan: none
+
+### Your words
+- none recorded · an idea of d0003 phase 3's briefs writer in docs/PROPOSALS.md (2026-12-07), copied in docs/supporting/after-d0003/read-in.md
+- 2026-12-10 · docs/supporting/after-d0003/read-in.md · option you chose
+  > As proposed (Recommended)
+
+### What is known
+- `claude/AGENTS.md` → "At each new Claude Code or Codex release" step 1 (`:371`) names `common/reference/risk-questions.md` only. CI pins both CLIs in `.github/workflows/ci.yml` → "Install the CLIs" (`:26`, Claude Code 2.1.337 and Codex 0.174.0).
+- d0003 phase 3 bumped the pins by hand from 2.1.333 and 0.172.0 (its risk-questions-ci-pin brief, `bf3b464`); no step asks for it again.
+- The re-check this step belongs to was B30, done with d0003.
+
+### What is still missing
+- The step's line.
+- Whether the Codex edition's guide needs the same step.
+- Whether the same step also bumps the actions' commits, if B130 pins them.
+
+## B130 · CI's actions pinned by commit
+
+- Priority: Later
+- Status: open
+- Date: 2026-12-03
+- Source: docs/PROPOSALS.md (line of 2026-12-03, removed when read); docs/supporting/after-d0003/read-in.md (the ideas, question 4)
+- Area: repo
+- Plan: none
+
+### Your words
+- none recorded · an idea in docs/PROPOSALS.md (2026-12-03), copied in docs/supporting/after-d0003/read-in.md
+- 2026-12-10 · docs/supporting/after-d0003/read-in.md · option you chose
+  > As proposed (Recommended)
+
+### What is known
+- `.github/workflows/ci.yml` uses `actions/checkout@v7` (`:18`) and `actions/setup-node@v7` (`:20`): major tags, which their owners can move.
+- The idea is supply-chain hardening for the public repo; neither d0003's spec nor its intake asked for it, and nothing has gone wrong.
+
+### What is still missing
+- The commits to pin, and who bumps them (B129's step, or another).
+
+## B131 · The Codex edition's checked tool versions
+
+- Priority: Later
+- Status: open
+- Date: 2026-12-07
+- Source: docs/PROPOSALS.md (line of 2026-12-07 on Codex's tool versions, removed when read); docs/supporting/after-d0003/read-in.md (the ideas, question 4)
+- Area: codex
+- Plan: none
+
+### Your words
+- none recorded · an idea of d0003 phase 3's briefs writer in docs/PROPOSALS.md (2026-12-07), copied in docs/supporting/after-d0003/read-in.md
+- 2026-12-10 · docs/supporting/after-d0003/read-in.md · option you chose
+  > As proposed (Recommended)
+
+### What is known
+- `codex/AGENTS.md:24` and `codex/reference/host-codex.md:17` name Codex 0.166.0 and Claude Code 2.1.319, behind the 0.174.0 and 2.1.337 installed when d0003 phase 3 ran. Both lines are dated, so they stay true as history.
+- `codex/AGENTS.md:24-25` says to repeat the affected probes at CLI upgrades. Codex's three d0003 commits left both lines.
+- The Codex edition's area: Codex plans it.
+
+### What is still missing
+- Which probes to repeat at the current versions, then the refreshed lines.
+
+## B132 · Builder worktrees through the Agent tool
+
+- Priority: Later
+- Status: open
+- Date: 2026-12-07
+- Source: docs/PROPOSALS.md (line of 2026-12-07 on `isolation: worktree`, removed when read); docs/supporting/after-d0003/read-in.md (the ideas, question 4)
+- Area: claude
+- Plan: none
+
+### Your words
+- none recorded · an idea from d0003 phase 3's tool-facts re-check in docs/PROPOSALS.md (2026-12-07), copied in docs/supporting/after-d0003/read-in.md
+- 2026-12-10 · docs/supporting/after-d0003/read-in.md · option you chose
+  > As proposed (Recommended)
+
+### What is known
+- The build stage makes each brief's worktree with `git worktree add` from the phase branch (`common/reference/stages/build.md:41`). `claude/reference/host-claude.md:53` says not to use the Agent tool's worktree isolation, which starts from the default branch; `claude/AGENTS.md:93-95` records that tool fact.
+- d0003 phase 3's tool-facts re-check found the setting `worktree.baseRef: "head"` on Claude Code 2.1.337 (docs `worktrees.md` → "Choose the base branch"). It branches from the session's `HEAD`, never a named branch, while AMC names each brief's branch and worktree path itself, and its markers, merge and resume rely on them.
+
+### What is still missing
+- A probe on the current Claude Code: the branch and path the tool makes, and its removal.
+- The tool fact in `claude/AGENTS.md` updated either way.

@@ -24,6 +24,7 @@ In priority order. Each item is one deliverable.
    - Questions asked, shown on the progress page; sections that fold (B88)
    - Usage per phase and wave, recorded and charted (B84)
    - Clear, concise sentences in everything agents write (B115)
+   - The progress page through the claude-artifacts tools (B127)
 3. Review
    - Reviewer kept across laps, review inputs (B13)
    - Risk per file sets how hard a change is reviewed and built (B73)
@@ -47,6 +48,7 @@ In priority order. Each item is one deliverable.
    - Pinning tests: where to search, and tests kept unedited (B42)
    - More than 20 subagents at once (B46)
    - Worktree commands that `cd` (B47)
+   - Builders hand back while a command still runs (B124)
 6. Gates and merge
    - "Never name these" covers only denied paths (B95)
    - Check a claim before recommending it (B96)
@@ -57,6 +59,10 @@ In priority order. Each item is one deliverable.
    - Merge stage: check results, CI and the PR body (B45)
    - The leak check before every push (B118)
    - The leak check reads binary files as text (B120)
+   - Private names in records kept word for word (B125)
+   - The merge question says the merge is local (B126)
+   - Charter and procedure changes a phase makes, in AMC's own runs (B128)
+   - The release re-check bumps CI's version pins (B129)
 7. Intake and the feedback loop
    - An intake folder, emptied after intake (B81)
    - Plan stage: brief names Claude Code refuses (B15)
@@ -104,3 +110,6 @@ In priority order. Each item is one deliverable.
     - Design save: `support.js` (B55)
     - Every `## User decision` links a decision record (B69)
     - Progress page: a station name sits a few pixels off (B70)
+    - CI's actions pinned by commit (B130)
+    - The Codex edition's checked tool versions (B131)
+    - Builder worktrees through the Agent tool (B132)
