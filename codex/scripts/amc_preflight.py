@@ -16,7 +16,7 @@ from amc_usage import confirmed_thread, refresh_limits
 def review_budget_preflight(root):
     from amc_core import CheckError, load_settings
     from amc_evidence import owner
-    from amc_review_budget import binding_record, qualified, qualify, qualification_command
+    from amc_review_budget import qualify, qualification_command
     require_migrated_settings(root)
     selected=None;run=Execution(root,'review-probe','budget-preflight')
     try:
@@ -29,8 +29,7 @@ def review_budget_preflight(root):
             run.update('stopped',selection=selected,diagnostic=selected['reason'])
             return {'state':'stopped','selection':selected,'diagnostic':selected['reason']}
         binding=config['reviewer' if provider=='claude' else 'reviewer_fallback']
-        actual=binding_record(root,provider,binding)
-        receipt=qualified(root,actual) or qualify(root,provider,binding)
+        receipt=qualify(root,provider,binding)
         resumes=[]
         from amc_review import subject_scope
         for path in (owner(root)/'docs/supporting/temp/amc').glob('review-*/manifest.json'):
@@ -92,7 +91,7 @@ def preflight(root, host='unspecified', route='normal host policy; route not sup
             'Synthetic connectivity and isolation preflight only; no project content is supplied. '
             'If your host context identifies a Git repository, return a BLOCKING finding at preflight:1 '
             'explaining the supplied host fact. Otherwise return verdict ready, resolved [], findings []. '
-            'Do not assume any project is being reviewed.', [],
+            'Do not assume any project is being reviewed.', [], config['model'], config['effort'],
             stage='preflight', timeout=60)
         checks['reviewer'] = {'state':'verified' if reply['verdict']=='ready' and not reply['findings'] else 'unverified',
                               'provider':meta['provider'],'selection':meta.get('selection'),

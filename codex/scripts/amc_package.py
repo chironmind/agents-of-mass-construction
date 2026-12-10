@@ -8,12 +8,11 @@ import shutil
 from amc_paths import COMMON_ROOT, PLUGIN_ROOT
 
 HOST_FILES = ('plugin.json', 'defaults.json', 'codex-defaults.json', 'CHARTER.md',
-              'GLOSSARY.md', 'AGENTS.md', 'README.md', 'PROPOSALS.md', 'origin.json')
+              'GLOSSARY.md', 'AGENTS.md', 'README.md', 'PROPOSALS.md', 'origin.json', 'assets/amc.png')
 HOST_DIRS = ('skills', 'agents', 'reference', 'templates', 'scripts')
 SHARED_FILES = ('CHARTER.md', 'GLOSSARY.md', 'PROPOSALS.md', 'defaults.json', 'demo/rough-idea.md')
 SHARED_DIRS = ('reference', 'templates', 'schemas', 'scripts')
 MARKER = 'amc-package.json'
-EXTRA_FILES = {'LICENSE': 'LICENSE', 'claude/.claude-plugin/icon.png': 'assets/amc.png'}
 
 
 def package_path(source):
@@ -24,8 +23,8 @@ def package_path(source):
         raise ValueError('Unsafe package input path: ' + source)
     if '__pycache__' in path.parts or path.suffix == '.pyc':
         return None
-    if source in EXTRA_FILES:
-        return EXTRA_FILES[source]
+    if source == 'LICENSE':
+        return source
     for prefix, files, dirs, target_prefix in (('codex/', HOST_FILES, HOST_DIRS, ''),
                                               ('common/', SHARED_FILES, SHARED_DIRS, 'common/')):
         if source.startswith(prefix):
@@ -64,10 +63,8 @@ def inputs(host=PLUGIN_ROOT, common=COMMON_ROOT):
             if target is not None:
                 yield target, checked_file(path, root)
     bundled = common.resolve() == (host / 'common').resolve()
-    for source, target in EXTRA_FILES.items():
-        root = host if bundled else host.parent
-        path = root / (target if bundled else source)
-        yield target, checked_file(path, root)
+    license_root = host if bundled else host.parent
+    yield 'LICENSE', checked_file(license_root / 'LICENSE', license_root)
 
 
 def manifest(host=PLUGIN_ROOT, common=COMMON_ROOT):

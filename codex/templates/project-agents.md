@@ -14,6 +14,8 @@ Codex orchestrates and builds; Claude independently reviews its documents and co
 
 Resolve roots before writing the project block and before running its commands. Start from the
 currently installed AMC skill at `skills/<stage>/SKILL.md` and ascend to its plugin root.
+In a Codex CLI 0.175.0 test, after a marketplace upgrade and plugin list, the new version
+was active and the old version directory was gone.
 Check for a valid `common/` child first (it must contain `scripts/amc_check.py` and `CHARTER.md`).
 When it exists, this is a built/installed bundle, even if a valid sibling `../common` also exists:
 keep the literal `<plugin-root>` and `<common-root>` tokens in command lines. Resolve `<plugin-root>`

@@ -620,12 +620,9 @@ def _qualify(root, binding, timeout):
     from amc_review import review, extract, forbidden_review_sessions, select_reviewer
     from amc_review_budget import binding_record
     from amc_usage import claude_attempt
-    config = settings(root)
-    if config[routing.CHOICE] == 'always':
+    host_config = settings(root)
+    if host_config[routing.CHOICE] == 'always':
         return {'state':'unavailable','reason':'Codex review laps remain fresh; setting: always'}
-    selected = select_reviewer(root,config)
-    if selected['provider'] != 'claude':
-        return {'state':'unavailable','reason':selected['reason'],'selection':selected}
     actual = binding_record(root, 'claude', binding)
     existing = qualification(root, 'claude', binding)
     if existing: return existing
@@ -649,11 +646,12 @@ def _qualify(root, binding, timeout):
     target = inside(owner(root), 'docs/supporting/review-profiles/continuity-' + hashed(actual) + '.json')
     try:
         policy = load_settings(root); forbidden = forbidden_review_sessions(root)
-        host_config = settings(root)
         fallback = host_config[routing.SETTING]
         for lap in (1, 2):
             route = select_reviewer(root,host_config,policy)
             gate = route['basis']['preferred_usage']
+            if gate.startswith('stop:'):
+                raise ValueError('Native continuity usage gate: ' + gate)
             if route['provider'] != 'claude': raise ValueError('Claude continuation qualification unavailable under usage policy')
             if lap == 2:
                 (fixture / 'value.txt').write_text('B\n'); commit()

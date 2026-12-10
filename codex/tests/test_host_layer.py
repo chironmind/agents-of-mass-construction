@@ -100,6 +100,12 @@ class References(unittest.TestCase):
 
 
 class CodexProjectRoots(unittest.TestCase):
+    def test_offerings_names_catalog_and_owner_publication(self):
+        row = next(line for line in (REPO / 'reference/offerings.md').read_text().splitlines()
+                   if line.startswith('| Native skills/'))
+        for fact in ('local', '.agents/plugins/marketplace.json', 'codex-package', 'owner publishes'):
+            self.assertIn(fact, row)
+
     status_command = 'python3 <common-root>/scripts/amc_check.py --host <plugin-root> status --compact'
     absolute_location = re.compile(r"(?<![^\s`'\"(=])(?:~/|/)[^\s`'\"]*")
 
@@ -108,17 +114,22 @@ class CodexProjectRoots(unittest.TestCase):
         self.assertIsNone(self.absolute_location.search(text), 'Literal absolute/cache location in template')
 
     def test_project_files_and_template_resolve_current_skill_and_child_common_first(self):
-        host = re.sub(r'\s+', ' ', HOST.read_text())
-        section = host.split('## Project files ', 1)[1].split('## Settings', 1)[0]
-        template = re.sub(r'\s+', ' ', (REPO / 'templates/project-agents.md').read_text())
+        section = HOST.read_text().split('## Project files\n', 1)[1].split('\n## ', 1)[0]
+        template = (REPO / 'templates/project-agents.md').read_text()
+        host_lookup = section.split('Resolve roots ', 1)[1].split('\n\nWrite the marked AMC section', 1)[0]
+        template_lookup = template.split('Resolve roots ', 1)[1].split('\n\n`python3 ', 1)[0]
+        self.assertEqual(host_lookup.split(), template_lookup.split())
         for name, text in (('Project files', section), ('project template', template)):
             with self.subTest(document=name):
+                text = ' '.join(text.split())
                 for phrase in ('currently installed AMC skill', 'skills/<stage>/SKILL.md',
                                'common/` child first', 'sibling', 'literal', '<plugin-root>', '<common-root>',
                                'absolute', 'source checkout', 'incomplete package',
                                'replace root tokens only in command lines',
                                'Preserve this lookup paragraph literally'):
                     self.assertIn(phrase, text)
+                for observed in ('Codex CLI 0.175.0', 'marketplace upgrade', 'old version directory was gone'):
+                    self.assertIn(observed, text)
                 self.assertIn('even if', text)
                 self.assertIn('before running', text)
         self.assert_symbolic_roots(template)
@@ -251,9 +262,9 @@ class CodexReviewerSettings(unittest.TestCase):
 
     def test_settings_offer_codex_choice_only(self):
         text=self.section('Settings')
-        for expected in ('Who reviews each lap?', 'codex_reviewer', 'fallback', 'always', ' (Recommended)', 'current value first'):
+        for expected in ('Who reviews each lap?', 'codex_reviewer', '`fallback (Recommended)`', '`always`', 'current value first'):
             with self.subTest(expected=expected): self.assertIn(expected,text)
-        self.assertIn("Skip the common settings page's Claude-edition reviewer choice and reviewer role binding", text)
+        self.assertNotIn("common settings page's Claude-edition reviewer choice", text)
         for heading in ('Settings','Review lap'):
             self.assertNotIn('claude_reviewer',self.section(heading))
             self.assertNotIn('roles.reviewer',self.section(heading))

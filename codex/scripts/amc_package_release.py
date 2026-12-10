@@ -12,7 +12,7 @@ import subprocess
 import sys
 import tempfile
 
-from amc_package import (EXTRA_FILES, HOST_DIRS, HOST_FILES, MARKER, SHARED_DIRS,
+from amc_package import (HOST_DIRS, HOST_FILES, MARKER, SHARED_DIRS,
                          SHARED_FILES, manifest_record, package_path)
 
 BRANCH = 'codex-package'
@@ -94,7 +94,7 @@ def payload(source, revision):
                for name in files):
             raise Failed('Package destination collision: ' + target)
         files[target] = (mode, git(source, 'cat-file', 'blob', blob).stdout)
-    required = set(HOST_FILES) | {'common/' + name for name in SHARED_FILES} | set(EXTRA_FILES.values())
+    required = set(HOST_FILES) | {'common/' + name for name in SHARED_FILES} | {'LICENSE'}
     missing = sorted(required - files.keys())
     for prefix, dirs in (('', HOST_DIRS), ('common/', SHARED_DIRS)):
         missing += [prefix + name + '/' for name in dirs

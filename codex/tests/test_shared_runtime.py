@@ -190,7 +190,7 @@ class CodexMarketplacePackage(unittest.TestCase):
                 shutil.copytree(origin / name, self.source / prefix / name,
                                 ignore=shutil.ignore_patterns('__pycache__', '*.pyc'))
         self.write('LICENSE', (PACKAGE.parent / 'LICENSE').read_bytes())
-        self.write('claude/.claude-plugin/icon.png', (PACKAGE.parent / 'claude/.claude-plugin/icon.png').read_bytes())
+        self.write('codex/assets/amc.png', b'Codex icon fixture')
         self.write('codex/scripts/fixture-executable', b'#!/bin/sh\nexit 0\n')
         (self.source / 'codex/scripts/fixture-executable').chmod(0o755)
         for name in ('codex/tests/omitted', 'common/tests/omitted', 'codex/.package/omitted',
@@ -262,7 +262,7 @@ class CodexMarketplacePackage(unittest.TestCase):
                 target = relative if prefix == 'codex' else 'common/' + relative
                 expected[target] = (path.read_bytes(), '100755' if path.stat().st_mode & 0o111 else '100644')
         expected['LICENSE'] = ((self.source / 'LICENSE').read_bytes(), '100644')
-        expected['assets/amc.png'] = ((self.source / 'claude/.claude-plugin/icon.png').read_bytes(), '100644')
+        expected['assets/amc.png'] = ((self.source / 'codex/assets/amc.png').read_bytes(), '100644')
         return expected
 
     def test_committed_tree_manifest_modes_and_portable_runtime(self):
@@ -314,7 +314,10 @@ print('portable')
 
     def test_repeat_is_idempotent_and_changed_tree_appends(self):
         first = self.built()
+        package_ref = 'refs/heads/codex-package'
+        self.assertEqual(self.refs(self.destination).splitlines(), [package_ref + ' ' + first['commit']])
         self.assertEqual(self.built(), first)
+        self.assertEqual(self.refs(self.destination).splitlines(), [package_ref + ' ' + first['commit']])
         self.git(self.destination, 'update-ref', 'refs/heads/unrelated', first['commit'])
         self.write('codex/README.md', b'changed committed runtime\n')
         self.commit()
@@ -322,8 +325,27 @@ print('portable')
         second = self.built()
         self.assertNotEqual(first['tree'], second['tree'])
         self.assertEqual(self.git(self.destination, 'rev-parse', second['commit'] + '^'), first['commit'])
-        self.assertEqual(self.git(self.destination, 'rev-parse', 'refs/heads/unrelated'), first['commit'])
+        self.assertEqual(self.refs(self.destination).splitlines(),
+                         [package_ref + ' ' + second['commit'], 'refs/heads/unrelated ' + first['commit']])
         self.assert_source_refs()
+
+    def test_codex_icon_owns_local_and_release_package_identity(self):
+        def identities():
+            local = package.manifest(self.source / 'codex', self.source / 'common')
+            tip = self.built()['commit']
+            remote = json.loads(self.git(self.destination, 'show', tip + ':amc-package.json'))
+            self.assertEqual(remote, local)
+            return local['hash'], tip
+
+        first = identities()
+        self.write('claude/.claude-plugin/icon.png', b'Independent Claude artwork')
+        self.commit()
+        self.assertEqual(identities(), first)
+        self.write('codex/assets/amc.png', b'Updated Codex artwork')
+        self.commit()
+        changed_hash, changed_tip = identities()
+        self.assertNotEqual(changed_hash, first[0])
+        self.assertNotEqual(changed_tip, first[1])
 
     def test_rejects_missing_inputs_symlinks_and_submodules_without_advancing(self):
         first = self.built()
@@ -495,6 +517,7 @@ except release.Failed as error:
         self.assertEqual(interface['category'], 'Productivity')
         self.assertEqual(interface['logo'], './assets/amc.png')
         self.assertEqual(interface['composerIcon'], './assets/amc.png')
+        self.assertTrue((PACKAGE / 'assets/amc.png').read_bytes().startswith(b'\x89PNG\r\n\x1a\n'))
         record = self.built()
         for field in ('logo', 'composerIcon'):
             path = interface[field].removeprefix('./')

@@ -431,6 +431,8 @@ The pointer file is AGENTS.md itself. Missing project settings are committed as
 
 Resolve roots before writing the project block and before running its commands. Start from the
 currently installed AMC skill at `skills/<stage>/SKILL.md` and ascend to its plugin root.
+In a Codex CLI 0.175.0 test, after a marketplace upgrade and plugin list, the new version
+was active and the old version directory was gone.
 Check for a valid `common/` child first (it must contain `scripts/amc_check.py` and `CHARTER.md`).
 When it exists, this is a built/installed bundle, even if a valid sibling `../common` also exists:
 keep the literal `<plugin-root>` and `<common-root>` tokens in command lines. Resolve `<plugin-root>`
@@ -456,8 +458,7 @@ remove only the verified temporary evidence under the user's cleanup authority (
 ## Settings
 
 Offer orchestrator model/effort, reviewer model/effort and execution mode alongside the
-common settings choices. Skip the common settings page's Claude-edition reviewer choice
-and reviewer role binding. Ask "Who reviews each lap?" with the current value first:
+common settings choices. Ask "Who reviews each lap?" with the current value first:
 `fallback (Recommended)` (default: prefer Claude; Codex takes a lap under the fallback
 policy) or `always` (a fresh independent Codex reviewer every lap). Persist only an answered
 choice as `codex_reviewer` in `amc-codex.json`, never in `amc.json` and never as a value of

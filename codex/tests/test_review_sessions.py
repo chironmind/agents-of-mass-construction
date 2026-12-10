@@ -181,6 +181,27 @@ class ProductionSession(Repo):
         self.assertEqual(result['reason'], 'synthetic stop before native request')
         self.assertEqual(result['state'], 'unqualified')
 
+    def test_default_continuity_records_measured_gate_before_dispatch(self):
+        for fallback in ('usage-only', 'never'):
+            with self.subTest(fallback=fallback):
+                config = state.settings(self.root)
+                config['review_fallback'] = fallback
+                state.atomic_json(self.root / 'amc-codex.json', config)
+                with patch.object(usage, 'budget', return_value='stop: measured quota'):
+                    result = sessions.qualify(self.root, self.binding['binding'])
+                self.assertEqual(result['state'], 'unqualified')
+                self.assertEqual(result['reason'], 'Native continuity usage gate: stop: measured quota')
+                self.assertEqual(self.calls, 0)
+
+    def test_default_continuity_stops_before_second_synthetic_dispatch(self):
+        def gate(root, provider, *args):
+            return 'stop: later quota' if provider == 'claude' and self.calls else 'ok'
+        with patch.object(usage, 'budget', side_effect=gate):
+            result = sessions.qualify(self.root, self.binding['binding'])
+        self.assertEqual(result['state'], 'unqualified')
+        self.assertEqual(result['reason'], 'Native continuity usage gate: stop: later quota')
+        self.assertEqual(self.calls, 1)
+
     def test_choice_switch_recovers_completed_result_without_selection_or_call(self):
         _, meta, full = self.dispatch()
         original = (Path(meta['attempt_dir'])/'reply.meta.json').read_bytes()
