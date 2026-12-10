@@ -23,7 +23,8 @@ def select(preferred, policy, preferred_usage, fallback_usage, quota_refusal=Fal
         if codex_reviewer not in ('fallback', 'always') or cannot_run not in (None, ABSENT):
             raise ValueError('Invalid or incomplete reviewer choice evidence')
         if codex_reviewer == 'always':
-            # Historical configured receipts used the edition default, Claude, as their base.
+            if preferred != 'codex':
+                raise ValueError('Direct Codex choice requires the Codex preference')
             if preferred_usage is not None or quota_refusal or cannot_run is not None:
                 raise ValueError('Direct Codex choice cannot contain Claude admission or failure evidence')
         elif preferred != 'claude':

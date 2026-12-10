@@ -456,15 +456,19 @@ class CodexReviewerChoice(Repo):
             with self.assertRaises(ValueError): policy.validate_receipt(bad, 'claude')
         invalid = [dict(codex_reviewer='always'), dict(cannot_run=None),
                    dict(codex_reviewer='other',cannot_run=None),
-                   dict(codex_reviewer='always',cannot_run='configured-executable-absent'),
                    dict(codex_reviewer='fallback',cannot_run='error text')]
         for extra in invalid:
             with self.subTest(extra=extra), self.assertRaises(ValueError): policy.receipt(**legacy, **extra)
-        for choice, preferred, refusal, absent in [('fallback',None,False,None),('always',None,True,None),
-                ('fallback','stop: quota',False,'configured-executable-absent'),
-                ('fallback','ok',True,'configured-executable-absent')]:
-            with self.subTest(choice=choice, preferred=preferred, refusal=refusal), self.assertRaises(ValueError):
-                policy.receipt('claude','usage-only',preferred,'ok',refusal,codex_reviewer=choice,cannot_run=absent)
+        for choice, usage, refusal, absent in (
+                ('fallback', None, False, None),
+                ('always', None, True, None),
+                ('always', 'ok', False, None),
+                ('always', None, False, 'configured-executable-absent'),
+                ('fallback', 'stop: quota', False, 'configured-executable-absent'),
+                ('fallback', 'ok', True, 'configured-executable-absent')):
+            provider = 'codex' if choice == 'always' else 'claude'
+            with self.subTest(choice=choice, usage=usage, refusal=refusal, absent=absent), self.assertRaises(ValueError):
+                policy.receipt(provider, 'usage-only', usage, 'ok', refusal, codex_reviewer=choice, cannot_run=absent)
 
     def codex_lap(self, fallback='usage-only', gate='ok', reply=READY, subject='spec'):
         self.configure(codex_reviewer='always', review_fallback=fallback)
@@ -517,17 +521,31 @@ class CodexReviewerChoice(Repo):
         review.verify_lap(out,check)
         self.assertEqual(check.parse_frontmatter(out)['preferred_reviewer'], 'codex')
 
-    def test_original_configured_lap_still_verifies(self):
-        fixture = Path(__file__).parent / 'fixtures/pre-b133-configured'
-        ledger = self.root / FIXTURE_BASE / 'supporting/reviews/spec'
-        ledger.mkdir(parents=True, exist_ok=True)
-        for name in ('lap-1.md', 'lap-1.meta.json'):
-            shutil.copyfile(fixture / name, ledger / name)
-        meta, _ = review.prior_lap(ledger / 'lap-1.md', check)
-        self.assertEqual(meta['selection']['route'], 'configured')
-        self.assertEqual(meta['selection']['basis']['preferred'], 'claude')
-        for name in ('lap-1.md', 'lap-1.meta.json'):
-            self.assertEqual((ledger / name).read_bytes(), (fixture / name).read_bytes())
+    def test_configured_lap_rejects_claude_preference(self):
+        reply, meta, _ = self.codex_lap()
+        out = self.save_lap(reply, meta, 'Review', 1)
+        sidecar = out.with_suffix('.meta.json')
+        saved = json.loads(sidecar.read_text())
+        selection = saved['selection']
+        selection['basis']['preferred'] = 'claude'
+        basis = json.dumps(selection['basis'], sort_keys=True, separators=(',', ':')).encode()
+        selection['policy_hash'] = hashlib.sha256(basis).hexdigest()
+
+        # Keep the Markdown and its digest consistent with the wrong preference.
+        data = out.read_bytes().replace(b'preferred_reviewer: codex\n', b'preferred_reviewer: claude\n')
+        out.write_bytes(data)
+        self.assertEqual(check.parse_frontmatter(out)['preferred_reviewer'], 'claude')
+        saved['record_bytes'] = len(data)
+        saved['record_sha256'] = hashlib.sha256(data).hexdigest()
+        state.atomic_json(sidecar, saved)
+        with self.assertRaisesRegex(check.CheckError, 'invalid review selection receipt'):
+            review.verify_lap(out, check)
+
+    def test_stopped_always_receipt_rejects_claude_preference(self):
+        for fallback in ('usage-only', 'never'):
+            with self.subTest(fallback=fallback), self.assertRaisesRegex(ValueError, 'Codex preference'):
+                policy.receipt('claude', fallback, None, 'stop: codex quota',
+                               codex_reviewer='always', cannot_run=None)
 
     def test_measured_claude_stop_and_available_codex_under_both_policies(self):
         with redirect_stderr(io.StringIO()) as messages:
@@ -763,6 +781,7 @@ class CodexReviewerChoice(Repo):
             self.assertEqual(len(matches),1)
             raw=matches[0];manifest=json.loads(raw.read_text())
             probe=manifest['selection_evidence']
+            self.assertNotIn('invocation_cwd', probe)
             self.assertEqual(probe['availability'],'absent')
             self.assertEqual(probe['path'],str(directory))
             self.assertEqual(probe['candidates'],[str(directory/'claude')])
@@ -803,7 +822,7 @@ class CodexReviewerChoice(Repo):
         self.assertNotIn('lap-private-path-sentinel',json.dumps(published))
         review.verify_lap(out,check)
 
-    def test_budget_preflight_always_binding_reuse_and_stop(self):
+    def test_budget_preflight_always_qualifies_codex_binding_and_honors_stop(self):
         import amc_preflight as preflight
         import amc_review_budget as budgets
         self.configure(codex_reviewer='always')
@@ -812,12 +831,11 @@ class CodexReviewerChoice(Repo):
             return 'ok'
         with patch.object(usage,'budget',side_effect=budget), \
                 patch.object(review,'executable_availability',side_effect=AssertionError('Claude probe')), \
-                patch.object(budgets,'qualified',return_value=None), \
                 patch.object(budgets,'qualify',return_value={'receipt':'synthetic','receipt_sha256':'hash'}) as qualify:
             result=preflight.review_budget_preflight(self.root)
             self.assertEqual(result['state'],'qualified')
             self.assertEqual(result['selection']['provider'],'codex')
-            self.assertEqual(qualify.call_args.args[1:],('codex',state.settings(self.root)['reviewer_fallback']))
+            qualify.assert_called_once_with(self.root, 'codex', {'model':'gpt-6.1-sol', 'effort':'xhigh'})
         with patch.object(usage,'budget',return_value='stop: quota'),patch.object(budgets,'qualify',side_effect=AssertionError('Stopped qualification')):
             self.assertEqual(preflight.review_budget_preflight(self.root)['state'],'stopped')
 
@@ -867,7 +885,7 @@ class CodexReviewerChoice(Repo):
 
     def test_ordinary_preflight_records_actual_selected_binding_and_configured_reviewer(self):
         import amc_preflight as preflight
-        config=self.configure(codex_reviewer='always')
+        self.configure(codex_reviewer='always')
         directory=self.root/'docs/supporting/temp/preflight-cwd';directory.mkdir()
         profile={'native_cli':'amc/0.167.2','state':'qualified','source_binding':native.source_binding(),
                  'binding':{'model':'gpt-6.1-sol','effort':'xhigh'},'context_window':475000,'ceiling':600000}
@@ -882,13 +900,13 @@ class CodexReviewerChoice(Repo):
                 patch.object(preflight,'refresh_limits',return_value={'state':'unverified'}), \
                 patch.object(review,'executable_availability',side_effect=AssertionError('Claude lookup')):
             result=preflight.preflight(self.root,'synthetic','normal approval')
-        self.assertEqual(probe.call_args.args[3:5], (config['reviewer']['model'], config['reviewer']['effort']))
+        self.assertEqual(probe.call_args.args[3:5], ('claude-opus-5-5', 'xhigh'))
         self.assertEqual(result['state'],'passed')
-        self.assertEqual(result['reviewer'],config['reviewer'])
+        self.assertEqual(result['reviewer'], {'model':'claude-opus-5-5', 'effort':'xhigh'})
         actual=result['checks']['reviewer']
         self.assertEqual(actual['provider'],'codex')
         self.assertEqual(actual['selection']['route'],'configured')
-        self.assertEqual({key:actual[key] for key in ('model','effort')},config['reviewer_fallback'])
+        self.assertEqual((actual['model'], actual['effort']), ('gpt-6.1-sol', 'xhigh'))
         self.assertEqual(result['checks']['git']['state'],'verified')
 
     def test_continuity_always_excludes_claude_binding_and_history(self):

@@ -117,9 +117,17 @@ class CodexProjectRoots(unittest.TestCase):
     def test_project_files_and_template_resolve_current_skill_and_child_common_first(self):
         section = HOST.read_text().split('## Project files\n', 1)[1].split('\n## ', 1)[0]
         template = (REPO / 'templates/project-agents.md').read_text()
-        host_lookup = section.split('Resolve roots ', 1)[1].split('\n\nWrite the marked AMC section', 1)[0]
+        host_intro, host_body = section.split('Resolve roots ', 1)
+        host_lookup = host_body.split('\n\nWrite the marked AMC section', 1)[0]
         template_lookup = template.split('Resolve roots ', 1)[1].split('\n\n`python3 ', 1)[0]
         self.assertEqual(host_lookup.split(), template_lookup.split())
+        observation = ('In a Codex CLI 0.175.0 test, after a marketplace upgrade and plugin list, '
+                       'the new version was active and the old version directory was gone.')
+        self.assertIn(observation, ' '.join(host_intro.split()))
+        for marker in ('Codex CLI 0.175.0', 'old version directory was gone'):
+            self.assertNotIn(marker, ' '.join(template.split()))
+        self.assertIn('from the active skill again after an update or in a fresh session',
+                      ' '.join(template_lookup.split()))
         for name, text in (('Project files', section), ('project template', template)):
             with self.subTest(document=name):
                 text = ' '.join(text.split())
@@ -129,8 +137,6 @@ class CodexProjectRoots(unittest.TestCase):
                                'replace root tokens only in command lines',
                                'Preserve this lookup paragraph literally'):
                     self.assertIn(phrase, text)
-                for observed in ('Codex CLI 0.175.0', 'marketplace upgrade', 'old version directory was gone'):
-                    self.assertIn(observed, text)
                 self.assertIn('even if', text)
                 self.assertIn('before running', text)
         self.assert_symbolic_roots(template)

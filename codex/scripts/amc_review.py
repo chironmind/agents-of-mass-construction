@@ -778,7 +778,7 @@ def executable_availability(executable='claude', *, details=None):
     # Dispatch obtains an isolated cwd later; controller cwd is never its substitute.
     lookup = os.environ.get('PATH', os.defpath)
     if details is not None:
-        details.update(executable=executable, path=lookup, invocation_cwd=None, candidates=[])
+        details.update(executable=executable, path=lookup, candidates=[])
     names = [executable] if os.path.dirname(executable) else [os.path.join(entry, executable) for entry in lookup.split(os.pathsep)]
     candidates = []
     uncertain = False
