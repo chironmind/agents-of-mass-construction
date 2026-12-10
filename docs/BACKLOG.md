@@ -2422,3 +2422,54 @@ Entries keep their number and never move. Now means needed for the next release.
 ### What is still missing
 - A probe on the current Claude Code: the branch and path the tool makes, and its removal.
 - The tool fact in `claude/AGENTS.md` updated either way.
+
+## B133 · Codex's d0003 follow-ups
+
+- Priority: Now
+- Status: open
+- Date: 2026-12-10
+- Source: docs/supporting/after-d0003/read-in.md (the check of Codex's three briefs, questions 1 and 2); docs/supporting/after-d0003/codex-handover.md
+- Area: codex
+- Plan: docs/supporting/after-d0003/codex-handover.md
+
+### Your words
+- 2026-12-10 · docs/supporting/after-d0003/read-in.md · option you chose
+  > Codex fixes before release (Recommended)
+- 2026-12-10 · docs/supporting/after-d0003/read-in.md · option you chose
+  > Keep it (Recommended)
+
+### What is known
+- Codex built d0003's three Codex briefs on `main`. Every suite passes (common 154, Claude 96, Codex 363, tools 39) and each brief's own `test:` passes, at `f0ffcdf` (`docs/supporting/after-d0003/read-in.md`).
+- The Claude session's check found gaps those tests do not catch, in the phase 2 and phase 3 builds: a Settings sentence about a choice nobody offers, the preferred reviewer an `always` lap records, behaviour beyond the brief, branches only tests reach, a stale offerings line, Claude's icon in Codex's package, the roots text resting on an unobserved update, and six tests weaker than the briefs asked. Each, with its evidence, is in `docs/supporting/after-d0003/codex-handover.md`.
+- The owner's decisions: Codex fixes them before the release, and the release waits for them (question 1). Codex's narrower "Claude cannot run" rule stays: only a `claude` executable proven absent switches the reviewer (question 2).
+- The fixes are in `codex/`, Codex's area: Claude does not edit it. Codex removes this entry and its roadmap item in its last commit.
+
+### What is still missing
+- Codex's plan, its review, the fixes and their tests, recorded in a `docs/supporting/` folder of Codex's own.
+- The Claude session's check of Codex's commits against the handover, and the four suites rerun, before the release is planned.
+
+## B134 · Publishing the Codex package: the README's install text and the release step
+
+- Priority: Now
+- Status: open
+- Date: 2026-12-10
+- Source: docs/supporting/after-d0003/read-in.md (question 3); docs/supporting/codex-d0003-phase-3/review.md (Maintainer wording and remaining boundaries)
+- Area: shared
+- Plan: none
+
+### Your words
+- 2026-12-10 · docs/supporting/after-d0003/read-in.md · option you chose
+  > Backlog entry, Now (Recommended)
+
+### What is known
+- d0003 phase 3's Codex brief built the Codex package route: `codex/scripts/amc_package_release.py` writes branch `codex-package` into a local bare repo, and the repo-root `.agents/plugins/marketplace.json` points at it. It never pushes, fetches or tags; the owner publishes.
+- Codex's proposed wording for the maintainer, word for word (`docs/supporting/codex-d0003-phase-3/review.md` → "Maintainer wording and remaining boundaries"):
+  - README: "once published, add the remote marketplace with `codex plugin marketplace add chironmind/agents-of-mass-construction`, then install with `codex plugin add amc@amc-codex`; link `codex/README.md` for local-clone setup."
+  - AGENTS: "at release, initialize/configure a persistent isolated bare destination under `codex/.package/`, then run `python3 codex/scripts/amc_package_release.py --from <released-commit> --destination codex/.package/release.git`. Commit version metadata before packaging; preserve destination history between releases and prepare any existing published history there first. The builder does not fetch, push or tag; the owner publishes `codex-package` from that destination."
+- Neither is applied. Today the root `README.md` → "Codex edition" installs from a clone's local marketplace (`codex plugin add amc@amc-local`), and `AGENTS.md` → "Branches and releases" says the Codex edition rebuilds and reinstalls its package in the release checkout at each release. Both stay true until the Codex package is published.
+- A change to `AGENTS.md` is a deliverable here (`AGENTS.md` → "How changes are made"). Whichever release first publishes the Codex package needs both texts (question 3).
+
+### What is still missing
+- Whether the next release publishes the Codex package, and in what order with `claude-package`.
+- The route for the `AGENTS.md` step: a deliverable, or the release's own plan.
+- Whether `codex/README.md`'s install text changes with it (Codex's area).

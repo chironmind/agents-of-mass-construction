@@ -44,8 +44,11 @@ Gaps, by brief. "Confirmed" means read in the code at `f0ffcdf`.
   (`codex/scripts/amc_review_records.py:159`, from the receipt's `basis.preferred`). Confirmed.
 - P2-4. Behaviour beyond the brief: the continuity qualification returns `unavailable` when the
   selected reviewer is not Claude, so under a Claude usage stop too
-  (`codex/scripts/amc_review_session.py:624-631`, confirmed); the preflight reuses a saved
-  qualification, no longer passes model and effort, and has a new start message.
+  (`codex/scripts/amc_review_session.py:624-628`, confirmed); `review_budget_preflight` reuses a
+  saved qualification (`codex/scripts/amc_preflight.py:33`); `preflight`'s synthetic review no
+  longer passes model and effort; the lap's start line says "independent Codex reviewer"
+  (`codex/scripts/amc_review.py:921`). The last three were confirmed in `c17618e`'s diff while
+  the handover was written.
 - P2-5. `executable_availability`'s `path` and `cwd` branches (`codex/scripts/amc_review.py:779-797`)
   are reached only by tests: its one production call (`:830`) passes neither. Confirmed.
 - P2-6. Tests weaker than the brief asked:
@@ -63,7 +66,8 @@ Gaps, by brief. "Confirmed" means read in the code at `f0ffcdf`.
 - P3-1. `codex/reference/offerings.md:14` still says "No marketplace publication in this
   iteration". Confirmed.
 - P3-2. The "Project files" roots text rests on an update removing the old install folder,
-  which no record shows observed.
+  which no record shows observed; Codex's plan says cache clean-up "were not exercised"
+  (`docs/supporting/codex-d0003-phase-3/plan.md:25`).
 - P3-3. The package and its identity hash include `claude/.claude-plugin/icon.png`
   (`codex/scripts/amc_package.py:16`, `EXTRA_FILES`). Confirmed.
 - P3-4. Tests: "never `claude-package`" is asserted only on the discovered marketplace file
@@ -73,6 +77,9 @@ Gaps, by brief. "Confirmed" means read in the code at `f0ffcdf`.
 - P3-5. Codex's proposed root `README.md` and `AGENTS.md` wording
   (`docs/supporting/codex-d0003-phase-3/review.md` → "Maintainer wording and remaining
   boundaries") is not applied: question 3.
+
+Codex's follow-ups (questions 1 and 2) are B133, handed over in
+`docs/supporting/after-d0003/codex-handover.md`; Codex's root wording (question 3) is B134.
 
 ## The run notes and the proposals
 
