@@ -214,9 +214,10 @@ On a resolution miss, a successful native version probe retains Claude. Absence 
 both native version ENOENT and strict filesystem proof of missing candidates through
 accessible resolution directories/ancestors. The reason is exactly
 `Claude cannot run: configured executable absent`. Existing non-executable candidates,
-denied access, inaccessible parents, dangling/ambiguous symlinks, invalid cwd or unresolved
-relative/empty PATH entries make a miss indeterminate. Indeterminate retains the Claude
-route and ordinary invocation behavior; diagnostic or finding text never proves absence.
+denied access, inaccessible parents, dangling/ambiguous symlinks, or unresolved relative or
+empty PATH entries make a miss indeterminate. The invocation cwd is unknown during this
+lookup. An indeterminate result retains Claude for the ordinary invocation. Diagnostic or
+finding text never proves absence.
 `review_fallback: never` stops on this absence, measured Claude stop or quota refusal.
 Codex's own measured admission is required on every selected Codex lap; its stop stops.
 A negative verdict, malformed reply, bad metadata, packet overflow, unqualified profile,

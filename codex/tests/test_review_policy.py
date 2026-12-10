@@ -626,6 +626,25 @@ class CodexReviewerChoice(Repo):
         with patch.object(budgets,'cli_version',side_effect=ValueError('ordinary failure')):
             self.assertEqual(review.executable_availability(str(missing)),'indeterminate')
 
+    def test_missing_absolute_and_unresolved_path_entries_retain_claude(self):
+        import amc_review_budget as budgets
+        missing = self.root / 'missing-bin'
+        common = review.load_settings(self.root)
+        for fallback in ('usage-only', 'never'):
+            config = self.configure(review_fallback=fallback)
+            for unresolved in ('relative', ''):
+                lookup = os.pathsep.join((str(missing), unresolved))
+                details = {}
+                with self.subTest(fallback=fallback, unresolved=unresolved), \
+                        patch.dict(os.environ, PATH=lookup), \
+                        patch.object(usage, 'budget', return_value='ok'), \
+                        patch.object(budgets, 'cli_version', side_effect=self.missing_version) as version:
+                    selected = review.select_reviewer(self.root, config, common, evidence=details)
+                    self.assertEqual(details['availability'], 'indeterminate')
+                    self.assertEqual((selected['route'], selected['provider']), ('preferred', 'claude'))
+                    self.assertIsNone(selected['basis']['cannot_run'])
+                    version.assert_not_called()
+
     def test_usable_later_path_entry_wins_over_ambiguous_candidates(self):
         first=self.root/'first';first.mkdir()
         good=self.root/'good';good.mkdir();cli=good/'claude';cli.write_text('#!/bin/sh\n');cli.chmod(0o700)

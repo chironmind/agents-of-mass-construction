@@ -103,8 +103,9 @@ class CodexProjectRoots(unittest.TestCase):
     def test_offerings_names_catalog_and_owner_publication(self):
         row = next(line for line in (REPO / 'reference/offerings.md').read_text().splitlines()
                    if line.startswith('| Native skills/'))
-        for fact in ('local', '.agents/plugins/marketplace.json', 'codex-package', 'owner publishes'):
-            self.assertIn(fact, row)
+        limit = row.strip('|').split('|')[2]
+        for fact in ('local build', '.agents/plugins/marketplace.json', 'codex-package', 'owner publishes'):
+            self.assertIn(fact, limit)
 
     status_command = 'python3 <common-root>/scripts/amc_check.py --host <plugin-root> status --compact'
     absolute_location = re.compile(r"(?<![^\s`'\"(=])(?:~/|/)[^\s`'\"]*")
@@ -276,6 +277,8 @@ class CodexReviewerSettings(unittest.TestCase):
                 'selected provider','binding_record','counter method','host approval'):
             with self.subTest(expected=expected): self.assertIn(expected,text)
         self.assertIn('Claude windows are not read',self.section('Usage'))
+        self.assertIn('invocation cwd is unknown during this lookup', text)
+        self.assertNotIn('invalid cwd', text)
 
 if __name__ == "__main__":
     unittest.main()
