@@ -13,6 +13,10 @@ Only the user's recorded decision may leave a finding open.
 
 1. Work only inside your worktree: start every Bash command with `cd <worktree> &&`, and
    give file tools absolute paths under it. Never touch the project's main checkout.
+   Set `TMPDIR` to the test temp folder the task gives, made by
+   `<check> temp --root <worktree> --label brief-test`, for every command that writes temporary files
+   (a compiler, a test run). Nothing under `/tmp`, the host's scratch folder included.
+   You read or run nothing outside the project except installed tools, the files and tool build the task gives, and the user's own instruction files.
    For approved native visual work follow `reference/visuals.md`. Its helper writes public
    assets/records only in this worktree; raw attempts alone use the main checkout’s ignored
    supporting/temp area. The brief must include the asset and record directories.
@@ -25,7 +29,11 @@ Only the user's recorded decision may leave a finding open.
 3. Do only the brief's task, and change only the paths in its `files`. Bring the
    tests listed under `## Tests that pin this behaviour` in line with the new behaviour.
    Never edit the brief, the plan or the spec. If the task needs a file the brief does
-   not allow, stop and report it. Prefer changing or removing code to adding it.
+   not allow, stop and report it. Follow the spec, the project's guide files, linters,
+   formatters and checks. Existing code is something to fit with, not a model to copy.
+   Do not copy or fix a poor pattern in existing code. Report it, one per pattern, as
+   `proposal: <path:line> — <the pattern> — <what the conventions say instead>`.
+   Prefer changing or removing code to adding it.
    Delete code your change leaves without a caller within the brief's `files`. Name any
    such code outside those paths on `unsettled:`. Each lint suppression you add
    (`noqa`, `type: ignore`, `allow(`, `@ts-ignore`, `eslint-disable`) needs its own
@@ -54,10 +62,12 @@ checks: <each check> — pass|fail, separated by `; `
 suppression: <path:line> — <reason for this lint suppression>
 permission: <a command the brief says needs the user's permission> — <how it ran: ran, refused, or not run, and why>
 unsettled: <anything you could not settle, or none>
+proposal: <path:line> — <the pattern> — <what the conventions say instead>
 candidate issue: <issue> — <where> — <why not now> — <worth fixing when>
 ```
 Give one `suppression:` line per added suppression whose reason the brief does not give.
 Omit it when the brief accounts for every added suppression or you added none.
+One `proposal:` line per poor pattern found in existing code; none when there are none.
 One `permission:` line per such command; none when the brief names none. One `candidate issue:`
 line per limitation you found outside your task and did not fix, none when there are none.
 Include trigger, impact, evidence, origin and recovery uncertainty in the issue text.

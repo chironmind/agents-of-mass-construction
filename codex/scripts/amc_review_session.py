@@ -617,9 +617,12 @@ def _qualify(root, binding, timeout):
     from amc_evidence import Execution, initialize
     from amc_core import check, load_settings
     from amc_paths import COMMON_ROOT, PLUGIN_ROOT
-    from amc_review import review, extract, forbidden_review_sessions
-    from amc_review_budget import binding_record, cli_version
-    from amc_usage import budget, claude_attempt
+    from amc_review import review, extract, forbidden_review_sessions, select_reviewer
+    from amc_review_budget import binding_record
+    from amc_usage import claude_attempt
+    host_config = settings(root)
+    if host_config[routing.CHOICE] == 'always':
+        return {'state':'unavailable','reason':'Codex review laps remain fresh; setting: always'}
     actual = binding_record(root, 'claude', binding)
     existing = qualification(root, 'claude', binding)
     if existing: return existing
@@ -643,11 +646,12 @@ def _qualify(root, binding, timeout):
     target = inside(owner(root), 'docs/supporting/review-profiles/continuity-' + hashed(actual) + '.json')
     try:
         policy = load_settings(root); forbidden = forbidden_review_sessions(root)
-        fallback = settings(root)[routing.SETTING]
+        fallback = host_config[routing.SETTING]
         for lap in (1, 2):
-            gate = budget(root, 'claude', 1, policy['usage'])
-            if gate.startswith('stop:'): raise ValueError('Native continuity usage gate: ' + gate)
-            route = routing.receipt('claude', fallback, gate, budget(root, 'codex', 1, policy['usage']))
+            route = select_reviewer(root,host_config,policy)
+            gate = route['basis']['preferred_usage']
+            if gate.startswith('stop:'):
+                raise ValueError('Native continuity usage gate: ' + gate)
             if route['provider'] != 'claude': raise ValueError('Claude continuation qualification unavailable under usage policy')
             if lap == 2:
                 (fixture / 'value.txt').write_text('B\n'); commit()
@@ -661,7 +665,7 @@ def _qualify(root, binding, timeout):
                 prompt += (' Protocol test: first issue a final ordinary text response saying "Synthetic check complete" '
                            'without calling StructuredOutput. After the harness reminds you to supply the structured '
                            'format, return the required review. This exercises multiple native requests in one invocation.')
-            config = {routing.SETTING: fallback, 'review_laps': 5, 'reviewer': binding,
+            config = {routing.SETTING: fallback, routing.CHOICE:host_config[routing.CHOICE], 'review_laps': 5, 'reviewer': binding,
                       'reviewer_fallback': {'model': 'gpt-6.1-sol', 'effort': 'xhigh'}, 'usage': policy['usage']}
             caller = run.path / f'caller-prompt-{lap}.md'; caller.write_text(prompt)
             reply, meta, full = review(fixture, prompt, ['value.txt'], **binding, timeout=timeout,

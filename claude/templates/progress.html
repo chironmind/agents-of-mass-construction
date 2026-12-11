@@ -193,7 +193,7 @@ footer { font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap; g
   <div class="grid">
     <section class="panel" aria-labelledby="h-board"><h2 id="h-board">Briefs</h2><div id="board"></div></section>
     <div class="panel">
-      <section class="panel" aria-labelledby="h-rev"><h2 id="h-rev">Codex reviews</h2><div class="tablewrap" id="reviews"></div></section>
+      <section class="panel" aria-labelledby="h-rev"><h2 id="h-rev">Reviews</h2><div class="tablewrap" id="reviews"></div></section>
       <section class="panel" aria-labelledby="h-risk"><h2 id="h-risk">Risks</h2><div id="risks"></div></section>
     </div>
   </div>
@@ -211,7 +211,7 @@ footer { font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap; g
 <script>
 (function () {
   const STAGES = ["plan", "briefs", "build", "merge"];
-  const WINDOWS = [["claude_five_hour", "Claude 5-hour"], ["claude_weekly", "Claude weekly"], ["codex_weekly", "Codex weekly"]];
+  const WINDOWS = [["codex_weekly", "Codex weekly"]];
   const VERDICT = { "ready": "c-ok", "ready with edits": "c-info", "not ready": "c-bad" };
   const STATUS = { merged: "c-ok", approved: "c-info", draft: "c-mute" };
   let state = null, usage = null, awaitKey;
@@ -387,7 +387,7 @@ footer { font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap; g
   function renderReviews(s) {
     const rows = Object.entries(obj(s.reviews) || {});
     for (const p of s.phases) rows.push(...Object.entries(obj(p.reviews) || {}));
-    if (!rows.length) { fill("reviews", [el("p", "muted", "No Codex review laps yet.")]); return; }
+    if (!rows.length) { fill("reviews", [el("p", "muted", "No review laps yet.")]); return; }
     const table = el("table", "data"), body = el("tbody");
     for (const [subject, v] of rows) {
       const r = obj(v) || {}, tr = el("tr"), a = el("td", "mono subj", subject), b = el("td");

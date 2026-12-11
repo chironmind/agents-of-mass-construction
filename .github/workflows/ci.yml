@@ -4,6 +4,7 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -22,7 +23,7 @@ jobs:
       - name: Set TMPDIR
         run: echo "TMPDIR=$RUNNER_TEMP" >> "$GITHUB_ENV"
       - name: Install the CLIs
-        run: npm install -g @anthropic-ai/claude-code@2.1.333 @openai/codex@0.172.0
+        run: npm install -g @anthropic-ai/claude-code@2.1.337 @openai/codex@0.174.0
       - name: Common tests
         if: ${{ !cancelled() }}
         run: python3 -m unittest discover -s common/tests

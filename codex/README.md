@@ -4,6 +4,19 @@ Codex plans and builds each deliverable from a spec. Claude reviews the work by 
 (`claude-opus-5-5` at `xhigh`). Use Linux, Python 3.10 or later, Git and authenticated
 Codex and Claude Code CLIs.
 
+## Install from the public marketplace
+
+Add the marketplace, install AMC, and check the plugin list.
+
+```sh
+codex plugin marketplace add chironmind/agents-of-mass-construction
+codex plugin add amc@amc-codex
+codex plugin list --json
+```
+
+The catalog uses a Git URL source with `ref: codex-package`, no `path` and no pinned `sha`.
+Source changes alone do not publish either the catalog or package.
+
 ## Install locally
 
 From this repository's root, run:
@@ -122,3 +135,36 @@ private run archive before cleanup. [Archive operations](reference/host-codex.md
 
 Report worker limitations as candidates. Enter a known issue only with its linked owner
 deferral. Resolve outstanding candidates before closeout.
+
+## Prepare a release package
+
+Commit all version and metadata changes in the release tree first. The owner initializes
+and configures an isolated bare destination under the ignored `codex/.package/` directory,
+with normal identity, signing and the intended remote. Run from this source checkout:
+
+```sh
+python3 codex/scripts/amc_package_release.py --from <released-commit> --destination codex/.package/release.git
+```
+
+The destination must already exist and be bare. Keep it between releases: changed trees
+append to its `codex-package` history, and identical trees keep the existing tip. If that
+branch has already been published, the owner's release preparation must make its current
+history available in this destination first. The builder never fetches, pushes or tags;
+it prints the later owner push command. Publish from the destination only through the
+owner's authorized release route, without a forced push.
+
+The builder reads the selected commit, never working-tree edits. It copies the runtime,
+shared files under `common/`, MIT notice and owner icon, preserving file modes and generating
+the same format-1 hash manifest as the local bundle. Tests, caches, symlinks and submodules
+are excluded or refused. It writes objects and one branch only in the dedicated destination;
+source, origin and other destination refs stay unchanged.
+
+OpenAI's public plugin directory exists (read-only lookup, 2026-12-10). The portable manifest
+includes supported presentation metadata and a package-relative icon for submission.
+Directory verification, dashboard steps, review and publication remain owner actions;
+metadata and offline tests do not certify directory acceptance. See the
+[submission requirements](https://developers.openai.com/plugins/deploy/submission#manifest-fields).
+
+Installed bundles keep symbolic roots in project guidance and resolve the currently active
+skill again after updates. Source checkouts retain absolute roots. See
+[Project files](reference/host-codex.md#project-files).

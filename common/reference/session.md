@@ -57,15 +57,16 @@ docs/
    the stages' settings (`stage-common.md` → "Setup").
 2. `amc:intake` only: read `<common-root>/GLOSSARY.md`.
 3. Set up usage as `<host>` → "Usage" says, before anything runs the usage gate: it is
-   idempotent, and it repairs a setup whose script moved (the vendor split, 2026-11-06).
+   idempotent.
 
 ## Reviewer preflight
 
 Check that the reviewer can run before the first stage's work, as `<host>` → "Review lap"
 says (its preflight), as one Bash call with
 nothing else in it: any other command in the same call can get the whole call refused. If
-it fails, stop and tell the user that AMC v1 requires the reviewer and what failed. Do
-nothing else.
+it fails, stop only when `<host>` → "Review lap" names no other reviewer for the failure: tell
+the user that AMC v1 requires the reviewer and what failed, and do nothing else. Otherwise
+tell the user what failed and who takes the laps, and go on.
 
 ## Project setup
 
@@ -85,8 +86,8 @@ the user's answers (`settings.md` → "Write the settings").
    alone as `settings: unchanged by user`.
 5. `AGENTS.md` from `<plugin-root>/templates/project-agents.md`, and the host's pointer file
    from its template (`<host>` → "Project files"), at the project root, with `<project>`
-   replaced by the repository's name, `<plugin-root>` by the plugin root and `<common-root>` by
-   the common root. For
+   replaced by the repository's name, `<plugin-root>` and `<common-root>` as
+   `<host>` → "Project files" says. For
    each:
    - missing: write it from its template;
    - it has AMC's section, between `<!-- AMC:START -->` and `<!-- AMC:END -->` (or, written

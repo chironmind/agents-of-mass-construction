@@ -3,36 +3,73 @@
 import argparse
 import hashlib
 import json
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 import shutil
 from amc_paths import COMMON_ROOT, PLUGIN_ROOT
 
 HOST_FILES = ('plugin.json', 'defaults.json', 'codex-defaults.json', 'CHARTER.md',
-              'GLOSSARY.md', 'AGENTS.md', 'README.md', 'PROPOSALS.md', 'origin.json')
+              'GLOSSARY.md', 'AGENTS.md', 'README.md', 'PROPOSALS.md', 'origin.json', 'assets/amc.png')
 HOST_DIRS = ('skills', 'agents', 'reference', 'templates', 'scripts')
 SHARED_FILES = ('CHARTER.md', 'GLOSSARY.md', 'PROPOSALS.md', 'defaults.json', 'demo/rough-idea.md')
 SHARED_DIRS = ('reference', 'templates', 'schemas', 'scripts')
 MARKER = 'amc-package.json'
 
 
+def package_path(source):
+    """Map a repository-relative runtime input to its portable package path."""
+    path = PurePosixPath(source)
+    if (path.is_absolute() or path.as_posix() != source or '..' in path.parts
+            or '\\' in source or not source):
+        raise ValueError('Unsafe package input path: ' + source)
+    if '__pycache__' in path.parts or path.suffix == '.pyc':
+        return None
+    if source == 'LICENSE':
+        return source
+    for prefix, files, dirs, target_prefix in (('codex/', HOST_FILES, HOST_DIRS, ''),
+                                              ('common/', SHARED_FILES, SHARED_DIRS, 'common/')):
+        if source.startswith(prefix):
+            relative = source.removeprefix(prefix)
+            if relative in files or relative.split('/')[0] in dirs:
+                return target_prefix + relative
+    return None
+
+
+def manifest_record(hashes):
+    """The same format-1 file map and digest for local and committed-tree bundles."""
+    files = dict(sorted(hashes.items()))
+    return {'format': 1, 'files': files,
+            'hash': hashlib.sha256(json.dumps(files, sort_keys=True).encode()).hexdigest()}
+
+
+def checked_file(path, root):
+    if (not path.resolve().is_relative_to(root.resolve())
+            or any(parent.is_symlink() for parent in (path, *path.parents)
+                   if parent == root or parent.is_relative_to(root))):
+        raise ValueError('Runtime input escapes its root or is a symlink: ' + str(path))
+    if not path.is_file():
+        raise ValueError('Missing runtime input: ' + str(path))
+    return path
+
+
 def inputs(host=PLUGIN_ROOT, common=COMMON_ROOT):
-    for root, prefix, files, dirs in ((host, '', HOST_FILES, HOST_DIRS),
+    host, common = Path(host), Path(common)
+    for root, prefix, files, dirs in ((host, 'codex/', HOST_FILES, HOST_DIRS),
                                       (common, 'common/', SHARED_FILES, SHARED_DIRS)):
         paths = [root / name for name in files]
         paths += [p for name in dirs for p in (root / name).rglob('*')
-                  if p.is_file() and '__pycache__' not in p.parts and p.suffix != '.pyc']
+                  if p.is_file() or p.is_symlink()]
         for path in sorted(paths):
-            if path.is_symlink() or not path.resolve().is_relative_to(root.resolve()):
-                raise ValueError('Runtime input escapes its root: ' + str(path))
-            if not path.is_file():
-                raise ValueError('Missing runtime input: ' + str(path))
-            yield prefix + path.relative_to(root).as_posix(), path
+            target = package_path(prefix + path.relative_to(root).as_posix())
+            if target is not None:
+                yield target, checked_file(path, root)
+    bundled = common.resolve() == (host / 'common').resolve()
+    license_root = host if bundled else host.parent
+    yield 'LICENSE', checked_file(license_root / 'LICENSE', license_root)
 
 
 def manifest(host=PLUGIN_ROOT, common=COMMON_ROOT):
-    files = {name: hashlib.sha256(path.read_bytes()).hexdigest() for name, path in inputs(host, common)}
-    return {'format': 1, 'files': files,
-            'hash': hashlib.sha256(json.dumps(files, sort_keys=True).encode()).hexdigest()}
+    return manifest_record({name: hashlib.sha256(path.read_bytes()).hexdigest()
+                            for name, path in inputs(host, common)})
 
 
 def identity():

@@ -9,8 +9,8 @@ this host's tools.
 ## Plugin root
 
 The entry point's `Plugin root:` line gives it, and its `Common root:` line gives the shared
-files' root, `${CLAUDE_PLUGIN_ROOT}/../common`: `--plugin-dir` loads the plugin in place, so
-the folder next to it is there. Claude Code substitutes `${CLAUDE_PLUGIN_ROOT}` on both lines,
+files' root, `${CLAUDE_PLUGIN_ROOT}/../common` in place (`--plugin-dir` loads the plugin where it is, so
+the folder next to it is there); in the marketplace package it is `${CLAUDE_PLUGIN_ROOT}/common`. Claude Code substitutes `${CLAUDE_PLUGIN_ROOT}` on both lines,
 and `$ARGUMENTS` with the command's argument. Both are
 substituted in `SKILL.md` and agent text only: not in files read later, and they are not Bash
 environment variables. So the shared procedures use `<plugin-root>`, `<common-root>` and "the
@@ -23,8 +23,8 @@ here (the skills in `skills/`); `<check> status` gives `next` in that form.
 This session writes nothing under `/tmp`, the scratchpad directory Claude Code names
 included: by default it is `/tmp/claude-<uid>/<project>/<session>/scratchpad`. Its
 scratch is the folder `<check> temp` makes, as the procedures say; an `ArtifactData` read
-returns its document inline when given no `out_dir`. Each agent's file says what it may
-write; only the designer uses the scratchpad, for its Artifact files. Claude Code's own
+returns its document inline when given no `out_dir`. No agent uses the scratchpad; each agent's file says what it may
+write. Claude Code's own
 files there, such as a background command's output, stay where it puts them and are read
 there.
 
@@ -37,11 +37,11 @@ where a question lets the user tick several (`settings.md`).
 ## Subagent
 
 - An Agent call with `subagent_type` `amc:amc-<role>`: `amc:amc-writer`, `amc:amc-builder`,
-  `amc:amc-checker`, `amc:amc-scout`, `amc:amc-designer` (the plugin's `agents/`).
+  `amc:amc-checker`, `amc:amc-scout`, `amc:amc-designer`, `amc:amc-reviewer` (the plugin's `agents/`).
 - It passes `model` and `effort` as the procedure gives them, and `description`
   as `<start>: <role> <model>/<effort>[ <brief>]`: `<start>` exactly as the procedure
   gives it (`amc <stage>[ phase <N>]`, or `amc intake`); `<role>` the agent's (`writer`,
-  `checker`, `builder`, `scout`, `designer`); `<model>` and `<effort>` the values it
+  `checker`, `builder`, `scout`, `designer`, `reviewer`); `<model>` and `<effort>` the values it
   passes; `<brief>` the brief's `wave-<M>/<slug>` when the task is about one brief (its
   writer, checker or builder, a fix's too), otherwise nothing. For example
   `amc build phase 2: builder opus/high wave-3/parse-config`. Token use is attributed by
@@ -61,9 +61,25 @@ returns a new final message.
 
 ## Review lap
 
-- Preflight: `codex --version` and `codex login status`; both must succeed. A preflight
-  result is never reused: it runs at the start of every run.
-- The usage gate: `<check> budget --codex-laps 1`.
+- **Who reviews.** `claude_reviewer` from the settings: `fallback` or `always`. With `always`,
+  every lap is the Claude reviewer's, reason `setting: always`; the Codex preflight and
+  `budget --codex-laps` are not run. With `fallback`, Codex takes each lap; the Claude reviewer
+  takes a lap for the first of these that holds, one reason per lap:
+  1. the preflight failed (`codex --version` or `codex login status`): then every lap of the
+     run is the Claude reviewer's, with no `budget --codex-laps`; reason
+     `Codex cannot run: <failed command and exit>`;
+  2. `<check> budget --codex-laps 1` prints `stop:`: no `codex exec` runs; reason
+     `usage stop: <stop line>`;
+  3. the lap's `codex exec` exits non-zero; reason `Codex cannot run: <failed command and exit>`.
+
+  An invalid reply or metadata stays a blocker (`stage-common.md` → "Review lap", step 3),
+  never a trigger.
+- **Preflight.** `codex --version` and `codex login status`; both must succeed. A preflight
+  result is never reused: it runs at the start of every run. Under `always` this host names
+  no preflight. Under `fallback` a failed preflight is not a stop (`session.md` → "Reviewer
+  preflight"): the run tells the user what failed and that the Claude reviewer takes the laps,
+  and goes on.
+- The usage gate for a Codex lap: `<check> budget --codex-laps 1`.
 - A lap, with the filled prompt in `$P`, from `<dir>` (the project root, or the brief's
   worktree for a change):
   `codex exec --json -s read-only -C <dir> -m gpt-6-astra -c model_reasoning_effort=xhigh -c model_context_window=500000 --output-schema <common-root>/schemas/review.schema.json -o "$P.json" - < "$P" > "$P.events"`
@@ -76,8 +92,23 @@ returns a new final message.
   edition.
 - A lap past the limit needs only the user's recorded answer (`stage-common.md` → "Review
   lap", step 6). This host keeps no record for it.
-- No fallback reviewer. When the usage gate prints `stop:`, the run saves its work and
-  stops (`stage-common.md` → "Stopping").
+- **The Claude reviewer.** A fresh `amc:amc-reviewer` Agent call per lap ("Subagent": role
+  `reviewer` in its `description`, model and effort from `roles.reviewer`), never continued,
+  never the orchestrator or an agent that wrote, built or checked the work. Its task gives the
+  filled prompt `$P`, the directory under review (`<dir>`: the project root, or the brief's
+  worktree for a change), the reply path `$P.json` and
+  `<common-root>/schemas/review.schema.json`. It writes only `$P.json` and ends with
+  `reply: <path>`.
+- **Said and recorded.** One chat line per Claude lap:
+  `Claude reviewer takes lap <k> of <subject>: <reason>`. The lap's metadata is
+  `<check> claude-meta --agent <id> --out "$P.meta.json"`, `<id>` being the `agentId:` in the
+  Agent result's text; on `FAIL`, ask the user (a blocker) with that line. The `--summary` of
+  `<check> review` starts `Claude reviewer (<reason>): `. Reasons: `setting: always`,
+  `Codex cannot run: <failed command and exit>`, `usage stop: <stop line>`.
+- **Usage gate for a Claude lap.** `<check> budget --role reviewer --count 1`, run in place of
+  `budget --codex-laps 1`: it prints `unknown …`, exits 0 and appends the ledger record.
+- **Neither can review.** When the Agent call fails or leaves no `$P.json`, the run saves its
+  work and stops (`stage-common.md` → "Stopping").
 
 ## Versions
 
@@ -105,27 +136,29 @@ when the status it shows was generated.
 
 ## Usage
 
-- Claude's 5-hour and weekly windows come from the status line: run
-  `python3 <plugin-root>/scripts/amc_statusline.py --install`.
-  - `installed`: tell the user once that `statusLine` was added to `~/.claude/settings.json`,
-    outside the repo, and that deleting that key undoes it.
-  - `present`: nothing.
-  - `updated`: the AMC status line named a moved script; tell the user once that it now runs
-    this one (`~/.claude/settings.json`).
-  - `other`: tell the user once that the usage gate will report Claude's windows as unknown
-    unless their status line also writes `~/.claude/amc-usage.json`.
-  - `FAIL`: say what failed and carry on.
+- Claude's 5-hour and weekly windows are unknown: AMC reads and writes nothing for them and
+  changes nothing in `~/.claude`.
+- Notice, once per run (the first time the usage gate runs in a run): when
+  `~/.claude/settings.json`'s `statusLine` command names `amc_statusline.py`, tell the user once
+  that AMC no longer uses it, and that deleting that `statusLine` key and
+  `~/.claude/amc-usage.json` removes it; AMC changes neither. Read only that one key of that
+  file; if the file or key is missing or unreadable, say nothing.
 - The usage gate (`stage-common.md` → "Usage gate"): for a batch,
-  `<check> budget --role <role> --count <n>`; before a review lap, `<check> budget --codex-laps 1`.
+  `<check> budget --role <role> --count <n>`; before a review lap, `<check> budget --codex-laps 1`
+  for a Codex lap and `<check> budget --role reviewer --count 1` for a Claude lap ("Review lap"
+  says which).
   It prints `ok`, `unknown …` (the windows it could not read),
   `fits <k> of <n>: <window> <pct>% resets <time>` (only k of the batch fit that window; exit 0)
   or `stop: <window> <pct>% resets <time>` (exit 1). A role's cost per launch, or a lap's, is
-  the settings' `usage.default_spawn_pct` or `default_lap_pct` until 10 of its launches or laps
+  the settings' `usage.default_lap_pct` until 10 of its launches or laps
   are measured on that window. A measurement whose next ledger record came more than 5 hours
   later is not counted.
-- `<check> budget` reads the status-line snapshot, its own ledger and Codex's
+- `<check> budget` reads its own ledger and Codex's
   session files under `~/.codex/sessions/`. `<check> usage [--from T] [--to T]`, the token report, runs only when
   the user asks; it also reads the session transcripts under `~/.claude/projects/`.
+- `<check> claude-meta` reads one file, the reviewer subagent's `agent-<id>.jsonl` under
+  `~/.claude/projects/<slug>/*/subagents/`, as `stage-common.md` → "Run boundary" allows: "the
+  reviewer's session files, for the usage gate and a lap's metadata".
 
 ## Approval
 
@@ -158,7 +191,8 @@ its stage (`stage-documents.md` → "Approval"): there the dialog is the stop's 
    On approval: read <common root>/reference/session.md and follow "The loop" for
    <next command> from step 1; after its "Setup", check the Deliverable line as the host
    file's "Clear" says. If the amc:amc-* agents are not available, tell the user to
-   restart with `claude --plugin-dir <plugin root>` and type <next command>.
+   restart with plain `claude` (marketplace install, `amc@amc`) or `claude --plugin-dir
+   <plugin root>` (local copy) and type <next command>.
    ```
    `Deliverable:` is the `id` from `<check> context` (`none` before the first deliverable):
    the scope this stage ran in. The fresh context compares it with
@@ -198,6 +232,11 @@ The design step's host actions are `host-claude-intake.md` → "Design".
 
 - The host's pointer file is `CLAUDE.md`, from `<plugin-root>/templates/project-claude.md`:
   it points to `AGENTS.md` and adds what only Claude Code needs.
+- A root inside Claude Code's `plugins/cache/` (a marketplace install) never has its resolved
+  path written into a project file: setup writes the literal text `<installPath of amc@amc in
+  claude plugin list --json>` for `<plugin-root>` and `<that installPath>/common` for
+  `<common-root>`, and the agent resolves it when it runs a command. A local copy's
+  (`--plugin-dir`) roots are the absolute paths.
 - The project settings: `.claude/settings.json` at the project root has
   `"showClearContextOnPlanAccept": true`, which adds the `Yes, clear context …` option to plan
   mode's approval that each stage ends with ("Clear"). Add the key, keeping every other key;
@@ -210,8 +249,19 @@ The design step's host actions are `host-claude-intake.md` → "Design".
 
 ## Settings
 
-This host has no settings of its own to ask about and no overlay on `<check> settings`: the
-progress page's `progress_url` is written by project setup ("Progress page"), never asked.
+This host's own settings are `claude_reviewer` and `roles.reviewer`, asked as `settings.md` →
+"The questions" step 1 says: offered as `reviewer` in "Which to change"; then one question
+each, the current value first, ` (Recommended)` on the default:
+- "Who reviews each lap?": `fallback`, the default (Codex; the Claude reviewer when Codex
+  cannot run or the usage gate stops it), or `always` (the Claude reviewer every lap; Codex
+  neither checked nor run).
+- "The Claude reviewer's model and effort": `roles.reviewer` from the settings' `models` and
+  `efforts`; default `opus`/`xhigh`.
+
+They are written as `settings.md` → "Write the settings" says: only a changed key,
+`claude_reviewer` at `amc.json`'s top level, `reviewer` under its `roles`; `<check> settings`
+validates them. This host has no overlay on `<check> settings`: the progress page's
+`progress_url` is written by project setup ("Progress page"), never asked.
 
 ## Models
 

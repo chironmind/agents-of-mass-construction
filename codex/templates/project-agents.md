@@ -12,6 +12,19 @@ summary: How <project> is built - with AMC: what to read first, where the record
 decision is in committed markdown. AMC's charter asks for this section.
 Codex orchestrates and builds; Claude independently reviews its documents and code.
 
+Resolve roots before writing the project block and before running its commands. Start from the
+currently installed AMC skill at `skills/<stage>/SKILL.md` and ascend to its plugin root.
+Check for a valid `common/` child first (it must contain `scripts/amc_check.py` and `CHARTER.md`).
+When it exists, this is a built/installed bundle, even if a valid sibling `../common` also exists:
+keep the literal `<plugin-root>` and `<common-root>` tokens in command lines. Resolve `<plugin-root>`
+from the active skill again after an update or in a fresh session, then `<common-root>` as its
+`common/` child. Never guess the newest cache folder or reuse an earlier session's root.
+Only if no valid child exists and a valid sibling `../common` exists, this is the source checkout:
+replace root tokens only in command lines with the absolute plugin and sibling common roots,
+because updates do not remove that chosen checkout folder. Preserve this lookup paragraph literally
+for either layout. With neither valid layout, stop as an incomplete package.
+Quote the resolved paths before running status or other commands.
+
 `python3 <common-root>/scripts/amc_check.py --host <plugin-root> status --compact`, from the project root, prints the
 active phase (`active_phase`, N below) and `next`, the command that continues the work.
 The `deliverable` field gives the active ID and title, or null before intake.

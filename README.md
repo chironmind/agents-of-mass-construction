@@ -1,3 +1,5 @@
+![AMC: two robots build blocks and eat tokens](docs/images/readme-banner.jpg)
+
 # AMC
 
 Builder of worlds, devourer of tokens
@@ -21,7 +23,20 @@ Git, Python 3, Claude Code and the Codex CLI, both signed in.
 
 ## Claude Code edition
 
-Clone `https://github.com/chironmind/agents-of-mass-construction`. From your project's root
+Install from the marketplace:
+
+```
+/plugin marketplace add chironmind/agents-of-mass-construction
+/plugin install amc@amc
+```
+
+or in one step:
+
+```
+/plugin install amc --marketplace chironmind/agents-of-mass-construction
+```
+
+Or use a local copy: clone `https://github.com/chironmind/agents-of-mass-construction`. From your project's root
 run:
 
 ```sh

@@ -8,7 +8,8 @@ summary: The AMC repo - its areas (common/, claude/, codex/, tools/), who may ed
 AMC is a plugin for spec-driven development with an audit trail, in two editions: the Claude
 Code edition (`claude/`: Claude builds, Codex reviews) and the Codex edition (`codex/`:
 Codex builds, Claude is the preferred reviewer). The Claude edition reviews each lap with a fresh Codex
-session and no other reviewer (`claude/CHARTER.md`); the Codex edition's reviewer route is its own
+session, or with the Claude reviewer when Codex cannot run, the usage gate stops it or the settings choose it
+(`claude/CHARTER.md`); the Codex edition's reviewer route is its own
 (`codex/reference/host-codex.md` → "Review lap"). Every decision stays queryable in committed markdown.
 **`common/CHARTER.md` is the authority**; each edition's addendum (`claude/CHARTER.md`,
 `codex/CHARTER.md`) says how its host meets the rules and adds none. `common/GLOSSARY.md`
@@ -23,7 +24,7 @@ the charter and the addenda.
 | `claude/` | The Claude Code edition: its plugin root (manifest, skills, agents), host file, addendum, host scripts and tests | Claude only | `claude/AGENTS.md` |
 | `codex/` | The Codex edition: its package, host file, addendum, scripts and tests | Codex only | `codex/AGENTS.md` |
 | the repo root, `docs/` | This file, `CLAUDE.md`, the backlog (`docs/BACKLOG.md`), the known issues, the templates for both (`docs/templates/`) and the records of how the plugin was decided | both vendors | this file |
-| `tools/` | Tools for working on this repo, not part of either edition: the backlog check (`backlog.py`) and its tests, and the leak check (`leak-check.sh`) and its test | both vendors | this file |
+| `tools/` | Tools for working on this repo, not part of either edition: the backlog check (`backlog.py`) and its tests, the leak check (`leak-check.sh`) and its test, the package-branch builder (`release_package.py`) and its test, and the marketplace file's test (`test_marketplace.py`) | both vendors | this file |
 
 - Claude never edits `codex/` and Codex never edits `claude/`; either may read the other's
   area. `.claude/settings.json` denies Claude's Edit and Write tools in `codex/`.
@@ -37,7 +38,8 @@ the charter and the addenda.
   folders. A deliverable's records are where the process puts them, under
   `docs/deliverables/<id>-<slug>/`.
 - How an edition reaches `common/` is its own: the Claude edition loads in place
-  (`claude --plugin-dir ~/Projects/amc/claude`) and reads `../common`; the check script
+  (`claude --plugin-dir ~/Projects/amc/claude`) and reads `../common`, or installs from the
+  marketplace's package branch, where `common/` is inside the plugin root; the check script
   takes `--host <plugin root>`, which adds that edition's `defaults.json` and the hooks in its
   `scripts/amc_host.py` (`COMMAND_PREFIX`, `register`, `usage_status`, `effective_settings`,
   `git`). A command `register` returns under a common command's name wraps that command and
@@ -120,7 +122,14 @@ reviewed plan, as its guide says. Each release is tried on other projects.
 - After the merge, `main` is fast-forwarded to it, so `release` stays in `main`'s history.
 - At each release, the Codex edition rebuilds its package in the release checkout and
   reinstalls it (`codex/README.md` → "Install locally"). The Claude edition loads the
-  release checkout in place.
+  release checkout in place, or installs from the marketplace.
+- To publish the Claude package (branch `claude-package`): bump `version` in
+  `claude/.claude-plugin/plugin.json` by hand and commit it into the release candidate before
+  its merge (users get a change only when `version` changes; the script packages the committed
+  tree, so an uncommitted or later bump is left out). After the release merge, `git fetch`,
+  run `python3 tools/release_package.py --from origin/release` (the fetched `origin/release`
+  holds the bump), then `git push origin claude-package`; the maintainer pushes. The script
+  writes the local branch only: it never pushes, fetches or tags.
 
 ## Commands
 
@@ -131,6 +140,7 @@ python3 -m unittest discover -s common/tests     # the common checks
 python3 -m unittest discover -s claude/tests     # the Claude edition
 python3 -m unittest discover -s codex/tests      # the Codex edition
 python3 -m unittest discover -s tools            # the backlog check
+python3 tools/release_package.py --from <ref>    # build the claude-package branch locally
 python3 tools/backlog.py list                    # open work by priority
 python3 tools/backlog.py check                   # validate the backlog after every edit of it
 bash tools/leak-check.sh                         # paths and personal data out of tracked files
@@ -142,9 +152,9 @@ home folder; never an absolute home path, the user name, an email other than a G
 address, or another project's name, in prose too; the leak check passes an ordinary-word
 folder name in prose, so this line is what keeps it out.
 
-Run every suite with `TMPDIR` outside `/tmp` and outside this repo (on this machine
-`~/Projects/amc-probes/<dir>`, removed after). A test that needs a folder outside any
-repository fails when `TMPDIR` is inside this one.
+Run every suite with `TMPDIR` set to a `<check> temp` folder
+(`T="$(python3 common/scripts/amc_check.py temp --label <x>)"`), nothing under /tmp; no suite
+needs a folder outside the repository.
 
 Each edition's own commands (validate, load) are in its guide.
 

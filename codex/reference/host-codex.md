@@ -69,6 +69,14 @@ after restoring a stable phase boundary, obtain a fresh scoped continuation deci
 Conflicting native choice responses remain unapplied and require a fresh correlated
 answer; never forward their raw approval label as an authorized native choice.
 
+For an issue-route pick, ask one question with only the notes numbered in it: file none, all, or some.
+Offer native selections or named choices for none, all and some; some supplies typed numbers
+for the notes in that same question. Tell terminal users that bare numbers select notes and
+named all/none are available. Record the raw answer verbatim and read typed numbers from it
+as the pick, independently of numbered-menu matching or the selected option ID: raw `2`
+picks note 2. This is not an authorization answer. Retain native none/all/some selections;
+the authorization-question rules above still apply to ordinary authorization questions.
+
 ## Approval
 
 For every approval, including a phase merge, follow
@@ -100,6 +108,9 @@ bounded inputs. These files are instructions, not automatically registered custo
 Use task names `amc_<role>_<slug>`, where role is writer, design_writer, checker, scout or
 builder. The description includes stage and phase. Give the role's absolute worktree
 path and require every shell command to use that directory; native spawn does not set cwd.
+For a builder, create its test temp folder with `<check> temp --root <worktree> --label brief-test`,
+give its path in the task and require the builder to set `TMPDIR` to it
+(`<common-root>/reference/stage-common.md` → "Run boundary").
 Create builder worktrees yourself from the phase branch, as the build procedure says.
 Dispatch only up to the host's actual available concurrency, budgeting that batch's count.
 In ordinary chat first run `amc_usage.py --root <project> identity`. It verifies the exposed
@@ -173,15 +184,47 @@ It checks Git scope, configured signing, account readings, verified thread ident
 tiny synthetic request through the selected review route. No project documents are sent by the probe. Record unverified
 capabilities; required Git/signing/reviewer failures stop before the interview. Do not change
 global permissions, signing or authentication to make a check pass. Version/login/effort-status
-alone do not prove connectivity (demo run 5). Reuse the saved preflight for unchanged setup;
-repeat when the package, host route or reviewer binding changes. Compare the saved package_hash
+alone do not prove connectivity (demo run 5). Reuse the saved preflight only for the current package, host route, reviewer choice,
+selected provider/route and actual selected binding. Recompute selection after a choice or
+`reviewer_fallback` change and repeat preflight if selection or binding differs. Budget
+qualification reuses only a matching full `binding_record`, including the counter method;
+otherwise qualify that binding. Settings changes preserve unrelated immutable profile
+receipts and historical lap evidence. The top-level preflight `reviewer` remains the configured
+Claude binding; `checks.reviewer` records the actual provider, selection and model/effort. Compare the saved package_hash
 with `python3 <plugin-root>/scripts/amc_package.py --identity`: it covers actual host and
 common runtime bytes, including an installed bundle; a common-only change invalidates reuse. Every real lap still validates
-the actual request. Prefer claude-opus-5-5 / xhigh. With `review_fallback: usage-only` in `amc-codex.json`,
-a measured Claude usage stop or explicit native quota refusal may select a fresh independent
-Codex reviewer, configured separately by `reviewer_fallback` (gpt-6.1-sol / xhigh by default).
-`review_fallback: never` preserves a strict cross-provider stop. A negative verdict,
-authentication error, malformed reply or packet overflow is never a fallback trigger.
+the actual request. Prefer claude-opus-5-5 / xhigh by default.
+
+With `codex_reviewer: always` in `amc-codex.json`, a fresh independent Codex reviewer takes
+every lap with binding `reviewer_fallback` (gpt-6.1-sol / xhigh by default), route `configured`
+and reason `setting: always`. This direct choice takes precedence over `review_fallback: never`.
+A measured Codex usage stop still stops and retains an attempt without a model call.
+New always laps and selection probes do not inspect Claude's executable, windows, profile,
+continuity binding or history and do not start Claude. Existing prior-attempt recovery and
+pending-result guards may read retained Claude records/history: import a completed result
+without another call; a live or indeterminate prior attempt stops before new selection.
+Codex review laps remain fresh, with continued canonical numbering and carried findings.
+
+With the default `codex_reviewer: fallback`, `review_fallback: usage-only` permits a measured
+Claude usage stop, explicit native quota refusal, or positive pre-dispatch proof that its
+configured executable is absent to select Codex. Measure Claude first: its stop wins and
+skips executable/version probing. Otherwise use tri-state executable resolution: any usable
+executable on the effective invocation PATH is present, even after an unusable candidate.
+On a resolution miss, a successful native version probe retains Claude. Absence requires
+both native version ENOENT and strict filesystem proof of missing candidates through
+accessible resolution directories/ancestors. The reason is exactly
+`Claude cannot run: configured executable absent`. Existing non-executable candidates,
+denied access, inaccessible parents, dangling/ambiguous symlinks, or unresolved relative or
+empty PATH entries make a miss indeterminate. The invocation cwd is unknown during this
+lookup. An indeterminate result retains Claude for the ordinary invocation. Diagnostic or
+finding text never proves absence.
+`review_fallback: never` stops on this absence, measured Claude stop or quota refusal.
+Codex's own measured admission is required on every selected Codex lap; its stop stops.
+A negative verdict, malformed reply, bad metadata, packet overflow, unqualified profile,
+authentication error, generic preflight/command failure, arbitrary nonzero exit, timeout,
+interruption or indeterminate completion is never a fallback trigger. There is no transfer
+after a host approval denial. Preserve the destination/payload announcement, scoped
+authorization and normal host approval flow for every selected provider.
 After upgrading a project with `review_fallback` in `amc.json`, run
 `python3 <plugin-root>/scripts/amc_manage.py --root <project> init` from the clean main
 checkout once the current stage has released the run lock and the build has removed every
@@ -205,6 +248,11 @@ no Codex sidecar belongs to the Claude edition. For a
 fresh project the settings loader supplies defaults until setup commits them. This setup
 is idempotent; don't rerun it on expected uncommitted intake answers. Register native
 identity as "Subagent" says. There are no status-line hooks to install.
+
+With `codex_reviewer: always`, Claude windows are not read for a new review or selection
+probe, and no Claude session is started. Check the selected Codex reviewer's own admission;
+a known stop stops even with `review_fallback: never`. Prior-attempt recovery and guards
+retain their existing record/history reads.
 
 Controller: call `amc_usage` with provider `codex` for the actual worker batch or `claude`
 for a lap, and `count`. It refreshes native account windows and returns `decision` plus timestamped `windows`.
@@ -382,6 +430,22 @@ the helper enforces that isolation. Binary images are linked evidence, never cla
 The pointer file is AGENTS.md itself. Missing project settings are committed as
 `settings: initialize Codex edition`; see "Host-specific files" for the setup boundary.
 
+In a Codex CLI 0.175.0 test, after a marketplace upgrade and plugin list, the new version
+was active and the old version directory was gone.
+
+Resolve roots before writing the project block and before running its commands. Start from the
+currently installed AMC skill at `skills/<stage>/SKILL.md` and ascend to its plugin root.
+Check for a valid `common/` child first (it must contain `scripts/amc_check.py` and `CHARTER.md`).
+When it exists, this is a built/installed bundle, even if a valid sibling `../common` also exists:
+keep the literal `<plugin-root>` and `<common-root>` tokens in command lines. Resolve `<plugin-root>`
+from the active skill again after an update or in a fresh session, then `<common-root>` as its
+`common/` child. Never guess the newest cache folder or reuse an earlier session's root.
+Only if no valid child exists and a valid sibling `../common` exists, this is the source checkout:
+replace root tokens only in command lines with the absolute plugin and sibling common roots,
+because updates do not remove that chosen checkout folder. Preserve this lookup paragraph literally
+for either layout. With neither valid layout, stop as an incomplete package.
+Quote the resolved paths before running status or other commands.
+
 Write the marked AMC section from `templates/project-agents.md` to missing `AGENTS.md`.
 For an existing unmarked file, ask before appending; preserve owner text
 and existing `CLAUDE.md`. No CODEX.md, global config, status-line hooks or auto-policy edits.
@@ -396,7 +460,12 @@ remove only the verified temporary evidence under the user's cleanup authority (
 ## Settings
 
 Offer orchestrator model/effort, reviewer model/effort and execution mode alongside the
-common settings choices. Current/default values come from amc-codex.json/codex-defaults.json;
+common settings choices. Ask "Who reviews each lap?" with the current value first:
+`fallback (Recommended)` (default: prefer Claude; Codex takes a lap under the fallback
+policy) or `always` (a fresh independent Codex reviewer every lap). Persist only an answered
+choice as `codex_reviewer` in `amc-codex.json`, never in `amc.json` and never as a value of
+`review_fallback` (which stays `usage-only|never`). `reviewer_fallback` is Codex's model/effort
+binding; `reviewer` is Claude's. Offer Codex's binding when selected. Current/default values come from amc-codex.json/codex-defaults.json;
 write only answered changes to the sidecar and commit it with their decision records.
 Shared keys remain in amc.json; never persist the effective one-shot stop overlay. Changing
 execution bindings revokes the existing grant. Guided mode restores raw stops; one-shot

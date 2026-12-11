@@ -13,11 +13,15 @@ precedence. Only the maintainer changes this addendum.
   effort for the orchestrator, `claude-opus-5-5` at xhigh for the reviewer and
   `gpt-6.1-sol` at xhigh for the fallback reviewer. The host records the model and effort used for
   each role and makes any fallback explicit.
-- **RULE-3, RULE-12** Prefer Claude for independent review. Under the project fallback
-  policy, an independent fresh Codex reviewer may review when Claude usage is blocked.
+- **RULE-3, RULE-12** Prefer Claude for independent review. An independent fresh Codex
+  reviewer takes each lap when `codex_reviewer` is `always`; otherwise it may take a lap
+  under the project fallback policy when Claude usage is blocked or its configured
+  executable is proven absent before dispatch. The Codex reviewer's own usage stop
+  still stops the lap.
   Both routes independently review explicit tool-free evidence. Each subject starts in a
   fresh session with complete scoped evidence; qualified correction turns resume that
   exact session with verified history, complete deltas and necessary new context.
+  Codex review laps remain fresh.
   Every attempt, including failures, retains durable evidence. Each route has native
   model/effort/session binding and packet admission; continued laps additionally bind
   native turns and evidence history and check retained-context admission on every turn.

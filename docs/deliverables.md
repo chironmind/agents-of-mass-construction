@@ -8,7 +8,7 @@ summary: Stable deliverable identities; completion is derived from main.
 ```amc-deliverables
 {
   "version": 1,
-  "active": "d0002",
+  "active": "d0003",
   "entries": [
     {
       "id": "d0001",
@@ -20,6 +20,11 @@ summary: Stable deliverable identities; completion is derived from main.
       "id": "d0002",
       "title": "Release 4: open source",
       "slug": "release-4-open-source"
+    },
+    {
+      "id": "d0003",
+      "title": "Public CI and the marketplace",
+      "slug": "public-ci-and-marketplace"
     }
   ]
 }

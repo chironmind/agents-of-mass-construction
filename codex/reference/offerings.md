@@ -11,7 +11,7 @@ with the package development record; runtime projects keep `docs/supporting/capa
 
 | Offering | AMC use | Limit |
 |---|---|---|
-| Native skills/local cache | Eight explicit workflow commands plus status and visual assistance | No marketplace publication in this iteration |
+| Native skills/local cache | Eight explicit workflow commands plus status and visual assistance | Install from a local build or use `.agents/plugins/marketplace.json` to install from the `codex-package` branch |
 | App-server threads/streaming | Fresh stage and build-wave contexts; real chat decisions | Native CLI protocol must be qualified per release |
 | Native collaboration | Scoped writers/checkers/builders/scouts | Tool access must be verified in the executing role |
 | Native image generation/editing | Versioned assets, saved prompts/references/attempts and selection records | Exposed native tool required; no silent API/key fallback |

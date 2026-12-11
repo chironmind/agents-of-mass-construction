@@ -135,6 +135,10 @@ def validate_metadata(meta):
             raise CheckError('meta: reviewer independence is not established')
         config = meta.get('policy_config')
         selection = meta['selection']
+        basis = selection['basis']
+        if (not isinstance(config, dict) or (policy.CHOICE in basis) != (policy.CHOICE in config)
+                or basis.get(policy.CHOICE) != config.get(policy.CHOICE)):
+            raise CheckError('meta: review choice configuration differs from selection receipt')
         role = 'reviewer' if selection['route'] == 'preferred' else 'reviewer_fallback'
         if (not isinstance(config, dict) or meta.get('policy_config_hash') != policy.policy_hash(config)
                 or config.get(policy.SETTING) != selection['basis']['policy'] or config.get(role) != binding

@@ -27,3 +27,4 @@ merge: <local or pr>
 ## Decisions
 
 - <decision> (intake Q<n>)
+- Resembles: <the repo by path, or none> (intake Q<n>)

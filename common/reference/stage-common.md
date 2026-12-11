@@ -94,7 +94,31 @@ Never an absolute path. A subagent starts at the project root, so a shell takes 
 a file tool that asks for an absolute path gets the output of `pwd` (or the home folder for `~`)
 joined to it in that call only. The task tells the subagent to keep paths out of what it writes
 (document, record, report, final message, commit message, its `read:` line): it quotes each path
-as the task gives it.
+as the task gives it. Outside the project a subagent reads or runs only installed tools and what
+`stage-common.md` → "Run boundary" allows.
+
+## Run boundary
+
+What AMC's agents, scripts and tests write stays in the project, setup included. Nothing goes under
+`/tmp`, the host's scratch folder included. The host's own files are outside the boundary.
+
+Every test run and check, at the gate and the merge included, sets `TMPDIR` to the test temp
+folder: `T="$(<check> temp --label <x>)"`, then `TMPDIR="$T" <command>`. In a brief's worktree:
+`<check> temp --root <worktree> --label <x>`.
+
+Reads outside the project, besides the plugin's own files. This list is the authoritative one:
+- the user's own instruction files;
+- a repo to resemble, being the one on the spec's `Resembles:` line;
+- the reviewer's session files, for the usage gate and a lap's metadata;
+- this project's own session transcripts, only for a token report the user asks for;
+- the leak check's run-time inputs (the private list and the project folder names), read only by it;
+- the host's user settings file, one key only, only where `<host>` → "Usage" names it.
+
+Runs: installed tools as usual; a tool build the plan names for a proving test, only by that
+test's brief, from the path it gives, writing only in the test temp folder.
+
+A project's test that fails for want of a folder outside any repository: add a maintainer note naming
+the test (`docs/supporting/amc-notes.md`'s usual line), then the usual failure path ("Send-back").
 
 ## Usage gate
 
@@ -107,6 +131,9 @@ lap. The answer is one of:
   again once these return. A `; unknown: …` part is told as `unknown` says.
 - `unknown …`: go on; tell the user once per stage which windows are unknown.
 - `stop: <window> <pct>% resets <time>` (exit 1): start nothing; follow "Stopping".
+
+Before a review lap, `<host>` → "Review lap" says first whether another reviewer takes the lap;
+only when none can, follow "Stopping".
 
 ## Pre-review gate
 
@@ -130,7 +157,8 @@ for, a resume edit. `send_backs` counts per revision.
      command in `doc_checks` from the frontmatter of `<deliverable-root>/spec.md` (in the spec
      stage, the draft's), from the project root. The full `checks` run only at build
      and merge.
-   - Change, in its worktree: the brief's `test`, every command in the spec's `checks`, and
+   - Change, in its worktree: the brief's `test`, every command in the spec's `checks` (each with
+     `TMPDIR` set to the test temp folder, as `stage-common.md` → "Run boundary" says), and
      `<check> diff <brief> --base <phase branch>`.
    - A failure: "Send-back" with the output word for word. No checker runs, and the round
      is not recorded.

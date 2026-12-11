@@ -78,8 +78,7 @@ class TempDir(unittest.TestCase):
         # usage paths never reach the real home (status reads them without options)
         self._env = mock.patch.dict(os.environ, {
             "AMC_CLAUDE_PROJECTS": str(self.dir / ".empty-claude"),
-            "AMC_CODEX_SESSIONS": str(self.dir / ".empty-codex"),
-            "AMC_CLAUDE_USAGE": str(self.dir / ".empty-claude-usage.json")})
+            "AMC_CODEX_SESSIONS": str(self.dir / ".empty-codex")})
         self._env.start()
 
     def tearDown(self):
@@ -601,6 +600,31 @@ class TempCommand(TempDir):
         code, out = run("stray", "--since", snap, "--allow", "docs/deliverables/d0001-fixture/spec.md", "--root", self.dir)
         self.assertEqual((code, out.strip()), (0, "ok"))
 
+    def test_temp_adds_missing_gitignore(self):
+        subprocess.run(["git", "-C", self.dir, "init", "-q"], check=True)
+        (self.dir / "docs/supporting/temp").mkdir(parents=True)
+        code, out = run("temp", "--label", "x", "--root", self.dir)
+        self.assertEqual(code, 0)
+        self.assertTrue((self.dir / "docs/supporting/temp/.gitignore").exists())
+        file = Path(out.strip()) / "body.txt"
+        file.write_text("x")
+        self.assertEqual(subprocess.run(["git", "-C", self.dir, "check-ignore", "-q", file]).returncode, 0)
+
+    def test_temp_in_worktree_is_ignored(self):
+        subprocess.run(["git", "-C", self.dir, "init", "-q"], check=True)
+        subprocess.run(["git", "-C", self.dir, "-c", "user.name=t", "-c", "user.email=t@t",
+                        "-c", "commit.gpgsign=false", "commit", "-q", "--allow-empty", "-m", "first"],
+                       check=True, capture_output=True)
+        tree = self.dir / "wt"
+        subprocess.run(["git", "-C", self.dir, "worktree", "add", "-q", tree], check=True, capture_output=True)
+        code, out = run("temp", "--label", "x", "--root", tree)
+        self.assertEqual(code, 0)
+        folder = Path(out.strip())
+        self.assertTrue(folder.is_relative_to(tree.resolve()))
+        file = folder / "body.txt"
+        file.write_text("x")
+        self.assertEqual(subprocess.run(["git", "-C", tree, "check-ignore", "-q", file]).returncode, 0)
+
     def test_a_bad_label_fails(self):
         self.assertEqual(run("temp", "--label", "../x", "--root", self.dir)[0], 1)
 
@@ -620,21 +644,23 @@ class StatusCommand(TempDir):
         return amc.project_status(self.dir, "testing")
 
     def test_revision_tracks_head_independently_of_working_tree(self):
-        self.assertIsNone(self.status()["revision"])  # No repository yet.
-        self.git("init", "-q", "-b", "main")
-        self.assertIsNone(self.status()["revision"])  # Unborn HEAD.
-        self.write("README.md", "First commit\n")
-        self.commit("first")
-        first = subprocess.check_output(["git", "-C", str(self.dir), "rev-parse", "HEAD"], text=True).strip()
-        self.assertEqual(self.status()["revision"], first)
-        self.write("README.md", "Uncommitted change\n")
-        self.assertEqual(self.status()["revision"], first)
-        self.commit("second")
-        second = subprocess.check_output(["git", "-C", str(self.dir), "rev-parse", "HEAD"], text=True).strip()
-        self.assertNotEqual(first, second)
-        self.assertEqual(self.status()["revision"], second)
-        self.git("checkout", "-q", "--detach", first)
-        self.assertEqual(self.status()["revision"], first)
+        # TMPDIR may sit inside a repository (the project's temp folder, CI's $RUNNER_TEMP)
+        with mock.patch.dict(os.environ, {"GIT_CEILING_DIRECTORIES": str(self.dir.parent)}):
+            self.assertIsNone(self.status()["revision"])  # No repository yet.
+            self.git("init", "-q", "-b", "main")
+            self.assertIsNone(self.status()["revision"])  # Unborn HEAD.
+            self.write("README.md", "First commit\n")
+            self.commit("first")
+            first = subprocess.check_output(["git", "-C", str(self.dir), "rev-parse", "HEAD"], text=True).strip()
+            self.assertEqual(self.status()["revision"], first)
+            self.write("README.md", "Uncommitted change\n")
+            self.assertEqual(self.status()["revision"], first)
+            self.commit("second")
+            second = subprocess.check_output(["git", "-C", str(self.dir), "rev-parse", "HEAD"], text=True).strip()
+            self.assertNotEqual(first, second)
+            self.assertEqual(self.status()["revision"], second)
+            self.git("checkout", "-q", "--detach", first)
+            self.assertEqual(self.status()["revision"], first)
 
     def test_walks_a_project_through_its_stages(self):
         self.git("init", "-q", "-b", "main")
@@ -1389,6 +1415,23 @@ class Settings(TempDir):
     def test_review_fallback_is_an_unknown_setting(self):
         self.assertNotIn("review_fallback", self.passes({}))
         self.fails({"review_fallback": "never"})
+
+    def test_claude_reviewer_always_passes(self):
+        self.assertEqual(self.passes({"claude_reviewer": "always"})["claude_reviewer"], "always")
+        self.assertNotIn("claude_reviewer", self.passes({}))
+
+    def test_claude_reviewer_other_values_fail(self):
+        for value in ("sometimes", "Always", None, True):
+            self.assertIn("amc.json: `claude_reviewer` must be one of ['fallback', 'always']",
+                          self.fails({"claude_reviewer": value}))
+
+    def test_reviewer_role_passes(self):
+        data = self.passes({"roles": {"reviewer": {"model": "opus", "effort": "xhigh"}}})
+        self.assertEqual(data["roles"]["reviewer"], {"model": "opus", "effort": "xhigh"})
+        self.assertIn("amc.json: `roles.reviewer.model` must be one of ['sonnet', 'opus', 'haiku', 'fable']",
+                      self.fails({"roles": {"reviewer": {"model": "gpt", "effort": "xhigh"}}}))
+        self.assertIn("amc.json: `roles.reviewer` must have exactly `model` and `effort`",
+                      self.fails({"roles": {"reviewer": {"model": "opus", "effort": "xhigh", "extra": 1}}}))
 
     def test_bad_settings_fail(self):
         for override in [{"clear_context": "phase"}, {"caps": {"hurdles": 100}},

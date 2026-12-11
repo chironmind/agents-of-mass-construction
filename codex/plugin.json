@@ -2,5 +2,22 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "amc",
   "version": "0.2.0",
-  "description": "Auditable spec-driven development with Codex orchestration, Claude review and fresh stage contexts."
+  "description": "Auditable spec-driven development with Codex orchestration, Claude review and fresh stage contexts.",
+  "author": {
+    "name": "ChironMind"
+  },
+  "license": "MIT",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "AMC",
+        "shortDescription": "Auditable development",
+        "longDescription": "Spec-driven development with Codex orchestration, fresh build contexts and independent review. AMC records specifications, plans, decisions, review laps and handoffs in committed Markdown.",
+        "developerName": "ChironMind",
+        "category": "Productivity",
+        "logo": "./assets/amc.png",
+        "composerIcon": "./assets/amc.png"
+      }
+    }
+  }
 }
