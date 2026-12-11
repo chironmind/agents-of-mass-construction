@@ -488,5 +488,53 @@ finding about decision 5 (`review/plan-lap-1.md`, L1-10):
     text gives today's only. It ends with this session's two attribution lines.
     `bash tools/leak-check.sh docs/supporting/release-5`: 0 hits.
   - No Codex lap ran. No usage reading was taken, Codex's or Claude's. Nothing pushed.
-- **Next: step 4,** the release, you and Claude: each command at your word, the leak check
-  and the history check before the first push.
+- **Step 4, 2026-12-11** (`main` at `2b1f388` before it; this step's one commit). Release 5
+  is out: `release` on GitHub is the merge commit `a7a6b30`, tagged `release-2026-12-11`.
+  Each outward command was asked on its own; the answer is quoted with it.
+  - **Before the first push.** `bash tools/leak-check.sh`: "leak check: 0 hits; run-time
+    names: read". The history check, its block taken from this file's text by script (11
+    lines): one hit, `ff8d16f9a35ae71820f18c46d8227286c3bd30ca:2960`, then "leak check: 1
+    hits; run-time names: read" and "exit 1". As expected.
+  - **Command 1** ("Push main"): `git push origin main`, `e831518..2b1f388`, 457 commits.
+    GitHub printed "Bypassed rule violations" for the pull-request rule and the `checks`
+    status: your bypass. A push to `main` does start a run, which was untested: CI's run
+    48735855644 started within seconds and its `checks` job passed in 2m58s, every step.
+    PR #1 shows `MERGED`. You were reminded of the social preview upload.
+  - **Command 2** ("Open the PR"), once `git rev-parse main origin/main` printed `2b1f388`
+    twice: PR #2, https://github.com/chironmind/agents-of-mass-construction/pull/2.
+  - **Command 3.** `gh pr checks 2 --watch`: `checks` passed on the PR's run (48736917258,
+    1m45s, every step) and on the push's. The PR read `BLOCKED`, `REVIEW_REQUIRED`,
+    `MERGEABLE`, as the plan expected. "Merge with the bypass":
+    `gh pr merge 2 --merge --admin`, exit 0. The merge used the bypass. The merge commit is
+    `a7a6b30`, its parents `9295d76` and `2b1f388`, signed by GitHub (its key is not in the
+    local keyring, so `%G?` gives `E`).
+  - **Command 4,** local: `git fetch origin`; `git merge --ff-only origin/release`, a
+    fast-forward of `main` from `2b1f388` to `a7a6b30`. `git diff --quiet 2b1f388 main`:
+    no difference.
+  - **Command 5.** `git tag -m "Release 5" release-2026-12-11 origin/release`.
+    `git tag -v release-2026-12-11`: "Good signature", the key ending `4CA6811F18BF7078`,
+    object `a7a6b30`. The leak check again: 0 hits. "Push the tag": pushed as a new tag.
+  - **Command 6.** The leak check again: 0 hits. "Push main": `2b1f388..a7a6b30`, the
+    bypass printed again. CI's run on that push, 48737650215: success.
+  - **Command 7.** The release trap was read first, by the projects' guide files (as the
+    plan measured) and by the running processes. Three Claude sessions were running from
+    `--plugin-dir ../amc-release/`, the checkout's root: this one and two in projects on a
+    phase branch, each holding a run lock (a merge stage, a plan stage) with a commit in
+    the 20 minutes before. So two Claude projects on a phase branch ran from that
+    checkout, where the plan counted one: the second project's guide names this checkout's
+    `claude/`. `claude --plugin-dir <root> plugin details amc` (2.1.345) on the release
+    checkout's root at release 4: 8 skills, 5 agents; on this checkout's root, release 5's
+    tree: 8 skills, 6 agents. The question said both runs and recommended waiting for
+    their stops. Your answer: "Pull now". `git -C ~/Projects/amc-release pull --ff-only`:
+    exit 0, from `9295d76` to `a7a6b30`.
+  - **Command 8,** read-only. `git ls-remote origin`: `main` and `release` at `a7a6b30`;
+    `refs/tags/release-2026-12-11` (the tag object `6d06fea`) on `a7a6b30`; PR #1's branch;
+    no package branch. `~/Projects/amc-release`: clean, on `release`, at `a7a6b30`, which
+    `git describe --tags --exact-match` names `release-2026-12-11` after a `git fetch
+    --tags` there; `plugin details` on its root: 8 skills, 6 agents. This checkout: clean,
+    and `main`, `origin/main`, `origin/release` and the tag's commit are all `a7a6b30`.
+  - **Owed, yours.** The social preview upload. A Claude session started before the pull
+    has five AMC agents; it gets the sixth, the Claude reviewer, when restarted.
+  - No Codex lap ran. No usage reading was taken, Codex's or Claude's.
+- **Next: step 5,** Claude's package, you and Claude: build `claude-package` from
+  `origin/release`, its push at your word, a trial install, then `codex-session-2.md`.
