@@ -185,25 +185,31 @@ You start it. Codex edits only `codex/` and its record folder, commits on `main`
   - `docs/supporting/amc-notes.md` read once: a note of lost work, a wrong approval or a run
     that cannot continue is shown to you
   - the history check. The first push publishes every commit of `origin/main..main` (448 at
-    the end of step 1), and the leak check reads only the tracked files at the tip. So the
-    script itself, the private list read, runs in a scratch repository holding every blob
-    new in that range, every path of every commit's tree, the commit messages without
-    Claude's attribution lines, and the author and committer identities:
+    `01347d2`, during step 1), and the leak check reads only the tracked files at the tip.
+    So the script itself, the private list read, runs in a scratch repository holding every
+    blob new in that range, every path of every commit's tree, the commit messages without
+    Claude's attribution lines, and the author and committer identities. A preparation
+    command that fails stops it before the scan, as exit 2:
 
     ```
-    R="$PWD"; S="$(python3 common/scripts/amc_check.py --host claude temp --label release-5-history)/scan"; mkdir "$S"
-    git rev-list origin/main..main | while read -r c; do git ls-tree -r --name-only "$c"; done | sort -u > "$S/paths.txt"
-    git log --format=%B origin/main..main | grep -v '^Co-Authored-By: Claude ' > "$S/messages.txt"
-    git log --format='%an <%ae>%n%cn <%ce>' origin/main..main | sort -u > "$S/identities.txt"
-    git rev-list --objects origin/main..main | cut -d' ' -f1 | git cat-file --batch-check='%(objecttype) %(objectname)' | awk '$1=="blob"{print $2}' | while read -r b; do git cat-file blob "$b" > "$S/$b"; done
-    git -C "$S" init -q; git -C "$S" add -A
-    ( cd "$S" && bash "$R/tools/leak-check.sh" )
+    R="$PWD"; T="$(python3 common/scripts/amc_check.py --host claude temp --label release-5-history)"; S="$T/scan"
+    ( set -o pipefail; mkdir "$S" &&
+      git rev-list origin/main..main | while read -r c; do git ls-tree -r --name-only "$c" || exit 2; done | sort -u > "$S/paths.txt" &&
+      git log --format=%B origin/main..main | grep -v '^Co-Authored-By: Claude ' > "$S/messages.txt" &&
+      git log --format='%an <%ae>%n%cn <%ce>' origin/main..main | sort -u > "$S/identities.txt" &&
+      git rev-list --objects origin/main..main | cut -d' ' -f1 | git cat-file --batch-check='%(objecttype) %(objectname)' | awk '$1=="blob"{print $2}' > "$T/blobs.txt" &&
+      while read -r b; do git cat-file blob "$b" > "$S/$b" || exit 2; done < "$T/blobs.txt" &&
+      git -C "$S" init -q && git -C "$S" add -A &&
+      test -s "$S/paths.txt" && test -s "$S/messages.txt" && test -s "$S/identities.txt" && test -s "$T/blobs.txt" &&
+      test "$(git -C "$S" ls-files | wc -l)" -eq "$(( $(wc -l < "$T/blobs.txt") + 3 ))" ); p=$?
+    if [ "$p" -ne 0 ]; then echo "history check: preparation failed ($p)"; ( exit 2 ); else ( cd "$S" && bash "$R/tools/leak-check.sh" ); fi; echo "exit $?"
     ```
 
-    Expected, as on 2026-12-11 (`review/codex-plan-lap-1.md` → "The history check"): one
+    Expected, as on 2026-12-11 (`review/codex-plan-lap-2.md` → "The history check"): one
     hit, `ff8d16f9a35ae71820f18c46d8227286c3bd30ca:2960`, chance bytes in the first icon's
-    image data, so "1 hits; run-time names: read" and exit 1. Any other hit, "skipped" in
-    that line, or exit 2 (a scan that failed) is shown to you
+    image data, then "leak check: 1 hits; run-time names: read" and "exit 1". Any other
+    hit, "skipped" in that line, or "exit 2" (a preparation step or the scan failed) is
+    shown to you
 - **The PR text,** `docs/supporting/release-5/pr.md`, shaped like
   `docs/supporting/release-3/pr.md`: what is in it by area; **what it removed, by path**
   (whole files from `git diff --no-renames --diff-filter=D --name-only origin/release main`,
