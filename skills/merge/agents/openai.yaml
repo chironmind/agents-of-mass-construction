@@ -1,0 +1,6 @@
+interface:
+  display_name: "AMC merge"
+  short_description: "Check and close out the phase, then merge as authorized."
+  default_prompt: "Use $amc:merge to check and close out the phase, then merge as authorized."
+policy:
+  allow_implicit_invocation: false

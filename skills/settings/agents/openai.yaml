@@ -1,0 +1,6 @@
+interface:
+  display_name: "AMC settings"
+  short_description: "Choose AMC workflow and model settings."
+  default_prompt: "Use $amc:settings to choose AMC workflow and model settings."
+policy:
+  allow_implicit_invocation: false

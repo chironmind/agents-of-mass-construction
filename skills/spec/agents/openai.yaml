@@ -1,0 +1,6 @@
+interface:
+  display_name: "AMC spec"
+  short_description: "Write or revise the project specification and obtain review and approval."
+  default_prompt: "Use $amc:spec to write or revise the project specification and obtain review and approval."
+policy:
+  allow_implicit_invocation: false

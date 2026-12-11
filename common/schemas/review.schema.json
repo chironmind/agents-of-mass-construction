@@ -1,0 +1,38 @@
+{
+  "$comment": "The reviewer's reply to one review lap. Mirrored by validate_reply in scripts/amc_check.py.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["verdict", "resolved", "findings"],
+  "properties": {
+    "verdict": {"type": "string", "enum": ["ready", "ready with edits", "not ready"]},
+    "resolved": {
+      "type": "array",
+      "description": "Later laps only: one entry per finding from the previous lap. Empty on lap 1.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["finding", "status", "evidence"],
+        "properties": {
+          "finding": {"type": "integer", "description": "The finding's number in the previous lap."},
+          "status": {"type": "string", "enum": ["RESOLVED", "NOT RESOLVED"]},
+          "evidence": {"type": "string", "description": "One sentence, citing file and line."}
+        }
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["severity", "file", "line", "problem", "fix"],
+        "properties": {
+          "severity": {"type": "string", "enum": ["BLOCKING", "MINOR"]},
+          "file": {"type": "string"},
+          "line": {"type": ["integer", "null"]},
+          "problem": {"type": "string", "description": "The requirement, trigger, impact, evidence and reason for severity, as the prompt asks."},
+          "fix": {"type": "string", "description": "One concrete sentence."}
+        }
+      }
+    }
+  }
+}
