@@ -100,12 +100,16 @@ class References(unittest.TestCase):
 
 
 class CodexProjectRoots(unittest.TestCase):
-    def test_offerings_names_catalog_and_owner_publication(self):
+    def test_marketplace_install_instructions(self):
         row = next(line for line in (REPO / 'reference/offerings.md').read_text().splitlines()
                    if line.startswith('| Native skills/'))
         limit = row.strip('|').split('|')[2]
-        for fact in ('local build', '.agents/plugins/marketplace.json', 'codex-package', 'owner publishes'):
+        for fact in ('local build', '.agents/plugins/marketplace.json', 'codex-package'):
             self.assertIn(fact, limit)
+        with self.subTest(source='offerings'):
+            self.assertNotIn('owner publishes', limit.casefold())
+        with self.subTest(source='README'):
+            self.assertNotIn('owner publishes', (REPO / 'README.md').read_text().casefold())
 
     status_command = 'python3 <common-root>/scripts/amc_check.py --host <plugin-root> status --compact'
     absolute_location = re.compile(r"(?<![^\s`'\"(=])(?:~/|/)[^\s`'\"]*")

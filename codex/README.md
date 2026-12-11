@@ -6,7 +6,7 @@ Codex and Claude Code CLIs.
 
 ## Install from the public marketplace
 
-Once the owner publishes the default-branch catalog and `codex-package` branch:
+Add the marketplace, install AMC, and check the plugin list.
 
 ```sh
 codex plugin marketplace add chironmind/agents-of-mass-construction
