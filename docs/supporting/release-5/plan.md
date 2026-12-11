@@ -424,14 +424,10 @@ finding about decision 5 (`review/plan-lap-1.md`, L1-10):
 - **The texts.** `README.md` → "Codex edition" and `AGENTS.md` → "Branches and releases",
   committed in step 7 with B134 and its roadmap item removed.
 - **Still owed.**
-  - The push of `main`: the record commits of steps 4 to 7 and the two texts. Until it
-    runs, the public README gives the Codex install from a clone.
   - Yours: the social preview upload (step 4). Not read since.
   - A Claude session started before step 4's pull has five AMC agents; it gets the sixth
     when restarted.
   - Everything under "Not in this plan", each at your word.
-  - The two trial folders under `~/Projects/amc-probes/release-5/` are kept. Nothing reads
-    them.
 
 ## Progress
 
@@ -674,4 +670,13 @@ finding about decision 5 (`review/plan-lap-1.md`, L1-10):
     ran. No usage reading was taken, Codex's or Claude's.
   - The push of `main` is asked after this commit, on its own; its result is not in this
     record. `git ls-remote origin refs/heads/main` shows whether it ran.
+- **After step 7, 2026-12-11** (recorded in a later commit, at your word).
+  - "Push main": `git push origin main`, `a7a6b30..4808fd9`, 4 commits, through the ruleset
+    bypass. CI's run on that push, 48783775932: `checks` passed in 3m14s, every step.
+    `git ls-remote origin`: `main` at `4808fd9`, `release` and the tag at `a7a6b30`, both
+    package branches.
+  - "delete the two trial install folders": `claude-config` and `codex-home` under
+    `~/Projects/amc-probes/release-5/` were deleted, and the emptied folder with them. No
+    running process had either as its config folder or its working folder. Your own
+    `~/.claude/plugins` and Codex's reinstalled local copy were left in place.
 - **Every step is done.** What is left is under "Released" → "Still owed".
