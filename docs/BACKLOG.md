@@ -2471,3 +2471,28 @@ Entries keep their number and never move. Now means needed for the next release.
 
 ### What is still missing
 - nothing
+
+## B137 · The tool-facts re-check at Claude Code 2.1.345 and Codex CLI 0.175.0
+
+- Priority: Next
+- Status: open
+- Date: 2026-12-11
+- Source: docs/supporting/release-5/plan.md (the interview, the question asked in step 1); docs/supporting/release-5/review/plan-lap-1.md (finding L1-10 of the release plan's first review lap)
+- Area: claude
+- Plan: none
+
+### Your words
+- 2026-12-11 · docs/supporting/release-5/plan.md · option you chose
+  > Backlog entry, Next (Recommended)
+
+### What is known
+- `claude/AGENTS.md` → "At each new Claude Code or Codex release" asks for three steps: update the version fields of `common/reference/risk-questions.md`, re-check every fact in "Verified tool facts" with a small probe, and read the skills and the reference for steps a new capability makes simpler or unnecessary.
+- The last re-check was d0003's, on 2026-12-07, at Claude Code 2.1.337 and Codex CLI 0.174.0 (`claude/AGENTS.md` → "Verified tool facts"; `common/reference/risk-questions.md`: `claude_code: 2.1.337`, `codex: 0.174.0`, `reviewed: 2026-12-07`). On 2026-12-11 this machine had Claude Code 2.1.345 and Codex CLI 0.175.0.
+- Release 5 goes out with the facts of 2026-12-07 (`docs/supporting/release-5/plan.md`, decision 5 of the plan's own). Asked on the reviewer's finding, the owner chose a backlog entry over a re-check before the release.
+- The re-check changes `claude/AGENTS.md` and `common/reference/risk-questions.md`, so it is a deliverable (`AGENTS.md` → "How changes are made"). Several facts read "Not re-checked at 2.1.337: needs the owner's session".
+- CI's version pins are their own entry (B129), and the Codex edition's checked versions another (B131).
+- One change is already seen: `codex exec --help` at 0.175.0 marks `-c, --config` "Deprecated" ("Prefer a dedicated flag or set the key in `config.toml`"), and the review-lap command in `claude/reference/host-claude.md` → "Review lap" passes it twice, for the effort and the context window (read 2026-12-11, `docs/supporting/release-5/review/plan-lap-1.md`).
+
+### What is still missing
+- Which facts changed between the two versions, so the probes can start there.
+- Whether the facts that need the owner's session are re-checked this time.

@@ -58,19 +58,32 @@ The request, as typed (2026-12-11):
 3. Codex's README line: "Codex drops it before the release".
 4. Versions: "Keep both (Recommended)": `0.1.0` and `0.2.0`, no bump.
 5. Review of this plan: "Both": the Opus 5.5 reviewer and Codex.
+6. The tool-facts re-check at the new tool versions, asked in step 1 on the reviewer's
+   finding: "Backlog entry, Next (Recommended)". It is B137.
 
 ## Decisions this plan makes without you. You can overturn any of them.
 
 1. Review order: Opus 5.5 first, its findings fixed, then Codex, so Codex's laps read the
    fixed plan.
 2. Codex's package is built in a Codex session, not by me: its destination,
-   `codex/.package/release.git`, is in Codex's area.
+   `codex/.package/release.git`, is in Codex's area. Codex also creates that bare repository,
+   at your word in that session: `codex/README.md` → "Prepare a release package" gives
+   creating and configuring it to the owner, so the session shows its commands and asks
+   before it runs them (step 6).
 3. Each install is tried in a config folder of its own under `~/Projects/amc-probes/release-5/`,
    so your installed plugins and the projects mid-run are untouched.
 4. B134 stays `open` through the merge (the release itself resolves it) and is removed with
-   its roadmap item when the texts are committed (step 7).
+   its roadmap item when the texts are committed (step 7). It is not set to `approved`, the
+   guide's status for an entry whose by-hand plan is approved (`AGENTS.md` → "Backlog",
+   "Statuses"): that status would fail the release condition "no entry going in is
+   `planned`, `approved` or `built`" for the entry the release itself closes. Release 3 kept
+   its own entry `open` the same way (`docs/supporting/release-3/review/plan-lap-1.md`, L1-2).
 5. The tool-facts re-check is d0003's, of 2026-12-07; it is not repeated at 2.1.345 and
-   0.175.0, and CI's pins stay.
+   0.175.0, and CI's pins stay. For this release that sets aside `claude/AGENTS.md` → "At
+   each new Claude Code or Codex release": the risk questions' version fields, a re-check of
+   every fact in "Verified tool facts", and a read of the skills for steps a new capability
+   makes unnecessary. By your answer in step 1 the re-check is a backlog entry at Next
+   (B137), beside the entry on CI's pins (B129).
 6. Codex's pre-release session covers the whole class in its area, not only the quoted
    line: `codex/README.md:9` and the same condition in `codex/reference/offerings.md:14`.
    `codex/README.md:18` stays: it is true after publishing too.
@@ -86,6 +99,9 @@ The request, as typed (2026-12-11):
    `docs/supporting/release-5/plan.md`: "Rules for every step", "Progress", and under
    "Steps" the step that "Progress" names as next. Do that step, and only that step.
    ```
+
+   A step that stops half-way records in "Progress" what ran and what is owed, commits
+   that, and its prompt names the next owed command, except where rule 7 says.
 2. **One vendor in the repo at a time.** I never write under `codex/`, by any tool. You start
    and end Codex's sessions, each from a prompt file.
 3. **Outward commands** (push, PR, merge, tag, the release-checkout pull) are each asked on
@@ -95,10 +111,18 @@ The request, as typed (2026-12-11):
 5. **Stop and ask** at a suite failure, a git state the step does not expect, a refused
    command or a usage stop. Never work around one.
 6. **Suites:** each in its own process, `TMPDIR` from `<check> temp --label release-5`,
-   `PYTHONDONTWRITEBYTECODE=1`, stderr to a file there. Nothing under `/tmp`.
-7. **From step 4's first push until `main` is fast-forwarded to `origin/release`,** nothing
-   is committed on `main`. A stop in between prints what ran, the PR's number and the next
-   owed command.
+   `PYTHONDONTWRITEBYTECODE=1`, stderr to a file there. Nothing under `/tmp`. From the repo
+   root, `<check>` is `python3 common/scripts/amc_check.py --host claude`, this checkout's
+   copy, and `<common-root>` is `common/`.
+7. **From step 4's first push (command 1) until command 4 has fast-forwarded `main` to
+   `origin/release`,** nothing is committed on `main`, a failed command 4 included: a commit
+   made then would not be in the PR, and `main` could no longer fast-forward to the merge.
+   One exception: when the push's CI run fails, a fix at your word is committed with the
+   "Progress" lines written so far and pushed on `main`, and command 1's wait starts again,
+   all before command 2 opens the PR (step 4, command 1). At a stop in between, the
+   printed prompt names what ran, with the PR's number and URL once command 2 has run, and
+   the next owed command. "Progress" lines the stopped session wrote stay uncommitted and
+   go into the first commit after command 4, with what that session ran.
 8. **Every commit** names its source and carries `Backlog: B134`. No project name, home path
    or user name in any record, question or commit; each new record is leak-checked after its
    commit.
@@ -135,8 +159,12 @@ The request, as typed (2026-12-11):
   checked, then fixed in `plan.md`; laps repeat until "ready".
 - **Codex:** `<check> budget --codex-laps 1` first; on `stop:` I ask you. Then a read-only
   `codex exec` lap with the flags and schema of `claude/reference/host-claude.md` (the
-  review-lap command), run in the foreground; its request names the plan's own commits.
-  Kept as `review/codex-plan-lap-<n>*.md`. Findings fixed; laps repeat until "ready".
+  review-lap command; `<dir>` is the repo root), run in the foreground from a `<check> temp`
+  folder; its request names the plan's own commits. Each lap keeps two files:
+  `review/codex-plan-lap-<n>-request.md`, the prompt as sent, and
+  `review/codex-plan-lap-<n>.md`, the reply word for word with the session id, the model and
+  effort that `<check> codex-meta` reads, and what was done with each finding. Scratch paths
+  read `<review-dir>`. Findings fixed; laps repeat until "ready".
 - A fix that would change one of your decisions comes back to you first. Commit. Stop.
 
 ### Step 2: Codex's session (`codex-session-1.md`)
@@ -156,6 +184,12 @@ You start it. Codex edits only `codex/` and its record folder, commits on `main`
   - `git status --short` empty; `git merge-base --is-ancestor origin/release HEAD`
   - `docs/supporting/amc-notes.md` read once: a note of lost work, a wrong approval or a run
     that cannot continue is shown to you
+  - the history check. The first push publishes every commit of `origin/main..main` (447 at
+    step 1), and the leak check reads only the tracked files at the tip. So the leak check's
+    own patterns, the private list read, go over every blob, path and commit message new in
+    that range, by the commands in `review/plan-lap-1.md` → "The history check". Expected,
+    as on 2026-12-11: no hit but the attribution address in commit messages and one run of
+    chance bytes in the first icon's image data. Any other hit is shown to you
 - **The PR text,** `docs/supporting/release-5/pr.md`, shaped like
   `docs/supporting/release-3/pr.md`: what is in it by area; **what it removed, by path**
   (whole files from `git diff --no-renames --diff-filter=D --name-only origin/release main`,
@@ -165,19 +199,48 @@ You start it. Codex edits only `codex/` and its record folder, commits on `main`
 
 ### Step 4: the release (each command at your word)
 
-1. `git push origin main`. I then read whether CI started on the push (never seen yet) and
-   that PR #1 shows merged. Reminder to you: the social preview upload in GitHub's settings.
-2. `gh pr create --base release --head main --title "Release 5: the marketplace" --body-file docs/supporting/release-5/pr.md`
-3. `gh pr checks <n> --watch`: `checks` must pass. Then `gh pr merge <n> --merge`, a merge
-   commit. If GitHub refuses for the missing approval, I stop and show you its message; no
-   `--admin` unasked.
-4. `git fetch origin`; `git merge --ff-only origin/release` on `main`. Local.
+1. `git push origin main`, after the leak check (rule 4) and step 3's history check, both
+   run again. The push starts CI's first run on a push (`.github/workflows/ci.yml`,
+   `on: push`; none has run yet). I read it with
+   `gh run list --branch main --event push --limit 1 --json databaseId,status,conclusion`
+   and wait with `gh run watch <id> --exit-status`: command 2 comes only once its `checks`
+   job has passed. If it fails, I stop and show you the failed step (rule 5); a fix you
+   agree to is made by the vendor whose area it is, then committed and pushed on `main`,
+   and its run awaited, before command 2 (rule 7's exception). I also read that PR #1 shows
+   merged. Reminder to you: the social preview upload in GitHub's settings.
+2. `gh pr create --base release --head main --title "Release 5: the marketplace" --body-file docs/supporting/release-5/pr.md`,
+   once `git rev-parse main origin/main` prints the same commit twice, so the PR holds
+   everything on `main`.
+3. `gh pr checks <n> --watch`: `checks` must pass. The PR still reads blocked then: the
+   ruleset asks for the code owner's approval, and you are the PR's author, who cannot give
+   it (PR #1 shows the same today: `BLOCKED`, `REVIEW_REQUIRED`, with `checks` passed). So
+   the merge I ask you about is `gh pr merge <n> --merge --admin`: a merge commit through the
+   ruleset's bypass, which is yours (`docs/supporting/release-4-github-steps.md`, section 7).
+   It has not been tried here; if GitHub refuses it, I stop and show you its message.
+   "Progress" records that the merge used the bypass.
+4. `git fetch origin`; `git merge --ff-only origin/release` on `main`. Local. From here a
+   record can be committed on `main`.
 5. `git tag -m "Release 5" release-<date> origin/release`; `git tag -v`; `git push origin release-<date>`.
 6. `git push origin main`.
 7. `git -C ~/Projects/amc-release pull --ff-only`. The question says one Claude project on a
-   phase branch loads that checkout. A "not yet" is recorded as owed.
+   phase branch loads that checkout. A "not yet" is recorded as owed in "Progress".
 8. Read-only: `git ls-remote origin` for `main`, `release` and the tag;
-   `~/Projects/amc-release` clean on `release`. "Progress", commit. Stop.
+   `~/Projects/amc-release` clean, on `release` and at the tag, or still at release 4 with
+   the pull recorded as owed. "Progress", commit. Stop.
+
+**If a command fails or is declined:**
+- until command 1 has pushed, or once command 4 has fast-forwarded `main`: "Progress"
+  records what ran and what is owed, it is committed, and the prompt names the next owed
+  command (rule 1)
+- from command 1's push until command 4's fast-forward, a failed command 4 included:
+  nothing is committed (rule 7; its one exception is command 1's CI fix). The printed prompt
+  names what ran, with the PR's number and URL once command 2 has run, and the next owed
+  command. The resumed session first reads where GitHub stands:
+  - with a PR number: `gh pr view <n> --json state,mergeCommit`; once the merge has run,
+    command 4 comes first
+  - while command 2 is owed:
+    `gh pr list --base release --head main --state open --json number,url`; if a PR is
+    open, it goes on from command 3 with that number
 
 ### Step 5: Claude's package
 
@@ -191,21 +254,31 @@ You start it. Codex edits only `codex/` and its record folder, commits on `main`
    `common/`, and `claude plugin validate <install path>` passes. If that folder cannot be
    used for a reason that is not the package (a login, say), I stop and ask; your own setup
    is not touched unasked.
-4. Write `codex-session-2.md` with the values read now (the merge commit, the tag, which
-   Codex projects are on a phase branch). "Progress", commit. Stop.
+4. Write `codex-session-2.md` with the values read now: the merge commit, the tag, which
+   Codex projects are on a phase branch, and whether the release checkout is at the tag or
+   its pull is still owed. It carries every line of step 6, since Codex follows its prompt
+   where the two differ. "Progress", commit. Stop.
 
 ### Step 6: Codex's session (`codex-session-2.md`)
 
 You start it. Codex follows `codex/README.md` → "Prepare a release package":
-- creates the bare `codex/.package/release.git` with the public repo as its remote, then
-  `python3 codex/scripts/amc_package_release.py --from <the merge commit> --destination codex/.package/release.git`
-- `git -C codex/.package/release.git push origin codex-package`, at your word in that session
+- creates the bare `codex/.package/release.git`, at your word in that session (its README
+  gives this to the owner; decision 2): `git init --bare codex/.package/release.git`, then
+  `git -C codex/.package/release.git remote add origin https://github.com/chironmind/agents-of-mass-construction.git`.
+  Identity and signing come from your global git config. Nothing is fetched into it:
+  `codex-package` has never been published
+- `python3 codex/scripts/amc_package_release.py --from <the merge commit> --destination codex/.package/release.git`
+- `bash tools/leak-check.sh`: 0 hits, the private list read (rule 4). Then
+  `git -C codex/.package/release.git push origin codex-package`, at your word in that session
 - a trial install with `CODEX_HOME` under `~/Projects/amc-probes/release-5/`:
   `codex plugin marketplace add chironmind/agents-of-mass-construction`,
   `codex plugin add amc@amc-codex`, `codex plugin list --json`
 - the local reinstall of `amc@amc-local` from the release checkout (the guide's existing
-  step) only at your word: it replaces the copy five projects point at, three mid-deliverable
-- `codex-handback-2.md` on `main`: the package commit, its tree, the install's result.
+  step) only at your word: it replaces the copy five projects point at, three
+  mid-deliverable. And only once that checkout is at the tag: while step 4's pull is owed,
+  it would install release 4 again. A "not yet" is recorded as owed in the handback
+- `codex-handback-2.md` on `main`: the package commit, its tree, the install's result, and
+  what is still owed.
 
 ### Step 7: the texts, B134, the record
 
@@ -236,18 +309,23 @@ not, I stop: the texts wait, and you decide.
   >   maintainer starts after the release merge (`codex/README.md` → "Prepare a release
   >   package"). Version and metadata changes are committed into the release candidate before
   >   its merge. The package is built into a bare repository kept between releases at
-  >   `codex/.package/release.git` (ignored); on a machine without it, create it and fetch the
-  >   published `codex-package` into it first. Run `python3 codex/scripts/amc_package_release.py
-  >   --from <the release merge commit> --destination codex/.package/release.git`, then
-  >   `git -C codex/.package/release.git push origin codex-package`; the maintainer pushes. The
-  >   script writes that repository's branch only: it never pushes, fetches or tags.
+  >   `codex/.package/release.git` (ignored); on a machine without it, Codex creates it at the
+  >   maintainer's word, with the public repository as its remote `origin`, and fetches the
+  >   published `codex-package` into it first. Run
+  >   `python3 codex/scripts/amc_package_release.py --from <the release merge commit> --destination codex/.package/release.git`,
+  >   then `git -C codex/.package/release.git push origin codex-package`; the maintainer pushes.
+  >   The script writes that repository's branch only: it never pushes, fetches or tags.
 
-  Where steps 5 and 6 showed a command to be wrong, I show you the corrected line in chat
-  and ask before it goes in.
+  The bullet's sentence on who creates the bare repository changed in review lap 1 from the
+  text you approved. Before either text is committed, I show you in chat every line that
+  differs from what you approved on 2026-12-11, and every line steps 5 and 6 showed to be
+  wrong with its correction, and ask.
 - B134 and roadmap item 1 are removed; `python3 tools/backlog.py check`.
 - Check `codex-handback-2.md`; the four suites; the leak check.
 - "Released" in `plan.md` (the PR, the merge commit, the tag, both package commits, both
-  installs); `summary.md` gains "**Released.**" and says what comes next. Commit.
+  installs, and what is still owed: the release checkout's pull, Codex's reinstall).
+  `summary.md` gains a "**Released.**" paragraph in place of "The steps", so it stays within
+  40 lines, and says what comes next. Commit.
 - `git push origin main`, at your word.
 
 ## Verification
@@ -286,6 +364,13 @@ Asked with AskUserQuestion. Each option is its label, then its description.
 - Question: "Who reviews the release plan before its first step? The guide asks for a by-hand release plan to be kept with its review laps. At release 3 you chose no Codex review and one by Opus 5.5. This release already needs two Codex sessions of its own: its README line before the release, and its package after the merge."
   - Options: "Opus 5.5 reviewer (Recommended)" — "A fresh Claude subagent on Opus 5.5 reads the saved plan, as at release 3. Every finding is fixed before the first step, and each lap is kept beside the plan. It uses none of Codex's allowance."; "Codex reviews" — "A fresh Codex session reviews the plan, as in an AMC run. It uses Codex's allowance, which I cannot read from this session."; "No review" — "The plan goes ahead on your approval alone, and its record says no review was made."
   - Answer: "Both" (typed by you)
+
+Asked in step 1 (2026-12-11, a later session), after the Opus 5.5 reviewer's lap 1, on its
+finding about decision 5 (`review/plan-lap-1.md`, L1-10):
+
+- Question: "One review finding on the release 5 plan needs your answer. Now: the guide asks for every tool fact to be re-checked "At each new Claude Code or Codex release" (claude/AGENTS.md), and both tools have moved since the last re-check on 2026-12-07 (Claude Code 2.1.337 to 2.1.345, Codex CLI 0.174.0 to 0.175.0). The plan you approved says the re-check is not repeated for release 5, but nothing records it as owed. The reviewer suggests asking you: do it in this release, or make it a backlog entry. What happens to the re-check?"
+  - Options: "Backlog entry, Next (Recommended)" — "Release 5 goes on with the facts checked on 2026-12-07. I add a backlog entry for the re-check at the installed versions, priority Next, with a roadmap line beside the entry on CI's version pins. The plan's decision names the guide's line it sets aside."; "Re-check before the release" — "An AMC run before Codex's first session re-probes every tool fact and updates the guide and the risk questions (the guide makes a change to those a deliverable). The release waits for it."; "No entry" — "The plan's decision stands as you approved it and now names the guide's line it sets aside. Nothing records the re-check as owed."
+  - Answer: "Backlog entry, Next (Recommended)" (option you chose)
 
 ## Progress
 

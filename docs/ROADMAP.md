@@ -65,6 +65,7 @@ In priority order. Each item is one deliverable.
    - The merge question says the merge is local (B126)
    - Charter and procedure changes a phase makes, in AMC's own runs (B128)
    - The release re-check bumps CI's version pins (B129)
+   - The tool-facts re-check at Claude Code 2.1.345 and Codex CLI 0.175.0 (B137)
 8. Intake and the feedback loop
    - An intake folder, emptied after intake (B81)
    - Plan stage: brief names Claude Code refuses (B15)

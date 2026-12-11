@@ -88,7 +88,8 @@ your guide puts them (as `docs/supporting/codex-after-d0003-2/` did).
   `TMPDIR` from `python3 common/scripts/amc_check.py temp --label <x>`: read the `Ran N
   tests` line and `OK`.
 - `git diff --stat <start>..HEAD` names only `codex/README.md`,
-  `codex/reference/offerings.md`, `codex/tests/test_host_layer.py`, your record folder and
+  `codex/reference/offerings.md`, `codex/tests/test_host_layer.py`, any other file under
+  `codex/` that your handback lists under Scope item 4, your record folder and
   `docs/supporting/release-5/codex-handback-1.md`.
 - `git ls-remote origin refs/heads/main` still shows
   `e831518e433ee8e64d7a40cd8f864c4cafb9f1f4`. If your session cannot reach GitHub, say so in
