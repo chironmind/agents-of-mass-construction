@@ -404,6 +404,35 @@ finding about decision 5 (`review/plan-lap-1.md`, L1-10):
   - Options: "Backlog entry, Next (Recommended)" — "Release 5 goes on with the facts checked on 2026-12-07. I add a backlog entry for the re-check at the installed versions, priority Next, with a roadmap line beside the entry on CI's version pins. The plan's decision names the guide's line it sets aside."; "Re-check before the release" — "An AMC run before Codex's first session re-probes every tool fact and updates the guide and the risk questions (the guide makes a change to those a deliverable). The release waits for it."; "No entry" — "The plan's decision stands as you approved it and now names the guide's line it sets aside. Nothing records the re-check as owed."
   - Answer: "Backlog entry, Next (Recommended)" (option you chose)
 
+## Released (2026-12-11)
+
+- **The PR.** #2, "Release 5: the marketplace",
+  https://github.com/chironmind/agents-of-mass-construction/pull/2, merged with a merge
+  commit through the ruleset bypass.
+- **The merge commit.** `a7a6b30efd286b1a321c21d342b397410fd6a0c4`: `release` and `main` on
+  GitHub when the release was made.
+- **The tag.** `release-2026-12-11`, signed, on the merge commit.
+- **Claude's package.** `claude-package` at `813c3ccbbb9c5af7829fa636bbfb9be3e79e0727`: 61
+  files, version `0.1.0`. Installed from the marketplace as `amc@amc` with Claude Code
+  2.1.345, in `~/Projects/amc-probes/release-5/claude-config`.
+- **Codex's package.** `codex-package` at `c5cecd178259dc4a1e870337189834dc97d786e2`: 101
+  files, version `0.2.0`. Installed from the marketplace as `amc@amc-codex` with Codex CLI
+  0.175.0, in `~/Projects/amc-probes/release-5/codex-home`.
+- **This machine.** `~/Projects/amc-release` was pulled to the tag in step 4. Codex's local
+  copy, `~/.codex/plugins/cache/amc-local/amc/0.2.0`, was reinstalled from it in step 6.
+  Neither is owed.
+- **The texts.** `README.md` → "Codex edition" and `AGENTS.md` → "Branches and releases",
+  committed in step 7 with B134 and its roadmap item removed.
+- **Still owed.**
+  - The push of `main`: the record commits of steps 4 to 7 and the two texts. Until it
+    runs, the public README gives the Codex install from a clone.
+  - Yours: the social preview upload (step 4). Not read since.
+  - A Claude session started before step 4's pull has five AMC agents; it gets the sixth
+    when restarted.
+  - Everything under "Not in this plan", each at your word.
+  - The two trial folders under `~/Projects/amc-probes/release-5/` are kept. Nothing reads
+    them.
+
 ## Progress
 
 - **Step 0, 2026-12-11** (`main` at `e96ebfa` before it). The plan was approved in plan
@@ -594,6 +623,55 @@ finding about decision 5 (`review/plan-lap-1.md`, L1-10):
   - `bash tools/leak-check.sh docs/supporting/release-5`: 0 hits. No Codex lap ran. No
     usage reading was taken, Codex's or Claude's. Nothing was pushed but `claude-package`;
     `main` is 2 record commits ahead of `origin/main` once this step is committed.
-- **Next: step 6,** Codex's session, which you start from `codex-session-2.md`: its package
-  built, pushed at your word and tried, the reinstall at your word, `codex-handback-2.md`.
-  Step 7 starts once that handback is on `main`.
+- **Step 6, 2026-12-11** (Codex's session; `main` at `19873f3` before it; its one commit,
+  `2c3b42d`). Its record is `codex-handback-2.md`: `codex-package` published at `c5cecd1`,
+  the marketplace install tried, the local copy reinstalled.
+- **Step 7, 2026-12-11** (`main` at `2c3b42d` before it; this step's one commit). It ran in
+  step 5's session, not a fresh one: you carried on there ("Ok codex is done").
+  - **Codex's handback, checked against `codex-session-2.md`: nothing to hand back.**
+    - One commit, signed (`%G?` gives `G`), carrying `Backlog: B134`; it adds the handback
+      and changes nothing else. The tree was clean.
+    - `git ls-remote origin`: `codex-package` at `c5cecd1`, `claude-package` at `813c3cc`,
+      `main` and `release` at `a7a6b30`, the tag on `a7a6b30`.
+    - The package commit, fetched here as `origin/codex-package` and the same id in
+      `codex/.package/release.git` (bare, its `origin` the public repository): `%G?` gives
+      `G`, no parent. 101 files, 31 of them under `common/`, all of mode `100644`, as all 83
+      files under `codex/` are at the merge commit. `plugin.json` at `0.2.0`; `LICENSE` the
+      release's blob; `assets/amc.png`; no path under a `tests/` folder or a cache.
+    - The trial install, `~/Projects/amc-probes/release-5/codex-home/plugins/cache/amc-codex/amc/0.2.0`:
+      its clone's `HEAD` is the package commit, its 101 files have the package's blob ids
+      (`git hash-object`), and it holds no other file outside `.git/`.
+    - The reinstalled local copy, `~/.codex/plugins/cache/amc-local/amc/0.2.0`, written at
+      12:19: the same 101 files, none extra.
+    - `~/Projects/amc-release`: clean, on `release`, at the tag.
+    - Your three answers in Codex's session, as the handback quotes them: "Create the bare
+      repository", "Push codex-package", "Reinstall now".
+    - Not checked here: that the trial left `~/.codex` as it was. The handback reports
+      Codex's own comparison of snapshots.
+    - Seen in Codex's session: the build's first attempt failed in its sandbox, which
+      refused the signing agent (exit 1), and passed with that access. Step 6's permissions
+      paragraph did not list it, and the guide's new bullet does not say it.
+  - **The two texts,** as this plan's step 7 gives them: `README.md` → "Codex edition" and
+    `AGENTS.md` → "Branches and releases" (", or installs from the marketplace", and the
+    new bullet).
+    - Shown to you in chat before the commit: the one sentence of the bullet that differs
+      from the text approved on 2026-12-11, with the approved wording beside it.
+    - Steps 5 and 6 showed no line wrong: both installs worked with the commands the texts
+      give, and Codex created its repository at your word.
+    - The bullet's fetch line was not used in this release. Tried in a scratch bare
+      repository under `~/Projects/amc-probes/release-5/`: exit 0, `refs/heads/codex-package`
+      at `c5cecd1`.
+    - The question's options: "Commit as shown (Recommended)", "Add the signing note", "Not
+      yet". Your answer: "Commit as shown (Recommended)".
+  - **B134** is removed from `docs/BACKLOG.md` (26 lines) and the roadmap's first item with
+    it, the other items renumbered. `python3 tools/backlog.py check`: "96 entries, 0 errors".
+  - **Checks with the texts in place.** The suites, each in its own process and its own
+    `<check> temp --label release-5` folder: common "Ran 154 tests", OK; Claude "Ran 96
+    tests", OK; Codex "Ran 373 tests in 183.829s", OK; tools "Ran 39 tests", OK.
+    `claude plugin validate claude`: "Validation passed", exit 0. `bash tools/leak-check.sh`:
+    "leak check: 0 hits; run-time names: read".
+  - "Released" above and the summary's "**Released.**" paragraph are written. No Codex lap
+    ran. No usage reading was taken, Codex's or Claude's.
+  - The push of `main` is asked after this commit, on its own; its result is not in this
+    record. `git ls-remote origin refs/heads/main` shows whether it ran.
+- **Every step is done.** What is left is under "Released" → "Still owed".

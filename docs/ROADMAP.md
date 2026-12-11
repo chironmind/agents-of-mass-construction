@@ -7,13 +7,11 @@ summary: All work on AMC, both editions, as deliverables in priority order. Inta
 
 In priority order. Each item is one deliverable.
 
-1. Publishing the Codex package
-   - The README's install text and the release step for the Codex package (B134)
-2. Both editions in one plan
+1. Both editions in one plan
    - A brief built by the other vendor (B61)
    - The Codex edition builds with AMC (B59)
    - Overlap tracking and a release line, in the process (B60)
-3. Run flow
+2. Run flow
    - pbbm runs on without clearing; the single commands say "clear, then run X" (B78)
    - A stop approved in plan mode's dialog needs a second answer under auto mode (B123)
    - Codex stops to ask too often, even under pbbm (B87)
@@ -27,7 +25,7 @@ In priority order. Each item is one deliverable.
    - Usage per phase and wave, recorded and charted (B84)
    - Clear, concise sentences in everything agents write (B115)
    - The progress page through the claude-artifacts tools (B127)
-4. Review
+3. Review
    - Reviewer kept across laps, review inputs (B13)
    - Risk per file sets how hard a change is reviewed and built (B73)
    - The Claude edition's Codex reviewer on gpt-6.2-astra (B74)
@@ -36,12 +34,12 @@ In priority order. Each item is one deliverable.
    - What a change's full round reads (B39)
    - Lap rules: repeated findings, the lap count on additions, the pre-review checker (B14)
    - Reviewers look at images and compare them with the spec (B121)
-5. Context and tokens
+4. Context and tokens
    - Compaction-proofing: a findings ledger, re-injection after compaction, an archive (B114)
    - Hand-ins: each subagent gets its slice, with the context curator (B12)
    - Two forms of every document: a short summary for people, a dense one for agents (B33)
    - Writers' inputs beyond the stage's list (B94)
-6. Briefs and builds
+5. Briefs and builds
    - Builder reports that come back as placeholders (B105)
    - A brief's test is checked before the build (B92)
    - What a brief's checker compares with the plan (B106)
@@ -51,7 +49,7 @@ In priority order. Each item is one deliverable.
    - More than 20 subagents at once (B46)
    - Worktree commands that `cd` (B47)
    - Builders hand back while a command still runs (B124)
-7. Gates and merge
+6. Gates and merge
    - "Never name these" covers only denied paths (B95)
    - Check a claim before recommending it (B96)
    - Closeout sections, and no facts that go stale (B107)
@@ -66,13 +64,13 @@ In priority order. Each item is one deliverable.
    - Charter and procedure changes a phase makes, in AMC's own runs (B128)
    - The release re-check bumps CI's version pins (B129)
    - The tool-facts re-check at Claude Code 2.1.345 and Codex CLI 0.175.0 (B137)
-8. Intake and the feedback loop
+7. Intake and the feedback loop
    - An intake folder, emptied after intake (B81)
    - Plan stage: brief names Claude Code refuses (B15)
-9. Measurement
+8. Measurement
    - Benchmarks: each stage compared across models and vendors (B82)
    - A one-shot end-to-end benchmark: a static note-taking app (B83)
-10. Run flow, smaller items
+9. Run flow, smaller items
     - The wave stop after a phase's last wave (B109)
     - The plan's own questions at its stop (B112)
     - A lap record's duration and reading (B110)
@@ -84,13 +82,13 @@ In priority order. Each item is one deliverable.
     - Things are said to the user in words, never ids (B66)
     - Only the user's words are theirs (B67)
     - Close against the ask (B68)
-11. Review and context, smaller items
+10. Review and context, smaller items
     - Checker notes on text outside the change (B48)
     - What a progress-page update costs (B102)
     - A compact status of only the keys texts read (B113)
     - A SessionStart hook on /clear that says where the project stands (B35)
     - Lower reasoning effort for roles doing routine work (B36)
-12. Briefs, gates and intake, smaller items
+11. Briefs, gates and intake, smaller items
     - The builder's `unsettled:` line (B54)
     - Quoted frontmatter values are not unescaped (B57)
     - Writers' stray check (B108)
@@ -103,7 +101,7 @@ In priority order. Each item is one deliverable.
     - The gate lists every added lint suppression for the checker (B64)
     - The demo's rough idea goes (B100)
     - Intake asks which commands check the code (B101)
-13. The rest
+12. The rest
     - Shell text: builders' edits, files written with cat, command text (B19)
     - Make every hard-coded value configurable (B31)
     - A stale risk report after a plan revision (B49)

@@ -56,13 +56,15 @@ where `<path>` is the clone. For the first run, use `/amc:intake` with an idea o
 
 ## Codex edition
 
-From a clone's root, package the plugin and add it from the local marketplace:
+Install from the marketplace:
 
 ```sh
-python3 codex/scripts/amc_package.py
-codex plugin marketplace add "$PWD/codex"
-codex plugin add amc@amc-local
+codex plugin marketplace add chironmind/agents-of-mass-construction
+codex plugin add amc@amc-codex
 ```
+
+Or use a local copy: clone the repository and follow
+[codex/README.md](codex/README.md) → "Install locally".
 
 Start a fresh Codex session in your project's Git repository. For the first run, use
 `$amc:intake` with an idea or a file path. Then `$amc:spec`, `$amc:plan`, `$amc:briefs`,

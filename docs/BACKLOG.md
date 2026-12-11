@@ -2423,32 +2423,6 @@ Entries keep their number and never move. Now means needed for the next release.
 - A probe on the current Claude Code: the branch and path the tool makes, and its removal.
 - The tool fact in `claude/AGENTS.md` updated either way.
 
-## B134 · Publishing the Codex package: the README's install text and the release step
-
-- Priority: Now
-- Status: open
-- Date: 2026-12-10
-- Source: docs/supporting/after-d0003/read-in.md (question 3); docs/supporting/codex-d0003-phase-3/review.md (Maintainer wording and remaining boundaries)
-- Area: shared
-- Plan: none
-
-### Your words
-- 2026-12-10 · docs/supporting/after-d0003/read-in.md · option you chose
-  > Backlog entry, Now (Recommended)
-
-### What is known
-- d0003 phase 3's Codex brief built the Codex package route: `codex/scripts/amc_package_release.py` writes branch `codex-package` into a local bare repo, and the repo-root `.agents/plugins/marketplace.json` points at it. It never pushes, fetches or tags; the owner publishes.
-- Codex's proposed wording for the maintainer, word for word (`docs/supporting/codex-d0003-phase-3/review.md` → "Maintainer wording and remaining boundaries"):
-  - README: "once published, add the remote marketplace with `codex plugin marketplace add chironmind/agents-of-mass-construction`, then install with `codex plugin add amc@amc-codex`; link `codex/README.md` for local-clone setup."
-  - AGENTS: "at release, initialize/configure a persistent isolated bare destination under `codex/.package/`, then run `python3 codex/scripts/amc_package_release.py --from <released-commit> --destination codex/.package/release.git`. Commit version metadata before packaging; preserve destination history between releases and prepare any existing published history there first. The builder does not fetch, push or tag; the owner publishes `codex-package` from that destination."
-- Neither is applied. Today the root `README.md` → "Codex edition" installs from a clone's local marketplace (`codex plugin add amc@amc-local`), and `AGENTS.md` → "Branches and releases" says the Codex edition rebuilds and reinstalls its package in the release checkout at each release. Both stay true until the Codex package is published.
-- A change to `AGENTS.md` is a deliverable here (`AGENTS.md` → "How changes are made"). Whichever release first publishes the Codex package needs both texts (question 3).
-
-### What is still missing
-- Whether the next release publishes the Codex package, and in what order with `claude-package`.
-- The route for the `AGENTS.md` step: a deliverable, or the release's own plan.
-- Whether `codex/README.md`'s install text changes with it (Codex's area).
-
 ## B136 · Three small tidy-ups in the Codex edition's review tests
 
 - Priority: Later

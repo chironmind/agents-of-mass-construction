@@ -20,10 +20,10 @@ the next release from local main". One entry is marked as needed for it.
 releases"; the backlog, the roadmap and `docs/supporting/release-5/`. Outside: GitHub (`main`,
 `release`, the tag, both package branches); `~/Projects/amc-release`; `~/Projects/amc-probes/release-5/`.
 
-**The steps,** one per session: (0) save; (1) the plan's reviews; (2) Codex: its "once
-published" lines; (3) Codex's commits checked, the gate, the PR text; (4) push, PR, merge
-(through your ruleset bypass), tag, the release checkout, each at your word; (5) Claude's
-package, a trial install; (6) Codex's package, a trial install; (7) the two texts, the record.
+**Released.** 2026-12-11: PR #2, the merge commit `a7a6b30`, the tag `release-2026-12-11`;
+`claude-package` at `813c3cc` and `codex-package` at `c5cecd1`, each installed from its
+marketplace in a folder of its own; the two texts committed. Next: the push of `main`, at
+your word; then the roadmap's first item, both editions in one plan (`plan.md` → "Released").
 
 **Decisions you made** (2026-12-11): the packages, "Both, Claude's first (Recommended)"; the
 texts, "In the release's plan (Recommended)"; Codex's README line, "Codex drops it before the

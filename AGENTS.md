@@ -121,8 +121,8 @@ reviewed plan, as its guide says. Each release is tried on other projects.
     maintainer decision
 - After the merge, `main` is fast-forwarded to it, so `release` stays in `main`'s history.
 - At each release, the Codex edition rebuilds its package in the release checkout and
-  reinstalls it (`codex/README.md` → "Install locally"). The Claude edition loads the
-  release checkout in place, or installs from the marketplace.
+  reinstalls it (`codex/README.md` → "Install locally"), or installs from the marketplace.
+  The Claude edition loads the release checkout in place, or installs from the marketplace.
 - To publish the Claude package (branch `claude-package`): bump `version` in
   `claude/.claude-plugin/plugin.json` by hand and commit it into the release candidate before
   its merge (users get a change only when `version` changes; the script packages the committed
@@ -130,6 +130,18 @@ reviewed plan, as its guide says. Each release is tried on other projects.
   run `python3 tools/release_package.py --from origin/release` (the fetched `origin/release`
   holds the bump), then `git push origin claude-package`; the maintainer pushes. The script
   writes the local branch only: it never pushes, fetches or tags.
+- To publish the Codex package (branch `codex-package`): Codex does it, in a session the
+  maintainer starts after the release merge (`codex/README.md` → "Prepare a release
+  package"). Version and metadata changes are committed into the release candidate before
+  its merge. The package is built into a bare repository kept between releases at
+  `codex/.package/release.git` (ignored); on a machine without it, Codex creates it at the
+  maintainer's word, with the public repository as its remote `origin`, and fetches the
+  published branch into it first:
+  `git -C codex/.package/release.git fetch origin refs/heads/codex-package:refs/heads/codex-package`.
+  Run
+  `python3 codex/scripts/amc_package_release.py --from <the release merge commit> --destination codex/.package/release.git`,
+  then `git -C codex/.package/release.git push origin codex-package`; the maintainer pushes.
+  The script writes that repository's branch only: it never pushes, fetches or tags.
 
 ## Commands
 
