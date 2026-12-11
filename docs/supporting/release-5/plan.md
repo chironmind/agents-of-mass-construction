@@ -410,4 +410,33 @@ finding about decision 5 (`review/plan-lap-1.md`, L1-10):
   mode's dialog, context kept. Saved: this file, `summary.md` and `codex-session-1.md`.
   `python3 tools/backlog.py check`: 96 entries, 0 errors. `bash tools/leak-check.sh
   docs/supporting/release-5`: 0 hits. Nothing pushed. No usage reading was taken.
-- **Next: step 1,** the plan's reviews.
+- **Step 1, 2026-12-11** (`main` at `765d313` before it; commits `01347d2`, `9628328`,
+  `8291faf`, `48caefc` and this step's last).
+  - **Opus 5.5, lap 1** (`review/plan-lap-1.md`): ready, 12 minor findings, each checked
+    true and fixed in `01347d2`. One went to you: the tool-facts re-check at the new tool
+    versions. Your answer, "Backlog entry, Next (Recommended)", is B137 with its roadmap line.
+  - **Codex, four laps** (`review/codex-plan-lap-1.md` to `codex-plan-lap-4.md`), each a
+    fresh read-only session on `gpt-6-astra` at `xhigh`. Lap 1 read the plan after lap 1's
+    fixes: ready with edits, 4 minor. Laps 2 and 3 read the fixes: ready with edits, 2
+    findings, then 1, all on the history check's commands. Lap 4: ready, nothing open.
+    Every finding was checked true and fixed (`9628328`, `8291faf`, `48caefc`).
+  - **What the reviews changed.** The merge is asked with `--admin`, your ruleset bypass,
+    because the PR's author cannot approve it. CI's first run on a push is awaited before
+    the PR. Rule 7 and step 4 say what a stop part-way leaves and how a resumed session
+    reads GitHub. Step 3's gate and step 4's first command run the history check. Step 6
+    says who creates Codex's package repository, checks for leaks before its push, says how
+    Codex gets the permissions it lacks, and reinstalls only from a release checkout at the
+    tag. The tag is verified by name. The summary lists every place touched.
+  - **The history check**, run from the plan's text at `48caefc`: one hit, chance bytes in
+    the first icon's image data; "leak check: 1 hits; run-time names: read"; "exit 1".
+    With a failure injected it prints "exit 2" and does not scan.
+  - **Two lines differ from the text you approved** for `AGENTS.md` (step 7's proposed
+    bullet): who creates the package repository on a machine without it, and the fetch of
+    the published branch with its refspec. Step 7 shows them to you before the commit.
+  - `python3 tools/backlog.py check`: 97 entries, 0 errors. `bash tools/leak-check.sh`:
+    0 hits, the private list read. The tools suite: "Ran 39 tests", OK. Nothing pushed.
+    Codex's week read 51% before its first
+    lap and 54% after its fourth. Claude's usage: no reading was taken.
+- **Next: step 2,** Codex's session, which you start with
+  `docs/supporting/release-5/codex-session-1.md` as its prompt. Then **step 3** (Claude),
+  once `codex-handback-1.md` is committed on `main` and the tree is clean.

@@ -39,8 +39,8 @@ re-check at the new tool versions, "Backlog entry, Next (Recommended)".
 6. Codex's first session also drops the same condition from its offerings table.
 7. PR title "Release 5: the marketplace"; tag `release-<the merge's date>`.
 
-**Cost.** Not measured: no usage reading was taken. Codex's budget is read before its lap.
+**Cost.** Claude's usage was not read. Codex's week went from 51% to 54% over its four laps.
 
-**Reviewed.** Opus 5.5, lap 1: ready, 12 minor. Codex, laps 1 to 3: ready with edits, 4, 2 and 1 minor. All fixed.
+**Reviewed.** Opus 5.5, lap 1: ready, 12 minor. Codex, laps 1 to 4: 4, 2 and 1 minor, then ready. All fixed.
 
-**What I need from you.** Each outward command at your word, and Codex's two sessions.
+**What I need from you.** Start Codex's first session (step 2). Later: each outward command.
