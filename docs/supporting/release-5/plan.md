@@ -184,12 +184,26 @@ You start it. Codex edits only `codex/` and its record folder, commits on `main`
   - `git status --short` empty; `git merge-base --is-ancestor origin/release HEAD`
   - `docs/supporting/amc-notes.md` read once: a note of lost work, a wrong approval or a run
     that cannot continue is shown to you
-  - the history check. The first push publishes every commit of `origin/main..main` (447 at
-    step 1), and the leak check reads only the tracked files at the tip. So the leak check's
-    own patterns, the private list read, go over every blob, path and commit message new in
-    that range, by the commands in `review/plan-lap-1.md` → "The history check". Expected,
-    as on 2026-12-11: no hit but the attribution address in commit messages and one run of
-    chance bytes in the first icon's image data. Any other hit is shown to you
+  - the history check. The first push publishes every commit of `origin/main..main` (448 at
+    the end of step 1), and the leak check reads only the tracked files at the tip. So the
+    script itself, the private list read, runs in a scratch repository holding every blob
+    new in that range, every path of every commit's tree, the commit messages without
+    Claude's attribution lines, and the author and committer identities:
+
+    ```
+    R="$PWD"; S="$(python3 common/scripts/amc_check.py --host claude temp --label release-5-history)/scan"; mkdir "$S"
+    git rev-list origin/main..main | while read -r c; do git ls-tree -r --name-only "$c"; done | sort -u > "$S/paths.txt"
+    git log --format=%B origin/main..main | grep -v '^Co-Authored-By: Claude ' > "$S/messages.txt"
+    git log --format='%an <%ae>%n%cn <%ce>' origin/main..main | sort -u > "$S/identities.txt"
+    git rev-list --objects origin/main..main | cut -d' ' -f1 | git cat-file --batch-check='%(objecttype) %(objectname)' | awk '$1=="blob"{print $2}' | while read -r b; do git cat-file blob "$b" > "$S/$b"; done
+    git -C "$S" init -q; git -C "$S" add -A
+    ( cd "$S" && bash "$R/tools/leak-check.sh" )
+    ```
+
+    Expected, as on 2026-12-11 (`review/codex-plan-lap-1.md` → "The history check"): one
+    hit, `ff8d16f9a35ae71820f18c46d8227286c3bd30ca:2960`, chance bytes in the first icon's
+    image data, so "1 hits; run-time names: read" and exit 1. Any other hit, "skipped" in
+    that line, or exit 2 (a scan that failed) is shown to you
 - **The PR text,** `docs/supporting/release-5/pr.md`, shaped like
   `docs/supporting/release-3/pr.md`: what is in it by area; **what it removed, by path**
   (whole files from `git diff --no-renames --diff-filter=D --name-only origin/release main`,
@@ -220,7 +234,8 @@ You start it. Codex edits only `codex/` and its record folder, commits on `main`
    "Progress" records that the merge used the bypass.
 4. `git fetch origin`; `git merge --ff-only origin/release` on `main`. Local. From here a
    record can be committed on `main`.
-5. `git tag -m "Release 5" release-<date> origin/release`; `git tag -v`; `git push origin release-<date>`.
+5. `git tag -m "Release 5" release-<date> origin/release`; `git tag -v release-<date>`, which
+   must verify the signature before the push is asked; `git push origin release-<date>`.
 6. `git push origin main`.
 7. `git -C ~/Projects/amc-release pull --ff-only`. The question says one Claude project on a
    phase branch loads that checkout. A "not yet" is recorded as owed in "Progress".
@@ -280,6 +295,14 @@ You start it. Codex follows `codex/README.md` → "Prepare a release package":
 - `codex-handback-2.md` on `main`: the package commit, its tree, the install's result, and
   what is still owed.
 
+This repository's permission profile for Codex (`.codex/config.toml`) covers the workspace
+only: it allows the writes under `codex/.package/`, but not the network (the marketplace
+add, the install, the push) nor writes under `~/Projects/amc-probes/` and `~/.codex/`. For
+each such command Codex asks you for the permission in the session, scoped to that command;
+or it gives you the exact command to type in your own terminal and waits for its output.
+The trial keeps its own `CODEX_HOME` either way, and a refusal is never worked around.
+`codex-session-2.md` carries this paragraph.
+
 ### Step 7: the texts, B134, the record
 
 Starts once `codex-handback-2.md` is on `main` and both trial installs worked. If one did
@@ -311,15 +334,18 @@ not, I stop: the texts wait, and you decide.
   >   its merge. The package is built into a bare repository kept between releases at
   >   `codex/.package/release.git` (ignored); on a machine without it, Codex creates it at the
   >   maintainer's word, with the public repository as its remote `origin`, and fetches the
-  >   published `codex-package` into it first. Run
+  >   published branch into it first:
+  >   `git -C codex/.package/release.git fetch origin refs/heads/codex-package:refs/heads/codex-package`.
+  >   Run
   >   `python3 codex/scripts/amc_package_release.py --from <the release merge commit> --destination codex/.package/release.git`,
   >   then `git -C codex/.package/release.git push origin codex-package`; the maintainer pushes.
   >   The script writes that repository's branch only: it never pushes, fetches or tags.
 
-  The bullet's sentence on who creates the bare repository changed in review lap 1 from the
-  text you approved. Before either text is committed, I show you in chat every line that
-  differs from what you approved on 2026-12-11, and every line steps 5 and 6 showed to be
-  wrong with its correction, and ask.
+  The bullet's sentence on who creates the bare repository, and how the published branch
+  is fetched into it, changed in step 1's review laps from the text you approved. Before
+  either text is committed, I show you in chat every line that differs from what you
+  approved on 2026-12-11, and every line steps 5 and 6 showed to be wrong with its
+  correction, and ask.
 - B134 and roadmap item 1 are removed; `python3 tools/backlog.py check`.
 - Check `codex-handback-2.md`; the four suites; the leak check.
 - "Released" in `plan.md` (the PR, the merge commit, the tag, both package commits, both
