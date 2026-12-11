@@ -536,5 +536,64 @@ finding about decision 5 (`review/plan-lap-1.md`, L1-10):
   - **Owed, yours.** The social preview upload. A Claude session started before the pull
     has five AMC agents; it gets the sixth, the Claude reviewer, when restarted.
   - No Codex lap ran. No usage reading was taken, Codex's or Claude's.
-- **Next: step 5,** Claude's package, you and Claude: build `claude-package` from
-  `origin/release`, its push at your word, a trial install, then `codex-session-2.md`.
+- **Step 5, 2026-12-11** (`main` at `3238203` before it; this step's one commit). Claude's
+  package is published: `claude-package` on GitHub is `813c3cc`, and an install from the
+  marketplace worked in a config folder of its own.
+  - **Command 1.** `git fetch`: `origin/release` at `a7a6b30`. `git ls-remote origin`: no
+    package branch; no local `claude-package`.
+    `python3 tools/release_package.py --from origin/release`: exit 0, the commit `813c3cc`
+    on the local branch, "package: origin/release a7a6b30…". The tree, read with
+    `git ls-tree` and `git grep`:
+    - 61 files: the 60 of `claude/` and `common/` at `origin/release` outside their `tests/`
+      folders (7 test files left out), and `LICENSE`, the release's blob. No path under a
+      `tests/` folder.
+    - `.claude-plugin/plugin.json` at `0.1.0`; `common/` inside.
+    - No `skills/*/SKILL.md` holds `/../common`. Each of the 8 is the release's file with
+      `${CLAUDE_PLUGIN_ROOT}/../common` swapped for `${CLAUDE_PLUGIN_ROOT}/common`; the
+      other 53 files have the release's blob ids. `/../common` is left in two lines of
+      prose that describe loading in place (`AGENTS.md:235`, `reference/host-claude.md:12`).
+    - Signed: `%G?` gives `G`, the key ending `4CA6811F18BF7078`. No parent.
+  - **Command 2.** `bash tools/leak-check.sh`: "leak check: 0 hits; run-time names: read".
+    "Push claude-package": `git push origin claude-package`, a new branch.
+    `git ls-remote origin refs/heads/claude-package`: `813c3cc`. No CI run started (the
+    workflow's push trigger names `main` only; `gh run list` shows none after step 4's).
+  - **Command 3,** the trial install, with `CLAUDE_CONFIG_DIR` at
+    `~/Projects/amc-probes/release-5/claude-config`, Claude Code 2.1.345. No login was
+    needed.
+    - `claude plugin marketplace add chironmind/agents-of-mass-construction`: "Successfully
+      added marketplace: amc"; its clone is `main` at `a7a6b30`.
+    - `claude plugin install amc@amc`: "Successfully installed plugin: amc@amc (scope: user)".
+    - `claude plugin list --json`: `amc@amc`, version `0.1.0`, enabled, its `installPath`
+      the folder's `plugins/cache/amc/amc/0.1.0`. The folder's `installed_plugins.json`
+      records `gitCommitSha` `813c3cc`.
+    - The install path holds `common/`. Its 61 files are the package's, each with the
+      package's blob id (`git hash-object` against `claude-package`); Claude Code adds an
+      empty `.in_use` folder.
+    - `claude plugin validate <install path>`: 8 skills, 6 agents, "These checks found
+      nothing to report", "Validation passed", exit 0.
+    - Your own setup: no file of `~/.claude/plugins/*.json` names the repository.
+  - **Command 4.** `codex-session-2.md`, with the values read after the install: the merge
+    commit `a7a6b30`; the tag `release-2026-12-11`; the release checkout clean, on `release`,
+    at the tag, so its pull is not owed; five Codex projects' guide files name the installed
+    copy `~/.codex/plugins/cache/amc-local/amc/0.2.0`, three on a phase branch, one of those
+    with a commit in the minute before. No `codex/.package/` folder in this checkout; no
+    `codex-package` on GitHub. The prompt carries step 6's lines and its permissions
+    paragraph, and adds these, which Codex follows:
+    - it stops if `codex-package` is already on GitHub when it starts
+    - before the push it checks the package commit: signed, no parent, the tree its README
+      describes, version `0.2.0`
+    - a trial install that fails because of the package is recorded, with no second push to
+      mend it in that session
+    - before the reinstall question it reads again that the release checkout is at the tag,
+      and which Codex projects are on a phase branch or running; the question gives counts
+    - the reinstall's build writes in `~/Projects/amc-release`, outside the workspace
+      profile, so it needs the same permission as the other outside writes
+    - no file under `codex/` that git tracks changes, so the session has no plan or
+      implementation to send for review; a fault found goes in the handback
+    - no project name, home path or user name in the handback, a question or a commit
+  - `bash tools/leak-check.sh docs/supporting/release-5`: 0 hits. No Codex lap ran. No
+    usage reading was taken, Codex's or Claude's. Nothing was pushed but `claude-package`;
+    `main` is 2 record commits ahead of `origin/main` once this step is committed.
+- **Next: step 6,** Codex's session, which you start from `codex-session-2.md`: its package
+  built, pushed at your word and tried, the reinstall at your word, `codex-handback-2.md`.
+  Step 7 starts once that handback is on `main`.
