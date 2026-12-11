@@ -437,6 +437,56 @@ finding about decision 5 (`review/plan-lap-1.md`, L1-10):
     0 hits, the private list read. The tools suite: "Ran 39 tests", OK. Nothing pushed.
     Codex's week read 51% before its first
     lap and 54% after its fourth. Claude's usage: no reading was taken.
-- **Next: step 2,** Codex's session, which you start with
-  `docs/supporting/release-5/codex-session-1.md` as its prompt. Then **step 3** (Claude),
-  once `codex-handback-1.md` is committed on `main` and the tree is clean.
+- **Step 2, 2026-12-11** (Codex's session; `main` at `286373a` before it; commits `30eb55d`,
+  `4357ef9`, `625e674`, `e45317d`). Its record is `codex-handback-1.md`; its plan and review
+  laps are in `docs/supporting/codex-release-5-step-2/`.
+- **Step 3, 2026-12-11** (`main` at `e45317d` before it; this step's one commit).
+  - **Codex's commits, checked against `codex-session-1.md`: nothing to hand back.**
+    - Four commits, each signed (`%G?` gives `G`) and carrying `Backlog: B134`.
+    - Files: `codex/README.md`, `codex/reference/offerings.md`,
+      `codex/tests/test_host_layer.py`, its three records and the handback; nothing else.
+    - `codex/README.md:9` now reads "Add the marketplace, install AMC, and check the plugin
+      list."; line 18 is unchanged. The offerings cell still names a local build,
+      `.agents/plugins/marketplace.json` and `codex-package`.
+    - `git grep -n -i "owner publishes" -- codex`: the test's two assertions of absence only.
+    - The class: every line under `codex/` matching `marketplace` or `codex-package`, every
+      line outside its tests matching `publish`, and every line of its texts matching "once",
+      "until", "not yet" or "pending" was read. None makes the install wait.
+    - The changed test, `test_marketplace_install_instructions`, run on scratch copies of
+      `HEAD` in a `<check> temp` folder: OK on Codex's texts; "FAILED (failures=2)" with both
+      texts as at `286373a`; one failure with the old README alone (its `README` subtest); one
+      with the old offerings table alone (its `offerings` subtest). The test as it was fails
+      on the new texts.
+    - `git ls-remote origin`: `main` at `e831518`, `release` at `9295d76`, PR #1's branch; no
+      package branch, no tag. Nothing was pushed.
+  - **The gate,** on `main` at `e45317d`:
+    - The suites, each in its own process and its own `<check> temp --label release-5`
+      folder: common "Ran 154 tests", OK; Claude "Ran 96 tests", OK; Codex "Ran 373 tests in
+      171.383s", OK; tools "Ran 39 tests", OK.
+    - `claude plugin validate claude` (Claude Code 2.1.345): "These checks found nothing to
+      report", "Validation passed", exit 0.
+    - `python3 tools/backlog.py check`: "97 entries, 0 errors". All 97 entries are `open`:
+      none is `planned`, `approved` or `built`.
+    - `bash tools/leak-check.sh`: "leak check: 0 hits; run-time names: read".
+    - `docs/KNOWN-ISSUES.md`: 7 lines, each with its decision record in place; unchanged
+      since step 1.
+    - `git status --short`: empty. `git merge-base --is-ancestor origin/release HEAD`: exit 0;
+      the same for `origin/main` and PR #1's head. `origin/main..main`: 456 commits.
+    - `docs/supporting/amc-notes.md`, read whole (128 lines of notes, 7 added since release
+      4). The lines added since release 4 hold no lost work, no wrong approval and no run
+      that cannot continue, and the last one reads every note into the backlog (2026-12-10).
+      Among the older lines the nearest is the approval given on a faulty suggested wording
+      for the release condition (2026-11-30, read into the backlog on 2026-12-01), corrected
+      by a second question the same day. Nothing to show you.
+    - The history check, its block taken from this file's text by script (11 lines) and run
+      from the repo root: one hit, `ff8d16f9a35ae71820f18c46d8227286c3bd30ca:2960`, then
+      "leak check: 1 hits; run-time names: read" and "exit 1". As expected.
+  - **The PR text,** `pr.md`: 298 lines, 20,075 characters (the limit is 65,536). Whole
+    files removed: the 2 that the plan's `git diff` gives. Parts of kept files: from the
+    three closeouts and Codex's records, each path checked against
+    `git diff origin/release main`. Release 4's suite counts are in no record found, so the
+    text gives today's only. It ends with this session's two attribution lines.
+    `bash tools/leak-check.sh docs/supporting/release-5`: 0 hits.
+  - No Codex lap ran. No usage reading was taken, Codex's or Claude's. Nothing pushed.
+- **Next: step 4,** the release, you and Claude: each command at your word, the leak check
+  and the history check before the first push.
