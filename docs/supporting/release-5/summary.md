@@ -41,6 +41,6 @@ re-check at the new tool versions, "Backlog entry, Next (Recommended)".
 
 **Cost.** Not measured: no usage reading was taken. Codex's budget is read before its lap.
 
-**Reviewed.** Opus 5.5, lap 1: ready, 12 minor. Codex, laps 1 and 2: ready with edits, 4 and 2 minor. All fixed.
+**Reviewed.** Opus 5.5, lap 1: ready, 12 minor. Codex, laps 1 to 3: ready with edits, 4, 2 and 1 minor. All fixed.
 
 **What I need from you.** Each outward command at your word, and Codex's two sessions.

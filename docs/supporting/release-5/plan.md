@@ -193,7 +193,7 @@ You start it. Codex edits only `codex/` and its record folder, commits on `main`
 
     ```
     R="$PWD"; T="$(python3 common/scripts/amc_check.py --host claude temp --label release-5-history)"; S="$T/scan"
-    ( set -o pipefail; mkdir "$S" &&
+    ( set -o pipefail; test -d "$T" && mkdir "$S" &&
       git rev-list origin/main..main | while read -r c; do git ls-tree -r --name-only "$c" || exit 2; done | sort -u > "$S/paths.txt" &&
       git log --format=%B origin/main..main | grep -v '^Co-Authored-By: Claude ' > "$S/messages.txt" &&
       git log --format='%an <%ae>%n%cn <%ce>' origin/main..main | sort -u > "$S/identities.txt" &&
@@ -201,8 +201,8 @@ You start it. Codex edits only `codex/` and its record folder, commits on `main`
       while read -r b; do git cat-file blob "$b" > "$S/$b" || exit 2; done < "$T/blobs.txt" &&
       git -C "$S" init -q && git -C "$S" add -A &&
       test -s "$S/paths.txt" && test -s "$S/messages.txt" && test -s "$S/identities.txt" && test -s "$T/blobs.txt" &&
-      test "$(git -C "$S" ls-files | wc -l)" -eq "$(( $(wc -l < "$T/blobs.txt") + 3 ))" ); p=$?
-    if [ "$p" -ne 0 ]; then echo "history check: preparation failed ($p)"; ( exit 2 ); else ( cd "$S" && bash "$R/tools/leak-check.sh" ); fi; echo "exit $?"
+      n="$(git -C "$S" ls-files | wc -l)" && m="$(wc -l < "$T/blobs.txt")" && test "$n" -eq "$(( m + 3 ))" ); p=$?
+    if [ "$p" -ne 0 ]; then echo "history check: preparation failed ($p)"; ( exit 2 ); else ( cd "$S" || exit 2; bash "$R/tools/leak-check.sh" ); fi; echo "exit $?"
     ```
 
     Expected, as on 2026-12-11 (`review/codex-plan-lap-2.md` → "The history check"): one
